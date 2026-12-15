@@ -1,0 +1,445 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'staatsburgers', 'families', 'Eve')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'staatsburgers', 'families', 'Gwen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ouders', 'families', 'Farid', 'Anna')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ouders', 'families', 'Gwen', 'Hugo')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'staatsburgers', 'families', 'Anna')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ouders', 'families', 'Anna', 'Ben')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ouders', 'families', 'Anna', 'Jo')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'staatsburgers', 'families', 'Ben')"
+    },
+    {
+      "@type": "Step",
+      "fact": "is_Brits_staatsburger('families', 'Eve')",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "P",
+          "value": "'Eve'"
+        },
+        {
+          "variable": "D",
+          "value": "date(2020, 6, 1)"
+        }
+      ],
+      "uses": [
+        "is_als_pasgeboren_vondeling_gevonden_in_op('families', 'Eve', 'Verenigd-Koninkrijk', date(2020, 6, 1))",
+        "ligt_in_de_werkingsperiode_van_de_wet('families', date(2020, 6, 1))",
+        "not(het_tegendeel_is_aangetoond_voor('families', 'Eve'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_Brits_staatsburger('families', 'Anna')",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "P",
+          "value": "'Anna'"
+        },
+        {
+          "variable": "D",
+          "value": "date(1990, 5, 12)"
+        },
+        {
+          "variable": "O",
+          "value": "'Farid'"
+        }
+      ],
+      "uses": [
+        "is_geboren_in_op('families', 'Anna', 'Verenigd-Koninkrijk', date(1990, 5, 12))",
+        "ligt_in_de_werkingsperiode_van_de_wet('families', date(1990, 5, 12))",
+        "is_een_kwalificerende_ouder_van('families', 'Farid', 'Anna')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_een_kwalificerende_ouder_van('families', 'Farid', 'Anna')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "O",
+          "value": "'Farid'"
+        },
+        {
+          "variable": "K",
+          "value": "'Anna'"
+        },
+        {
+          "variable": "L",
+          "value": "'Verenigd-Koninkrijk'"
+        },
+        {
+          "variable": "D",
+          "value": "date(1990, 5, 12)"
+        },
+        {
+          "variable": "S",
+          "value": "date(1975, 3, 1)"
+        }
+      ],
+      "uses": [
+        "is_ouder_van('families', 'Farid', 'Anna')",
+        "or(is_Brits_staatsburger('families', 'Farid'), and(is_geboren_in_op('families', 'Anna', 'Verenigd-Koninkrijk', date(1990, 5, 12)), is_gevestigd_in_het_VK_sinds('families', 'Farid', date(1975, 3, 1)), or(compare('<', date(1975, 3, 1), date(1990, 5, 12)), compare('=', date(1975, 3, 1), date(1990, 5, 12)))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "or(is_Brits_staatsburger('families', 'Farid'), and(is_geboren_in_op('families', 'Anna', 'Verenigd-Koninkrijk', date(1990, 5, 12)), is_gevestigd_in_het_VK_sinds('families', 'Farid', date(1975, 3, 1)), or(compare('<', date(1975, 3, 1), date(1990, 5, 12)), compare('=', date(1975, 3, 1), date(1990, 5, 12)))))",
+      "by": "'control'",
+      "bindings": [],
+      "uses": [
+        "is_geboren_in_op('families', 'Anna', 'Verenigd-Koninkrijk', date(1990, 5, 12))",
+        "is_gevestigd_in_het_VK_sinds('families', 'Farid', date(1975, 3, 1))",
+        "or(compare('<', date(1975, 3, 1), date(1990, 5, 12)), compare('=', date(1975, 3, 1), date(1990, 5, 12)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_Brits_staatsburger('families', 'Ben')",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "P",
+          "value": "'Ben'"
+        },
+        {
+          "variable": "D",
+          "value": "date(2015, 8, 20)"
+        },
+        {
+          "variable": "O",
+          "value": "'Anna'"
+        }
+      ],
+      "uses": [
+        "is_geboren_in_op('families', 'Ben', 'Verenigd-Koninkrijk', date(2015, 8, 20))",
+        "ligt_in_de_werkingsperiode_van_de_wet('families', date(2015, 8, 20))",
+        "is_een_kwalificerende_ouder_van('families', 'Anna', 'Ben')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_een_kwalificerende_ouder_van('families', 'Anna', 'Ben')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "O",
+          "value": "'Anna'"
+        },
+        {
+          "variable": "K",
+          "value": "'Ben'"
+        },
+        {
+          "variable": "L",
+          "value": "A"
+        },
+        {
+          "variable": "D",
+          "value": "B"
+        },
+        {
+          "variable": "S",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "is_ouder_van('families', 'Anna', 'Ben')",
+        "or(is_Brits_staatsburger('families', 'Anna'), and(is_geboren_in_op('families', 'Ben', A, B), is_gevestigd_in_het_VK_sinds('families', 'Anna', C), or(compare('<', C, B), compare('=', C, B))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "or(is_Brits_staatsburger('families', 'Anna'), and(is_geboren_in_op('families', 'Ben', A, B), is_gevestigd_in_het_VK_sinds('families', 'Anna', C), or(compare('<', C, B), compare('=', C, B))))",
+      "by": "'control'",
+      "bindings": [],
+      "uses": [
+        "is_Brits_staatsburger('families', 'Anna')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_een_kwalificerende_ouder_van('families', 'Gwen', 'Hugo')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "O",
+          "value": "'Gwen'"
+        },
+        {
+          "variable": "K",
+          "value": "'Hugo'"
+        },
+        {
+          "variable": "L",
+          "value": "D"
+        },
+        {
+          "variable": "D",
+          "value": "E"
+        },
+        {
+          "variable": "S",
+          "value": "F"
+        }
+      ],
+      "uses": [
+        "is_ouder_van('families', 'Gwen', 'Hugo')",
+        "or(is_Brits_staatsburger('families', 'Gwen'), and(is_geboren_in_op('families', 'Hugo', D, E), is_gevestigd_in_het_VK_sinds('families', 'Gwen', F), or(compare('<', F, E), compare('=', F, E))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "or(is_Brits_staatsburger('families', 'Gwen'), and(is_geboren_in_op('families', 'Hugo', D, E), is_gevestigd_in_het_VK_sinds('families', 'Gwen', F), or(compare('<', F, E), compare('=', F, E))))",
+      "by": "'control'",
+      "bindings": [],
+      "uses": [
+        "is_Brits_staatsburger('families', 'Gwen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_Brits_staatsburger('families', 'Gwen')",
+      "by": "clause(13)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "is_een_kwalificerende_ouder_van('families', 'Anna', 'Jo')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "O",
+          "value": "'Anna'"
+        },
+        {
+          "variable": "K",
+          "value": "'Jo'"
+        },
+        {
+          "variable": "L",
+          "value": "A"
+        },
+        {
+          "variable": "D",
+          "value": "B"
+        },
+        {
+          "variable": "S",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "is_ouder_van('families', 'Anna', 'Jo')",
+        "or(is_Brits_staatsburger('families', 'Anna'), and(is_geboren_in_op('families', 'Jo', A, B), is_gevestigd_in_het_VK_sinds('families', 'Anna', C), or(compare('<', C, B), compare('=', C, B))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "or(is_Brits_staatsburger('families', 'Anna'), and(is_geboren_in_op('families', 'Jo', A, B), is_gevestigd_in_het_VK_sinds('families', 'Anna', C), or(compare('<', C, B), compare('=', C, B))))",
+      "by": "'control'",
+      "bindings": [],
+      "uses": [
+        "is_Brits_staatsburger('families', 'Anna')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_Brits_staatsburger(G, H)",
+      "facts": [
+        "is_Brits_staatsburger('families', 'Eve')",
+        "is_Brits_staatsburger('families', 'Anna')",
+        "is_Brits_staatsburger('families', 'Ben')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_een_kwalificerende_ouder_van(G, H, I)",
+      "facts": [
+        "is_een_kwalificerende_ouder_van('families', 'Farid', 'Anna')",
+        "is_een_kwalificerende_ouder_van('families', 'Gwen', 'Hugo')",
+        "is_een_kwalificerende_ouder_van('families', 'Anna', 'Ben')",
+        "is_een_kwalificerende_ouder_van('families', 'Anna', 'Jo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'staatsburgers', A, B)",
+      "answers": [
+        "struct('le:answer', 'staatsburgers', 'families', 'Eve')",
+        "struct('le:answer', 'staatsburgers', 'families', 'Anna')",
+        "struct('le:answer', 'staatsburgers', 'families', 'Ben')",
+        "struct('le:answer', 'staatsburgers', 'families', 'Gwen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_Brits_staatsburger('families', C)",
+      "answers": [
+        "is_Brits_staatsburger('families', 'Eve')",
+        "is_Brits_staatsburger('families', 'Anna')",
+        "is_Brits_staatsburger('families', 'Ben')",
+        "is_Brits_staatsburger('families', 'Gwen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ligt_in_de_werkingsperiode_van_de_wet('families', date(1990, 5, 12))",
+      "answers": [
+        "ligt_in_de_werkingsperiode_van_de_wet('families', date(1990, 5, 12))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_een_kwalificerende_ouder_van('families', D, 'Anna')",
+      "answers": [
+        "is_een_kwalificerende_ouder_van('families', 'Farid', 'Anna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ligt_in_de_werkingsperiode_van_de_wet('families', date(2015, 8, 20))",
+      "answers": [
+        "ligt_in_de_werkingsperiode_van_de_wet('families', date(2015, 8, 20))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_een_kwalificerende_ouder_van('families', D, 'Ben')",
+      "answers": [
+        "is_een_kwalificerende_ouder_van('families', 'Anna', 'Ben')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ligt_in_de_werkingsperiode_van_de_wet('families', date(1980, 1, 1))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ligt_in_de_werkingsperiode_van_de_wet('families', date(2001, 3, 4))",
+      "answers": [
+        "ligt_in_de_werkingsperiode_van_de_wet('families', date(2001, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_een_kwalificerende_ouder_van('families', D, 'Dara')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ligt_in_de_werkingsperiode_van_de_wet('families', date(2020, 6, 1))",
+      "answers": [
+        "ligt_in_de_werkingsperiode_van_de_wet('families', date(2020, 6, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ligt_in_de_werkingsperiode_van_de_wet('families', date(2018, 1, 1))",
+      "answers": [
+        "ligt_in_de_werkingsperiode_van_de_wet('families', date(2018, 1, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_Brits_staatsburger('families', 'Farid')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_Brits_staatsburger('families', 'Anna')",
+      "answers": [
+        "is_Brits_staatsburger('families', 'Anna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_Brits_staatsburger('families', 'Gwen')",
+      "answers": [
+        "is_Brits_staatsburger('families', 'Gwen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_Brits_staatsburger('families', 'Ivan')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'ouders', E, F, G)",
+      "answers": [
+        "struct('le:answer', 'ouders', 'families', 'Farid', 'Anna')",
+        "struct('le:answer', 'ouders', 'families', 'Gwen', 'Hugo')",
+        "struct('le:answer', 'ouders', 'families', 'Anna', 'Ben')",
+        "struct('le:answer', 'ouders', 'families', 'Anna', 'Jo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_een_kwalificerende_ouder_van('families', H, I)",
+      "answers": [
+        "is_een_kwalificerende_ouder_van('families', 'Farid', 'Anna')",
+        "is_een_kwalificerende_ouder_van('families', 'Gwen', 'Hugo')",
+        "is_een_kwalificerende_ouder_van('families', 'Anna', 'Ben')",
+        "is_een_kwalificerende_ouder_van('families', 'Anna', 'Jo')"
+      ]
+    }
+  ]
+}

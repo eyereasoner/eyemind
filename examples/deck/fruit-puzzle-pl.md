@@ -2,7 +2,7 @@
 
 *A bounded search finds four ordered triples using exact integer arithmetic.*
 
-[fruit-puzzle-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/fruit-puzzle-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/fruit-puzzle-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/fruit-puzzle-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/fruit-puzzle-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=fruit-puzzle-pl)
+[fruit-puzzle-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/fruit-puzzle-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/fruit-puzzle-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/fruit-puzzle-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/fruit-puzzle-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=fruit-puzzle-pl)
 
 ## The question
 
@@ -65,5 +65,5 @@ the bounded search yields all four answers.
 ```sh
 node bin/eyemind.js examples/fruit-puzzle-pl.pl
 node bin/eyemind.js --proof examples/fruit-puzzle-pl.pl
-node bin/eyemind.js --check-proof examples/proof/fruit-puzzle-pl.js examples/fruit-puzzle-pl.pl
+node bin/eyemind.js --check-proof examples/proof/fruit-puzzle-pl.jsonld examples/fruit-puzzle-pl.pl
 ```

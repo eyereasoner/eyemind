@@ -1,0 +1,1076 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'six vertices', 'v1', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'six vertices', 'v2', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'six vertices', 'v3', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'six vertices', 'v4', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'six vertices', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'six vertices', 'v6', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'open chain', 'v1', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'open chain', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'open chain', 'v3', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'two triangles', 'v1', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'two triangles', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'two triangles', 'v3', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'two triangles', 'v4', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'two triangles', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrees', 'two triangles', 'v6', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuits', 'six vertices', 'circuit exists')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuits', 'open chain', 'odd degree')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuits', 'two triangles', 'disconnected')"
+    },
+    {
+      "@type": "Step",
+      "fact": "is_reachable('six vertices', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'six vertices'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "is_the_starting_vertex('six vertices', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_reachable('open chain', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'open chain'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "is_the_starting_vertex('open chain', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_reachable('two triangles', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'two triangles'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "is_the_starting_vertex('two triangles', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_reachable('six vertices', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'six vertices'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "is_reachable('six vertices', 'v1')",
+        "is_adjacent_to('six vertices', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_reachable('six vertices', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'six vertices'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "is_reachable('six vertices', 'v1')",
+        "is_adjacent_to('six vertices', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_reachable('six vertices', 'v5')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'six vertices'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v5'"
+        }
+      ],
+      "uses": [
+        "is_reachable('six vertices', 'v1')",
+        "is_adjacent_to('six vertices', 'v1', 'v5')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_reachable('six vertices', 'v6')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'six vertices'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v6'"
+        }
+      ],
+      "uses": [
+        "is_reachable('six vertices', 'v1')",
+        "is_adjacent_to('six vertices', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_reachable('open chain', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'open chain'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "is_reachable('open chain', 'v1')",
+        "is_adjacent_to('open chain', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_reachable('two triangles', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'two triangles'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "is_reachable('two triangles', 'v1')",
+        "is_adjacent_to('two triangles', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_reachable('two triangles', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'two triangles'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "is_reachable('two triangles', 'v1')",
+        "is_adjacent_to('two triangles', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_reachable('six vertices', 'v4')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'six vertices'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v4'"
+        }
+      ],
+      "uses": [
+        "is_reachable('six vertices', 'v2')",
+        "is_adjacent_to('six vertices', 'v2', 'v4')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_reachable('open chain', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'open chain'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "is_reachable('open chain', 'v2')",
+        "is_adjacent_to('open chain', 'v2', 'v3')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_reachable(A, B)",
+      "facts": [
+        "is_reachable('six vertices', 'v1')",
+        "is_reachable('open chain', 'v1')",
+        "is_reachable('two triangles', 'v1')",
+        "is_reachable('six vertices', 'v2')",
+        "is_reachable('six vertices', 'v3')",
+        "is_reachable('six vertices', 'v5')",
+        "is_reachable('six vertices', 'v6')",
+        "is_reachable('open chain', 'v2')",
+        "is_reachable('two triangles', 'v2')",
+        "is_reachable('two triangles', 'v3')",
+        "is_reachable('six vertices', 'v4')",
+        "is_reachable('open chain', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'degrees', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'degrees', 'six vertices', 'v1', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v1', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v1', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v1', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v2', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v2', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v2', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v3', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v3', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v4', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v4', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v2', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v3', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v5', 2)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v6', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v3', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v4', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v6', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v4', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v6', 4)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v5', 2)",
+        "struct('le:answer', 'degrees', 'six vertices', 'v6', 4)",
+        "struct('le:answer', 'degrees', 'open chain', 'v1', 1)",
+        "struct('le:answer', 'degrees', 'open chain', 'v2', 2)",
+        "struct('le:answer', 'degrees', 'open chain', 'v2', 2)",
+        "struct('le:answer', 'degrees', 'open chain', 'v3', 1)",
+        "struct('le:answer', 'degrees', 'two triangles', 'v1', 2)",
+        "struct('le:answer', 'degrees', 'two triangles', 'v2', 2)",
+        "struct('le:answer', 'degrees', 'two triangles', 'v3', 2)",
+        "struct('le:answer', 'degrees', 'two triangles', 'v4', 2)",
+        "struct('le:answer', 'degrees', 'two triangles', 'v5', 2)",
+        "struct('le:answer', 'degrees', 'two triangles', 'v6', 2)",
+        "struct('le:answer', 'degrees', 'two triangles', 'v2', 2)",
+        "struct('le:answer', 'degrees', 'two triangles', 'v3', 2)",
+        "struct('le:answer', 'degrees', 'two triangles', 'v1', 2)",
+        "struct('le:answer', 'degrees', 'two triangles', 'v5', 2)",
+        "struct('le:answer', 'degrees', 'two triangles', 'v6', 2)",
+        "struct('le:answer', 'degrees', 'two triangles', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_degree('six vertices', D, E)",
+      "answers": [
+        "has_degree('six vertices', 'v1', 4)",
+        "has_degree('six vertices', 'v1', 4)",
+        "has_degree('six vertices', 'v1', 4)",
+        "has_degree('six vertices', 'v1', 4)",
+        "has_degree('six vertices', 'v2', 4)",
+        "has_degree('six vertices', 'v2', 4)",
+        "has_degree('six vertices', 'v2', 4)",
+        "has_degree('six vertices', 'v3', 4)",
+        "has_degree('six vertices', 'v3', 4)",
+        "has_degree('six vertices', 'v4', 4)",
+        "has_degree('six vertices', 'v4', 4)",
+        "has_degree('six vertices', 'v2', 4)",
+        "has_degree('six vertices', 'v3', 4)",
+        "has_degree('six vertices', 'v5', 2)",
+        "has_degree('six vertices', 'v6', 4)",
+        "has_degree('six vertices', 'v3', 4)",
+        "has_degree('six vertices', 'v4', 4)",
+        "has_degree('six vertices', 'v6', 4)",
+        "has_degree('six vertices', 'v4', 4)",
+        "has_degree('six vertices', 'v6', 4)",
+        "has_degree('six vertices', 'v5', 2)",
+        "has_degree('six vertices', 'v6', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_graph('six vertices', F)",
+      "answers": [
+        "belongs_to_the_graph('six vertices', 'v1')",
+        "belongs_to_the_graph('six vertices', 'v1')",
+        "belongs_to_the_graph('six vertices', 'v1')",
+        "belongs_to_the_graph('six vertices', 'v1')",
+        "belongs_to_the_graph('six vertices', 'v2')",
+        "belongs_to_the_graph('six vertices', 'v2')",
+        "belongs_to_the_graph('six vertices', 'v2')",
+        "belongs_to_the_graph('six vertices', 'v3')",
+        "belongs_to_the_graph('six vertices', 'v3')",
+        "belongs_to_the_graph('six vertices', 'v4')",
+        "belongs_to_the_graph('six vertices', 'v4')",
+        "belongs_to_the_graph('six vertices', 'v2')",
+        "belongs_to_the_graph('six vertices', 'v3')",
+        "belongs_to_the_graph('six vertices', 'v5')",
+        "belongs_to_the_graph('six vertices', 'v6')",
+        "belongs_to_the_graph('six vertices', 'v3')",
+        "belongs_to_the_graph('six vertices', 'v4')",
+        "belongs_to_the_graph('six vertices', 'v6')",
+        "belongs_to_the_graph('six vertices', 'v4')",
+        "belongs_to_the_graph('six vertices', 'v6')",
+        "belongs_to_the_graph('six vertices', 'v5')",
+        "belongs_to_the_graph('six vertices', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('six vertices', G, H)",
+      "answers": [
+        "is_adjacent_to('six vertices', 'v1', 'v2')",
+        "is_adjacent_to('six vertices', 'v1', 'v3')",
+        "is_adjacent_to('six vertices', 'v1', 'v5')",
+        "is_adjacent_to('six vertices', 'v1', 'v6')",
+        "is_adjacent_to('six vertices', 'v2', 'v3')",
+        "is_adjacent_to('six vertices', 'v2', 'v4')",
+        "is_adjacent_to('six vertices', 'v2', 'v6')",
+        "is_adjacent_to('six vertices', 'v3', 'v4')",
+        "is_adjacent_to('six vertices', 'v3', 'v6')",
+        "is_adjacent_to('six vertices', 'v4', 'v5')",
+        "is_adjacent_to('six vertices', 'v4', 'v6')",
+        "is_adjacent_to('six vertices', 'v2', 'v1')",
+        "is_adjacent_to('six vertices', 'v3', 'v1')",
+        "is_adjacent_to('six vertices', 'v5', 'v1')",
+        "is_adjacent_to('six vertices', 'v6', 'v1')",
+        "is_adjacent_to('six vertices', 'v3', 'v2')",
+        "is_adjacent_to('six vertices', 'v4', 'v2')",
+        "is_adjacent_to('six vertices', 'v6', 'v2')",
+        "is_adjacent_to('six vertices', 'v4', 'v3')",
+        "is_adjacent_to('six vertices', 'v6', 'v3')",
+        "is_adjacent_to('six vertices', 'v5', 'v4')",
+        "is_adjacent_to('six vertices', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('six vertices', 'v1', I)",
+      "answers": [
+        "is_adjacent_to('six vertices', 'v1', 'v2')",
+        "is_adjacent_to('six vertices', 'v1', 'v3')",
+        "is_adjacent_to('six vertices', 'v1', 'v5')",
+        "is_adjacent_to('six vertices', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v5', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v5', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v5', 'v6'], K)",
+      "answers": [
+        "struct('le:count', ['v3', 'v5', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5', 'v6'], L)",
+      "answers": [
+        "struct('le:count', ['v5', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v6'], M)",
+      "answers": [
+        "struct('le:count', ['v6'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', [], N)",
+      "answers": [
+        "struct('le:count', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('six vertices', 'v2', I)",
+      "answers": [
+        "is_adjacent_to('six vertices', 'v2', 'v3')",
+        "is_adjacent_to('six vertices', 'v2', 'v4')",
+        "is_adjacent_to('six vertices', 'v2', 'v6')",
+        "is_adjacent_to('six vertices', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4', 'v6'], O)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v6'], P)",
+      "answers": [
+        "struct('le:count', ['v4', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('six vertices', 'v3', I)",
+      "answers": [
+        "is_adjacent_to('six vertices', 'v3', 'v4')",
+        "is_adjacent_to('six vertices', 'v3', 'v6')",
+        "is_adjacent_to('six vertices', 'v3', 'v1')",
+        "is_adjacent_to('six vertices', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v4', 'v6'], Q)",
+      "answers": [
+        "struct('le:count', ['v2', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('six vertices', 'v4', I)",
+      "answers": [
+        "is_adjacent_to('six vertices', 'v4', 'v5')",
+        "is_adjacent_to('six vertices', 'v4', 'v6')",
+        "is_adjacent_to('six vertices', 'v4', 'v2')",
+        "is_adjacent_to('six vertices', 'v4', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('six vertices', 'v5', I)",
+      "answers": [
+        "is_adjacent_to('six vertices', 'v5', 'v1')",
+        "is_adjacent_to('six vertices', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4'], R)",
+      "answers": [
+        "struct('le:count', ['v4'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('six vertices', 'v6', I)",
+      "answers": [
+        "is_adjacent_to('six vertices', 'v6', 'v1')",
+        "is_adjacent_to('six vertices', 'v6', 'v2')",
+        "is_adjacent_to('six vertices', 'v6', 'v3')",
+        "is_adjacent_to('six vertices', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v3', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v3', 'v4'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v4'], S)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v4'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4'], T)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_degree('open chain', D, E)",
+      "answers": [
+        "has_degree('open chain', 'v1', 1)",
+        "has_degree('open chain', 'v2', 2)",
+        "has_degree('open chain', 'v2', 2)",
+        "has_degree('open chain', 'v3', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_graph('open chain', U)",
+      "answers": [
+        "belongs_to_the_graph('open chain', 'v1')",
+        "belongs_to_the_graph('open chain', 'v2')",
+        "belongs_to_the_graph('open chain', 'v2')",
+        "belongs_to_the_graph('open chain', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('open chain', V, W)",
+      "answers": [
+        "is_adjacent_to('open chain', 'v1', 'v2')",
+        "is_adjacent_to('open chain', 'v2', 'v3')",
+        "is_adjacent_to('open chain', 'v2', 'v1')",
+        "is_adjacent_to('open chain', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('open chain', 'v1', X)",
+      "answers": [
+        "is_adjacent_to('open chain', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2'], Y)",
+      "answers": [
+        "struct('le:count', ['v2'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('open chain', 'v2', X)",
+      "answers": [
+        "is_adjacent_to('open chain', 'v2', 'v3')",
+        "is_adjacent_to('open chain', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3'], Y)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3'], Z)",
+      "answers": [
+        "struct('le:count', ['v3'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('open chain', 'v3', X)",
+      "answers": [
+        "is_adjacent_to('open chain', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_degree('two triangles', D, E)",
+      "answers": [
+        "has_degree('two triangles', 'v1', 2)",
+        "has_degree('two triangles', 'v2', 2)",
+        "has_degree('two triangles', 'v3', 2)",
+        "has_degree('two triangles', 'v4', 2)",
+        "has_degree('two triangles', 'v5', 2)",
+        "has_degree('two triangles', 'v6', 2)",
+        "has_degree('two triangles', 'v2', 2)",
+        "has_degree('two triangles', 'v3', 2)",
+        "has_degree('two triangles', 'v1', 2)",
+        "has_degree('two triangles', 'v5', 2)",
+        "has_degree('two triangles', 'v6', 2)",
+        "has_degree('two triangles', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_graph('two triangles', A1)",
+      "answers": [
+        "belongs_to_the_graph('two triangles', 'v1')",
+        "belongs_to_the_graph('two triangles', 'v2')",
+        "belongs_to_the_graph('two triangles', 'v3')",
+        "belongs_to_the_graph('two triangles', 'v4')",
+        "belongs_to_the_graph('two triangles', 'v5')",
+        "belongs_to_the_graph('two triangles', 'v6')",
+        "belongs_to_the_graph('two triangles', 'v2')",
+        "belongs_to_the_graph('two triangles', 'v3')",
+        "belongs_to_the_graph('two triangles', 'v1')",
+        "belongs_to_the_graph('two triangles', 'v5')",
+        "belongs_to_the_graph('two triangles', 'v6')",
+        "belongs_to_the_graph('two triangles', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('two triangles', B1, C1)",
+      "answers": [
+        "is_adjacent_to('two triangles', 'v1', 'v2')",
+        "is_adjacent_to('two triangles', 'v2', 'v3')",
+        "is_adjacent_to('two triangles', 'v3', 'v1')",
+        "is_adjacent_to('two triangles', 'v4', 'v5')",
+        "is_adjacent_to('two triangles', 'v5', 'v6')",
+        "is_adjacent_to('two triangles', 'v6', 'v4')",
+        "is_adjacent_to('two triangles', 'v2', 'v1')",
+        "is_adjacent_to('two triangles', 'v3', 'v2')",
+        "is_adjacent_to('two triangles', 'v1', 'v3')",
+        "is_adjacent_to('two triangles', 'v5', 'v4')",
+        "is_adjacent_to('two triangles', 'v6', 'v5')",
+        "is_adjacent_to('two triangles', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('two triangles', 'v1', D1)",
+      "answers": [
+        "is_adjacent_to('two triangles', 'v1', 'v2')",
+        "is_adjacent_to('two triangles', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3'], E1)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('two triangles', 'v2', D1)",
+      "answers": [
+        "is_adjacent_to('two triangles', 'v2', 'v3')",
+        "is_adjacent_to('two triangles', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('two triangles', 'v3', D1)",
+      "answers": [
+        "is_adjacent_to('two triangles', 'v3', 'v1')",
+        "is_adjacent_to('two triangles', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2'], E1)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('two triangles', 'v4', D1)",
+      "answers": [
+        "is_adjacent_to('two triangles', 'v4', 'v5')",
+        "is_adjacent_to('two triangles', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('two triangles', 'v5', D1)",
+      "answers": [
+        "is_adjacent_to('two triangles', 'v5', 'v6')",
+        "is_adjacent_to('two triangles', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_adjacent_to('two triangles', 'v6', D1)",
+      "answers": [
+        "is_adjacent_to('two triangles', 'v6', 'v4')",
+        "is_adjacent_to('two triangles', 'v6', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v5'], E1)",
+      "answers": [
+        "struct('le:count', ['v4', 'v5'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5'], F1)",
+      "answers": [
+        "struct('le:count', ['v5'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'circuits', G1, H1)",
+      "answers": [
+        "struct('le:answer', 'circuits', 'six vertices', 'circuit exists')",
+        "struct('le:answer', 'circuits', 'six vertices', 'circuit exists')",
+        "struct('le:answer', 'circuits', 'six vertices', 'circuit exists')",
+        "struct('le:answer', 'circuits', 'six vertices', 'circuit exists')",
+        "struct('le:answer', 'circuits', 'open chain', 'odd degree')",
+        "struct('le:answer', 'circuits', 'open chain', 'odd degree')",
+        "struct('le:answer', 'circuits', 'two triangles', 'disconnected')",
+        "struct('le:answer', 'circuits', 'two triangles', 'disconnected')",
+        "struct('le:answer', 'circuits', 'two triangles', 'disconnected')",
+        "struct('le:answer', 'circuits', 'two triangles', 'disconnected')",
+        "struct('le:answer', 'circuits', 'two triangles', 'disconnected')",
+        "struct('le:answer', 'circuits', 'two triangles', 'disconnected')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_graph_has_verdict('six vertices', I1)",
+      "answers": [
+        "the_graph_has_verdict('six vertices', 'circuit exists')",
+        "the_graph_has_verdict('six vertices', 'circuit exists')",
+        "the_graph_has_verdict('six vertices', 'circuit exists')",
+        "the_graph_has_verdict('six vertices', 'circuit exists')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('six vertices', 'v1')",
+      "answers": [
+        "is_reachable('six vertices', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('six vertices', 'v2')",
+      "answers": [
+        "is_reachable('six vertices', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('six vertices', 'v3')",
+      "answers": [
+        "is_reachable('six vertices', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('six vertices', 'v4')",
+      "answers": [
+        "is_reachable('six vertices', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('six vertices', 'v5')",
+      "answers": [
+        "is_reachable('six vertices', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('six vertices', 'v6')",
+      "answers": [
+        "is_reachable('six vertices', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_graph('six vertices', 'v1')",
+      "answers": [
+        "belongs_to_the_graph('six vertices', 'v1')",
+        "belongs_to_the_graph('six vertices', 'v1')",
+        "belongs_to_the_graph('six vertices', 'v1')",
+        "belongs_to_the_graph('six vertices', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('the_graph_has_verdict#1', 'six vertices', 'disconnected')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('the_graph_has_verdict#1', 'six vertices', 'odd degree')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_graph_has_verdict('open chain', I1)",
+      "answers": [
+        "the_graph_has_verdict('open chain', 'odd degree')",
+        "the_graph_has_verdict('open chain', 'odd degree')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('open chain', 'v1')",
+      "answers": [
+        "is_reachable('open chain', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('open chain', 'v2')",
+      "answers": [
+        "is_reachable('open chain', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('open chain', 'v3')",
+      "answers": [
+        "is_reachable('open chain', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_graph('open chain', 'v1')",
+      "answers": [
+        "belongs_to_the_graph('open chain', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('the_graph_has_verdict#1', 'open chain', 'disconnected')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('the_graph_has_verdict#1', 'open chain', 'odd degree')",
+      "answers": [
+        "struct('the_graph_has_verdict#1', 'open chain', 'odd degree')",
+        "struct('the_graph_has_verdict#1', 'open chain', 'odd degree')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_graph_has_verdict('two triangles', I1)",
+      "answers": [
+        "the_graph_has_verdict('two triangles', 'disconnected')",
+        "the_graph_has_verdict('two triangles', 'disconnected')",
+        "the_graph_has_verdict('two triangles', 'disconnected')",
+        "the_graph_has_verdict('two triangles', 'disconnected')",
+        "the_graph_has_verdict('two triangles', 'disconnected')",
+        "the_graph_has_verdict('two triangles', 'disconnected')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('two triangles', 'v1')",
+      "answers": [
+        "is_reachable('two triangles', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('two triangles', 'v2')",
+      "answers": [
+        "is_reachable('two triangles', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('two triangles', 'v3')",
+      "answers": [
+        "is_reachable('two triangles', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('two triangles', 'v4')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('two triangles', 'v5')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable('two triangles', 'v6')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_graph('two triangles', 'v1')",
+      "answers": [
+        "belongs_to_the_graph('two triangles', 'v1')",
+        "belongs_to_the_graph('two triangles', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('the_graph_has_verdict#1', 'two triangles', 'disconnected')",
+      "answers": [
+        "struct('the_graph_has_verdict#1', 'two triangles', 'disconnected')",
+        "struct('the_graph_has_verdict#1', 'two triangles', 'disconnected')",
+        "struct('the_graph_has_verdict#1', 'two triangles', 'disconnected')",
+        "struct('the_graph_has_verdict#1', 'two triangles', 'disconnected')",
+        "struct('the_graph_has_verdict#1', 'two triangles', 'disconnected')",
+        "struct('the_graph_has_verdict#1', 'two triangles', 'disconnected')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_reachable(J1, K1)",
+      "answers": [
+        "is_reachable('six vertices', 'v1')",
+        "is_reachable('open chain', 'v1')",
+        "is_reachable('two triangles', 'v1')",
+        "is_reachable('six vertices', 'v2')",
+        "is_reachable('six vertices', 'v3')",
+        "is_reachable('six vertices', 'v5')",
+        "is_reachable('six vertices', 'v6')",
+        "is_reachable('open chain', 'v2')",
+        "is_reachable('two triangles', 'v2')",
+        "is_reachable('two triangles', 'v3')",
+        "is_reachable('six vertices', 'v4')",
+        "is_reachable('open chain', 'v3')"
+      ]
+    }
+  ]
+}

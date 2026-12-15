@@ -1,0 +1,971 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#listing'), literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#listing'), literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/people#p3'), iri('http://example.org/people#script'), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/people#p3'), iri('http://example.org/people#length'), 11)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#given'), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#family'), literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#given'), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#family'), literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/people#p3'), iri('http://example.org/people#name'), literal('Ἀριστοτέλης', lang('grc')))"
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#listing'), literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/people#p1')"
+        },
+        {
+          "variable": "G",
+          "value": "literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "F",
+          "value": "literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "I",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Listing",
+          "value": "literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#given'), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#family'), literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_substr(literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), 1, 1, literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_ucase(literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_concat([literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))], literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#given'), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#family'), literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/people#p1')"
+        },
+        {
+          "variable": "G",
+          "value": "literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "F",
+          "value": "literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "I",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Listing",
+          "value": "literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#given'), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#family'), literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_substr(literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), 1, 1, literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_ucase(literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_concat([literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))], literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#listing'), literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/people#p2')"
+        },
+        {
+          "variable": "G",
+          "value": "literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "F",
+          "value": "literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "I",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Listing",
+          "value": "literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#given'), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#family'), literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_substr(literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), 1, 1, literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_ucase(literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_concat([literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))], literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#given'), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#family'), literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/people#p2')"
+        },
+        {
+          "variable": "G",
+          "value": "literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "F",
+          "value": "literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "I",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Listing",
+          "value": "literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#given'), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#family'), literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_substr(literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), 1, 1, literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_ucase(literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_concat([literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))], literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/people#p3'), iri('http://example.org/people#script'), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/people#p3')"
+        },
+        {
+          "variable": "Name",
+          "value": "literal('Ἀριστοτέλης', lang('grc'))"
+        },
+        {
+          "variable": "R",
+          "value": "literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Lang",
+          "value": "literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "11"
+        },
+        {
+          "variable": "N",
+          "value": "11"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#name'), literal('Ἀριστοτέλης', lang('grc')))",
+        "srl_lang(literal('Ἀριστοτέλης', lang('grc')), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_strlen(literal('Ἀριστοτέλης', lang('grc')), 11)",
+        "unify(11, 11)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#name'), literal('Ἀριστοτέλης', lang('grc')))",
+      "by": "clause(9)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/people#p3'), iri('http://example.org/people#length'), 11)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/people#p3')"
+        },
+        {
+          "variable": "Name",
+          "value": "literal('Ἀριστοτέλης', lang('grc'))"
+        },
+        {
+          "variable": "R",
+          "value": "literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Lang",
+          "value": "literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "11"
+        },
+        {
+          "variable": "N",
+          "value": "11"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#name'), literal('Ἀριστοτέλης', lang('grc')))",
+        "srl_lang(literal('Ἀριστοτέλης', lang('grc')), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_strlen(literal('Ἀριστοτέλης', lang('grc')), 11)",
+        "unify(11, 11)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#listing'), literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/people#p1')"
+        },
+        {
+          "variable": "G",
+          "value": "literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "F",
+          "value": "literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "I",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Listing",
+          "value": "literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#given'), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#family'), literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_substr(literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), 1, 1, literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_ucase(literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_concat([literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))], literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/people#p1')"
+        },
+        {
+          "variable": "G",
+          "value": "literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "F",
+          "value": "literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "I",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Listing",
+          "value": "literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#given'), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#family'), literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_substr(literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), 1, 1, literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_ucase(literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_concat([literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))], literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#listing'), literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/people#p2')"
+        },
+        {
+          "variable": "G",
+          "value": "literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "F",
+          "value": "literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "I",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Listing",
+          "value": "literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#given'), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#family'), literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_substr(literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), 1, 1, literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_ucase(literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_concat([literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))], literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/people#p2')"
+        },
+        {
+          "variable": "G",
+          "value": "literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "F",
+          "value": "literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "I",
+          "value": "literal('A', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Listing",
+          "value": "literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#given'), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#family'), literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_substr(literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), 1, 1, literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_ucase(literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_concat([literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))], literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#script'), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/people#p3')"
+        },
+        {
+          "variable": "Name",
+          "value": "literal('Ἀριστοτέλης', lang('grc'))"
+        },
+        {
+          "variable": "R",
+          "value": "literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Lang",
+          "value": "literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "11"
+        },
+        {
+          "variable": "N",
+          "value": "11"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#name'), literal('Ἀριστοτέλης', lang('grc')))",
+        "srl_lang(literal('Ἀριστοτέλης', lang('grc')), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_strlen(literal('Ἀριστοτέλης', lang('grc')), 11)",
+        "unify(11, 11)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#length'), 11)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/people#p3')"
+        },
+        {
+          "variable": "Name",
+          "value": "literal('Ἀριστοτέλης', lang('grc'))"
+        },
+        {
+          "variable": "R",
+          "value": "literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Lang",
+          "value": "literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "11"
+        },
+        {
+          "variable": "N",
+          "value": "11"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#name'), literal('Ἀριστοτέλης', lang('grc')))",
+        "srl_lang(literal('Ἀριστοτέλης', lang('grc')), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "srl_strlen(literal('Ἀριστοτέλης', lang('grc')), 11)",
+        "unify(11, 11)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inf(A, B, C)",
+      "facts": [
+        "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#listing'), literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#listing'), literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p3'), iri('http://example.org/people#script'), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p3'), iri('http://example.org/people#length'), 11)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#listing'), literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#listing'), literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#script'), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#length'), 11)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inf(A, B, C)",
+      "answers": [
+        "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#listing'), literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#listing'), literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p3'), iri('http://example.org/people#script'), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p3'), iri('http://example.org/people#length'), 11)",
+        "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#given'), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#family'), literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#given'), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#family'), literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/people#p3'), iri('http://example.org/people#name'), literal('Ἀριστοτέλης', lang('grc')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://example.org/people#given'), E)",
+      "answers": [
+        "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#given'), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#given'), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#family'), F)",
+      "answers": [
+        "rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#family'), literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_substr(literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), 1, 1, G)",
+      "answers": [
+        "srl_substr(literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), 1, 1, literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_string(literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), H, I)",
+      "answers": [
+        "srl_string(literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), 'Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(1, _9, K)",
+      "answers": [
+        "srl_num(1, 'integer', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_unary('round', 1, L)",
+      "answers": [
+        "srl_unary('round', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(1)",
+      "answers": [
+        "srl_float_operand(1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_slice(['A', 'd', 'a'], 1, 1, 2, M)",
+      "answers": [
+        "srl_slice(['A', 'd', 'a'], 1, 1, 2, ['A'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_slice(['d', 'a'], 2, 1, 2, N)",
+      "answers": [
+        "srl_slice(['d', 'a'], 2, 1, 2, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_slice(['a'], 3, 1, 2, O)",
+      "answers": [
+        "srl_slice(['a'], 3, 1, 2, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_slice([], 4, 1, 2, P)",
+      "answers": [
+        "srl_slice([], 4, 1, 2, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ucase(literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')), Q)",
+      "answers": [
+        "srl_ucase(literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_string(literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')), R, S)",
+      "answers": [
+        "srl_string(literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')), 'Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_concat([literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))], T)",
+      "answers": [
+        "srl_concat([literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))], literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_concat_([literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))], '', U, V)",
+      "answers": [
+        "srl_concat_([literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))], '', 'LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_string(literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')), W, X)",
+      "answers": [
+        "srl_string(literal('LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string')), 'LOVELACE', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_concat_([literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))], 'LOVELACE', Y, Z)",
+      "answers": [
+        "srl_concat_([literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))], 'LOVELACE', 'LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_string(literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), A1, B1)",
+      "answers": [
+        "srl_string(literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), ', ', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_concat_([literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))], 'LOVELACE, ', C1, D1)",
+      "answers": [
+        "srl_concat_([literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))], 'LOVELACE, ', 'LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_concat_([], 'LOVELACE, Ada', E1, F1)",
+      "answers": [
+        "srl_concat_([], 'LOVELACE, Ada', 'LOVELACE, Ada', 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_join_kind(datatype('http://www.w3.org/2001/XMLSchema#string'), 'none', G1)",
+      "answers": [
+        "srl_join_kind(datatype('http://www.w3.org/2001/XMLSchema#string'), 'none', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_join_kind(datatype('http://www.w3.org/2001/XMLSchema#string'), datatype('http://www.w3.org/2001/XMLSchema#string'), H1)",
+      "answers": [
+        "srl_join_kind(datatype('http://www.w3.org/2001/XMLSchema#string'), datatype('http://www.w3.org/2001/XMLSchema#string'), datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_concat_kind(datatype('http://www.w3.org/2001/XMLSchema#string'), I1)",
+      "answers": [
+        "srl_concat_kind(datatype('http://www.w3.org/2001/XMLSchema#string'), datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#family'), F)",
+      "answers": [
+        "rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#family'), literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_substr(literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), 1, 1, G)",
+      "answers": [
+        "srl_substr(literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), 1, 1, literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_string(literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), J1, K1)",
+      "answers": [
+        "srl_string(literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), 'Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_slice(['A', 'l', 'a', 'n'], 1, 1, 2, L1)",
+      "answers": [
+        "srl_slice(['A', 'l', 'a', 'n'], 1, 1, 2, ['A'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_slice(['l', 'a', 'n'], 2, 1, 2, M1)",
+      "answers": [
+        "srl_slice(['l', 'a', 'n'], 2, 1, 2, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_slice(['a', 'n'], 3, 1, 2, N1)",
+      "answers": [
+        "srl_slice(['a', 'n'], 3, 1, 2, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_slice(['n'], 4, 1, 2, O1)",
+      "answers": [
+        "srl_slice(['n'], 4, 1, 2, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_slice([], 5, 1, 2, P1)",
+      "answers": [
+        "srl_slice([], 5, 1, 2, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ucase(literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')), Q)",
+      "answers": [
+        "srl_ucase(literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_string(literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')), Q1, R1)",
+      "answers": [
+        "srl_string(literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')), 'Turing', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_concat([literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))], T)",
+      "answers": [
+        "srl_concat([literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))], literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_concat_([literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))], '', S1, T1)",
+      "answers": [
+        "srl_concat_([literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')), literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))], '', 'TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_string(literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')), U1, V1)",
+      "answers": [
+        "srl_string(literal('TURING', datatype('http://www.w3.org/2001/XMLSchema#string')), 'TURING', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_concat_([literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))], 'TURING', W1, X1)",
+      "answers": [
+        "srl_concat_([literal(', ', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))], 'TURING', 'TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_concat_([literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))], 'TURING, ', Y1, Z1)",
+      "answers": [
+        "srl_concat_([literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))], 'TURING, ', 'TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_concat_([], 'TURING, Alan', A2, B2)",
+      "answers": [
+        "srl_concat_([], 'TURING, Alan', 'TURING, Alan', 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(C2, iri('http://example.org/people#name'), D2)",
+      "answers": [
+        "rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#name'), literal('Ἀριστοτέλης', lang('grc')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_lang(literal('Ἀριστοτέλης', lang('grc')), E2)",
+      "answers": [
+        "srl_lang(literal('Ἀριστοτέλης', lang('grc')), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_lang_(literal('Ἀριστοτέλης', lang('grc')), F2)",
+      "answers": [
+        "srl_lang_(literal('Ἀριστοτέλης', lang('grc')), 'grc')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_strlen(literal('Ἀριστοτέλης', lang('grc')), G2)",
+      "answers": [
+        "srl_strlen(literal('Ἀριστοτέλης', lang('grc')), 11)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_string(literal('Ἀριστοτέλης', lang('grc')), H2, _60)",
+      "answers": [
+        "srl_string(literal('Ἀριστοτέλης', lang('grc')), 'Ἀριστοτέλης', lang('grc'))"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Gray code counter in Logical English
 
-[gray-code-counter-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-en-le)
+[gray-code-counter-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-pl-le)
 
@@ -53,7 +53,7 @@ transition and verifies which run satisfies the one-bit condition.
 
 ```sh
 node bin/eyemind.js examples/gray-code-counter-en.le
-node bin/eyemind.js --check-proof examples/proof/gray-code-counter-en-le.js examples/gray-code-counter-en.le
+node bin/eyemind.js --check-proof examples/proof/gray-code-counter-en-le.jsonld examples/gray-code-counter-en.le
 ```
 
 Change the first signal of the full cycle to zero. Its first recorded state

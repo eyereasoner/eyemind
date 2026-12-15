@@ -1,0 +1,1906 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#generation'), 0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#generation'), 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#generation'), 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#generation'), 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#generation'), 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Frank'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Grace'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Frank'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Grace'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Dave'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Eve'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Dave'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Eve'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Judy'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Judy'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Heidi'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Ivan'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Carol'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Dave'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Eve'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Frank'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Grace'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Heidi'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Ivan'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Judy'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#generation'), 0)",
+      "by": "clause(31)",
+      "bindings": [],
+      "uses": [
+        "'true'"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#generation'), 1)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/family-cousins#Bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#generation'), 1)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/family-cousins#Carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Carol'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Carol'))",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Bob')"
+        },
+        {
+          "variable": "Grandchild",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))",
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Dave'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Dave'))",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Bob')"
+        },
+        {
+          "variable": "Grandchild",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))",
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Eve'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Eve'))",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Carol')"
+        },
+        {
+          "variable": "Grandchild",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Carol'))",
+        "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Frank'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Frank'))",
+      "by": "clause(9)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Carol')"
+        },
+        {
+          "variable": "Grandchild",
+          "value": "iri('http://example.org/family-cousins#Grace')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Carol'))",
+        "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Grace'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Grace'))",
+      "by": "clause(11)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#generation'), 3)",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Bob')"
+        },
+        {
+          "variable": "V__path1",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        },
+        {
+          "variable": "GreatGrandchild",
+          "value": "iri('http://example.org/family-cousins#Heidi')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))",
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Dave'))",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Heidi'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Heidi'))",
+      "by": "clause(13)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#generation'), 3)",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Bob')"
+        },
+        {
+          "variable": "V__path1",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        },
+        {
+          "variable": "GreatGrandchild",
+          "value": "iri('http://example.org/family-cousins#Ivan')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))",
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Eve'))",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Ivan'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Ivan'))",
+      "by": "clause(15)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Carol')"
+        },
+        {
+          "variable": "V__path1",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        },
+        {
+          "variable": "GreatGrandchild",
+          "value": "iri('http://example.org/family-cousins#Judy')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Carol'))",
+        "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Frank'))",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Judy'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Judy'))",
+      "by": "clause(17)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Parent",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        },
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/family-cousins#Heidi')"
+        },
+        {
+          "variable": "Branch",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Heidi'))",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+      "by": "clause(19)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Parent",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        },
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/family-cousins#Ivan')"
+        },
+        {
+          "variable": "Branch",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Ivan'))",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+      "by": "clause(21)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Parent",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        },
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/family-cousins#Judy')"
+        },
+        {
+          "variable": "Branch",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Judy'))",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+      "by": "clause(23)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Frank'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#b')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Bob')"
+        },
+        {
+          "variable": "Grandchild",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))",
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Dave'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Carol')"
+        },
+        {
+          "variable": "Grandchild",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Carol'))",
+        "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Frank'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))",
+      "by": "clause(27)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Grace'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Grace')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#b')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Carol')"
+        },
+        {
+          "variable": "Grandchild",
+          "value": "iri('http://example.org/family-cousins#Grace')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Carol'))",
+        "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Grace'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+      "by": "clause(25)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Frank'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#b')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Bob')"
+        },
+        {
+          "variable": "Grandchild",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))",
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Eve'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Grace'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Grace')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#b')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Dave'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#c')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))",
+      "by": "clause(29)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Eve'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#c')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Dave'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Grace')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#c')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Eve'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Grace')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#c')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Judy'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Heidi')"
+        },
+        {
+          "variable": "Generation",
+          "value": "3"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Judy')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#b')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#generation'), 3)",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Bob')"
+        },
+        {
+          "variable": "V__path1",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        },
+        {
+          "variable": "GreatGrandchild",
+          "value": "iri('http://example.org/family-cousins#Heidi')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))",
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Dave'))",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Heidi'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Carol')"
+        },
+        {
+          "variable": "V__path1",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        },
+        {
+          "variable": "GreatGrandchild",
+          "value": "iri('http://example.org/family-cousins#Judy')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Carol'))",
+        "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Frank'))",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Judy'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Parent",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        },
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/family-cousins#Heidi')"
+        },
+        {
+          "variable": "Branch",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Heidi'))",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Parent",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        },
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/family-cousins#Judy')"
+        },
+        {
+          "variable": "Branch",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Judy'))",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Judy'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Ivan')"
+        },
+        {
+          "variable": "Generation",
+          "value": "3"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Judy')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#b')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#generation'), 3)",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/family-cousins#Bob')"
+        },
+        {
+          "variable": "V__path1",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        },
+        {
+          "variable": "GreatGrandchild",
+          "value": "iri('http://example.org/family-cousins#Ivan')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))",
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Eve'))",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Ivan'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Parent",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        },
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/family-cousins#Ivan')"
+        },
+        {
+          "variable": "Branch",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Ivan'))",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Heidi'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Judy')"
+        },
+        {
+          "variable": "Generation",
+          "value": "3"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Heidi')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#c')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Ivan'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Judy')"
+        },
+        {
+          "variable": "Generation",
+          "value": "3"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Ivan')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#c')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#generation'), 0)",
+      "by": "clause(31)",
+      "bindings": [],
+      "uses": [
+        "'true'"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#generation'), 1)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/family-cousins#Bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#generation'), 1)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/family-cousins#Carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Carol'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Frank'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#b')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Grace'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Grace')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#b')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Frank'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#b')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Grace'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Grace')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#b')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Dave'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#c')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Eve'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Frank')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#c')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Dave'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Grace')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Dave')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#c')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Eve'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Grace')"
+        },
+        {
+          "variable": "Generation",
+          "value": "2"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Eve')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#c')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Judy'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Heidi')"
+        },
+        {
+          "variable": "Generation",
+          "value": "3"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Judy')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#b')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Judy'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Ivan')"
+        },
+        {
+          "variable": "Generation",
+          "value": "3"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Judy')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#b')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#c')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Heidi'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Judy')"
+        },
+        {
+          "variable": "Generation",
+          "value": "3"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Heidi')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#c')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Ivan'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/family-cousins#Judy')"
+        },
+        {
+          "variable": "Generation",
+          "value": "3"
+        },
+        {
+          "variable": "Y",
+          "value": "iri('http://example.org/family-cousins#Ivan')"
+        },
+        {
+          "variable": "BranchX",
+          "value": "iri('http://example.org/family-cousins#c')"
+        },
+        {
+          "variable": "BranchY",
+          "value": "iri('http://example.org/family-cousins#b')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inf(A, B, C)",
+      "facts": [
+        "inf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#generation'), 0)",
+        "inf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#generation'), 1)",
+        "inf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#generation'), 1)",
+        "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+        "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+        "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+        "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+        "inf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#generation'), 3)",
+        "inf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#generation'), 3)",
+        "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)",
+        "inf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "inf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Frank'))",
+        "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Grace'))",
+        "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Frank'))",
+        "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Grace'))",
+        "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Dave'))",
+        "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Eve'))",
+        "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Dave'))",
+        "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Eve'))",
+        "inf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Judy'))",
+        "inf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Judy'))",
+        "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Heidi'))",
+        "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Ivan'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#generation'), 0)",
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#generation'), 1)",
+        "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#generation'), 1)",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Frank'))",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Grace'))",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Frank'))",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Grace'))",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Dave'))",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Eve'))",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Dave'))",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Eve'))",
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Judy'))",
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Judy'))",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Heidi'))",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Ivan'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inf(A, B, C)",
+      "answers": [
+        "inf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#generation'), 0)",
+        "inf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#generation'), 1)",
+        "inf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#generation'), 1)",
+        "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+        "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+        "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+        "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+        "inf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#generation'), 3)",
+        "inf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#generation'), 3)",
+        "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)",
+        "inf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "inf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Frank'))",
+        "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Grace'))",
+        "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Frank'))",
+        "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Grace'))",
+        "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Dave'))",
+        "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Eve'))",
+        "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Dave'))",
+        "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Eve'))",
+        "inf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Judy'))",
+        "inf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Judy'))",
+        "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Heidi'))",
+        "inf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#cousin'), iri('http://example.org/family-cousins#Ivan'))",
+        "inf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))",
+        "inf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Carol'))",
+        "inf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Dave'))",
+        "inf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Eve'))",
+        "inf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Frank'))",
+        "inf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Grace'))",
+        "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Heidi'))",
+        "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Ivan'))",
+        "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Judy'))",
+        "inf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "inf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))",
+        "inf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "inf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))",
+        "inf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))",
+        "inf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), D)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))",
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Carol'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), E)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Dave'))",
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Eve'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), E)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Frank'))",
+        "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Grace'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#parentOf'), F)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Heidi'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#parentOf'), F)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Ivan'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#parentOf'), F)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Judy'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#parentOf'), F)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(G, iri('http://example.org/family-cousins#parentOf'), H)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Bob'))",
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Carol'))",
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Dave'))",
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Eve'))",
+        "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Frank'))",
+        "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Grace'))",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Heidi'))",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Ivan'))",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#parentOf'), iri('http://example.org/family-cousins#Judy'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#branch'), I)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#branch'), I)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#branch'), I)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), I)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), I)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), I)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(J, iri('http://example.org/family-cousins#generation'), K)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#generation'), 0)",
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#generation'), 1)",
+        "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#generation'), 1)",
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(L, iri('http://example.org/family-cousins#generation'), 0)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Adam'), iri('http://example.org/family-cousins#generation'), 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(L, iri('http://example.org/family-cousins#generation'), 1)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Bob'), iri('http://example.org/family-cousins#generation'), 1)",
+        "rdf(iri('http://example.org/family-cousins#Carol'), iri('http://example.org/family-cousins#generation'), 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(L, iri('http://example.org/family-cousins#generation'), 2)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Dave'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Eve'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Frank'), iri('http://example.org/family-cousins#generation'), 2)",
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#generation'), 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#b'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#branch'), M)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Grace'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#c'), iri('http://example.org/family-cousins#differentFrom'), iri('http://example.org/family-cousins#c'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(L, iri('http://example.org/family-cousins#generation'), 3)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#generation'), 3)",
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#generation'), 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#branch'), N)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Heidi'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#branch'), M)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Ivan'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#b'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), M)",
+      "answers": [
+        "rdf(iri('http://example.org/family-cousins#Judy'), iri('http://example.org/family-cousins#branch'), iri('http://example.org/family-cousins#c'))"
+      ]
+    }
+  ]
+}

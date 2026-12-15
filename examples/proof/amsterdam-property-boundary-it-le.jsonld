@@ -1,0 +1,149 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mancanti', 'alberi', 'albero-centro', 'liceità', 'consenso-vicino')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mancanti', 'alberi', 'albero-centro', 'diritto-di-opposizione', 'più-alto-del-muro-divisorio')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mancanti', 'alberi', 'albero-centro', 'risarcimento', 'data-diffida')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mancanti', 'alberi', 'albero-esterno', 'liceità', 'consenso-vicino')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mancanti', 'alberi', 'albero-esterno', 'diritto-di-opposizione', 'più-alto-del-muro-divisorio')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mancanti', 'alberi', 'albero-esterno', 'risarcimento', 'data-diffida')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centimetri', 'alberi', 'albero-centro', 100, 'fictieve APV 2.75')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centimetri', 'alberi', 'albero-esterno', 200, 'BW 5:42 lid 2')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'metri', 'alberi', 'albero-centro', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'metri', 'alberi', 'albero-esterno', 2)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'centimetri', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'centimetri', 'alberi', 'albero-centro', 100, 'fictieve APV 2.75')",
+        "struct('le:answer', 'centimetri', 'alberi', 'albero-esterno', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "riceve_una_distanza_minima_di_centimetri_in_base_a('alberi', E, F, G)",
+      "answers": [
+        "riceve_una_distanza_minima_di_centimetri_in_base_a('alberi', 'albero-centro', 100, 'fictieve APV 2.75')",
+        "riceve_una_distanza_minima_di_centimetri_in_base_a('alberi', 'albero-esterno', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "riceve_localmente_una_distanza_di_centimetri_in_base_a('alberi', H, I, J)",
+      "answers": [
+        "riceve_localmente_una_distanza_di_centimetri_in_base_a('alberi', 'albero-centro', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "riceve_localmente_una_distanza_di_centimetri_in_base_a('alberi', 'albero-centro', _10, _11)",
+      "answers": [
+        "riceve_localmente_una_distanza_di_centimetri_in_base_a('alberi', 'albero-centro', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "riceve_localmente_una_distanza_di_centimetri_in_base_a('alberi', 'albero-esterno', _10, _11)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'metri', M, N, O)",
+      "answers": [
+        "struct('le:answer', 'metri', 'alberi', 'albero-centro', 1)",
+        "struct('le:answer', 'metri', 'alberi', 'albero-esterno', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "riceve_una_distanza_minima_in_metri_di('alberi', P, Q)",
+      "answers": [
+        "riceve_una_distanza_minima_in_metri_di('alberi', 'albero-centro', 1)",
+        "riceve_una_distanza_minima_in_metri_di('alberi', 'albero-esterno', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 100, 100, R)",
+      "answers": [
+        "struct('le:divide', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 100, 100, S)",
+      "answers": [
+        "struct('le:quotient', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 200, 100, R)",
+      "answers": [
+        "struct('le:divide', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 200, 100, T)",
+      "answers": [
+        "struct('le:quotient', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'mancanti', U, V, W, X)",
+      "answers": [
+        "struct('le:answer', 'mancanti', 'alberi', 'albero-centro', 'liceità', 'consenso-vicino')",
+        "struct('le:answer', 'mancanti', 'alberi', 'albero-centro', 'diritto-di-opposizione', 'più-alto-del-muro-divisorio')",
+        "struct('le:answer', 'mancanti', 'alberi', 'albero-centro', 'risarcimento', 'data-diffida')",
+        "struct('le:answer', 'mancanti', 'alberi', 'albero-esterno', 'liceità', 'consenso-vicino')",
+        "struct('le:answer', 'mancanti', 'alberi', 'albero-esterno', 'diritto-di-opposizione', 'più-alto-del-muro-divisorio')",
+        "struct('le:answer', 'mancanti', 'alberi', 'albero-esterno', 'risarcimento', 'data-diffida')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "manca_per_del_dato('alberi', Y, Z, A1)",
+      "answers": [
+        "manca_per_del_dato('alberi', 'albero-centro', 'liceità', 'consenso-vicino')",
+        "manca_per_del_dato('alberi', 'albero-centro', 'diritto-di-opposizione', 'più-alto-del-muro-divisorio')",
+        "manca_per_del_dato('alberi', 'albero-centro', 'risarcimento', 'data-diffida')",
+        "manca_per_del_dato('alberi', 'albero-esterno', 'liceità', 'consenso-vicino')",
+        "manca_per_del_dato('alberi', 'albero-esterno', 'diritto-di-opposizione', 'più-alto-del-muro-divisorio')",
+        "manca_per_del_dato('alberi', 'albero-esterno', 'risarcimento', 'data-diffida')"
+      ]
+    }
+  ]
+}

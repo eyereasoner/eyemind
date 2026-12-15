@@ -2,7 +2,7 @@
 
 *A small energy schedule with an explicit cost and physical limits.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/battery-dispatch.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/battery-dispatch.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/battery-dispatch.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/battery-dispatch.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=battery-dispatch)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/battery-dispatch.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/battery-dispatch.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/battery-dispatch.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/battery-dispatch.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=battery-dispatch)
 
 ---
 
@@ -171,7 +171,7 @@ reduces imports in the final, expensive slot.
 ## The proof, line by line
 
 `eyemind --proof` writes down how it reached the answer. The
-[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/battery-dispatch.js)
+[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/battery-dispatch.jsonld)
 has 13 steps, 2 listings and 78 call tables. Below are its claim, the two
 steps behind the chosen schedule, and the parts of the certificate that
 matter most:

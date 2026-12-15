@@ -2,7 +2,7 @@
 
 *ASK checks whether an accepted review names a recorded temperature using an RDF triple term.*
 
-[reviewed-measurement-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/reviewed-measurement-rq.rq) · [data/reviewed-measurement-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/reviewed-measurement-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reviewed-measurement-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reviewed-measurement-rq.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reviewed-measurement-rq.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=reviewed-measurement-rq)
+[reviewed-measurement-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/reviewed-measurement-rq.rq) · [data/reviewed-measurement-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/reviewed-measurement-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reviewed-measurement-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reviewed-measurement-rq.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reviewed-measurement-rq.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=reviewed-measurement-rq)
 
 ---
 
@@ -68,7 +68,7 @@ Run these commands from the repository root.
 ```sh
 node bin/eyemind.js examples/reviewed-measurement-rq.rq examples/data/reviewed-measurement-rq.ttl
 node bin/eyemind.js --proof examples/reviewed-measurement-rq.rq examples/data/reviewed-measurement-rq.ttl
-node bin/eyemind.js --check-proof examples/proof/reviewed-measurement-rq.js examples/reviewed-measurement-rq.rq examples/data/reviewed-measurement-rq.ttl
+node bin/eyemind.js --check-proof examples/proof/reviewed-measurement-rq.jsonld examples/reviewed-measurement-rq.rq examples/data/reviewed-measurement-rq.ttl
 ```
 
 Remove the accepted review of 18 °C in the playground to see the answer

@@ -1,0 +1,21 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 9,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'rapporten', 'publicatieoverzicht', 'pilotrapport', 'afkoeling', 'dakpilot', date(2026, 2, 10))",
+    "struct('le:answer', 'rapporten', 'publicatieoverzicht', 'pilotrapport', 'afkoeling', 'dakpilot', date(2026, 3, 10))",
+    "struct('le:answer', 'rapporten', 'publicatieoverzicht', 'replicatierapport', 'onduidelijk-effect', 'dakreplicatie', date(2026, 3, 10))",
+    "struct('le:answer', 'rapporten', 'publicatieoverzicht', 'pilotrapport', 'afkoeling', 'dakpilot', date(2026, 4, 10))",
+    "struct('le:answer', 'rapporten', 'publicatieoverzicht', 'correctierapport', 'afkoeling', 'dakreplicatie', date(2026, 4, 10))",
+    "struct('le:answer', 'beoordelingen', 'publicatieoverzicht', date(2026, 1, 31), 'geen-bevindingen')",
+    "struct('le:answer', 'beoordelingen', 'publicatieoverzicht', date(2026, 2, 10), 'voorlopige-steun')",
+    "struct('le:answer', 'beoordelingen', 'publicatieoverzicht', date(2026, 3, 10), 'gemengde-bevindingen')",
+    "struct('le:answer', 'beoordelingen', 'publicatieoverzicht', date(2026, 4, 10), 'gerepliceerde-steun')"
+  ],
+  "halted": false,
+  "failures": []
+}

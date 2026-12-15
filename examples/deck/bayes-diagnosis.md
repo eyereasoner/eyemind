@@ -2,7 +2,7 @@
 
 *A printer shows two symptoms. Which fault is most likely, and by how much?*
 
-[bayes-diagnosis.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/bayes-diagnosis.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/bayes-diagnosis.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/bayes-diagnosis.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/bayes-diagnosis.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=bayes-diagnosis)
+[bayes-diagnosis.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/bayes-diagnosis.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/bayes-diagnosis.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/bayes-diagnosis.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/bayes-diagnosis.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=bayes-diagnosis)
 
 ---
 

@@ -1,0 +1,88 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/welcome'), iri('https://example.org/displayLabel'), literal('مرحبا', lang('ar', 'rtl')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/welcome'), iri('https://example.org/displayLabel'), literal('Welcome', lang('en', 'ltr')))"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/welcome'), iri('https://example.org/displayLabel'), literal('مرحبا', lang('ar', 'rtl')))",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/welcome')"
+        },
+        {
+          "variable": "Label",
+          "value": "literal('مرحبا', lang('ar', 'rtl'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/welcome'), iri('https://example.org/label'), literal('مرحبا', lang('ar', 'rtl')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/welcome'), iri('https://example.org/label'), literal('مرحبا', lang('ar', 'rtl')))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/welcome'), iri('https://example.org/displayLabel'), literal('Welcome', lang('en', 'ltr')))",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/welcome')"
+        },
+        {
+          "variable": "Label",
+          "value": "literal('Welcome', lang('en', 'ltr'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/welcome'), iri('https://example.org/label'), literal('Welcome', lang('en', 'ltr')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/welcome'), iri('https://example.org/label'), literal('Welcome', lang('en', 'ltr')))",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('https://example.org/welcome'), iri('https://example.org/displayLabel'), literal('مرحبا', lang('ar', 'rtl')))",
+        "rdf(iri('https://example.org/welcome'), iri('https://example.org/displayLabel'), literal('Welcome', lang('en', 'ltr')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('https://example.org/displayLabel'), B)",
+      "answers": [
+        "rdf(iri('https://example.org/welcome'), iri('https://example.org/displayLabel'), literal('مرحبا', lang('ar', 'rtl')))",
+        "rdf(iri('https://example.org/welcome'), iri('https://example.org/displayLabel'), literal('Welcome', lang('en', 'ltr')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(C, iri('https://example.org/label'), D)",
+      "answers": [
+        "rdf(iri('https://example.org/welcome'), iri('https://example.org/label'), literal('مرحبا', lang('ar', 'rtl')))",
+        "rdf(iri('https://example.org/welcome'), iri('https://example.org/label'), literal('Welcome', lang('en', 'ltr')))"
+      ]
+    }
+  ]
+}

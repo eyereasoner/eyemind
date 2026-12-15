@@ -2,7 +2,7 @@
 
 *A tabled list recursion totals link delays and checks them against a strict limit.*
 
-[network-sla-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/network-sla-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/network-sla-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/network-sla-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/network-sla-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=network-sla-pl)
+[network-sla-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/network-sla-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/network-sla-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/network-sla-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/network-sla-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=network-sla-pl)
 
 ## The question
 
@@ -61,5 +61,5 @@ agreed limit.
 ```sh
 node bin/eyemind.js examples/network-sla-pl.pl
 node bin/eyemind.js --proof examples/network-sla-pl.pl
-node bin/eyemind.js --check-proof examples/proof/network-sla-pl.js examples/network-sla-pl.pl
+node bin/eyemind.js --check-proof examples/proof/network-sla-pl.jsonld examples/network-sla-pl.pl
 ```

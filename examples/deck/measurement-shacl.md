@@ -1,6 +1,6 @@
 # Normalize, then validate
 
-[source](https://github.com/eyereasoner/eyemind/blob/main/examples/measurement-shacl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/measurement-shacl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/measurement-shacl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/measurement-shacl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=measurement-shacl)
+[source](https://github.com/eyereasoner/eyemind/blob/main/examples/measurement-shacl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/measurement-shacl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/measurement-shacl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/measurement-shacl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=measurement-shacl)
 
 ---
 
@@ -43,7 +43,7 @@ conflict reports are conclusions too; exit code 0 means evaluation completed.
 node bin/eyemind.js --qudt --shacl examples/measurement-shacl.ttl
 node bin/eyemind.js --qudt --shacl --program --to jrl examples/measurement-shacl.ttl > /tmp/measurement-shacl.jsonld
 node bin/eyemind.js --to turtle /tmp/measurement-shacl.jsonld
-node bin/eyemind.js --qudt --shacl --check-proof examples/proof/measurement-shacl.js examples/measurement-shacl.ttl
+node bin/eyemind.js --qudt --shacl --check-proof examples/proof/measurement-shacl.jsonld examples/measurement-shacl.ttl
 ```
 
 Change the car reading to 36 km/h: both readings pass. Remove `--qudt`: neither reading has a normalized value, so both fail the required count.

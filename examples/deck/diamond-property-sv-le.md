@@ -1,6 +1,6 @@
 # Diamantegenskapen
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-en-le)
 
@@ -36,5 +36,5 @@ Utlåtandet **checked** bekräftar att höljet reparerar en ensam kant och bevar
 
 ```sh
 node bin/eyemind.js examples/diamond-property-sv.le
-node bin/eyemind.js --check-proof examples/proof/diamond-property-sv-le.js examples/diamond-property-sv.le
+node bin/eyemind.js --check-proof examples/proof/diamond-property-sv-le.jsonld examples/diamond-property-sv.le
 ```

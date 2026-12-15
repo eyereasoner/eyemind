@@ -1,0 +1,1076 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'sex noder', 'v1', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'sex noder', 'v2', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'sex noder', 'v3', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'sex noder', 'v4', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'sex noder', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'sex noder', 'v6', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'öppen kedja', 'v1', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'öppen kedja', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'öppen kedja', 'v3', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'två trianglar', 'v1', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'två trianglar', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'två trianglar', 'v3', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'två trianglar', 'v4', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'två trianglar', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grader', 'två trianglar', 'v6', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kretsar', 'sex noder', 'krets finns')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kretsar', 'öppen kedja', 'udda grad')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kretsar', 'två trianglar', 'osammanhängande')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('kan_nås', 'sex noder', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sex noder'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "struct('är_startnoden', 'sex noder', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('kan_nås', 'öppen kedja', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'öppen kedja'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "struct('är_startnoden', 'öppen kedja', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('kan_nås', 'två trianglar', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'två trianglar'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "struct('är_startnoden', 'två trianglar', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('kan_nås', 'sex noder', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sex noder'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "struct('kan_nås', 'sex noder', 'v1')",
+        "struct('är_granne_med', 'sex noder', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('kan_nås', 'sex noder', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sex noder'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "struct('kan_nås', 'sex noder', 'v1')",
+        "struct('är_granne_med', 'sex noder', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('kan_nås', 'sex noder', 'v5')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sex noder'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v5'"
+        }
+      ],
+      "uses": [
+        "struct('kan_nås', 'sex noder', 'v1')",
+        "struct('är_granne_med', 'sex noder', 'v1', 'v5')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('kan_nås', 'sex noder', 'v6')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sex noder'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v6'"
+        }
+      ],
+      "uses": [
+        "struct('kan_nås', 'sex noder', 'v1')",
+        "struct('är_granne_med', 'sex noder', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('kan_nås', 'öppen kedja', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'öppen kedja'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "struct('kan_nås', 'öppen kedja', 'v1')",
+        "struct('är_granne_med', 'öppen kedja', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('kan_nås', 'två trianglar', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'två trianglar'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "struct('kan_nås', 'två trianglar', 'v1')",
+        "struct('är_granne_med', 'två trianglar', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('kan_nås', 'två trianglar', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'två trianglar'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "struct('kan_nås', 'två trianglar', 'v1')",
+        "struct('är_granne_med', 'två trianglar', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('kan_nås', 'sex noder', 'v4')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sex noder'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v4'"
+        }
+      ],
+      "uses": [
+        "struct('kan_nås', 'sex noder', 'v2')",
+        "struct('är_granne_med', 'sex noder', 'v2', 'v4')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('kan_nås', 'öppen kedja', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'öppen kedja'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "struct('kan_nås', 'öppen kedja', 'v2')",
+        "struct('är_granne_med', 'öppen kedja', 'v2', 'v3')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('kan_nås', A, B)",
+      "facts": [
+        "struct('kan_nås', 'sex noder', 'v1')",
+        "struct('kan_nås', 'öppen kedja', 'v1')",
+        "struct('kan_nås', 'två trianglar', 'v1')",
+        "struct('kan_nås', 'sex noder', 'v2')",
+        "struct('kan_nås', 'sex noder', 'v3')",
+        "struct('kan_nås', 'sex noder', 'v5')",
+        "struct('kan_nås', 'sex noder', 'v6')",
+        "struct('kan_nås', 'öppen kedja', 'v2')",
+        "struct('kan_nås', 'två trianglar', 'v2')",
+        "struct('kan_nås', 'två trianglar', 'v3')",
+        "struct('kan_nås', 'sex noder', 'v4')",
+        "struct('kan_nås', 'öppen kedja', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'grader', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'grader', 'sex noder', 'v1', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v1', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v1', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v1', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v2', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v2', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v2', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v3', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v3', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v4', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v4', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v2', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v3', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v5', 2)",
+        "struct('le:answer', 'grader', 'sex noder', 'v6', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v3', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v4', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v6', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v4', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v6', 4)",
+        "struct('le:answer', 'grader', 'sex noder', 'v5', 2)",
+        "struct('le:answer', 'grader', 'sex noder', 'v6', 4)",
+        "struct('le:answer', 'grader', 'öppen kedja', 'v1', 1)",
+        "struct('le:answer', 'grader', 'öppen kedja', 'v2', 2)",
+        "struct('le:answer', 'grader', 'öppen kedja', 'v2', 2)",
+        "struct('le:answer', 'grader', 'öppen kedja', 'v3', 1)",
+        "struct('le:answer', 'grader', 'två trianglar', 'v1', 2)",
+        "struct('le:answer', 'grader', 'två trianglar', 'v2', 2)",
+        "struct('le:answer', 'grader', 'två trianglar', 'v3', 2)",
+        "struct('le:answer', 'grader', 'två trianglar', 'v4', 2)",
+        "struct('le:answer', 'grader', 'två trianglar', 'v5', 2)",
+        "struct('le:answer', 'grader', 'två trianglar', 'v6', 2)",
+        "struct('le:answer', 'grader', 'två trianglar', 'v2', 2)",
+        "struct('le:answer', 'grader', 'två trianglar', 'v3', 2)",
+        "struct('le:answer', 'grader', 'två trianglar', 'v1', 2)",
+        "struct('le:answer', 'grader', 'två trianglar', 'v5', 2)",
+        "struct('le:answer', 'grader', 'två trianglar', 'v6', 2)",
+        "struct('le:answer', 'grader', 'två trianglar', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_grad('sex noder', D, E)",
+      "answers": [
+        "har_grad('sex noder', 'v1', 4)",
+        "har_grad('sex noder', 'v1', 4)",
+        "har_grad('sex noder', 'v1', 4)",
+        "har_grad('sex noder', 'v1', 4)",
+        "har_grad('sex noder', 'v2', 4)",
+        "har_grad('sex noder', 'v2', 4)",
+        "har_grad('sex noder', 'v2', 4)",
+        "har_grad('sex noder', 'v3', 4)",
+        "har_grad('sex noder', 'v3', 4)",
+        "har_grad('sex noder', 'v4', 4)",
+        "har_grad('sex noder', 'v4', 4)",
+        "har_grad('sex noder', 'v2', 4)",
+        "har_grad('sex noder', 'v3', 4)",
+        "har_grad('sex noder', 'v5', 2)",
+        "har_grad('sex noder', 'v6', 4)",
+        "har_grad('sex noder', 'v3', 4)",
+        "har_grad('sex noder', 'v4', 4)",
+        "har_grad('sex noder', 'v6', 4)",
+        "har_grad('sex noder', 'v4', 4)",
+        "har_grad('sex noder', 'v6', 4)",
+        "har_grad('sex noder', 'v5', 2)",
+        "har_grad('sex noder', 'v6', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_grafen', 'sex noder', F)",
+      "answers": [
+        "struct('tillhör_grafen', 'sex noder', 'v1')",
+        "struct('tillhör_grafen', 'sex noder', 'v1')",
+        "struct('tillhör_grafen', 'sex noder', 'v1')",
+        "struct('tillhör_grafen', 'sex noder', 'v1')",
+        "struct('tillhör_grafen', 'sex noder', 'v2')",
+        "struct('tillhör_grafen', 'sex noder', 'v2')",
+        "struct('tillhör_grafen', 'sex noder', 'v2')",
+        "struct('tillhör_grafen', 'sex noder', 'v3')",
+        "struct('tillhör_grafen', 'sex noder', 'v3')",
+        "struct('tillhör_grafen', 'sex noder', 'v4')",
+        "struct('tillhör_grafen', 'sex noder', 'v4')",
+        "struct('tillhör_grafen', 'sex noder', 'v2')",
+        "struct('tillhör_grafen', 'sex noder', 'v3')",
+        "struct('tillhör_grafen', 'sex noder', 'v5')",
+        "struct('tillhör_grafen', 'sex noder', 'v6')",
+        "struct('tillhör_grafen', 'sex noder', 'v3')",
+        "struct('tillhör_grafen', 'sex noder', 'v4')",
+        "struct('tillhör_grafen', 'sex noder', 'v6')",
+        "struct('tillhör_grafen', 'sex noder', 'v4')",
+        "struct('tillhör_grafen', 'sex noder', 'v6')",
+        "struct('tillhör_grafen', 'sex noder', 'v5')",
+        "struct('tillhör_grafen', 'sex noder', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'sex noder', G, H)",
+      "answers": [
+        "struct('är_granne_med', 'sex noder', 'v1', 'v2')",
+        "struct('är_granne_med', 'sex noder', 'v1', 'v3')",
+        "struct('är_granne_med', 'sex noder', 'v1', 'v5')",
+        "struct('är_granne_med', 'sex noder', 'v1', 'v6')",
+        "struct('är_granne_med', 'sex noder', 'v2', 'v3')",
+        "struct('är_granne_med', 'sex noder', 'v2', 'v4')",
+        "struct('är_granne_med', 'sex noder', 'v2', 'v6')",
+        "struct('är_granne_med', 'sex noder', 'v3', 'v4')",
+        "struct('är_granne_med', 'sex noder', 'v3', 'v6')",
+        "struct('är_granne_med', 'sex noder', 'v4', 'v5')",
+        "struct('är_granne_med', 'sex noder', 'v4', 'v6')",
+        "struct('är_granne_med', 'sex noder', 'v2', 'v1')",
+        "struct('är_granne_med', 'sex noder', 'v3', 'v1')",
+        "struct('är_granne_med', 'sex noder', 'v5', 'v1')",
+        "struct('är_granne_med', 'sex noder', 'v6', 'v1')",
+        "struct('är_granne_med', 'sex noder', 'v3', 'v2')",
+        "struct('är_granne_med', 'sex noder', 'v4', 'v2')",
+        "struct('är_granne_med', 'sex noder', 'v6', 'v2')",
+        "struct('är_granne_med', 'sex noder', 'v4', 'v3')",
+        "struct('är_granne_med', 'sex noder', 'v6', 'v3')",
+        "struct('är_granne_med', 'sex noder', 'v5', 'v4')",
+        "struct('är_granne_med', 'sex noder', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'sex noder', 'v1', I)",
+      "answers": [
+        "struct('är_granne_med', 'sex noder', 'v1', 'v2')",
+        "struct('är_granne_med', 'sex noder', 'v1', 'v3')",
+        "struct('är_granne_med', 'sex noder', 'v1', 'v5')",
+        "struct('är_granne_med', 'sex noder', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v5', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v5', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v5', 'v6'], K)",
+      "answers": [
+        "struct('le:count', ['v3', 'v5', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5', 'v6'], L)",
+      "answers": [
+        "struct('le:count', ['v5', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v6'], M)",
+      "answers": [
+        "struct('le:count', ['v6'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', [], N)",
+      "answers": [
+        "struct('le:count', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'sex noder', 'v2', I)",
+      "answers": [
+        "struct('är_granne_med', 'sex noder', 'v2', 'v3')",
+        "struct('är_granne_med', 'sex noder', 'v2', 'v4')",
+        "struct('är_granne_med', 'sex noder', 'v2', 'v6')",
+        "struct('är_granne_med', 'sex noder', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4', 'v6'], O)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v6'], P)",
+      "answers": [
+        "struct('le:count', ['v4', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'sex noder', 'v3', I)",
+      "answers": [
+        "struct('är_granne_med', 'sex noder', 'v3', 'v4')",
+        "struct('är_granne_med', 'sex noder', 'v3', 'v6')",
+        "struct('är_granne_med', 'sex noder', 'v3', 'v1')",
+        "struct('är_granne_med', 'sex noder', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v4', 'v6'], Q)",
+      "answers": [
+        "struct('le:count', ['v2', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'sex noder', 'v4', I)",
+      "answers": [
+        "struct('är_granne_med', 'sex noder', 'v4', 'v5')",
+        "struct('är_granne_med', 'sex noder', 'v4', 'v6')",
+        "struct('är_granne_med', 'sex noder', 'v4', 'v2')",
+        "struct('är_granne_med', 'sex noder', 'v4', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'sex noder', 'v5', I)",
+      "answers": [
+        "struct('är_granne_med', 'sex noder', 'v5', 'v1')",
+        "struct('är_granne_med', 'sex noder', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4'], R)",
+      "answers": [
+        "struct('le:count', ['v4'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'sex noder', 'v6', I)",
+      "answers": [
+        "struct('är_granne_med', 'sex noder', 'v6', 'v1')",
+        "struct('är_granne_med', 'sex noder', 'v6', 'v2')",
+        "struct('är_granne_med', 'sex noder', 'v6', 'v3')",
+        "struct('är_granne_med', 'sex noder', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v3', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v3', 'v4'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v4'], S)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v4'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4'], T)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_grad('öppen kedja', D, E)",
+      "answers": [
+        "har_grad('öppen kedja', 'v1', 1)",
+        "har_grad('öppen kedja', 'v2', 2)",
+        "har_grad('öppen kedja', 'v2', 2)",
+        "har_grad('öppen kedja', 'v3', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_grafen', 'öppen kedja', U)",
+      "answers": [
+        "struct('tillhör_grafen', 'öppen kedja', 'v1')",
+        "struct('tillhör_grafen', 'öppen kedja', 'v2')",
+        "struct('tillhör_grafen', 'öppen kedja', 'v2')",
+        "struct('tillhör_grafen', 'öppen kedja', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'öppen kedja', V, W)",
+      "answers": [
+        "struct('är_granne_med', 'öppen kedja', 'v1', 'v2')",
+        "struct('är_granne_med', 'öppen kedja', 'v2', 'v3')",
+        "struct('är_granne_med', 'öppen kedja', 'v2', 'v1')",
+        "struct('är_granne_med', 'öppen kedja', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'öppen kedja', 'v1', X)",
+      "answers": [
+        "struct('är_granne_med', 'öppen kedja', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2'], Y)",
+      "answers": [
+        "struct('le:count', ['v2'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'öppen kedja', 'v2', X)",
+      "answers": [
+        "struct('är_granne_med', 'öppen kedja', 'v2', 'v3')",
+        "struct('är_granne_med', 'öppen kedja', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3'], Y)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3'], Z)",
+      "answers": [
+        "struct('le:count', ['v3'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'öppen kedja', 'v3', X)",
+      "answers": [
+        "struct('är_granne_med', 'öppen kedja', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_grad('två trianglar', D, E)",
+      "answers": [
+        "har_grad('två trianglar', 'v1', 2)",
+        "har_grad('två trianglar', 'v2', 2)",
+        "har_grad('två trianglar', 'v3', 2)",
+        "har_grad('två trianglar', 'v4', 2)",
+        "har_grad('två trianglar', 'v5', 2)",
+        "har_grad('två trianglar', 'v6', 2)",
+        "har_grad('två trianglar', 'v2', 2)",
+        "har_grad('två trianglar', 'v3', 2)",
+        "har_grad('två trianglar', 'v1', 2)",
+        "har_grad('två trianglar', 'v5', 2)",
+        "har_grad('två trianglar', 'v6', 2)",
+        "har_grad('två trianglar', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_grafen', 'två trianglar', A1)",
+      "answers": [
+        "struct('tillhör_grafen', 'två trianglar', 'v1')",
+        "struct('tillhör_grafen', 'två trianglar', 'v2')",
+        "struct('tillhör_grafen', 'två trianglar', 'v3')",
+        "struct('tillhör_grafen', 'två trianglar', 'v4')",
+        "struct('tillhör_grafen', 'två trianglar', 'v5')",
+        "struct('tillhör_grafen', 'två trianglar', 'v6')",
+        "struct('tillhör_grafen', 'två trianglar', 'v2')",
+        "struct('tillhör_grafen', 'två trianglar', 'v3')",
+        "struct('tillhör_grafen', 'två trianglar', 'v1')",
+        "struct('tillhör_grafen', 'två trianglar', 'v5')",
+        "struct('tillhör_grafen', 'två trianglar', 'v6')",
+        "struct('tillhör_grafen', 'två trianglar', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'två trianglar', B1, C1)",
+      "answers": [
+        "struct('är_granne_med', 'två trianglar', 'v1', 'v2')",
+        "struct('är_granne_med', 'två trianglar', 'v2', 'v3')",
+        "struct('är_granne_med', 'två trianglar', 'v3', 'v1')",
+        "struct('är_granne_med', 'två trianglar', 'v4', 'v5')",
+        "struct('är_granne_med', 'två trianglar', 'v5', 'v6')",
+        "struct('är_granne_med', 'två trianglar', 'v6', 'v4')",
+        "struct('är_granne_med', 'två trianglar', 'v2', 'v1')",
+        "struct('är_granne_med', 'två trianglar', 'v3', 'v2')",
+        "struct('är_granne_med', 'två trianglar', 'v1', 'v3')",
+        "struct('är_granne_med', 'två trianglar', 'v5', 'v4')",
+        "struct('är_granne_med', 'två trianglar', 'v6', 'v5')",
+        "struct('är_granne_med', 'två trianglar', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'två trianglar', 'v1', D1)",
+      "answers": [
+        "struct('är_granne_med', 'två trianglar', 'v1', 'v2')",
+        "struct('är_granne_med', 'två trianglar', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3'], E1)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'två trianglar', 'v2', D1)",
+      "answers": [
+        "struct('är_granne_med', 'två trianglar', 'v2', 'v3')",
+        "struct('är_granne_med', 'två trianglar', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'två trianglar', 'v3', D1)",
+      "answers": [
+        "struct('är_granne_med', 'två trianglar', 'v3', 'v1')",
+        "struct('är_granne_med', 'två trianglar', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2'], E1)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'två trianglar', 'v4', D1)",
+      "answers": [
+        "struct('är_granne_med', 'två trianglar', 'v4', 'v5')",
+        "struct('är_granne_med', 'två trianglar', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'två trianglar', 'v5', D1)",
+      "answers": [
+        "struct('är_granne_med', 'två trianglar', 'v5', 'v6')",
+        "struct('är_granne_med', 'två trianglar', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_granne_med', 'två trianglar', 'v6', D1)",
+      "answers": [
+        "struct('är_granne_med', 'två trianglar', 'v6', 'v4')",
+        "struct('är_granne_med', 'två trianglar', 'v6', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v5'], E1)",
+      "answers": [
+        "struct('le:count', ['v4', 'v5'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5'], F1)",
+      "answers": [
+        "struct('le:count', ['v5'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'kretsar', G1, H1)",
+      "answers": [
+        "struct('le:answer', 'kretsar', 'sex noder', 'krets finns')",
+        "struct('le:answer', 'kretsar', 'sex noder', 'krets finns')",
+        "struct('le:answer', 'kretsar', 'sex noder', 'krets finns')",
+        "struct('le:answer', 'kretsar', 'sex noder', 'krets finns')",
+        "struct('le:answer', 'kretsar', 'öppen kedja', 'udda grad')",
+        "struct('le:answer', 'kretsar', 'öppen kedja', 'udda grad')",
+        "struct('le:answer', 'kretsar', 'två trianglar', 'osammanhängande')",
+        "struct('le:answer', 'kretsar', 'två trianglar', 'osammanhängande')",
+        "struct('le:answer', 'kretsar', 'två trianglar', 'osammanhängande')",
+        "struct('le:answer', 'kretsar', 'två trianglar', 'osammanhängande')",
+        "struct('le:answer', 'kretsar', 'två trianglar', 'osammanhängande')",
+        "struct('le:answer', 'kretsar', 'två trianglar', 'osammanhängande')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('grafen_får_omdömet', 'sex noder', I1)",
+      "answers": [
+        "struct('grafen_får_omdömet', 'sex noder', 'krets finns')",
+        "struct('grafen_får_omdömet', 'sex noder', 'krets finns')",
+        "struct('grafen_får_omdömet', 'sex noder', 'krets finns')",
+        "struct('grafen_får_omdömet', 'sex noder', 'krets finns')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'sex noder', 'v1')",
+      "answers": [
+        "struct('kan_nås', 'sex noder', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'sex noder', 'v2')",
+      "answers": [
+        "struct('kan_nås', 'sex noder', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'sex noder', 'v3')",
+      "answers": [
+        "struct('kan_nås', 'sex noder', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'sex noder', 'v4')",
+      "answers": [
+        "struct('kan_nås', 'sex noder', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'sex noder', 'v5')",
+      "answers": [
+        "struct('kan_nås', 'sex noder', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'sex noder', 'v6')",
+      "answers": [
+        "struct('kan_nås', 'sex noder', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_grafen', 'sex noder', 'v1')",
+      "answers": [
+        "struct('tillhör_grafen', 'sex noder', 'v1')",
+        "struct('tillhör_grafen', 'sex noder', 'v1')",
+        "struct('tillhör_grafen', 'sex noder', 'v1')",
+        "struct('tillhör_grafen', 'sex noder', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('grafen_får_omdömet#1', 'sex noder', 'osammanhängande')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('grafen_får_omdömet#1', 'sex noder', 'udda grad')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('grafen_får_omdömet', 'öppen kedja', I1)",
+      "answers": [
+        "struct('grafen_får_omdömet', 'öppen kedja', 'udda grad')",
+        "struct('grafen_får_omdömet', 'öppen kedja', 'udda grad')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'öppen kedja', 'v1')",
+      "answers": [
+        "struct('kan_nås', 'öppen kedja', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'öppen kedja', 'v2')",
+      "answers": [
+        "struct('kan_nås', 'öppen kedja', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'öppen kedja', 'v3')",
+      "answers": [
+        "struct('kan_nås', 'öppen kedja', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_grafen', 'öppen kedja', 'v1')",
+      "answers": [
+        "struct('tillhör_grafen', 'öppen kedja', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('grafen_får_omdömet#1', 'öppen kedja', 'osammanhängande')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('grafen_får_omdömet#1', 'öppen kedja', 'udda grad')",
+      "answers": [
+        "struct('grafen_får_omdömet#1', 'öppen kedja', 'udda grad')",
+        "struct('grafen_får_omdömet#1', 'öppen kedja', 'udda grad')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('grafen_får_omdömet', 'två trianglar', I1)",
+      "answers": [
+        "struct('grafen_får_omdömet', 'två trianglar', 'osammanhängande')",
+        "struct('grafen_får_omdömet', 'två trianglar', 'osammanhängande')",
+        "struct('grafen_får_omdömet', 'två trianglar', 'osammanhängande')",
+        "struct('grafen_får_omdömet', 'två trianglar', 'osammanhängande')",
+        "struct('grafen_får_omdömet', 'två trianglar', 'osammanhängande')",
+        "struct('grafen_får_omdömet', 'två trianglar', 'osammanhängande')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'två trianglar', 'v1')",
+      "answers": [
+        "struct('kan_nås', 'två trianglar', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'två trianglar', 'v2')",
+      "answers": [
+        "struct('kan_nås', 'två trianglar', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'två trianglar', 'v3')",
+      "answers": [
+        "struct('kan_nås', 'två trianglar', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'två trianglar', 'v4')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'två trianglar', 'v5')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', 'två trianglar', 'v6')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_grafen', 'två trianglar', 'v1')",
+      "answers": [
+        "struct('tillhör_grafen', 'två trianglar', 'v1')",
+        "struct('tillhör_grafen', 'två trianglar', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('grafen_får_omdömet#1', 'två trianglar', 'osammanhängande')",
+      "answers": [
+        "struct('grafen_får_omdömet#1', 'två trianglar', 'osammanhängande')",
+        "struct('grafen_får_omdömet#1', 'två trianglar', 'osammanhängande')",
+        "struct('grafen_får_omdömet#1', 'två trianglar', 'osammanhängande')",
+        "struct('grafen_får_omdömet#1', 'två trianglar', 'osammanhängande')",
+        "struct('grafen_får_omdömet#1', 'två trianglar', 'osammanhängande')",
+        "struct('grafen_får_omdömet#1', 'två trianglar', 'osammanhängande')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('kan_nås', J1, K1)",
+      "answers": [
+        "struct('kan_nås', 'sex noder', 'v1')",
+        "struct('kan_nås', 'öppen kedja', 'v1')",
+        "struct('kan_nås', 'två trianglar', 'v1')",
+        "struct('kan_nås', 'sex noder', 'v2')",
+        "struct('kan_nås', 'sex noder', 'v3')",
+        "struct('kan_nås', 'sex noder', 'v5')",
+        "struct('kan_nås', 'sex noder', 'v6')",
+        "struct('kan_nås', 'öppen kedja', 'v2')",
+        "struct('kan_nås', 'två trianglar', 'v2')",
+        "struct('kan_nås', 'två trianglar', 'v3')",
+        "struct('kan_nås', 'sex noder', 'v4')",
+        "struct('kan_nås', 'öppen kedja', 'v3')"
+      ]
+    }
+  ]
+}

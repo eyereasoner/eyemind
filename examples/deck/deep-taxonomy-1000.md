@@ -2,7 +2,7 @@
 
 *A thousand-step chain of reasoning, every step written down and checked.*
 
-[deep-taxonomy-1000.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-1000.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-1000.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-1000.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-1000.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-1000)
+[deep-taxonomy-1000.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-1000.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-1000.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-1000.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-1000.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-1000)
 
 ---
 
@@ -122,7 +122,7 @@ be in `n999`, be in `n998`; … all the way up to the fact we gave.
 `eyemind --proof` writes down how it reached the answer. The full proof is
 1005 lines (about 48 KB) with 1001 call tables, so here is its opening and the
 start and end of its certificate. The
-[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-1000.js)
+[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-1000.jsonld)
 is online.
 
 ```js

@@ -1,0 +1,1393 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['eq1', 1.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['eq2', 64.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['eq1', 3.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['eq2', 3.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['eq1', 2.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['eq2', -1.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 10)"
+    },
+    {
+      "@type": "Step",
+      "fact": "discriminant('eq1', 1.0)",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq1'"
+        },
+        {
+          "variable": "A",
+          "value": "1.0"
+        },
+        {
+          "variable": "B",
+          "value": "-5.0"
+        },
+        {
+          "variable": "C",
+          "value": "6.0"
+        },
+        {
+          "variable": "_0",
+          "value": "-5.0"
+        },
+        {
+          "variable": "_1",
+          "value": "25.0"
+        },
+        {
+          "variable": "B2",
+          "value": "25.0"
+        },
+        {
+          "variable": "_2",
+          "value": "1.0"
+        },
+        {
+          "variable": "FourA",
+          "value": "4.0"
+        },
+        {
+          "variable": "_3",
+          "value": "4.0"
+        },
+        {
+          "variable": "_4",
+          "value": "6.0"
+        },
+        {
+          "variable": "FourAC",
+          "value": "24.0"
+        },
+        {
+          "variable": "_5",
+          "value": "25.0"
+        },
+        {
+          "variable": "_6",
+          "value": "24.0"
+        },
+        {
+          "variable": "D",
+          "value": "1.0"
+        }
+      ],
+      "uses": [
+        "equation('eq1', 1.0, -5.0, 6.0)",
+        "once(or(and(is_number(-5.0), unify(-5.0, -5.0)), struct('$pl:eval', -5.0, -5.0)))",
+        "struct('$pl:real_power', -5.0, 2, 25.0)",
+        "is(25.0, 25.0)",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "is(4.0, mul(4.0, 1.0))",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "once(or(and(is_number(6.0), unify(6.0, 6.0)), struct('$pl:eval', 6.0, 6.0)))",
+        "is(24.0, mul(4.0, 6.0))",
+        "once(or(and(is_number(25.0), unify(25.0, 25.0)), struct('$pl:eval', 25.0, 25.0)))",
+        "once(or(and(is_number(24.0), unify(24.0, 24.0)), struct('$pl:eval', 24.0, 24.0)))",
+        "is(1.0, sub(25.0, 24.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "discriminant('eq2', 64.0)",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq2'"
+        },
+        {
+          "variable": "A",
+          "value": "2.0"
+        },
+        {
+          "variable": "B",
+          "value": "-4.0"
+        },
+        {
+          "variable": "C",
+          "value": "-6.0"
+        },
+        {
+          "variable": "_0",
+          "value": "-4.0"
+        },
+        {
+          "variable": "_1",
+          "value": "16.0"
+        },
+        {
+          "variable": "B2",
+          "value": "16.0"
+        },
+        {
+          "variable": "_2",
+          "value": "2.0"
+        },
+        {
+          "variable": "FourA",
+          "value": "8.0"
+        },
+        {
+          "variable": "_3",
+          "value": "8.0"
+        },
+        {
+          "variable": "_4",
+          "value": "-6.0"
+        },
+        {
+          "variable": "FourAC",
+          "value": "-48.0"
+        },
+        {
+          "variable": "_5",
+          "value": "16.0"
+        },
+        {
+          "variable": "_6",
+          "value": "-48.0"
+        },
+        {
+          "variable": "D",
+          "value": "64.0"
+        }
+      ],
+      "uses": [
+        "equation('eq2', 2.0, -4.0, -6.0)",
+        "once(or(and(is_number(-4.0), unify(-4.0, -4.0)), struct('$pl:eval', -4.0, -4.0)))",
+        "struct('$pl:real_power', -4.0, 2, 16.0)",
+        "is(16.0, 16.0)",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "is(8.0, mul(4.0, 2.0))",
+        "once(or(and(is_number(8.0), unify(8.0, 8.0)), struct('$pl:eval', 8.0, 8.0)))",
+        "once(or(and(is_number(-6.0), unify(-6.0, -6.0)), struct('$pl:eval', -6.0, -6.0)))",
+        "is(-48.0, mul(8.0, -6.0))",
+        "once(or(and(is_number(16.0), unify(16.0, 16.0)), struct('$pl:eval', 16.0, 16.0)))",
+        "once(or(and(is_number(-48.0), unify(-48.0, -48.0)), struct('$pl:eval', -48.0, -48.0)))",
+        "is(64.0, sub(16.0, -48.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "root('eq1', 3.0)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq1'"
+        },
+        {
+          "variable": "Root",
+          "value": "3.0"
+        }
+      ],
+      "uses": [
+        "root_plus('eq1', 3.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "root_plus('eq1', 3.0)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq1'"
+        },
+        {
+          "variable": "NB",
+          "value": "5.0"
+        },
+        {
+          "variable": "S",
+          "value": "1.0"
+        },
+        {
+          "variable": "Den",
+          "value": "2.0"
+        },
+        {
+          "variable": "_0",
+          "value": "5.0"
+        },
+        {
+          "variable": "_1",
+          "value": "1.0"
+        },
+        {
+          "variable": "Numerator",
+          "value": "6.0"
+        },
+        {
+          "variable": "_2",
+          "value": "6.0"
+        },
+        {
+          "variable": "_3",
+          "value": "2.0"
+        },
+        {
+          "variable": "Root",
+          "value": "3.0"
+        }
+      ],
+      "uses": [
+        "negative_b('eq1', 5.0)",
+        "sqrt_discriminant('eq1', 1.0)",
+        "denominator('eq1', 2.0)",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "is(6.0, add(5.0, 1.0))",
+        "once(or(and(is_number(6.0), unify(6.0, 6.0)), struct('$pl:eval', 6.0, 6.0)))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "is(3.0, div(6.0, 2.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "negative_b('eq1', 5.0)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq1'"
+        },
+        {
+          "variable": "_0",
+          "value": "1.0"
+        },
+        {
+          "variable": "B",
+          "value": "-5.0"
+        },
+        {
+          "variable": "_1",
+          "value": "6.0"
+        },
+        {
+          "variable": "_2",
+          "value": "-5.0"
+        },
+        {
+          "variable": "NB",
+          "value": "5.0"
+        }
+      ],
+      "uses": [
+        "equation('eq1', 1.0, -5.0, 6.0)",
+        "once(or(and(is_number(-5.0), unify(-5.0, -5.0)), struct('$pl:eval', -5.0, -5.0)))",
+        "is(5.0, neg(-5.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sqrt_discriminant('eq1', 1.0)",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq1'"
+        },
+        {
+          "variable": "D",
+          "value": "1.0"
+        },
+        {
+          "variable": "_0",
+          "value": "1.0"
+        },
+        {
+          "variable": "_1",
+          "value": "1.0"
+        },
+        {
+          "variable": "_2",
+          "value": "1.0"
+        },
+        {
+          "variable": "S",
+          "value": "1.0"
+        }
+      ],
+      "uses": [
+        "discriminant('eq1', 1.0)",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "ge(1.0, 0.0)",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "struct('$pl:real_power', 1.0, 0.5, 1.0)",
+        "is(1.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "denominator('eq1', 2.0)",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq1'"
+        },
+        {
+          "variable": "A",
+          "value": "1.0"
+        },
+        {
+          "variable": "_0",
+          "value": "-5.0"
+        },
+        {
+          "variable": "_1",
+          "value": "6.0"
+        },
+        {
+          "variable": "_2",
+          "value": "1.0"
+        },
+        {
+          "variable": "Den",
+          "value": "2.0"
+        }
+      ],
+      "uses": [
+        "equation('eq1', 1.0, -5.0, 6.0)",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "is(2.0, mul(2.0, 1.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "root('eq2', 3.0)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq2'"
+        },
+        {
+          "variable": "Root",
+          "value": "3.0"
+        }
+      ],
+      "uses": [
+        "root_plus('eq2', 3.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "root_plus('eq2', 3.0)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq2'"
+        },
+        {
+          "variable": "NB",
+          "value": "4.0"
+        },
+        {
+          "variable": "S",
+          "value": "8.0"
+        },
+        {
+          "variable": "Den",
+          "value": "4.0"
+        },
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "_1",
+          "value": "8.0"
+        },
+        {
+          "variable": "Numerator",
+          "value": "12.0"
+        },
+        {
+          "variable": "_2",
+          "value": "12.0"
+        },
+        {
+          "variable": "_3",
+          "value": "4.0"
+        },
+        {
+          "variable": "Root",
+          "value": "3.0"
+        }
+      ],
+      "uses": [
+        "negative_b('eq2', 4.0)",
+        "sqrt_discriminant('eq2', 8.0)",
+        "denominator('eq2', 4.0)",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "once(or(and(is_number(8.0), unify(8.0, 8.0)), struct('$pl:eval', 8.0, 8.0)))",
+        "is(12.0, add(4.0, 8.0))",
+        "once(or(and(is_number(12.0), unify(12.0, 12.0)), struct('$pl:eval', 12.0, 12.0)))",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "is(3.0, div(12.0, 4.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "negative_b('eq2', 4.0)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq2'"
+        },
+        {
+          "variable": "_0",
+          "value": "2.0"
+        },
+        {
+          "variable": "B",
+          "value": "-4.0"
+        },
+        {
+          "variable": "_1",
+          "value": "-6.0"
+        },
+        {
+          "variable": "_2",
+          "value": "-4.0"
+        },
+        {
+          "variable": "NB",
+          "value": "4.0"
+        }
+      ],
+      "uses": [
+        "equation('eq2', 2.0, -4.0, -6.0)",
+        "once(or(and(is_number(-4.0), unify(-4.0, -4.0)), struct('$pl:eval', -4.0, -4.0)))",
+        "is(4.0, neg(-4.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sqrt_discriminant('eq2', 8.0)",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq2'"
+        },
+        {
+          "variable": "D",
+          "value": "64.0"
+        },
+        {
+          "variable": "_0",
+          "value": "64.0"
+        },
+        {
+          "variable": "_1",
+          "value": "64.0"
+        },
+        {
+          "variable": "_2",
+          "value": "8.0"
+        },
+        {
+          "variable": "S",
+          "value": "8.0"
+        }
+      ],
+      "uses": [
+        "discriminant('eq2', 64.0)",
+        "once(or(and(is_number(64.0), unify(64.0, 64.0)), struct('$pl:eval', 64.0, 64.0)))",
+        "ge(64.0, 0.0)",
+        "once(or(and(is_number(64.0), unify(64.0, 64.0)), struct('$pl:eval', 64.0, 64.0)))",
+        "struct('$pl:real_power', 64.0, 0.5, 8.0)",
+        "is(8.0, 8.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "denominator('eq2', 4.0)",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq2'"
+        },
+        {
+          "variable": "A",
+          "value": "2.0"
+        },
+        {
+          "variable": "_0",
+          "value": "-4.0"
+        },
+        {
+          "variable": "_1",
+          "value": "-6.0"
+        },
+        {
+          "variable": "_2",
+          "value": "2.0"
+        },
+        {
+          "variable": "Den",
+          "value": "4.0"
+        }
+      ],
+      "uses": [
+        "equation('eq2', 2.0, -4.0, -6.0)",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "is(4.0, mul(2.0, 2.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "root('eq1', 2.0)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq1'"
+        },
+        {
+          "variable": "Root",
+          "value": "2.0"
+        }
+      ],
+      "uses": [
+        "root_minus('eq1', 2.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "root_minus('eq1', 2.0)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq1'"
+        },
+        {
+          "variable": "NB",
+          "value": "5.0"
+        },
+        {
+          "variable": "S",
+          "value": "1.0"
+        },
+        {
+          "variable": "Den",
+          "value": "2.0"
+        },
+        {
+          "variable": "_0",
+          "value": "5.0"
+        },
+        {
+          "variable": "_1",
+          "value": "1.0"
+        },
+        {
+          "variable": "Numerator",
+          "value": "4.0"
+        },
+        {
+          "variable": "_2",
+          "value": "4.0"
+        },
+        {
+          "variable": "_3",
+          "value": "2.0"
+        },
+        {
+          "variable": "Root",
+          "value": "2.0"
+        }
+      ],
+      "uses": [
+        "negative_b('eq1', 5.0)",
+        "sqrt_discriminant('eq1', 1.0)",
+        "denominator('eq1', 2.0)",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "is(4.0, sub(5.0, 1.0))",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "is(2.0, div(4.0, 2.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "root('eq2', -1.0)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq2'"
+        },
+        {
+          "variable": "Root",
+          "value": "-1.0"
+        }
+      ],
+      "uses": [
+        "root_minus('eq2', -1.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "root_minus('eq2', -1.0)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq2'"
+        },
+        {
+          "variable": "NB",
+          "value": "4.0"
+        },
+        {
+          "variable": "S",
+          "value": "8.0"
+        },
+        {
+          "variable": "Den",
+          "value": "4.0"
+        },
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "_1",
+          "value": "8.0"
+        },
+        {
+          "variable": "Numerator",
+          "value": "-4.0"
+        },
+        {
+          "variable": "_2",
+          "value": "-4.0"
+        },
+        {
+          "variable": "_3",
+          "value": "4.0"
+        },
+        {
+          "variable": "Root",
+          "value": "-1.0"
+        }
+      ],
+      "uses": [
+        "negative_b('eq2', 4.0)",
+        "sqrt_discriminant('eq2', 8.0)",
+        "denominator('eq2', 4.0)",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "once(or(and(is_number(8.0), unify(8.0, 8.0)), struct('$pl:eval', 8.0, 8.0)))",
+        "is(-4.0, sub(4.0, 8.0))",
+        "once(or(and(is_number(-4.0), unify(-4.0, -4.0)), struct('$pl:eval', -4.0, -4.0)))",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "is(-1.0, div(-4.0, 4.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "root_satisfies('eq1', 3.0)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq1'"
+        },
+        {
+          "variable": "X",
+          "value": "3.0"
+        },
+        {
+          "variable": "A",
+          "value": "1.0"
+        },
+        {
+          "variable": "B",
+          "value": "-5.0"
+        },
+        {
+          "variable": "C",
+          "value": "6.0"
+        },
+        {
+          "variable": "_0",
+          "value": "1.0"
+        },
+        {
+          "variable": "_1",
+          "value": "3.0"
+        },
+        {
+          "variable": "_2",
+          "value": "3.0"
+        },
+        {
+          "variable": "_3",
+          "value": "-5.0"
+        },
+        {
+          "variable": "_4",
+          "value": "3.0"
+        },
+        {
+          "variable": "_5",
+          "value": "6.0"
+        }
+      ],
+      "uses": [
+        "root('eq1', 3.0)",
+        "equation('eq1', 1.0, -5.0, 6.0)",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "once(or(and(is_number(3.0), unify(3.0, 3.0)), struct('$pl:eval', 3.0, 3.0)))",
+        "once(or(and(is_number(3.0), unify(3.0, 3.0)), struct('$pl:eval', 3.0, 3.0)))",
+        "once(or(and(is_number(-5.0), unify(-5.0, -5.0)), struct('$pl:eval', -5.0, -5.0)))",
+        "once(or(and(is_number(3.0), unify(3.0, 3.0)), struct('$pl:eval', 3.0, 3.0)))",
+        "once(or(and(is_number(6.0), unify(6.0, 6.0)), struct('$pl:eval', 6.0, 6.0)))",
+        "lt(abs(add(add(mul(mul(1.0, 3.0), 3.0), mul(-5.0, 3.0)), 6.0)), 1e-12)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "root_satisfies('eq2', 3.0)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq2'"
+        },
+        {
+          "variable": "X",
+          "value": "3.0"
+        },
+        {
+          "variable": "A",
+          "value": "2.0"
+        },
+        {
+          "variable": "B",
+          "value": "-4.0"
+        },
+        {
+          "variable": "C",
+          "value": "-6.0"
+        },
+        {
+          "variable": "_0",
+          "value": "2.0"
+        },
+        {
+          "variable": "_1",
+          "value": "3.0"
+        },
+        {
+          "variable": "_2",
+          "value": "3.0"
+        },
+        {
+          "variable": "_3",
+          "value": "-4.0"
+        },
+        {
+          "variable": "_4",
+          "value": "3.0"
+        },
+        {
+          "variable": "_5",
+          "value": "-6.0"
+        }
+      ],
+      "uses": [
+        "root('eq2', 3.0)",
+        "equation('eq2', 2.0, -4.0, -6.0)",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "once(or(and(is_number(3.0), unify(3.0, 3.0)), struct('$pl:eval', 3.0, 3.0)))",
+        "once(or(and(is_number(3.0), unify(3.0, 3.0)), struct('$pl:eval', 3.0, 3.0)))",
+        "once(or(and(is_number(-4.0), unify(-4.0, -4.0)), struct('$pl:eval', -4.0, -4.0)))",
+        "once(or(and(is_number(3.0), unify(3.0, 3.0)), struct('$pl:eval', 3.0, 3.0)))",
+        "once(or(and(is_number(-6.0), unify(-6.0, -6.0)), struct('$pl:eval', -6.0, -6.0)))",
+        "lt(abs(add(add(mul(mul(2.0, 3.0), 3.0), mul(-4.0, 3.0)), -6.0)), 1e-12)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "root_satisfies('eq1', 2.0)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq1'"
+        },
+        {
+          "variable": "X",
+          "value": "2.0"
+        },
+        {
+          "variable": "A",
+          "value": "1.0"
+        },
+        {
+          "variable": "B",
+          "value": "-5.0"
+        },
+        {
+          "variable": "C",
+          "value": "6.0"
+        },
+        {
+          "variable": "_0",
+          "value": "1.0"
+        },
+        {
+          "variable": "_1",
+          "value": "2.0"
+        },
+        {
+          "variable": "_2",
+          "value": "2.0"
+        },
+        {
+          "variable": "_3",
+          "value": "-5.0"
+        },
+        {
+          "variable": "_4",
+          "value": "2.0"
+        },
+        {
+          "variable": "_5",
+          "value": "6.0"
+        }
+      ],
+      "uses": [
+        "root('eq1', 2.0)",
+        "equation('eq1', 1.0, -5.0, 6.0)",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "once(or(and(is_number(-5.0), unify(-5.0, -5.0)), struct('$pl:eval', -5.0, -5.0)))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "once(or(and(is_number(6.0), unify(6.0, 6.0)), struct('$pl:eval', 6.0, 6.0)))",
+        "lt(abs(add(add(mul(mul(1.0, 2.0), 2.0), mul(-5.0, 2.0)), 6.0)), 1e-12)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "root_satisfies('eq2', -1.0)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'eq2'"
+        },
+        {
+          "variable": "X",
+          "value": "-1.0"
+        },
+        {
+          "variable": "A",
+          "value": "2.0"
+        },
+        {
+          "variable": "B",
+          "value": "-4.0"
+        },
+        {
+          "variable": "C",
+          "value": "-6.0"
+        },
+        {
+          "variable": "_0",
+          "value": "2.0"
+        },
+        {
+          "variable": "_1",
+          "value": "-1.0"
+        },
+        {
+          "variable": "_2",
+          "value": "-1.0"
+        },
+        {
+          "variable": "_3",
+          "value": "-4.0"
+        },
+        {
+          "variable": "_4",
+          "value": "-1.0"
+        },
+        {
+          "variable": "_5",
+          "value": "-6.0"
+        }
+      ],
+      "uses": [
+        "root('eq2', -1.0)",
+        "equation('eq2', 2.0, -4.0, -6.0)",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "once(or(and(is_number(-1.0), unify(-1.0, -1.0)), struct('$pl:eval', -1.0, -1.0)))",
+        "once(or(and(is_number(-1.0), unify(-1.0, -1.0)), struct('$pl:eval', -1.0, -1.0)))",
+        "once(or(and(is_number(-4.0), unify(-4.0, -4.0)), struct('$pl:eval', -4.0, -4.0)))",
+        "once(or(and(is_number(-1.0), unify(-1.0, -1.0)), struct('$pl:eval', -1.0, -1.0)))",
+        "once(or(and(is_number(-6.0), unify(-6.0, -6.0)), struct('$pl:eval', -6.0, -6.0)))",
+        "lt(abs(add(add(mul(mul(2.0, -1.0), -1.0), mul(-4.0, -1.0)), -6.0)), 1e-12)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "discriminant(A, B)",
+      "facts": [
+        "discriminant('eq1', 1.0)",
+        "discriminant('eq2', 64.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "root(A, B)",
+      "facts": [
+        "root('eq1', 3.0)",
+        "root('eq2', 3.0)",
+        "root('eq1', 2.0)",
+        "root('eq2', -1.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "root_plus(A, B)",
+      "facts": [
+        "root_plus('eq1', 3.0)",
+        "root_plus('eq2', 3.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "root_minus(A, B)",
+      "facts": [
+        "root_minus('eq1', 2.0)",
+        "root_minus('eq2', -1.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "negative_b(A, B)",
+      "facts": [
+        "negative_b('eq1', 5.0)",
+        "negative_b('eq2', 4.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sqrt_discriminant(A, B)",
+      "facts": [
+        "sqrt_discriminant('eq1', 1.0)",
+        "sqrt_discriminant('eq2', 8.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "denominator(A, B)",
+      "facts": [
+        "denominator('eq1', 2.0)",
+        "denominator('eq2', 4.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "root_satisfies(A, B)",
+      "facts": [
+        "root_satisfies('eq1', 3.0)",
+        "root_satisfies('eq2', 3.0)",
+        "root_satisfies('eq1', 2.0)",
+        "root_satisfies('eq2', -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['eq1', 1.0])",
+        "struct('$pl:answer', 1, ['eq2', 64.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "discriminant(C, D)",
+      "answers": [
+        "discriminant('eq1', 1.0)",
+        "discriminant('eq2', 64.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_power', -5.0, 2, _4)",
+      "answers": [
+        "struct('$pl:real_power', -5.0, 2, 25.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_pow', float(-5.0), 2, F)",
+      "answers": [
+        "struct('$pl:real_pow', float(-5.0), 2, 25.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_power', -4.0, 2, _4)",
+      "answers": [
+        "struct('$pl:real_power', -4.0, 2, 16.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_pow', float(-4.0), 2, G)",
+      "answers": [
+        "struct('$pl:real_pow', float(-4.0), 2, 16.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [H, I])",
+      "answers": [
+        "struct('$pl:answer', 2, ['eq1', 3.0])",
+        "struct('$pl:answer', 2, ['eq2', 3.0])",
+        "struct('$pl:answer', 2, ['eq1', 2.0])",
+        "struct('$pl:answer', 2, ['eq2', -1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "root(J, K)",
+      "answers": [
+        "root('eq1', 3.0)",
+        "root('eq2', 3.0)",
+        "root('eq1', 2.0)",
+        "root('eq2', -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "root_plus(L, M)",
+      "answers": [
+        "root_plus('eq1', 3.0)",
+        "root_plus('eq2', 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "root_minus(N, O)",
+      "answers": [
+        "root_minus('eq1', 2.0)",
+        "root_minus('eq2', -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "negative_b(P, Q)",
+      "answers": [
+        "negative_b('eq1', 5.0)",
+        "negative_b('eq2', 4.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sqrt_discriminant('eq1', R)",
+      "answers": [
+        "sqrt_discriminant('eq1', 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "denominator('eq1', S)",
+      "answers": [
+        "denominator('eq1', 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sqrt_discriminant('eq2', R)",
+      "answers": [
+        "sqrt_discriminant('eq2', 8.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "denominator('eq2', S)",
+      "answers": [
+        "denominator('eq2', 4.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_power', 1.0, 0.5, _19)",
+      "answers": [
+        "struct('$pl:real_power', 1.0, 0.5, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_pow', float(1.0), 0.5, U)",
+      "answers": [
+        "struct('$pl:real_pow', float(1.0), 0.5, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_power', 64.0, 0.5, _19)",
+      "answers": [
+        "struct('$pl:real_power', 64.0, 0.5, 8.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_pow', float(64.0), 0.5, V)",
+      "answers": [
+        "struct('$pl:real_pow', float(64.0), 0.5, 8.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "discriminant('eq1', 1.0)",
+      "answers": [
+        "discriminant('eq1', 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "discriminant('eq2', 64.0)",
+      "answers": [
+        "discriminant('eq2', 64.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "root('eq1', 2.0)",
+      "answers": [
+        "root('eq1', 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "root('eq1', 3.0)",
+      "answers": [
+        "root('eq1', 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "root('eq2', -1.0)",
+      "answers": [
+        "root('eq2', -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "root('eq2', 3.0)",
+      "answers": [
+        "root('eq2', 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "root_satisfies(W, X)",
+      "answers": [
+        "root_satisfies('eq1', 3.0)",
+        "root_satisfies('eq2', 3.0)",
+        "root_satisfies('eq1', 2.0)",
+        "root_satisfies('eq2', -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['eq1', 2.0], ['eq1', 3.0], ['eq2', -1.0], ['eq2', 3.0]], _24)",
+      "answers": [
+        "struct('$pl:distinct', [['eq1', 2.0], ['eq1', 3.0], ['eq2', -1.0], ['eq2', 3.0]], [['eq1', 2.0], ['eq1', 3.0], ['eq2', -1.0], ['eq2', 3.0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['eq1', 3.0], ['eq2', -1.0], ['eq2', 3.0]], Z)",
+      "answers": [
+        "struct('$pl:distinct', [['eq1', 3.0], ['eq2', -1.0], ['eq2', 3.0]], [['eq1', 3.0], ['eq2', -1.0], ['eq2', 3.0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['eq2', -1.0], ['eq2', 3.0]], A1)",
+      "answers": [
+        "struct('$pl:distinct', [['eq2', -1.0], ['eq2', 3.0]], [['eq2', -1.0], ['eq2', 3.0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['eq2', 3.0]], B1)",
+      "answers": [
+        "struct('$pl:distinct', [['eq2', 3.0]], [['eq2', 3.0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['eq1', 2.0], ['eq1', 3.0], ['eq2', -1.0], ['eq2', 3.0]], _28)",
+      "answers": [
+        "struct('$pl:count', [['eq1', 2.0], ['eq1', 3.0], ['eq2', -1.0], ['eq2', 3.0]], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['eq1', 2.0], ['eq1', 3.0], ['eq2', -1.0], ['eq2', 3.0]], 0, D1)",
+      "answers": [
+        "struct('$pl:count', [['eq1', 2.0], ['eq1', 3.0], ['eq2', -1.0], ['eq2', 3.0]], 0, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['eq1', 3.0], ['eq2', -1.0], ['eq2', 3.0]], 1, E1)",
+      "answers": [
+        "struct('$pl:count', [['eq1', 3.0], ['eq2', -1.0], ['eq2', 3.0]], 1, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['eq2', -1.0], ['eq2', 3.0]], 2, F1)",
+      "answers": [
+        "struct('$pl:count', [['eq2', -1.0], ['eq2', 3.0]], 2, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['eq2', 3.0]], 3, G1)",
+      "answers": [
+        "struct('$pl:count', [['eq2', 3.0]], 3, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 4, H1)",
+      "answers": [
+        "struct('$pl:count', [], 4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 10)",
+      "answers": [
+        "struct('$pl:check', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "root('eq1', 0.0)",
+      "answers": []
+    }
+  ]
+}

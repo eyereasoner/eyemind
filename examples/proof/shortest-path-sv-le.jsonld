@@ -1,0 +1,201 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'snabbaste', 'stad', ['atriet', 'biblioteket', 'hamnen'], 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'snabbaste', 'stad', ['atriet', 'trädgården', 'hamnen'], 10)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'snabbaste', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'snabbaste', 'stad', ['atriet', 'biblioteket', 'hamnen'], 10)",
+        "struct('le:answer', 'snabbaste', 'stad', ['atriet', 'trädgården', 'hamnen'], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_en_snabbaste_väg_från_till_på_minuter', 'stad', D, 'atriet', 'hamnen', E)",
+      "answers": [
+        "struct('är_en_snabbaste_väg_från_till_på_minuter', 'stad', ['atriet', 'biblioteket', 'hamnen'], 'atriet', 'hamnen', 10)",
+        "struct('är_en_snabbaste_väg_från_till_på_minuter', 'stad', ['atriet', 'trädgården', 'hamnen'], 'atriet', 'hamnen', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', F, 'atriet', 'hamnen', G, 4)",
+      "answers": [
+        "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', ['atriet', 'hamnen'], 'atriet', 'hamnen', 15, 4)",
+        "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', ['atriet', 'biblioteket', 'hamnen'], 'atriet', 'hamnen', 10, 4)",
+        "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', ['atriet', 'trädgården', 'hamnen'], 'atriet', 'hamnen', 10, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', H, 'biblioteket', 'hamnen', I, 3)",
+      "answers": [
+        "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', ['biblioteket', 'hamnen'], 'biblioteket', 'hamnen', 6, 3)",
+        "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', ['biblioteket', 'atriet', 'hamnen'], 'biblioteket', 'hamnen', 17, 3)",
+        "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', ['biblioteket', 'atriet', 'trädgården', 'hamnen'], 'biblioteket', 'hamnen', 12, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', J, 'hamnen', 'hamnen', K, 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', J, 'atriet', 'hamnen', K, 2)",
+      "answers": [
+        "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', ['atriet', 'hamnen'], 'atriet', 'hamnen', 15, 2)",
+        "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', ['atriet', 'biblioteket', 'hamnen'], 'atriet', 'hamnen', 10, 2)",
+        "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', ['atriet', 'trädgården', 'hamnen'], 'atriet', 'hamnen', 10, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', L, 'biblioteket', 'hamnen', M, 1)",
+      "answers": [
+        "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', ['biblioteket', 'hamnen'], 'biblioteket', 'hamnen', 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atriet', ['biblioteket', 'hamnen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atriet', ['hamnen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atriet', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', L, 'trädgården', 'hamnen', M, 1)",
+      "answers": [
+        "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', ['trädgården', 'hamnen'], 'trädgården', 'hamnen', 7, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atriet', ['trädgården', 'hamnen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', L, 'hamnen', 'hamnen', M, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteket', ['atriet', 'hamnen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteket', ['hamnen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteket', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteket', ['atriet', 'biblioteket', 'hamnen'])",
+      "answers": [
+        "struct('le:member', 'biblioteket', ['atriet', 'biblioteket', 'hamnen'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteket', ['biblioteket', 'hamnen'])",
+      "answers": [
+        "struct('le:member', 'biblioteket', ['biblioteket', 'hamnen'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteket', ['atriet', 'trädgården', 'hamnen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteket', ['trädgården', 'hamnen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atriet', ['biblioteket', 'atriet', 'hamnen'])",
+      "answers": [
+        "struct('le:member', 'atriet', ['biblioteket', 'atriet', 'hamnen'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atriet', ['atriet', 'hamnen'])",
+      "answers": [
+        "struct('le:member', 'atriet', ['atriet', 'hamnen'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atriet', ['biblioteket', 'atriet', 'trädgården', 'hamnen'])",
+      "answers": [
+        "struct('le:member', 'atriet', ['biblioteket', 'atriet', 'trädgården', 'hamnen'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atriet', ['atriet', 'trädgården', 'hamnen'])",
+      "answers": [
+        "struct('le:member', 'atriet', ['atriet', 'trädgården', 'hamnen'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', H, 'trädgården', 'hamnen', I, 3)",
+      "answers": [
+        "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', ['trädgården', 'hamnen'], 'trädgården', 'hamnen', 7, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_från_till_på_minuter_längs_högst_vägar', 'stad', H, 'hamnen', 'hamnen', I, 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 10, 15], N)",
+      "answers": [
+        "struct('le:min', [10, 10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 15], O)",
+      "answers": [
+        "struct('le:min', [10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [15], P)",
+      "answers": [
+        "struct('le:min', [15], 15)"
+      ]
+    }
+  ]
+}

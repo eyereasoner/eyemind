@@ -2,7 +2,7 @@
 
 *A SPARQL query counts the people under each manager through the reporting line and ranks the top three.*
 
-[org-chart-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/org-chart-rq.rq) · [data/org-chart-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/org-chart-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/org-chart-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/org-chart-rq.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/org-chart-rq.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=org-chart-rq)
+[org-chart-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/org-chart-rq.rq) · [data/org-chart-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/org-chart-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/org-chart-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/org-chart-rq.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/org-chart-rq.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=org-chart-rq)
 
 ---
 
@@ -110,7 +110,7 @@ From the repository root:
 ```sh
 node bin/eyemind.js examples/org-chart-rq.rq examples/data/org-chart-rq.ttl
 node bin/eyemind.js --proof examples/org-chart-rq.rq examples/data/org-chart-rq.ttl
-node bin/eyemind.js --check-proof examples/proof/org-chart-rq.js examples/org-chart-rq.rq examples/data/org-chart-rq.ttl
+node bin/eyemind.js --check-proof examples/proof/org-chart-rq.jsonld examples/org-chart-rq.rq examples/data/org-chart-rq.ttl
 ```
 
 Add `--to tsv`, `--to csv` or `--to sparql-xml` for the other result formats.

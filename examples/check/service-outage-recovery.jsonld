@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 346,
+  "answers": [
+    "affected_function('place_order')",
+    "affected_function('mobile_checkout')",
+    "best_repair(['catalog_replica', 'bank_backup'], 3)",
+    "restored_function('place_order')",
+    "restored_function('mobile_checkout')"
+  ],
+  "halted": false,
+  "failures": []
+}

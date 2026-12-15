@@ -1,0 +1,108 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "moves(3, 'left', 'right', 'center', [move('left', 'right'), move('left', 'center'), move('right', 'center'), move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')])"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves(3, 'left', 'right', 'center', A)",
+      "answers": [
+        "moves(3, 'left', 'right', 'center', [move('left', 'right'), move('left', 'center'), move('right', 'center'), move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves(2, 'left', 'center', 'right', B)",
+      "answers": [
+        "moves(2, 'left', 'center', 'right', [move('left', 'right'), move('left', 'center'), move('right', 'center')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves(1, 'left', 'right', 'center', C)",
+      "answers": [
+        "moves(1, 'left', 'right', 'center', [move('left', 'right')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves(1, 'right', 'center', 'left', D)",
+      "answers": [
+        "moves(1, 'right', 'center', 'left', [move('right', 'center')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([move('left', 'right')], [move('left', 'center'), move('right', 'center')], E)",
+      "answers": [
+        "append([move('left', 'right')], [move('left', 'center'), move('right', 'center')], [move('left', 'right'), move('left', 'center'), move('right', 'center')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], [move('left', 'center'), move('right', 'center')], F)",
+      "answers": [
+        "append([], [move('left', 'center'), move('right', 'center')], [move('left', 'center'), move('right', 'center')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves(2, 'center', 'right', 'left', G)",
+      "answers": [
+        "moves(2, 'center', 'right', 'left', [move('center', 'left'), move('center', 'right'), move('left', 'right')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves(1, 'center', 'left', 'right', H)",
+      "answers": [
+        "moves(1, 'center', 'left', 'right', [move('center', 'left')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([move('center', 'left')], [move('center', 'right'), move('left', 'right')], I)",
+      "answers": [
+        "append([move('center', 'left')], [move('center', 'right'), move('left', 'right')], [move('center', 'left'), move('center', 'right'), move('left', 'right')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], [move('center', 'right'), move('left', 'right')], J)",
+      "answers": [
+        "append([], [move('center', 'right'), move('left', 'right')], [move('center', 'right'), move('left', 'right')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([move('left', 'right'), move('left', 'center'), move('right', 'center')], [move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')], K)",
+      "answers": [
+        "append([move('left', 'right'), move('left', 'center'), move('right', 'center')], [move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')], [move('left', 'right'), move('left', 'center'), move('right', 'center'), move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([move('left', 'center'), move('right', 'center')], [move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')], L)",
+      "answers": [
+        "append([move('left', 'center'), move('right', 'center')], [move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')], [move('left', 'center'), move('right', 'center'), move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([move('right', 'center')], [move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')], M)",
+      "answers": [
+        "append([move('right', 'center')], [move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')], [move('right', 'center'), move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], [move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')], N)",
+      "answers": [
+        "append([], [move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')], [move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')])"
+      ]
+    }
+  ]
+}

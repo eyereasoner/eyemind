@@ -1,0 +1,820 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['edge_path', 47.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['edge_path', 'sla_compliant'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['edge_path', struct('$string', 'path latency including jitter is below the SLA limit')])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Step",
+      "fact": "end_to_end_latency('edge_path', 47.0)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Path",
+          "value": "'edge_path'"
+        },
+        {
+          "variable": "Links",
+          "value": "['link_a', 'link_b', 'link_c']"
+        },
+        {
+          "variable": "LinkLatency",
+          "value": "39.0"
+        },
+        {
+          "variable": "Jitter",
+          "value": "8.0"
+        },
+        {
+          "variable": "_0",
+          "value": "39.0"
+        },
+        {
+          "variable": "_1",
+          "value": "8.0"
+        },
+        {
+          "variable": "Latency",
+          "value": "47.0"
+        }
+      ],
+      "uses": [
+        "path('edge_path', ['link_a', 'link_b', 'link_c'])",
+        "latency_sum(['link_a', 'link_b', 'link_c'], 39.0)",
+        "jitter('edge_path', 8.0)",
+        "once(or(and(is_number(39.0), unify(39.0, 39.0)), struct('$pl:eval', 39.0, 39.0)))",
+        "once(or(and(is_number(8.0), unify(8.0, 8.0)), struct('$pl:eval', 8.0, 8.0)))",
+        "is(47.0, add(39.0, 8.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "latency_sum(['link_a', 'link_b', 'link_c'], 39.0)",
+      "by": "clause(37)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_a'"
+        },
+        {
+          "variable": "Links",
+          "value": "['link_b', 'link_c']"
+        },
+        {
+          "variable": "Total",
+          "value": "39.0"
+        },
+        {
+          "variable": "LinkLatency",
+          "value": "12.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "27.0"
+        },
+        {
+          "variable": "_2",
+          "value": "12.0"
+        },
+        {
+          "variable": "_3",
+          "value": "27.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'link_a', ['link_b', 'link_c'], 39.0, 12.0)",
+        "latency_sum(['link_b', 'link_c'], 27.0)",
+        "once(or(and(is_number(12.0), unify(12.0, 12.0)), struct('$pl:eval', 12.0, 12.0)))",
+        "once(or(and(is_number(27.0), unify(27.0, 27.0)), struct('$pl:eval', 27.0, 27.0)))",
+        "is(39.0, add(12.0, 27.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 'link_a', ['link_b', 'link_c'], 39.0, 12.0)",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_a'"
+        },
+        {
+          "variable": "Links",
+          "value": "['link_b', 'link_c']"
+        },
+        {
+          "variable": "Total",
+          "value": "39.0"
+        },
+        {
+          "variable": "LinkLatency",
+          "value": "12.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'link_a', ['link_b', 'link_c'], 39.0)",
+        "link_latency('link_a', 12.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 'link_a', ['link_b', 'link_c'], 39.0)",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_a'"
+        },
+        {
+          "variable": "Links",
+          "value": "['link_b', 'link_c']"
+        },
+        {
+          "variable": "Total",
+          "value": "39.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:latency_sum/2:bb', ['link_a', 'link_b', 'link_c'], 39.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "latency_sum(['link_b', 'link_c'], 27.0)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_b'"
+        },
+        {
+          "variable": "Links",
+          "value": "['link_c']"
+        },
+        {
+          "variable": "LinkLatency",
+          "value": "18.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "9.0"
+        },
+        {
+          "variable": "_0",
+          "value": "18.0"
+        },
+        {
+          "variable": "_1",
+          "value": "9.0"
+        },
+        {
+          "variable": "Total",
+          "value": "27.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:2', 'link_b', ['link_c'], 18.0)",
+        "latency_sum(['link_c'], 9.0)",
+        "once(or(and(is_number(18.0), unify(18.0, 18.0)), struct('$pl:eval', 18.0, 18.0)))",
+        "once(or(and(is_number(9.0), unify(9.0, 9.0)), struct('$pl:eval', 9.0, 9.0)))",
+        "is(27.0, add(18.0, 9.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:2', 'link_b', ['link_c'], 18.0)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_b'"
+        },
+        {
+          "variable": "Links",
+          "value": "['link_c']"
+        },
+        {
+          "variable": "LinkLatency",
+          "value": "18.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'link_b', ['link_c'])",
+        "link_latency('link_b', 18.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'link_b', ['link_c'])",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_b'"
+        },
+        {
+          "variable": "Links",
+          "value": "['link_c']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:latency_sum/2:bf', ['link_b', 'link_c'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:latency_sum/2:bf', ['link_b', 'link_c'])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_a'"
+        },
+        {
+          "variable": "Links",
+          "value": "['link_b', 'link_c']"
+        },
+        {
+          "variable": "LinkLatency",
+          "value": "12.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:2', 'link_a', ['link_b', 'link_c'], 12.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:2', 'link_a', ['link_b', 'link_c'], 12.0)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_a'"
+        },
+        {
+          "variable": "Links",
+          "value": "['link_b', 'link_c']"
+        },
+        {
+          "variable": "LinkLatency",
+          "value": "12.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'link_a', ['link_b', 'link_c'])",
+        "link_latency('link_a', 12.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'link_a', ['link_b', 'link_c'])",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_a'"
+        },
+        {
+          "variable": "Links",
+          "value": "['link_b', 'link_c']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:latency_sum/2:bf', ['link_a', 'link_b', 'link_c'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:latency_sum/2:bf', ['link_a', 'link_b', 'link_c'])",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Path",
+          "value": "'edge_path'"
+        },
+        {
+          "variable": "Links",
+          "value": "['link_a', 'link_b', 'link_c']"
+        }
+      ],
+      "uses": [
+        "path('edge_path', ['link_a', 'link_b', 'link_c'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "latency_sum(['link_c'], 9.0)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_c'"
+        },
+        {
+          "variable": "Links",
+          "value": "[]"
+        },
+        {
+          "variable": "LinkLatency",
+          "value": "9.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "0.0"
+        },
+        {
+          "variable": "_0",
+          "value": "9.0"
+        },
+        {
+          "variable": "_1",
+          "value": "0.0"
+        },
+        {
+          "variable": "Total",
+          "value": "9.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:2', 'link_c', [], 9.0)",
+        "latency_sum([], 0.0)",
+        "once(or(and(is_number(9.0), unify(9.0, 9.0)), struct('$pl:eval', 9.0, 9.0)))",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "is(9.0, add(9.0, 0.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:2', 'link_c', [], 9.0)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_c'"
+        },
+        {
+          "variable": "Links",
+          "value": "[]"
+        },
+        {
+          "variable": "LinkLatency",
+          "value": "9.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'link_c', [])",
+        "link_latency('link_c', 9.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'link_c', [])",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_c'"
+        },
+        {
+          "variable": "Links",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:latency_sum/2:bf', ['link_c'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:latency_sum/2:bf', ['link_c'])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_b'"
+        },
+        {
+          "variable": "Links",
+          "value": "['link_c']"
+        },
+        {
+          "variable": "LinkLatency",
+          "value": "18.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:2', 'link_b', ['link_c'], 18.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "latency_sum([], 0.0)",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:latency_sum/2:bf', [])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "Link",
+          "value": "'link_c'"
+        },
+        {
+          "variable": "Links",
+          "value": "[]"
+        },
+        {
+          "variable": "LinkLatency",
+          "value": "9.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:2', 'link_c', [], 9.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "status('edge_path', 'sla_compliant')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "Path",
+          "value": "'edge_path'"
+        }
+      ],
+      "uses": [
+        "sla_compliant('edge_path')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sla_compliant('edge_path')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Path",
+          "value": "'edge_path'"
+        },
+        {
+          "variable": "Latency",
+          "value": "47.0"
+        },
+        {
+          "variable": "Maximum",
+          "value": "50.0"
+        },
+        {
+          "variable": "_0",
+          "value": "47.0"
+        },
+        {
+          "variable": "_1",
+          "value": "50.0"
+        }
+      ],
+      "uses": [
+        "end_to_end_latency('edge_path', 47.0)",
+        "sla('edge_path', 'maximum_latency_ms', 50.0)",
+        "once(or(and(is_number(47.0), unify(47.0, 47.0)), struct('$pl:eval', 47.0, 47.0)))",
+        "once(or(and(is_number(50.0), unify(50.0, 50.0)), struct('$pl:eval', 50.0, 50.0)))",
+        "lt(47.0, 50.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reason('edge_path', struct('$string', 'path latency including jitter is below the SLA limit'))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Path",
+          "value": "'edge_path'"
+        }
+      ],
+      "uses": [
+        "sla_compliant('edge_path')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "end_to_end_latency(A, B)",
+      "facts": [
+        "end_to_end_latency('edge_path', 47.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "latency_sum(A, B)",
+      "facts": [
+        "latency_sum(['link_c'], 9.0)",
+        "latency_sum(['link_b', 'link_c'], 27.0)",
+        "latency_sum(['link_a', 'link_b', 'link_c'], 39.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:2', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:1:2', 'link_a', ['link_b', 'link_c'], 12.0)",
+        "struct('$pl:sup:1:2', 'link_b', ['link_c'], 18.0)",
+        "struct('$pl:sup:1:2', 'link_c', [], 9.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:2', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:2:2', 'link_a', ['link_b', 'link_c'], 39.0, 12.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:1:1', 'link_a', ['link_b', 'link_c'])",
+        "struct('$pl:sup:1:1', 'link_b', ['link_c'])",
+        "struct('$pl:sup:1:1', 'link_c', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:latency_sum/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:latency_sum/2:bf', ['link_a', 'link_b', 'link_c'])",
+        "struct('$pl:call:latency_sum/2:bf', ['link_b', 'link_c'])",
+        "struct('$pl:call:latency_sum/2:bf', ['link_c'])",
+        "struct('$pl:call:latency_sum/2:bf', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:1', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:2:1', 'link_a', ['link_b', 'link_c'], 39.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "status(A, B)",
+      "facts": [
+        "status('edge_path', 'sla_compliant')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sla_compliant(A)",
+      "facts": [
+        "sla_compliant('edge_path')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "reason(A, B)",
+      "facts": [
+        "reason('edge_path', struct('$string', 'path latency including jitter is below the SLA limit'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['edge_path', 47.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "end_to_end_latency(C, D)",
+      "answers": [
+        "end_to_end_latency('edge_path', 47.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latency_sum(['link_a', 'link_b', 'link_c'], E)",
+      "answers": [
+        "latency_sum(['link_a', 'link_b', 'link_c'], 39.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:2', F, G, H)",
+      "answers": [
+        "struct('$pl:sup:1:2', 'link_a', ['link_b', 'link_c'], 12.0)",
+        "struct('$pl:sup:1:2', 'link_b', ['link_c'], 18.0)",
+        "struct('$pl:sup:1:2', 'link_c', [], 9.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latency_sum(['link_b', 'link_c'], I)",
+      "answers": [
+        "latency_sum(['link_b', 'link_c'], 27.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latency_sum(['link_c'], I)",
+      "answers": [
+        "latency_sum(['link_c'], 9.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latency_sum([], I)",
+      "answers": [
+        "latency_sum([], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:2', J, K, L, M)",
+      "answers": [
+        "struct('$pl:sup:2:2', 'link_a', ['link_b', 'link_c'], 39.0, 12.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:1', N, O)",
+      "answers": [
+        "struct('$pl:sup:1:1', 'link_a', ['link_b', 'link_c'])",
+        "struct('$pl:sup:1:1', 'link_b', ['link_c'])",
+        "struct('$pl:sup:1:1', 'link_c', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:latency_sum/2:bf', [P, ...Q])",
+      "answers": [
+        "struct('$pl:call:latency_sum/2:bf', ['link_a', 'link_b', 'link_c'])",
+        "struct('$pl:call:latency_sum/2:bf', ['link_b', 'link_c'])",
+        "struct('$pl:call:latency_sum/2:bf', ['link_c'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:1', R, S, T)",
+      "answers": [
+        "struct('$pl:sup:2:1', 'link_a', ['link_b', 'link_c'], 39.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [U, V])",
+      "answers": [
+        "struct('$pl:answer', 2, ['edge_path', 'sla_compliant'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "status(W, X)",
+      "answers": [
+        "status('edge_path', 'sla_compliant')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sla_compliant(Y)",
+      "answers": [
+        "sla_compliant('edge_path')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [Z, A1])",
+      "answers": [
+        "struct('$pl:answer', 3, ['edge_path', struct('$string', 'path latency including jitter is below the SLA limit')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reason(B1, C1)",
+      "answers": [
+        "reason('edge_path', struct('$string', 'path latency including jitter is below the SLA limit'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latency_sum([], 0.0)",
+      "answers": [
+        "latency_sum([], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latency_sum(['link_a', 'link_b', 'link_c'], 39.0)",
+      "answers": [
+        "latency_sum(['link_a', 'link_b', 'link_c'], 39.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "end_to_end_latency('edge_path', 47.0)",
+      "answers": [
+        "end_to_end_latency('edge_path', 47.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sla_compliant('edge_path')",
+      "answers": [
+        "sla_compliant('edge_path')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['edge_path', 'sla_compliant']], _29)",
+      "answers": [
+        "struct('$pl:distinct', [['edge_path', 'sla_compliant']], [['edge_path', 'sla_compliant']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['edge_path', 'sla_compliant']], _30)",
+      "answers": [
+        "struct('$pl:count', [['edge_path', 'sla_compliant']], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['edge_path', 'sla_compliant']], 0, F1)",
+      "answers": [
+        "struct('$pl:count', [['edge_path', 'sla_compliant']], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 1, G1)",
+      "answers": [
+        "struct('$pl:count', [], 1, 1)"
+      ]
+    }
+  ]
+}

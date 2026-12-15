@@ -2,7 +2,7 @@
 
 *Uma casa em branco e uma ausência confirmada têm cada uma o seu significado.*
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-pt-le.js) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-pt-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-pt-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-pt-le.jsonld) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-pt-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-pt-le)
 
 [Todas as versões linguísticas](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-nl-le)
 
@@ -69,7 +69,7 @@ em aberto.
 
 ```sh
 node bin/eyemind.js examples/unknown-facts-pt.le
-node bin/eyemind.js --check-proof examples/proof/unknown-facts-pt-le.js examples/unknown-facts-pt.le
+node bin/eyemind.js --check-proof examples/proof/unknown-facts-pt-le.jsonld examples/unknown-facts-pt.le
 ```
 
 Dê ao processo aberto um montante de renda. Seguem-se então, entre

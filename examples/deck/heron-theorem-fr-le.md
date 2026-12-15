@@ -1,6 +1,6 @@
 # Formule de Héron
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le)
 
@@ -49,5 +49,5 @@ Le verdict **checked** confirme six aires, dont zéro pour le triangle dégéné
 
 ```sh
 node bin/eyemind.js examples/heron-theorem-fr.le
-node bin/eyemind.js --check-proof examples/proof/heron-theorem-fr-le.js examples/heron-theorem-fr.le
+node bin/eyemind.js --check-proof examples/proof/heron-theorem-fr-le.jsonld examples/heron-theorem-fr.le
 ```

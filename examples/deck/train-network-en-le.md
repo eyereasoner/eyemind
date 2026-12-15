@@ -1,6 +1,6 @@
 # A railway network with cycles
 
-[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-en-le.js) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-en-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=train-network-en-le)
+[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-en-le.jsonld) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-en-le.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=train-network-en-le)
 
 [All language versions](https://eyereasoner.github.io/eyemind/examples/deck/train-network-nl-le)
 
@@ -34,5 +34,5 @@ The verdict **checked** verifies the reachability closure, including a round tri
 
 ```sh
 node bin/eyemind.js examples/train-network-en.le
-node bin/eyemind.js --check-proof examples/proof/train-network-en-le.js examples/train-network-en.le
+node bin/eyemind.js --check-proof examples/proof/train-network-en-le.jsonld examples/train-network-en.le
 ```

@@ -1,6 +1,6 @@
 # Heron's formula in Logical English
 
-[heron-theorem-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-en-le)
+[heron-theorem-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-pl-le)
 
@@ -61,7 +61,7 @@ areas use floating-point square roots.
 
 ```sh
 node bin/eyemind.js examples/heron-theorem-en.le
-node bin/eyemind.js --check-proof examples/proof/heron-theorem-en-le.js examples/heron-theorem-en.le
+node bin/eyemind.js --check-proof examples/proof/heron-theorem-en-le.jsonld examples/heron-theorem-en.le
 ```
 
 Change the `too long` case from 40 to 30 tenths on its longest side.

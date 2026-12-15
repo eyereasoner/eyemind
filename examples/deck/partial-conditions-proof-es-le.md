@@ -1,6 +1,6 @@
 # Condiciones parciales con prueba en Español Lógico
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-nl-le)
 
@@ -52,7 +52,7 @@ externo.
 
 ```sh
 node bin/eyemind.js examples/partial-conditions-proof-es.le
-node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-es-le.js examples/partial-conditions-proof-es.le
+node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-es-le.jsonld examples/partial-conditions-proof-es.le
 ```
 
 Elimina la confirmación de ingresos de Bo. Entonces solo Ada sigue cumpliendo

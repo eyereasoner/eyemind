@@ -1,6 +1,6 @@
 # Kompetenzfragen für eine Ontologie
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/ontology-questions-de.le) · [Daten](https://github.com/eyereasoner/eyemind/blob/main/examples/data/ontology-questions-de.ttl) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ontology-questions-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ontology-questions-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ontology-questions-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=ontology-questions-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/ontology-questions-de.le) · [Daten](https://github.com/eyereasoner/eyemind/blob/main/examples/data/ontology-questions-de.ttl) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ontology-questions-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ontology-questions-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ontology-questions-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=ontology-questions-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-en-le)
 
@@ -35,5 +35,5 @@ Das Urteil **checked** bestätigt sechs Fragen mit ihren erwarteten Antwortforme
 
 ```sh
 node bin/eyemind.js examples/ontology-questions-de.le examples/data/ontology-questions-de.ttl
-node bin/eyemind.js --check-proof examples/proof/ontology-questions-de-le.js examples/ontology-questions-de.le examples/data/ontology-questions-de.ttl
+node bin/eyemind.js --check-proof examples/proof/ontology-questions-de-le.jsonld examples/ontology-questions-de.le examples/data/ontology-questions-de.ttl
 ```

@@ -1,0 +1,13 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 1,
+  "steps": 0,
+  "answers": [
+    "once(queens(8, [1, 5, 8, 6, 3, 7, 2, 4]))"
+  ],
+  "halted": false,
+  "failures": []
+}

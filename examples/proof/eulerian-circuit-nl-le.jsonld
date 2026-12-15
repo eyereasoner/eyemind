@@ -1,0 +1,1076 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'zes knopen', 'v1', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'zes knopen', 'v2', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'zes knopen', 'v3', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'zes knopen', 'v4', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'zes knopen', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'zes knopen', 'v6', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'open keten', 'v1', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'open keten', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'open keten', 'v3', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'twee driehoeken', 'v1', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'twee driehoeken', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'twee driehoeken', 'v3', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'twee driehoeken', 'v4', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'twee driehoeken', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graden', 'twee driehoeken', 'v6', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuits', 'zes knopen', 'circuit bestaat')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuits', 'open keten', 'oneven graad')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuits', 'twee driehoeken', 'niet samenhangend')"
+    },
+    {
+      "@type": "Step",
+      "fact": "is_bereikbaar('zes knopen', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'zes knopen'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "is_de_startknoop('zes knopen', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_bereikbaar('open keten', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'open keten'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "is_de_startknoop('open keten', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_bereikbaar('twee driehoeken', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'twee driehoeken'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "is_de_startknoop('twee driehoeken', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_bereikbaar('zes knopen', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'zes knopen'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "is_bereikbaar('zes knopen', 'v1')",
+        "grenst_aan('zes knopen', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_bereikbaar('zes knopen', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'zes knopen'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "is_bereikbaar('zes knopen', 'v1')",
+        "grenst_aan('zes knopen', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_bereikbaar('zes knopen', 'v5')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'zes knopen'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v5'"
+        }
+      ],
+      "uses": [
+        "is_bereikbaar('zes knopen', 'v1')",
+        "grenst_aan('zes knopen', 'v1', 'v5')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_bereikbaar('zes knopen', 'v6')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'zes knopen'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v6'"
+        }
+      ],
+      "uses": [
+        "is_bereikbaar('zes knopen', 'v1')",
+        "grenst_aan('zes knopen', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_bereikbaar('open keten', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'open keten'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "is_bereikbaar('open keten', 'v1')",
+        "grenst_aan('open keten', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_bereikbaar('twee driehoeken', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'twee driehoeken'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "is_bereikbaar('twee driehoeken', 'v1')",
+        "grenst_aan('twee driehoeken', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_bereikbaar('twee driehoeken', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'twee driehoeken'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "is_bereikbaar('twee driehoeken', 'v1')",
+        "grenst_aan('twee driehoeken', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_bereikbaar('zes knopen', 'v4')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'zes knopen'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v4'"
+        }
+      ],
+      "uses": [
+        "is_bereikbaar('zes knopen', 'v2')",
+        "grenst_aan('zes knopen', 'v2', 'v4')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_bereikbaar('open keten', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'open keten'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "is_bereikbaar('open keten', 'v2')",
+        "grenst_aan('open keten', 'v2', 'v3')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_bereikbaar(A, B)",
+      "facts": [
+        "is_bereikbaar('zes knopen', 'v1')",
+        "is_bereikbaar('open keten', 'v1')",
+        "is_bereikbaar('twee driehoeken', 'v1')",
+        "is_bereikbaar('zes knopen', 'v2')",
+        "is_bereikbaar('zes knopen', 'v3')",
+        "is_bereikbaar('zes knopen', 'v5')",
+        "is_bereikbaar('zes knopen', 'v6')",
+        "is_bereikbaar('open keten', 'v2')",
+        "is_bereikbaar('twee driehoeken', 'v2')",
+        "is_bereikbaar('twee driehoeken', 'v3')",
+        "is_bereikbaar('zes knopen', 'v4')",
+        "is_bereikbaar('open keten', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'graden', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'graden', 'zes knopen', 'v1', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v1', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v1', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v1', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v2', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v2', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v2', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v3', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v3', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v4', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v4', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v2', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v3', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v5', 2)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v6', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v3', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v4', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v6', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v4', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v6', 4)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v5', 2)",
+        "struct('le:answer', 'graden', 'zes knopen', 'v6', 4)",
+        "struct('le:answer', 'graden', 'open keten', 'v1', 1)",
+        "struct('le:answer', 'graden', 'open keten', 'v2', 2)",
+        "struct('le:answer', 'graden', 'open keten', 'v2', 2)",
+        "struct('le:answer', 'graden', 'open keten', 'v3', 1)",
+        "struct('le:answer', 'graden', 'twee driehoeken', 'v1', 2)",
+        "struct('le:answer', 'graden', 'twee driehoeken', 'v2', 2)",
+        "struct('le:answer', 'graden', 'twee driehoeken', 'v3', 2)",
+        "struct('le:answer', 'graden', 'twee driehoeken', 'v4', 2)",
+        "struct('le:answer', 'graden', 'twee driehoeken', 'v5', 2)",
+        "struct('le:answer', 'graden', 'twee driehoeken', 'v6', 2)",
+        "struct('le:answer', 'graden', 'twee driehoeken', 'v2', 2)",
+        "struct('le:answer', 'graden', 'twee driehoeken', 'v3', 2)",
+        "struct('le:answer', 'graden', 'twee driehoeken', 'v1', 2)",
+        "struct('le:answer', 'graden', 'twee driehoeken', 'v5', 2)",
+        "struct('le:answer', 'graden', 'twee driehoeken', 'v6', 2)",
+        "struct('le:answer', 'graden', 'twee driehoeken', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heeft_graad('zes knopen', D, E)",
+      "answers": [
+        "heeft_graad('zes knopen', 'v1', 4)",
+        "heeft_graad('zes knopen', 'v1', 4)",
+        "heeft_graad('zes knopen', 'v1', 4)",
+        "heeft_graad('zes knopen', 'v1', 4)",
+        "heeft_graad('zes knopen', 'v2', 4)",
+        "heeft_graad('zes knopen', 'v2', 4)",
+        "heeft_graad('zes knopen', 'v2', 4)",
+        "heeft_graad('zes knopen', 'v3', 4)",
+        "heeft_graad('zes knopen', 'v3', 4)",
+        "heeft_graad('zes knopen', 'v4', 4)",
+        "heeft_graad('zes knopen', 'v4', 4)",
+        "heeft_graad('zes knopen', 'v2', 4)",
+        "heeft_graad('zes knopen', 'v3', 4)",
+        "heeft_graad('zes knopen', 'v5', 2)",
+        "heeft_graad('zes knopen', 'v6', 4)",
+        "heeft_graad('zes knopen', 'v3', 4)",
+        "heeft_graad('zes knopen', 'v4', 4)",
+        "heeft_graad('zes knopen', 'v6', 4)",
+        "heeft_graad('zes knopen', 'v4', 4)",
+        "heeft_graad('zes knopen', 'v6', 4)",
+        "heeft_graad('zes knopen', 'v5', 2)",
+        "heeft_graad('zes knopen', 'v6', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "behoort_tot_de_graaf('zes knopen', F)",
+      "answers": [
+        "behoort_tot_de_graaf('zes knopen', 'v1')",
+        "behoort_tot_de_graaf('zes knopen', 'v1')",
+        "behoort_tot_de_graaf('zes knopen', 'v1')",
+        "behoort_tot_de_graaf('zes knopen', 'v1')",
+        "behoort_tot_de_graaf('zes knopen', 'v2')",
+        "behoort_tot_de_graaf('zes knopen', 'v2')",
+        "behoort_tot_de_graaf('zes knopen', 'v2')",
+        "behoort_tot_de_graaf('zes knopen', 'v3')",
+        "behoort_tot_de_graaf('zes knopen', 'v3')",
+        "behoort_tot_de_graaf('zes knopen', 'v4')",
+        "behoort_tot_de_graaf('zes knopen', 'v4')",
+        "behoort_tot_de_graaf('zes knopen', 'v2')",
+        "behoort_tot_de_graaf('zes knopen', 'v3')",
+        "behoort_tot_de_graaf('zes knopen', 'v5')",
+        "behoort_tot_de_graaf('zes knopen', 'v6')",
+        "behoort_tot_de_graaf('zes knopen', 'v3')",
+        "behoort_tot_de_graaf('zes knopen', 'v4')",
+        "behoort_tot_de_graaf('zes knopen', 'v6')",
+        "behoort_tot_de_graaf('zes knopen', 'v4')",
+        "behoort_tot_de_graaf('zes knopen', 'v6')",
+        "behoort_tot_de_graaf('zes knopen', 'v5')",
+        "behoort_tot_de_graaf('zes knopen', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('zes knopen', G, H)",
+      "answers": [
+        "grenst_aan('zes knopen', 'v1', 'v2')",
+        "grenst_aan('zes knopen', 'v1', 'v3')",
+        "grenst_aan('zes knopen', 'v1', 'v5')",
+        "grenst_aan('zes knopen', 'v1', 'v6')",
+        "grenst_aan('zes knopen', 'v2', 'v3')",
+        "grenst_aan('zes knopen', 'v2', 'v4')",
+        "grenst_aan('zes knopen', 'v2', 'v6')",
+        "grenst_aan('zes knopen', 'v3', 'v4')",
+        "grenst_aan('zes knopen', 'v3', 'v6')",
+        "grenst_aan('zes knopen', 'v4', 'v5')",
+        "grenst_aan('zes knopen', 'v4', 'v6')",
+        "grenst_aan('zes knopen', 'v2', 'v1')",
+        "grenst_aan('zes knopen', 'v3', 'v1')",
+        "grenst_aan('zes knopen', 'v5', 'v1')",
+        "grenst_aan('zes knopen', 'v6', 'v1')",
+        "grenst_aan('zes knopen', 'v3', 'v2')",
+        "grenst_aan('zes knopen', 'v4', 'v2')",
+        "grenst_aan('zes knopen', 'v6', 'v2')",
+        "grenst_aan('zes knopen', 'v4', 'v3')",
+        "grenst_aan('zes knopen', 'v6', 'v3')",
+        "grenst_aan('zes knopen', 'v5', 'v4')",
+        "grenst_aan('zes knopen', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('zes knopen', 'v1', I)",
+      "answers": [
+        "grenst_aan('zes knopen', 'v1', 'v2')",
+        "grenst_aan('zes knopen', 'v1', 'v3')",
+        "grenst_aan('zes knopen', 'v1', 'v5')",
+        "grenst_aan('zes knopen', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v5', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v5', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v5', 'v6'], K)",
+      "answers": [
+        "struct('le:count', ['v3', 'v5', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5', 'v6'], L)",
+      "answers": [
+        "struct('le:count', ['v5', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v6'], M)",
+      "answers": [
+        "struct('le:count', ['v6'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', [], N)",
+      "answers": [
+        "struct('le:count', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('zes knopen', 'v2', I)",
+      "answers": [
+        "grenst_aan('zes knopen', 'v2', 'v3')",
+        "grenst_aan('zes knopen', 'v2', 'v4')",
+        "grenst_aan('zes knopen', 'v2', 'v6')",
+        "grenst_aan('zes knopen', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4', 'v6'], O)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v6'], P)",
+      "answers": [
+        "struct('le:count', ['v4', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('zes knopen', 'v3', I)",
+      "answers": [
+        "grenst_aan('zes knopen', 'v3', 'v4')",
+        "grenst_aan('zes knopen', 'v3', 'v6')",
+        "grenst_aan('zes knopen', 'v3', 'v1')",
+        "grenst_aan('zes knopen', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v4', 'v6'], Q)",
+      "answers": [
+        "struct('le:count', ['v2', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('zes knopen', 'v4', I)",
+      "answers": [
+        "grenst_aan('zes knopen', 'v4', 'v5')",
+        "grenst_aan('zes knopen', 'v4', 'v6')",
+        "grenst_aan('zes knopen', 'v4', 'v2')",
+        "grenst_aan('zes knopen', 'v4', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('zes knopen', 'v5', I)",
+      "answers": [
+        "grenst_aan('zes knopen', 'v5', 'v1')",
+        "grenst_aan('zes knopen', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4'], R)",
+      "answers": [
+        "struct('le:count', ['v4'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('zes knopen', 'v6', I)",
+      "answers": [
+        "grenst_aan('zes knopen', 'v6', 'v1')",
+        "grenst_aan('zes knopen', 'v6', 'v2')",
+        "grenst_aan('zes knopen', 'v6', 'v3')",
+        "grenst_aan('zes knopen', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v3', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v3', 'v4'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v4'], S)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v4'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4'], T)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heeft_graad('open keten', D, E)",
+      "answers": [
+        "heeft_graad('open keten', 'v1', 1)",
+        "heeft_graad('open keten', 'v2', 2)",
+        "heeft_graad('open keten', 'v2', 2)",
+        "heeft_graad('open keten', 'v3', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "behoort_tot_de_graaf('open keten', U)",
+      "answers": [
+        "behoort_tot_de_graaf('open keten', 'v1')",
+        "behoort_tot_de_graaf('open keten', 'v2')",
+        "behoort_tot_de_graaf('open keten', 'v2')",
+        "behoort_tot_de_graaf('open keten', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('open keten', V, W)",
+      "answers": [
+        "grenst_aan('open keten', 'v1', 'v2')",
+        "grenst_aan('open keten', 'v2', 'v3')",
+        "grenst_aan('open keten', 'v2', 'v1')",
+        "grenst_aan('open keten', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('open keten', 'v1', X)",
+      "answers": [
+        "grenst_aan('open keten', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2'], Y)",
+      "answers": [
+        "struct('le:count', ['v2'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('open keten', 'v2', X)",
+      "answers": [
+        "grenst_aan('open keten', 'v2', 'v3')",
+        "grenst_aan('open keten', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3'], Y)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3'], Z)",
+      "answers": [
+        "struct('le:count', ['v3'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('open keten', 'v3', X)",
+      "answers": [
+        "grenst_aan('open keten', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heeft_graad('twee driehoeken', D, E)",
+      "answers": [
+        "heeft_graad('twee driehoeken', 'v1', 2)",
+        "heeft_graad('twee driehoeken', 'v2', 2)",
+        "heeft_graad('twee driehoeken', 'v3', 2)",
+        "heeft_graad('twee driehoeken', 'v4', 2)",
+        "heeft_graad('twee driehoeken', 'v5', 2)",
+        "heeft_graad('twee driehoeken', 'v6', 2)",
+        "heeft_graad('twee driehoeken', 'v2', 2)",
+        "heeft_graad('twee driehoeken', 'v3', 2)",
+        "heeft_graad('twee driehoeken', 'v1', 2)",
+        "heeft_graad('twee driehoeken', 'v5', 2)",
+        "heeft_graad('twee driehoeken', 'v6', 2)",
+        "heeft_graad('twee driehoeken', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "behoort_tot_de_graaf('twee driehoeken', A1)",
+      "answers": [
+        "behoort_tot_de_graaf('twee driehoeken', 'v1')",
+        "behoort_tot_de_graaf('twee driehoeken', 'v2')",
+        "behoort_tot_de_graaf('twee driehoeken', 'v3')",
+        "behoort_tot_de_graaf('twee driehoeken', 'v4')",
+        "behoort_tot_de_graaf('twee driehoeken', 'v5')",
+        "behoort_tot_de_graaf('twee driehoeken', 'v6')",
+        "behoort_tot_de_graaf('twee driehoeken', 'v2')",
+        "behoort_tot_de_graaf('twee driehoeken', 'v3')",
+        "behoort_tot_de_graaf('twee driehoeken', 'v1')",
+        "behoort_tot_de_graaf('twee driehoeken', 'v5')",
+        "behoort_tot_de_graaf('twee driehoeken', 'v6')",
+        "behoort_tot_de_graaf('twee driehoeken', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('twee driehoeken', B1, C1)",
+      "answers": [
+        "grenst_aan('twee driehoeken', 'v1', 'v2')",
+        "grenst_aan('twee driehoeken', 'v2', 'v3')",
+        "grenst_aan('twee driehoeken', 'v3', 'v1')",
+        "grenst_aan('twee driehoeken', 'v4', 'v5')",
+        "grenst_aan('twee driehoeken', 'v5', 'v6')",
+        "grenst_aan('twee driehoeken', 'v6', 'v4')",
+        "grenst_aan('twee driehoeken', 'v2', 'v1')",
+        "grenst_aan('twee driehoeken', 'v3', 'v2')",
+        "grenst_aan('twee driehoeken', 'v1', 'v3')",
+        "grenst_aan('twee driehoeken', 'v5', 'v4')",
+        "grenst_aan('twee driehoeken', 'v6', 'v5')",
+        "grenst_aan('twee driehoeken', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('twee driehoeken', 'v1', D1)",
+      "answers": [
+        "grenst_aan('twee driehoeken', 'v1', 'v2')",
+        "grenst_aan('twee driehoeken', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3'], E1)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('twee driehoeken', 'v2', D1)",
+      "answers": [
+        "grenst_aan('twee driehoeken', 'v2', 'v3')",
+        "grenst_aan('twee driehoeken', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('twee driehoeken', 'v3', D1)",
+      "answers": [
+        "grenst_aan('twee driehoeken', 'v3', 'v1')",
+        "grenst_aan('twee driehoeken', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2'], E1)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('twee driehoeken', 'v4', D1)",
+      "answers": [
+        "grenst_aan('twee driehoeken', 'v4', 'v5')",
+        "grenst_aan('twee driehoeken', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('twee driehoeken', 'v5', D1)",
+      "answers": [
+        "grenst_aan('twee driehoeken', 'v5', 'v6')",
+        "grenst_aan('twee driehoeken', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grenst_aan('twee driehoeken', 'v6', D1)",
+      "answers": [
+        "grenst_aan('twee driehoeken', 'v6', 'v4')",
+        "grenst_aan('twee driehoeken', 'v6', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v5'], E1)",
+      "answers": [
+        "struct('le:count', ['v4', 'v5'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5'], F1)",
+      "answers": [
+        "struct('le:count', ['v5'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'circuits', G1, H1)",
+      "answers": [
+        "struct('le:answer', 'circuits', 'zes knopen', 'circuit bestaat')",
+        "struct('le:answer', 'circuits', 'zes knopen', 'circuit bestaat')",
+        "struct('le:answer', 'circuits', 'zes knopen', 'circuit bestaat')",
+        "struct('le:answer', 'circuits', 'zes knopen', 'circuit bestaat')",
+        "struct('le:answer', 'circuits', 'open keten', 'oneven graad')",
+        "struct('le:answer', 'circuits', 'open keten', 'oneven graad')",
+        "struct('le:answer', 'circuits', 'twee driehoeken', 'niet samenhangend')",
+        "struct('le:answer', 'circuits', 'twee driehoeken', 'niet samenhangend')",
+        "struct('le:answer', 'circuits', 'twee driehoeken', 'niet samenhangend')",
+        "struct('le:answer', 'circuits', 'twee driehoeken', 'niet samenhangend')",
+        "struct('le:answer', 'circuits', 'twee driehoeken', 'niet samenhangend')",
+        "struct('le:answer', 'circuits', 'twee driehoeken', 'niet samenhangend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_graaf_krijgt_oordeel('zes knopen', I1)",
+      "answers": [
+        "de_graaf_krijgt_oordeel('zes knopen', 'circuit bestaat')",
+        "de_graaf_krijgt_oordeel('zes knopen', 'circuit bestaat')",
+        "de_graaf_krijgt_oordeel('zes knopen', 'circuit bestaat')",
+        "de_graaf_krijgt_oordeel('zes knopen', 'circuit bestaat')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('zes knopen', 'v1')",
+      "answers": [
+        "is_bereikbaar('zes knopen', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('zes knopen', 'v2')",
+      "answers": [
+        "is_bereikbaar('zes knopen', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('zes knopen', 'v3')",
+      "answers": [
+        "is_bereikbaar('zes knopen', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('zes knopen', 'v4')",
+      "answers": [
+        "is_bereikbaar('zes knopen', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('zes knopen', 'v5')",
+      "answers": [
+        "is_bereikbaar('zes knopen', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('zes knopen', 'v6')",
+      "answers": [
+        "is_bereikbaar('zes knopen', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "behoort_tot_de_graaf('zes knopen', 'v1')",
+      "answers": [
+        "behoort_tot_de_graaf('zes knopen', 'v1')",
+        "behoort_tot_de_graaf('zes knopen', 'v1')",
+        "behoort_tot_de_graaf('zes knopen', 'v1')",
+        "behoort_tot_de_graaf('zes knopen', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('de_graaf_krijgt_oordeel#1', 'zes knopen', 'niet samenhangend')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('de_graaf_krijgt_oordeel#1', 'zes knopen', 'oneven graad')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_graaf_krijgt_oordeel('open keten', I1)",
+      "answers": [
+        "de_graaf_krijgt_oordeel('open keten', 'oneven graad')",
+        "de_graaf_krijgt_oordeel('open keten', 'oneven graad')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('open keten', 'v1')",
+      "answers": [
+        "is_bereikbaar('open keten', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('open keten', 'v2')",
+      "answers": [
+        "is_bereikbaar('open keten', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('open keten', 'v3')",
+      "answers": [
+        "is_bereikbaar('open keten', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "behoort_tot_de_graaf('open keten', 'v1')",
+      "answers": [
+        "behoort_tot_de_graaf('open keten', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('de_graaf_krijgt_oordeel#1', 'open keten', 'niet samenhangend')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('de_graaf_krijgt_oordeel#1', 'open keten', 'oneven graad')",
+      "answers": [
+        "struct('de_graaf_krijgt_oordeel#1', 'open keten', 'oneven graad')",
+        "struct('de_graaf_krijgt_oordeel#1', 'open keten', 'oneven graad')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_graaf_krijgt_oordeel('twee driehoeken', I1)",
+      "answers": [
+        "de_graaf_krijgt_oordeel('twee driehoeken', 'niet samenhangend')",
+        "de_graaf_krijgt_oordeel('twee driehoeken', 'niet samenhangend')",
+        "de_graaf_krijgt_oordeel('twee driehoeken', 'niet samenhangend')",
+        "de_graaf_krijgt_oordeel('twee driehoeken', 'niet samenhangend')",
+        "de_graaf_krijgt_oordeel('twee driehoeken', 'niet samenhangend')",
+        "de_graaf_krijgt_oordeel('twee driehoeken', 'niet samenhangend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('twee driehoeken', 'v1')",
+      "answers": [
+        "is_bereikbaar('twee driehoeken', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('twee driehoeken', 'v2')",
+      "answers": [
+        "is_bereikbaar('twee driehoeken', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('twee driehoeken', 'v3')",
+      "answers": [
+        "is_bereikbaar('twee driehoeken', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('twee driehoeken', 'v4')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('twee driehoeken', 'v5')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar('twee driehoeken', 'v6')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "behoort_tot_de_graaf('twee driehoeken', 'v1')",
+      "answers": [
+        "behoort_tot_de_graaf('twee driehoeken', 'v1')",
+        "behoort_tot_de_graaf('twee driehoeken', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('de_graaf_krijgt_oordeel#1', 'twee driehoeken', 'niet samenhangend')",
+      "answers": [
+        "struct('de_graaf_krijgt_oordeel#1', 'twee driehoeken', 'niet samenhangend')",
+        "struct('de_graaf_krijgt_oordeel#1', 'twee driehoeken', 'niet samenhangend')",
+        "struct('de_graaf_krijgt_oordeel#1', 'twee driehoeken', 'niet samenhangend')",
+        "struct('de_graaf_krijgt_oordeel#1', 'twee driehoeken', 'niet samenhangend')",
+        "struct('de_graaf_krijgt_oordeel#1', 'twee driehoeken', 'niet samenhangend')",
+        "struct('de_graaf_krijgt_oordeel#1', 'twee driehoeken', 'niet samenhangend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bereikbaar(J1, K1)",
+      "answers": [
+        "is_bereikbaar('zes knopen', 'v1')",
+        "is_bereikbaar('open keten', 'v1')",
+        "is_bereikbaar('twee driehoeken', 'v1')",
+        "is_bereikbaar('zes knopen', 'v2')",
+        "is_bereikbaar('zes knopen', 'v3')",
+        "is_bereikbaar('zes knopen', 'v5')",
+        "is_bereikbaar('zes knopen', 'v6')",
+        "is_bereikbaar('open keten', 'v2')",
+        "is_bereikbaar('twee driehoeken', 'v2')",
+        "is_bereikbaar('twee driehoeken', 'v3')",
+        "is_bereikbaar('zes knopen', 'v4')",
+        "is_bereikbaar('open keten', 'v3')"
+      ]
+    }
+  ]
+}

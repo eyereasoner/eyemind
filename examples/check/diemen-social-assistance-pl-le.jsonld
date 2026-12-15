@@ -1,0 +1,24 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 12,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'kontrola', 'Diemen', 'dossier-Diemen')",
+    "struct('le:answer', 'kontrola', 'kategoria-1', 'dossier-lichter')",
+    "struct('le:answer', 'środek', 'Diemen', 'dossier-Diemen', 'Diemen art. 9', 30, 1)",
+    "struct('le:answer', 'środek', 'kategoria-1', 'dossier-lichter', 'Diemen art. 9', 5, 1)",
+    "struct('le:answer', 'obniżenie', 'Diemen', 'dossier-Diemen', 3275130)",
+    "struct('le:answer', 'obniżenie', 'kategoria-1', 'dossier-lichter', 545855)",
+    "struct('le:answer', 'świadczenie', 'Diemen', 'dossier-Diemen', 7641970)",
+    "struct('le:answer', 'świadczenie', 'kategoria-1', 'dossier-lichter', 10371245)",
+    "struct('le:answer', 'uzasadnienie', 'Diemen', 'dossier-Diemen', 'Awb 3:46')",
+    "struct('le:answer', 'uzasadnienie', 'kategoria-1', 'dossier-lichter', 'Awb 3:46')",
+    "struct('le:answer', 'sprzeciw', 'Diemen', 'dossier-Diemen', 6, 'Awb 6:7')",
+    "struct('le:answer', 'sprzeciw', 'kategoria-1', 'dossier-lichter', 6, 'Awb 6:7')"
+  ],
+  "halted": false,
+  "failures": []
+}

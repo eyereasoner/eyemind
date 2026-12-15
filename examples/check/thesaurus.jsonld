@@ -1,0 +1,31 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 19,
+  "steps": 31,
+  "answers": [
+    "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), iri('https://example.org/transport#scheme'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#cycling'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#related'), iri('https://example.org/transport#walking'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#walking'), 'default_graph')",
+    "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#cycling'), 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

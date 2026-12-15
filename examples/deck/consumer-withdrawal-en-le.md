@@ -2,7 +2,7 @@
 
 *When a withdrawal period starts and ends, who has no right to withdraw, and what must be refunded by when.*
 
-[consumer-withdrawal-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-en-le)
+[consumer-withdrawal-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-pl-le)
 
@@ -117,7 +117,7 @@ on there being no record at all of the goods being sent back.
 node bin/eyemind.js examples/consumer-withdrawal-en.le
 node bin/eyemind.js --program examples/consumer-withdrawal-en.le > /tmp/consumer-withdrawal-en-le.js
 node bin/eyemind.js --proof examples/consumer-withdrawal-en.le
-node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-en-le.js examples/consumer-withdrawal-en.le
+node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-en-le.jsonld examples/consumer-withdrawal-en.le
 node bin/eyemind.js --explain examples/consumer-withdrawal-en.le
 ```
 

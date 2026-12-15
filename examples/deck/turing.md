@@ -2,7 +2,7 @@
 
 *The simplest model of a computer, adding one to a binary number, step by step.*
 
-[turing.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/turing.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/turing.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/turing.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/turing.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=turing)
+[turing.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/turing.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/turing.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/turing.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/turing.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=turing)
 
 ---
 
@@ -229,7 +229,7 @@ cell just past the last digit, which the machine visited; it is not a digit.
 
 `eyemind --proof` writes down how it reached each answer. The full proof has
 105 lines and 98 call tables
-([proof/turing.js](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/turing.js)).
+([proof/turing.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/turing.jsonld)).
 Here are its claims and the complete set of tables for the first claim,
 101001 + 1:
 
@@ -353,7 +353,7 @@ are every answer of the original questions.
 eyemind examples/turing.jsonld            # the answers
 eyemind --proof examples/turing.jsonld    # answers with their proof
 eyemind -c examples/turing.jsonld
-eyemind --check-proof examples/proof/turing.js examples/turing.jsonld
+eyemind --check-proof examples/proof/turing.jsonld examples/turing.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=turing).

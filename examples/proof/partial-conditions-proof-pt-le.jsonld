@@ -1,0 +1,88 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'mais-de-65', 'data-de-nascimento')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'rendimento-abaixo-do-limite', 'dado-de-rendimento')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'mais-de-65', 'confirmação-de-prova')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'rendimento-abaixo-do-limite', 'confirmação-de-prova')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'cartão de desconto', 'pedidos fictícios', 'pedido-Ada', 'Ada')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'cartão de desconto', 'pedidos fictícios', 'pedido-Bo', 'Bo')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'fundamentos', A, B, C, D, E)",
+      "answers": [
+        "struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'mais-de-65', 'data-de-nascimento')",
+        "struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'rendimento-abaixo-do-limite', 'dado-de-rendimento')",
+        "struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'mais-de-65', 'confirmação-de-prova')",
+        "struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'rendimento-abaixo-do-limite', 'confirmação-de-prova')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('de_demonstra_através_de', 'pedidos fictícios', F, G, H, I)",
+      "answers": [
+        "struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'mais-de-65', 'data-de-nascimento')",
+        "struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'rendimento-abaixo-do-limite', 'dado-de-rendimento')",
+        "struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'mais-de-65', 'confirmação-de-prova')",
+        "struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'rendimento-abaixo-do-limite', 'confirmação-de-prova')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'cartão de desconto', J, K, L)",
+      "answers": [
+        "struct('le:answer', 'cartão de desconto', 'pedidos fictícios', 'pedido-Ada', 'Ada')",
+        "struct('le:answer', 'cartão de desconto', 'pedidos fictícios', 'pedido-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('de_cumpre_as_condições_de_o_cartão_de_desconto', 'pedidos fictícios', M, N)",
+      "answers": [
+        "struct('de_cumpre_as_condições_de_o_cartão_de_desconto', 'pedidos fictícios', 'pedido-Ada', 'Ada')",
+        "struct('de_cumpre_as_condições_de_o_cartão_de_desconto', 'pedidos fictícios', 'pedido-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('de_demonstra_através_de', 'pedidos fictícios', O, P, 'mais-de-65', Q)",
+      "answers": [
+        "struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'mais-de-65', 'data-de-nascimento')",
+        "struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'mais-de-65', 'confirmação-de-prova')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'rendimento-abaixo-do-limite', R)",
+      "answers": [
+        "struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'rendimento-abaixo-do-limite', 'dado-de-rendimento')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'rendimento-abaixo-do-limite', R)",
+      "answers": [
+        "struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'rendimento-abaixo-do-limite', 'confirmação-de-prova')"
+      ]
+    }
+  ]
+}

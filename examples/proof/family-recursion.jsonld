@@ -1,0 +1,82 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#bob'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#cat'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'), 'default_graph')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#bob'), 'default_graph')",
+        "result_rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#cat'), 'default_graph')",
+        "result_rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), E, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#bob'), 'default_graph')",
+        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#cat'), 'default_graph')",
+        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#parent'), F, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#parent'), iri('http://example.org/family#bob'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestor'), G, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#cat'), 'default_graph')",
+        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#parent'), H, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#parent'), iri('http://example.org/family#cat'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family#cat'), iri('http://example.org/family#ancestor'), I, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/family#cat'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family#cat'), iri('http://example.org/family#parent'), J, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/family#cat'), iri('http://example.org/family#parent'), iri('http://example.org/family#dan'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family#dan'), iri('http://example.org/family#ancestor'), K, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/family#dan'), iri('http://example.org/family#parent'), L, 'default_graph')",
+      "answers": []
+    }
+  ]
+}

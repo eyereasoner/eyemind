@@ -1,0 +1,5208 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 5, ['b', 'a', 'a', 'a', 'e'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 5, ['a', 'a', 'b', 'e', 'a'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 5, ['a', 'b', 'b', 'b', 'a'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 5, ['b', 'b', 'a', 'a', 'b'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['cyclic'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['changed'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['cyclic', 'e'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['changed', 'e'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['cyclic'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['changed'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 4, ['cyclic'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Step",
+      "fact": "complete('cyclic')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        }
+      ],
+      "uses": [
+        "table_name('cyclic')",
+        "not(struct('$pl:forall:1', 'cyclic'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "complete('changed')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        }
+      ],
+      "uses": [
+        "table_name('changed')",
+        "not(struct('$pl:forall:1', 'changed'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('cyclic', 'e', 'e', 'e')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['e', 'a', 'b']"
+        },
+        {
+          "variable": "Right",
+          "value": "'e'"
+        },
+        {
+          "variable": "Position",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "column('e', 0)",
+        "row('cyclic', 'e', ['e', 'a', 'b'])",
+        "column('e', 0)",
+        "nth0(0, ['e', 'a', 'b'], 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nth0(0, ['e', 'a', 'b'], 'e')",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "L",
+          "value": "['e', 'a', 'b']"
+        },
+        {
+          "variable": "E",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 0, ['e', 'a', 'b'])",
+        "struct('$pl:nth', ['e', 'a', 'b'], 0, 0, 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:nth0/3:bbf', 0, ['e', 'a', 'b'])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['e', 'a', 'b']"
+        },
+        {
+          "variable": "Right",
+          "value": "'e'"
+        },
+        {
+          "variable": "Position",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "column('e', 0)",
+        "row('cyclic', 'e', ['e', 'a', 'b'])",
+        "column('e', 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['e', 'a', 'b'], 0, 0, 'e')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "['a', 'b']"
+        },
+        {
+          "variable": "I",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 0)",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "L",
+          "value": "['e', 'a', 'b']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 0, ['e', 'a', 'b'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('changed', 'e', 'e', 'e')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Row",
+          "value": "['e', 'a', 'b']"
+        },
+        {
+          "variable": "Right",
+          "value": "'e'"
+        },
+        {
+          "variable": "Position",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "column('e', 0)",
+        "row('changed', 'e', ['e', 'a', 'b'])",
+        "column('e', 0)",
+        "nth0(0, ['e', 'a', 'b'], 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('cyclic', 'a', 'e', 'a')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['a', 'b', 'e']"
+        },
+        {
+          "variable": "Right",
+          "value": "'e'"
+        },
+        {
+          "variable": "Position",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "column('a', 1)",
+        "row('cyclic', 'a', ['a', 'b', 'e'])",
+        "column('e', 0)",
+        "nth0(0, ['a', 'b', 'e'], 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nth0(0, ['a', 'b', 'e'], 'a')",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "L",
+          "value": "['a', 'b', 'e']"
+        },
+        {
+          "variable": "E",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 0, ['a', 'b', 'e'])",
+        "struct('$pl:nth', ['a', 'b', 'e'], 0, 0, 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:nth0/3:bbf', 0, ['a', 'b', 'e'])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['a', 'b', 'e']"
+        },
+        {
+          "variable": "Right",
+          "value": "'e'"
+        },
+        {
+          "variable": "Position",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "column('a', 1)",
+        "row('cyclic', 'a', ['a', 'b', 'e'])",
+        "column('e', 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['a', 'b', 'e'], 0, 0, 'a')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "['b', 'e']"
+        },
+        {
+          "variable": "I",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 0)",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "L",
+          "value": "['a', 'b', 'e']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 0, ['a', 'b', 'e'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('changed', 'a', 'e', 'a')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Row",
+          "value": "['a', 'a', 'e']"
+        },
+        {
+          "variable": "Right",
+          "value": "'e'"
+        },
+        {
+          "variable": "Position",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "column('a', 1)",
+        "row('changed', 'a', ['a', 'a', 'e'])",
+        "column('e', 0)",
+        "nth0(0, ['a', 'a', 'e'], 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nth0(0, ['a', 'a', 'e'], 'a')",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "L",
+          "value": "['a', 'a', 'e']"
+        },
+        {
+          "variable": "E",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 0, ['a', 'a', 'e'])",
+        "struct('$pl:nth', ['a', 'a', 'e'], 0, 0, 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:nth0/3:bbf', 0, ['a', 'a', 'e'])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Row",
+          "value": "['a', 'a', 'e']"
+        },
+        {
+          "variable": "Right",
+          "value": "'e'"
+        },
+        {
+          "variable": "Position",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "column('a', 1)",
+        "row('changed', 'a', ['a', 'a', 'e'])",
+        "column('e', 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['a', 'a', 'e'], 0, 0, 'a')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "['a', 'e']"
+        },
+        {
+          "variable": "I",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 0)",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "L",
+          "value": "['a', 'a', 'e']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 0, ['a', 'a', 'e'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('cyclic', 'b', 'e', 'b')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'b'"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['b', 'e', 'a']"
+        },
+        {
+          "variable": "Right",
+          "value": "'e'"
+        },
+        {
+          "variable": "Position",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "column('b', 2)",
+        "row('cyclic', 'b', ['b', 'e', 'a'])",
+        "column('e', 0)",
+        "nth0(0, ['b', 'e', 'a'], 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nth0(0, ['b', 'e', 'a'], 'b')",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "L",
+          "value": "['b', 'e', 'a']"
+        },
+        {
+          "variable": "E",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 0, ['b', 'e', 'a'])",
+        "struct('$pl:nth', ['b', 'e', 'a'], 0, 0, 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:nth0/3:bbf', 0, ['b', 'e', 'a'])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'b'"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['b', 'e', 'a']"
+        },
+        {
+          "variable": "Right",
+          "value": "'e'"
+        },
+        {
+          "variable": "Position",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "column('b', 2)",
+        "row('cyclic', 'b', ['b', 'e', 'a'])",
+        "column('e', 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['b', 'e', 'a'], 0, 0, 'b')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": "'b'"
+        },
+        {
+          "variable": "_0",
+          "value": "['e', 'a']"
+        },
+        {
+          "variable": "I",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 0)",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "L",
+          "value": "['b', 'e', 'a']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 0, ['b', 'e', 'a'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('changed', 'b', 'e', 'b')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'b'"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Row",
+          "value": "['b', 'e', 'a']"
+        },
+        {
+          "variable": "Right",
+          "value": "'e'"
+        },
+        {
+          "variable": "Position",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "column('b', 2)",
+        "row('changed', 'b', ['b', 'e', 'a'])",
+        "column('e', 0)",
+        "nth0(0, ['b', 'e', 'a'], 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('cyclic', 'e', 'a', 'a')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['e', 'a', 'b']"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        },
+        {
+          "variable": "Position",
+          "value": "1"
+        },
+        {
+          "variable": "Value",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "column('e', 0)",
+        "row('cyclic', 'e', ['e', 'a', 'b'])",
+        "column('a', 1)",
+        "nth0(1, ['e', 'a', 'b'], 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nth0(1, ['e', 'a', 'b'], 'a')",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "L",
+          "value": "['e', 'a', 'b']"
+        },
+        {
+          "variable": "E",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 1, ['e', 'a', 'b'])",
+        "struct('$pl:nth', ['e', 'a', 'b'], 0, 1, 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:nth0/3:bbf', 1, ['e', 'a', 'b'])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['e', 'a', 'b']"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        },
+        {
+          "variable": "Position",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "column('e', 0)",
+        "row('cyclic', 'e', ['e', 'a', 'b'])",
+        "column('a', 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['e', 'a', 'b'], 0, 1, 'a')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'e'"
+        },
+        {
+          "variable": "T",
+          "value": "['a', 'b']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        },
+        {
+          "variable": "E",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 1)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))",
+        "struct('$pl:nth', ['a', 'b'], 1, 1, 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 1)",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "L",
+          "value": "['e', 'a', 'b']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 1, ['e', 'a', 'b'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['a', 'b'], 1, 1, 'a')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "['b']"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 1)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'e'"
+        },
+        {
+          "variable": "T",
+          "value": "['a', 'b']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 1)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('changed', 'e', 'a', 'a')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Row",
+          "value": "['e', 'a', 'b']"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        },
+        {
+          "variable": "Position",
+          "value": "1"
+        },
+        {
+          "variable": "Value",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "column('e', 0)",
+        "row('changed', 'e', ['e', 'a', 'b'])",
+        "column('a', 1)",
+        "nth0(1, ['e', 'a', 'b'], 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('cyclic', 'a', 'a', 'b')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['a', 'b', 'e']"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        },
+        {
+          "variable": "Position",
+          "value": "1"
+        },
+        {
+          "variable": "Value",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "column('a', 1)",
+        "row('cyclic', 'a', ['a', 'b', 'e'])",
+        "column('a', 1)",
+        "nth0(1, ['a', 'b', 'e'], 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nth0(1, ['a', 'b', 'e'], 'b')",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "L",
+          "value": "['a', 'b', 'e']"
+        },
+        {
+          "variable": "E",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 1, ['a', 'b', 'e'])",
+        "struct('$pl:nth', ['a', 'b', 'e'], 0, 1, 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:nth0/3:bbf', 1, ['a', 'b', 'e'])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['a', 'b', 'e']"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        },
+        {
+          "variable": "Position",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "column('a', 1)",
+        "row('cyclic', 'a', ['a', 'b', 'e'])",
+        "column('a', 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['a', 'b', 'e'], 0, 1, 'b')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['b', 'e']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        },
+        {
+          "variable": "E",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 1)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))",
+        "struct('$pl:nth', ['b', 'e'], 1, 1, 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 1)",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "L",
+          "value": "['a', 'b', 'e']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 1, ['a', 'b', 'e'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['b', 'e'], 1, 1, 'b')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": "'b'"
+        },
+        {
+          "variable": "_0",
+          "value": "['e']"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 1)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['b', 'e']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 1)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('changed', 'a', 'a', 'a')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Row",
+          "value": "['a', 'a', 'e']"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        },
+        {
+          "variable": "Position",
+          "value": "1"
+        },
+        {
+          "variable": "Value",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "column('a', 1)",
+        "row('changed', 'a', ['a', 'a', 'e'])",
+        "column('a', 1)",
+        "nth0(1, ['a', 'a', 'e'], 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nth0(1, ['a', 'a', 'e'], 'a')",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "L",
+          "value": "['a', 'a', 'e']"
+        },
+        {
+          "variable": "E",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 1, ['a', 'a', 'e'])",
+        "struct('$pl:nth', ['a', 'a', 'e'], 0, 1, 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:nth0/3:bbf', 1, ['a', 'a', 'e'])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Row",
+          "value": "['a', 'a', 'e']"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        },
+        {
+          "variable": "Position",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "column('a', 1)",
+        "row('changed', 'a', ['a', 'a', 'e'])",
+        "column('a', 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['a', 'a', 'e'], 0, 1, 'a')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['a', 'e']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        },
+        {
+          "variable": "E",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 1)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))",
+        "struct('$pl:nth', ['a', 'e'], 1, 1, 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 1)",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "L",
+          "value": "['a', 'a', 'e']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 1, ['a', 'a', 'e'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['a', 'e'], 1, 1, 'a')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "['e']"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'e'], 1, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'e'], 1, 1)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['a', 'e']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 1)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('cyclic', 'b', 'a', 'e')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'b'"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['b', 'e', 'a']"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        },
+        {
+          "variable": "Position",
+          "value": "1"
+        },
+        {
+          "variable": "Value",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "column('b', 2)",
+        "row('cyclic', 'b', ['b', 'e', 'a'])",
+        "column('a', 1)",
+        "nth0(1, ['b', 'e', 'a'], 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nth0(1, ['b', 'e', 'a'], 'e')",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "L",
+          "value": "['b', 'e', 'a']"
+        },
+        {
+          "variable": "E",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 1, ['b', 'e', 'a'])",
+        "struct('$pl:nth', ['b', 'e', 'a'], 0, 1, 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:nth0/3:bbf', 1, ['b', 'e', 'a'])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'b'"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['b', 'e', 'a']"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        },
+        {
+          "variable": "Position",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "column('b', 2)",
+        "row('cyclic', 'b', ['b', 'e', 'a'])",
+        "column('a', 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['b', 'e', 'a'], 0, 1, 'e')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'b'"
+        },
+        {
+          "variable": "T",
+          "value": "['e', 'a']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        },
+        {
+          "variable": "E",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 1)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))",
+        "struct('$pl:nth', ['e', 'a'], 1, 1, 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 1)",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "L",
+          "value": "['b', 'e', 'a']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 1, ['b', 'e', 'a'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['e', 'a'], 1, 1, 'e')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "['a']"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 1)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'b'"
+        },
+        {
+          "variable": "T",
+          "value": "['e', 'a']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 1)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('changed', 'b', 'a', 'e')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'b'"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Row",
+          "value": "['b', 'e', 'a']"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        },
+        {
+          "variable": "Position",
+          "value": "1"
+        },
+        {
+          "variable": "Value",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "column('b', 2)",
+        "row('changed', 'b', ['b', 'e', 'a'])",
+        "column('a', 1)",
+        "nth0(1, ['b', 'e', 'a'], 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('cyclic', 'e', 'b', 'b')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['e', 'a', 'b']"
+        },
+        {
+          "variable": "Right",
+          "value": "'b'"
+        },
+        {
+          "variable": "Position",
+          "value": "2"
+        },
+        {
+          "variable": "Value",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "column('e', 0)",
+        "row('cyclic', 'e', ['e', 'a', 'b'])",
+        "column('b', 2)",
+        "nth0(2, ['e', 'a', 'b'], 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nth0(2, ['e', 'a', 'b'], 'b')",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "L",
+          "value": "['e', 'a', 'b']"
+        },
+        {
+          "variable": "E",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 2, ['e', 'a', 'b'])",
+        "struct('$pl:nth', ['e', 'a', 'b'], 0, 2, 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:nth0/3:bbf', 2, ['e', 'a', 'b'])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['e', 'a', 'b']"
+        },
+        {
+          "variable": "Right",
+          "value": "'b'"
+        },
+        {
+          "variable": "Position",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "column('e', 0)",
+        "row('cyclic', 'e', ['e', 'a', 'b'])",
+        "column('b', 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['e', 'a', 'b'], 0, 2, 'b')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'e'"
+        },
+        {
+          "variable": "T",
+          "value": "['a', 'b']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        },
+        {
+          "variable": "E",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 2)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))",
+        "struct('$pl:nth', ['a', 'b'], 1, 2, 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 2)",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "L",
+          "value": "['e', 'a', 'b']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 2, ['e', 'a', 'b'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['a', 'b'], 1, 2, 'b')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['b']"
+        },
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "E",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 2)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))",
+        "struct('$pl:nth', ['b'], 2, 2, 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 2)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'e'"
+        },
+        {
+          "variable": "T",
+          "value": "['a', 'b']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 2)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['b'], 2, 2, 'b')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": "'b'"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 2)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['b']"
+        },
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 2)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('changed', 'e', 'b', 'b')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Row",
+          "value": "['e', 'a', 'b']"
+        },
+        {
+          "variable": "Right",
+          "value": "'b'"
+        },
+        {
+          "variable": "Position",
+          "value": "2"
+        },
+        {
+          "variable": "Value",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "column('e', 0)",
+        "row('changed', 'e', ['e', 'a', 'b'])",
+        "column('b', 2)",
+        "nth0(2, ['e', 'a', 'b'], 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('cyclic', 'a', 'b', 'e')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['a', 'b', 'e']"
+        },
+        {
+          "variable": "Right",
+          "value": "'b'"
+        },
+        {
+          "variable": "Position",
+          "value": "2"
+        },
+        {
+          "variable": "Value",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "column('a', 1)",
+        "row('cyclic', 'a', ['a', 'b', 'e'])",
+        "column('b', 2)",
+        "nth0(2, ['a', 'b', 'e'], 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nth0(2, ['a', 'b', 'e'], 'e')",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "L",
+          "value": "['a', 'b', 'e']"
+        },
+        {
+          "variable": "E",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 2, ['a', 'b', 'e'])",
+        "struct('$pl:nth', ['a', 'b', 'e'], 0, 2, 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:nth0/3:bbf', 2, ['a', 'b', 'e'])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['a', 'b', 'e']"
+        },
+        {
+          "variable": "Right",
+          "value": "'b'"
+        },
+        {
+          "variable": "Position",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "column('a', 1)",
+        "row('cyclic', 'a', ['a', 'b', 'e'])",
+        "column('b', 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['a', 'b', 'e'], 0, 2, 'e')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['b', 'e']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        },
+        {
+          "variable": "E",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 2)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))",
+        "struct('$pl:nth', ['b', 'e'], 1, 2, 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 2)",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "L",
+          "value": "['a', 'b', 'e']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 2, ['a', 'b', 'e'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['b', 'e'], 1, 2, 'e')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'b'"
+        },
+        {
+          "variable": "T",
+          "value": "['e']"
+        },
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "E",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 2)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))",
+        "struct('$pl:nth', ['e'], 2, 2, 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 2)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['b', 'e']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 2)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['e'], 2, 2, 'e')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e'], 2, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['e'], 2, 2)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'b'"
+        },
+        {
+          "variable": "T",
+          "value": "['e']"
+        },
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 2)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('changed', 'a', 'b', 'e')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Row",
+          "value": "['a', 'a', 'e']"
+        },
+        {
+          "variable": "Right",
+          "value": "'b'"
+        },
+        {
+          "variable": "Position",
+          "value": "2"
+        },
+        {
+          "variable": "Value",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "column('a', 1)",
+        "row('changed', 'a', ['a', 'a', 'e'])",
+        "column('b', 2)",
+        "nth0(2, ['a', 'a', 'e'], 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nth0(2, ['a', 'a', 'e'], 'e')",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "L",
+          "value": "['a', 'a', 'e']"
+        },
+        {
+          "variable": "E",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 2, ['a', 'a', 'e'])",
+        "struct('$pl:nth', ['a', 'a', 'e'], 0, 2, 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:nth0/3:bbf', 2, ['a', 'a', 'e'])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Row",
+          "value": "['a', 'a', 'e']"
+        },
+        {
+          "variable": "Right",
+          "value": "'b'"
+        },
+        {
+          "variable": "Position",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "column('a', 1)",
+        "row('changed', 'a', ['a', 'a', 'e'])",
+        "column('b', 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['a', 'a', 'e'], 0, 2, 'e')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['a', 'e']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        },
+        {
+          "variable": "E",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 2)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))",
+        "struct('$pl:nth', ['a', 'e'], 1, 2, 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 2)",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "L",
+          "value": "['a', 'a', 'e']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 2, ['a', 'a', 'e'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['a', 'e'], 1, 2, 'e')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['e']"
+        },
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "E",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'e'], 1, 2)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))",
+        "struct('$pl:nth', ['e'], 2, 2, 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'e'], 1, 2)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['a', 'e']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 2)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('cyclic', 'b', 'b', 'a')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'b'"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['b', 'e', 'a']"
+        },
+        {
+          "variable": "Right",
+          "value": "'b'"
+        },
+        {
+          "variable": "Position",
+          "value": "2"
+        },
+        {
+          "variable": "Value",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "column('b', 2)",
+        "row('cyclic', 'b', ['b', 'e', 'a'])",
+        "column('b', 2)",
+        "nth0(2, ['b', 'e', 'a'], 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nth0(2, ['b', 'e', 'a'], 'a')",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "L",
+          "value": "['b', 'e', 'a']"
+        },
+        {
+          "variable": "E",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 2, ['b', 'e', 'a'])",
+        "struct('$pl:nth', ['b', 'e', 'a'], 0, 2, 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:nth0/3:bbf', 2, ['b', 'e', 'a'])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'b'"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Row",
+          "value": "['b', 'e', 'a']"
+        },
+        {
+          "variable": "Right",
+          "value": "'b'"
+        },
+        {
+          "variable": "Position",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "column('b', 2)",
+        "row('cyclic', 'b', ['b', 'e', 'a'])",
+        "column('b', 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['b', 'e', 'a'], 0, 2, 'a')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'b'"
+        },
+        {
+          "variable": "T",
+          "value": "['e', 'a']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        },
+        {
+          "variable": "E",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 2)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))",
+        "struct('$pl:nth', ['e', 'a'], 1, 2, 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 2)",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "L",
+          "value": "['b', 'e', 'a']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:nth0/3:bbf', 2, ['b', 'e', 'a'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['e', 'a'], 1, 2, 'a')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'e'"
+        },
+        {
+          "variable": "T",
+          "value": "['a']"
+        },
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "E",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 2)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))",
+        "struct('$pl:nth', ['a'], 2, 2, 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 2)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'b'"
+        },
+        {
+          "variable": "T",
+          "value": "['e', 'a']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 2)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:nth', ['a'], 2, 2, 'a')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": "'a'"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a'], 2, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a'], 2, 2)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'e'"
+        },
+        {
+          "variable": "T",
+          "value": "['a']"
+        },
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 2)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('changed', 'b', 'b', 'a')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'b'"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Row",
+          "value": "['b', 'e', 'a']"
+        },
+        {
+          "variable": "Right",
+          "value": "'b'"
+        },
+        {
+          "variable": "Position",
+          "value": "2"
+        },
+        {
+          "variable": "Value",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "column('b', 2)",
+        "row('changed', 'b', ['b', 'e', 'a'])",
+        "column('b', 2)",
+        "nth0(2, ['b', 'e', 'a'], 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'e'"
+        },
+        {
+          "variable": "T",
+          "value": "['a', 'b']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['b', 'e']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'e'], 1, 0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['a', 'e']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'b'"
+        },
+        {
+          "variable": "T",
+          "value": "['e', 'a']"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['b']"
+        },
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 0)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 1)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'a'"
+        },
+        {
+          "variable": "T",
+          "value": "['b']"
+        },
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['e'], 2, 0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'b'"
+        },
+        {
+          "variable": "T",
+          "value": "['e']"
+        },
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 0)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['e'], 2, 1)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'b'"
+        },
+        {
+          "variable": "T",
+          "value": "['e']"
+        },
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a'], 2, 0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'e'"
+        },
+        {
+          "variable": "T",
+          "value": "['a']"
+        },
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 0)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', ['a'], 2, 1)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'e'"
+        },
+        {
+          "variable": "T",
+          "value": "['a']"
+        },
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', [], 3, 0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'b'"
+        },
+        {
+          "variable": "T",
+          "value": "[]"
+        },
+        {
+          "variable": "A",
+          "value": "2"
+        },
+        {
+          "variable": "I",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "B",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 0)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', [], 3, 1)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'b'"
+        },
+        {
+          "variable": "T",
+          "value": "[]"
+        },
+        {
+          "variable": "A",
+          "value": "2"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "B",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 1)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:$pl:nth/4:bbbf', [], 3, 2)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'b'"
+        },
+        {
+          "variable": "T",
+          "value": "[]"
+        },
+        {
+          "variable": "A",
+          "value": "2"
+        },
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "B",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 2)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "identity('cyclic', 'e')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Id",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "complete('cyclic')",
+        "column('e', 0)",
+        "not(struct('$pl:forall:2', 'cyclic', 'e'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "identity('changed', 'e')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Id",
+          "value": "'e'"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "complete('changed')",
+        "column('e', 0)",
+        "not(struct('$pl:forall:2', 'changed', 'e'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:not:3', 'cyclic', 'e', 'e')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Id",
+          "value": "'e'"
+        },
+        {
+          "variable": "A",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "product('cyclic', 'e', 'e', 'e')",
+        "product('cyclic', 'e', 'e', 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:not:3', 'changed', 'e', 'e')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Id",
+          "value": "'e'"
+        },
+        {
+          "variable": "A",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "product('changed', 'e', 'e', 'e')",
+        "product('changed', 'e', 'e', 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:not:3', 'cyclic', 'e', 'a')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Id",
+          "value": "'e'"
+        },
+        {
+          "variable": "A",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "product('cyclic', 'e', 'a', 'a')",
+        "product('cyclic', 'a', 'e', 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:not:3', 'changed', 'e', 'a')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Id",
+          "value": "'e'"
+        },
+        {
+          "variable": "A",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "product('changed', 'e', 'a', 'a')",
+        "product('changed', 'a', 'e', 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:not:3', 'changed', 'a', 'a')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Id",
+          "value": "'a'"
+        },
+        {
+          "variable": "A",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "product('changed', 'a', 'a', 'a')",
+        "product('changed', 'a', 'a', 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:not:3', 'cyclic', 'e', 'b')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "Id",
+          "value": "'e'"
+        },
+        {
+          "variable": "A",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "product('cyclic', 'e', 'b', 'b')",
+        "product('cyclic', 'b', 'e', 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:not:3', 'changed', 'e', 'b')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "Id",
+          "value": "'e'"
+        },
+        {
+          "variable": "A",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "product('changed', 'e', 'b', 'b')",
+        "product('changed', 'b', 'e', 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "commutative('cyclic')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        }
+      ],
+      "uses": [
+        "complete('cyclic')",
+        "not(struct('$pl:forall:4', 'cyclic'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "commutative('changed')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        }
+      ],
+      "uses": [
+        "complete('changed')",
+        "not(struct('$pl:forall:4', 'changed'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "associative('cyclic')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'cyclic'"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        },
+        {
+          "variable": "_3",
+          "value": "D"
+        },
+        {
+          "variable": "_4",
+          "value": "E"
+        }
+      ],
+      "uses": [
+        "complete('cyclic')",
+        "not(associativity_failure('cyclic', A, B, C, D, E))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "associativity_failure('changed', 'b', 'a', 'a', 'a', 'e')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "A",
+          "value": "'b'"
+        },
+        {
+          "variable": "B",
+          "value": "'a'"
+        },
+        {
+          "variable": "AB",
+          "value": "'e'"
+        },
+        {
+          "variable": "C",
+          "value": "'a'"
+        },
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "BC",
+          "value": "'a'"
+        },
+        {
+          "variable": "Right",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "product('changed', 'b', 'a', 'e')",
+        "product('changed', 'e', 'a', 'a')",
+        "product('changed', 'a', 'a', 'a')",
+        "product('changed', 'b', 'a', 'e')",
+        "not_unify('a', 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "associativity_failure('changed', 'a', 'a', 'b', 'e', 'a')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "A",
+          "value": "'a'"
+        },
+        {
+          "variable": "B",
+          "value": "'a'"
+        },
+        {
+          "variable": "AB",
+          "value": "'a'"
+        },
+        {
+          "variable": "C",
+          "value": "'b'"
+        },
+        {
+          "variable": "Left",
+          "value": "'e'"
+        },
+        {
+          "variable": "BC",
+          "value": "'e'"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "product('changed', 'a', 'a', 'a')",
+        "product('changed', 'a', 'b', 'e')",
+        "product('changed', 'a', 'b', 'e')",
+        "product('changed', 'a', 'e', 'a')",
+        "not_unify('e', 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "associativity_failure('changed', 'a', 'b', 'b', 'b', 'a')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "A",
+          "value": "'a'"
+        },
+        {
+          "variable": "B",
+          "value": "'b'"
+        },
+        {
+          "variable": "AB",
+          "value": "'e'"
+        },
+        {
+          "variable": "C",
+          "value": "'b'"
+        },
+        {
+          "variable": "Left",
+          "value": "'b'"
+        },
+        {
+          "variable": "BC",
+          "value": "'a'"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "product('changed', 'a', 'b', 'e')",
+        "product('changed', 'e', 'b', 'b')",
+        "product('changed', 'b', 'b', 'a')",
+        "product('changed', 'a', 'a', 'a')",
+        "not_unify('b', 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "associativity_failure('changed', 'b', 'b', 'a', 'a', 'b')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "Table",
+          "value": "'changed'"
+        },
+        {
+          "variable": "A",
+          "value": "'b'"
+        },
+        {
+          "variable": "B",
+          "value": "'b'"
+        },
+        {
+          "variable": "AB",
+          "value": "'a'"
+        },
+        {
+          "variable": "C",
+          "value": "'a'"
+        },
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "BC",
+          "value": "'e'"
+        },
+        {
+          "variable": "Right",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "product('changed', 'b', 'b', 'a')",
+        "product('changed', 'a', 'a', 'a')",
+        "product('changed', 'b', 'a', 'e')",
+        "product('changed', 'b', 'e', 'b')",
+        "not_unify('a', 'b')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "complete(F)",
+      "facts": [
+        "complete('cyclic')",
+        "complete('changed')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "product(F, G, H, I)",
+      "facts": [
+        "product('cyclic', 'e', 'e', 'e')",
+        "product('changed', 'e', 'e', 'e')",
+        "product('cyclic', 'a', 'e', 'a')",
+        "product('changed', 'a', 'e', 'a')",
+        "product('cyclic', 'b', 'e', 'b')",
+        "product('changed', 'b', 'e', 'b')",
+        "product('cyclic', 'e', 'a', 'a')",
+        "product('changed', 'e', 'a', 'a')",
+        "product('cyclic', 'a', 'a', 'b')",
+        "product('changed', 'a', 'a', 'a')",
+        "product('cyclic', 'b', 'a', 'e')",
+        "product('changed', 'b', 'a', 'e')",
+        "product('cyclic', 'e', 'b', 'b')",
+        "product('changed', 'e', 'b', 'b')",
+        "product('cyclic', 'a', 'b', 'e')",
+        "product('changed', 'a', 'b', 'e')",
+        "product('cyclic', 'b', 'b', 'a')",
+        "product('changed', 'b', 'b', 'a')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "nth0(F, G, H)",
+      "facts": [
+        "nth0(0, ['e', 'a', 'b'], 'e')",
+        "nth0(0, ['a', 'b', 'e'], 'a')",
+        "nth0(0, ['a', 'a', 'e'], 'a')",
+        "nth0(0, ['b', 'e', 'a'], 'b')",
+        "nth0(1, ['e', 'a', 'b'], 'a')",
+        "nth0(1, ['a', 'b', 'e'], 'b')",
+        "nth0(1, ['a', 'a', 'e'], 'a')",
+        "nth0(1, ['b', 'e', 'a'], 'e')",
+        "nth0(2, ['e', 'a', 'b'], 'b')",
+        "nth0(2, ['a', 'b', 'e'], 'e')",
+        "nth0(2, ['a', 'a', 'e'], 'e')",
+        "nth0(2, ['b', 'e', 'a'], 'a')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:nth0/3:bbf', F, G)",
+      "facts": [
+        "struct('$pl:call:nth0/3:bbf', 0, ['e', 'a', 'b'])",
+        "struct('$pl:call:nth0/3:bbf', 1, ['e', 'a', 'b'])",
+        "struct('$pl:call:nth0/3:bbf', 2, ['e', 'a', 'b'])",
+        "struct('$pl:call:nth0/3:bbf', 0, ['a', 'b', 'e'])",
+        "struct('$pl:call:nth0/3:bbf', 1, ['a', 'b', 'e'])",
+        "struct('$pl:call:nth0/3:bbf', 2, ['a', 'b', 'e'])",
+        "struct('$pl:call:nth0/3:bbf', 0, ['a', 'a', 'e'])",
+        "struct('$pl:call:nth0/3:bbf', 1, ['a', 'a', 'e'])",
+        "struct('$pl:call:nth0/3:bbf', 2, ['a', 'a', 'e'])",
+        "struct('$pl:call:nth0/3:bbf', 0, ['b', 'e', 'a'])",
+        "struct('$pl:call:nth0/3:bbf', 1, ['b', 'e', 'a'])",
+        "struct('$pl:call:nth0/3:bbf', 2, ['b', 'e', 'a'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:nth', F, G, H, I)",
+      "facts": [
+        "struct('$pl:nth', ['e', 'a', 'b'], 0, 0, 'e')",
+        "struct('$pl:nth', ['a', 'b', 'e'], 0, 0, 'a')",
+        "struct('$pl:nth', ['a', 'a', 'e'], 0, 0, 'a')",
+        "struct('$pl:nth', ['b', 'e', 'a'], 0, 0, 'b')",
+        "struct('$pl:nth', ['a', 'b'], 1, 1, 'a')",
+        "struct('$pl:nth', ['b', 'e'], 1, 1, 'b')",
+        "struct('$pl:nth', ['a', 'e'], 1, 1, 'a')",
+        "struct('$pl:nth', ['e', 'a'], 1, 1, 'e')",
+        "struct('$pl:nth', ['e', 'a', 'b'], 0, 1, 'a')",
+        "struct('$pl:nth', ['a', 'b', 'e'], 0, 1, 'b')",
+        "struct('$pl:nth', ['a', 'a', 'e'], 0, 1, 'a')",
+        "struct('$pl:nth', ['b', 'e', 'a'], 0, 1, 'e')",
+        "struct('$pl:nth', ['b'], 2, 2, 'b')",
+        "struct('$pl:nth', ['e'], 2, 2, 'e')",
+        "struct('$pl:nth', ['a'], 2, 2, 'a')",
+        "struct('$pl:nth', ['a', 'b'], 1, 2, 'b')",
+        "struct('$pl:nth', ['b', 'e'], 1, 2, 'e')",
+        "struct('$pl:nth', ['a', 'e'], 1, 2, 'e')",
+        "struct('$pl:nth', ['e', 'a'], 1, 2, 'a')",
+        "struct('$pl:nth', ['e', 'a', 'b'], 0, 2, 'b')",
+        "struct('$pl:nth', ['a', 'b', 'e'], 0, 2, 'e')",
+        "struct('$pl:nth', ['a', 'a', 'e'], 0, 2, 'e')",
+        "struct('$pl:nth', ['b', 'e', 'a'], 0, 2, 'a')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:$pl:nth/4:bbbf', F, G, H)",
+      "facts": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'e'], 1, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'e'], 1, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'e'], 1, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e'], 2, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e'], 2, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e'], 2, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a'], 2, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a'], 2, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a'], 2, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', [], 3, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', [], 3, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', [], 3, 2)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "identity(F, G)",
+      "facts": [
+        "identity('cyclic', 'e')",
+        "identity('changed', 'e')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:not:3', F, G, H)",
+      "facts": [
+        "struct('$pl:not:3', 'cyclic', 'e', 'e')",
+        "struct('$pl:not:3', 'changed', 'e', 'e')",
+        "struct('$pl:not:3', 'cyclic', 'e', 'a')",
+        "struct('$pl:not:3', 'changed', 'e', 'a')",
+        "struct('$pl:not:3', 'changed', 'a', 'a')",
+        "struct('$pl:not:3', 'cyclic', 'e', 'b')",
+        "struct('$pl:not:3', 'changed', 'e', 'b')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "commutative(F)",
+      "facts": [
+        "commutative('cyclic')",
+        "commutative('changed')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:forall:4', F)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "associative(F)",
+      "facts": [
+        "associative('cyclic')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "associativity_failure(F, G, H, I, J, K)",
+      "facts": [
+        "associativity_failure('changed', 'b', 'a', 'a', 'a', 'e')",
+        "associativity_failure('changed', 'a', 'a', 'b', 'e', 'a')",
+        "associativity_failure('changed', 'a', 'b', 'b', 'b', 'a')",
+        "associativity_failure('changed', 'b', 'b', 'a', 'a', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, ['cyclic'])",
+        "struct('$pl:answer', 1, ['changed'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "complete(B)",
+      "answers": [
+        "complete('cyclic')",
+        "complete('changed')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:1', 'cyclic')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('cyclic', 'e', 'e')",
+      "answers": [
+        "cell('cyclic', 'e', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'e', 'e', C)",
+      "answers": [
+        "product('cyclic', 'e', 'e', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['e'], 'e']], _3)",
+      "answers": [
+        "struct('$pl:distinct', [[['e'], 'e']], [[['e'], 'e']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['e'], 'e']], _4)",
+      "answers": [
+        "struct('$pl:items', [[['e'], 'e']], ['e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [], F)",
+      "answers": [
+        "struct('$pl:items', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('cyclic', 'e', 'a')",
+      "answers": [
+        "cell('cyclic', 'e', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'e', 'a', G)",
+      "answers": [
+        "product('cyclic', 'e', 'a', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['a'], 'a']], _7)",
+      "answers": [
+        "struct('$pl:distinct', [[['a'], 'a']], [[['a'], 'a']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['a'], 'a']], _8)",
+      "answers": [
+        "struct('$pl:items', [[['a'], 'a']], ['a'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('cyclic', 'e', 'b')",
+      "answers": [
+        "cell('cyclic', 'e', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'e', 'b', J)",
+      "answers": [
+        "product('cyclic', 'e', 'b', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['b'], 'b']], _10)",
+      "answers": [
+        "struct('$pl:distinct', [[['b'], 'b']], [[['b'], 'b']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['b'], 'b']], _11)",
+      "answers": [
+        "struct('$pl:items', [[['b'], 'b']], ['b'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('cyclic', 'a', 'e')",
+      "answers": [
+        "cell('cyclic', 'a', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'a', 'e', M)",
+      "answers": [
+        "product('cyclic', 'a', 'e', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('cyclic', 'a', 'a')",
+      "answers": [
+        "cell('cyclic', 'a', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'a', 'a', N)",
+      "answers": [
+        "product('cyclic', 'a', 'a', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('cyclic', 'a', 'b')",
+      "answers": [
+        "cell('cyclic', 'a', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'a', 'b', O)",
+      "answers": [
+        "product('cyclic', 'a', 'b', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('cyclic', 'b', 'e')",
+      "answers": [
+        "cell('cyclic', 'b', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'b', 'e', P)",
+      "answers": [
+        "product('cyclic', 'b', 'e', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('cyclic', 'b', 'a')",
+      "answers": [
+        "cell('cyclic', 'b', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'b', 'a', Q)",
+      "answers": [
+        "product('cyclic', 'b', 'a', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('cyclic', 'b', 'b')",
+      "answers": [
+        "cell('cyclic', 'b', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'b', 'b', R)",
+      "answers": [
+        "product('cyclic', 'b', 'b', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:1', 'changed')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('changed', 'e', 'e')",
+      "answers": [
+        "cell('changed', 'e', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'e', 'e', S)",
+      "answers": [
+        "product('changed', 'e', 'e', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('changed', 'e', 'a')",
+      "answers": [
+        "cell('changed', 'e', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'e', 'a', T)",
+      "answers": [
+        "product('changed', 'e', 'a', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('changed', 'e', 'b')",
+      "answers": [
+        "cell('changed', 'e', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'e', 'b', U)",
+      "answers": [
+        "product('changed', 'e', 'b', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('changed', 'a', 'e')",
+      "answers": [
+        "cell('changed', 'a', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'a', 'e', V)",
+      "answers": [
+        "product('changed', 'a', 'e', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('changed', 'a', 'a')",
+      "answers": [
+        "cell('changed', 'a', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'a', 'a', W)",
+      "answers": [
+        "product('changed', 'a', 'a', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('changed', 'a', 'b')",
+      "answers": [
+        "cell('changed', 'a', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'a', 'b', X)",
+      "answers": [
+        "product('changed', 'a', 'b', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('changed', 'b', 'e')",
+      "answers": [
+        "cell('changed', 'b', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'b', 'e', Y)",
+      "answers": [
+        "product('changed', 'b', 'e', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('changed', 'b', 'a')",
+      "answers": [
+        "cell('changed', 'b', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'b', 'a', Z)",
+      "answers": [
+        "product('changed', 'b', 'a', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell('changed', 'b', 'b')",
+      "answers": [
+        "cell('changed', 'b', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'b', 'b', A1)",
+      "answers": [
+        "product('changed', 'b', 'b', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nth0(0, ['e', 'a', 'b'], B1)",
+      "answers": [
+        "nth0(0, ['e', 'a', 'b'], 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nth0(1, ['e', 'a', 'b'], B1)",
+      "answers": [
+        "nth0(1, ['e', 'a', 'b'], 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nth0(2, ['e', 'a', 'b'], B1)",
+      "answers": [
+        "nth0(2, ['e', 'a', 'b'], 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nth0(0, ['a', 'b', 'e'], B1)",
+      "answers": [
+        "nth0(0, ['a', 'b', 'e'], 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nth0(1, ['a', 'b', 'e'], B1)",
+      "answers": [
+        "nth0(1, ['a', 'b', 'e'], 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nth0(2, ['a', 'b', 'e'], B1)",
+      "answers": [
+        "nth0(2, ['a', 'b', 'e'], 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nth0(0, ['a', 'a', 'e'], B1)",
+      "answers": [
+        "nth0(0, ['a', 'a', 'e'], 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nth0(1, ['a', 'a', 'e'], B1)",
+      "answers": [
+        "nth0(1, ['a', 'a', 'e'], 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nth0(2, ['a', 'a', 'e'], B1)",
+      "answers": [
+        "nth0(2, ['a', 'a', 'e'], 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nth0(0, ['b', 'e', 'a'], B1)",
+      "answers": [
+        "nth0(0, ['b', 'e', 'a'], 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nth0(1, ['b', 'e', 'a'], B1)",
+      "answers": [
+        "nth0(1, ['b', 'e', 'a'], 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nth0(2, ['b', 'e', 'a'], B1)",
+      "answers": [
+        "nth0(2, ['b', 'e', 'a'], 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:nth0/3:bbf', C1, D1)",
+      "answers": [
+        "struct('$pl:call:nth0/3:bbf', 0, ['e', 'a', 'b'])",
+        "struct('$pl:call:nth0/3:bbf', 1, ['e', 'a', 'b'])",
+        "struct('$pl:call:nth0/3:bbf', 2, ['e', 'a', 'b'])",
+        "struct('$pl:call:nth0/3:bbf', 0, ['a', 'b', 'e'])",
+        "struct('$pl:call:nth0/3:bbf', 1, ['a', 'b', 'e'])",
+        "struct('$pl:call:nth0/3:bbf', 2, ['a', 'b', 'e'])",
+        "struct('$pl:call:nth0/3:bbf', 0, ['a', 'a', 'e'])",
+        "struct('$pl:call:nth0/3:bbf', 1, ['a', 'a', 'e'])",
+        "struct('$pl:call:nth0/3:bbf', 2, ['a', 'a', 'e'])",
+        "struct('$pl:call:nth0/3:bbf', 0, ['b', 'e', 'a'])",
+        "struct('$pl:call:nth0/3:bbf', 1, ['b', 'e', 'a'])",
+        "struct('$pl:call:nth0/3:bbf', 2, ['b', 'e', 'a'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['e', 'a', 'b'], 0, 0, E1)",
+      "answers": [
+        "struct('$pl:nth', ['e', 'a', 'b'], 0, 0, 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['e', 'a', 'b'], 0, 1, E1)",
+      "answers": [
+        "struct('$pl:nth', ['e', 'a', 'b'], 0, 1, 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['e', 'a', 'b'], 0, 2, E1)",
+      "answers": [
+        "struct('$pl:nth', ['e', 'a', 'b'], 0, 2, 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a', 'b', 'e'], 0, 0, E1)",
+      "answers": [
+        "struct('$pl:nth', ['a', 'b', 'e'], 0, 0, 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a', 'b', 'e'], 0, 1, E1)",
+      "answers": [
+        "struct('$pl:nth', ['a', 'b', 'e'], 0, 1, 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a', 'b', 'e'], 0, 2, E1)",
+      "answers": [
+        "struct('$pl:nth', ['a', 'b', 'e'], 0, 2, 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a', 'a', 'e'], 0, 0, E1)",
+      "answers": [
+        "struct('$pl:nth', ['a', 'a', 'e'], 0, 0, 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a', 'a', 'e'], 0, 1, E1)",
+      "answers": [
+        "struct('$pl:nth', ['a', 'a', 'e'], 0, 1, 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a', 'a', 'e'], 0, 2, E1)",
+      "answers": [
+        "struct('$pl:nth', ['a', 'a', 'e'], 0, 2, 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['b', 'e', 'a'], 0, 0, E1)",
+      "answers": [
+        "struct('$pl:nth', ['b', 'e', 'a'], 0, 0, 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['b', 'e', 'a'], 0, 1, E1)",
+      "answers": [
+        "struct('$pl:nth', ['b', 'e', 'a'], 0, 1, 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['b', 'e', 'a'], 0, 2, E1)",
+      "answers": [
+        "struct('$pl:nth', ['b', 'e', 'a'], 0, 2, 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:$pl:nth/4:bbbf', [F1, ..._32], H1, H1)",
+      "answers": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'e'], 1, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e'], 2, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a'], 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:$pl:nth/4:bbbf', [_34, ...J1], K1, L1)",
+      "answers": [
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a', 'b'], 0, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b', 'e'], 0, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'a', 'e'], 0, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e', 'a'], 0, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'b'], 1, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b', 'e'], 1, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'e'], 1, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'e'], 1, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a', 'e'], 1, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e', 'a'], 1, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['b'], 2, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e'], 2, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e'], 2, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['e'], 2, 2)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a'], 2, 0)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a'], 2, 1)",
+        "struct('$pl:call:$pl:nth/4:bbbf', ['a'], 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a', 'b'], 1, 0, M1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a', 'b'], 1, 1, M1)",
+      "answers": [
+        "struct('$pl:nth', ['a', 'b'], 1, 1, 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a', 'b'], 1, 2, M1)",
+      "answers": [
+        "struct('$pl:nth', ['a', 'b'], 1, 2, 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['b', 'e'], 1, 0, M1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['b', 'e'], 1, 1, M1)",
+      "answers": [
+        "struct('$pl:nth', ['b', 'e'], 1, 1, 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['b', 'e'], 1, 2, M1)",
+      "answers": [
+        "struct('$pl:nth', ['b', 'e'], 1, 2, 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a', 'e'], 1, 0, M1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a', 'e'], 1, 1, M1)",
+      "answers": [
+        "struct('$pl:nth', ['a', 'e'], 1, 1, 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a', 'e'], 1, 2, M1)",
+      "answers": [
+        "struct('$pl:nth', ['a', 'e'], 1, 2, 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['e', 'a'], 1, 0, M1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['e', 'a'], 1, 1, M1)",
+      "answers": [
+        "struct('$pl:nth', ['e', 'a'], 1, 1, 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['e', 'a'], 1, 2, M1)",
+      "answers": [
+        "struct('$pl:nth', ['e', 'a'], 1, 2, 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['b'], 2, 0, M1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['b'], 2, 1, M1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['b'], 2, 2, M1)",
+      "answers": [
+        "struct('$pl:nth', ['b'], 2, 2, 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['e'], 2, 0, M1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['e'], 2, 1, M1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['e'], 2, 2, M1)",
+      "answers": [
+        "struct('$pl:nth', ['e'], 2, 2, 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a'], 2, 0, M1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a'], 2, 1, M1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', ['a'], 2, 2, M1)",
+      "answers": [
+        "struct('$pl:nth', ['a'], 2, 2, 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', [], 3, 0, M1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', [], 3, 1, M1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:nth', [], 3, 2, M1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [N1, O1])",
+      "answers": [
+        "struct('$pl:answer', 2, ['cyclic', 'e'])",
+        "struct('$pl:answer', 2, ['changed', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "identity(P1, Q1)",
+      "answers": [
+        "identity('cyclic', 'e')",
+        "identity('changed', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:2', 'cyclic', 'e')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'cyclic', 'e', 'e')",
+      "answers": [
+        "struct('$pl:not:3', 'cyclic', 'e', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'cyclic', 'e', 'a')",
+      "answers": [
+        "struct('$pl:not:3', 'cyclic', 'e', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'cyclic', 'e', 'b')",
+      "answers": [
+        "struct('$pl:not:3', 'cyclic', 'e', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:2', 'cyclic', 'a')",
+      "answers": [
+        "struct('$pl:forall:2', 'cyclic', 'a')",
+        "struct('$pl:forall:2', 'cyclic', 'a')",
+        "struct('$pl:forall:2', 'cyclic', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'cyclic', 'a', 'e')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'cyclic', 'a', 'a')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'cyclic', 'a', 'b')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:2', 'cyclic', 'b')",
+      "answers": [
+        "struct('$pl:forall:2', 'cyclic', 'b')",
+        "struct('$pl:forall:2', 'cyclic', 'b')",
+        "struct('$pl:forall:2', 'cyclic', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'cyclic', 'b', 'e')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'cyclic', 'b', 'a')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'cyclic', 'b', 'b')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:2', 'changed', 'e')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'changed', 'e', 'e')",
+      "answers": [
+        "struct('$pl:not:3', 'changed', 'e', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'changed', 'e', 'a')",
+      "answers": [
+        "struct('$pl:not:3', 'changed', 'e', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'changed', 'e', 'b')",
+      "answers": [
+        "struct('$pl:not:3', 'changed', 'e', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:2', 'changed', 'a')",
+      "answers": [
+        "struct('$pl:forall:2', 'changed', 'a')",
+        "struct('$pl:forall:2', 'changed', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'changed', 'a', 'e')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'changed', 'a', 'a')",
+      "answers": [
+        "struct('$pl:not:3', 'changed', 'a', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'changed', 'a', 'b')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:2', 'changed', 'b')",
+      "answers": [
+        "struct('$pl:forall:2', 'changed', 'b')",
+        "struct('$pl:forall:2', 'changed', 'b')",
+        "struct('$pl:forall:2', 'changed', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'changed', 'b', 'e')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'changed', 'b', 'a')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'changed', 'b', 'b')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product(R1, S1, T1, T1)",
+      "answers": [
+        "product('cyclic', 'e', 'e', 'e')",
+        "product('changed', 'e', 'e', 'e')",
+        "product('cyclic', 'e', 'a', 'a')",
+        "product('changed', 'e', 'a', 'a')",
+        "product('changed', 'a', 'a', 'a')",
+        "product('cyclic', 'e', 'b', 'b')",
+        "product('changed', 'e', 'b', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'e', 'e', 'e')",
+      "answers": [
+        "product('cyclic', 'e', 'e', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'e', 'e', 'e')",
+      "answers": [
+        "product('changed', 'e', 'e', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'a', 'e', 'a')",
+      "answers": [
+        "product('cyclic', 'a', 'e', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'a', 'e', 'a')",
+      "answers": [
+        "product('changed', 'a', 'e', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'a', 'a', 'a')",
+      "answers": [
+        "product('changed', 'a', 'a', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'b', 'e', 'b')",
+      "answers": [
+        "product('cyclic', 'b', 'e', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'b', 'e', 'b')",
+      "answers": [
+        "product('changed', 'b', 'e', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [U1])",
+      "answers": [
+        "struct('$pl:answer', 3, ['cyclic'])",
+        "struct('$pl:answer', 3, ['changed'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "commutative(V1)",
+      "answers": [
+        "commutative('cyclic')",
+        "commutative('changed')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:4', 'cyclic')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:4', 'changed')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product(W1, X1, Y1, Z1)",
+      "answers": [
+        "product('cyclic', 'e', 'e', 'e')",
+        "product('changed', 'e', 'e', 'e')",
+        "product('cyclic', 'a', 'e', 'a')",
+        "product('changed', 'a', 'e', 'a')",
+        "product('cyclic', 'b', 'e', 'b')",
+        "product('changed', 'b', 'e', 'b')",
+        "product('cyclic', 'e', 'a', 'a')",
+        "product('changed', 'e', 'a', 'a')",
+        "product('cyclic', 'a', 'a', 'b')",
+        "product('changed', 'a', 'a', 'a')",
+        "product('cyclic', 'b', 'a', 'e')",
+        "product('changed', 'b', 'a', 'e')",
+        "product('cyclic', 'e', 'b', 'b')",
+        "product('changed', 'e', 'b', 'b')",
+        "product('cyclic', 'a', 'b', 'e')",
+        "product('changed', 'a', 'b', 'e')",
+        "product('cyclic', 'b', 'b', 'a')",
+        "product('changed', 'b', 'b', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'e', 'a', 'a')",
+      "answers": [
+        "product('cyclic', 'e', 'a', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'e', 'a', 'a')",
+      "answers": [
+        "product('changed', 'e', 'a', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'e', 'b', 'b')",
+      "answers": [
+        "product('cyclic', 'e', 'b', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'e', 'b', 'b')",
+      "answers": [
+        "product('changed', 'e', 'b', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'a', 'a', 'b')",
+      "answers": [
+        "product('cyclic', 'a', 'a', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'a', 'b', 'e')",
+      "answers": [
+        "product('cyclic', 'a', 'b', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'a', 'b', 'e')",
+      "answers": [
+        "product('changed', 'a', 'b', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'b', 'a', 'e')",
+      "answers": [
+        "product('cyclic', 'b', 'a', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'b', 'a', 'e')",
+      "answers": [
+        "product('changed', 'b', 'a', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'b', 'b', 'a')",
+      "answers": [
+        "product('cyclic', 'b', 'b', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'b', 'b', 'a')",
+      "answers": [
+        "product('changed', 'b', 'b', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 4, [A2])",
+      "answers": [
+        "struct('$pl:answer', 4, ['cyclic'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "associative(B2)",
+      "answers": [
+        "associative('cyclic')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "associativity_failure('cyclic', _54, _55, _56, _57, _58)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "associativity_failure('changed', _54, _55, _56, _57, _58)",
+      "answers": [
+        "associativity_failure('changed', 'b', 'a', 'a', 'a', 'e')",
+        "associativity_failure('changed', 'a', 'a', 'b', 'e', 'a')",
+        "associativity_failure('changed', 'a', 'b', 'b', 'b', 'a')",
+        "associativity_failure('changed', 'b', 'b', 'a', 'a', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'e', H2, I2)",
+      "answers": [
+        "product('cyclic', 'e', 'e', 'e')",
+        "product('cyclic', 'e', 'a', 'a')",
+        "product('cyclic', 'e', 'b', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'e', H2, I2)",
+      "answers": [
+        "product('changed', 'e', 'e', 'e')",
+        "product('changed', 'e', 'a', 'a')",
+        "product('changed', 'e', 'b', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'a', H2, I2)",
+      "answers": [
+        "product('cyclic', 'a', 'e', 'a')",
+        "product('cyclic', 'a', 'a', 'b')",
+        "product('cyclic', 'a', 'b', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'a', H2, I2)",
+      "answers": [
+        "product('changed', 'a', 'e', 'a')",
+        "product('changed', 'a', 'a', 'a')",
+        "product('changed', 'a', 'b', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('cyclic', 'b', H2, I2)",
+      "answers": [
+        "product('cyclic', 'b', 'e', 'b')",
+        "product('cyclic', 'b', 'a', 'e')",
+        "product('cyclic', 'b', 'b', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('changed', 'b', H2, I2)",
+      "answers": [
+        "product('changed', 'b', 'e', 'b')",
+        "product('changed', 'b', 'a', 'e')",
+        "product('changed', 'b', 'b', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 5, [J2, K2, L2, M2, N2])",
+      "answers": [
+        "struct('$pl:answer', 5, ['b', 'a', 'a', 'a', 'e'])",
+        "struct('$pl:answer', 5, ['a', 'a', 'b', 'e', 'a'])",
+        "struct('$pl:answer', 5, ['a', 'b', 'b', 'b', 'a'])",
+        "struct('$pl:answer', 5, ['b', 'b', 'a', 'a', 'b'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "associativity_failure('changed', O2, P2, Q2, R2, S2)",
+      "answers": [
+        "associativity_failure('changed', 'b', 'a', 'a', 'a', 'e')",
+        "associativity_failure('changed', 'a', 'a', 'b', 'e', 'a')",
+        "associativity_failure('changed', 'a', 'b', 'b', 'b', 'a')",
+        "associativity_failure('changed', 'b', 'b', 'a', 'a', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "associativity_failure('changed', 'a', 'a', 'b', 'e', 'a')",
+      "answers": [
+        "associativity_failure('changed', 'a', 'a', 'b', 'e', 'a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "associative('changed')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "associative('cyclic')",
+      "answers": [
+        "associative('cyclic')"
+      ]
+    }
+  ]
+}

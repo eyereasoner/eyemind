@@ -1,6 +1,6 @@
 # Eulercircuit
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le)
 
@@ -47,5 +47,5 @@ Het oordeel **checked** bevestigt het circuit voor de graaf met zes knopen. De o
 
 ```sh
 node bin/eyemind.js examples/eulerian-circuit-nl.le
-node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-nl-le.js examples/eulerian-circuit-nl.le
+node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-nl-le.jsonld examples/eulerian-circuit-nl.le
 ```

@@ -2,7 +2,7 @@
 
 *Nine terminal cases all entail beauty.*
 
-[beetle12-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-en-le)
+[beetle12-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-pl-le)
 
@@ -56,7 +56,7 @@ pretty branches to establish the guarantee from green.
 node bin/eyemind.js examples/beetle12-en.le
 node bin/eyemind.js --program examples/beetle12-en.le > /tmp/beetle12-en-le.js
 node bin/eyemind.js --proof examples/beetle12-en.le
-node bin/eyemind.js --check-proof examples/proof/beetle12-en-le.js examples/beetle12-en.le
+node bin/eyemind.js --check-proof examples/proof/beetle12-en-le.jsonld examples/beetle12-en.le
 node bin/eyemind.js --explain examples/beetle12-en.le
 ```
 

@@ -2,7 +2,7 @@
 
 *aggregate_all(list(...)) collects each order's items, keeping distinct lines apart and repeated facts once.*
 
-[list-collection-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/list-collection-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/list-collection-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/list-collection-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/list-collection-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=list-collection-pl)
+[list-collection-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/list-collection-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/list-collection-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/list-collection-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/list-collection-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=list-collection-pl)
 
 ## The question
 
@@ -70,5 +70,5 @@ counts follow the collected list element by element.
 ```sh
 node bin/eyemind.js examples/list-collection-pl.pl
 node bin/eyemind.js --proof examples/list-collection-pl.pl
-node bin/eyemind.js --check-proof examples/proof/list-collection-pl.js examples/list-collection-pl.pl
+node bin/eyemind.js --check-proof examples/proof/list-collection-pl.jsonld examples/list-collection-pl.pl
 ```

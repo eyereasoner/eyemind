@@ -1,0 +1,54 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Study')], 'individer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Replication')], 'individer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Dataset')], 'individer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['skilj åt', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definition')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['länkade par', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'par')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['omvända länkar', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'matchande par')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'frågor', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Study')], 'individer')",
+        "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Replication')], 'individer')",
+        "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Dataset')], 'individer')",
+        "struct('le:answer', 'frågor', 'forskningskatalog', ['skilj åt', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definition')",
+        "struct('le:answer', 'frågor', 'forskningskatalog', ['länkade par', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'par')",
+        "struct('le:answer', 'frågor', 'forskningskatalog', ['omvända länkar', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'matchande par')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', D, E)",
+      "answers": [
+        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Study')], 'individer')",
+        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Replication')], 'individer')",
+        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Dataset')], 'individer')",
+        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['skilj åt', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definition')",
+        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['länkade par', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'par')",
+        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['omvända länkar', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'matchande par')"
+      ]
+    }
+  ]
+}

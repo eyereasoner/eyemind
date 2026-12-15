@@ -1,0 +1,717 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "type('ind', 'n100')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(A, 'n100')",
+      "answers": [
+        "type('ind', 'n100')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(B, 'n99')",
+      "answers": [
+        "type('ind', 'n99')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(C, 'n98')",
+      "answers": [
+        "type('ind', 'n98')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(D, 'n97')",
+      "answers": [
+        "type('ind', 'n97')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(E, 'n96')",
+      "answers": [
+        "type('ind', 'n96')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(F, 'n95')",
+      "answers": [
+        "type('ind', 'n95')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(G, 'n94')",
+      "answers": [
+        "type('ind', 'n94')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(H, 'n93')",
+      "answers": [
+        "type('ind', 'n93')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(I, 'n92')",
+      "answers": [
+        "type('ind', 'n92')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(J, 'n91')",
+      "answers": [
+        "type('ind', 'n91')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(K, 'n90')",
+      "answers": [
+        "type('ind', 'n90')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(L, 'n89')",
+      "answers": [
+        "type('ind', 'n89')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(M, 'n88')",
+      "answers": [
+        "type('ind', 'n88')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(N, 'n87')",
+      "answers": [
+        "type('ind', 'n87')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(O, 'n86')",
+      "answers": [
+        "type('ind', 'n86')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(P, 'n85')",
+      "answers": [
+        "type('ind', 'n85')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(Q, 'n84')",
+      "answers": [
+        "type('ind', 'n84')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(R, 'n83')",
+      "answers": [
+        "type('ind', 'n83')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(S, 'n82')",
+      "answers": [
+        "type('ind', 'n82')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(T, 'n81')",
+      "answers": [
+        "type('ind', 'n81')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(U, 'n80')",
+      "answers": [
+        "type('ind', 'n80')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(V, 'n79')",
+      "answers": [
+        "type('ind', 'n79')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(W, 'n78')",
+      "answers": [
+        "type('ind', 'n78')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(X, 'n77')",
+      "answers": [
+        "type('ind', 'n77')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(Y, 'n76')",
+      "answers": [
+        "type('ind', 'n76')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(Z, 'n75')",
+      "answers": [
+        "type('ind', 'n75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(A1, 'n74')",
+      "answers": [
+        "type('ind', 'n74')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(B1, 'n73')",
+      "answers": [
+        "type('ind', 'n73')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(C1, 'n72')",
+      "answers": [
+        "type('ind', 'n72')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(D1, 'n71')",
+      "answers": [
+        "type('ind', 'n71')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(E1, 'n70')",
+      "answers": [
+        "type('ind', 'n70')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(F1, 'n69')",
+      "answers": [
+        "type('ind', 'n69')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(G1, 'n68')",
+      "answers": [
+        "type('ind', 'n68')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(H1, 'n67')",
+      "answers": [
+        "type('ind', 'n67')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(I1, 'n66')",
+      "answers": [
+        "type('ind', 'n66')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(J1, 'n65')",
+      "answers": [
+        "type('ind', 'n65')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(K1, 'n64')",
+      "answers": [
+        "type('ind', 'n64')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(L1, 'n63')",
+      "answers": [
+        "type('ind', 'n63')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(M1, 'n62')",
+      "answers": [
+        "type('ind', 'n62')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(N1, 'n61')",
+      "answers": [
+        "type('ind', 'n61')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(O1, 'n60')",
+      "answers": [
+        "type('ind', 'n60')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(P1, 'n59')",
+      "answers": [
+        "type('ind', 'n59')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(Q1, 'n58')",
+      "answers": [
+        "type('ind', 'n58')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(R1, 'n57')",
+      "answers": [
+        "type('ind', 'n57')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(S1, 'n56')",
+      "answers": [
+        "type('ind', 'n56')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(T1, 'n55')",
+      "answers": [
+        "type('ind', 'n55')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(U1, 'n54')",
+      "answers": [
+        "type('ind', 'n54')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(V1, 'n53')",
+      "answers": [
+        "type('ind', 'n53')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(W1, 'n52')",
+      "answers": [
+        "type('ind', 'n52')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(X1, 'n51')",
+      "answers": [
+        "type('ind', 'n51')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(Y1, 'n50')",
+      "answers": [
+        "type('ind', 'n50')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(Z1, 'n49')",
+      "answers": [
+        "type('ind', 'n49')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(A2, 'n48')",
+      "answers": [
+        "type('ind', 'n48')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(B2, 'n47')",
+      "answers": [
+        "type('ind', 'n47')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(C2, 'n46')",
+      "answers": [
+        "type('ind', 'n46')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(D2, 'n45')",
+      "answers": [
+        "type('ind', 'n45')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(E2, 'n44')",
+      "answers": [
+        "type('ind', 'n44')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(F2, 'n43')",
+      "answers": [
+        "type('ind', 'n43')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(G2, 'n42')",
+      "answers": [
+        "type('ind', 'n42')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(H2, 'n41')",
+      "answers": [
+        "type('ind', 'n41')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(I2, 'n40')",
+      "answers": [
+        "type('ind', 'n40')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(J2, 'n39')",
+      "answers": [
+        "type('ind', 'n39')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(K2, 'n38')",
+      "answers": [
+        "type('ind', 'n38')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(L2, 'n37')",
+      "answers": [
+        "type('ind', 'n37')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(M2, 'n36')",
+      "answers": [
+        "type('ind', 'n36')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(N2, 'n35')",
+      "answers": [
+        "type('ind', 'n35')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(O2, 'n34')",
+      "answers": [
+        "type('ind', 'n34')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(P2, 'n33')",
+      "answers": [
+        "type('ind', 'n33')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(Q2, 'n32')",
+      "answers": [
+        "type('ind', 'n32')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(R2, 'n31')",
+      "answers": [
+        "type('ind', 'n31')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(S2, 'n30')",
+      "answers": [
+        "type('ind', 'n30')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(T2, 'n29')",
+      "answers": [
+        "type('ind', 'n29')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(U2, 'n28')",
+      "answers": [
+        "type('ind', 'n28')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(V2, 'n27')",
+      "answers": [
+        "type('ind', 'n27')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(W2, 'n26')",
+      "answers": [
+        "type('ind', 'n26')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(X2, 'n25')",
+      "answers": [
+        "type('ind', 'n25')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(Y2, 'n24')",
+      "answers": [
+        "type('ind', 'n24')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(Z2, 'n23')",
+      "answers": [
+        "type('ind', 'n23')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(A3, 'n22')",
+      "answers": [
+        "type('ind', 'n22')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(B3, 'n21')",
+      "answers": [
+        "type('ind', 'n21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(C3, 'n20')",
+      "answers": [
+        "type('ind', 'n20')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(D3, 'n19')",
+      "answers": [
+        "type('ind', 'n19')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(E3, 'n18')",
+      "answers": [
+        "type('ind', 'n18')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(F3, 'n17')",
+      "answers": [
+        "type('ind', 'n17')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(G3, 'n16')",
+      "answers": [
+        "type('ind', 'n16')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(H3, 'n15')",
+      "answers": [
+        "type('ind', 'n15')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(I3, 'n14')",
+      "answers": [
+        "type('ind', 'n14')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(J3, 'n13')",
+      "answers": [
+        "type('ind', 'n13')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(K3, 'n12')",
+      "answers": [
+        "type('ind', 'n12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(L3, 'n11')",
+      "answers": [
+        "type('ind', 'n11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(M3, 'n10')",
+      "answers": [
+        "type('ind', 'n10')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(N3, 'n9')",
+      "answers": [
+        "type('ind', 'n9')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(O3, 'n8')",
+      "answers": [
+        "type('ind', 'n8')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(P3, 'n7')",
+      "answers": [
+        "type('ind', 'n7')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(Q3, 'n6')",
+      "answers": [
+        "type('ind', 'n6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(R3, 'n5')",
+      "answers": [
+        "type('ind', 'n5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(S3, 'n4')",
+      "answers": [
+        "type('ind', 'n4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(T3, 'n3')",
+      "answers": [
+        "type('ind', 'n3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(U3, 'n2')",
+      "answers": [
+        "type('ind', 'n2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(V3, 'n1')",
+      "answers": [
+        "type('ind', 'n1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(W3, 'n0')",
+      "answers": [
+        "type('ind', 'n0')"
+      ]
+    }
+  ]
+}

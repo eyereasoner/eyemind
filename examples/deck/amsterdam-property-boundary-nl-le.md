@@ -2,7 +2,7 @@
 
 *Dezelfde boom krijgt in het ene postcodegebied een andere afstand.*
 
-[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-nl-le)
+[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-nl-le.jsonld) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-nl-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-nl-le)
 
 [English](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-en-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-pl-le)
 
@@ -52,7 +52,7 @@ voor het dossier zijn opgegeven.
 ```sh
 node bin/eyemind.js examples/amsterdam-property-boundary-nl.le
 node bin/eyemind.js --explain examples/amsterdam-property-boundary-nl.le
-node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-nl-le.js examples/amsterdam-property-boundary-nl.le
+node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-nl-le.jsonld examples/amsterdam-property-boundary-nl.le
 ```
 
 Verander de postcode van `buitenboom` van 1019 in 1018. De afwijkende

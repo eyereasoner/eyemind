@@ -1,6 +1,6 @@
 # Wege durchs Museum
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-en-le)
 
@@ -36,5 +36,5 @@ Das Urteil **checked** bestätigt den Zugang, solange alle drei Säle eine offen
 
 ```sh
 node bin/eyemind.js examples/museum-routes-de.le
-node bin/eyemind.js --check-proof examples/proof/museum-routes-de-le.js examples/museum-routes-de.le
+node bin/eyemind.js --check-proof examples/proof/museum-routes-de-le.jsonld examples/museum-routes-de.le
 ```

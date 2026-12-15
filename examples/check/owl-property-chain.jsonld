@@ -1,0 +1,14 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 2,
+  "steps": 7,
+  "answers": [
+    "triple('alice', 'grandparent', 'carol')",
+    "triple('bob', 'grandparent', 'dave')"
+  ],
+  "halted": false,
+  "failures": []
+}

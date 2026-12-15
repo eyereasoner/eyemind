@@ -1,0 +1,2918 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#goalDifference'), -5, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#goalDifference'), 2, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#goalDifference'), 0, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#station'), iri('http://example.org/league#goalDifference'), 3, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#played'), 3, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#played'), 3, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#played'), 3, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#station'), iri('http://example.org/league#played'), 3, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#points'), 0, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#points'), 7, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#points'), 3, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#station'), iri('http://example.org/league#points'), 7, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#position'), 4, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#position'), 2, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#position'), 3, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#station'), iri('http://example.org/league#position'), 1, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/league#league'), iri('http://example.org/league#leader'), iri('http://example.org/league#station'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#goalDifference'), -5, 'default_graph')",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "V_league",
+          "value": "iri('http://example.org/league#league')"
+        },
+        {
+          "variable": "V_club",
+          "value": "iri('http://example.org/league#castle')"
+        },
+        {
+          "variable": "V_earned",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "V_for",
+          "value": "C"
+        },
+        {
+          "variable": "V_against",
+          "value": "D"
+        },
+        {
+          "variable": "V_earnings",
+          "value": "[0, 0, 0]"
+        },
+        {
+          "variable": "V_margin",
+          "value": "E"
+        },
+        {
+          "variable": "_2",
+          "value": "F"
+        },
+        {
+          "variable": "V_scored",
+          "value": "G"
+        },
+        {
+          "variable": "V_conceded",
+          "value": "H"
+        },
+        {
+          "variable": "V_margins",
+          "value": "[-3, -1, -1]"
+        },
+        {
+          "variable": "V_games",
+          "value": "3"
+        },
+        {
+          "variable": "V_total",
+          "value": "0"
+        },
+        {
+          "variable": "V_difference",
+          "value": "-5"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#castle'), 'default_graph')",
+        "findall_sorted(A, and(result(B, iri('http://example.org/league#castle'), C, D), match_points(C, D, A)), [0, 0, 0])",
+        "findall_sorted(E, and(result(F, iri('http://example.org/league#castle'), G, H), is(E, sub(G, H))), [-3, -1, -1])",
+        "srl_count([0, 0, 0], 3)",
+        "srl_sum([0, 0, 0], 0)",
+        "srl_sum([-3, -1, -1], -5)",
+        "is_ground(-5)",
+        "ls_subject(iri('http://example.org/league#castle'))",
+        "ls_object(-5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#castle'), 'default_graph')",
+      "by": "clause(6)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#goalDifference'), 2, 'default_graph')",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "V_league",
+          "value": "iri('http://example.org/league#league')"
+        },
+        {
+          "variable": "V_club",
+          "value": "iri('http://example.org/league#harbour')"
+        },
+        {
+          "variable": "V_earned",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "V_for",
+          "value": "C"
+        },
+        {
+          "variable": "V_against",
+          "value": "D"
+        },
+        {
+          "variable": "V_earnings",
+          "value": "[1, 3, 3]"
+        },
+        {
+          "variable": "V_margin",
+          "value": "E"
+        },
+        {
+          "variable": "_2",
+          "value": "F"
+        },
+        {
+          "variable": "V_scored",
+          "value": "G"
+        },
+        {
+          "variable": "V_conceded",
+          "value": "H"
+        },
+        {
+          "variable": "V_margins",
+          "value": "[0, 1, 1]"
+        },
+        {
+          "variable": "V_games",
+          "value": "3"
+        },
+        {
+          "variable": "V_total",
+          "value": "7"
+        },
+        {
+          "variable": "V_difference",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#harbour'), 'default_graph')",
+        "findall_sorted(A, and(result(B, iri('http://example.org/league#harbour'), C, D), match_points(C, D, A)), [1, 3, 3])",
+        "findall_sorted(E, and(result(F, iri('http://example.org/league#harbour'), G, H), is(E, sub(G, H))), [0, 1, 1])",
+        "srl_count([1, 3, 3], 3)",
+        "srl_sum([1, 3, 3], 7)",
+        "srl_sum([0, 1, 1], 2)",
+        "is_ground(2)",
+        "ls_subject(iri('http://example.org/league#harbour'))",
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#harbour'), 'default_graph')",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#goalDifference'), 0, 'default_graph')",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "V_league",
+          "value": "iri('http://example.org/league#league')"
+        },
+        {
+          "variable": "V_club",
+          "value": "iri('http://example.org/league#mill')"
+        },
+        {
+          "variable": "V_earned",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "V_for",
+          "value": "C"
+        },
+        {
+          "variable": "V_against",
+          "value": "D"
+        },
+        {
+          "variable": "V_earnings",
+          "value": "[0, 0, 3]"
+        },
+        {
+          "variable": "V_margin",
+          "value": "E"
+        },
+        {
+          "variable": "_2",
+          "value": "F"
+        },
+        {
+          "variable": "V_scored",
+          "value": "G"
+        },
+        {
+          "variable": "V_conceded",
+          "value": "H"
+        },
+        {
+          "variable": "V_margins",
+          "value": "[-2, -1, 3]"
+        },
+        {
+          "variable": "V_games",
+          "value": "3"
+        },
+        {
+          "variable": "V_total",
+          "value": "3"
+        },
+        {
+          "variable": "V_difference",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#mill'), 'default_graph')",
+        "findall_sorted(A, and(result(B, iri('http://example.org/league#mill'), C, D), match_points(C, D, A)), [0, 0, 3])",
+        "findall_sorted(E, and(result(F, iri('http://example.org/league#mill'), G, H), is(E, sub(G, H))), [-2, -1, 3])",
+        "srl_count([0, 0, 3], 3)",
+        "srl_sum([0, 0, 3], 3)",
+        "srl_sum([-2, -1, 3], 0)",
+        "is_ground(0)",
+        "ls_subject(iri('http://example.org/league#mill'))",
+        "ls_object(0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#mill'), 'default_graph')",
+      "by": "clause(8)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#goalDifference'), 3, 'default_graph')",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "V_league",
+          "value": "iri('http://example.org/league#league')"
+        },
+        {
+          "variable": "V_club",
+          "value": "iri('http://example.org/league#station')"
+        },
+        {
+          "variable": "V_earned",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "V_for",
+          "value": "C"
+        },
+        {
+          "variable": "V_against",
+          "value": "D"
+        },
+        {
+          "variable": "V_earnings",
+          "value": "[1, 3, 3]"
+        },
+        {
+          "variable": "V_margin",
+          "value": "E"
+        },
+        {
+          "variable": "_2",
+          "value": "F"
+        },
+        {
+          "variable": "V_scored",
+          "value": "G"
+        },
+        {
+          "variable": "V_conceded",
+          "value": "H"
+        },
+        {
+          "variable": "V_margins",
+          "value": "[0, 1, 2]"
+        },
+        {
+          "variable": "V_games",
+          "value": "3"
+        },
+        {
+          "variable": "V_total",
+          "value": "7"
+        },
+        {
+          "variable": "V_difference",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#station'), 'default_graph')",
+        "findall_sorted(A, and(result(B, iri('http://example.org/league#station'), C, D), match_points(C, D, A)), [1, 3, 3])",
+        "findall_sorted(E, and(result(F, iri('http://example.org/league#station'), G, H), is(E, sub(G, H))), [0, 1, 2])",
+        "srl_count([1, 3, 3], 3)",
+        "srl_sum([1, 3, 3], 7)",
+        "srl_sum([0, 1, 2], 3)",
+        "is_ground(3)",
+        "ls_subject(iri('http://example.org/league#station'))",
+        "ls_object(3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#station'), 'default_graph')",
+      "by": "clause(9)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#played'), 3, 'default_graph')",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "V_league",
+          "value": "iri('http://example.org/league#league')"
+        },
+        {
+          "variable": "V_club",
+          "value": "iri('http://example.org/league#castle')"
+        },
+        {
+          "variable": "V_earned",
+          "value": "I"
+        },
+        {
+          "variable": "_1",
+          "value": "J"
+        },
+        {
+          "variable": "V_for",
+          "value": "K"
+        },
+        {
+          "variable": "V_against",
+          "value": "L"
+        },
+        {
+          "variable": "V_earnings",
+          "value": "[0, 0, 0]"
+        },
+        {
+          "variable": "V_margin",
+          "value": "M"
+        },
+        {
+          "variable": "_2",
+          "value": "N"
+        },
+        {
+          "variable": "V_scored",
+          "value": "O"
+        },
+        {
+          "variable": "V_conceded",
+          "value": "P"
+        },
+        {
+          "variable": "V_margins",
+          "value": "[-3, -1, -1]"
+        },
+        {
+          "variable": "V_games",
+          "value": "3"
+        },
+        {
+          "variable": "V_total",
+          "value": "0"
+        },
+        {
+          "variable": "V_difference",
+          "value": "-5"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#castle'), 'default_graph')",
+        "findall_sorted(I, and(result(J, iri('http://example.org/league#castle'), K, L), match_points(K, L, I)), [0, 0, 0])",
+        "findall_sorted(M, and(result(N, iri('http://example.org/league#castle'), O, P), is(M, sub(O, P))), [-3, -1, -1])",
+        "srl_count([0, 0, 0], 3)",
+        "srl_sum([0, 0, 0], 0)",
+        "srl_sum([-3, -1, -1], -5)",
+        "is_ground(3)",
+        "ls_subject(iri('http://example.org/league#castle'))",
+        "ls_object(3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#played'), 3, 'default_graph')",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "V_league",
+          "value": "iri('http://example.org/league#league')"
+        },
+        {
+          "variable": "V_club",
+          "value": "iri('http://example.org/league#harbour')"
+        },
+        {
+          "variable": "V_earned",
+          "value": "I"
+        },
+        {
+          "variable": "_1",
+          "value": "J"
+        },
+        {
+          "variable": "V_for",
+          "value": "K"
+        },
+        {
+          "variable": "V_against",
+          "value": "L"
+        },
+        {
+          "variable": "V_earnings",
+          "value": "[1, 3, 3]"
+        },
+        {
+          "variable": "V_margin",
+          "value": "M"
+        },
+        {
+          "variable": "_2",
+          "value": "N"
+        },
+        {
+          "variable": "V_scored",
+          "value": "O"
+        },
+        {
+          "variable": "V_conceded",
+          "value": "P"
+        },
+        {
+          "variable": "V_margins",
+          "value": "[0, 1, 1]"
+        },
+        {
+          "variable": "V_games",
+          "value": "3"
+        },
+        {
+          "variable": "V_total",
+          "value": "7"
+        },
+        {
+          "variable": "V_difference",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#harbour'), 'default_graph')",
+        "findall_sorted(I, and(result(J, iri('http://example.org/league#harbour'), K, L), match_points(K, L, I)), [1, 3, 3])",
+        "findall_sorted(M, and(result(N, iri('http://example.org/league#harbour'), O, P), is(M, sub(O, P))), [0, 1, 1])",
+        "srl_count([1, 3, 3], 3)",
+        "srl_sum([1, 3, 3], 7)",
+        "srl_sum([0, 1, 1], 2)",
+        "is_ground(3)",
+        "ls_subject(iri('http://example.org/league#harbour'))",
+        "ls_object(3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#played'), 3, 'default_graph')",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "V_league",
+          "value": "iri('http://example.org/league#league')"
+        },
+        {
+          "variable": "V_club",
+          "value": "iri('http://example.org/league#mill')"
+        },
+        {
+          "variable": "V_earned",
+          "value": "I"
+        },
+        {
+          "variable": "_1",
+          "value": "J"
+        },
+        {
+          "variable": "V_for",
+          "value": "K"
+        },
+        {
+          "variable": "V_against",
+          "value": "L"
+        },
+        {
+          "variable": "V_earnings",
+          "value": "[0, 0, 3]"
+        },
+        {
+          "variable": "V_margin",
+          "value": "M"
+        },
+        {
+          "variable": "_2",
+          "value": "N"
+        },
+        {
+          "variable": "V_scored",
+          "value": "O"
+        },
+        {
+          "variable": "V_conceded",
+          "value": "P"
+        },
+        {
+          "variable": "V_margins",
+          "value": "[-2, -1, 3]"
+        },
+        {
+          "variable": "V_games",
+          "value": "3"
+        },
+        {
+          "variable": "V_total",
+          "value": "3"
+        },
+        {
+          "variable": "V_difference",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#mill'), 'default_graph')",
+        "findall_sorted(I, and(result(J, iri('http://example.org/league#mill'), K, L), match_points(K, L, I)), [0, 0, 3])",
+        "findall_sorted(M, and(result(N, iri('http://example.org/league#mill'), O, P), is(M, sub(O, P))), [-2, -1, 3])",
+        "srl_count([0, 0, 3], 3)",
+        "srl_sum([0, 0, 3], 3)",
+        "srl_sum([-2, -1, 3], 0)",
+        "is_ground(3)",
+        "ls_subject(iri('http://example.org/league#mill'))",
+        "ls_object(3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#played'), 3, 'default_graph')",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "V_league",
+          "value": "iri('http://example.org/league#league')"
+        },
+        {
+          "variable": "V_club",
+          "value": "iri('http://example.org/league#station')"
+        },
+        {
+          "variable": "V_earned",
+          "value": "I"
+        },
+        {
+          "variable": "_1",
+          "value": "J"
+        },
+        {
+          "variable": "V_for",
+          "value": "K"
+        },
+        {
+          "variable": "V_against",
+          "value": "L"
+        },
+        {
+          "variable": "V_earnings",
+          "value": "[1, 3, 3]"
+        },
+        {
+          "variable": "V_margin",
+          "value": "M"
+        },
+        {
+          "variable": "_2",
+          "value": "N"
+        },
+        {
+          "variable": "V_scored",
+          "value": "O"
+        },
+        {
+          "variable": "V_conceded",
+          "value": "P"
+        },
+        {
+          "variable": "V_margins",
+          "value": "[0, 1, 2]"
+        },
+        {
+          "variable": "V_games",
+          "value": "3"
+        },
+        {
+          "variable": "V_total",
+          "value": "7"
+        },
+        {
+          "variable": "V_difference",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#station'), 'default_graph')",
+        "findall_sorted(I, and(result(J, iri('http://example.org/league#station'), K, L), match_points(K, L, I)), [1, 3, 3])",
+        "findall_sorted(M, and(result(N, iri('http://example.org/league#station'), O, P), is(M, sub(O, P))), [0, 1, 2])",
+        "srl_count([1, 3, 3], 3)",
+        "srl_sum([1, 3, 3], 7)",
+        "srl_sum([0, 1, 2], 3)",
+        "is_ground(3)",
+        "ls_subject(iri('http://example.org/league#station'))",
+        "ls_object(3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#points'), 0, 'default_graph')",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "V_league",
+          "value": "iri('http://example.org/league#league')"
+        },
+        {
+          "variable": "V_club",
+          "value": "iri('http://example.org/league#castle')"
+        },
+        {
+          "variable": "V_earned",
+          "value": "Q"
+        },
+        {
+          "variable": "_1",
+          "value": "R"
+        },
+        {
+          "variable": "V_for",
+          "value": "S"
+        },
+        {
+          "variable": "V_against",
+          "value": "T"
+        },
+        {
+          "variable": "V_earnings",
+          "value": "[0, 0, 0]"
+        },
+        {
+          "variable": "V_margin",
+          "value": "U"
+        },
+        {
+          "variable": "_2",
+          "value": "V"
+        },
+        {
+          "variable": "V_scored",
+          "value": "W"
+        },
+        {
+          "variable": "V_conceded",
+          "value": "X"
+        },
+        {
+          "variable": "V_margins",
+          "value": "[-3, -1, -1]"
+        },
+        {
+          "variable": "V_games",
+          "value": "3"
+        },
+        {
+          "variable": "V_total",
+          "value": "0"
+        },
+        {
+          "variable": "V_difference",
+          "value": "-5"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#castle'), 'default_graph')",
+        "findall_sorted(Q, and(result(R, iri('http://example.org/league#castle'), S, T), match_points(S, T, Q)), [0, 0, 0])",
+        "findall_sorted(U, and(result(V, iri('http://example.org/league#castle'), W, X), is(U, sub(W, X))), [-3, -1, -1])",
+        "srl_count([0, 0, 0], 3)",
+        "srl_sum([0, 0, 0], 0)",
+        "srl_sum([-3, -1, -1], -5)",
+        "is_ground(0)",
+        "ls_subject(iri('http://example.org/league#castle'))",
+        "ls_object(0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#points'), 7, 'default_graph')",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "V_league",
+          "value": "iri('http://example.org/league#league')"
+        },
+        {
+          "variable": "V_club",
+          "value": "iri('http://example.org/league#harbour')"
+        },
+        {
+          "variable": "V_earned",
+          "value": "Q"
+        },
+        {
+          "variable": "_1",
+          "value": "R"
+        },
+        {
+          "variable": "V_for",
+          "value": "S"
+        },
+        {
+          "variable": "V_against",
+          "value": "T"
+        },
+        {
+          "variable": "V_earnings",
+          "value": "[1, 3, 3]"
+        },
+        {
+          "variable": "V_margin",
+          "value": "U"
+        },
+        {
+          "variable": "_2",
+          "value": "V"
+        },
+        {
+          "variable": "V_scored",
+          "value": "W"
+        },
+        {
+          "variable": "V_conceded",
+          "value": "X"
+        },
+        {
+          "variable": "V_margins",
+          "value": "[0, 1, 1]"
+        },
+        {
+          "variable": "V_games",
+          "value": "3"
+        },
+        {
+          "variable": "V_total",
+          "value": "7"
+        },
+        {
+          "variable": "V_difference",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#harbour'), 'default_graph')",
+        "findall_sorted(Q, and(result(R, iri('http://example.org/league#harbour'), S, T), match_points(S, T, Q)), [1, 3, 3])",
+        "findall_sorted(U, and(result(V, iri('http://example.org/league#harbour'), W, X), is(U, sub(W, X))), [0, 1, 1])",
+        "srl_count([1, 3, 3], 3)",
+        "srl_sum([1, 3, 3], 7)",
+        "srl_sum([0, 1, 1], 2)",
+        "is_ground(7)",
+        "ls_subject(iri('http://example.org/league#harbour'))",
+        "ls_object(7)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#points'), 3, 'default_graph')",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "V_league",
+          "value": "iri('http://example.org/league#league')"
+        },
+        {
+          "variable": "V_club",
+          "value": "iri('http://example.org/league#mill')"
+        },
+        {
+          "variable": "V_earned",
+          "value": "Q"
+        },
+        {
+          "variable": "_1",
+          "value": "R"
+        },
+        {
+          "variable": "V_for",
+          "value": "S"
+        },
+        {
+          "variable": "V_against",
+          "value": "T"
+        },
+        {
+          "variable": "V_earnings",
+          "value": "[0, 0, 3]"
+        },
+        {
+          "variable": "V_margin",
+          "value": "U"
+        },
+        {
+          "variable": "_2",
+          "value": "V"
+        },
+        {
+          "variable": "V_scored",
+          "value": "W"
+        },
+        {
+          "variable": "V_conceded",
+          "value": "X"
+        },
+        {
+          "variable": "V_margins",
+          "value": "[-2, -1, 3]"
+        },
+        {
+          "variable": "V_games",
+          "value": "3"
+        },
+        {
+          "variable": "V_total",
+          "value": "3"
+        },
+        {
+          "variable": "V_difference",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#mill'), 'default_graph')",
+        "findall_sorted(Q, and(result(R, iri('http://example.org/league#mill'), S, T), match_points(S, T, Q)), [0, 0, 3])",
+        "findall_sorted(U, and(result(V, iri('http://example.org/league#mill'), W, X), is(U, sub(W, X))), [-2, -1, 3])",
+        "srl_count([0, 0, 3], 3)",
+        "srl_sum([0, 0, 3], 3)",
+        "srl_sum([-2, -1, 3], 0)",
+        "is_ground(3)",
+        "ls_subject(iri('http://example.org/league#mill'))",
+        "ls_object(3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#points'), 7, 'default_graph')",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "V_league",
+          "value": "iri('http://example.org/league#league')"
+        },
+        {
+          "variable": "V_club",
+          "value": "iri('http://example.org/league#station')"
+        },
+        {
+          "variable": "V_earned",
+          "value": "Q"
+        },
+        {
+          "variable": "_1",
+          "value": "R"
+        },
+        {
+          "variable": "V_for",
+          "value": "S"
+        },
+        {
+          "variable": "V_against",
+          "value": "T"
+        },
+        {
+          "variable": "V_earnings",
+          "value": "[1, 3, 3]"
+        },
+        {
+          "variable": "V_margin",
+          "value": "U"
+        },
+        {
+          "variable": "_2",
+          "value": "V"
+        },
+        {
+          "variable": "V_scored",
+          "value": "W"
+        },
+        {
+          "variable": "V_conceded",
+          "value": "X"
+        },
+        {
+          "variable": "V_margins",
+          "value": "[0, 1, 2]"
+        },
+        {
+          "variable": "V_games",
+          "value": "3"
+        },
+        {
+          "variable": "V_total",
+          "value": "7"
+        },
+        {
+          "variable": "V_difference",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#station'), 'default_graph')",
+        "findall_sorted(Q, and(result(R, iri('http://example.org/league#station'), S, T), match_points(S, T, Q)), [1, 3, 3])",
+        "findall_sorted(U, and(result(V, iri('http://example.org/league#station'), W, X), is(U, sub(W, X))), [0, 1, 2])",
+        "srl_count([1, 3, 3], 3)",
+        "srl_sum([1, 3, 3], 7)",
+        "srl_sum([0, 1, 2], 3)",
+        "is_ground(7)",
+        "ls_subject(iri('http://example.org/league#station'))",
+        "ls_object(7)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(Y, Z, A1, B1)",
+      "facts": [
+        "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#goalDifference'), -5, 'default_graph')",
+        "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#goalDifference'), 2, 'default_graph')",
+        "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#goalDifference'), 0, 'default_graph')",
+        "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#goalDifference'), 3, 'default_graph')",
+        "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#played'), 3, 'default_graph')",
+        "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#played'), 3, 'default_graph')",
+        "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#played'), 3, 'default_graph')",
+        "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#played'), 3, 'default_graph')",
+        "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#points'), 0, 'default_graph')",
+        "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#points'), 7, 'default_graph')",
+        "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#points'), 3, 'default_graph')",
+        "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#points'), 7, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#goalDifference'), -5, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#goalDifference'), 2, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#goalDifference'), 0, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#station'), iri('http://example.org/league#goalDifference'), 3, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#played'), 3, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#played'), 3, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#played'), 3, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#station'), iri('http://example.org/league#played'), 3, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#points'), 0, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#points'), 7, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#points'), 3, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#station'), iri('http://example.org/league#points'), 7, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#position'), 4, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#position'), 2, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#position'), 3, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#station'), iri('http://example.org/league#position'), 1, 'default_graph')",
+        "result_rdf(iri('http://example.org/league#league'), iri('http://example.org/league#leader'), iri('http://example.org/league#station'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(E, iri('http://example.org/league#goalDifference'), F, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#goalDifference'), -5, 'default_graph')",
+        "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#goalDifference'), 2, 'default_graph')",
+        "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#goalDifference'), 0, 'default_graph')",
+        "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#goalDifference'), 3, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#played'), G, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#played'), 3, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#points'), H, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#points'), 0, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#played'), G, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#played'), 3, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#points'), H, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#points'), 7, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#played'), G, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#played'), 3, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#points'), H, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#points'), 3, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#played'), G, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#played'), 3, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#points'), H, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#points'), 7, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(I, iri('http://example.org/league#points'), _9, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#points'), 0, 'default_graph')",
+        "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#points'), 7, 'default_graph')",
+        "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#points'), 3, 'default_graph')",
+        "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#points'), 7, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ahead(K, iri('http://example.org/league#castle'))",
+      "answers": [
+        "ahead(iri('http://example.org/league#harbour'), iri('http://example.org/league#castle'))",
+        "ahead(iri('http://example.org/league#mill'), iri('http://example.org/league#castle'))",
+        "ahead(iri('http://example.org/league#station'), iri('http://example.org/league#castle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(L, iri('http://example.org/league#points'), M, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#points'), 0, 'default_graph')",
+        "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#points'), 7, 'default_graph')",
+        "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#points'), 3, 'default_graph')",
+        "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#points'), 7, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#goalDifference'), N, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#goalDifference'), -5, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#points'), 0, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#points'), 0, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#points'), 7, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#castle'), iri('http://example.org/league#points'), 3, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/league#harbour'), iri('http://example.org/league#mill'), iri('http://example.org/league#station')], O)",
+      "answers": [
+        "srl_count([iri('http://example.org/league#harbour'), iri('http://example.org/league#mill'), iri('http://example.org/league#station')], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/league#harbour'), iri('http://example.org/league#mill'), iri('http://example.org/league#station')], P)",
+      "answers": [
+        "srl_length([iri('http://example.org/league#harbour'), iri('http://example.org/league#mill'), iri('http://example.org/league#station')], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/league#harbour'), iri('http://example.org/league#mill'), iri('http://example.org/league#station')], 0, Q)",
+      "answers": [
+        "srl_length_([iri('http://example.org/league#harbour'), iri('http://example.org/league#mill'), iri('http://example.org/league#station')], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/league#mill'), iri('http://example.org/league#station')], 1, R)",
+      "answers": [
+        "srl_length_([iri('http://example.org/league#mill'), iri('http://example.org/league#station')], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/league#station')], 2, S)",
+      "answers": [
+        "srl_length_([iri('http://example.org/league#station')], 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 3, T)",
+      "answers": [
+        "srl_length_([], 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(4)",
+      "answers": [
+        "ls_object(4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ahead(K, iri('http://example.org/league#harbour'))",
+      "answers": [
+        "ahead(iri('http://example.org/league#station'), iri('http://example.org/league#harbour'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#goalDifference'), U, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#goalDifference'), 2, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#points'), 0, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#points'), 7, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#points'), 7, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#harbour'), iri('http://example.org/league#points'), 3, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/league#station')], O)",
+      "answers": [
+        "srl_count([iri('http://example.org/league#station')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/league#station')], V)",
+      "answers": [
+        "srl_length([iri('http://example.org/league#station')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/league#station')], 0, W)",
+      "answers": [
+        "srl_length_([iri('http://example.org/league#station')], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 1, X)",
+      "answers": [
+        "srl_length_([], 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(2)",
+      "answers": [
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ahead(K, iri('http://example.org/league#mill'))",
+      "answers": [
+        "ahead(iri('http://example.org/league#harbour'), iri('http://example.org/league#mill'))",
+        "ahead(iri('http://example.org/league#station'), iri('http://example.org/league#mill'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#goalDifference'), Y, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#goalDifference'), 0, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#points'), 0, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#points'), 7, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#points'), 3, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#mill'), iri('http://example.org/league#points'), 3, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/league#harbour'), iri('http://example.org/league#station')], O)",
+      "answers": [
+        "srl_count([iri('http://example.org/league#harbour'), iri('http://example.org/league#station')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/league#harbour'), iri('http://example.org/league#station')], Z)",
+      "answers": [
+        "srl_length([iri('http://example.org/league#harbour'), iri('http://example.org/league#station')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/league#harbour'), iri('http://example.org/league#station')], 0, A1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/league#harbour'), iri('http://example.org/league#station')], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/league#station')], 1, B1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/league#station')], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 2, C1)",
+      "answers": [
+        "srl_length_([], 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(3)",
+      "answers": [
+        "ls_object(3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ahead(K, iri('http://example.org/league#station'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#goalDifference'), D1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#goalDifference'), 3, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#points'), 0, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#points'), 7, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#points'), 7, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#station'), iri('http://example.org/league#points'), 3, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([], O)",
+      "answers": [
+        "srl_count([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([], E1)",
+      "answers": [
+        "srl_length([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 0, F1)",
+      "answers": [
+        "srl_length_([], 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(1)",
+      "answers": [
+        "ls_object(1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(G1, iri('http://example.org/league#team'), H1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#castle'), 'default_graph')",
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#harbour'), 'default_graph')",
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#mill'), 'default_graph')",
+        "rdf(iri('http://example.org/league#league'), iri('http://example.org/league#team'), iri('http://example.org/league#station'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#league'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/league#League'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#league'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/league#League'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ahead(_34, iri('http://example.org/league#castle'))",
+      "answers": [
+        "ahead(iri('http://example.org/league#harbour'), iri('http://example.org/league#castle'))",
+        "ahead(iri('http://example.org/league#mill'), iri('http://example.org/league#castle'))",
+        "ahead(iri('http://example.org/league#station'), iri('http://example.org/league#castle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ahead(_34, iri('http://example.org/league#harbour'))",
+      "answers": [
+        "ahead(iri('http://example.org/league#station'), iri('http://example.org/league#harbour'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ahead(_34, iri('http://example.org/league#mill'))",
+      "answers": [
+        "ahead(iri('http://example.org/league#harbour'), iri('http://example.org/league#mill'))",
+        "ahead(iri('http://example.org/league#station'), iri('http://example.org/league#mill'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ahead(_34, iri('http://example.org/league#station'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result(_35, iri('http://example.org/league#castle'), K1, L1)",
+      "answers": [
+        "result(iri('http://example.org/league#match5'), iri('http://example.org/league#castle'), 1, 2)",
+        "result(iri('http://example.org/league#match2'), iri('http://example.org/league#castle'), 0, 1)",
+        "result(iri('http://example.org/league#match4'), iri('http://example.org/league#castle'), 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(M1, iri('http://example.org/league#awayGoals'), N1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match1'), iri('http://example.org/league#awayGoals'), 1, 'default_graph')",
+        "rdf(iri('http://example.org/league#match2'), iri('http://example.org/league#awayGoals'), 0, 'default_graph')",
+        "rdf(iri('http://example.org/league#match3'), iri('http://example.org/league#awayGoals'), 1, 'default_graph')",
+        "rdf(iri('http://example.org/league#match4'), iri('http://example.org/league#awayGoals'), 0, 'default_graph')",
+        "rdf(iri('http://example.org/league#match5'), iri('http://example.org/league#awayGoals'), 2, 'default_graph')",
+        "rdf(iri('http://example.org/league#match6'), iri('http://example.org/league#awayGoals'), 0, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match1'), iri('http://example.org/league#home'), iri('http://example.org/league#castle'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match2'), iri('http://example.org/league#home'), iri('http://example.org/league#castle'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match3'), iri('http://example.org/league#home'), iri('http://example.org/league#castle'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match4'), iri('http://example.org/league#home'), iri('http://example.org/league#castle'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match5'), iri('http://example.org/league#home'), iri('http://example.org/league#castle'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match5'), iri('http://example.org/league#home'), iri('http://example.org/league#castle'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match5'), iri('http://example.org/league#homeGoals'), O1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match5'), iri('http://example.org/league#homeGoals'), 1, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match6'), iri('http://example.org/league#home'), iri('http://example.org/league#castle'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(P1, iri('http://example.org/league#away'), iri('http://example.org/league#castle'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match2'), iri('http://example.org/league#away'), iri('http://example.org/league#castle'), 'default_graph')",
+        "rdf(iri('http://example.org/league#match4'), iri('http://example.org/league#away'), iri('http://example.org/league#castle'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match2'), iri('http://example.org/league#awayGoals'), Q1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match2'), iri('http://example.org/league#awayGoals'), 0, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match2'), iri('http://example.org/league#homeGoals'), R1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match2'), iri('http://example.org/league#homeGoals'), 1, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match4'), iri('http://example.org/league#awayGoals'), Q1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match4'), iri('http://example.org/league#awayGoals'), 0, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match4'), iri('http://example.org/league#homeGoals'), R1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match4'), iri('http://example.org/league#homeGoals'), 3, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "match_points(1, 2, S1)",
+      "answers": [
+        "match_points(1, 2, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "match_points(0, 1, S1)",
+      "answers": [
+        "match_points(0, 1, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "match_points(0, 3, S1)",
+      "answers": [
+        "match_points(0, 3, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([0, 0, 0], T1)",
+      "answers": [
+        "srl_count([0, 0, 0], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([0, 0, 0], U1)",
+      "answers": [
+        "srl_length([0, 0, 0], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([0, 0, 0], 0, V1)",
+      "answers": [
+        "srl_length_([0, 0, 0], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([0, 0], 1, W1)",
+      "answers": [
+        "srl_length_([0, 0], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([0], 2, X1)",
+      "answers": [
+        "srl_length_([0], 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum([0, 0, 0], Y1)",
+      "answers": [
+        "srl_sum([0, 0, 0], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([0, 0, 0], 0, Z1)",
+      "answers": [
+        "srl_sum_([0, 0, 0], 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(0, 0, A2)",
+      "answers": [
+        "srl_add(0, 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(0, 0, B2, C2, D2)",
+      "answers": [
+        "srl_pair(0, 0, 'integer', 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(0, E2, F2)",
+      "answers": [
+        "srl_num(0, 'integer', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_promote('integer', 'integer', G2)",
+      "answers": [
+        "srl_promote('integer', 'integer', 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 0, H2)",
+      "answers": [
+        "srl_numeric_value('integer', 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 0, 0, I2)",
+      "answers": [
+        "srl_calculate('add', 0, 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(0)",
+      "answers": [
+        "srl_float_operand(0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 0, J2)",
+      "answers": [
+        "srl_make('integer', 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([0, 0], 0, K2)",
+      "answers": [
+        "srl_sum_([0, 0], 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([0], 0, L2)",
+      "answers": [
+        "srl_sum_([0], 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([], 0, M2)",
+      "answers": [
+        "srl_sum_([], 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum([-3, -1, -1], N2)",
+      "answers": [
+        "srl_sum([-3, -1, -1], -5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([-3, -1, -1], 0, O2)",
+      "answers": [
+        "srl_sum_([-3, -1, -1], 0, -5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(0, -3, P2)",
+      "answers": [
+        "srl_add(0, -3, -3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(0, -3, Q2, R2, S2)",
+      "answers": [
+        "srl_pair(0, -3, 'integer', 0, -3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(-3, T2, U2)",
+      "answers": [
+        "srl_num(-3, 'integer', -3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', -3, V2)",
+      "answers": [
+        "srl_numeric_value('integer', -3, -3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 0, -3, W2)",
+      "answers": [
+        "srl_calculate('add', 0, -3, -3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(-3)",
+      "answers": [
+        "srl_float_operand(-3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', -3, X2)",
+      "answers": [
+        "srl_make('integer', -3, -3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([-1, -1], -3, Y2)",
+      "answers": [
+        "srl_sum_([-1, -1], -3, -5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(-3, -1, Z2)",
+      "answers": [
+        "srl_add(-3, -1, -4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(-3, -1, A3, B3, C3)",
+      "answers": [
+        "srl_pair(-3, -1, 'integer', -3, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(-1, D3, E3)",
+      "answers": [
+        "srl_num(-1, 'integer', -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', -1, F3)",
+      "answers": [
+        "srl_numeric_value('integer', -1, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', -3, -1, G3)",
+      "answers": [
+        "srl_calculate('add', -3, -1, -4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(-1)",
+      "answers": [
+        "srl_float_operand(-1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', -4, H3)",
+      "answers": [
+        "srl_make('integer', -4, -4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([-1], -4, I3)",
+      "answers": [
+        "srl_sum_([-1], -4, -5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(-4, -1, J3)",
+      "answers": [
+        "srl_add(-4, -1, -5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(-4, -1, K3, L3, M3)",
+      "answers": [
+        "srl_pair(-4, -1, 'integer', -4, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(-4, N3, O3)",
+      "answers": [
+        "srl_num(-4, 'integer', -4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', -4, P3)",
+      "answers": [
+        "srl_numeric_value('integer', -4, -4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', -4, -1, Q3)",
+      "answers": [
+        "srl_calculate('add', -4, -1, -5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(-4)",
+      "answers": [
+        "srl_float_operand(-4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', -5, R3)",
+      "answers": [
+        "srl_make('integer', -5, -5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([], -5, S3)",
+      "answers": [
+        "srl_sum_([], -5, -5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/league#castle'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/league#castle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/league#castle'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/league#castle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/league#castle'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/league#castle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/league#castle')",
+      "answers": [
+        "ls_iri_text('http://example.org/league#castle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(-5)",
+      "answers": [
+        "ls_object(-5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(-5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(-5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result(_35, iri('http://example.org/league#harbour'), K1, L1)",
+      "answers": [
+        "result(iri('http://example.org/league#match1'), iri('http://example.org/league#harbour'), 2, 1)",
+        "result(iri('http://example.org/league#match3'), iri('http://example.org/league#harbour'), 1, 1)",
+        "result(iri('http://example.org/league#match5'), iri('http://example.org/league#harbour'), 2, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match1'), iri('http://example.org/league#home'), iri('http://example.org/league#harbour'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match1'), iri('http://example.org/league#home'), iri('http://example.org/league#harbour'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match1'), iri('http://example.org/league#homeGoals'), T3, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match1'), iri('http://example.org/league#homeGoals'), 2, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match2'), iri('http://example.org/league#home'), iri('http://example.org/league#harbour'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match3'), iri('http://example.org/league#home'), iri('http://example.org/league#harbour'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match3'), iri('http://example.org/league#home'), iri('http://example.org/league#harbour'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match3'), iri('http://example.org/league#homeGoals'), T3, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match3'), iri('http://example.org/league#homeGoals'), 1, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match4'), iri('http://example.org/league#home'), iri('http://example.org/league#harbour'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match5'), iri('http://example.org/league#home'), iri('http://example.org/league#harbour'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match6'), iri('http://example.org/league#home'), iri('http://example.org/league#harbour'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(U3, iri('http://example.org/league#away'), iri('http://example.org/league#harbour'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match5'), iri('http://example.org/league#away'), iri('http://example.org/league#harbour'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match5'), iri('http://example.org/league#awayGoals'), V3, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match5'), iri('http://example.org/league#awayGoals'), 2, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "match_points(2, 1, S1)",
+      "answers": [
+        "match_points(2, 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "match_points(1, 1, S1)",
+      "answers": [
+        "match_points(1, 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([1, 3, 3], T1)",
+      "answers": [
+        "srl_count([1, 3, 3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([1, 3, 3], W3)",
+      "answers": [
+        "srl_length([1, 3, 3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([1, 3, 3], 0, X3)",
+      "answers": [
+        "srl_length_([1, 3, 3], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([3, 3], 1, Y3)",
+      "answers": [
+        "srl_length_([3, 3], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([3], 2, Z3)",
+      "answers": [
+        "srl_length_([3], 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum([1, 3, 3], Y1)",
+      "answers": [
+        "srl_sum([1, 3, 3], 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([1, 3, 3], 0, A4)",
+      "answers": [
+        "srl_sum_([1, 3, 3], 0, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(0, 1, B4)",
+      "answers": [
+        "srl_add(0, 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(0, 1, C4, D4, E4)",
+      "answers": [
+        "srl_pair(0, 1, 'integer', 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(1, F4, G4)",
+      "answers": [
+        "srl_num(1, 'integer', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 1, H4)",
+      "answers": [
+        "srl_numeric_value('integer', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 0, 1, I4)",
+      "answers": [
+        "srl_calculate('add', 0, 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(1)",
+      "answers": [
+        "srl_float_operand(1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 1, J4)",
+      "answers": [
+        "srl_make('integer', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([3, 3], 1, K4)",
+      "answers": [
+        "srl_sum_([3, 3], 1, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(1, 3, L4)",
+      "answers": [
+        "srl_add(1, 3, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(1, 3, M4, N4, O4)",
+      "answers": [
+        "srl_pair(1, 3, 'integer', 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(3, P4, Q4)",
+      "answers": [
+        "srl_num(3, 'integer', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 3, R4)",
+      "answers": [
+        "srl_numeric_value('integer', 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 1, 3, S4)",
+      "answers": [
+        "srl_calculate('add', 1, 3, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(3)",
+      "answers": [
+        "srl_float_operand(3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 4, T4)",
+      "answers": [
+        "srl_make('integer', 4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([3], 4, U4)",
+      "answers": [
+        "srl_sum_([3], 4, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(4, 3, V4)",
+      "answers": [
+        "srl_add(4, 3, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(4, 3, W4, X4, Y4)",
+      "answers": [
+        "srl_pair(4, 3, 'integer', 4, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(4, Z4, A5)",
+      "answers": [
+        "srl_num(4, 'integer', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 4, B5)",
+      "answers": [
+        "srl_numeric_value('integer', 4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 4, 3, C5)",
+      "answers": [
+        "srl_calculate('add', 4, 3, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(4)",
+      "answers": [
+        "srl_float_operand(4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 7, D5)",
+      "answers": [
+        "srl_make('integer', 7, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([], 7, E5)",
+      "answers": [
+        "srl_sum_([], 7, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum([0, 1, 1], N2)",
+      "answers": [
+        "srl_sum([0, 1, 1], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([0, 1, 1], 0, F5)",
+      "answers": [
+        "srl_sum_([0, 1, 1], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([1, 1], 0, G5)",
+      "answers": [
+        "srl_sum_([1, 1], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([1], 1, H5)",
+      "answers": [
+        "srl_sum_([1], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(1, 1, I5)",
+      "answers": [
+        "srl_add(1, 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(1, 1, J5, K5, L5)",
+      "answers": [
+        "srl_pair(1, 1, 'integer', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 1, 1, M5)",
+      "answers": [
+        "srl_calculate('add', 1, 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 2, N5)",
+      "answers": [
+        "srl_make('integer', 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([], 2, O5)",
+      "answers": [
+        "srl_sum_([], 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/league#harbour'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/league#harbour'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/league#harbour'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/league#harbour'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/league#harbour'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/league#harbour'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/league#harbour')",
+      "answers": [
+        "ls_iri_text('http://example.org/league#harbour')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result(_35, iri('http://example.org/league#mill'), K1, L1)",
+      "answers": [
+        "result(iri('http://example.org/league#match4'), iri('http://example.org/league#mill'), 3, 0)",
+        "result(iri('http://example.org/league#match1'), iri('http://example.org/league#mill'), 1, 2)",
+        "result(iri('http://example.org/league#match6'), iri('http://example.org/league#mill'), 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match1'), iri('http://example.org/league#home'), iri('http://example.org/league#mill'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match2'), iri('http://example.org/league#home'), iri('http://example.org/league#mill'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match3'), iri('http://example.org/league#home'), iri('http://example.org/league#mill'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match4'), iri('http://example.org/league#home'), iri('http://example.org/league#mill'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match4'), iri('http://example.org/league#home'), iri('http://example.org/league#mill'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match5'), iri('http://example.org/league#home'), iri('http://example.org/league#mill'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match6'), iri('http://example.org/league#home'), iri('http://example.org/league#mill'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(P5, iri('http://example.org/league#away'), iri('http://example.org/league#mill'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match1'), iri('http://example.org/league#away'), iri('http://example.org/league#mill'), 'default_graph')",
+        "rdf(iri('http://example.org/league#match6'), iri('http://example.org/league#away'), iri('http://example.org/league#mill'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match1'), iri('http://example.org/league#awayGoals'), Q5, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match1'), iri('http://example.org/league#awayGoals'), 1, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match6'), iri('http://example.org/league#awayGoals'), Q5, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match6'), iri('http://example.org/league#awayGoals'), 0, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match6'), iri('http://example.org/league#homeGoals'), R5, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match6'), iri('http://example.org/league#homeGoals'), 2, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "match_points(3, 0, S1)",
+      "answers": [
+        "match_points(3, 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "match_points(0, 2, S1)",
+      "answers": [
+        "match_points(0, 2, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([0, 0, 3], T1)",
+      "answers": [
+        "srl_count([0, 0, 3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([0, 0, 3], S5)",
+      "answers": [
+        "srl_length([0, 0, 3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([0, 0, 3], 0, T5)",
+      "answers": [
+        "srl_length_([0, 0, 3], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([0, 3], 1, U5)",
+      "answers": [
+        "srl_length_([0, 3], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum([0, 0, 3], Y1)",
+      "answers": [
+        "srl_sum([0, 0, 3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([0, 0, 3], 0, V5)",
+      "answers": [
+        "srl_sum_([0, 0, 3], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([0, 3], 0, W5)",
+      "answers": [
+        "srl_sum_([0, 3], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([3], 0, X5)",
+      "answers": [
+        "srl_sum_([3], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(0, 3, Y5)",
+      "answers": [
+        "srl_add(0, 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(0, 3, Z5, A6, B6)",
+      "answers": [
+        "srl_pair(0, 3, 'integer', 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 0, 3, C6)",
+      "answers": [
+        "srl_calculate('add', 0, 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 3, D6)",
+      "answers": [
+        "srl_make('integer', 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([], 3, E6)",
+      "answers": [
+        "srl_sum_([], 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum([-2, -1, 3], N2)",
+      "answers": [
+        "srl_sum([-2, -1, 3], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([-2, -1, 3], 0, F6)",
+      "answers": [
+        "srl_sum_([-2, -1, 3], 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(0, -2, G6)",
+      "answers": [
+        "srl_add(0, -2, -2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(0, -2, H6, I6, J6)",
+      "answers": [
+        "srl_pair(0, -2, 'integer', 0, -2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(-2, K6, L6)",
+      "answers": [
+        "srl_num(-2, 'integer', -2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', -2, M6)",
+      "answers": [
+        "srl_numeric_value('integer', -2, -2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 0, -2, N6)",
+      "answers": [
+        "srl_calculate('add', 0, -2, -2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(-2)",
+      "answers": [
+        "srl_float_operand(-2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', -2, O6)",
+      "answers": [
+        "srl_make('integer', -2, -2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([-1, 3], -2, P6)",
+      "answers": [
+        "srl_sum_([-1, 3], -2, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(-2, -1, Q6)",
+      "answers": [
+        "srl_add(-2, -1, -3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(-2, -1, R6, S6, T6)",
+      "answers": [
+        "srl_pair(-2, -1, 'integer', -2, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', -2, -1, U6)",
+      "answers": [
+        "srl_calculate('add', -2, -1, -3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([3], -3, V6)",
+      "answers": [
+        "srl_sum_([3], -3, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(-3, 3, W6)",
+      "answers": [
+        "srl_add(-3, 3, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(-3, 3, X6, Y6, Z6)",
+      "answers": [
+        "srl_pair(-3, 3, 'integer', -3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', -3, 3, A7)",
+      "answers": [
+        "srl_calculate('add', -3, 3, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/league#mill'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/league#mill'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/league#mill'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/league#mill'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/league#mill'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/league#mill'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/league#mill')",
+      "answers": [
+        "ls_iri_text('http://example.org/league#mill')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(0)",
+      "answers": [
+        "ls_object(0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result(_35, iri('http://example.org/league#station'), K1, L1)",
+      "answers": [
+        "result(iri('http://example.org/league#match2'), iri('http://example.org/league#station'), 1, 0)",
+        "result(iri('http://example.org/league#match6'), iri('http://example.org/league#station'), 2, 0)",
+        "result(iri('http://example.org/league#match3'), iri('http://example.org/league#station'), 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match1'), iri('http://example.org/league#home'), iri('http://example.org/league#station'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match2'), iri('http://example.org/league#home'), iri('http://example.org/league#station'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match2'), iri('http://example.org/league#home'), iri('http://example.org/league#station'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match3'), iri('http://example.org/league#home'), iri('http://example.org/league#station'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match4'), iri('http://example.org/league#home'), iri('http://example.org/league#station'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match5'), iri('http://example.org/league#home'), iri('http://example.org/league#station'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match6'), iri('http://example.org/league#home'), iri('http://example.org/league#station'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match6'), iri('http://example.org/league#home'), iri('http://example.org/league#station'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(B7, iri('http://example.org/league#away'), iri('http://example.org/league#station'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match3'), iri('http://example.org/league#away'), iri('http://example.org/league#station'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/league#match3'), iri('http://example.org/league#awayGoals'), C7, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/league#match3'), iri('http://example.org/league#awayGoals'), 1, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "match_points(1, 0, S1)",
+      "answers": [
+        "match_points(1, 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "match_points(2, 0, S1)",
+      "answers": [
+        "match_points(2, 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum([0, 1, 2], N2)",
+      "answers": [
+        "srl_sum([0, 1, 2], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([0, 1, 2], 0, D7)",
+      "answers": [
+        "srl_sum_([0, 1, 2], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([1, 2], 0, E7)",
+      "answers": [
+        "srl_sum_([1, 2], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([2], 1, F7)",
+      "answers": [
+        "srl_sum_([2], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(1, 2, G7)",
+      "answers": [
+        "srl_add(1, 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(1, 2, H7, I7, J7)",
+      "answers": [
+        "srl_pair(1, 2, 'integer', 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(2, K7, L7)",
+      "answers": [
+        "srl_num(2, 'integer', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 2, M7)",
+      "answers": [
+        "srl_numeric_value('integer', 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 1, 2, N7)",
+      "answers": [
+        "srl_calculate('add', 1, 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(2)",
+      "answers": [
+        "srl_float_operand(2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/league#station'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/league#station'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/league#station'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/league#station'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/league#station'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/league#station'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/league#station')",
+      "answers": [
+        "ls_iri_text('http://example.org/league#station')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(7)",
+      "answers": [
+        "ls_object(7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(7)",
+      "answers": []
+    }
+  ]
+}

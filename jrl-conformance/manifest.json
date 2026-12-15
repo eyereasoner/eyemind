@@ -1,42 +1,42 @@
 [
   {
-    "file": "01-scope.js",
-    "spec": "JRL-SPEC.1",
+    "file": "15-scope.js",
+    "spec": "LS-SPEC.15",
     "topic": "Scope: any document that expands to the same dataset describes the same program"
   },
   {
-    "file": "02-rule-documents.js",
-    "spec": "JRL-SPEC.2, JRL-SPEC.2.1, JRL-SPEC.2.2",
+    "file": "16-rule-documents.js",
+    "spec": "LS-SPEC.16, LS-SPEC.16.1, LS-SPEC.16.2",
     "topic": "Rule documents, the published context, programs, statements and their fields"
   },
   {
-    "file": "03-patterns.js",
-    "spec": "JRL-SPEC.3.1, JRL-SPEC.3.2, JRL-SPEC.3.3, JRL-SPEC.3.4, JRL-SPEC.3.5, JRL-SPEC.3.6",
+    "file": "17-patterns.js",
+    "spec": "LS-SPEC.17.1, LS-SPEC.17.2, LS-SPEC.17.3, LS-SPEC.17.4, LS-SPEC.17.5, LS-SPEC.17.6",
     "topic": "Graph patterns, variables and blank nodes, named graphs, goals, logical terms and graph terms"
   },
   {
-    "file": "04-evaluation.js",
-    "spec": "JRL-SPEC.4.1, JRL-SPEC.4.2, JRL-SPEC.4.3",
+    "file": "18-evaluation.js",
+    "spec": "LS-SPEC.18.1, LS-SPEC.18.2, LS-SPEC.18.3",
     "topic": "Rules and queries, controls and primitives, and every RDF function"
   },
   {
-    "file": "05-semantics.js",
-    "spec": "JRL-SPEC.5.1, JRL-SPEC.5.2, JRL-SPEC.5.3, JRL-SPEC.5.4, JRL-SPEC.5.5, JRL-SPEC.5.6",
+    "file": "19-semantics.js",
+    "spec": "LS-SPEC.19.1, LS-SPEC.19.2, LS-SPEC.19.3, LS-SPEC.19.4, LS-SPEC.19.5, LS-SPEC.19.6",
     "topic": "Datasets, term identity, opaque graph terms, merged inputs, solutions, negation, witnesses per frontier, eligibility, models, quoted triples and answers"
   },
   {
-    "file": "06-compilation-and-proofs.js",
-    "spec": "JRL-SPEC.6",
+    "file": "20-compilation-and-proofs.js",
+    "spec": "LS-SPEC.20",
     "topic": "Compilation: the order of goals and of rule documents"
   },
   {
-    "file": "08-conclusions.js",
-    "spec": "JRL-SPEC.8",
+    "file": "22-conclusions.js",
+    "spec": "LS-SPEC.22",
     "topic": "Conclusions: set semantics and what a run reports"
   },
   {
-    "file": "09-proofs-and-check-reports.js",
-    "spec": "JRL-SPEC.9.1, JRL-SPEC.9.2, JRL-SPEC.9.3",
+    "file": "23-proofs-and-check-reports.js",
+    "spec": "LS-SPEC.23.1, LS-SPEC.23.2, LS-SPEC.23.3",
     "topic": "Proofs and check reports: JRL proof documents, reading them back as LS proofs, and check reports"
   }
 ]

@@ -2,7 +2,7 @@
 
 *Work out who belongs to which generation, and who counts as a cousin.*
 
-[family-cousins.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/family-cousins.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-cousins.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-cousins.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-cousins.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=family-cousins)
+[family-cousins.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/family-cousins.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-cousins.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-cousins.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-cousins.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=family-cousins)
 
 ---
 

@@ -1,6 +1,6 @@
 # Drei von fünf
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/three-out-of-five-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/three-out-of-five-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/three-out-of-five-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/three-out-of-five-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=three-out-of-five-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/three-out-of-five-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/three-out-of-five-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/three-out-of-five-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/three-out-of-five-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=three-out-of-five-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-en-le)
 
@@ -35,5 +35,5 @@ Das Urteil **checked** bestätigt die vier Punktzahlen und die beiden Anträge, 
 
 ```sh
 node bin/eyemind.js examples/three-out-of-five-de.le
-node bin/eyemind.js --check-proof examples/proof/three-out-of-five-de-le.js examples/three-out-of-five-de.le
+node bin/eyemind.js --check-proof examples/proof/three-out-of-five-de-le.jsonld examples/three-out-of-five-de.le
 ```

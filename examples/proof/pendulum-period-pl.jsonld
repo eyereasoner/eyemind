@@ -1,0 +1,445 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['pendulum1', 2.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['pendulum1', 0.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['pendulum1', 'within_period_tolerance'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 4, ['pendulum1', struct('$string', 'small-angle period matches the two-second target')])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Step",
+      "fact": "period_s('pendulum1', 2.0)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Experiment",
+          "value": "'pendulum1'"
+        },
+        {
+          "variable": "Period",
+          "value": "2.0"
+        }
+      ],
+      "uses": [
+        "period('pendulum1', 2.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "period('pendulum1', 2.0)",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Experiment",
+          "value": "'pendulum1'"
+        },
+        {
+          "variable": "Length",
+          "value": "1.0"
+        },
+        {
+          "variable": "Gravity",
+          "value": "9.869604401089358"
+        },
+        {
+          "variable": "_0",
+          "value": "1.0"
+        },
+        {
+          "variable": "_1",
+          "value": "9.869604401089358"
+        },
+        {
+          "variable": "Ratio",
+          "value": "0.10132118364233778"
+        },
+        {
+          "variable": "_2",
+          "value": "0.10132118364233778"
+        },
+        {
+          "variable": "_3",
+          "value": "0.3183098861837907"
+        },
+        {
+          "variable": "Root",
+          "value": "0.3183098861837907"
+        },
+        {
+          "variable": "Pi",
+          "value": "3.141592653589793"
+        },
+        {
+          "variable": "_4",
+          "value": "3.141592653589793"
+        },
+        {
+          "variable": "TwoPi",
+          "value": "6.283185307179586"
+        },
+        {
+          "variable": "_5",
+          "value": "6.283185307179586"
+        },
+        {
+          "variable": "_6",
+          "value": "0.3183098861837907"
+        },
+        {
+          "variable": "Period",
+          "value": "2.0"
+        }
+      ],
+      "uses": [
+        "experiment('pendulum1', 'length_m', 1.0)",
+        "experiment('pendulum1', 'gravity_m_s2', 9.869604401089358)",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "once(or(and(is_number(9.869604401089358), unify(9.869604401089358, 9.869604401089358)), struct('$pl:eval', 9.869604401089358, 9.869604401089358)))",
+        "is(0.10132118364233778, div(1.0, 9.869604401089358))",
+        "once(or(and(is_number(0.10132118364233778), unify(0.10132118364233778, 0.10132118364233778)), struct('$pl:eval', 0.10132118364233778, 0.10132118364233778)))",
+        "struct('$pl:real_power', 0.10132118364233778, 0.5, 0.3183098861837907)",
+        "is(0.3183098861837907, 0.3183098861837907)",
+        "constant('pi', 3.141592653589793)",
+        "once(or(and(is_number(3.141592653589793), unify(3.141592653589793, 3.141592653589793)), struct('$pl:eval', 3.141592653589793, 3.141592653589793)))",
+        "is(6.283185307179586, mul(2.0, 3.141592653589793))",
+        "once(or(and(is_number(6.283185307179586), unify(6.283185307179586, 6.283185307179586)), struct('$pl:eval', 6.283185307179586, 6.283185307179586)))",
+        "once(or(and(is_number(0.3183098861837907), unify(0.3183098861837907, 0.3183098861837907)), struct('$pl:eval', 0.3183098861837907, 0.3183098861837907)))",
+        "is(2.0, mul(6.283185307179586, 0.3183098861837907))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "periodError_s('pendulum1', 0.0)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Experiment",
+          "value": "'pendulum1'"
+        },
+        {
+          "variable": "Error",
+          "value": "0.0"
+        }
+      ],
+      "uses": [
+        "period_error('pendulum1', 0.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "period_error('pendulum1', 0.0)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Experiment",
+          "value": "'pendulum1'"
+        },
+        {
+          "variable": "Period",
+          "value": "2.0"
+        },
+        {
+          "variable": "Target",
+          "value": "2.0"
+        },
+        {
+          "variable": "_0",
+          "value": "2.0"
+        },
+        {
+          "variable": "_1",
+          "value": "2.0"
+        },
+        {
+          "variable": "RawError",
+          "value": "0.0"
+        },
+        {
+          "variable": "_2",
+          "value": "0.0"
+        },
+        {
+          "variable": "Error",
+          "value": "0.0"
+        }
+      ],
+      "uses": [
+        "period('pendulum1', 2.0)",
+        "limit('pendulum1', 'target_period_s', 2.0)",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "is(0.0, sub(2.0, 2.0))",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "is(0.0, abs(0.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "status('pendulum1', 'within_period_tolerance')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "Experiment",
+          "value": "'pendulum1'"
+        }
+      ],
+      "uses": [
+        "within_period_tolerance('pendulum1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "within_period_tolerance('pendulum1')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Experiment",
+          "value": "'pendulum1'"
+        },
+        {
+          "variable": "Error",
+          "value": "0.0"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "0.01"
+        },
+        {
+          "variable": "_0",
+          "value": "0.0"
+        },
+        {
+          "variable": "_1",
+          "value": "0.01"
+        }
+      ],
+      "uses": [
+        "period_error('pendulum1', 0.0)",
+        "limit('pendulum1', 'tolerance_s', 0.01)",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "once(or(and(is_number(0.01), unify(0.01, 0.01)), struct('$pl:eval', 0.01, 0.01)))",
+        "lt(0.0, 0.01)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reason('pendulum1', struct('$string', 'small-angle period matches the two-second target'))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Experiment",
+          "value": "'pendulum1'"
+        }
+      ],
+      "uses": [
+        "within_period_tolerance('pendulum1')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "period_s(A, B)",
+      "facts": [
+        "period_s('pendulum1', 2.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "period(A, B)",
+      "facts": [
+        "period('pendulum1', 2.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "periodError_s(A, B)",
+      "facts": [
+        "periodError_s('pendulum1', 0.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "period_error(A, B)",
+      "facts": [
+        "period_error('pendulum1', 0.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "status(A, B)",
+      "facts": [
+        "status('pendulum1', 'within_period_tolerance')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "within_period_tolerance(A)",
+      "facts": [
+        "within_period_tolerance('pendulum1')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "reason(A, B)",
+      "facts": [
+        "reason('pendulum1', struct('$string', 'small-angle period matches the two-second target'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['pendulum1', 2.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "period_s(C, D)",
+      "answers": [
+        "period_s('pendulum1', 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "period(E, F)",
+      "answers": [
+        "period('pendulum1', 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_power', 0.10132118364233778, 0.5, _6)",
+      "answers": [
+        "struct('$pl:real_power', 0.10132118364233778, 0.5, 0.3183098861837907)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_pow', float(0.10132118364233778), 0.5, H)",
+      "answers": [
+        "struct('$pl:real_pow', float(0.10132118364233778), 0.5, 0.3183098861837907)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [I, J])",
+      "answers": [
+        "struct('$pl:answer', 2, ['pendulum1', 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "periodError_s(K, L)",
+      "answers": [
+        "periodError_s('pendulum1', 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "period_error(M, N)",
+      "answers": [
+        "period_error('pendulum1', 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [O, P])",
+      "answers": [
+        "struct('$pl:answer', 3, ['pendulum1', 'within_period_tolerance'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "status(Q, R)",
+      "answers": [
+        "status('pendulum1', 'within_period_tolerance')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "within_period_tolerance(S)",
+      "answers": [
+        "within_period_tolerance('pendulum1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 4, [T, U])",
+      "answers": [
+        "struct('$pl:answer', 4, ['pendulum1', struct('$string', 'small-angle period matches the two-second target')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reason(V, W)",
+      "answers": [
+        "reason('pendulum1', struct('$string', 'small-angle period matches the two-second target'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "period('pendulum1', X)",
+      "answers": [
+        "period('pendulum1', 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "within_period_tolerance('pendulum1')",
+      "answers": [
+        "within_period_tolerance('pendulum1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "period_error('pendulum1', Y)",
+      "answers": [
+        "period_error('pendulum1', 0.0)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 12,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'massa', 'laboratorium', 'water', 18015)",
+    "struct('le:answer', 'massa', 'laboratorium', 'koolstofdioxide', 44009)",
+    "struct('le:answer', 'massa', 'laboratorium', 'methaan', 16043)",
+    "struct('le:answer', 'massa', 'laboratorium', 'ammoniak', 17031)",
+    "struct('le:answer', 'massa', 'laboratorium', 'natriumchloride', 58443)",
+    "struct('le:answer', 'massa', 'laboratorium', 'glucose', 180156)",
+    "struct('le:answer', 'zuurstof', 'laboratorium', 888, 'water')",
+    "struct('le:answer', 'zuurstof', 'laboratorium', 727, 'koolstofdioxide')",
+    "struct('le:answer', 'zuurstof', 'laboratorium', 532, 'glucose')",
+    "struct('le:answer', 'lichter', 'laboratorium', 'methaan')",
+    "struct('le:answer', 'lichter', 'laboratorium', 'ammoniak')",
+    "struct('le:answer', 'zwaarste', 'laboratorium', 'glucose')"
+  ],
+  "halted": false,
+  "failures": []
+}

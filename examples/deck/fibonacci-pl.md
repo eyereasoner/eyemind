@@ -2,7 +2,7 @@
 
 *A tabled predicate answers each call once, so the recursion is linear in the index.*
 
-[fibonacci-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/fibonacci-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/fibonacci-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/fibonacci-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/fibonacci-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=fibonacci-pl)
+[fibonacci-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/fibonacci-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/fibonacci-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/fibonacci-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/fibonacci-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=fibonacci-pl)
 
 ## The question
 
@@ -71,5 +71,5 @@ it, so the check follows the chain of facts the run derived.
 ```sh
 node bin/eyemind.js examples/fibonacci-pl.pl
 node bin/eyemind.js --program examples/fibonacci-pl.pl > /tmp/fibonacci-pl.js
-node bin/eyemind.js --check-proof examples/proof/fibonacci-pl.js examples/fibonacci-pl.pl
+node bin/eyemind.js --check-proof examples/proof/fibonacci-pl.jsonld examples/fibonacci-pl.pl
 ```

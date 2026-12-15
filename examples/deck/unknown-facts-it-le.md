@@ -2,7 +2,7 @@
 
 *Una casella vuota e un’assenza confermata hanno ciascuna il proprio significato.*
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-nl-le)
 
@@ -68,7 +68,7 @@ l’affitto resta aperto.
 
 ```sh
 node bin/eyemind.js examples/unknown-facts-it.le
-node bin/eyemind.js --check-proof examples/proof/unknown-facts-it-le.js examples/unknown-facts-it.le
+node bin/eyemind.js --check-proof examples/proof/unknown-facts-it-le.jsonld examples/unknown-facts-it.le
 ```
 
 Date alla pratica aperta un importo d’affitto. Ne seguono allora, tra

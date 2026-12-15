@@ -1,0 +1,19 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 7,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'joins', 'joined fork', 'tip')",
+    "struct('le:answer', 'diamonds', 'joined fork', 'original', 'holds')",
+    "struct('le:answer', 'diamonds', 'joined fork', 'reflexive closure', 'holds')",
+    "struct('le:answer', 'diamonds', 'lone edge', 'reflexive closure', 'holds')",
+    "struct('le:answer', 'diamonds', 'lone edge', 'original', 'fails')",
+    "struct('le:answer', 'diamonds', 'open fork', 'original', 'fails')",
+    "struct('le:answer', 'diamonds', 'open fork', 'reflexive closure', 'fails')"
+  ],
+  "halted": false,
+  "failures": []
+}

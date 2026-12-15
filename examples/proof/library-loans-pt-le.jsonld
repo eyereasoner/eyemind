@@ -1,0 +1,42 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'atrasos', iri('https://example.org/library#loan1'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'avisos', 'Ann')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'atrasos', A)",
+      "answers": [
+        "struct('le:answer', 'atrasos', iri('https://example.org/library#loan1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('está_em_atraso_em', B, date(2026, 11, 28))",
+      "answers": [
+        "struct('está_em_atraso_em', iri('https://example.org/library#loan1'), date(2026, 11, 28))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'avisos', C)",
+      "answers": [
+        "struct('le:answer', 'avisos', 'Ann')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "recebe_um_aviso_em(D, date(2026, 11, 28))",
+      "answers": [
+        "recebe_um_aviso_em('Ann', date(2026, 11, 28))"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'spændinger', 'laster', 'let hylde', 8333.333333333334)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'spændinger', 'laster', 'gulvbjælke', 11250)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'spændinger', 'laster', 'overbelastet bjælke', 22500)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'spændinger', 'laster', 'højere bjælke', 5000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vurderinger', 'laster', 'let hylde', 'inden for grænsen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vurderinger', 'laster', 'gulvbjælke', 'inden for grænsen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vurderinger', 'laster', 'højere bjælke', 'inden for grænsen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vurderinger', 'laster', 'overbelastet bjælke', 'over grænsen')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'spændinger', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'spændinger', 'laster', 'let hylde', 8333.333333333334)",
+        "struct('le:answer', 'spændinger', 'laster', 'gulvbjælke', 11250)",
+        "struct('le:answer', 'spændinger', 'laster', 'overbelastet bjælke', 22500)",
+        "struct('le:answer', 'spændinger', 'laster', 'højere bjælke', 5000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_bøjespændingen_kPa', 'laster', D, E)",
+      "answers": [
+        "struct('har_bøjespændingen_kPa', 'laster', 'let hylde', 8333.333333333334)",
+        "struct('har_bøjespændingen_kPa', 'laster', 'gulvbjælke', 11250)",
+        "struct('har_bøjespændingen_kPa', 'laster', 'overbelastet bjælke', 22500)",
+        "struct('har_bøjespændingen_kPa', 'laster', 'højere bjælke', 5000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_tælleren_og_nævneren_for_spændingen', 'laster', F, G, H)",
+      "answers": [
+        "struct('har_tælleren_og_nævneren_for_spændingen', 'laster', 'let hylde', 1200000000, 144000)",
+        "struct('har_tælleren_og_nævneren_for_spændingen', 'laster', 'gulvbjælke', 22500000000, 2000000)",
+        "struct('har_tælleren_og_nævneren_for_spændingen', 'laster', 'overbelastet bjælke', 45000000000, 2000000)",
+        "struct('har_tælleren_og_nævneren_for_spændingen', 'laster', 'højere bjælke', 22500000000, 4500000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 1200000000, 144000, I)",
+      "answers": [
+        "struct('le:divide', 1200000000, 144000, 8333.333333333334)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 1200000000, 144000, J)",
+      "answers": [
+        "struct('le:quotient', 1200000000, 144000, 8333.333333333334)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 22500000000, 2000000, I)",
+      "answers": [
+        "struct('le:divide', 22500000000, 2000000, 11250)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 22500000000, 2000000, K)",
+      "answers": [
+        "struct('le:quotient', 22500000000, 2000000, 11250)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 45000000000, 2000000, I)",
+      "answers": [
+        "struct('le:divide', 45000000000, 2000000, 22500)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 45000000000, 2000000, L)",
+      "answers": [
+        "struct('le:quotient', 45000000000, 2000000, 22500)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 22500000000, 4500000, I)",
+      "answers": [
+        "struct('le:divide', 22500000000, 4500000, 5000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 22500000000, 4500000, M)",
+      "answers": [
+        "struct('le:quotient', 22500000000, 4500000, 5000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'vurderinger', N, O, P)",
+      "answers": [
+        "struct('le:answer', 'vurderinger', 'laster', 'let hylde', 'inden for grænsen')",
+        "struct('le:answer', 'vurderinger', 'laster', 'gulvbjælke', 'inden for grænsen')",
+        "struct('le:answer', 'vurderinger', 'laster', 'højere bjælke', 'inden for grænsen')",
+        "struct('le:answer', 'vurderinger', 'laster', 'overbelastet bjælke', 'over grænsen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('får_vurderingen', 'laster', Q, R)",
+      "answers": [
+        "struct('får_vurderingen', 'laster', 'let hylde', 'inden for grænsen')",
+        "struct('får_vurderingen', 'laster', 'gulvbjælke', 'inden for grænsen')",
+        "struct('får_vurderingen', 'laster', 'højere bjælke', 'inden for grænsen')",
+        "struct('får_vurderingen', 'laster', 'overbelastet bjælke', 'over grænsen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_tælleren_og_nævneren_for_spændingen', 'laster', 'let hylde', S, T)",
+      "answers": [
+        "struct('har_tælleren_og_nævneren_for_spændingen', 'laster', 'let hylde', 1200000000, 144000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_tælleren_og_nævneren_for_spændingen', 'laster', 'gulvbjælke', S, T)",
+      "answers": [
+        "struct('har_tælleren_og_nævneren_for_spændingen', 'laster', 'gulvbjælke', 22500000000, 2000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_tælleren_og_nævneren_for_spændingen', 'laster', 'overbelastet bjælke', S, T)",
+      "answers": [
+        "struct('har_tælleren_og_nævneren_for_spændingen', 'laster', 'overbelastet bjælke', 45000000000, 2000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_tælleren_og_nævneren_for_spændingen', 'laster', 'højere bjælke', S, T)",
+      "answers": [
+        "struct('har_tælleren_og_nævneren_for_spændingen', 'laster', 'højere bjælke', 22500000000, 4500000)"
+      ]
+    }
+  ]
+}

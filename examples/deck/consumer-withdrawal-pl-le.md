@@ -1,6 +1,6 @@
 # Odstąpienie od zakupu w internecie
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le)
 
@@ -44,7 +44,7 @@ Werdykt **checked** potwierdza każdy termin, wyłączenie i zwrot na podstawie 
 
 ```sh
 node bin/eyemind.js examples/consumer-withdrawal-pl.le
-node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-pl-le.js examples/consumer-withdrawal-pl.le
+node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-pl-le.jsonld examples/consumer-withdrawal-pl.le
 ```
 
 Dodaj, że towary z `zamówienie-ekspresu-do-kawy` odesłano w dniu `2026-04-25`: sklep nie może wtedy dłużej wstrzymywać zwrotu.

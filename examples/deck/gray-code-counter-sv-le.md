@@ -1,6 +1,6 @@
 # Graykodsräknare
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-en-le)
 
@@ -32,5 +32,5 @@ Utlåtandet **checked** bekräftar åtta tillstånd i cykeln och en ändrad bit 
 
 ```sh
 node bin/eyemind.js examples/gray-code-counter-sv.le
-node bin/eyemind.js --check-proof examples/proof/gray-code-counter-sv-le.js examples/gray-code-counter-sv.le
+node bin/eyemind.js --check-proof examples/proof/gray-code-counter-sv-le.jsonld examples/gray-code-counter-sv.le
 ```

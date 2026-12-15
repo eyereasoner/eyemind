@@ -1,0 +1,58 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'credenciales', 'Alice', ['badge', 'Alice'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'credenciales', 'Bob', ['badge', 'Bob'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Bob', 'Bob')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'credenciales', A, B)",
+      "answers": [
+        "struct('le:answer', 'credenciales', 'Alice', ['badge', 'Alice'])",
+        "struct('le:answer', 'credenciales', 'Bob', ['badge', 'Bob'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tiene_la_credencial(C, D)",
+      "answers": [
+        "tiene_la_credencial('Alice', ['badge', 'Alice'])",
+        "tiene_la_credencial('Bob', ['badge', 'Bob'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'azul')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tiene_la_credencial('Alice', 'azul')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Bob', E)",
+      "answers": [
+        "struct('le:answer', 'Bob', 'Bob')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tiene_la_credencial(F, ['badge', 'Bob'])",
+      "answers": [
+        "tiene_la_credencial('Bob', ['badge', 'Bob'])"
+      ]
+    }
+  ]
+}

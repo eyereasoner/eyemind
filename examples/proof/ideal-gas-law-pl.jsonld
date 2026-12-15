@@ -1,0 +1,284 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['cell1', 100000.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['cell1', 'near_atmospheric'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Step",
+      "fact": "pressure('cell1', 100000.0)",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Cell",
+          "value": "'cell1'"
+        },
+        {
+          "variable": "Moles",
+          "value": "1.0"
+        },
+        {
+          "variable": "GasConstant",
+          "value": "8.0"
+        },
+        {
+          "variable": "Temperature",
+          "value": "300.0"
+        },
+        {
+          "variable": "Volume",
+          "value": "0.024"
+        },
+        {
+          "variable": "_0",
+          "value": "1.0"
+        },
+        {
+          "variable": "_1",
+          "value": "8.0"
+        },
+        {
+          "variable": "NR",
+          "value": "8.0"
+        },
+        {
+          "variable": "_2",
+          "value": "8.0"
+        },
+        {
+          "variable": "_3",
+          "value": "300.0"
+        },
+        {
+          "variable": "NRT",
+          "value": "2400.0"
+        },
+        {
+          "variable": "_4",
+          "value": "2400.0"
+        },
+        {
+          "variable": "_5",
+          "value": "0.024"
+        },
+        {
+          "variable": "Pressure",
+          "value": "100000.0"
+        }
+      ],
+      "uses": [
+        "gas_cell('cell1', 1.0, 8.0, 300.0, 0.024)",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "once(or(and(is_number(8.0), unify(8.0, 8.0)), struct('$pl:eval', 8.0, 8.0)))",
+        "is(8.0, mul(1.0, 8.0))",
+        "once(or(and(is_number(8.0), unify(8.0, 8.0)), struct('$pl:eval', 8.0, 8.0)))",
+        "once(or(and(is_number(300.0), unify(300.0, 300.0)), struct('$pl:eval', 300.0, 300.0)))",
+        "is(2400.0, mul(8.0, 300.0))",
+        "once(or(and(is_number(2400.0), unify(2400.0, 2400.0)), struct('$pl:eval', 2400.0, 2400.0)))",
+        "once(or(and(is_number(0.024), unify(0.024, 0.024)), struct('$pl:eval', 0.024, 0.024)))",
+        "is(100000.0, div(2400.0, 0.024))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "status('cell1', 'near_atmospheric')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Cell",
+          "value": "'cell1'"
+        }
+      ],
+      "uses": [
+        "near_atmospheric('cell1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "near_atmospheric('cell1')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Cell",
+          "value": "'cell1'"
+        },
+        {
+          "variable": "Pressure",
+          "value": "100000.0"
+        },
+        {
+          "variable": "Low",
+          "value": "95000.0"
+        },
+        {
+          "variable": "High",
+          "value": "105000.0"
+        },
+        {
+          "variable": "_0",
+          "value": "100000.0"
+        },
+        {
+          "variable": "_1",
+          "value": "95000.0"
+        },
+        {
+          "variable": "_2",
+          "value": "100000.0"
+        },
+        {
+          "variable": "_3",
+          "value": "105000.0"
+        }
+      ],
+      "uses": [
+        "pressure('cell1', 100000.0)",
+        "pressure_limit('cell1', 'low_Pa', 95000.0)",
+        "pressure_limit('cell1', 'high_Pa', 105000.0)",
+        "once(or(and(is_number(100000.0), unify(100000.0, 100000.0)), struct('$pl:eval', 100000.0, 100000.0)))",
+        "once(or(and(is_number(95000.0), unify(95000.0, 95000.0)), struct('$pl:eval', 95000.0, 95000.0)))",
+        "gt(100000.0, 95000.0)",
+        "once(or(and(is_number(100000.0), unify(100000.0, 100000.0)), struct('$pl:eval', 100000.0, 100000.0)))",
+        "once(or(and(is_number(105000.0), unify(105000.0, 105000.0)), struct('$pl:eval', 105000.0, 105000.0)))",
+        "lt(100000.0, 105000.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "pressure(A, B)",
+      "facts": [
+        "pressure('cell1', 100000.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "status(A, B)",
+      "facts": [
+        "status('cell1', 'near_atmospheric')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "near_atmospheric(A)",
+      "facts": [
+        "near_atmospheric('cell1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['cell1', 100000.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pressure(C, D)",
+      "answers": [
+        "pressure('cell1', 100000.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [E, F])",
+      "answers": [
+        "struct('$pl:answer', 2, ['cell1', 'near_atmospheric'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "status(G, H)",
+      "answers": [
+        "status('cell1', 'near_atmospheric')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "near_atmospheric(I)",
+      "answers": [
+        "near_atmospheric('cell1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pressure('cell1', 100000.0)",
+      "answers": [
+        "pressure('cell1', 100000.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "near_atmospheric('cell1')",
+      "answers": [
+        "near_atmospheric('cell1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['cell1', 'near_atmospheric']], _9)",
+      "answers": [
+        "struct('$pl:distinct', [['cell1', 'near_atmospheric']], [['cell1', 'near_atmospheric']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['cell1', 'near_atmospheric']], _10)",
+      "answers": [
+        "struct('$pl:count', [['cell1', 'near_atmospheric']], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['cell1', 'near_atmospheric']], 0, L)",
+      "answers": [
+        "struct('$pl:count', [['cell1', 'near_atmospheric']], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 1, M)",
+      "answers": [
+        "struct('$pl:count', [], 1, 1)"
+      ]
+    }
+  ]
+}

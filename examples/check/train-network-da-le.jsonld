@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 16,
+  "answers": [
+    "struct('le:answer', 'tilgængelige', 'Bruxelles')",
+    "struct('le:answer', 'tilgængelige', 'Amsterdam')",
+    "struct('le:answer', 'tilgængelige', 'Paris')",
+    "struct('le:answer', 'tilgængelige', 'Lyon')",
+    "struct('le:answer', 'utilgængelige', 'London')"
+  ],
+  "halted": false,
+  "failures": []
+}

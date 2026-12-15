@@ -1,0 +1,487 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/shop#ada'), iri('http://example.org/shop#voucher'), skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), iri('http://example.org/shop#total'), 15, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Voucher'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/shop#ada'), iri('http://example.org/shop#voucher'), skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), 'default_graph')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V_customer",
+          "value": "iri('http://example.org/shop#ada')"
+        },
+        {
+          "variable": "V_price",
+          "value": "A"
+        },
+        {
+          "variable": "V_prices",
+          "value": "[3, 12]"
+        },
+        {
+          "variable": "V_total",
+          "value": "15"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/shop#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Customer'), 'default_graph')",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/shop#ada'), A), [3, 12])",
+        "srl_sum([3, 12], 15)",
+        "not(ls_pattern2(iri('http://example.org/shop#ada')))",
+        "ge(15, 10)",
+        "is_ground(15)",
+        "ls_object(15)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/shop#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Customer'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), iri('http://example.org/shop#total'), 15, 'default_graph')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V_customer",
+          "value": "iri('http://example.org/shop#ada')"
+        },
+        {
+          "variable": "V_price",
+          "value": "A"
+        },
+        {
+          "variable": "V_prices",
+          "value": "[3, 12]"
+        },
+        {
+          "variable": "V_total",
+          "value": "15"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/shop#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Customer'), 'default_graph')",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/shop#ada'), A), [3, 12])",
+        "srl_sum([3, 12], 15)",
+        "not(ls_pattern2(iri('http://example.org/shop#ada')))",
+        "ge(15, 10)",
+        "is_ground(15)",
+        "ls_object(15)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Voucher'), 'default_graph')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V_customer",
+          "value": "iri('http://example.org/shop#ada')"
+        },
+        {
+          "variable": "V_price",
+          "value": "A"
+        },
+        {
+          "variable": "V_prices",
+          "value": "[3, 12]"
+        },
+        {
+          "variable": "V_total",
+          "value": "15"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/shop#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Customer'), 'default_graph')",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/shop#ada'), A), [3, 12])",
+        "srl_sum([3, 12], 15)",
+        "not(ls_pattern2(iri('http://example.org/shop#ada')))",
+        "ge(15, 10)",
+        "is_ground(15)",
+        "ls_object(15)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(B, C, D, E)",
+      "facts": [
+        "rdf(iri('http://example.org/shop#ada'), iri('http://example.org/shop#voucher'), skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), 'default_graph')",
+        "rdf(skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), iri('http://example.org/shop#total'), 15, 'default_graph')",
+        "rdf(skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Voucher'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('http://example.org/shop#voucher'), B, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/shop#ada'), iri('http://example.org/shop#voucher'), skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(C, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Customer'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/shop#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Customer'), 'default_graph')",
+        "rdf(iri('http://example.org/shop#bea'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Customer'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/shop#ada'), D)",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/shop#ada'), 3)",
+        "ls_pattern1(iri('http://example.org/shop#ada'), 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/shop#ada'), iri('http://example.org/shop#line'), E, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/shop#ada'), iri('http://example.org/shop#line'), bnode('customer-vouchers.jsonld#2', 'c14n0'), 'default_graph')",
+        "rdf(iri('http://example.org/shop#ada'), iri('http://example.org/shop#line'), bnode('customer-vouchers.jsonld#2', 'c14n2'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('customer-vouchers.jsonld#2', 'c14n0'), iri('http://example.org/shop#price'), F, 'default_graph')",
+      "answers": [
+        "rdf(bnode('customer-vouchers.jsonld#2', 'c14n0'), iri('http://example.org/shop#price'), 3, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('customer-vouchers.jsonld#2', 'c14n2'), iri('http://example.org/shop#price'), F, 'default_graph')",
+      "answers": [
+        "rdf(bnode('customer-vouchers.jsonld#2', 'c14n2'), iri('http://example.org/shop#price'), 12, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum([3, 12], G)",
+      "answers": [
+        "srl_sum([3, 12], 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([3, 12], 0, H)",
+      "answers": [
+        "srl_sum_([3, 12], 0, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(0, 3, I)",
+      "answers": [
+        "srl_add(0, 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(0, 3, J, K, L)",
+      "answers": [
+        "srl_pair(0, 3, 'integer', 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(0, M, N)",
+      "answers": [
+        "srl_num(0, 'integer', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(3, O, P)",
+      "answers": [
+        "srl_num(3, 'integer', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_promote('integer', 'integer', Q)",
+      "answers": [
+        "srl_promote('integer', 'integer', 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 0, R)",
+      "answers": [
+        "srl_numeric_value('integer', 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 3, S)",
+      "answers": [
+        "srl_numeric_value('integer', 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 0, 3, T)",
+      "answers": [
+        "srl_calculate('add', 0, 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(0)",
+      "answers": [
+        "srl_float_operand(0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(3)",
+      "answers": [
+        "srl_float_operand(3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 3, U)",
+      "answers": [
+        "srl_make('integer', 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([12], 3, V)",
+      "answers": [
+        "srl_sum_([12], 3, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(3, 12, W)",
+      "answers": [
+        "srl_add(3, 12, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(3, 12, X, Y, Z)",
+      "answers": [
+        "srl_pair(3, 12, 'integer', 3, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(12, A1, B1)",
+      "answers": [
+        "srl_num(12, 'integer', 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 12, C1)",
+      "answers": [
+        "srl_numeric_value('integer', 12, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 3, 12, D1)",
+      "answers": [
+        "srl_calculate('add', 3, 12, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(12)",
+      "answers": [
+        "srl_float_operand(12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 15, E1)",
+      "answers": [
+        "srl_make('integer', 15, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([], 15, F1)",
+      "answers": [
+        "srl_sum_([], 15, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/shop#ada'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/shop#ada'), iri('http://example.org/shop#blocked'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(15)",
+      "answers": [
+        "ls_object(15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(15)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(15)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/shop#bea'), D)",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/shop#bea'), 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/shop#bea'), iri('http://example.org/shop#line'), G1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/shop#bea'), iri('http://example.org/shop#line'), bnode('customer-vouchers.jsonld#2', 'c14n1'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('customer-vouchers.jsonld#2', 'c14n1'), iri('http://example.org/shop#price'), H1, 'default_graph')",
+      "answers": [
+        "rdf(bnode('customer-vouchers.jsonld#2', 'c14n1'), iri('http://example.org/shop#price'), 7, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum([7], G)",
+      "answers": [
+        "srl_sum([7], 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([7], 0, I1)",
+      "answers": [
+        "srl_sum_([7], 0, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(0, 7, J1)",
+      "answers": [
+        "srl_add(0, 7, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(0, 7, K1, L1, M1)",
+      "answers": [
+        "srl_pair(0, 7, 'integer', 0, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(7, N1, O1)",
+      "answers": [
+        "srl_num(7, 'integer', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 7, P1)",
+      "answers": [
+        "srl_numeric_value('integer', 7, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 0, 7, Q1)",
+      "answers": [
+        "srl_calculate('add', 0, 7, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(7)",
+      "answers": [
+        "srl_float_operand(7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 7, R1)",
+      "answers": [
+        "srl_make('integer', 7, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([], 7, S1)",
+      "answers": [
+        "srl_sum_([], 7, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/shop#bea'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/shop#bea'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/shop#bea'), iri('http://example.org/shop#blocked'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/shop#bea'), iri('http://example.org/shop#blocked'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(T1, iri('http://example.org/shop#total'), U1, 'default_graph')",
+      "answers": [
+        "rdf(skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), iri('http://example.org/shop#total'), 15, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(V1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Voucher'), 'default_graph')",
+      "answers": [
+        "rdf(skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Voucher'), 'default_graph')"
+      ]
+    }
+  ]
+}

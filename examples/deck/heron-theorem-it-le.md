@@ -1,6 +1,6 @@
 # Formula di Erone
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le)
 
@@ -49,5 +49,5 @@ Il verdetto **checked** conferma sei aree, compreso zero per il caso degenere, e
 
 ```sh
 node bin/eyemind.js examples/heron-theorem-it.le
-node bin/eyemind.js --check-proof examples/proof/heron-theorem-it-le.js examples/heron-theorem-it.le
+node bin/eyemind.js --check-proof examples/proof/heron-theorem-it-le.jsonld examples/heron-theorem-it.le
 ```

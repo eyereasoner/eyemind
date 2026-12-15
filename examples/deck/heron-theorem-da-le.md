@@ -1,6 +1,6 @@
 # Herons formel
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le)
 
@@ -49,5 +49,5 @@ Resultatet **checked** bekræfter seks arealer, inklusive nul for den degenerere
 
 ```sh
 node bin/eyemind.js examples/heron-theorem-da.le
-node bin/eyemind.js --check-proof examples/proof/heron-theorem-da-le.js examples/heron-theorem-da.le
+node bin/eyemind.js --check-proof examples/proof/heron-theorem-da-le.jsonld examples/heron-theorem-da.le
 ```

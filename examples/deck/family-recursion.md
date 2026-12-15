@@ -1,6 +1,6 @@
 # Ancestry on demand
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/family-recursion.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/family-recursion.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-recursion.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-recursion.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-recursion.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=family-recursion)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/family-recursion.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/family-recursion.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-recursion.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-recursion.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-recursion.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=family-recursion)
 
 ## The question
 
@@ -48,5 +48,5 @@ and accounts for every projected answer. The report ends with
 ```sh
 node bin/eyemind.js examples/family-recursion.jsonld examples/data/family-recursion.jsonld
 node bin/eyemind.js --proof examples/family-recursion.jsonld examples/data/family-recursion.jsonld
-node bin/eyemind.js --check-proof examples/proof/family-recursion.js examples/family-recursion.jsonld examples/data/family-recursion.jsonld
+node bin/eyemind.js --check-proof examples/proof/family-recursion.jsonld examples/family-recursion.jsonld examples/data/family-recursion.jsonld
 ```

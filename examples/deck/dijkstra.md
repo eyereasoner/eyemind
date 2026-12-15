@@ -2,7 +2,7 @@
 
 *The shortest road from a to f, found the way a route planner finds it.*
 
-[dijkstra.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/dijkstra.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/dijkstra.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/dijkstra.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/dijkstra.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=dijkstra)
+[dijkstra.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/dijkstra.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/dijkstra.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/dijkstra.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/dijkstra.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=dijkstra)
 
 ---
 
@@ -245,7 +245,7 @@ From a, the cheapest queue entry at each turn is:
 a backward rule, so the proof is the three claims followed by its
 certificate: 593 call tables and about 270 KB, because many calls repeat the
 whole map and queue. The
-[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/dijkstra.js)
+[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/dijkstra.jsonld)
 is linked above. Here are the tables of the shortest answer, a→a, which are
 the last five lines:
 

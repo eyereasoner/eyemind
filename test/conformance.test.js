@@ -42,6 +42,12 @@ export const tests = {
     assert.ok(tagged.has('LS-SPEC.14'), 'document security needs conformance cases');
   },
 
+  'JSON-LD conformance cites the JSON-LD sections of the Logic Script specification'() {
+    const sections = new Set(behavioralSections('LS-SPEC.md', 15, 23).map((id) => `LS-SPEC.${id}`));
+    const tags = tagsOf(loadJrlCases());
+    for (const tag of tags) assert.ok(sections.has(tag), `unknown JSON-LD section ${tag}`);
+  },
+
   'the LE suite covers each shared grammar section and runs only LE inputs'() {
     const cases = loadLeCases();
     // Languages (18) has its own runnable examples in docs.test.js.

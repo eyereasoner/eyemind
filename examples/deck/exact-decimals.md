@@ -1,6 +1,6 @@
 # Exact decimals and doubles
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/exact-decimals.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/exact-decimals.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/exact-decimals.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/exact-decimals.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/exact-decimals.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=exact-decimals)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/exact-decimals.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/exact-decimals.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/exact-decimals.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/exact-decimals.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/exact-decimals.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=exact-decimals)
 
 ## The question
 
@@ -50,5 +50,5 @@ binary64 rules, from the values the data holds. The report ends with
 ```sh
 node bin/eyemind.js examples/exact-decimals.jsonld examples/data/exact-decimals.jsonld
 node bin/eyemind.js --proof examples/exact-decimals.jsonld examples/data/exact-decimals.jsonld
-node bin/eyemind.js --check-proof examples/proof/exact-decimals.js examples/exact-decimals.jsonld examples/data/exact-decimals.jsonld
+node bin/eyemind.js --check-proof examples/proof/exact-decimals.jsonld examples/exact-decimals.jsonld examples/data/exact-decimals.jsonld
 ```

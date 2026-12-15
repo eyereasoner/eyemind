@@ -2,7 +2,7 @@
 
 *Parity checks locate an error in a seven-bit word.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/hamming-code.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/hamming-code.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/hamming-code.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/hamming-code.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=hamming-code)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/hamming-code.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/hamming-code.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/hamming-code.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/hamming-code.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=hamming-code)
 
 ---
 
@@ -301,7 +301,7 @@ for distinguishing every double-bit error from a single-bit error.
 ## The proof, line by line
 
 `eyemind --proof` writes down how it reached each answer. The full proof has
-82 lines and is 6 KB ([read it all](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/hamming-code.js)).
+82 lines and is 6 KB ([read it all](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/hamming-code.jsonld)).
 Below are its claims, its steps, and its certificate up to the end of the
 damaged packet, verbatim:
 

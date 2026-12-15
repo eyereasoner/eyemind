@@ -2,7 +2,7 @@
 
 *Three policy tests approve an application and give it a payment record of its own, without replacing its submitted status.*
 
-[agri-drought-relief-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/agri-drought-relief-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/agri-drought-relief-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/agri-drought-relief-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/agri-drought-relief-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=agri-drought-relief-pl)
+[agri-drought-relief-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/agri-drought-relief-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/agri-drought-relief-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/agri-drought-relief-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/agri-drought-relief-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=agri-drought-relief-pl)
 
 ## The question
 
@@ -67,5 +67,5 @@ made it, and the counts rest on complete listings of payments and evidence.
 ```sh
 node bin/eyemind.js examples/agri-drought-relief-pl.pl
 node bin/eyemind.js --proof examples/agri-drought-relief-pl.pl
-node bin/eyemind.js --check-proof examples/proof/agri-drought-relief-pl.js examples/agri-drought-relief-pl.pl
+node bin/eyemind.js --check-proof examples/proof/agri-drought-relief-pl.jsonld examples/agri-drought-relief-pl.pl
 ```

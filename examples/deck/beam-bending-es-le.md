@@ -1,6 +1,6 @@
 # Flexión de vigas
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-en-le)
 
@@ -37,5 +37,5 @@ El veredicto **checked** confirma que solo la carga de 10 000 N supera el lími
 
 ```sh
 node bin/eyemind.js examples/beam-bending-es.le
-node bin/eyemind.js --check-proof examples/proof/beam-bending-es-le.js examples/beam-bending-es.le
+node bin/eyemind.js --check-proof examples/proof/beam-bending-es-le.jsonld examples/beam-bending-es.le
 ```

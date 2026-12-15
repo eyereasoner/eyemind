@@ -1,6 +1,6 @@
 # Rozstrzyganie konfliktu w oknie przesuwnym
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/sliding-window-repair-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sliding-window-repair-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sliding-window-repair-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sliding-window-repair-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=sliding-window-repair-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/sliding-window-repair-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sliding-window-repair-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sliding-window-repair-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sliding-window-repair-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=sliding-window-repair-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le)
 
@@ -38,5 +38,5 @@ Werdykt **checked** potwierdza remis w oknie 4, stan zamknięty od okna 5 i wyga
 
 ```sh
 node bin/eyemind.js examples/sliding-window-repair-pl.le
-node bin/eyemind.js --check-proof examples/proof/sliding-window-repair-pl-le.js examples/sliding-window-repair-pl.le
+node bin/eyemind.js --check-proof examples/proof/sliding-window-repair-pl-le.jsonld examples/sliding-window-repair-pl.le
 ```

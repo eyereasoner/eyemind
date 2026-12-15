@@ -2,7 +2,7 @@
 
 *The national norm sets the starting amount. Diemen fills in the percentage.*
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-en-le.js) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-en-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-en-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-en-le.jsonld) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-en-le.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-en-le)
 
 [All language versions](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-nl-le)
 
@@ -61,7 +61,7 @@ the multiplication and the subtraction with integers.
 
 ```sh
 node bin/eyemind.js examples/diemen-social-assistance-en.le
-node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-en-le.js examples/diemen-social-assistance-en.le
+node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-en-le.jsonld examples/diemen-social-assistance-en.le
 ```
 
 In scenario `Diemen`, change conduct category 2 to 1. The benefit then

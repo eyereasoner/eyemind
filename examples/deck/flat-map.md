@@ -2,7 +2,7 @@
 
 *Gather every matching value from a list of things, and be honest about what "every" means.*
 
-[flat-map.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/flat-map.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/flat-map.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/flat-map.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/flat-map.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=flat-map)
+[flat-map.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/flat-map.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/flat-map.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/flat-map.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/flat-map.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=flat-map)
 
 ---
 

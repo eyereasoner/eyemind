@@ -1,0 +1,67 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mortali', 'Socrate', 'Mortale')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mortali', 'Socrate', 'Umano')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_un_tipo_di', 'Socrate', 'Mortale')",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Socrate'"
+        },
+        {
+          "variable": "A",
+          "value": "'Umano'"
+        },
+        {
+          "variable": "B",
+          "value": "'Mortale'"
+        }
+      ],
+      "uses": [
+        "struct('è_un_tipo_di', 'Socrate', 'Umano')",
+        "struct('è_una_sottoclasse_di', 'Umano', 'Mortale')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_un_tipo_di', 'Socrate', 'Umano')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('è_un_tipo_di', A, B)",
+      "facts": [
+        "struct('è_un_tipo_di', 'Socrate', 'Mortale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'mortali', A, B)",
+      "answers": [
+        "struct('le:answer', 'mortali', 'Socrate', 'Mortale')",
+        "struct('le:answer', 'mortali', 'Socrate', 'Umano')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_un_tipo_di', C, D)",
+      "answers": [
+        "struct('è_un_tipo_di', 'Socrate', 'Mortale')",
+        "struct('è_un_tipo_di', 'Socrate', 'Umano')"
+      ]
+    }
+  ]
+}

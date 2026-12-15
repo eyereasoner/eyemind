@@ -1,6 +1,6 @@
 # Besöksbrickor
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-en-le)
 
@@ -32,5 +32,5 @@ Utlåtandet **checked** bekräftar båda brickorna och hittar Bob med hjälp av 
 
 ```sh
 node bin/eyemind.js examples/registration-badges-sv.le
-node bin/eyemind.js --check-proof examples/proof/registration-badges-sv-le.js examples/registration-badges-sv.le
+node bin/eyemind.js --check-proof examples/proof/registration-badges-sv-le.jsonld examples/registration-badges-sv.le
 ```

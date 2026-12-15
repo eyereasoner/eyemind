@@ -1,0 +1,473 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'offene-Felder', 'offenes-Dossier', 'hoch-und-falsch', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'offene-Felder', 'offenes-Dossier', 'hoch-oder-wahr', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete-hoch', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'erhöhte-Miete', 750)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'nicht-hoch', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Mietklasse', 'hoch')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'hoch-und-falsch', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'hoch-oder-wahr', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'hoch-und-bekannt', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'hoch-oder-unbekannt', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete-gleich-Partner', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Listen-gleich', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Liste-in-Listen', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Mengen-gleich', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Bescheid', 'abwesend')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Partnercode', 'bekannt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Miete', 'unbekannt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Partnermiete', 'unbekannt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Registerstatus', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Bescheid', 'abwesend')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Registerstatus', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete', 'bekannt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Registerstatus', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Partnermiete', 'bekannt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Registerstatus', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Partnercode', 'bekannt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Listen-gleich', 'Miete')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Liste-in-Listen', 'Miete')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Mengen-gleich', 'Miete')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Miete-hoch', 'Miete')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'erhöhte-Miete', 'Miete')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'nicht-hoch', 'Miete')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Mietklasse', 'Miete')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Miete-gleich-Partner', 'Miete')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Miete-gleich-Partner', 'Partnermiete')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'hoch-und-bekannt', 'Miete')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'hoch-oder-unbekannt', 'Miete')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Registerstatus', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Bescheid', 'abwesend')",
+        "struct('le:answer', 'Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Partnercode', 'bekannt')",
+        "struct('le:answer', 'Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Miete', 'unbekannt')",
+        "struct('le:answer', 'Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Partnermiete', 'unbekannt')",
+        "struct('le:answer', 'Registerstatus', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Bescheid', 'abwesend')",
+        "struct('le:answer', 'Registerstatus', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete', 'bekannt')",
+        "struct('le:answer', 'Registerstatus', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Partnermiete', 'bekannt')",
+        "struct('le:answer', 'Registerstatus', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Partnercode', 'bekannt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus', 'offene-Felder', E, F, G)",
+      "answers": [
+        "struct('hat_für_den_Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Bescheid', 'abwesend')",
+        "struct('hat_für_den_Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Partnercode', 'bekannt')",
+        "struct('hat_für_den_Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Miete', 'unbekannt')",
+        "struct('hat_für_den_Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Partnermiete', 'unbekannt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus#1', 'offene-Felder', 'offenes-Dossier', 'Miete', 'bekannt')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus#1', 'offene-Felder', 'offenes-Dossier', 'Miete', 'abwesend')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus#1', 'offene-Felder', 'offenes-Dossier', 'Partnermiete', 'bekannt')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus#1', 'offene-Felder', 'offenes-Dossier', 'Partnermiete', 'abwesend')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus#1', 'offene-Felder', 'offenes-Dossier', 'Partnercode', 'bekannt')",
+      "answers": [
+        "struct('hat_für_den_Registerstatus#1', 'offene-Felder', 'offenes-Dossier', 'Partnercode', 'bekannt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus#1', 'offene-Felder', 'offenes-Dossier', 'Bescheid', 'bekannt')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus#1', 'offene-Felder', 'offenes-Dossier', 'Bescheid', 'abwesend')",
+      "answers": [
+        "struct('hat_für_den_Registerstatus#1', 'offene-Felder', 'offenes-Dossier', 'Bescheid', 'abwesend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus', 'ausgefüllte-Felder', E, F, G)",
+      "answers": [
+        "struct('hat_für_den_Registerstatus', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Bescheid', 'abwesend')",
+        "struct('hat_für_den_Registerstatus', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete', 'bekannt')",
+        "struct('hat_für_den_Registerstatus', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Partnermiete', 'bekannt')",
+        "struct('hat_für_den_Registerstatus', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Partnercode', 'bekannt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus#1', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete', 'bekannt')",
+      "answers": [
+        "struct('hat_für_den_Registerstatus#1', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete', 'bekannt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus#1', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Partnermiete', 'bekannt')",
+      "answers": [
+        "struct('hat_für_den_Registerstatus#1', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Partnermiete', 'bekannt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus#1', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Partnercode', 'bekannt')",
+      "answers": [
+        "struct('hat_für_den_Registerstatus#1', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Partnercode', 'bekannt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus#1', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Bescheid', 'bekannt')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus#1', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Bescheid', 'abwesend')",
+      "answers": [
+        "struct('hat_für_den_Registerstatus#1', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Bescheid', 'abwesend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Werte', H, I, J, K)",
+      "answers": [
+        "struct('le:answer', 'Werte', 'offene-Felder', 'offenes-Dossier', 'hoch-und-falsch', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'Werte', 'offene-Felder', 'offenes-Dossier', 'hoch-oder-wahr', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete-hoch', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'erhöhte-Miete', 750)",
+        "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'nicht-hoch', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Mietklasse', 'hoch')",
+        "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'hoch-und-falsch', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'hoch-oder-wahr', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'hoch-und-bekannt', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'hoch-oder-unbekannt', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete-gleich-Partner', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Listen-gleich', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Liste-in-Listen', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'Werte', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Mengen-gleich', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_für_den_Wert', 'offene-Felder', L, M, N)",
+      "answers": [
+        "struct('erhält_für_den_Wert', 'offene-Felder', 'offenes-Dossier', 'hoch-und-falsch', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('erhält_für_den_Wert', 'offene-Felder', 'offenes-Dossier', 'hoch-oder-wahr', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_für_den_Wert', 'offene-Felder', O, 'Miete-hoch', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_für_den_Wert', 'offene-Felder', P, 'Miete-hoch', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Test_den_Wahrheitswert', 'offene-Felder', Q, 'selbstgleich', R)",
+      "answers": [
+        "struct('hat_für_den_Test_den_Wahrheitswert', 'offene-Felder', 'offenes-Dossier', 'selbstgleich', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Test_den_Wahrheitswert', 'offene-Felder', Q, 'selbstungleich', R)",
+      "answers": [
+        "struct('hat_für_den_Test_den_Wahrheitswert', 'offene-Felder', 'offenes-Dossier', 'selbstungleich', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_für_den_Wert', 'offene-Felder', 'offenes-Dossier', 'Miete-hoch', S)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', L, M, N)",
+      "answers": [
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete-hoch', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'erhöhte-Miete', 750)",
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'nicht-hoch', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Mietklasse', 'hoch')",
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'hoch-und-falsch', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'hoch-oder-wahr', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'hoch-und-bekannt', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'hoch-oder-unbekannt', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete-gleich-Partner', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Listen-gleich', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Liste-in-Listen', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Mengen-gleich', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', T, 'Miete-hoch', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', U, 'Miete-hoch', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": [
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete-hoch', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Test_den_Wahrheitswert', 'ausgefüllte-Felder', V, 'selbstgleich', W)",
+      "answers": [
+        "struct('hat_für_den_Test_den_Wahrheitswert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'selbstgleich', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Test_den_Wahrheitswert', 'ausgefüllte-Felder', V, 'selbstungleich', W)",
+      "answers": [
+        "struct('hat_für_den_Test_den_Wahrheitswert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'selbstungleich', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete-hoch', X)",
+      "answers": [
+        "struct('erhält_für_den_Wert', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete-hoch', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'fehlend', Y, Z, A1, B1)",
+      "answers": [
+        "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Listen-gleich', 'Miete')",
+        "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Liste-in-Listen', 'Miete')",
+        "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Mengen-gleich', 'Miete')",
+        "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Miete-hoch', 'Miete')",
+        "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'erhöhte-Miete', 'Miete')",
+        "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'nicht-hoch', 'Miete')",
+        "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Mietklasse', 'Miete')",
+        "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Miete-gleich-Partner', 'Miete')",
+        "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'Miete-gleich-Partner', 'Partnermiete')",
+        "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'hoch-und-bekannt', 'Miete')",
+        "struct('le:answer', 'fehlend', 'offene-Felder', 'offenes-Dossier', 'hoch-oder-unbekannt', 'Miete')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('vermisst_für_die_Angabe', 'offene-Felder', C1, D1, E1)",
+      "answers": [
+        "struct('vermisst_für_die_Angabe', 'offene-Felder', 'offenes-Dossier', 'Listen-gleich', 'Miete')",
+        "struct('vermisst_für_die_Angabe', 'offene-Felder', 'offenes-Dossier', 'Liste-in-Listen', 'Miete')",
+        "struct('vermisst_für_die_Angabe', 'offene-Felder', 'offenes-Dossier', 'Mengen-gleich', 'Miete')",
+        "struct('vermisst_für_die_Angabe', 'offene-Felder', 'offenes-Dossier', 'Miete-hoch', 'Miete')",
+        "struct('vermisst_für_die_Angabe', 'offene-Felder', 'offenes-Dossier', 'erhöhte-Miete', 'Miete')",
+        "struct('vermisst_für_die_Angabe', 'offene-Felder', 'offenes-Dossier', 'nicht-hoch', 'Miete')",
+        "struct('vermisst_für_die_Angabe', 'offene-Felder', 'offenes-Dossier', 'Mietklasse', 'Miete')",
+        "struct('vermisst_für_die_Angabe', 'offene-Felder', 'offenes-Dossier', 'Miete-gleich-Partner', 'Miete')",
+        "struct('vermisst_für_die_Angabe', 'offene-Felder', 'offenes-Dossier', 'Miete-gleich-Partner', 'Partnermiete')",
+        "struct('vermisst_für_die_Angabe', 'offene-Felder', 'offenes-Dossier', 'hoch-und-bekannt', 'Miete')",
+        "struct('vermisst_für_die_Angabe', 'offene-Felder', 'offenes-Dossier', 'hoch-oder-unbekannt', 'Miete')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "erfordert('offene-Felder', F1, G1)",
+      "answers": [
+        "erfordert('offene-Felder', 'Listen-gleich', 'Miete')",
+        "erfordert('offene-Felder', 'Liste-in-Listen', 'Miete')",
+        "erfordert('offene-Felder', 'Mengen-gleich', 'Miete')",
+        "erfordert('offene-Felder', 'Listen-gleich', 'Partnercode')",
+        "erfordert('offene-Felder', 'Liste-in-Listen', 'Partnercode')",
+        "erfordert('offene-Felder', 'Mengen-gleich', 'Partnercode')",
+        "erfordert('offene-Felder', 'Miete-hoch', 'Miete')",
+        "erfordert('offene-Felder', 'erhöhte-Miete', 'Miete')",
+        "erfordert('offene-Felder', 'nicht-hoch', 'Miete')",
+        "erfordert('offene-Felder', 'Mietklasse', 'Miete')",
+        "erfordert('offene-Felder', 'Miete-gleich-Partner', 'Miete')",
+        "erfordert('offene-Felder', 'Miete-gleich-Partner', 'Partnermiete')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus', 'offene-Felder', H1, 'Miete', 'unbekannt')",
+      "answers": [
+        "struct('hat_für_den_Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Miete', 'unbekannt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus', 'offene-Felder', H1, 'Partnercode', 'unbekannt')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus', 'offene-Felder', H1, 'Partnermiete', 'unbekannt')",
+      "answers": [
+        "struct('hat_für_den_Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Partnermiete', 'unbekannt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Miete', 'unbekannt')",
+      "answers": [
+        "struct('hat_für_den_Registerstatus', 'offene-Felder', 'offenes-Dossier', 'Miete', 'unbekannt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('vermisst_für_die_Angabe', 'ausgefüllte-Felder', C1, D1, E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "erfordert('ausgefüllte-Felder', I1, J1)",
+      "answers": [
+        "erfordert('ausgefüllte-Felder', 'Listen-gleich', 'Miete')",
+        "erfordert('ausgefüllte-Felder', 'Liste-in-Listen', 'Miete')",
+        "erfordert('ausgefüllte-Felder', 'Mengen-gleich', 'Miete')",
+        "erfordert('ausgefüllte-Felder', 'Listen-gleich', 'Partnercode')",
+        "erfordert('ausgefüllte-Felder', 'Liste-in-Listen', 'Partnercode')",
+        "erfordert('ausgefüllte-Felder', 'Mengen-gleich', 'Partnercode')",
+        "erfordert('ausgefüllte-Felder', 'Miete-hoch', 'Miete')",
+        "erfordert('ausgefüllte-Felder', 'erhöhte-Miete', 'Miete')",
+        "erfordert('ausgefüllte-Felder', 'nicht-hoch', 'Miete')",
+        "erfordert('ausgefüllte-Felder', 'Mietklasse', 'Miete')",
+        "erfordert('ausgefüllte-Felder', 'Miete-gleich-Partner', 'Miete')",
+        "erfordert('ausgefüllte-Felder', 'Miete-gleich-Partner', 'Partnermiete')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus', 'ausgefüllte-Felder', K1, 'Miete', 'unbekannt')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus', 'ausgefüllte-Felder', K1, 'Partnercode', 'unbekannt')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus', 'ausgefüllte-Felder', K1, 'Partnermiete', 'unbekannt')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_den_Registerstatus', 'ausgefüllte-Felder', 'ausgefülltes-Dossier', 'Miete', 'unbekannt')",
+      "answers": []
+    }
+  ]
+}

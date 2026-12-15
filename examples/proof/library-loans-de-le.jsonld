@@ -1,0 +1,42 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Überfällig', iri('https://example.org/library#loan1'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Erinnerungen', 'Ann')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Überfällig', A)",
+      "answers": [
+        "struct('le:answer', 'Überfällig', iri('https://example.org/library#loan1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ist_an_dem_Tag_überfällig', B, date(2026, 11, 28))",
+      "answers": [
+        "struct('ist_an_dem_Tag_überfällig', iri('https://example.org/library#loan1'), date(2026, 11, 28))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Erinnerungen', C)",
+      "answers": [
+        "struct('le:answer', 'Erinnerungen', 'Ann')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_an_dem_Tag_eine_Erinnerung', D, date(2026, 11, 28))",
+      "answers": [
+        "struct('erhält_an_dem_Tag_eine_Erinnerung', 'Ann', date(2026, 11, 28))"
+      ]
+    }
+  ]
+}

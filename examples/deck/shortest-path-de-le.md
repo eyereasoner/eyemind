@@ -1,6 +1,6 @@
 # Schnellste Wege
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/shortest-path-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shortest-path-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shortest-path-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shortest-path-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=shortest-path-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/shortest-path-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shortest-path-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shortest-path-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shortest-path-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=shortest-path-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-en-le)
 
@@ -31,5 +31,5 @@ Das Urteil **checked** bestätigt zwei schnellste Wege von zehn Minuten, über d
 
 ```sh
 node bin/eyemind.js examples/shortest-path-de.le
-node bin/eyemind.js --check-proof examples/proof/shortest-path-de-le.js examples/shortest-path-de.le
+node bin/eyemind.js --check-proof examples/proof/shortest-path-de-le.jsonld examples/shortest-path-de.le
 ```

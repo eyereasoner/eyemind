@@ -1,6 +1,6 @@
 # An alert belongs to one observation in SPARQL RL
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/message-alerts-srl.srl) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/message-alerts-srl.nt) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/message-alerts-srl.ttl) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/message-alerts-srl.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/message-alerts-srl.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=message-alerts-srl)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/message-alerts-srl.srl) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/message-alerts-srl.nt) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/message-alerts-srl.ttl) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/message-alerts-srl.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/message-alerts-srl.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=message-alerts-srl)
 
 ## The question
 
@@ -55,5 +55,5 @@ to the quads of the replayed log. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/message-alerts-srl.srl examples/data/message-alerts-srl.nt
 node bin/eyemind.js --proof examples/message-alerts-srl.srl examples/data/message-alerts-srl.nt
-node bin/eyemind.js --check-proof examples/proof/message-alerts-srl.js examples/message-alerts-srl.srl examples/data/message-alerts-srl.nt
+node bin/eyemind.js --check-proof examples/proof/message-alerts-srl.jsonld examples/message-alerts-srl.srl examples/data/message-alerts-srl.nt
 ```

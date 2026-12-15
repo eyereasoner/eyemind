@@ -1,0 +1,2969 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#NameShape'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#AgeShape'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#name'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#age'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#value'), 17, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Supply one name.', lang('en')), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('The directory requires adults.', lang('en')), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://www.w3.org/ns/shacl#ValidationReport')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+      "by": "clause(494)",
+      "bindings": [
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+      "by": "clause(492)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        }
+      ],
+      "uses": [
+        "ent_graph('default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_graph('default_graph')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#PersonShape')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://www.w3.org/ns/shacl#NodeShape')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/directory#PersonShape'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#NodeShape'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#conforms')"
+        },
+        {
+          "variable": "O",
+          "value": "literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "by": "clause(496)",
+      "bindings": [
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+        "sh_any('default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_any('default_graph')",
+      "by": "clause(493)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('https://example.org/directory#NameShape')"
+        },
+        {
+          "variable": "_1",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "_2",
+          "value": "iri('https://example.org/directory#name')"
+        },
+        {
+          "variable": "_3",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "_4",
+          "value": "iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent')"
+        },
+        {
+          "variable": "_5",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_3'"
+        },
+        {
+          "variable": "_6",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "Severity",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        }
+      ],
+      "uses": [
+        "sh_violation(iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_constraint('sh_c_3', iri('http://www.w3.org/ns/shacl#Violation'))",
+        "sh_disallowed(iri('http://www.w3.org/ns/shacl#Violation'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_violation(iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+      "by": "clause(656)",
+      "bindings": [
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#name')"
+        },
+        {
+          "variable": "V",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_3'"
+        }
+      ],
+      "uses": [
+        "sh_focus_1(iri('https://example.org/directory#Bob'), sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'))",
+        "sh_issue_1(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_focus_1(iri('https://example.org/directory#Bob'), sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'))",
+      "by": "clause(627)",
+      "bindings": [
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "X",
+          "value": "'sh_target'"
+        },
+        {
+          "variable": "V",
+          "value": "iri('https://example.org/directory#Bob')"
+        }
+      ],
+      "uses": [
+        "sh_focus_0(iri('https://example.org/directory#Bob'), 'sh_target')",
+        "sh_values_0(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#Bob'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_focus_0(iri('https://example.org/directory#Bob'), 'sh_target')",
+      "by": "clause(623)",
+      "bindings": [
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        }
+      ],
+      "uses": [
+        "sh_target_0(iri('https://example.org/directory#Bob'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_target_0(iri('https://example.org/directory#Bob'))",
+      "by": "clause(621)",
+      "bindings": [
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        }
+      ],
+      "uses": [
+        "sh_instance(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_instance(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#Person'), 'default_graph')",
+      "by": "clause(461)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "C",
+          "value": "iri('https://example.org/directory#Person')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/directory#Bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/directory#Person'), 'default_graph')",
+        "ent_resource(iri('https://example.org/directory#Bob'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_issue_1(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3')",
+      "by": "clause(649)",
+      "bindings": [
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "V",
+          "value": "A"
+        },
+        {
+          "variable": "Values",
+          "value": "[]"
+        },
+        {
+          "variable": "N",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "findall_sorted(A, sh_values_1(iri('https://example.org/directory#Bob'), A), [])",
+        "ent_count([], 0)",
+        "lt(0, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#result')"
+        },
+        {
+          "variable": "O",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')",
+      "by": "clause(499)",
+      "bindings": [
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#NameShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#name')"
+        },
+        {
+          "variable": "V",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_3'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "Severity",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+        "sh_constraint('sh_c_3', iri('http://www.w3.org/ns/shacl#Violation'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+      "by": "clause(498)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#NameShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#name')"
+        },
+        {
+          "variable": "V",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_3'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        }
+      ],
+      "uses": [
+        "sh_violation(iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://www.w3.org/ns/shacl#ValidationResult')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+      "by": "clause(499)",
+      "bindings": [
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#NameShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#name')"
+        },
+        {
+          "variable": "V",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_3'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "Severity",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+        "sh_constraint('sh_c_3', iri('http://www.w3.org/ns/shacl#Violation'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#focusNode')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+      "by": "clause(499)",
+      "bindings": [
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#NameShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#name')"
+        },
+        {
+          "variable": "V",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_3'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "Severity",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+        "sh_constraint('sh_c_3', iri('http://www.w3.org/ns/shacl#Violation'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#NameShape'), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#sourceShape')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('https://example.org/directory#NameShape')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#NameShape'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#NameShape'), 'default_graph')",
+      "by": "clause(499)",
+      "bindings": [
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#NameShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#name')"
+        },
+        {
+          "variable": "V",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_3'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "Severity",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+        "sh_constraint('sh_c_3', iri('http://www.w3.org/ns/shacl#Violation'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#sourceConstraintComponent')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'default_graph')",
+      "by": "clause(499)",
+      "bindings": [
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#NameShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#name')"
+        },
+        {
+          "variable": "V",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_3'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "Severity",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+        "sh_constraint('sh_c_3', iri('http://www.w3.org/ns/shacl#Violation'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#resultSeverity')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+      "by": "clause(499)",
+      "bindings": [
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#NameShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#name')"
+        },
+        {
+          "variable": "V",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_3'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "Severity",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+        "sh_constraint('sh_c_3', iri('http://www.w3.org/ns/shacl#Violation'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#result')"
+        },
+        {
+          "variable": "O",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')",
+      "by": "clause(499)",
+      "bindings": [
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#AgeShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#age')"
+        },
+        {
+          "variable": "V",
+          "value": "17"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_7'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "Severity",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+        "sh_constraint('sh_c_7', iri('http://www.w3.org/ns/shacl#Violation'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+      "by": "clause(498)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#AgeShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#age')"
+        },
+        {
+          "variable": "V",
+          "value": "17"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_7'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        }
+      ],
+      "uses": [
+        "sh_violation(iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_violation(iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+      "by": "clause(680)",
+      "bindings": [
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#age')"
+        },
+        {
+          "variable": "V",
+          "value": "17"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_7'"
+        }
+      ],
+      "uses": [
+        "sh_focus_2(iri('https://example.org/directory#Bob'), sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'))",
+        "sh_issue_2(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_focus_2(iri('https://example.org/directory#Bob'), sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'))",
+      "by": "clause(631)",
+      "bindings": [
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "X",
+          "value": "'sh_target'"
+        },
+        {
+          "variable": "V",
+          "value": "iri('https://example.org/directory#Bob')"
+        }
+      ],
+      "uses": [
+        "sh_focus_0(iri('https://example.org/directory#Bob'), 'sh_target')",
+        "sh_values_0(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#Bob'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_issue_2(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7')",
+      "by": "clause(677)",
+      "bindings": [
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "V",
+          "value": "17"
+        }
+      ],
+      "uses": [
+        "sh_values_2(iri('https://example.org/directory#Bob'), 17)",
+        "not(sh_bound_2_2(17))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_values_2(iri('https://example.org/directory#Bob'), 17)",
+      "by": "clause(660)",
+      "bindings": [
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "V",
+          "value": "17"
+        }
+      ],
+      "uses": [
+        "sh_path_1(iri('https://example.org/directory#Bob'), 17)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_path_1(iri('https://example.org/directory#Bob'), 17)",
+      "by": "clause(659)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "Y",
+          "value": "17"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, 'default_graph')",
+        "ent_resource(iri('https://example.org/directory#Bob'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://www.w3.org/ns/shacl#ValidationResult')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+      "by": "clause(499)",
+      "bindings": [
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#AgeShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#age')"
+        },
+        {
+          "variable": "V",
+          "value": "17"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_7'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "Severity",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+        "sh_constraint('sh_c_7', iri('http://www.w3.org/ns/shacl#Violation'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#focusNode')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+      "by": "clause(499)",
+      "bindings": [
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#AgeShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#age')"
+        },
+        {
+          "variable": "V",
+          "value": "17"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_7'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "Severity",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+        "sh_constraint('sh_c_7', iri('http://www.w3.org/ns/shacl#Violation'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#AgeShape'), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#sourceShape')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('https://example.org/directory#AgeShape')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#AgeShape'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#AgeShape'), 'default_graph')",
+      "by": "clause(499)",
+      "bindings": [
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#AgeShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#age')"
+        },
+        {
+          "variable": "V",
+          "value": "17"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_7'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "Severity",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+        "sh_constraint('sh_c_7', iri('http://www.w3.org/ns/shacl#Violation'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#sourceConstraintComponent')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'default_graph')",
+      "by": "clause(499)",
+      "bindings": [
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#AgeShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#age')"
+        },
+        {
+          "variable": "V",
+          "value": "17"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_7'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "Severity",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+        "sh_constraint('sh_c_7', iri('http://www.w3.org/ns/shacl#Violation'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#resultSeverity')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+      "by": "clause(499)",
+      "bindings": [
+        {
+          "variable": "Result",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#AgeShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#age')"
+        },
+        {
+          "variable": "V",
+          "value": "17"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_7'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Report",
+          "value": "skolem(492, 'Report', ['default_graph'])"
+        },
+        {
+          "variable": "Severity",
+          "value": "iri('http://www.w3.org/ns/shacl#Violation')"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')",
+        "sh_constraint('sh_c_7', iri('http://www.w3.org/ns/shacl#Violation'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#name'), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#resultPath')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('https://example.org/directory#name')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#name'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#name'), 'default_graph')",
+      "by": "clause(500)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#NameShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#name')"
+        },
+        {
+          "variable": "V",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_3'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "not_identical(iri('https://example.org/directory#name'), 'sh_none')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#age'), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#resultPath')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('https://example.org/directory#age')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#age'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#age'), 'default_graph')",
+      "by": "clause(500)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#AgeShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#age')"
+        },
+        {
+          "variable": "V",
+          "value": "17"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_7'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "not_identical(iri('https://example.org/directory#age'), 'sh_none')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#value'), 17, 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#value')"
+        },
+        {
+          "variable": "O",
+          "value": "17"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#value'), 17, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#value'), 17, 'default_graph')",
+      "by": "clause(501)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#AgeShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#age')"
+        },
+        {
+          "variable": "V",
+          "value": "17"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_7'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "not_identical(17, 'sh_none')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Supply one name.', lang('en')), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#resultMessage')"
+        },
+        {
+          "variable": "O",
+          "value": "literal('Supply one name.', lang('en'))"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Supply one name.', lang('en')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Supply one name.', lang('en')), 'default_graph')",
+      "by": "clause(502)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#NameShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#name')"
+        },
+        {
+          "variable": "V",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_3'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Message",
+          "value": "literal('Supply one name.', lang('en'))"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_constraint_message('sh_c_3', literal('Supply one name.', lang('en')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('The directory requires adults.', lang('en')), 'default_graph')",
+      "by": "clause(685)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://www.w3.org/ns/shacl#resultMessage')"
+        },
+        {
+          "variable": "O",
+          "value": "literal('The directory requires adults.', lang('en'))"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('The directory requires adults.', lang('en')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('The directory requires adults.', lang('en')), 'default_graph')",
+      "by": "clause(502)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph'])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/directory#AgeShape')"
+        },
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/directory#age')"
+        },
+        {
+          "variable": "V",
+          "value": "17"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')"
+        },
+        {
+          "variable": "K",
+          "value": "'sh_none'"
+        },
+        {
+          "variable": "I",
+          "value": "'sh_c_7'"
+        },
+        {
+          "variable": "X",
+          "value": "sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        },
+        {
+          "variable": "Message",
+          "value": "literal('The directory requires adults.', lang('en'))"
+        }
+      ],
+      "uses": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_constraint_message('sh_c_7', literal('The directory requires adults.', lang('en')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_focus_0(iri('https://example.org/directory#Alice'), 'sh_target')",
+      "by": "clause(623)",
+      "bindings": [
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Alice')"
+        }
+      ],
+      "uses": [
+        "sh_target_0(iri('https://example.org/directory#Alice'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_target_0(iri('https://example.org/directory#Alice'))",
+      "by": "clause(621)",
+      "bindings": [
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Alice')"
+        }
+      ],
+      "uses": [
+        "sh_instance(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_instance(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#Person'), 'default_graph')",
+      "by": "clause(461)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('https://example.org/directory#Alice')"
+        },
+        {
+          "variable": "C",
+          "value": "iri('https://example.org/directory#Person')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/directory#Alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/directory#Person'), 'default_graph')",
+        "ent_resource(iri('https://example.org/directory#Alice'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_focus_1(iri('https://example.org/directory#Alice'), sh_via(0, iri('https://example.org/directory#Alice'), 'sh_target'))",
+      "by": "clause(627)",
+      "bindings": [
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Alice')"
+        },
+        {
+          "variable": "X",
+          "value": "'sh_target'"
+        },
+        {
+          "variable": "V",
+          "value": "iri('https://example.org/directory#Alice')"
+        }
+      ],
+      "uses": [
+        "sh_focus_0(iri('https://example.org/directory#Alice'), 'sh_target')",
+        "sh_values_0(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#Alice'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_path_0(iri('https://example.org/directory#Alice'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(637)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('https://example.org/directory#Alice')"
+        },
+        {
+          "variable": "Y",
+          "value": "literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "ent_resource(iri('https://example.org/directory#Alice'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_focus_2(iri('https://example.org/directory#Alice'), sh_via(0, iri('https://example.org/directory#Alice'), 'sh_target'))",
+      "by": "clause(631)",
+      "bindings": [
+        {
+          "variable": "F",
+          "value": "iri('https://example.org/directory#Alice')"
+        },
+        {
+          "variable": "X",
+          "value": "'sh_target'"
+        },
+        {
+          "variable": "V",
+          "value": "iri('https://example.org/directory#Alice')"
+        }
+      ],
+      "uses": [
+        "sh_focus_0(iri('https://example.org/directory#Alice'), 'sh_target')",
+        "sh_values_0(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#Alice'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_path_1(iri('https://example.org/directory#Alice'), 28)",
+      "by": "clause(659)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('https://example.org/directory#Alice')"
+        },
+        {
+          "variable": "Y",
+          "value": "28"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#age'), 28, 'default_graph')",
+        "ent_resource(iri('https://example.org/directory#Alice'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sh_instance(iri('https://example.org/directory#PersonShape'), iri('http://www.w3.org/ns/shacl#NodeShape'), 'default_graph')",
+      "by": "clause(461)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('https://example.org/directory#PersonShape')"
+        },
+        {
+          "variable": "C",
+          "value": "iri('http://www.w3.org/ns/shacl#NodeShape')"
+        },
+        {
+          "variable": "G",
+          "value": "'default_graph'"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/directory#PersonShape'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#NodeShape'), 'default_graph')",
+        "ent_resource(iri('https://example.org/directory#PersonShape'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "result_rdf(B, C, D, E)",
+      "facts": [
+        "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+        "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#NameShape'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+        "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#AgeShape'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#name'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#age'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#value'), 17, 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Supply one name.', lang('en')), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('The directory requires adults.', lang('en')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "ent_report(B, C, D, E)",
+      "facts": [
+        "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+        "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#NameShape'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+        "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#AgeShape'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#name'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#age'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#value'), 17, 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Supply one name.', lang('en')), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('The directory requires adults.', lang('en')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sh_report(B, C)",
+      "facts": [
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sh_violation(B, C, D, E, F, G, H, I, J)",
+      "facts": [
+        "sh_violation(iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_violation(iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sh_result(B, C, D, E, F, G, H, I, J, K)",
+      "facts": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "ent_graph(B)",
+      "facts": [
+        "ent_graph('default_graph')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sh_focus_0(B, C)",
+      "facts": [
+        "sh_focus_0(iri('https://example.org/directory#Alice'), 'sh_target')",
+        "sh_focus_0(iri('https://example.org/directory#Bob'), 'sh_target')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sh_focus_1(B, C)",
+      "facts": [
+        "sh_focus_1(iri('https://example.org/directory#Alice'), sh_via(0, iri('https://example.org/directory#Alice'), 'sh_target'))",
+        "sh_focus_1(iri('https://example.org/directory#Bob'), sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sh_path_0(B, C)",
+      "facts": [
+        "sh_path_0(iri('https://example.org/directory#Alice'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sh_focus_2(B, C)",
+      "facts": [
+        "sh_focus_2(iri('https://example.org/directory#Alice'), sh_via(0, iri('https://example.org/directory#Alice'), 'sh_target'))",
+        "sh_focus_2(iri('https://example.org/directory#Bob'), sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sh_path_1(B, C)",
+      "facts": [
+        "sh_path_1(iri('https://example.org/directory#Alice'), 28)",
+        "sh_path_1(iri('https://example.org/directory#Bob'), 17)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sh_target_0(B)",
+      "facts": [
+        "sh_target_0(iri('https://example.org/directory#Alice'))",
+        "sh_target_0(iri('https://example.org/directory#Bob'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sh_instance(B, C, D)",
+      "facts": [
+        "sh_instance(iri('https://example.org/directory#PersonShape'), iri('http://www.w3.org/ns/shacl#NodeShape'), 'default_graph')",
+        "sh_instance(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#Person'), 'default_graph')",
+        "sh_instance(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sh_target_1(B)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sh_target_2(B)",
+      "facts": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+        "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#NameShape'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+        "result_rdf(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#AgeShape'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#name'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#age'), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#value'), 17, 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Supply one name.', lang('en')), 'default_graph')",
+        "result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('The directory requires adults.', lang('en')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/directory#PersonShape'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/directory#PersonShape'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/directory#NameShape'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/directory#NameShape'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/directory#AgeShape'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/directory#AgeShape'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/directory#Alice'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/directory#Alice'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/directory#Bob'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/directory#Bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_report(E, F, G, H)",
+      "answers": [
+        "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+        "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#NameShape'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+        "ent_report(skolem(492, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#AgeShape'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#name'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#age'), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#value'), 17, 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Supply one name.', lang('en')), 'default_graph')",
+        "ent_report(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('The directory requires adults.', lang('en')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_report(I, J)",
+      "answers": [
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_any('default_graph')",
+      "answers": [
+        "sh_any('default_graph')",
+        "sh_any('default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_violation(_10, _11, _12, _13, _14, _15, Q, _17, 'default_graph')",
+      "answers": [
+        "sh_violation(iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_violation(iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_result(S, T, U, V, W, X, Y, Z, A1, B1)",
+      "answers": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_report(C1, 'default_graph')",
+      "answers": [
+        "sh_report(skolem(492, 'Report', ['default_graph']), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_result(_29, _30, _31, G1, _33, _34, _35, _36, _37, M1)",
+      "answers": [
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_result(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_result(N1, _40, _41, _42, _43, _44, source(T1), _46, _47, W1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_result(_49, _50, _51, _52, _53, _54, source(D2), _56, _57, G2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_result(H2, _60, _61, _62, _63, _64, sparql(N2, _66, _67), _68, _69, S2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_result(_71, _72, _73, _74, _75, _76, sparql(Z2, _78, _79), _80, _81, E3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_result(F3, _84, _85, _86, _87, _88, sparql(_89, _90, N3), _92, _93, Q3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_graph(R3)",
+      "answers": [
+        "ent_graph('default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_focus_0(S3, T3)",
+      "answers": [
+        "sh_focus_0(iri('https://example.org/directory#Alice'), 'sh_target')",
+        "sh_focus_0(iri('https://example.org/directory#Bob'), 'sh_target')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_focus_1(U3, V3)",
+      "answers": [
+        "sh_focus_1(iri('https://example.org/directory#Alice'), sh_via(0, iri('https://example.org/directory#Alice'), 'sh_target'))",
+        "sh_focus_1(iri('https://example.org/directory#Bob'), sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_issue_1(iri('https://example.org/directory#Alice'), W3, X3, Y3, Z3, A4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_values_1(iri('https://example.org/directory#Alice'), B4)",
+      "answers": [
+        "sh_values_1(iri('https://example.org/directory#Alice'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_path_0(iri('https://example.org/directory#Alice'), C4)",
+      "answers": [
+        "sh_path_0(iri('https://example.org/directory#Alice'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_datatype_1_0(literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": [
+        "sh_datatype_1_0(literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid_as(literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')), iri('http://www.w3.org/2001/XMLSchema#string'))",
+      "answers": [
+        "rv_valid_as(literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')), iri('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_lexical('http://www.w3.org/2001/XMLSchema#string', 'Alice')",
+      "answers": [
+        "rv_lexical('http://www.w3.org/2001/XMLSchema#string', 'Alice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_count([literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))], D4)",
+      "answers": [
+        "ent_count([literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_count([], E4)",
+      "answers": [
+        "ent_count([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_issue_1(iri('https://example.org/directory#Bob'), W3, X3, Y3, Z3, A4)",
+      "answers": [
+        "sh_issue_1(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_values_1(iri('https://example.org/directory#Bob'), F4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_path_0(iri('https://example.org/directory#Bob'), G4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_focus_2(H4, I4)",
+      "answers": [
+        "sh_focus_2(iri('https://example.org/directory#Alice'), sh_via(0, iri('https://example.org/directory#Alice'), 'sh_target'))",
+        "sh_focus_2(iri('https://example.org/directory#Bob'), sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_issue_2(iri('https://example.org/directory#Alice'), J4, K4, L4, M4, N4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_values_2(iri('https://example.org/directory#Alice'), O4)",
+      "answers": [
+        "sh_values_2(iri('https://example.org/directory#Alice'), 28)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_path_1(iri('https://example.org/directory#Alice'), P4)",
+      "answers": [
+        "sh_path_1(iri('https://example.org/directory#Alice'), 28)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_datatype_2_1(28)",
+      "answers": [
+        "sh_datatype_2_1(28)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid_as(28, iri('http://www.w3.org/2001/XMLSchema#integer'))",
+      "answers": [
+        "rv_valid_as(28, iri('http://www.w3.org/2001/XMLSchema#integer'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_count([28], Q4)",
+      "answers": [
+        "ent_count([28], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_bound_2_2(28)",
+      "answers": [
+        "sh_bound_2_2(28)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_order(28, 18, '>')",
+      "answers": [
+        "rv_order(28, 18, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(28)",
+      "answers": [
+        "rv_valid(28)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(28, R4)",
+      "answers": [
+        "rv_datatype(28, iri('http://www.w3.org/2001/XMLSchema#integer'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(18)",
+      "answers": [
+        "rv_valid(18)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(18, S4)",
+      "answers": [
+        "rv_datatype(18, iri('http://www.w3.org/2001/XMLSchema#integer'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid_as(18, iri('http://www.w3.org/2001/XMLSchema#integer'))",
+      "answers": [
+        "rv_valid_as(18, iri('http://www.w3.org/2001/XMLSchema#integer'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(28, 18, _123, U4, V4)",
+      "answers": [
+        "srl_pair(28, 18, 'integer', 28, 18)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(28, W4, X4)",
+      "answers": [
+        "srl_num(28, 'integer', 28)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(18, Y4, Z4)",
+      "answers": [
+        "srl_num(18, 'integer', 18)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_promote('integer', 'integer', A5)",
+      "answers": [
+        "srl_promote('integer', 'integer', 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 28, B5)",
+      "answers": [
+        "srl_numeric_value('integer', 28, 28)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 18, C5)",
+      "answers": [
+        "srl_numeric_value('integer', 18, 18)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(28, 18, '>')",
+      "answers": [
+        "srl_value_compare(28, 18, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(28, 18, '>')",
+      "answers": [
+        "srl_compare(28, 18, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(28)",
+      "answers": [
+        "srl_float_operand(28)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(18)",
+      "answers": [
+        "srl_float_operand(18)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(28, D5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_temporal(28, E5, F5, G5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_order(28, 18, '=')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(28, 18, '=')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(28, 18, '=')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_issue_2(iri('https://example.org/directory#Bob'), J4, K4, L4, M4, N4)",
+      "answers": [
+        "sh_issue_2(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_values_2(iri('https://example.org/directory#Bob'), H5)",
+      "answers": [
+        "sh_values_2(iri('https://example.org/directory#Bob'), 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_path_1(iri('https://example.org/directory#Bob'), I5)",
+      "answers": [
+        "sh_path_1(iri('https://example.org/directory#Bob'), 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_datatype_2_1(17)",
+      "answers": [
+        "sh_datatype_2_1(17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid_as(17, iri('http://www.w3.org/2001/XMLSchema#integer'))",
+      "answers": [
+        "rv_valid_as(17, iri('http://www.w3.org/2001/XMLSchema#integer'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_count([17], J5)",
+      "answers": [
+        "ent_count([17], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_bound_2_2(17)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_order(17, 18, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(17)",
+      "answers": [
+        "rv_valid(17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(17, K5)",
+      "answers": [
+        "rv_datatype(17, iri('http://www.w3.org/2001/XMLSchema#integer'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(17, 18, _141, M5, N5)",
+      "answers": [
+        "srl_pair(17, 18, 'integer', 17, 18)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(17, O5, P5)",
+      "answers": [
+        "srl_num(17, 'integer', 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 17, Q5)",
+      "answers": [
+        "srl_numeric_value('integer', 17, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(17, 18, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(17, 18, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(17)",
+      "answers": [
+        "srl_float_operand(17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(17, R5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_temporal(17, S5, T5, U5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_order(17, 18, '=')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(17, 18, '=')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(17, 18, '=')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_target_0(V5)",
+      "answers": [
+        "sh_target_0(iri('https://example.org/directory#Alice'))",
+        "sh_target_0(iri('https://example.org/directory#Bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_instance(W5, iri('https://example.org/directory#Person'), 'default_graph')",
+      "answers": [
+        "sh_instance(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#Person'), 'default_graph')",
+        "sh_instance(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_instance(X5, Y5, Z5)",
+      "answers": [
+        "sh_instance(iri('https://example.org/directory#PersonShape'), iri('http://www.w3.org/ns/shacl#NodeShape'), 'default_graph')",
+        "sh_instance(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#Person'), 'default_graph')",
+        "sh_instance(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_target_1(A6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_target_2(B6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sh_violation(C6, D6, E6, F6, G6, H6, I6, J6, K6)",
+      "answers": [
+        "sh_violation(iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')",
+        "sh_violation(iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph')"
+      ]
+    }
+  ]
+}

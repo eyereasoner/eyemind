@@ -1,0 +1,710 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/ns/prov#wasDerivedFrom'), iri('https://example.org/rail/notice'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/rail/North'), iri('https://example.org/rail/acceptedReport'), iri('https://example.org/rail/notice'), 'default_graph')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "V_report",
+          "value": "iri('https://example.org/rail/notice')"
+        },
+        {
+          "variable": "V_issuer",
+          "value": "iri('https://example.org/rail/dispatcher')"
+        },
+        {
+          "variable": "G_1",
+          "value": "graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])"
+        },
+        {
+          "variable": "V_station",
+          "value": "iri('https://example.org/rail/North')"
+        },
+        {
+          "variable": "V_index",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/rail/notice'), iri('http://www.w3.org/ns/prov#wasAttributedTo'), iri('https://example.org/rail/dispatcher'), 'default_graph')",
+        "rdf(iri('https://example.org/rail/notice'), iri('https://example.org/rail/claim'), graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'default_graph')",
+        "ls_quoted(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [])",
+        "ls_statement(iri('https://example.org/rail/policy'), 1, iri('https://example.org/rail/reopening'), iri('https://eyereasoner.github.io/eyemind/logic-script#Rule'))",
+        "ls_source(iri('https://example.org/rail/policy'), iri('https://example.org/rail/reopening'), iri('https://example.org/rail/accepts'), iri('https://example.org/rail/dispatcher'), 'default_graph')",
+        "is_ground(iri('https://example.org/rail/North'))",
+        "ls_subject(iri('https://example.org/rail/North'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/rail/notice'), iri('http://www.w3.org/ns/prov#wasAttributedTo'), iri('https://example.org/rail/dispatcher'), 'default_graph')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/rail/notice'), iri('https://example.org/rail/claim'), graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'default_graph')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('https://example.org/rail/North'), iri('https://example.org/rail/acceptedReport'), iri('https://example.org/rail/notice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/ns/prov#wasDerivedFrom'), iri('https://example.org/rail/notice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(E, iri('https://example.org/rail/acceptedReport'), F, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/rail/North'), iri('https://example.org/rail/acceptedReport'), iri('https://example.org/rail/notice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(G, iri('http://www.w3.org/ns/prov#wasAttributedTo'), H, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/rail/notice'), iri('http://www.w3.org/ns/prov#wasAttributedTo'), iri('https://example.org/rail/dispatcher'), 'default_graph')",
+        "rdf(iri('https://example.org/rail/post'), iri('http://www.w3.org/ns/prov#wasAttributedTo'), iri('https://example.org/rail/traveller'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/rail/notice'), iri('https://example.org/rail/claim'), I, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/rail/notice'), iri('https://example.org/rail/claim'), graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(ls_capture(J), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [])",
+      "answers": [
+        "ls_quoted(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(ls_capture(K), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(ls_capture(L), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]))",
+      "answers": [
+        "ls_qm_('graph', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [rdf(ls_capture(M), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))], [rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])",
+      "answers": [
+        "ls_qcover(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))], [rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qmember(N, [rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])",
+      "answers": [
+        "ls_qmember(rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), [rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qmember(O, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(P), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(Q), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')], [ls_capture(R), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')], [ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), ls_capture(S))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), ls_capture(iri('https://example.org/rail/North')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), ls_capture(T))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), ls_capture(iri('https://example.org/rail/North')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), U)",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), iri('https://example.org/rail/North'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), V)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), iri('https://example.org/rail/North'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalues(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), ['https://example.org/rail/North'], W)",
+      "answers": [
+        "ls_qvalues(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), ['https://example.org/rail/North'], ['https://example.org/rail/North'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/North', X)",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/North', 'https://example.org/rail/North')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/North', Y)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/North', 'https://example.org/rail/North')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalues(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], Z)",
+      "answers": [
+        "ls_qvalues(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')], [iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')], [iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type'], ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type'])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type'], ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type')",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type')",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('https://example.org/rail/Open')], [iri('https://example.org/rail/Open')])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('https://example.org/rail/Open')], [iri('https://example.org/rail/Open')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/Open'), iri('https://example.org/rail/Open'))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/Open'), iri('https://example.org/rail/Open'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/Open'), iri('https://example.org/rail/Open'))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/Open'), iri('https://example.org/rail/Open'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), ['https://example.org/rail/Open'], ['https://example.org/rail/Open'])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), ['https://example.org/rail/Open'], ['https://example.org/rail/Open'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/Open', 'https://example.org/rail/Open')",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/Open', 'https://example.org/rail/Open')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/Open', 'https://example.org/rail/Open')",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/Open', 'https://example.org/rail/Open')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])",
+      "answers": [
+        "ls_qcover(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcovered(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))], [rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])",
+      "answers": [
+        "ls_qcovered(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))], [rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qmember(A1, [rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])",
+      "answers": [
+        "ls_qmember(rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), [rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')], [ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')], [ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), ls_capture(iri('https://example.org/rail/North')))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), ls_capture(iri('https://example.org/rail/North')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), ls_capture(iri('https://example.org/rail/North')))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), ls_capture(iri('https://example.org/rail/North')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), iri('https://example.org/rail/North'))",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), iri('https://example.org/rail/North'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), iri('https://example.org/rail/North'))",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/North'), iri('https://example.org/rail/North'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcovered(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])",
+      "answers": [
+        "ls_qcovered(graph([rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [rdf(ls_capture(iri('https://example.org/rail/North')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qblanks([])",
+      "answers": [
+        "ls_qblanks([])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qdistinct([])",
+      "answers": [
+        "ls_qdistinct([])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/rail/North'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/rail/North'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/rail/North'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/rail/North'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/rail/North'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/rail/North'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/rail/North')",
+      "answers": [
+        "ls_iri_text('https://example.org/rail/North')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/rail/post'), iri('https://example.org/rail/claim'), I, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/rail/post'), iri('https://example.org/rail/claim'), graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(ls_capture(J), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [])",
+      "answers": [
+        "ls_quoted(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(ls_capture(B1), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(ls_capture(C1), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]))",
+      "answers": [
+        "ls_qm_('graph', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), graph([rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [rdf(ls_capture(D1), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))], [rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])",
+      "answers": [
+        "ls_qcover(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))], [rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qmember(E1, [rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])",
+      "answers": [
+        "ls_qmember(rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), [rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(F1), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(G1), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')], [ls_capture(H1), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')], [ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), ls_capture(I1))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), ls_capture(iri('https://example.org/rail/South')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), ls_capture(J1))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), ls_capture(iri('https://example.org/rail/South')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), K1)",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), iri('https://example.org/rail/South'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), L1)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), iri('https://example.org/rail/South'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalues(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), ['https://example.org/rail/South'], M1)",
+      "answers": [
+        "ls_qvalues(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), ['https://example.org/rail/South'], ['https://example.org/rail/South'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/South', N1)",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/South', 'https://example.org/rail/South')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/South', O1)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/South', 'https://example.org/rail/South')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalues(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], P1)",
+      "answers": [
+        "ls_qvalues(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')], [iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')], [iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type'], ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type'])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type'], ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type')",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type')",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('https://example.org/rail/Open')], [iri('https://example.org/rail/Open')])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('https://example.org/rail/Open')], [iri('https://example.org/rail/Open')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/Open'), iri('https://example.org/rail/Open'))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/Open'), iri('https://example.org/rail/Open'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/Open'), iri('https://example.org/rail/Open'))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/Open'), iri('https://example.org/rail/Open'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), ['https://example.org/rail/Open'], ['https://example.org/rail/Open'])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), ['https://example.org/rail/Open'], ['https://example.org/rail/Open'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/Open', 'https://example.org/rail/Open')",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/Open', 'https://example.org/rail/Open')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/Open', 'https://example.org/rail/Open')",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), 'https://example.org/rail/Open', 'https://example.org/rail/Open')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])",
+      "answers": [
+        "ls_qcover(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcovered(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))], [rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])",
+      "answers": [
+        "ls_qcovered(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))], [rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qmember(Q1, [rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])",
+      "answers": [
+        "ls_qmember(rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), [rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')), rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')], [ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')], [ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), ls_capture(iri('https://example.org/rail/South')))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), ls_capture(iri('https://example.org/rail/South')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), ls_capture(iri('https://example.org/rail/South')))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), ls_capture(iri('https://example.org/rail/South')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), iri('https://example.org/rail/South'))",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), iri('https://example.org/rail/South'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), iri('https://example.org/rail/South'))",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), iri('https://example.org/rail/South'), iri('https://example.org/rail/South'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcovered(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])",
+      "answers": [
+        "ls_qcovered(graph([rdf(iri('https://example.org/rail/South'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))]), [], [rdf(ls_capture(iri('https://example.org/rail/South')), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/rail/Open'))])"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 *List patterns in clause heads consume one word each and build a command term, returning the words left over.*
 
-[grammar-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/grammar-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/grammar-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/grammar-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/grammar-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=grammar-pl)
+[grammar-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/grammar-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/grammar-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/grammar-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/grammar-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=grammar-pl)
 
 ## The question
 
@@ -63,5 +63,5 @@ match the list, and each rejection on the complete answers to its call.
 ```sh
 node bin/eyemind.js examples/grammar-pl.pl
 node bin/eyemind.js --proof examples/grammar-pl.pl
-node bin/eyemind.js --check-proof examples/proof/grammar-pl.js examples/grammar-pl.pl
+node bin/eyemind.js --check-proof examples/proof/grammar-pl.jsonld examples/grammar-pl.pl
 ```

@@ -1,0 +1,323 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [scene('ranger', spots(struct('with', 'child', 'binoculars')))])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [scene('ranger', using(spots('child'), 'binoculars'))])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, [scene('ranger', spots('child'))])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Step",
+      "fact": "reading('ambiguous', scene('ranger', spots(struct('with', 'child', 'binoculars'))))",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'ambiguous'"
+        },
+        {
+          "variable": "Words",
+          "value": "['the', 'ranger', 'spots', 'the', 'child', 'with', 'the', 'binoculars']"
+        },
+        {
+          "variable": "Tree",
+          "value": "scene('ranger', spots(struct('with', 'child', 'binoculars')))"
+        }
+      ],
+      "uses": [
+        "utterance('ambiguous', ['the', 'ranger', 'spots', 'the', 'child', 'with', 'the', 'binoculars'])",
+        "sentence(scene('ranger', spots(struct('with', 'child', 'binoculars'))), ['the', 'ranger', 'spots', 'the', 'child', 'with', 'the', 'binoculars'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reading('ambiguous', scene('ranger', using(spots('child'), 'binoculars')))",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'ambiguous'"
+        },
+        {
+          "variable": "Words",
+          "value": "['the', 'ranger', 'spots', 'the', 'child', 'with', 'the', 'binoculars']"
+        },
+        {
+          "variable": "Tree",
+          "value": "scene('ranger', using(spots('child'), 'binoculars'))"
+        }
+      ],
+      "uses": [
+        "utterance('ambiguous', ['the', 'ranger', 'spots', 'the', 'child', 'with', 'the', 'binoculars'])",
+        "sentence(scene('ranger', using(spots('child'), 'binoculars')), ['the', 'ranger', 'spots', 'the', 'child', 'with', 'the', 'binoculars'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reading('plain', scene('ranger', spots('child')))",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'plain'"
+        },
+        {
+          "variable": "Words",
+          "value": "['the', 'ranger', 'spots', 'the', 'child']"
+        },
+        {
+          "variable": "Tree",
+          "value": "scene('ranger', spots('child'))"
+        }
+      ],
+      "uses": [
+        "utterance('plain', ['the', 'ranger', 'spots', 'the', 'child'])",
+        "sentence(scene('ranger', spots('child')), ['the', 'ranger', 'spots', 'the', 'child'], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "reading(A, B)",
+      "facts": [
+        "reading('ambiguous', scene('ranger', spots(struct('with', 'child', 'binoculars'))))",
+        "reading('ambiguous', scene('ranger', using(spots('child'), 'binoculars')))",
+        "reading('plain', scene('ranger', spots('child')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, [scene('ranger', spots(struct('with', 'child', 'binoculars')))])",
+        "struct('$pl:answer', 1, [scene('ranger', using(spots('child'), 'binoculars'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reading('ambiguous', B)",
+      "answers": [
+        "reading('ambiguous', scene('ranger', spots(struct('with', 'child', 'binoculars'))))",
+        "reading('ambiguous', scene('ranger', using(spots('child'), 'binoculars')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sentence(C, ['the', 'ranger', 'spots', 'the', 'child', 'with', 'the', 'binoculars'], [])",
+      "answers": [
+        "sentence(scene('ranger', spots(struct('with', 'child', 'binoculars'))), ['the', 'ranger', 'spots', 'the', 'child', 'with', 'the', 'binoculars'], [])",
+        "sentence(scene('ranger', using(spots('child'), 'binoculars')), ['the', 'ranger', 'spots', 'the', 'child', 'with', 'the', 'binoculars'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(D, ['the', 'ranger', 'spots', 'the', 'child', 'with', 'the', 'binoculars'], E)",
+      "answers": [
+        "noun('ranger', ['the', 'ranger', 'spots', 'the', 'child', 'with', 'the', 'binoculars'], ['spots', 'the', 'child', 'with', 'the', 'binoculars'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "action(F, ['spots', 'the', 'child', 'with', 'the', 'binoculars'], [])",
+      "answers": [
+        "action(spots(struct('with', 'child', 'binoculars')), ['spots', 'the', 'child', 'with', 'the', 'binoculars'], [])",
+        "action(using(spots('child'), 'binoculars'), ['spots', 'the', 'child', 'with', 'the', 'binoculars'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "target(G, ['the', 'child', 'with', 'the', 'binoculars'], [])",
+      "answers": [
+        "target(struct('with', 'child', 'binoculars'), ['the', 'child', 'with', 'the', 'binoculars'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(H, ['the', 'child', 'with', 'the', 'binoculars'], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(I, ['the', 'child', 'with', 'the', 'binoculars'], J)",
+      "answers": [
+        "noun('child', ['the', 'child', 'with', 'the', 'binoculars'], ['with', 'the', 'binoculars'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "with_phrase(K, ['with', 'the', 'binoculars'], [])",
+      "answers": [
+        "with_phrase('binoculars', ['with', 'the', 'binoculars'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sentence(C, ['the', 'ranger', 'spots', 'the', 'child'], [])",
+      "answers": [
+        "sentence(scene('ranger', spots('child')), ['the', 'ranger', 'spots', 'the', 'child'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(L, ['the', 'ranger', 'spots', 'the', 'child'], M)",
+      "answers": [
+        "noun('ranger', ['the', 'ranger', 'spots', 'the', 'child'], ['spots', 'the', 'child'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "action(N, ['spots', 'the', 'child'], [])",
+      "answers": [
+        "action(spots('child'), ['spots', 'the', 'child'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "target(O, ['the', 'child'], [])",
+      "answers": [
+        "target('child', ['the', 'child'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(P, ['the', 'child'], [])",
+      "answers": [
+        "noun('child', ['the', 'child'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(Q, ['the', 'child'], R)",
+      "answers": [
+        "noun('child', ['the', 'child'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "with_phrase(S, [], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sentence(C, ['the', 'ranger', 'spots', 'the', 'child', 'with', 'the'], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(T, ['the', 'ranger', 'spots', 'the', 'child', 'with', 'the'], U)",
+      "answers": [
+        "noun('ranger', ['the', 'ranger', 'spots', 'the', 'child', 'with', 'the'], ['spots', 'the', 'child', 'with', 'the'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "action(V, ['spots', 'the', 'child', 'with', 'the'], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "target(W, ['the', 'child', 'with', 'the'], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(X, ['the', 'child', 'with', 'the'], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(Y, ['the', 'child', 'with', 'the'], Z)",
+      "answers": [
+        "noun('child', ['the', 'child', 'with', 'the'], ['with', 'the'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "with_phrase(A1, ['with', 'the'], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [B1])",
+      "answers": [
+        "struct('$pl:answer', 2, [scene('ranger', spots('child'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reading('plain', C1)",
+      "answers": [
+        "reading('plain', scene('ranger', spots('child')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [D1])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reading('incomplete', E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reading('ambiguous', scene('ranger', using(spots('child'), 'binoculars')))",
+      "answers": [
+        "reading('ambiguous', scene('ranger', using(spots('child'), 'binoculars')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reading('ambiguous', scene('ranger', spots(struct('with', 'child', 'binoculars'))))",
+      "answers": [
+        "reading('ambiguous', scene('ranger', spots(struct('with', 'child', 'binoculars'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reading('incomplete', _31)",
+      "answers": []
+    }
+  ]
+}

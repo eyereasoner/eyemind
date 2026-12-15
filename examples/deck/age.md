@@ -2,7 +2,7 @@
 
 *Is someone over 80? A calendar question, answered with every day counted.*
 
-[age.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/age.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/age.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/age.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/age.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=age)
+[age.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/age.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/age.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/age.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/age.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=age)
 
 ---
 

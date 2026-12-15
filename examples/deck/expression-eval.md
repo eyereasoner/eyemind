@@ -2,7 +2,7 @@
 
 *Working out (2 × 3) + (10 − 4), and showing every intermediate result.*
 
-[expression-eval.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/expression-eval.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/expression-eval.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/expression-eval.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/expression-eval.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=expression-eval)
+[expression-eval.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/expression-eval.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/expression-eval.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/expression-eval.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/expression-eval.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=expression-eval)
 
 ---
 
@@ -280,7 +280,7 @@ and it is every answer of the question. Had the proof claimed
 eyemind examples/expression-eval.jsonld
 eyemind --proof examples/expression-eval.jsonld
 eyemind -c examples/expression-eval.jsonld
-eyemind --check-proof examples/proof/expression-eval.js examples/expression-eval.jsonld
+eyemind --check-proof examples/proof/expression-eval.jsonld examples/expression-eval.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=expression-eval).

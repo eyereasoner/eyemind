@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 20,
+  "answers": [
+    "rdf(iri('https://example.org/members/ada'), iri('https://example.org/library#hasBorrowed'), literal('Dune', lang('en')))",
+    "rdf(iri('https://example.org/members/grace'), iri('https://example.org/library#hasBorrowed'), literal('Solaris', lang('pl')))",
+    "rdf(iri('https://example.org/members/ada'), iri('https://example.org/library#hasBorrowed'), literal('Good Omens', lang('en')))",
+    "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#overdue'), literal('Dune', lang('en')))",
+    "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#overdue'), literal('Good Omens', lang('en')))"
+  ],
+  "halted": false,
+  "failures": []
+}

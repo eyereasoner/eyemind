@@ -1,0 +1,256 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wyniki', 'dossier-Zoë', 'dossier-Zoë', 'dystans marszu', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wyniki', 'dossier-Zoë', 'dossier-Zoë', 'samodzielne przemieszczanie się', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wyniki', 'dossier-Zoë', 'dossier-Zoë', 'korzystanie z transportu', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wyniki', 'dossier-Milan', 'dossier-Milan', 'dystans marszu', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wyniki', 'dossier-Milan', 'dossier-Milan', 'samodzielne przemieszczanie się', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wyniki', 'dossier-Samira', 'dossier-Samira', 'dystans marszu', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wyniki', 'dossier-Samira', 'dossier-Samira', 'samodzielne przemieszczanie się', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wyniki', 'dossier-Samira', 'dossier-Samira', 'korzystanie z transportu', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'brakujące-wyniki', 'dossier-Milan', 'dossier-Milan', 'Europejska Karta Niepełnosprawności', 'korzystanie z transportu')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ocena', 'dossier-Zoë', 'dossier-Zoë', 'Europejska Karta Niepełnosprawności', 'nieuprawniona')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ocena', 'dossier-Zoë', 'dossier-Zoë', 'zastrzeżone miejsce parkingowe', 'uprawniona')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ocena', 'dossier-Milan', 'dossier-Milan', 'Europejska Karta Niepełnosprawności', 'niekompletna')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ocena', 'dossier-Milan', 'dossier-Milan', 'zastrzeżone miejsce parkingowe', 'uprawniona')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ocena', 'dossier-Samira', 'dossier-Samira', 'zastrzeżone miejsce parkingowe', 'nieuprawniona')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ocena', 'dossier-Samira', 'dossier-Samira', 'Europejska Karta Niepełnosprawności', 'uprawniona')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'wyniki', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'wyniki', 'dossier-Zoë', 'dossier-Zoë', 'dystans marszu', 3)",
+        "struct('le:answer', 'wyniki', 'dossier-Zoë', 'dossier-Zoë', 'samodzielne przemieszczanie się', 2)",
+        "struct('le:answer', 'wyniki', 'dossier-Zoë', 'dossier-Zoë', 'korzystanie z transportu', 1)",
+        "struct('le:answer', 'wyniki', 'dossier-Milan', 'dossier-Milan', 'dystans marszu', 4)",
+        "struct('le:answer', 'wyniki', 'dossier-Milan', 'dossier-Milan', 'samodzielne przemieszczanie się', 3)",
+        "struct('le:answer', 'wyniki', 'dossier-Samira', 'dossier-Samira', 'dystans marszu', 1)",
+        "struct('le:answer', 'wyniki', 'dossier-Samira', 'dossier-Samira', 'samodzielne przemieszczanie się', 2)",
+        "struct('le:answer', 'wyniki', 'dossier-Samira', 'dossier-Samira', 'korzystanie z transportu', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'ocena', E, F, G, H)",
+      "answers": [
+        "struct('le:answer', 'ocena', 'dossier-Zoë', 'dossier-Zoë', 'Europejska Karta Niepełnosprawności', 'nieuprawniona')",
+        "struct('le:answer', 'ocena', 'dossier-Zoë', 'dossier-Zoë', 'zastrzeżone miejsce parkingowe', 'uprawniona')",
+        "struct('le:answer', 'ocena', 'dossier-Zoë', 'dossier-Zoë', 'zastrzeżone miejsce parkingowe', 'uprawniona')",
+        "struct('le:answer', 'ocena', 'dossier-Milan', 'dossier-Milan', 'Europejska Karta Niepełnosprawności', 'niekompletna')",
+        "struct('le:answer', 'ocena', 'dossier-Milan', 'dossier-Milan', 'zastrzeżone miejsce parkingowe', 'uprawniona')",
+        "struct('le:answer', 'ocena', 'dossier-Milan', 'dossier-Milan', 'zastrzeżone miejsce parkingowe', 'uprawniona')",
+        "struct('le:answer', 'ocena', 'dossier-Samira', 'dossier-Samira', 'zastrzeżone miejsce parkingowe', 'nieuprawniona')",
+        "struct('le:answer', 'ocena', 'dossier-Samira', 'dossier-Samira', 'Europejska Karta Niepełnosprawności', 'uprawniona')",
+        "struct('le:answer', 'ocena', 'dossier-Samira', 'dossier-Samira', 'Europejska Karta Niepełnosprawności', 'uprawniona')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_dla_ocenę', 'dossier-Zoë', I, J, K)",
+      "answers": [
+        "struct('otrzymuje_dla_ocenę', 'dossier-Zoë', 'dossier-Zoë', 'Europejska Karta Niepełnosprawności', 'nieuprawniona')",
+        "struct('otrzymuje_dla_ocenę', 'dossier-Zoë', 'dossier-Zoë', 'zastrzeżone miejsce parkingowe', 'uprawniona')",
+        "struct('otrzymuje_dla_ocenę', 'dossier-Zoë', 'dossier-Zoë', 'zastrzeżone miejsce parkingowe', 'uprawniona')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_niekompletna_dla_w_zakresie('dossier-Zoë', L, M, N)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('wypada_poniżej_wymaganego_wyniku_dla', 'dossier-Zoë', O, P)",
+      "answers": [
+        "struct('wypada_poniżej_wymaganego_wyniku_dla', 'dossier-Zoë', 'dossier-Zoë', 'Europejska Karta Niepełnosprawności')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_niekompletna_dla_w_zakresie('dossier-Zoë', 'dossier-Zoë', 'Europejska Karta Niepełnosprawności', _16)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_kryteria_demonstracyjne('dossier-Zoë', R)",
+      "answers": [
+        "ma_kryteria_demonstracyjne('dossier-Zoë', 'zastrzeżone miejsce parkingowe')",
+        "ma_kryteria_demonstracyjne('dossier-Zoë', 'zastrzeżone miejsce parkingowe')",
+        "ma_kryteria_demonstracyjne('dossier-Zoë', 'Europejska Karta Niepełnosprawności')",
+        "ma_kryteria_demonstracyjne('dossier-Zoë', 'Europejska Karta Niepełnosprawności')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_niekompletna_dla_w_zakresie('dossier-Zoë', 'dossier-Zoë', 'zastrzeżone miejsce parkingowe', _18)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('wypada_poniżej_wymaganego_wyniku_dla', 'dossier-Zoë', 'dossier-Zoë', 'zastrzeżone miejsce parkingowe')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('wypada_poniżej_wymaganego_wyniku_dla', 'dossier-Zoë', 'dossier-Zoë', 'Europejska Karta Niepełnosprawności')",
+      "answers": [
+        "struct('wypada_poniżej_wymaganego_wyniku_dla', 'dossier-Zoë', 'dossier-Zoë', 'Europejska Karta Niepełnosprawności')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_dla_ocenę', 'dossier-Milan', I, J, K)",
+      "answers": [
+        "struct('otrzymuje_dla_ocenę', 'dossier-Milan', 'dossier-Milan', 'Europejska Karta Niepełnosprawności', 'niekompletna')",
+        "struct('otrzymuje_dla_ocenę', 'dossier-Milan', 'dossier-Milan', 'zastrzeżone miejsce parkingowe', 'uprawniona')",
+        "struct('otrzymuje_dla_ocenę', 'dossier-Milan', 'dossier-Milan', 'zastrzeżone miejsce parkingowe', 'uprawniona')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_niekompletna_dla_w_zakresie('dossier-Milan', T, U, V)",
+      "answers": [
+        "jest_niekompletna_dla_w_zakresie('dossier-Milan', 'dossier-Milan', 'Europejska Karta Niepełnosprawności', 'korzystanie z transportu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('wypada_poniżej_wymaganego_wyniku_dla', 'dossier-Milan', W, X)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_kryteria_demonstracyjne('dossier-Milan', Y)",
+      "answers": [
+        "ma_kryteria_demonstracyjne('dossier-Milan', 'zastrzeżone miejsce parkingowe')",
+        "ma_kryteria_demonstracyjne('dossier-Milan', 'zastrzeżone miejsce parkingowe')",
+        "ma_kryteria_demonstracyjne('dossier-Milan', 'Europejska Karta Niepełnosprawności')",
+        "ma_kryteria_demonstracyjne('dossier-Milan', 'Europejska Karta Niepełnosprawności')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_niekompletna_dla_w_zakresie('dossier-Milan', 'dossier-Milan', 'zastrzeżone miejsce parkingowe', _25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('wypada_poniżej_wymaganego_wyniku_dla', 'dossier-Milan', 'dossier-Milan', 'zastrzeżone miejsce parkingowe')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_niekompletna_dla_w_zakresie('dossier-Milan', 'dossier-Milan', 'Europejska Karta Niepełnosprawności', _25)",
+      "answers": [
+        "jest_niekompletna_dla_w_zakresie('dossier-Milan', 'dossier-Milan', 'Europejska Karta Niepełnosprawności', 'korzystanie z transportu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_dla_ocenę', 'dossier-Samira', I, J, K)",
+      "answers": [
+        "struct('otrzymuje_dla_ocenę', 'dossier-Samira', 'dossier-Samira', 'zastrzeżone miejsce parkingowe', 'nieuprawniona')",
+        "struct('otrzymuje_dla_ocenę', 'dossier-Samira', 'dossier-Samira', 'Europejska Karta Niepełnosprawności', 'uprawniona')",
+        "struct('otrzymuje_dla_ocenę', 'dossier-Samira', 'dossier-Samira', 'Europejska Karta Niepełnosprawności', 'uprawniona')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_niekompletna_dla_w_zakresie('dossier-Samira', A1, B1, C1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('wypada_poniżej_wymaganego_wyniku_dla', 'dossier-Samira', D1, E1)",
+      "answers": [
+        "struct('wypada_poniżej_wymaganego_wyniku_dla', 'dossier-Samira', 'dossier-Samira', 'zastrzeżone miejsce parkingowe')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_niekompletna_dla_w_zakresie('dossier-Samira', 'dossier-Samira', 'zastrzeżone miejsce parkingowe', _31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_kryteria_demonstracyjne('dossier-Samira', G1)",
+      "answers": [
+        "ma_kryteria_demonstracyjne('dossier-Samira', 'zastrzeżone miejsce parkingowe')",
+        "ma_kryteria_demonstracyjne('dossier-Samira', 'zastrzeżone miejsce parkingowe')",
+        "ma_kryteria_demonstracyjne('dossier-Samira', 'Europejska Karta Niepełnosprawności')",
+        "ma_kryteria_demonstracyjne('dossier-Samira', 'Europejska Karta Niepełnosprawności')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('wypada_poniżej_wymaganego_wyniku_dla', 'dossier-Samira', 'dossier-Samira', 'zastrzeżone miejsce parkingowe')",
+      "answers": [
+        "struct('wypada_poniżej_wymaganego_wyniku_dla', 'dossier-Samira', 'dossier-Samira', 'zastrzeżone miejsce parkingowe')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_niekompletna_dla_w_zakresie('dossier-Samira', 'dossier-Samira', 'Europejska Karta Niepełnosprawności', _33)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('wypada_poniżej_wymaganego_wyniku_dla', 'dossier-Samira', 'dossier-Samira', 'Europejska Karta Niepełnosprawności')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'brakujące-wyniki', I1, J1, K1, L1)",
+      "answers": [
+        "struct('le:answer', 'brakujące-wyniki', 'dossier-Milan', 'dossier-Milan', 'Europejska Karta Niepełnosprawności', 'korzystanie z transportu')"
+      ]
+    }
+  ]
+}

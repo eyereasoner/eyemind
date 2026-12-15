@@ -1,0 +1,204 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "consented('approved', 'alice')"
+    },
+    {
+      "@type": "Claim",
+      "term": "needs_review('incomplete', 'bob')"
+    },
+    {
+      "@type": "Step",
+      "fact": "consented('approved', 'alice')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Context",
+          "value": "'approved'"
+        },
+        {
+          "variable": "Graph",
+          "value": "graph([triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')])"
+        },
+        {
+          "variable": "Person",
+          "value": "'alice'"
+        }
+      ],
+      "uses": [
+        "context('approved', graph([triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')]))",
+        "includes(graph([triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')]), triple('alice', 'consent', 'yes'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_review('incomplete', 'bob')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Context",
+          "value": "'incomplete'"
+        },
+        {
+          "variable": "Graph",
+          "value": "graph([triple('bob', 'role', 'editor')])"
+        },
+        {
+          "variable": "Person",
+          "value": "'bob'"
+        }
+      ],
+      "uses": [
+        "context('incomplete', graph([triple('bob', 'role', 'editor')]))",
+        "includes(graph([triple('bob', 'role', 'editor')]), triple('bob', 'role', 'editor'))",
+        "not(includes(graph([triple('bob', 'role', 'editor')]), triple('bob', 'consent', 'yes')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "consented(A, B)",
+      "facts": [
+        "consented('approved', 'alice')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "needs_review(A, B)",
+      "facts": [
+        "needs_review('incomplete', 'bob')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consented(A, B)",
+      "answers": [
+        "consented('approved', 'alice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "includes(graph([triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')]), triple(C, 'consent', 'yes'))",
+      "answers": [
+        "includes(graph([triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')]), triple('alice', 'consent', 'yes'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(triple(D, 'consent', 'yes'), [triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')])",
+      "answers": [
+        "member(triple('alice', 'consent', 'yes'), [triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(triple(E, 'consent', 'yes'), [triple('alice', 'consent', 'yes')])",
+      "answers": [
+        "member(triple('alice', 'consent', 'yes'), [triple('alice', 'consent', 'yes')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(triple(F, 'consent', 'yes'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "includes(graph([triple('bob', 'role', 'editor')]), triple(C, 'consent', 'yes'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(triple(G, 'consent', 'yes'), [triple('bob', 'role', 'editor')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_review(H, I)",
+      "answers": [
+        "needs_review('incomplete', 'bob')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "includes(graph([triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')]), triple(J, 'role', 'editor'))",
+      "answers": [
+        "includes(graph([triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')]), triple('alice', 'role', 'editor'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(triple(K, 'role', 'editor'), [triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')])",
+      "answers": [
+        "member(triple('alice', 'role', 'editor'), [triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(triple(L, 'role', 'editor'), [triple('alice', 'consent', 'yes')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(triple(M, 'role', 'editor'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "includes(graph([triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')]), triple('alice', 'consent', 'yes'))",
+      "answers": [
+        "includes(graph([triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')]), triple('alice', 'consent', 'yes'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(triple('alice', 'consent', 'yes'), [triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')])",
+      "answers": [
+        "member(triple('alice', 'consent', 'yes'), [triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(triple('alice', 'consent', 'yes'), [triple('alice', 'consent', 'yes')])",
+      "answers": [
+        "member(triple('alice', 'consent', 'yes'), [triple('alice', 'consent', 'yes')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(triple('alice', 'consent', 'yes'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "includes(graph([triple('bob', 'role', 'editor')]), triple(J, 'role', 'editor'))",
+      "answers": [
+        "includes(graph([triple('bob', 'role', 'editor')]), triple('bob', 'role', 'editor'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(triple(N, 'role', 'editor'), [triple('bob', 'role', 'editor')])",
+      "answers": [
+        "member(triple('bob', 'role', 'editor'), [triple('bob', 'role', 'editor')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "includes(graph([triple('bob', 'role', 'editor')]), triple('bob', 'consent', 'yes'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(triple('bob', 'consent', 'yes'), [triple('bob', 'role', 'editor')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(triple('bob', 'consent', 'yes'), [])",
+      "answers": []
+    }
+  ]
+}

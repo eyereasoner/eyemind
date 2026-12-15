@@ -1,6 +1,6 @@
 # Il Maggiolino con alternative annidate
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-en-le)
 
@@ -30,5 +30,5 @@ Il verdetto **checked** conferma che ogni ramo, compreso blu, porta alla conclus
 
 ```sh
 node bin/eyemind.js examples/beetle12-it.le
-node bin/eyemind.js --check-proof examples/proof/beetle12-it-le.js examples/beetle12-it.le
+node bin/eyemind.js --check-proof examples/proof/beetle12-it-le.jsonld examples/beetle12-it.le
 ```

@@ -1,0 +1,922 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "best_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 28)"
+    },
+    {
+      "@type": "Step",
+      "fact": "best_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 28)",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Plan",
+          "value": "[dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)]"
+        },
+        {
+          "variable": "Cost",
+          "value": "28"
+        }
+      ],
+      "uses": [
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 28)",
+        "not(cheaper_dispatch(28))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 28)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Charge",
+          "value": "2"
+        },
+        {
+          "variable": "Plan",
+          "value": "[dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)]"
+        },
+        {
+          "variable": "Cost",
+          "value": "28"
+        }
+      ],
+      "uses": [
+        "initial_charge_kwh(2)",
+        "dispatch_from(1, 2, [dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 28)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "feasible_dispatch([dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 40)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Charge",
+          "value": "2"
+        },
+        {
+          "variable": "Plan",
+          "value": "[dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)]"
+        },
+        {
+          "variable": "Cost",
+          "value": "40"
+        }
+      ],
+      "uses": [
+        "initial_charge_kwh(2)",
+        "dispatch_from(1, 2, [dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 40)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "feasible_dispatch([dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 47)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Charge",
+          "value": "2"
+        },
+        {
+          "variable": "Plan",
+          "value": "[dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)]"
+        },
+        {
+          "variable": "Cost",
+          "value": "47"
+        }
+      ],
+      "uses": [
+        "initial_charge_kwh(2)",
+        "dispatch_from(1, 2, [dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 47)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 34)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Charge",
+          "value": "2"
+        },
+        {
+          "variable": "Plan",
+          "value": "[dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)]"
+        },
+        {
+          "variable": "Cost",
+          "value": "34"
+        }
+      ],
+      "uses": [
+        "initial_charge_kwh(2)",
+        "dispatch_from(1, 2, [dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 34)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 41)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Charge",
+          "value": "2"
+        },
+        {
+          "variable": "Plan",
+          "value": "[dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)]"
+        },
+        {
+          "variable": "Cost",
+          "value": "41"
+        }
+      ],
+      "uses": [
+        "initial_charge_kwh(2)",
+        "dispatch_from(1, 2, [dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 41)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 35)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Charge",
+          "value": "2"
+        },
+        {
+          "variable": "Plan",
+          "value": "[dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)]"
+        },
+        {
+          "variable": "Cost",
+          "value": "35"
+        }
+      ],
+      "uses": [
+        "initial_charge_kwh(2)",
+        "dispatch_from(1, 2, [dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 35)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 42)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Charge",
+          "value": "2"
+        },
+        {
+          "variable": "Plan",
+          "value": "[dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)]"
+        },
+        {
+          "variable": "Cost",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "initial_charge_kwh(2)",
+        "dispatch_from(1, 2, [dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 49)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Charge",
+          "value": "2"
+        },
+        {
+          "variable": "Plan",
+          "value": "[dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)]"
+        },
+        {
+          "variable": "Cost",
+          "value": "49"
+        }
+      ],
+      "uses": [
+        "initial_charge_kwh(2)",
+        "dispatch_from(1, 2, [dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 49)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 35)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Charge",
+          "value": "2"
+        },
+        {
+          "variable": "Plan",
+          "value": "[dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)]"
+        },
+        {
+          "variable": "Cost",
+          "value": "35"
+        }
+      ],
+      "uses": [
+        "initial_charge_kwh(2)",
+        "dispatch_from(1, 2, [dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 35)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 29)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Charge",
+          "value": "2"
+        },
+        {
+          "variable": "Plan",
+          "value": "[dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)]"
+        },
+        {
+          "variable": "Cost",
+          "value": "29"
+        }
+      ],
+      "uses": [
+        "initial_charge_kwh(2)",
+        "dispatch_from(1, 2, [dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 29)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 36)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Charge",
+          "value": "2"
+        },
+        {
+          "variable": "Plan",
+          "value": "[dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)]"
+        },
+        {
+          "variable": "Cost",
+          "value": "36"
+        }
+      ],
+      "uses": [
+        "initial_charge_kwh(2)",
+        "dispatch_from(1, 2, [dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 36)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 43)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Charge",
+          "value": "2"
+        },
+        {
+          "variable": "Plan",
+          "value": "[dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)]"
+        },
+        {
+          "variable": "Cost",
+          "value": "43"
+        }
+      ],
+      "uses": [
+        "initial_charge_kwh(2)",
+        "dispatch_from(1, 2, [dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 43)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "best_dispatch(A, B)",
+      "facts": [
+        "best_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 28)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "feasible_dispatch(A, B)",
+      "facts": [
+        "feasible_dispatch([dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 40)",
+        "feasible_dispatch([dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 47)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 34)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 41)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 35)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 42)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 49)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 28)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 35)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 29)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 36)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 43)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "best_dispatch(A, B)",
+      "answers": [
+        "best_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 28)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "feasible_dispatch(C, D)",
+      "answers": [
+        "feasible_dispatch([dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 40)",
+        "feasible_dispatch([dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 47)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 34)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 41)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 35)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 42)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 49)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 28)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 35)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 29)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 36)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 43)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cheaper_dispatch(40)",
+      "answers": [
+        "cheaper_dispatch(40)",
+        "cheaper_dispatch(40)",
+        "cheaper_dispatch(40)",
+        "cheaper_dispatch(40)",
+        "cheaper_dispatch(40)",
+        "cheaper_dispatch(40)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "feasible_dispatch(_4, F)",
+      "answers": [
+        "feasible_dispatch([dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 40)",
+        "feasible_dispatch([dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 47)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 34)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 41)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 35)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 42)",
+        "feasible_dispatch([dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 49)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 28)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 35)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 29)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 36)",
+        "feasible_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 43)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cheaper_dispatch(47)",
+      "answers": [
+        "cheaper_dispatch(47)",
+        "cheaper_dispatch(47)",
+        "cheaper_dispatch(47)",
+        "cheaper_dispatch(47)",
+        "cheaper_dispatch(47)",
+        "cheaper_dispatch(47)",
+        "cheaper_dispatch(47)",
+        "cheaper_dispatch(47)",
+        "cheaper_dispatch(47)",
+        "cheaper_dispatch(47)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cheaper_dispatch(34)",
+      "answers": [
+        "cheaper_dispatch(34)",
+        "cheaper_dispatch(34)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cheaper_dispatch(41)",
+      "answers": [
+        "cheaper_dispatch(41)",
+        "cheaper_dispatch(41)",
+        "cheaper_dispatch(41)",
+        "cheaper_dispatch(41)",
+        "cheaper_dispatch(41)",
+        "cheaper_dispatch(41)",
+        "cheaper_dispatch(41)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cheaper_dispatch(35)",
+      "answers": [
+        "cheaper_dispatch(35)",
+        "cheaper_dispatch(35)",
+        "cheaper_dispatch(35)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cheaper_dispatch(42)",
+      "answers": [
+        "cheaper_dispatch(42)",
+        "cheaper_dispatch(42)",
+        "cheaper_dispatch(42)",
+        "cheaper_dispatch(42)",
+        "cheaper_dispatch(42)",
+        "cheaper_dispatch(42)",
+        "cheaper_dispatch(42)",
+        "cheaper_dispatch(42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cheaper_dispatch(49)",
+      "answers": [
+        "cheaper_dispatch(49)",
+        "cheaper_dispatch(49)",
+        "cheaper_dispatch(49)",
+        "cheaper_dispatch(49)",
+        "cheaper_dispatch(49)",
+        "cheaper_dispatch(49)",
+        "cheaper_dispatch(49)",
+        "cheaper_dispatch(49)",
+        "cheaper_dispatch(49)",
+        "cheaper_dispatch(49)",
+        "cheaper_dispatch(49)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cheaper_dispatch(28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cheaper_dispatch(29)",
+      "answers": [
+        "cheaper_dispatch(29)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cheaper_dispatch(36)",
+      "answers": [
+        "cheaper_dispatch(36)",
+        "cheaper_dispatch(36)",
+        "cheaper_dispatch(36)",
+        "cheaper_dispatch(36)",
+        "cheaper_dispatch(36)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cheaper_dispatch(43)",
+      "answers": [
+        "cheaper_dispatch(43)",
+        "cheaper_dispatch(43)",
+        "cheaper_dispatch(43)",
+        "cheaper_dispatch(43)",
+        "cheaper_dispatch(43)",
+        "cheaper_dispatch(43)",
+        "cheaper_dispatch(43)",
+        "cheaper_dispatch(43)",
+        "cheaper_dispatch(43)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dispatch_from(1, 2, G, H)",
+      "answers": [
+        "dispatch_from(1, 2, [dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 40)",
+        "dispatch_from(1, 2, [dispatch(1, -1, 1, 1), dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 47)",
+        "dispatch_from(1, 2, [dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 34)",
+        "dispatch_from(1, 2, [dispatch(1, 0, 2, 2), dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 41)",
+        "dispatch_from(1, 2, [dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 35)",
+        "dispatch_from(1, 2, [dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 42)",
+        "dispatch_from(1, 2, [dispatch(1, 0, 2, 2), dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 49)",
+        "dispatch_from(1, 2, [dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 28)",
+        "dispatch_from(1, 2, [dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 35)",
+        "dispatch_from(1, 2, [dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 29)",
+        "dispatch_from(1, 2, [dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 36)",
+        "dispatch_from(1, 2, [dispatch(1, 1, 3, 3), dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 43)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(I, [-2, -1, 0, 1, 2])",
+      "answers": [
+        "member(-2, [-2, -1, 0, 1, 2])",
+        "member(-1, [-2, -1, 0, 1, 2])",
+        "member(0, [-2, -1, 0, 1, 2])",
+        "member(1, [-2, -1, 0, 1, 2])",
+        "member(2, [-2, -1, 0, 1, 2])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(J, [-1, 0, 1, 2])",
+      "answers": [
+        "member(-1, [-1, 0, 1, 2])",
+        "member(0, [-1, 0, 1, 2])",
+        "member(1, [-1, 0, 1, 2])",
+        "member(2, [-1, 0, 1, 2])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(K, [0, 1, 2])",
+      "answers": [
+        "member(0, [0, 1, 2])",
+        "member(1, [0, 1, 2])",
+        "member(2, [0, 1, 2])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(L, [1, 2])",
+      "answers": [
+        "member(1, [1, 2])",
+        "member(2, [1, 2])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(M, [2])",
+      "answers": [
+        "member(2, [2])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(N, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(1, 2, -2, O, P, Q)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(1, 2, -1, O, P, Q)",
+      "answers": [
+        "transition(1, 2, -1, 1, 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dispatch_from(2, 1, R, S)",
+      "answers": [
+        "dispatch_from(2, 1, [dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 38)",
+        "dispatch_from(2, 1, [dispatch(2, 0, 3, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 45)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 1, -2, T, U, V)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 1, -1, T, U, V)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 1, 0, T, U, V)",
+      "answers": [
+        "transition(2, 1, 0, 1, 3, 24)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dispatch_from(3, 1, W, X)",
+      "answers": [
+        "dispatch_from(3, 1, [dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 14)",
+        "dispatch_from(3, 1, [dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 1, -2, Y, Z, A1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 1, -1, Y, Z, A1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 1, 0, Y, Z, A1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 1, 1, Y, Z, A1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 1, 2, Y, Z, A1)",
+      "answers": [
+        "transition(3, 1, 2, 3, 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dispatch_from(4, 3, B1, C1)",
+      "answers": [
+        "dispatch_from(4, 3, [dispatch(4, -1, 2, 2)], 14)",
+        "dispatch_from(4, 3, [dispatch(4, 0, 3, 3)], 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(4, 3, -2, D1, E1, F1)",
+      "answers": [
+        "transition(4, 3, -2, 1, 1, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dispatch_from(5, 1, G1, H1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(4, 3, -1, D1, E1, F1)",
+      "answers": [
+        "transition(4, 3, -1, 2, 2, 14)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dispatch_from(5, 2, G1, H1)",
+      "answers": [
+        "dispatch_from(5, 2, [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(4, 3, 0, D1, E1, F1)",
+      "answers": [
+        "transition(4, 3, 0, 3, 3, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dispatch_from(5, 3, G1, H1)",
+      "answers": [
+        "dispatch_from(5, 3, [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(4, 3, 1, D1, E1, F1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(4, 3, 2, D1, E1, F1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 1, 1, T, U, V)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 1, 2, T, U, V)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(1, 2, 0, O, P, Q)",
+      "answers": [
+        "transition(1, 2, 0, 2, 2, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dispatch_from(2, 2, R, S)",
+      "answers": [
+        "dispatch_from(2, 2, [dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 30)",
+        "dispatch_from(2, 2, [dispatch(2, -1, 2, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 37)",
+        "dispatch_from(2, 2, [dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 31)",
+        "dispatch_from(2, 2, [dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 38)",
+        "dispatch_from(2, 2, [dispatch(2, 0, 3, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 45)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 2, -2, I1, J1, K1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 2, -1, I1, J1, K1)",
+      "answers": [
+        "transition(2, 2, -1, 1, 2, 16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 2, 0, I1, J1, K1)",
+      "answers": [
+        "transition(2, 2, 0, 2, 3, 24)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dispatch_from(3, 2, L1, M1)",
+      "answers": [
+        "dispatch_from(3, 2, [dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 7)",
+        "dispatch_from(3, 2, [dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 14)",
+        "dispatch_from(3, 2, [dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 2, -2, N1, O1, P1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 2, -1, N1, O1, P1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 2, 0, N1, O1, P1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 2, 1, N1, O1, P1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 2, 2, N1, O1, P1)",
+      "answers": [
+        "transition(3, 2, 2, 4, 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dispatch_from(4, 4, Q1, R1)",
+      "answers": [
+        "dispatch_from(4, 4, [dispatch(4, -2, 1, 2)], 7)",
+        "dispatch_from(4, 4, [dispatch(4, -1, 2, 3)], 14)",
+        "dispatch_from(4, 4, [dispatch(4, 0, 3, 4)], 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(4, 4, -2, S1, T1, U1)",
+      "answers": [
+        "transition(4, 4, -2, 2, 1, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(4, 4, -1, S1, T1, U1)",
+      "answers": [
+        "transition(4, 4, -1, 3, 2, 14)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(4, 4, 0, S1, T1, U1)",
+      "answers": [
+        "transition(4, 4, 0, 4, 3, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dispatch_from(5, 4, V1, W1)",
+      "answers": [
+        "dispatch_from(5, 4, [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(4, 4, 1, S1, T1, U1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(4, 4, 2, S1, T1, U1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 2, 1, I1, J1, K1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 2, 2, I1, J1, K1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(1, 2, 1, O, P, Q)",
+      "answers": [
+        "transition(1, 2, 1, 3, 3, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dispatch_from(2, 3, R, S)",
+      "answers": [
+        "dispatch_from(2, 3, [dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 22)",
+        "dispatch_from(2, 3, [dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, 0, 3, 3)], 29)",
+        "dispatch_from(2, 3, [dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -2, 1, 2)], 23)",
+        "dispatch_from(2, 3, [dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, -1, 2, 3)], 30)",
+        "dispatch_from(2, 3, [dispatch(2, -1, 2, 2), dispatch(3, 2, 0, 4), dispatch(4, 0, 3, 4)], 37)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 3, -2, X1, Y1, Z1)",
+      "answers": [
+        "transition(2, 3, -2, 1, 1, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 3, -1, X1, Y1, Z1)",
+      "answers": [
+        "transition(2, 3, -1, 2, 2, 16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 3, 0, X1, Y1, Z1)",
+      "answers": [
+        "transition(2, 3, 0, 3, 3, 24)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dispatch_from(3, 3, A2, B2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 3, -2, C2, D2, E2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 3, -1, C2, D2, E2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 3, 0, C2, D2, E2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 3, 1, C2, D2, E2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(3, 3, 2, C2, D2, E2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 3, 1, X1, Y1, Z1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(2, 3, 2, X1, Y1, Z1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transition(1, 2, 2, O, P, Q)",
+      "answers": []
+    }
+  ]
+}

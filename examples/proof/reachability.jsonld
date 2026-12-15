@@ -1,0 +1,346 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "reachable('a', 'b')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reachable('b', 'c')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reachable('c', 'a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reachable('c', 'd')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reachable('a', 'c')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reachable('b', 'a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reachable('b', 'd')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reachable('c', 'b')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reachable('a', 'a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reachable('a', 'd')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reachable('b', 'b')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reachable('c', 'c')"
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable('a', 'b')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'a'"
+        },
+        {
+          "variable": "Y",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "edge('a', 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable('b', 'c')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'b'"
+        },
+        {
+          "variable": "Y",
+          "value": "'c'"
+        }
+      ],
+      "uses": [
+        "edge('b', 'c')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable('c', 'a')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'c'"
+        },
+        {
+          "variable": "Y",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "edge('c', 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable('c', 'd')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'c'"
+        },
+        {
+          "variable": "Y",
+          "value": "'d'"
+        }
+      ],
+      "uses": [
+        "edge('c', 'd')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable('a', 'c')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'a'"
+        },
+        {
+          "variable": "Y",
+          "value": "'b'"
+        },
+        {
+          "variable": "Z",
+          "value": "'c'"
+        }
+      ],
+      "uses": [
+        "reachable('a', 'b')",
+        "edge('b', 'c')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable('b', 'a')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'b'"
+        },
+        {
+          "variable": "Y",
+          "value": "'c'"
+        },
+        {
+          "variable": "Z",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "reachable('b', 'c')",
+        "edge('c', 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable('b', 'd')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'b'"
+        },
+        {
+          "variable": "Y",
+          "value": "'c'"
+        },
+        {
+          "variable": "Z",
+          "value": "'d'"
+        }
+      ],
+      "uses": [
+        "reachable('b', 'c')",
+        "edge('c', 'd')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable('c', 'b')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'c'"
+        },
+        {
+          "variable": "Y",
+          "value": "'a'"
+        },
+        {
+          "variable": "Z",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "reachable('c', 'a')",
+        "edge('a', 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable('a', 'a')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'a'"
+        },
+        {
+          "variable": "Y",
+          "value": "'c'"
+        },
+        {
+          "variable": "Z",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "reachable('a', 'c')",
+        "edge('c', 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable('a', 'd')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'a'"
+        },
+        {
+          "variable": "Y",
+          "value": "'c'"
+        },
+        {
+          "variable": "Z",
+          "value": "'d'"
+        }
+      ],
+      "uses": [
+        "reachable('a', 'c')",
+        "edge('c', 'd')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable('b', 'b')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'b'"
+        },
+        {
+          "variable": "Y",
+          "value": "'a'"
+        },
+        {
+          "variable": "Z",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "reachable('b', 'a')",
+        "edge('a', 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable('c', 'c')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'c'"
+        },
+        {
+          "variable": "Y",
+          "value": "'b'"
+        },
+        {
+          "variable": "Z",
+          "value": "'c'"
+        }
+      ],
+      "uses": [
+        "reachable('c', 'b')",
+        "edge('b', 'c')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "reachable(A, B)",
+      "facts": [
+        "reachable('a', 'b')",
+        "reachable('b', 'c')",
+        "reachable('c', 'a')",
+        "reachable('c', 'd')",
+        "reachable('a', 'c')",
+        "reachable('b', 'a')",
+        "reachable('b', 'd')",
+        "reachable('c', 'b')",
+        "reachable('a', 'a')",
+        "reachable('a', 'd')",
+        "reachable('b', 'b')",
+        "reachable('c', 'c')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(A, B)",
+      "answers": [
+        "reachable('a', 'b')",
+        "reachable('b', 'c')",
+        "reachable('c', 'a')",
+        "reachable('c', 'd')",
+        "reachable('a', 'c')",
+        "reachable('b', 'a')",
+        "reachable('b', 'd')",
+        "reachable('c', 'b')",
+        "reachable('a', 'a')",
+        "reachable('a', 'd')",
+        "reachable('b', 'b')",
+        "reachable('c', 'c')"
+      ]
+    }
+  ]
+}

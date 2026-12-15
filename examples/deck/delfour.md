@@ -1,6 +1,6 @@
 # Delfour
 
-[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/delfour.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/delfour.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/delfour.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/delfour.js) · [Try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=delfour)
+[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/delfour.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/delfour.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/delfour.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/delfour.jsonld) · [Try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=delfour)
 
 ## The question
 
@@ -63,7 +63,7 @@ The proof establishes authorization, the alternative and the ten checks over the
 
 ```sh
 eyemind examples/delfour.jsonld
-eyemind --check-proof examples/proof/delfour.js examples/delfour.jsonld
+eyemind --check-proof examples/proof/delfour.jsonld examples/delfour.jsonld
 ```
 
 The [Delfour phone](delfour-phone) deck shows how to reproduce the shared answer.

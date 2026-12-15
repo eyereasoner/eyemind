@@ -2,7 +2,7 @@
 
 *Une case vide et une absence confirmée ont chacune leur propre sens.*
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-nl-le)
 
@@ -69,7 +69,7 @@ même lorsque le loyer reste ouvert.
 
 ```sh
 node bin/eyemind.js examples/unknown-facts-fr.le
-node bin/eyemind.js --check-proof examples/proof/unknown-facts-fr-le.js examples/unknown-facts-fr.le
+node bin/eyemind.js --check-proof examples/proof/unknown-facts-fr-le.jsonld examples/unknown-facts-fr.le
 ```
 
 Donnez un montant de loyer au dossier ouvert. Il en découle alors,

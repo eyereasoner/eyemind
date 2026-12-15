@@ -1,0 +1,324 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Folgen', 'Läufe', 'voller Zyklus', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Folgen', 'Läufe', 'wechselnder Takt', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Änderungen', 'Läufe', 'voller Zyklus')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Folgen', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'Folgen', 'Läufe', 'voller Zyklus', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])",
+        "struct('le:answer', 'Folgen', 'Läufe', 'wechselnder Takt', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ergibt_die_Folge('Läufe', D, E)",
+      "answers": [
+        "ergibt_die_Folge('Läufe', 'voller Zyklus', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])",
+        "ergibt_die_Folge('Läufe', 'wechselnder Takt', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], F)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [0, 0, 0], 1, G)",
+      "answers": [
+        "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [0, 0, 0], 1, [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 1], [1, 1, 1, 1, 1, 1, 1, 1], H)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 1], [1, 1, 1, 1, 1, 1, 1, 1], [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [0, 0, 1], 1, I)",
+      "answers": [
+        "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [0, 0, 1], 1, [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 1, 1], [1, 1, 1, 1, 1, 1, 1], J)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 1, 1], [1, 1, 1, 1, 1, 1, 1], [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [0, 1, 1], 1, K)",
+      "answers": [
+        "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [0, 1, 1], 1, [0, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 1, 0], [1, 1, 1, 1, 1, 1], L)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 1, 0], [1, 1, 1, 1, 1, 1], [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [0, 1, 0], 1, M)",
+      "answers": [
+        "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [0, 1, 0], 1, [1, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [1, 1, 0], [1, 1, 1, 1, 1], N)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [1, 1, 0], [1, 1, 1, 1, 1], [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [1, 1, 0], 1, O)",
+      "answers": [
+        "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [1, 1, 0], 1, [1, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [1, 1, 1], [1, 1, 1, 1], P)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [1, 1, 1], [1, 1, 1, 1], [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [1, 1, 1], 1, Q)",
+      "answers": [
+        "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [1, 1, 1], 1, [1, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [1, 0, 1], [1, 1, 1], R)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [1, 0, 1], [1, 1, 1], [[1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [1, 0, 1], 1, S)",
+      "answers": [
+        "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [1, 0, 1], 1, [1, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [1, 0, 0], [1, 1], T)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [1, 0, 0], [1, 1], [[0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [1, 0, 0], 1, U)",
+      "answers": [
+        "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [1, 0, 0], 1, [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 0], [1], V)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 0], [1], [[0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 1], [], W)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 1], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 0], [1, 0, 1, 0, 1], F)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 0], [1, 0, 1, 0, 1], [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 1], [0, 1, 0, 1], X)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 1], [0, 1, 0, 1], [[0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [0, 0, 1], 0, Y)",
+      "answers": [
+        "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [0, 0, 1], 0, [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 1], [1, 0, 1], Z)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 0, 1], [1, 0, 1], [[0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 1, 1], [0, 1], A1)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 1, 1], [0, 1], [[0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [0, 1, 1], 0, B1)",
+      "answers": [
+        "struct('der_nächste_Zustand_von_mit_Signal_ist', 'Läufe', [0, 1, 1], 0, [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 1, 1], [1], C1)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 1, 1], [1], [[0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 1, 0], [], D1)",
+      "answers": [
+        "die_Zustandsfolge_von_mit_Signalen_ist('Läufe', [0, 1, 0], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Änderungen', E1, F1)",
+      "answers": [
+        "struct('le:answer', 'Änderungen', 'Läufe', 'voller Zyklus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ändert_pro_Schritt_ein_Bit', 'Läufe', G1)",
+      "answers": [
+        "struct('ändert_pro_Schritt_ein_Bit', 'Läufe', 'voller Zyklus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ergibt_die_Folge('Läufe', 'voller Zyklus', H1)",
+      "answers": [
+        "ergibt_die_Folge('Läufe', 'voller Zyklus', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 0])",
+      "answers": [
+        "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 1])",
+      "answers": [
+        "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 1])",
+      "answers": [
+        "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 0])",
+      "answers": [
+        "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 0])",
+      "answers": [
+        "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 1])",
+      "answers": [
+        "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 0, 1])",
+      "answers": [
+        "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[0, 0, 0], [0, 0, 1]], [1, 0, 0])",
+      "answers": [
+        "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[0, 0, 0], [0, 0, 1]], [1, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[0, 0, 1]], [0, 0, 0])",
+      "answers": [
+        "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[0, 0, 1]], [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [], [0, 0, 1])",
+      "answers": [
+        "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [], [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ergibt_die_Folge('Läufe', 'wechselnder Takt', H1)",
+      "answers": [
+        "ergibt_die_Folge('Läufe', 'wechselnder Takt', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]], [0, 0, 0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ändert_pro_Schritt_ein_Bit_ab', 'Läufe', [[0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]], [0, 0, 1])",
+      "answers": []
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'snelste', 'stad', ['atrium', 'bibliotheek', 'haven'], 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'snelste', 'stad', ['atrium', 'tuin', 'haven'], 10)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'snelste', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'snelste', 'stad', ['atrium', 'bibliotheek', 'haven'], 10)",
+        "struct('le:answer', 'snelste', 'stad', ['atrium', 'tuin', 'haven'], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_een_snelste_route_van_naar_in_minuten('stad', D, 'atrium', 'haven', E)",
+      "answers": [
+        "is_een_snelste_route_van_naar_in_minuten('stad', ['atrium', 'bibliotheek', 'haven'], 'atrium', 'haven', 10)",
+        "is_een_snelste_route_van_naar_in_minuten('stad', ['atrium', 'tuin', 'haven'], 'atrium', 'haven', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', F, 'atrium', 'haven', G, 4)",
+      "answers": [
+        "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', ['atrium', 'haven'], 'atrium', 'haven', 15, 4)",
+        "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', ['atrium', 'bibliotheek', 'haven'], 'atrium', 'haven', 10, 4)",
+        "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', ['atrium', 'tuin', 'haven'], 'atrium', 'haven', 10, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', H, 'bibliotheek', 'haven', I, 3)",
+      "answers": [
+        "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', ['bibliotheek', 'haven'], 'bibliotheek', 'haven', 6, 3)",
+        "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', ['bibliotheek', 'atrium', 'haven'], 'bibliotheek', 'haven', 17, 3)",
+        "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', ['bibliotheek', 'atrium', 'tuin', 'haven'], 'bibliotheek', 'haven', 12, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', J, 'haven', 'haven', K, 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', J, 'atrium', 'haven', K, 2)",
+      "answers": [
+        "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', ['atrium', 'haven'], 'atrium', 'haven', 15, 2)",
+        "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', ['atrium', 'bibliotheek', 'haven'], 'atrium', 'haven', 10, 2)",
+        "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', ['atrium', 'tuin', 'haven'], 'atrium', 'haven', 10, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', L, 'bibliotheek', 'haven', M, 1)",
+      "answers": [
+        "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', ['bibliotheek', 'haven'], 'bibliotheek', 'haven', 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['bibliotheek', 'haven'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['haven'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', L, 'tuin', 'haven', M, 1)",
+      "answers": [
+        "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', ['tuin', 'haven'], 'tuin', 'haven', 7, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['tuin', 'haven'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', L, 'haven', 'haven', M, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliotheek', ['atrium', 'haven'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliotheek', ['haven'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliotheek', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliotheek', ['atrium', 'bibliotheek', 'haven'])",
+      "answers": [
+        "struct('le:member', 'bibliotheek', ['atrium', 'bibliotheek', 'haven'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliotheek', ['bibliotheek', 'haven'])",
+      "answers": [
+        "struct('le:member', 'bibliotheek', ['bibliotheek', 'haven'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliotheek', ['atrium', 'tuin', 'haven'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliotheek', ['tuin', 'haven'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['bibliotheek', 'atrium', 'haven'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['bibliotheek', 'atrium', 'haven'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['atrium', 'haven'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['atrium', 'haven'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['bibliotheek', 'atrium', 'tuin', 'haven'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['bibliotheek', 'atrium', 'tuin', 'haven'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['atrium', 'tuin', 'haven'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['atrium', 'tuin', 'haven'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', H, 'tuin', 'haven', I, 3)",
+      "answers": [
+        "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', ['tuin', 'haven'], 'tuin', 'haven', 7, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leidt_van_naar_in_minuten_langs_hoogstens_wegen('stad', H, 'haven', 'haven', I, 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 10, 15], N)",
+      "answers": [
+        "struct('le:min', [10, 10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 15], O)",
+      "answers": [
+        "struct('le:min', [10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [15], P)",
+      "answers": [
+        "struct('le:min', [15], 15)"
+      ]
+    }
+  ]
+}

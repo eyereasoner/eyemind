@@ -1,0 +1,324 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'sporen', 'tellerdoorlopen', 'volledige cyclus', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'sporen', 'tellerdoorlopen', 'haperende klok', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'één bit', 'tellerdoorlopen', 'volledige cyclus')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'sporen', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'sporen', 'tellerdoorlopen', 'volledige cyclus', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])",
+        "struct('le:answer', 'sporen', 'tellerdoorlopen', 'haperende klok', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "levert('tellerdoorlopen', D, E)",
+      "answers": [
+        "levert('tellerdoorlopen', 'volledige cyclus', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])",
+        "levert('tellerdoorlopen', 'haperende klok', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], F)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_toestand_na_bij_klok_is('tellerdoorlopen', [0, 0, 0], 1, G)",
+      "answers": [
+        "de_toestand_na_bij_klok_is('tellerdoorlopen', [0, 0, 0], 1, [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 1], [1, 1, 1, 1, 1, 1, 1, 1], H)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 1], [1, 1, 1, 1, 1, 1, 1, 1], [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_toestand_na_bij_klok_is('tellerdoorlopen', [0, 0, 1], 1, I)",
+      "answers": [
+        "de_toestand_na_bij_klok_is('tellerdoorlopen', [0, 0, 1], 1, [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 1, 1], [1, 1, 1, 1, 1, 1, 1], J)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 1, 1], [1, 1, 1, 1, 1, 1, 1], [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_toestand_na_bij_klok_is('tellerdoorlopen', [0, 1, 1], 1, K)",
+      "answers": [
+        "de_toestand_na_bij_klok_is('tellerdoorlopen', [0, 1, 1], 1, [0, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 1, 0], [1, 1, 1, 1, 1, 1], L)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 1, 0], [1, 1, 1, 1, 1, 1], [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_toestand_na_bij_klok_is('tellerdoorlopen', [0, 1, 0], 1, M)",
+      "answers": [
+        "de_toestand_na_bij_klok_is('tellerdoorlopen', [0, 1, 0], 1, [1, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [1, 1, 0], [1, 1, 1, 1, 1], N)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [1, 1, 0], [1, 1, 1, 1, 1], [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_toestand_na_bij_klok_is('tellerdoorlopen', [1, 1, 0], 1, O)",
+      "answers": [
+        "de_toestand_na_bij_klok_is('tellerdoorlopen', [1, 1, 0], 1, [1, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [1, 1, 1], [1, 1, 1, 1], P)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [1, 1, 1], [1, 1, 1, 1], [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_toestand_na_bij_klok_is('tellerdoorlopen', [1, 1, 1], 1, Q)",
+      "answers": [
+        "de_toestand_na_bij_klok_is('tellerdoorlopen', [1, 1, 1], 1, [1, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [1, 0, 1], [1, 1, 1], R)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [1, 0, 1], [1, 1, 1], [[1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_toestand_na_bij_klok_is('tellerdoorlopen', [1, 0, 1], 1, S)",
+      "answers": [
+        "de_toestand_na_bij_klok_is('tellerdoorlopen', [1, 0, 1], 1, [1, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [1, 0, 0], [1, 1], T)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [1, 0, 0], [1, 1], [[0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_toestand_na_bij_klok_is('tellerdoorlopen', [1, 0, 0], 1, U)",
+      "answers": [
+        "de_toestand_na_bij_klok_is('tellerdoorlopen', [1, 0, 0], 1, [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 0], [1], V)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 0], [1], [[0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 1], [], W)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 1], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 0], [1, 0, 1, 0, 1], F)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 0], [1, 0, 1, 0, 1], [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 1], [0, 1, 0, 1], X)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 1], [0, 1, 0, 1], [[0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_toestand_na_bij_klok_is('tellerdoorlopen', [0, 0, 1], 0, Y)",
+      "answers": [
+        "de_toestand_na_bij_klok_is('tellerdoorlopen', [0, 0, 1], 0, [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 1], [1, 0, 1], Z)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 0, 1], [1, 0, 1], [[0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 1, 1], [0, 1], A1)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 1, 1], [0, 1], [[0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_toestand_na_bij_klok_is('tellerdoorlopen', [0, 1, 1], 0, B1)",
+      "answers": [
+        "de_toestand_na_bij_klok_is('tellerdoorlopen', [0, 1, 1], 0, [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 1, 1], [1], C1)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 1, 1], [1], [[0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 1, 0], [], D1)",
+      "answers": [
+        "het_spoor_vanaf_bij_klokken_is('tellerdoorlopen', [0, 1, 0], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'één bit', E1, F1)",
+      "answers": [
+        "struct('le:answer', 'één bit', 'tellerdoorlopen', 'volledige cyclus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verandert_één_bit_per_stap', 'tellerdoorlopen', G1)",
+      "answers": [
+        "struct('verandert_één_bit_per_stap', 'tellerdoorlopen', 'volledige cyclus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "levert('tellerdoorlopen', 'volledige cyclus', H1)",
+      "answers": [
+        "levert('tellerdoorlopen', 'volledige cyclus', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 0])",
+      "answers": [
+        "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 1])",
+      "answers": [
+        "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 1])",
+      "answers": [
+        "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 0])",
+      "answers": [
+        "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 0])",
+      "answers": [
+        "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 1])",
+      "answers": [
+        "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 0, 1])",
+      "answers": [
+        "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[0, 0, 0], [0, 0, 1]], [1, 0, 0])",
+      "answers": [
+        "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[0, 0, 0], [0, 0, 1]], [1, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[0, 0, 1]], [0, 0, 0])",
+      "answers": [
+        "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[0, 0, 1]], [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [], [0, 0, 1])",
+      "answers": [
+        "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [], [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "levert('tellerdoorlopen', 'haperende klok', H1)",
+      "answers": [
+        "levert('tellerdoorlopen', 'haperende klok', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]], [0, 0, 0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verandert_bij_elke_stap_één_bit_vanaf', 'tellerdoorlopen', [[0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]], [0, 0, 1])",
+      "answers": []
+    }
+  ]
+}

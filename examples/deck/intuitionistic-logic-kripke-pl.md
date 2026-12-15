@@ -2,7 +2,7 @@
 
 *Boolean rules over every later world decide which formulas a constructive model forces.*
 
-[intuitionistic-logic-kripke-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/intuitionistic-logic-kripke-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/intuitionistic-logic-kripke-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/intuitionistic-logic-kripke-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/intuitionistic-logic-kripke-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=intuitionistic-logic-kripke-pl)
+[intuitionistic-logic-kripke-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/intuitionistic-logic-kripke-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/intuitionistic-logic-kripke-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/intuitionistic-logic-kripke-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/intuitionistic-logic-kripke-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=intuitionistic-logic-kripke-pl)
 
 ## The question
 
@@ -64,5 +64,5 @@ world knows, and each implication rests on the complete list of later worlds.
 ```sh
 node bin/eyemind.js examples/intuitionistic-logic-kripke-pl.pl
 node bin/eyemind.js --proof examples/intuitionistic-logic-kripke-pl.pl
-node bin/eyemind.js --check-proof examples/proof/intuitionistic-logic-kripke-pl.js examples/intuitionistic-logic-kripke-pl.pl
+node bin/eyemind.js --check-proof examples/proof/intuitionistic-logic-kripke-pl.jsonld examples/intuitionistic-logic-kripke-pl.pl
 ```

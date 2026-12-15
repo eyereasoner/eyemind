@@ -1,6 +1,6 @@
 # Widerruf eines Onlinekaufs
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le)
 
@@ -44,7 +44,7 @@ Das Urteil **checked** bestätigt jede Frist, jeden Ausschluss und jede Erstattu
 
 ```sh
 node bin/eyemind.js examples/consumer-withdrawal-de.le
-node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-de-le.js examples/consumer-withdrawal-de.le
+node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-de-le.jsonld examples/consumer-withdrawal-de.le
 ```
 
 Fügen Sie hinzu, dass `Kaffeemaschinenbestellung` am `2026-04-25` zurückgeschickt wurde: der Shop darf die Erstattung dann nicht mehr zurückhalten.

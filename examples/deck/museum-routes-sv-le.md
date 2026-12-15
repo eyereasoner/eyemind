@@ -1,6 +1,6 @@
 # Vägar genom museet
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-en-le)
 
@@ -36,5 +36,5 @@ Utlåtandet **checked** bekräftar tillgång när alla tre salar har öppen dör
 
 ```sh
 node bin/eyemind.js examples/museum-routes-sv.le
-node bin/eyemind.js --check-proof examples/proof/museum-routes-sv-le.js examples/museum-routes-sv.le
+node bin/eyemind.js --check-proof examples/proof/museum-routes-sv-le.jsonld examples/museum-routes-sv.le
 ```

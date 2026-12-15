@@ -1,0 +1,390 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'percorsi', 'porte aperte', 'ingresso', 'cortile', 'galleria')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'percorsi', 'porte aperte', 'cortile', 'sala est', 'sala ovest')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'percorsi', 'porte aperte', 'galleria', 'sala ovest', 'atrio')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'percorsi', 'atrio chiuso', 'ingresso', 'cortile', 'galleria')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'percorsi', 'atrio chiuso', 'cortile', 'sala est', 'sala ovest')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'percorsi', 'atrio chiuso', 'galleria', 'sala ovest', 'atrio')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'accesso', 'porte aperte')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('dà_accesso_alla_mostra', 'porte aperte', 'sala est')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'porte aperte'"
+        },
+        {
+          "variable": "X",
+          "value": "'sala est'"
+        }
+      ],
+      "uses": [
+        "ha_una_porta_aperta_verso_la_mostra('porte aperte', 'sala est')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'sala est')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'atrio chiuso'"
+        },
+        {
+          "variable": "X",
+          "value": "'sala est'"
+        }
+      ],
+      "uses": [
+        "ha_una_porta_aperta_verso_la_mostra('atrio chiuso', 'sala est')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('dà_accesso_alla_mostra', 'porte aperte', 'sala ovest')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'porte aperte'"
+        },
+        {
+          "variable": "X",
+          "value": "'sala ovest'"
+        }
+      ],
+      "uses": [
+        "ha_una_porta_aperta_verso_la_mostra('porte aperte', 'sala ovest')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'sala ovest')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'atrio chiuso'"
+        },
+        {
+          "variable": "X",
+          "value": "'sala ovest'"
+        }
+      ],
+      "uses": [
+        "ha_una_porta_aperta_verso_la_mostra('atrio chiuso', 'sala ovest')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('dà_accesso_alla_mostra', 'porte aperte', 'atrio')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'porte aperte'"
+        },
+        {
+          "variable": "X",
+          "value": "'atrio'"
+        }
+      ],
+      "uses": [
+        "ha_una_porta_aperta_verso_la_mostra('porte aperte', 'atrio')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('dà_accesso_alla_mostra', 'porte aperte', 'cortile')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'porte aperte'"
+        },
+        {
+          "variable": "X",
+          "value": "'cortile'"
+        },
+        {
+          "variable": "Y",
+          "value": "'sala est'"
+        },
+        {
+          "variable": "Z",
+          "value": "'sala ovest'"
+        }
+      ],
+      "uses": [
+        "conduce_a_oppure_a('porte aperte', 'cortile', 'sala est', 'sala ovest')",
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'sala est')",
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'sala ovest')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'cortile')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'atrio chiuso'"
+        },
+        {
+          "variable": "X",
+          "value": "'cortile'"
+        },
+        {
+          "variable": "Y",
+          "value": "'sala est'"
+        },
+        {
+          "variable": "Z",
+          "value": "'sala ovest'"
+        }
+      ],
+      "uses": [
+        "conduce_a_oppure_a('atrio chiuso', 'cortile', 'sala est', 'sala ovest')",
+        "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'sala est')",
+        "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'sala ovest')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('dà_accesso_alla_mostra', 'porte aperte', 'galleria')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'porte aperte'"
+        },
+        {
+          "variable": "X",
+          "value": "'galleria'"
+        },
+        {
+          "variable": "Y",
+          "value": "'sala ovest'"
+        },
+        {
+          "variable": "Z",
+          "value": "'atrio'"
+        }
+      ],
+      "uses": [
+        "conduce_a_oppure_a('porte aperte', 'galleria', 'sala ovest', 'atrio')",
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'sala ovest')",
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'atrio')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('dà_accesso_alla_mostra', 'porte aperte', 'ingresso')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'porte aperte'"
+        },
+        {
+          "variable": "X",
+          "value": "'ingresso'"
+        },
+        {
+          "variable": "Y",
+          "value": "'cortile'"
+        },
+        {
+          "variable": "Z",
+          "value": "'galleria'"
+        }
+      ],
+      "uses": [
+        "conduce_a_oppure_a('porte aperte', 'ingresso', 'cortile', 'galleria')",
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'cortile')",
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'galleria')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('dà_accesso_alla_mostra', A, B)",
+      "facts": [
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'sala est')",
+        "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'sala est')",
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'sala ovest')",
+        "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'sala ovest')",
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'atrio')",
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'cortile')",
+        "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'cortile')",
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'galleria')",
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'ingresso')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'percorsi', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'percorsi', 'porte aperte', 'ingresso', 'cortile', 'galleria')",
+        "struct('le:answer', 'percorsi', 'porte aperte', 'cortile', 'sala est', 'sala ovest')",
+        "struct('le:answer', 'percorsi', 'porte aperte', 'galleria', 'sala ovest', 'atrio')",
+        "struct('le:answer', 'percorsi', 'atrio chiuso', 'ingresso', 'cortile', 'galleria')",
+        "struct('le:answer', 'percorsi', 'atrio chiuso', 'cortile', 'sala est', 'sala ovest')",
+        "struct('le:answer', 'percorsi', 'atrio chiuso', 'galleria', 'sala ovest', 'atrio')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "conduce_a_oppure_a('porte aperte', E, F, G)",
+      "answers": [
+        "conduce_a_oppure_a('porte aperte', 'ingresso', 'cortile', 'galleria')",
+        "conduce_a_oppure_a('porte aperte', 'cortile', 'sala est', 'sala ovest')",
+        "conduce_a_oppure_a('porte aperte', 'galleria', 'sala ovest', 'atrio')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "conduce_a_oppure_a('atrio chiuso', E, F, G)",
+      "answers": [
+        "conduce_a_oppure_a('atrio chiuso', 'ingresso', 'cortile', 'galleria')",
+        "conduce_a_oppure_a('atrio chiuso', 'cortile', 'sala est', 'sala ovest')",
+        "conduce_a_oppure_a('atrio chiuso', 'galleria', 'sala ovest', 'atrio')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'accesso', H)",
+      "answers": [
+        "struct('le:answer', 'accesso', 'porte aperte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_accesso_garantito_alla_mostra('porte aperte', 'alex')",
+      "answers": [
+        "ha_accesso_garantito_alla_mostra('porte aperte', 'alex')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dà_accesso_alla_mostra', 'porte aperte', 'ingresso')",
+      "answers": [
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'ingresso')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_accesso_garantito_alla_mostra('atrio chiuso', 'alex')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'ingresso')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "conduce_a_oppure_a(I, J, K, L)",
+      "answers": [
+        "conduce_a_oppure_a('porte aperte', 'ingresso', 'cortile', 'galleria')",
+        "conduce_a_oppure_a('atrio chiuso', 'ingresso', 'cortile', 'galleria')",
+        "conduce_a_oppure_a('porte aperte', 'cortile', 'sala est', 'sala ovest')",
+        "conduce_a_oppure_a('atrio chiuso', 'cortile', 'sala est', 'sala ovest')",
+        "conduce_a_oppure_a('porte aperte', 'galleria', 'sala ovest', 'atrio')",
+        "conduce_a_oppure_a('atrio chiuso', 'galleria', 'sala ovest', 'atrio')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dà_accesso_alla_mostra', 'porte aperte', 'cortile')",
+      "answers": [
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'cortile')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dà_accesso_alla_mostra', 'porte aperte', 'galleria')",
+      "answers": [
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'galleria')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'cortile')",
+      "answers": [
+        "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'cortile')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'galleria')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dà_accesso_alla_mostra', 'porte aperte', 'sala est')",
+      "answers": [
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'sala est')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dà_accesso_alla_mostra', 'porte aperte', 'sala ovest')",
+      "answers": [
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'sala ovest')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'sala est')",
+      "answers": [
+        "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'sala est')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'sala ovest')",
+      "answers": [
+        "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'sala ovest')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dà_accesso_alla_mostra', 'porte aperte', 'atrio')",
+      "answers": [
+        "struct('dà_accesso_alla_mostra', 'porte aperte', 'atrio')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dà_accesso_alla_mostra', 'atrio chiuso', 'atrio')",
+      "answers": []
+    }
+  ]
+}

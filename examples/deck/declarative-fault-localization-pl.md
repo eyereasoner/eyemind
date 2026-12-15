@@ -2,7 +2,7 @@
 
 *Calling a faulty list-maximum rule on shorter lists finds the smallest call that goes wrong.*
 
-[declarative-fault-localization-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/declarative-fault-localization-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/declarative-fault-localization-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/declarative-fault-localization-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/declarative-fault-localization-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=declarative-fault-localization-pl)
+[declarative-fault-localization-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/declarative-fault-localization-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/declarative-fault-localization-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/declarative-fault-localization-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/declarative-fault-localization-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=declarative-fault-localization-pl)
 
 ## The question
 
@@ -66,5 +66,5 @@ and the negated check on the corrected rule having no answer 1.
 ```sh
 node bin/eyemind.js examples/declarative-fault-localization-pl.pl
 node bin/eyemind.js --proof examples/declarative-fault-localization-pl.pl
-node bin/eyemind.js --check-proof examples/proof/declarative-fault-localization-pl.js examples/declarative-fault-localization-pl.pl
+node bin/eyemind.js --check-proof examples/proof/declarative-fault-localization-pl.jsonld examples/declarative-fault-localization-pl.pl
 ```

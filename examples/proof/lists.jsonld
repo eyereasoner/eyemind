@@ -1,0 +1,109 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "append(['a', 'b'], ['c', 'd'], ['a', 'b', 'c', 'd'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "squares([1, 2, 3, 4], [1, 4, 9, 16])"
+    },
+    {
+      "@type": "Claim",
+      "term": "sum([1, 2, 3, 4], 10)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['a', 'b'], ['c', 'd'], A)",
+      "answers": [
+        "append(['a', 'b'], ['c', 'd'], ['a', 'b', 'c', 'd'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['b'], ['c', 'd'], B)",
+      "answers": [
+        "append(['b'], ['c', 'd'], ['b', 'c', 'd'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], ['c', 'd'], C)",
+      "answers": [
+        "append([], ['c', 'd'], ['c', 'd'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squares([1, 2, 3, 4], D)",
+      "answers": [
+        "squares([1, 2, 3, 4], [1, 4, 9, 16])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squares([2, 3, 4], E)",
+      "answers": [
+        "squares([2, 3, 4], [4, 9, 16])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squares([3, 4], F)",
+      "answers": [
+        "squares([3, 4], [9, 16])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squares([4], G)",
+      "answers": [
+        "squares([4], [16])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squares([], H)",
+      "answers": [
+        "squares([], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([1, 2, 3, 4], I)",
+      "answers": [
+        "sum([1, 2, 3, 4], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([2, 3, 4], J)",
+      "answers": [
+        "sum([2, 3, 4], 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([3, 4], K)",
+      "answers": [
+        "sum([3, 4], 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([4], L)",
+      "answers": [
+        "sum([4], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([], M)",
+      "answers": [
+        "sum([], 0)"
+      ]
+    }
+  ]
+}

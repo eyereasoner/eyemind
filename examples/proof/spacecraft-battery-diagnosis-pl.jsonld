@@ -1,0 +1,603 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['bp1', 'thermal_margin_c', -18.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['bp1', 'resistive_heating_w', 16.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['bp1', 'thermal_runaway_precursor'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['bp1', 'isolate_and_cool'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Step",
+      "fact": "metric('bp1', 'thermal_margin_c', -18.0)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "Maximum",
+          "value": "60.0"
+        },
+        {
+          "variable": "Pack",
+          "value": "'bp1'"
+        },
+        {
+          "variable": "Temperature",
+          "value": "78.0"
+        },
+        {
+          "variable": "_0",
+          "value": "60.0"
+        },
+        {
+          "variable": "_1",
+          "value": "78.0"
+        },
+        {
+          "variable": "Margin",
+          "value": "-18.0"
+        }
+      ],
+      "uses": [
+        "safety_limit('max_safe_temperature_c', 60.0)",
+        "telemetry('bp1', 'temperature_c', 78.0)",
+        "once(or(and(is_number(60.0), unify(60.0, 60.0)), struct('$pl:eval', 60.0, 60.0)))",
+        "once(or(and(is_number(78.0), unify(78.0, 78.0)), struct('$pl:eval', 78.0, 78.0)))",
+        "is(-18.0, sub(60.0, 78.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "metric('bp1', 'resistive_heating_w', 16.0)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Pack",
+          "value": "'bp1'"
+        },
+        {
+          "variable": "Current",
+          "value": "32.0"
+        },
+        {
+          "variable": "Resistance",
+          "value": "0.015625"
+        },
+        {
+          "variable": "_0",
+          "value": "32.0"
+        },
+        {
+          "variable": "_1",
+          "value": "32.0"
+        },
+        {
+          "variable": "CurrentSquared",
+          "value": "1024.0"
+        },
+        {
+          "variable": "_2",
+          "value": "1024.0"
+        },
+        {
+          "variable": "_3",
+          "value": "0.015625"
+        },
+        {
+          "variable": "Heating",
+          "value": "16.0"
+        }
+      ],
+      "uses": [
+        "telemetry('bp1', 'current_a', 32.0)",
+        "telemetry('bp1', 'internal_resistance_ohm', 0.015625)",
+        "once(or(and(is_number(32.0), unify(32.0, 32.0)), struct('$pl:eval', 32.0, 32.0)))",
+        "once(or(and(is_number(32.0), unify(32.0, 32.0)), struct('$pl:eval', 32.0, 32.0)))",
+        "is(1024.0, mul(32.0, 32.0))",
+        "once(or(and(is_number(1024.0), unify(1024.0, 1024.0)), struct('$pl:eval', 1024.0, 1024.0)))",
+        "once(or(and(is_number(0.015625), unify(0.015625, 0.015625)), struct('$pl:eval', 0.015625, 0.015625)))",
+        "is(16.0, mul(1024.0, 0.015625))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "diagnosis('bp1', 'thermal_runaway_precursor')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Pack",
+          "value": "'bp1'"
+        }
+      ],
+      "uses": [
+        "over_temperature('bp1')",
+        "rapid_heating('bp1')",
+        "cell_imbalance('bp1')",
+        "heating_exceeds_cooling('bp1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "over_temperature('bp1')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Pack",
+          "value": "'bp1'"
+        },
+        {
+          "variable": "Temperature",
+          "value": "78.0"
+        },
+        {
+          "variable": "Maximum",
+          "value": "60.0"
+        },
+        {
+          "variable": "_0",
+          "value": "78.0"
+        },
+        {
+          "variable": "_1",
+          "value": "60.0"
+        }
+      ],
+      "uses": [
+        "telemetry('bp1', 'temperature_c', 78.0)",
+        "safety_limit('max_safe_temperature_c', 60.0)",
+        "once(or(and(is_number(78.0), unify(78.0, 78.0)), struct('$pl:eval', 78.0, 78.0)))",
+        "once(or(and(is_number(60.0), unify(60.0, 60.0)), struct('$pl:eval', 60.0, 60.0)))",
+        "gt(78.0, 60.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rapid_heating('bp1')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Pack",
+          "value": "'bp1'"
+        },
+        {
+          "variable": "Rate",
+          "value": "4.2"
+        },
+        {
+          "variable": "Maximum",
+          "value": "1.5"
+        },
+        {
+          "variable": "_0",
+          "value": "4.2"
+        },
+        {
+          "variable": "_1",
+          "value": "1.5"
+        }
+      ],
+      "uses": [
+        "telemetry('bp1', 'temperature_rise_c_per_min', 4.2)",
+        "safety_limit('max_temperature_rise_c_per_min', 1.5)",
+        "once(or(and(is_number(4.2), unify(4.2, 4.2)), struct('$pl:eval', 4.2, 4.2)))",
+        "once(or(and(is_number(1.5), unify(1.5, 1.5)), struct('$pl:eval', 1.5, 1.5)))",
+        "gt(4.2, 1.5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "cell_imbalance('bp1')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Pack",
+          "value": "'bp1'"
+        },
+        {
+          "variable": "Delta",
+          "value": "0.19"
+        },
+        {
+          "variable": "Maximum",
+          "value": "0.08"
+        },
+        {
+          "variable": "_0",
+          "value": "0.19"
+        },
+        {
+          "variable": "_1",
+          "value": "0.08"
+        }
+      ],
+      "uses": [
+        "telemetry('bp1', 'cell_delta_v', 0.19)",
+        "safety_limit('max_cell_delta_v', 0.08)",
+        "once(or(and(is_number(0.19), unify(0.19, 0.19)), struct('$pl:eval', 0.19, 0.19)))",
+        "once(or(and(is_number(0.08), unify(0.08, 0.08)), struct('$pl:eval', 0.08, 0.08)))",
+        "gt(0.19, 0.08)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "heating_exceeds_cooling('bp1')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Pack",
+          "value": "'bp1'"
+        },
+        {
+          "variable": "Heating",
+          "value": "16.0"
+        },
+        {
+          "variable": "Capacity",
+          "value": "12.0"
+        },
+        {
+          "variable": "_0",
+          "value": "16.0"
+        },
+        {
+          "variable": "_1",
+          "value": "12.0"
+        }
+      ],
+      "uses": [
+        "metric('bp1', 'resistive_heating_w', 16.0)",
+        "cooling_capacity_w('bp1', 12.0)",
+        "once(or(and(is_number(16.0), unify(16.0, 16.0)), struct('$pl:eval', 16.0, 16.0)))",
+        "once(or(and(is_number(12.0), unify(12.0, 12.0)), struct('$pl:eval', 12.0, 12.0)))",
+        "gt(16.0, 12.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "action('bp1', 'isolate_and_cool')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Pack",
+          "value": "'bp1'"
+        }
+      ],
+      "uses": [
+        "diagnosis('bp1', 'thermal_runaway_precursor')",
+        "corroborated_over_temperature('bp1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "corroborated_over_temperature('bp1')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Pack",
+          "value": "'bp1'"
+        },
+        {
+          "variable": "Primary",
+          "value": "78.0"
+        },
+        {
+          "variable": "Redundant",
+          "value": "76.0"
+        },
+        {
+          "variable": "Maximum",
+          "value": "60.0"
+        },
+        {
+          "variable": "_0",
+          "value": "78.0"
+        },
+        {
+          "variable": "_1",
+          "value": "60.0"
+        },
+        {
+          "variable": "_2",
+          "value": "76.0"
+        },
+        {
+          "variable": "_3",
+          "value": "60.0"
+        }
+      ],
+      "uses": [
+        "telemetry('bp1', 'temperature_c', 78.0)",
+        "redundant_telemetry('bp1', 'temperature_c', 76.0)",
+        "safety_limit('max_safe_temperature_c', 60.0)",
+        "once(or(and(is_number(78.0), unify(78.0, 78.0)), struct('$pl:eval', 78.0, 78.0)))",
+        "once(or(and(is_number(60.0), unify(60.0, 60.0)), struct('$pl:eval', 60.0, 60.0)))",
+        "gt(78.0, 60.0)",
+        "once(or(and(is_number(76.0), unify(76.0, 76.0)), struct('$pl:eval', 76.0, 76.0)))",
+        "once(or(and(is_number(60.0), unify(60.0, 60.0)), struct('$pl:eval', 60.0, 60.0)))",
+        "gt(76.0, 60.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "metric(A, B, C)",
+      "facts": [
+        "metric('bp1', 'thermal_margin_c', -18.0)",
+        "metric('bp1', 'resistive_heating_w', 16.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "diagnosis(A, B)",
+      "facts": [
+        "diagnosis('bp1', 'thermal_runaway_precursor')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "over_temperature(A)",
+      "facts": [
+        "over_temperature('bp1')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rapid_heating(A)",
+      "facts": [
+        "rapid_heating('bp1')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "cell_imbalance(A)",
+      "facts": [
+        "cell_imbalance('bp1')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "heating_exceeds_cooling(A)",
+      "facts": [
+        "heating_exceeds_cooling('bp1')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "action(A, B)",
+      "facts": [
+        "action('bp1', 'isolate_and_cool')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "corroborated_over_temperature(A)",
+      "facts": [
+        "corroborated_over_temperature('bp1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B, C])",
+      "answers": [
+        "struct('$pl:answer', 1, ['bp1', 'thermal_margin_c', -18.0])",
+        "struct('$pl:answer', 1, ['bp1', 'resistive_heating_w', 16.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "metric(D, E, F)",
+      "answers": [
+        "metric('bp1', 'thermal_margin_c', -18.0)",
+        "metric('bp1', 'resistive_heating_w', 16.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [G, H])",
+      "answers": [
+        "struct('$pl:answer', 2, ['bp1', 'thermal_runaway_precursor'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "diagnosis(I, J)",
+      "answers": [
+        "diagnosis('bp1', 'thermal_runaway_precursor')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "over_temperature(K)",
+      "answers": [
+        "over_temperature('bp1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rapid_heating('bp1')",
+      "answers": [
+        "rapid_heating('bp1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cell_imbalance('bp1')",
+      "answers": [
+        "cell_imbalance('bp1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heating_exceeds_cooling('bp1')",
+      "answers": [
+        "heating_exceeds_cooling('bp1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "metric(L, 'resistive_heating_w', M)",
+      "answers": [
+        "metric('bp1', 'resistive_heating_w', 16.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [N, O])",
+      "answers": [
+        "struct('$pl:answer', 3, ['bp1', 'isolate_and_cool'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "action(P, Q)",
+      "answers": [
+        "action('bp1', 'isolate_and_cool')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "diagnosis(R, 'thermal_runaway_precursor')",
+      "answers": [
+        "diagnosis('bp1', 'thermal_runaway_precursor')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "corroborated_over_temperature('bp1')",
+      "answers": [
+        "corroborated_over_temperature('bp1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "metric('bp1', 'thermal_margin_c', -18.0)",
+      "answers": [
+        "metric('bp1', 'thermal_margin_c', -18.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "metric('bp1', 'resistive_heating_w', 16.0)",
+      "answers": [
+        "metric('bp1', 'resistive_heating_w', 16.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "diagnosis('bp1', 'thermal_runaway_precursor')",
+      "answers": [
+        "diagnosis('bp1', 'thermal_runaway_precursor')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "action('bp1', 'isolate_and_cool')",
+      "answers": [
+        "action('bp1', 'isolate_and_cool')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['bp1', 'thermal_runaway_precursor']], _18)",
+      "answers": [
+        "struct('$pl:distinct', [['bp1', 'thermal_runaway_precursor']], [['bp1', 'thermal_runaway_precursor']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['bp1', 'thermal_runaway_precursor']], _19)",
+      "answers": [
+        "struct('$pl:count', [['bp1', 'thermal_runaway_precursor']], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['bp1', 'thermal_runaway_precursor']], 0, U)",
+      "answers": [
+        "struct('$pl:count', [['bp1', 'thermal_runaway_precursor']], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 1, V)",
+      "answers": [
+        "struct('$pl:count', [], 1, 1)"
+      ]
+    }
+  ]
+}

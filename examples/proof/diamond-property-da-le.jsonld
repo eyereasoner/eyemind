@@ -1,0 +1,1059 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'møder', 'samlet forgrening', 'spids')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanter', 'samlet forgrening', 'oprindelig', 'opfyldt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanter', 'samlet forgrening', 'refleksiv lukning', 'opfyldt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanter', 'enlig kant', 'refleksiv lukning', 'opfyldt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanter', 'enlig kant', 'oprindelig', 'brudt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanter', 'åben forgrening', 'oprindelig', 'brudt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanter', 'åben forgrening', 'refleksiv lukning', 'brudt')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'diamanter', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'diamanter', 'samlet forgrening', 'oprindelig', 'opfyldt')",
+        "struct('le:answer', 'diamanter', 'samlet forgrening', 'refleksiv lukning', 'opfyldt')",
+        "struct('le:answer', 'diamanter', 'enlig kant', 'refleksiv lukning', 'opfyldt')",
+        "struct('le:answer', 'diamanter', 'enlig kant', 'oprindelig', 'brudt')",
+        "struct('le:answer', 'diamanter', 'åben forgrening', 'oprindelig', 'brudt')",
+        "struct('le:answer', 'diamanter', 'åben forgrening', 'oprindelig', 'brudt')",
+        "struct('le:answer', 'diamanter', 'åben forgrening', 'oprindelig', 'brudt')",
+        "struct('le:answer', 'diamanter', 'åben forgrening', 'oprindelig', 'brudt')",
+        "struct('le:answer', 'diamanter', 'åben forgrening', 'refleksiv lukning', 'brudt')",
+        "struct('le:answer', 'diamanter', 'åben forgrening', 'refleksiv lukning', 'brudt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_diamantvurderingen('samlet forgrening', D, E)",
+      "answers": [
+        "har_diamantvurderingen('samlet forgrening', 'oprindelig', 'opfyldt')",
+        "har_diamantvurderingen('samlet forgrening', 'refleksiv lukning', 'opfyldt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', F, ['oprindelig', 'refleksiv lukning'])",
+      "answers": [
+        "struct('le:member', 'oprindelig', ['oprindelig', 'refleksiv lukning'])",
+        "struct('le:member', 'refleksiv lukning', ['oprindelig', 'refleksiv lukning'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', G, ['refleksiv lukning'])",
+      "answers": [
+        "struct('le:member', 'refleksiv lukning', ['refleksiv lukning'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', H, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_åben_forgrening', 'samlet forgrening', 'oprindelig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', I, J, 'oprindelig')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'venstre', 'oprindelig')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'højre', 'oprindelig')",
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'spids', 'oprindelig')",
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'spids', 'oprindelig')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'rod', K, 'oprindelig')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'venstre', 'oprindelig')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'højre', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'venstre', _11, 'oprindelig')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'venstre', 'spids', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'venstre', M, 'oprindelig')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'spids', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'venstre', 'spids', 'oprindelig')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'spids', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'højre', _11, 'oprindelig')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'højre', 'spids', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'højre', 'spids', 'oprindelig')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'spids', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'venstre', _11, 'oprindelig')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'venstre', 'spids', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'højre', N, 'oprindelig')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'spids', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'højre', _11, 'oprindelig')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'højre', 'spids', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', _11, 'oprindelig')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'spids', O, 'oprindelig')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'oprindelig')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_åben_forgrening', 'samlet forgrening', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', P, Q, 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'højre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'højre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'højre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilhører_relationen', 'samlet forgrening', R)",
+      "answers": [
+        "struct('tilhører_relationen', 'samlet forgrening', 'rod')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'rod')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'venstre')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'højre')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'spids')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'venstre')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'højre')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'spids')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'spids')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'spids')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'rod', S, 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'højre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'rod', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilhører_relationen', 'samlet forgrening', 'rod')",
+      "answers": [
+        "struct('tilhører_relationen', 'samlet forgrening', 'rod')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'rod')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'venstre', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'venstre', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'venstre', 'venstre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'venstre', 'venstre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'venstre', 'venstre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'venstre', U, 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilhører_relationen', 'samlet forgrening', 'venstre')",
+      "answers": [
+        "struct('tilhører_relationen', 'samlet forgrening', 'venstre')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'venstre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'venstre', 'spids', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'venstre', 'venstre', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'højre', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'højre', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'højre', 'spids', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'højre', 'venstre', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'rod', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'rod', 'venstre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'rod', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'rod', 'spids', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'rod', 'venstre', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'venstre', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'venstre', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'højre', V, 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'højre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilhører_relationen', 'samlet forgrening', 'højre')",
+      "answers": [
+        "struct('tilhører_relationen', 'samlet forgrening', 'højre')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'højre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'venstre', 'højre', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'højre', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'højre', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'højre', 'højre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'højre', 'højre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'højre', 'højre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'højre', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'højre', 'højre', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'højre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'rod', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'rod', 'højre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'rod', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'rod', 'højre', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'spids', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'spids', W, 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilhører_relationen', 'samlet forgrening', 'spids')",
+      "answers": [
+        "struct('tilhører_relationen', 'samlet forgrening', 'spids')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'spids')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'spids')",
+        "struct('tilhører_relationen', 'samlet forgrening', 'spids')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'venstre', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'venstre', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'venstre', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'venstre', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'venstre', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'venstre', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'højre', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'højre', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'højre', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'højre', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'højre', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'spids', 'højre', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'rod', 'venstre', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'rod', 'venstre', 'venstre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'rod', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'venstre', 'rod', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'rod', 'højre', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'rod', 'højre', 'højre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'rod', 'højre', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'højre', 'rod', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'rod', 'rod', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'rod', 'rod', 'venstre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'rod', 'rod', 'højre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'rod', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'rod', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'rod', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'rod', 'rod', 'rod', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'rod', 'rod', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'rod', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'spids', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'spids', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'spids', 'venstre', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'spids', _19, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'højre', 'spids', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', 'spids', 'højre', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_åben_forgrening', 'samlet forgrening', X)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'samlet forgrening', Y, Z, A1)",
+      "answers": [
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'venstre', 'oprindelig')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'højre', 'oprindelig')",
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'spids', 'oprindelig')",
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'spids', 'oprindelig')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'oprindelig')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'højre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'højre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'venstre', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'højre', 'højre', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')",
+        "struct('går_til_i', 'samlet forgrening', 'spids', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_diamantvurderingen('enlig kant', D, E)",
+      "answers": [
+        "har_diamantvurderingen('enlig kant', 'refleksiv lukning', 'opfyldt')",
+        "har_diamantvurderingen('enlig kant', 'oprindelig', 'brudt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_åben_forgrening', 'enlig kant', 'oprindelig')",
+      "answers": [
+        "struct('har_en_åben_forgrening', 'enlig kant', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'enlig kant', B1, C1, 'oprindelig')",
+      "answers": [
+        "struct('går_til_i', 'enlig kant', 'rod', 'venstre', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'enlig kant', 'rod', D1, 'oprindelig')",
+      "answers": [
+        "struct('går_til_i', 'enlig kant', 'rod', 'venstre', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'enlig kant', 'venstre', 'venstre', _30, 'oprindelig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'enlig kant', 'venstre', F1, 'oprindelig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_åben_forgrening', 'enlig kant', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'enlig kant', G1, H1, 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'enlig kant', 'rod', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'enlig kant', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'enlig kant', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilhører_relationen', 'enlig kant', I1)",
+      "answers": [
+        "struct('tilhører_relationen', 'enlig kant', 'rod')",
+        "struct('tilhører_relationen', 'enlig kant', 'venstre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'enlig kant', 'rod', J1, 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'enlig kant', 'rod', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'enlig kant', 'rod', 'rod', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilhører_relationen', 'enlig kant', 'rod')",
+      "answers": [
+        "struct('tilhører_relationen', 'enlig kant', 'rod')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'enlig kant', 'venstre', 'venstre', _36, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'enlig kant', 'venstre', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'enlig kant', 'venstre', L1, 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'enlig kant', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilhører_relationen', 'enlig kant', 'venstre')",
+      "answers": [
+        "struct('tilhører_relationen', 'enlig kant', 'venstre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'enlig kant', 'venstre', 'venstre', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'enlig kant', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'enlig kant', 'venstre', 'rod', _36, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'enlig kant', 'venstre', 'rod', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'enlig kant', 'rod', 'venstre', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'enlig kant', 'rod', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'enlig kant', 'rod', 'venstre', _36, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'enlig kant', 'rod', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'enlig kant', 'venstre', 'rod', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'enlig kant', 'rod', 'rod', _36, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'enlig kant', 'rod', 'rod', 'venstre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'enlig kant', 'rod', 'rod', 'rod', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'enlig kant', 'rod', 'rod', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'enlig kant', 'rod', 'rod', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_åben_forgrening', 'enlig kant', M1)",
+      "answers": [
+        "struct('har_en_åben_forgrening', 'enlig kant', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'enlig kant', N1, O1, P1)",
+      "answers": [
+        "struct('går_til_i', 'enlig kant', 'rod', 'venstre', 'oprindelig')",
+        "struct('går_til_i', 'enlig kant', 'rod', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'enlig kant', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'enlig kant', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_diamantvurderingen('åben forgrening', D, E)",
+      "answers": [
+        "har_diamantvurderingen('åben forgrening', 'oprindelig', 'brudt')",
+        "har_diamantvurderingen('åben forgrening', 'oprindelig', 'brudt')",
+        "har_diamantvurderingen('åben forgrening', 'oprindelig', 'brudt')",
+        "har_diamantvurderingen('åben forgrening', 'oprindelig', 'brudt')",
+        "har_diamantvurderingen('åben forgrening', 'refleksiv lukning', 'brudt')",
+        "har_diamantvurderingen('åben forgrening', 'refleksiv lukning', 'brudt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_åben_forgrening', 'åben forgrening', 'oprindelig')",
+      "answers": [
+        "struct('har_en_åben_forgrening', 'åben forgrening', 'oprindelig')",
+        "struct('har_en_åben_forgrening', 'åben forgrening', 'oprindelig')",
+        "struct('har_en_åben_forgrening', 'åben forgrening', 'oprindelig')",
+        "struct('har_en_åben_forgrening', 'åben forgrening', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', Q1, R1, 'oprindelig')",
+      "answers": [
+        "struct('går_til_i', 'åben forgrening', 'rod', 'venstre', 'oprindelig')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'højre', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'rod', S1, 'oprindelig')",
+      "answers": [
+        "struct('går_til_i', 'åben forgrening', 'rod', 'venstre', 'oprindelig')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'højre', 'oprindelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'venstre', 'venstre', _45, 'oprindelig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'venstre', U1, 'oprindelig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'venstre', 'højre', _45, 'oprindelig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'højre', 'venstre', _45, 'oprindelig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'højre', V1, 'oprindelig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'højre', 'højre', _45, 'oprindelig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_åben_forgrening', 'åben forgrening', 'refleksiv lukning')",
+      "answers": [
+        "struct('har_en_åben_forgrening', 'åben forgrening', 'refleksiv lukning')",
+        "struct('har_en_åben_forgrening', 'åben forgrening', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', W1, X1, 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'åben forgrening', 'rod', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'højre', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'venstre', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'højre', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilhører_relationen', 'åben forgrening', Y1)",
+      "answers": [
+        "struct('tilhører_relationen', 'åben forgrening', 'rod')",
+        "struct('tilhører_relationen', 'åben forgrening', 'rod')",
+        "struct('tilhører_relationen', 'åben forgrening', 'venstre')",
+        "struct('tilhører_relationen', 'åben forgrening', 'højre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'rod', Z1, 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'åben forgrening', 'rod', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'højre', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'rod', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilhører_relationen', 'åben forgrening', 'rod')",
+      "answers": [
+        "struct('tilhører_relationen', 'åben forgrening', 'rod')",
+        "struct('tilhører_relationen', 'åben forgrening', 'rod')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'venstre', 'venstre', _52, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'åben forgrening', 'venstre', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'venstre', B2, 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'åben forgrening', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilhører_relationen', 'åben forgrening', 'venstre')",
+      "answers": [
+        "struct('tilhører_relationen', 'åben forgrening', 'venstre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'venstre', 'venstre', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'åben forgrening', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'venstre', 'højre', _52, 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'højre', 'venstre', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'venstre', 'rod', _52, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'åben forgrening', 'venstre', 'rod', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'rod', 'venstre', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'åben forgrening', 'rod', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'højre', 'venstre', _52, 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'højre', C2, 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'åben forgrening', 'højre', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilhører_relationen', 'åben forgrening', 'højre')",
+      "answers": [
+        "struct('tilhører_relationen', 'åben forgrening', 'højre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'venstre', 'højre', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'højre', 'højre', _52, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'åben forgrening', 'højre', 'højre', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'højre', 'højre', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'åben forgrening', 'højre', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'højre', 'rod', _52, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'åben forgrening', 'højre', 'rod', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'rod', 'højre', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'åben forgrening', 'rod', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'rod', 'venstre', _52, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'åben forgrening', 'rod', 'venstre', 'venstre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'venstre', 'rod', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'rod', 'højre', _52, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'åben forgrening', 'rod', 'højre', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'højre', 'rod', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'rod', 'rod', _52, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'åben forgrening', 'rod', 'rod', 'venstre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'åben forgrening', 'rod', 'rod', 'højre', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'åben forgrening', 'rod', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'åben forgrening', 'rod', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'åben forgrening', 'rod', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('og_mødes_i_i_relationen', 'åben forgrening', 'rod', 'rod', 'rod', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', 'rod', 'rod', 'refleksiv lukning')",
+      "answers": [
+        "struct('går_til_i', 'åben forgrening', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'rod', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_åben_forgrening', 'åben forgrening', D2)",
+      "answers": [
+        "struct('har_en_åben_forgrening', 'åben forgrening', 'oprindelig')",
+        "struct('har_en_åben_forgrening', 'åben forgrening', 'oprindelig')",
+        "struct('har_en_åben_forgrening', 'åben forgrening', 'oprindelig')",
+        "struct('har_en_åben_forgrening', 'åben forgrening', 'oprindelig')",
+        "struct('har_en_åben_forgrening', 'åben forgrening', 'refleksiv lukning')",
+        "struct('har_en_åben_forgrening', 'åben forgrening', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'åben forgrening', E2, F2, G2)",
+      "answers": [
+        "struct('går_til_i', 'åben forgrening', 'rod', 'venstre', 'oprindelig')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'højre', 'oprindelig')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'højre', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'rod', 'rod', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'venstre', 'venstre', 'refleksiv lukning')",
+        "struct('går_til_i', 'åben forgrening', 'højre', 'højre', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'møder', H2, I2)",
+      "answers": [
+        "struct('le:answer', 'møder', 'samlet forgrening', 'spids')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'højre', J2, 'refleksiv lukning')",
+      "answers": [
+        "struct('og_mødes_i_i_relationen', 'samlet forgrening', 'venstre', 'højre', 'spids', 'refleksiv lukning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'enlig kant', 'venstre', 'højre', J2, 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_til_i', 'enlig kant', 'højre', 'venstre', 'refleksiv lukning')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('og_mødes_i_i_relationen', 'åben forgrening', 'venstre', 'højre', J2, 'refleksiv lukning')",
+      "answers": []
+    }
+  ]
+}

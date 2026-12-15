@@ -1,0 +1,274 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'egenskap', 'grön')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'trevlig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'egenskap', 'trevlig')"
+    },
+    {
+      "@type": "Step",
+      "fact": "har_egenskapen('Bubblan', 'grön')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Bubblan'"
+        },
+        {
+          "variable": "Y",
+          "value": "'grön'"
+        },
+        {
+          "variable": "Z",
+          "value": "'blå'"
+        }
+      ],
+      "uses": [
+        "har_egenskapen_eller('Bubblan', 'grön', 'blå')",
+        "utesluter_egenskapen('Bubblan', 'blå')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "har_egenskapen_eller('Bubblan', 'grön', 'blå')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Bubblan'"
+        }
+      ],
+      "uses": [
+        "struct('är_en_bil', 'Bubblan')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "utesluter_egenskapen('Bubblan', 'blå')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'blå'"
+        },
+        {
+          "variable": "Z",
+          "value": "'vacker'"
+        },
+        {
+          "variable": "X",
+          "value": "'Bubblan'"
+        }
+      ],
+      "uses": [
+        "implicerar('blå', 'vacker')",
+        "utesluter_egenskapen('Bubblan', 'vacker')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "utesluter_egenskapen('Bubblan', 'vacker')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Bubblan'"
+        }
+      ],
+      "uses": [
+        "struct('är_en_bil', 'Bubblan')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "har_egenskapen('Bubblan', 'trevlig')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Bubblan'"
+        },
+        {
+          "variable": "Y",
+          "value": "'trevlig'"
+        },
+        {
+          "variable": "Z",
+          "value": "'söt'"
+        }
+      ],
+      "uses": [
+        "har_egenskapen_eller('Bubblan', 'trevlig', 'söt')",
+        "utesluter_egenskapen('Bubblan', 'söt')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "har_egenskapen_eller('Bubblan', 'trevlig', 'söt')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Bubblan'"
+        },
+        {
+          "variable": "W",
+          "value": "'grön'"
+        },
+        {
+          "variable": "Y",
+          "value": "'trevlig'"
+        },
+        {
+          "variable": "Z",
+          "value": "'söt'"
+        }
+      ],
+      "uses": [
+        "har_egenskapen('Bubblan', 'grön')",
+        "implicerar_eller('grön', 'trevlig', 'söt')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "utesluter_egenskapen('Bubblan', 'söt')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'söt'"
+        },
+        {
+          "variable": "Z",
+          "value": "'vacker'"
+        },
+        {
+          "variable": "X",
+          "value": "'Bubblan'"
+        }
+      ],
+      "uses": [
+        "implicerar('söt', 'vacker')",
+        "utesluter_egenskapen('Bubblan', 'vacker')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "har_egenskapen(A, B)",
+      "facts": [
+        "har_egenskapen('Bubblan', 'grön')",
+        "har_egenskapen('Bubblan', 'trevlig')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "har_egenskapen_eller(A, B, C)",
+      "facts": [
+        "har_egenskapen_eller('Bubblan', 'grön', 'blå')",
+        "har_egenskapen_eller('Bubblan', 'trevlig', 'söt')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "utesluter_egenskapen(A, B)",
+      "facts": [
+        "utesluter_egenskapen('Bubblan', 'vacker')",
+        "utesluter_egenskapen('Bubblan', 'söt')",
+        "utesluter_egenskapen('Bubblan', 'blå')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'trevlig')",
+      "answers": [
+        "struct('le:answer', 'trevlig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_trevlig', 'Bubblan')",
+      "answers": [
+        "struct('är_trevlig', 'Bubblan')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_egenskapen('Bubblan', 'trevlig')",
+      "answers": [
+        "har_egenskapen('Bubblan', 'trevlig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_egenskapen_eller(A, B, C)",
+      "answers": [
+        "har_egenskapen_eller('Bubblan', 'grön', 'blå')",
+        "har_egenskapen_eller('Bubblan', 'trevlig', 'söt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "utesluter_egenskapen('Bubblan', 'blå')",
+      "answers": [
+        "utesluter_egenskapen('Bubblan', 'blå')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "utesluter_egenskapen('Bubblan', 'söt')",
+      "answers": [
+        "utesluter_egenskapen('Bubblan', 'söt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "utesluter_egenskapen('Bubblan', 'grön')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "utesluter_egenskapen('Bubblan', 'trevlig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_egenskapen(D, E)",
+      "answers": [
+        "har_egenskapen('Bubblan', 'grön')",
+        "har_egenskapen('Bubblan', 'trevlig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "utesluter_egenskapen(F, 'vacker')",
+      "answers": [
+        "utesluter_egenskapen('Bubblan', 'vacker')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'egenskap', G)",
+      "answers": [
+        "struct('le:answer', 'egenskap', 'grön')",
+        "struct('le:answer', 'egenskap', 'trevlig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_egenskapen('Bubblan', H)",
+      "answers": [
+        "har_egenskapen('Bubblan', 'grön')",
+        "har_egenskapen('Bubblan', 'trevlig')"
+      ]
+    }
+  ]
+}

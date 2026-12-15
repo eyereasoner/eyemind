@@ -1,6 +1,6 @@
 # Competentievragen bij een ontologie
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/ontology-questions-nl.le) · [Gegevens](https://github.com/eyereasoner/eyemind/blob/main/examples/data/ontology-questions-nl.ttl) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ontology-questions-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ontology-questions-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ontology-questions-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=ontology-questions-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/ontology-questions-nl.le) · [Gegevens](https://github.com/eyereasoner/eyemind/blob/main/examples/data/ontology-questions-nl.ttl) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ontology-questions-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ontology-questions-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ontology-questions-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=ontology-questions-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-en-le)
 
@@ -35,5 +35,5 @@ Het oordeel **checked** bevestigt zes vragen met hun verwachte antwoordvormen.
 
 ```sh
 node bin/eyemind.js examples/ontology-questions-nl.le examples/data/ontology-questions-nl.ttl
-node bin/eyemind.js --check-proof examples/proof/ontology-questions-nl-le.js examples/ontology-questions-nl.le examples/data/ontology-questions-nl.ttl
+node bin/eyemind.js --check-proof examples/proof/ontology-questions-nl-le.jsonld examples/ontology-questions-nl.le examples/data/ontology-questions-nl.ttl
 ```

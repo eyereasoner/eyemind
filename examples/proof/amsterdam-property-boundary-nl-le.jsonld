@@ -1,0 +1,149 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ontbrekend', 'bomen', 'centrumboom', 'geoorloofdheid', 'toestemming-nabuur')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ontbrekend', 'bomen', 'centrumboom', 'verzetsrecht', 'hoger-dan-scheidsmuur')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ontbrekend', 'bomen', 'centrumboom', 'schadevergoeding', 'datum-aanmaning')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ontbrekend', 'bomen', 'buitenboom', 'geoorloofdheid', 'toestemming-nabuur')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ontbrekend', 'bomen', 'buitenboom', 'verzetsrecht', 'hoger-dan-scheidsmuur')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ontbrekend', 'bomen', 'buitenboom', 'schadevergoeding', 'datum-aanmaning')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centimeters', 'bomen', 'centrumboom', 100, 'fictieve APV 2.75')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centimeters', 'bomen', 'buitenboom', 200, 'BW 5:42 lid 2')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'meters', 'bomen', 'centrumboom', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'meters', 'bomen', 'buitenboom', 2)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'centimeters', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'centimeters', 'bomen', 'centrumboom', 100, 'fictieve APV 2.75')",
+        "struct('le:answer', 'centimeters', 'bomen', 'buitenboom', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "krijgt_een_minimale_afstand_van_centimeter_op_grond_van('bomen', E, F, G)",
+      "answers": [
+        "krijgt_een_minimale_afstand_van_centimeter_op_grond_van('bomen', 'centrumboom', 100, 'fictieve APV 2.75')",
+        "krijgt_een_minimale_afstand_van_centimeter_op_grond_van('bomen', 'buitenboom', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "krijgt_lokaal_een_afstand_van_centimeter_op_grond_van('bomen', H, I, J)",
+      "answers": [
+        "krijgt_lokaal_een_afstand_van_centimeter_op_grond_van('bomen', 'centrumboom', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "krijgt_lokaal_een_afstand_van_centimeter_op_grond_van('bomen', 'centrumboom', _10, _11)",
+      "answers": [
+        "krijgt_lokaal_een_afstand_van_centimeter_op_grond_van('bomen', 'centrumboom', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "krijgt_lokaal_een_afstand_van_centimeter_op_grond_van('bomen', 'buitenboom', _10, _11)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'meters', M, N, O)",
+      "answers": [
+        "struct('le:answer', 'meters', 'bomen', 'centrumboom', 1)",
+        "struct('le:answer', 'meters', 'bomen', 'buitenboom', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "krijgt_een_minimale_afstand_van_meter('bomen', P, Q)",
+      "answers": [
+        "krijgt_een_minimale_afstand_van_meter('bomen', 'centrumboom', 1)",
+        "krijgt_een_minimale_afstand_van_meter('bomen', 'buitenboom', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 100, 100, R)",
+      "answers": [
+        "struct('le:divide', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 100, 100, S)",
+      "answers": [
+        "struct('le:quotient', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 200, 100, R)",
+      "answers": [
+        "struct('le:divide', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 200, 100, T)",
+      "answers": [
+        "struct('le:quotient', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'ontbrekend', U, V, W, X)",
+      "answers": [
+        "struct('le:answer', 'ontbrekend', 'bomen', 'centrumboom', 'geoorloofdheid', 'toestemming-nabuur')",
+        "struct('le:answer', 'ontbrekend', 'bomen', 'centrumboom', 'verzetsrecht', 'hoger-dan-scheidsmuur')",
+        "struct('le:answer', 'ontbrekend', 'bomen', 'centrumboom', 'schadevergoeding', 'datum-aanmaning')",
+        "struct('le:answer', 'ontbrekend', 'bomen', 'buitenboom', 'geoorloofdheid', 'toestemming-nabuur')",
+        "struct('le:answer', 'ontbrekend', 'bomen', 'buitenboom', 'verzetsrecht', 'hoger-dan-scheidsmuur')",
+        "struct('le:answer', 'ontbrekend', 'bomen', 'buitenboom', 'schadevergoeding', 'datum-aanmaning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "mist_voor_het_gegeven('bomen', Y, Z, A1)",
+      "answers": [
+        "mist_voor_het_gegeven('bomen', 'centrumboom', 'geoorloofdheid', 'toestemming-nabuur')",
+        "mist_voor_het_gegeven('bomen', 'centrumboom', 'verzetsrecht', 'hoger-dan-scheidsmuur')",
+        "mist_voor_het_gegeven('bomen', 'centrumboom', 'schadevergoeding', 'datum-aanmaning')",
+        "mist_voor_het_gegeven('bomen', 'buitenboom', 'geoorloofdheid', 'toestemming-nabuur')",
+        "mist_voor_het_gegeven('bomen', 'buitenboom', 'verzetsrecht', 'hoger-dan-scheidsmuur')",
+        "mist_voor_het_gegeven('bomen', 'buitenboom', 'schadevergoeding', 'datum-aanmaning')"
+      ]
+    }
+  ]
+}

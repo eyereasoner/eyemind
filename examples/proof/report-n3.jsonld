@@ -1,0 +1,1886 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), iri('http://www.w3.org/2000/10/swap/log#outputString'), literal('- http://example.org/shop#apple: 6 x 0.50 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), iri('http://www.w3.org/2000/10/swap/log#outputString'), literal('- http://example.org/shop#pear: 4 x 0.75 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), iri('http://www.w3.org/2000/10/swap/log#outputString'), literal('- http://example.org/shop#apple: 6 x 0.50 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "iri('http://example.org/shop#apple')"
+        },
+        {
+          "variable": "P",
+          "value": "0.5"
+        },
+        {
+          "variable": "Q",
+          "value": "6"
+        },
+        {
+          "variable": "Cost",
+          "value": "3.0"
+        },
+        {
+          "variable": "U",
+          "value": "literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Line",
+          "value": "literal('- http://example.org/shop#apple: 6 x 0.50 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/shop#apple'), iri('http://example.org/shop#price'), 0.5)",
+        "rdf(iri('http://example.org/shop#apple'), iri('http://example.org/shop#qty'), 6)",
+        "n3_math_product([0.5, 6], 3.0)",
+        "n3_log_uri(iri('http://example.org/shop#apple'), literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "n3_string_format([literal('- %s: %d x %.2f = %.2f\\n', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), 6, 0.5, 3.0], literal('- http://example.org/shop#apple: 6 x 0.50 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/shop#apple'), iri('http://example.org/shop#price'), 0.5)",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/shop#apple'), iri('http://example.org/shop#qty'), 6)",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), iri('http://www.w3.org/2000/10/swap/log#outputString'), literal('- http://example.org/shop#pear: 4 x 0.75 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "iri('http://example.org/shop#pear')"
+        },
+        {
+          "variable": "P",
+          "value": "0.75"
+        },
+        {
+          "variable": "Q",
+          "value": "4"
+        },
+        {
+          "variable": "Cost",
+          "value": "3.0"
+        },
+        {
+          "variable": "U",
+          "value": "literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Line",
+          "value": "literal('- http://example.org/shop#pear: 4 x 0.75 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/shop#pear'), iri('http://example.org/shop#price'), 0.75)",
+        "rdf(iri('http://example.org/shop#pear'), iri('http://example.org/shop#qty'), 4)",
+        "n3_math_product([0.75, 4], 3.0)",
+        "n3_log_uri(iri('http://example.org/shop#pear'), literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "n3_string_format([literal('- %s: %d x %.2f = %.2f\\n', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), 4, 0.75, 3.0], literal('- http://example.org/shop#pear: 4 x 0.75 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/shop#pear'), iri('http://example.org/shop#price'), 0.75)",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/shop#pear'), iri('http://example.org/shop#qty'), 4)",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), iri('http://www.w3.org/2000/10/swap/log#outputString'), literal('- http://example.org/shop#apple: 6 x 0.50 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), iri('http://www.w3.org/2000/10/swap/log#outputString'), literal('- http://example.org/shop#pear: 4 x 0.75 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('http://www.w3.org/2000/10/swap/log#outputString'), B)",
+      "answers": [
+        "rdf(literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), iri('http://www.w3.org/2000/10/swap/log#outputString'), literal('- http://example.org/shop#apple: 6 x 0.50 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), iri('http://www.w3.org/2000/10/swap/log#outputString'), literal('- http://example.org/shop#pear: 4 x 0.75 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('http://example.org/shop#a'), iri('http://www.w3.org/2000/10/swap/log#outputString'), literal('Order\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(C, iri('http://example.org/shop#price'), D)",
+      "answers": [
+        "rdf(iri('http://example.org/shop#apple'), iri('http://example.org/shop#price'), 0.5)",
+        "rdf(iri('http://example.org/shop#pear'), iri('http://example.org/shop#price'), 0.75)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/shop#apple'), iri('http://example.org/shop#qty'), E)",
+      "answers": [
+        "rdf(iri('http://example.org/shop#apple'), iri('http://example.org/shop#qty'), 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([0.5, 6], F)",
+      "answers": [
+        "n3_math_product([0.5, 6], 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0.5, 6], [G, ...H])",
+      "answers": [
+        "n3_nums([0.5, 6], [0.5, 6])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0.5, 6], [I, ...J])",
+      "answers": [
+        "n3_nums_([0.5, 6], [0.5, 6])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(0.5, K)",
+      "answers": [
+        "n3_num(0.5, 0.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([6], L)",
+      "answers": [
+        "n3_nums_([6], [6])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(6, M)",
+      "answers": [
+        "n3_num(6, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([], N)",
+      "answers": [
+        "n3_nums_([], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([6], 0.5, O)",
+      "answers": [
+        "n3_product([6], 0.5, 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([], 3.0, P)",
+      "answers": [
+        "n3_product([], 3.0, 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(3.0, Q)",
+      "answers": [
+        "n3_result(3.0, 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_log_uri(iri('http://example.org/shop#apple'), R)",
+      "answers": [
+        "n3_log_uri(iri('http://example.org/shop#apple'), literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_str_result('http://example.org/shop#apple', S)",
+      "answers": [
+        "n3_str_result('http://example.org/shop#apple', literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_string_format([literal('- %s: %d x %.2f = %.2f\\n', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), 6, 0.5, 3.0], T)",
+      "answers": [
+        "n3_string_format([literal('- %s: %d x %.2f = %.2f\\n', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), 6, 0.5, 3.0], literal('- http://example.org/shop#apple: 6 x 0.50 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_str(literal('- %s: %d x %.2f = %.2f\\n', datatype('http://www.w3.org/2001/XMLSchema#string')), U)",
+      "answers": [
+        "n3_str(literal('- %s: %d x %.2f = %.2f\\n', datatype('http://www.w3.org/2001/XMLSchema#string')), '- %s: %d x %.2f = %.2f\\n')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format(['-', ' ', '%', 's', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), 6, 0.5, 3.0], V)",
+      "answers": [
+        "n3_format(['-', ' ', '%', 's', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), 6, 0.5, 3.0], ['-', ' ', 'h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format([' ', '%', 's', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), 6, 0.5, 3.0], W)",
+      "answers": [
+        "n3_format([' ', '%', 's', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), 6, 0.5, 3.0], [' ', 'h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format(['%', 's', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), 6, 0.5, 3.0], X)",
+      "answers": [
+        "n3_format(['%', 's', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), 6, 0.5, 3.0], ['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_spec(['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], Y, Z, A1, B1, C1)",
+      "answers": [
+        "n3_spec(['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], 'none', 'none', 'none', 's', [':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_flag(['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], D1, E1)",
+      "answers": [
+        "n3_flag(['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], 'none', ['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_int_prefix(['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], F1, G1)",
+      "answers": [
+        "n3_int_prefix(['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], 'none', ['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_digit_prefix(['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], H1, I1)",
+      "answers": [
+        "n3_digit_prefix(['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [], ['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_digits_value([], J1)",
+      "answers": [
+        "n3_digits_value([], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_prec(['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], K1, [L1, ...M1])",
+      "answers": [
+        "n3_prec(['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], 'none', ['s', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_conv('s', 'none', literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), N1)",
+      "answers": [
+        "n3_conv('s', 'none', literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), ['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_str(literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), O1)",
+      "answers": [
+        "n3_str(literal('http://example.org/shop#apple', datatype('http://www.w3.org/2001/XMLSchema#string')), 'http://example.org/shop#apple')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_width('none', 'none', ['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], P1)",
+      "answers": [
+        "n3_width('none', 'none', ['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], ['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format([':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [6, 0.5, 3.0], Q1)",
+      "answers": [
+        "n3_format([':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [6, 0.5, 3.0], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format([' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [6, 0.5, 3.0], R1)",
+      "answers": [
+        "n3_format([' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [6, 0.5, 3.0], [' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format(['%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [6, 0.5, 3.0], S1)",
+      "answers": [
+        "n3_format(['%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [6, 0.5, 3.0], ['6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_spec(['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], T1, U1, V1, W1, X1)",
+      "answers": [
+        "n3_spec(['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], 'none', 'none', 'none', 'd', [' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_flag(['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], Y1, Z1)",
+      "answers": [
+        "n3_flag(['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], 'none', ['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_int_prefix(['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], A2, B2)",
+      "answers": [
+        "n3_int_prefix(['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], 'none', ['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_digit_prefix(['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], C2, D2)",
+      "answers": [
+        "n3_digit_prefix(['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [], ['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_prec(['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], E2, [F2, ...G2])",
+      "answers": [
+        "n3_prec(['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], 'none', ['d', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_conv('d', 'none', 6, H2)",
+      "answers": [
+        "n3_conv('d', 'none', 6, ['6'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_round(6, I2)",
+      "answers": [
+        "n3_round(6, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_round_(6, J2)",
+      "answers": [
+        "n3_round_(6, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_width('none', 'none', ['6'], K2)",
+      "answers": [
+        "n3_width('none', 'none', ['6'], ['6'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format([' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.5, 3.0], L2)",
+      "answers": [
+        "n3_format([' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.5, 3.0], [' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format(['x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.5, 3.0], M2)",
+      "answers": [
+        "n3_format(['x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.5, 3.0], ['x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format([' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.5, 3.0], N2)",
+      "answers": [
+        "n3_format([' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.5, 3.0], [' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format(['%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.5, 3.0], O2)",
+      "answers": [
+        "n3_format(['%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.5, 3.0], ['0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_spec(['.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], P2, Q2, R2, S2, T2)",
+      "answers": [
+        "n3_spec(['.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], 'none', 'none', 2, 'f', [' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_flag(['.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], U2, V2)",
+      "answers": [
+        "n3_flag(['.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], 'none', ['.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_int_prefix(['.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], W2, X2)",
+      "answers": [
+        "n3_int_prefix(['.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], 'none', ['.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_digit_prefix(['.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], Y2, Z2)",
+      "answers": [
+        "n3_digit_prefix(['.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [], ['.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_prec(['.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], A3, [B3, ...C3])",
+      "answers": [
+        "n3_prec(['.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], 2, ['f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_int_prefix(['2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], D3, [E3, ...F3])",
+      "answers": [
+        "n3_int_prefix(['2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], 2, ['f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_digit_prefix(['2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], G3, [H3, ...I3])",
+      "answers": [
+        "n3_digit_prefix(['2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], ['2'], ['f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_digit_prefix(['f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], J3, [K3, ...L3])",
+      "answers": [
+        "n3_digit_prefix(['f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [], ['f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_digits_value(['2'], M3)",
+      "answers": [
+        "n3_digits_value(['2'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_conv('f', 2, 0.5, N3)",
+      "answers": [
+        "n3_conv('f', 2, 0.5, ['0', '.', '5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_fixed(0.5, 2, O3)",
+      "answers": [
+        "n3_fixed(0.5, 2, '0.50')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_round(mul(abs(0.5), pow(10, 2)), P3)",
+      "answers": [
+        "n3_round(mul(abs(0.5), pow(10, 2)), 50)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_round_(50.0, Q3)",
+      "answers": [
+        "n3_round_(50.0, 50)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_pad(['5', '0'], 2, R3)",
+      "answers": [
+        "n3_pad(['5', '0'], 2, ['0', '5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length(['5', '0'], S3)",
+      "answers": [
+        "n3_length(['5', '0'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length(['0'], T3)",
+      "answers": [
+        "n3_length(['0'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length([], U3)",
+      "answers": [
+        "n3_length([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_pad(['0', '5', '0'], 2, V3)",
+      "answers": [
+        "n3_pad(['0', '5', '0'], 2, ['0', '5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length(['0', '5', '0'], W3)",
+      "answers": [
+        "n3_length(['0', '5', '0'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_split_at_end(['0', '5', '0'], 2, X3, Y3)",
+      "answers": [
+        "n3_split_at_end(['0', '5', '0'], 2, ['0'], ['5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_take(1, ['0', '5', '0'], Z3, A4)",
+      "answers": [
+        "n3_take(1, ['0', '5', '0'], ['0'], ['5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_take(0, ['5', '0'], B4, C4)",
+      "answers": [
+        "n3_take(0, ['5', '0'], [], ['5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sign(0.5, 50, D4)",
+      "answers": [
+        "n3_sign(0.5, 50, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_concat_chars([[], ['0'], ['.'], ['5', '0']], E4)",
+      "answers": [
+        "n3_concat_chars([[], ['0'], ['.'], ['5', '0']], ['0', '.', '5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_concat_chars([['0'], ['.'], ['5', '0']], F4)",
+      "answers": [
+        "n3_concat_chars([['0'], ['.'], ['5', '0']], ['0', '.', '5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_concat_chars([['.'], ['5', '0']], G4)",
+      "answers": [
+        "n3_concat_chars([['.'], ['5', '0']], ['.', '5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_concat_chars([['5', '0']], H4)",
+      "answers": [
+        "n3_concat_chars([['5', '0']], ['5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_concat_chars([], I4)",
+      "answers": [
+        "n3_concat_chars([], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['5', '0'], [], J4)",
+      "answers": [
+        "n3_append(['5', '0'], [], ['5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['0'], [], K4)",
+      "answers": [
+        "n3_append(['0'], [], ['0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], [], L4)",
+      "answers": [
+        "n3_append([], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['.'], ['5', '0'], M4)",
+      "answers": [
+        "n3_append(['.'], ['5', '0'], ['.', '5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], ['5', '0'], N4)",
+      "answers": [
+        "n3_append([], ['5', '0'], ['5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['0'], ['.', '5', '0'], O4)",
+      "answers": [
+        "n3_append(['0'], ['.', '5', '0'], ['0', '.', '5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], ['.', '5', '0'], P4)",
+      "answers": [
+        "n3_append([], ['.', '5', '0'], ['.', '5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], ['0', '.', '5', '0'], Q4)",
+      "answers": [
+        "n3_append([], ['0', '.', '5', '0'], ['0', '.', '5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_width('none', 'none', ['0', '.', '5', '0'], R4)",
+      "answers": [
+        "n3_width('none', 'none', ['0', '.', '5', '0'], ['0', '.', '5', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format([' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [3.0], S4)",
+      "answers": [
+        "n3_format([' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [3.0], [' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format(['=', ' ', '%', '.', '2', 'f', '\\n'], [3.0], T4)",
+      "answers": [
+        "n3_format(['=', ' ', '%', '.', '2', 'f', '\\n'], [3.0], ['=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format([' ', '%', '.', '2', 'f', '\\n'], [3.0], U4)",
+      "answers": [
+        "n3_format([' ', '%', '.', '2', 'f', '\\n'], [3.0], [' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format(['%', '.', '2', 'f', '\\n'], [3.0], V4)",
+      "answers": [
+        "n3_format(['%', '.', '2', 'f', '\\n'], [3.0], ['3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_spec(['.', '2', 'f', '\\n'], W4, X4, Y4, Z4, A5)",
+      "answers": [
+        "n3_spec(['.', '2', 'f', '\\n'], 'none', 'none', 2, 'f', ['\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_flag(['.', '2', 'f', '\\n'], B5, C5)",
+      "answers": [
+        "n3_flag(['.', '2', 'f', '\\n'], 'none', ['.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_int_prefix(['.', '2', 'f', '\\n'], D5, E5)",
+      "answers": [
+        "n3_int_prefix(['.', '2', 'f', '\\n'], 'none', ['.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_digit_prefix(['.', '2', 'f', '\\n'], F5, G5)",
+      "answers": [
+        "n3_digit_prefix(['.', '2', 'f', '\\n'], [], ['.', '2', 'f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_prec(['.', '2', 'f', '\\n'], H5, [I5, ...J5])",
+      "answers": [
+        "n3_prec(['.', '2', 'f', '\\n'], 2, ['f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_int_prefix(['2', 'f', '\\n'], K5, [L5, ...M5])",
+      "answers": [
+        "n3_int_prefix(['2', 'f', '\\n'], 2, ['f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_digit_prefix(['2', 'f', '\\n'], N5, [O5, ...P5])",
+      "answers": [
+        "n3_digit_prefix(['2', 'f', '\\n'], ['2'], ['f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_digit_prefix(['f', '\\n'], Q5, [R5, ...S5])",
+      "answers": [
+        "n3_digit_prefix(['f', '\\n'], [], ['f', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_conv('f', 2, 3.0, T5)",
+      "answers": [
+        "n3_conv('f', 2, 3.0, ['3', '.', '0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(3.0, U5)",
+      "answers": [
+        "n3_num(3.0, 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_fixed(3.0, 2, V5)",
+      "answers": [
+        "n3_fixed(3.0, 2, '3.00')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_round(mul(abs(3.0), pow(10, 2)), W5)",
+      "answers": [
+        "n3_round(mul(abs(3.0), pow(10, 2)), 300)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_round_(300.0, X5)",
+      "answers": [
+        "n3_round_(300.0, 300)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_pad(['3', '0', '0'], 2, Y5)",
+      "answers": [
+        "n3_pad(['3', '0', '0'], 2, ['3', '0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length(['3', '0', '0'], Z5)",
+      "answers": [
+        "n3_length(['3', '0', '0'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length(['0', '0'], A6)",
+      "answers": [
+        "n3_length(['0', '0'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_split_at_end(['3', '0', '0'], 2, B6, C6)",
+      "answers": [
+        "n3_split_at_end(['3', '0', '0'], 2, ['3'], ['0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_take(1, ['3', '0', '0'], D6, E6)",
+      "answers": [
+        "n3_take(1, ['3', '0', '0'], ['3'], ['0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_take(0, ['0', '0'], F6, G6)",
+      "answers": [
+        "n3_take(0, ['0', '0'], [], ['0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sign(3.0, 300, H6)",
+      "answers": [
+        "n3_sign(3.0, 300, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_concat_chars([[], ['3'], ['.'], ['0', '0']], I6)",
+      "answers": [
+        "n3_concat_chars([[], ['3'], ['.'], ['0', '0']], ['3', '.', '0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_concat_chars([['3'], ['.'], ['0', '0']], J6)",
+      "answers": [
+        "n3_concat_chars([['3'], ['.'], ['0', '0']], ['3', '.', '0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_concat_chars([['.'], ['0', '0']], K6)",
+      "answers": [
+        "n3_concat_chars([['.'], ['0', '0']], ['.', '0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_concat_chars([['0', '0']], L6)",
+      "answers": [
+        "n3_concat_chars([['0', '0']], ['0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['0', '0'], [], M6)",
+      "answers": [
+        "n3_append(['0', '0'], [], ['0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['.'], ['0', '0'], N6)",
+      "answers": [
+        "n3_append(['.'], ['0', '0'], ['.', '0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], ['0', '0'], O6)",
+      "answers": [
+        "n3_append([], ['0', '0'], ['0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['3'], ['.', '0', '0'], P6)",
+      "answers": [
+        "n3_append(['3'], ['.', '0', '0'], ['3', '.', '0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], ['.', '0', '0'], Q6)",
+      "answers": [
+        "n3_append([], ['.', '0', '0'], ['.', '0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], ['3', '.', '0', '0'], R6)",
+      "answers": [
+        "n3_append([], ['3', '.', '0', '0'], ['3', '.', '0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_width('none', 'none', ['3', '.', '0', '0'], S6)",
+      "answers": [
+        "n3_width('none', 'none', ['3', '.', '0', '0'], ['3', '.', '0', '0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format(['\\n'], [], T6)",
+      "answers": [
+        "n3_format(['\\n'], [], ['\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format([], [], U6)",
+      "answers": [
+        "n3_format([], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['3', '.', '0', '0'], ['\\n'], V6)",
+      "answers": [
+        "n3_append(['3', '.', '0', '0'], ['\\n'], ['3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['.', '0', '0'], ['\\n'], W6)",
+      "answers": [
+        "n3_append(['.', '0', '0'], ['\\n'], ['.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['0', '0'], ['\\n'], X6)",
+      "answers": [
+        "n3_append(['0', '0'], ['\\n'], ['0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['0'], ['\\n'], Y6)",
+      "answers": [
+        "n3_append(['0'], ['\\n'], ['0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], ['\\n'], Z6)",
+      "answers": [
+        "n3_append([], ['\\n'], ['\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['0', '.', '5', '0'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], A7)",
+      "answers": [
+        "n3_append(['0', '.', '5', '0'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['.', '5', '0'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], B7)",
+      "answers": [
+        "n3_append(['.', '5', '0'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['5', '0'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], C7)",
+      "answers": [
+        "n3_append(['5', '0'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['0'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], D7)",
+      "answers": [
+        "n3_append(['0'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], E7)",
+      "answers": [
+        "n3_append([], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['6'], [' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], F7)",
+      "answers": [
+        "n3_append(['6'], [' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], [' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], G7)",
+      "answers": [
+        "n3_append([], [' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], [' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], H7)",
+      "answers": [
+        "n3_append(['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['t', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], I7)",
+      "answers": [
+        "n3_append(['t', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['t', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['t', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], J7)",
+      "answers": [
+        "n3_append(['t', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['t', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], K7)",
+      "answers": [
+        "n3_append(['p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], L7)",
+      "answers": [
+        "n3_append([':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], [':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], M7)",
+      "answers": [
+        "n3_append(['/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], N7)",
+      "answers": [
+        "n3_append(['/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], O7)",
+      "answers": [
+        "n3_append(['e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], P7)",
+      "answers": [
+        "n3_append(['x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], Q7)",
+      "answers": [
+        "n3_append(['a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['m', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], R7)",
+      "answers": [
+        "n3_append(['m', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['m', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], S7)",
+      "answers": [
+        "n3_append(['p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], T7)",
+      "answers": [
+        "n3_append(['l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], U7)",
+      "answers": [
+        "n3_append(['e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], V7)",
+      "answers": [
+        "n3_append(['.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], W7)",
+      "answers": [
+        "n3_append(['o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], X7)",
+      "answers": [
+        "n3_append(['r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['r', 'g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], Y7)",
+      "answers": [
+        "n3_append(['g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['g', '/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], Z7)",
+      "answers": [
+        "n3_append(['/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['/', 's', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['s', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], A8)",
+      "answers": [
+        "n3_append(['s', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['s', 'h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], B8)",
+      "answers": [
+        "n3_append(['h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['h', 'o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], C8)",
+      "answers": [
+        "n3_append(['o', 'p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['o', 'p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], D8)",
+      "answers": [
+        "n3_append(['p', '#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['p', '#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], E8)",
+      "answers": [
+        "n3_append(['#', 'a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['#', 'a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], F8)",
+      "answers": [
+        "n3_append(['a', 'p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['a', 'p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], G8)",
+      "answers": [
+        "n3_append(['p', 'p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['p', 'p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], H8)",
+      "answers": [
+        "n3_append(['p', 'l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['p', 'l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], I8)",
+      "answers": [
+        "n3_append(['l', 'e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['l', 'e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], J8)",
+      "answers": [
+        "n3_append(['e'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['e', ':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], K8)",
+      "answers": [
+        "n3_append([], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], [':', ' ', '6', ' ', 'x', ' ', '0', '.', '5', '0', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_str_result('- http://example.org/shop#apple: 6 x 0.50 = 3.00\\n', L8)",
+      "answers": [
+        "n3_str_result('- http://example.org/shop#apple: 6 x 0.50 = 3.00\\n', literal('- http://example.org/shop#apple: 6 x 0.50 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/shop#pear'), iri('http://example.org/shop#qty'), E)",
+      "answers": [
+        "rdf(iri('http://example.org/shop#pear'), iri('http://example.org/shop#qty'), 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([0.75, 4], F)",
+      "answers": [
+        "n3_math_product([0.75, 4], 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0.75, 4], [M8, ...N8])",
+      "answers": [
+        "n3_nums([0.75, 4], [0.75, 4])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0.75, 4], [O8, ...P8])",
+      "answers": [
+        "n3_nums_([0.75, 4], [0.75, 4])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(0.75, Q8)",
+      "answers": [
+        "n3_num(0.75, 0.75)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([4], R8)",
+      "answers": [
+        "n3_nums_([4], [4])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(4, S8)",
+      "answers": [
+        "n3_num(4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([4], 0.75, T8)",
+      "answers": [
+        "n3_product([4], 0.75, 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_log_uri(iri('http://example.org/shop#pear'), R)",
+      "answers": [
+        "n3_log_uri(iri('http://example.org/shop#pear'), literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_str_result('http://example.org/shop#pear', U8)",
+      "answers": [
+        "n3_str_result('http://example.org/shop#pear', literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_string_format([literal('- %s: %d x %.2f = %.2f\\n', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), 4, 0.75, 3.0], T)",
+      "answers": [
+        "n3_string_format([literal('- %s: %d x %.2f = %.2f\\n', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), 4, 0.75, 3.0], literal('- http://example.org/shop#pear: 4 x 0.75 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format(['-', ' ', '%', 's', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), 4, 0.75, 3.0], V8)",
+      "answers": [
+        "n3_format(['-', ' ', '%', 's', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), 4, 0.75, 3.0], ['-', ' ', 'h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format([' ', '%', 's', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), 4, 0.75, 3.0], W8)",
+      "answers": [
+        "n3_format([' ', '%', 's', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), 4, 0.75, 3.0], [' ', 'h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format(['%', 's', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), 4, 0.75, 3.0], X8)",
+      "answers": [
+        "n3_format(['%', 's', ':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), 4, 0.75, 3.0], ['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_conv('s', 'none', literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), Y8)",
+      "answers": [
+        "n3_conv('s', 'none', literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), ['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_str(literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), Z8)",
+      "answers": [
+        "n3_str(literal('http://example.org/shop#pear', datatype('http://www.w3.org/2001/XMLSchema#string')), 'http://example.org/shop#pear')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_width('none', 'none', ['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], A9)",
+      "answers": [
+        "n3_width('none', 'none', ['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], ['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format([':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [4, 0.75, 3.0], B9)",
+      "answers": [
+        "n3_format([':', ' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [4, 0.75, 3.0], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format([' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [4, 0.75, 3.0], C9)",
+      "answers": [
+        "n3_format([' ', '%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [4, 0.75, 3.0], [' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format(['%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [4, 0.75, 3.0], D9)",
+      "answers": [
+        "n3_format(['%', 'd', ' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [4, 0.75, 3.0], ['4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_conv('d', 'none', 4, E9)",
+      "answers": [
+        "n3_conv('d', 'none', 4, ['4'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_round(4, F9)",
+      "answers": [
+        "n3_round(4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_round_(4, G9)",
+      "answers": [
+        "n3_round_(4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_width('none', 'none', ['4'], H9)",
+      "answers": [
+        "n3_width('none', 'none', ['4'], ['4'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format([' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.75, 3.0], I9)",
+      "answers": [
+        "n3_format([' ', 'x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.75, 3.0], [' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format(['x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.75, 3.0], J9)",
+      "answers": [
+        "n3_format(['x', ' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.75, 3.0], ['x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format([' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.75, 3.0], K9)",
+      "answers": [
+        "n3_format([' ', '%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.75, 3.0], [' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_format(['%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.75, 3.0], L9)",
+      "answers": [
+        "n3_format(['%', '.', '2', 'f', ' ', '=', ' ', '%', '.', '2', 'f', '\\n'], [0.75, 3.0], ['0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_conv('f', 2, 0.75, M9)",
+      "answers": [
+        "n3_conv('f', 2, 0.75, ['0', '.', '7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_fixed(0.75, 2, N9)",
+      "answers": [
+        "n3_fixed(0.75, 2, '0.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_round(mul(abs(0.75), pow(10, 2)), O9)",
+      "answers": [
+        "n3_round(mul(abs(0.75), pow(10, 2)), 75)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_round_(75.0, P9)",
+      "answers": [
+        "n3_round_(75.0, 75)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_pad(['7', '5'], 2, Q9)",
+      "answers": [
+        "n3_pad(['7', '5'], 2, ['0', '7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length(['7', '5'], R9)",
+      "answers": [
+        "n3_length(['7', '5'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length(['5'], S9)",
+      "answers": [
+        "n3_length(['5'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_pad(['0', '7', '5'], 2, T9)",
+      "answers": [
+        "n3_pad(['0', '7', '5'], 2, ['0', '7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length(['0', '7', '5'], U9)",
+      "answers": [
+        "n3_length(['0', '7', '5'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_split_at_end(['0', '7', '5'], 2, V9, W9)",
+      "answers": [
+        "n3_split_at_end(['0', '7', '5'], 2, ['0'], ['7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_take(1, ['0', '7', '5'], X9, Y9)",
+      "answers": [
+        "n3_take(1, ['0', '7', '5'], ['0'], ['7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_take(0, ['7', '5'], Z9, A10)",
+      "answers": [
+        "n3_take(0, ['7', '5'], [], ['7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sign(0.75, 75, B10)",
+      "answers": [
+        "n3_sign(0.75, 75, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_concat_chars([[], ['0'], ['.'], ['7', '5']], C10)",
+      "answers": [
+        "n3_concat_chars([[], ['0'], ['.'], ['7', '5']], ['0', '.', '7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_concat_chars([['0'], ['.'], ['7', '5']], D10)",
+      "answers": [
+        "n3_concat_chars([['0'], ['.'], ['7', '5']], ['0', '.', '7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_concat_chars([['.'], ['7', '5']], E10)",
+      "answers": [
+        "n3_concat_chars([['.'], ['7', '5']], ['.', '7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_concat_chars([['7', '5']], F10)",
+      "answers": [
+        "n3_concat_chars([['7', '5']], ['7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['7', '5'], [], G10)",
+      "answers": [
+        "n3_append(['7', '5'], [], ['7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['5'], [], H10)",
+      "answers": [
+        "n3_append(['5'], [], ['5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['.'], ['7', '5'], I10)",
+      "answers": [
+        "n3_append(['.'], ['7', '5'], ['.', '7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], ['7', '5'], J10)",
+      "answers": [
+        "n3_append([], ['7', '5'], ['7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['0'], ['.', '7', '5'], K10)",
+      "answers": [
+        "n3_append(['0'], ['.', '7', '5'], ['0', '.', '7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], ['.', '7', '5'], L10)",
+      "answers": [
+        "n3_append([], ['.', '7', '5'], ['.', '7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], ['0', '.', '7', '5'], M10)",
+      "answers": [
+        "n3_append([], ['0', '.', '7', '5'], ['0', '.', '7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_width('none', 'none', ['0', '.', '7', '5'], N10)",
+      "answers": [
+        "n3_width('none', 'none', ['0', '.', '7', '5'], ['0', '.', '7', '5'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['0', '.', '7', '5'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], O10)",
+      "answers": [
+        "n3_append(['0', '.', '7', '5'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['.', '7', '5'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], P10)",
+      "answers": [
+        "n3_append(['.', '7', '5'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['7', '5'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], Q10)",
+      "answers": [
+        "n3_append(['7', '5'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['5'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], R10)",
+      "answers": [
+        "n3_append(['5'], [' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['4'], [' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], S10)",
+      "answers": [
+        "n3_append(['4'], [' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], [' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], T10)",
+      "answers": [
+        "n3_append([], [' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], [' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], U10)",
+      "answers": [
+        "n3_append(['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['h', 't', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['t', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], V10)",
+      "answers": [
+        "n3_append(['t', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['t', 't', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['t', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], W10)",
+      "answers": [
+        "n3_append(['t', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['t', 'p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], X10)",
+      "answers": [
+        "n3_append(['p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['p', ':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], Y10)",
+      "answers": [
+        "n3_append([':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], [':', '/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], Z10)",
+      "answers": [
+        "n3_append(['/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['/', '/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], A11)",
+      "answers": [
+        "n3_append(['/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['/', 'e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], B11)",
+      "answers": [
+        "n3_append(['e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['e', 'x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], C11)",
+      "answers": [
+        "n3_append(['x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['x', 'a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], D11)",
+      "answers": [
+        "n3_append(['a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['a', 'm', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['m', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], E11)",
+      "answers": [
+        "n3_append(['m', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['m', 'p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], F11)",
+      "answers": [
+        "n3_append(['p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['p', 'l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], G11)",
+      "answers": [
+        "n3_append(['l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['l', 'e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], H11)",
+      "answers": [
+        "n3_append(['e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['e', '.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], I11)",
+      "answers": [
+        "n3_append(['.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['.', 'o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], J11)",
+      "answers": [
+        "n3_append(['o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['o', 'r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], K11)",
+      "answers": [
+        "n3_append(['r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['r', 'g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], L11)",
+      "answers": [
+        "n3_append(['g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['g', '/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], M11)",
+      "answers": [
+        "n3_append(['/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['/', 's', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['s', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], N11)",
+      "answers": [
+        "n3_append(['s', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['s', 'h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], O11)",
+      "answers": [
+        "n3_append(['h', 'o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['h', 'o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], P11)",
+      "answers": [
+        "n3_append(['o', 'p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['o', 'p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], Q11)",
+      "answers": [
+        "n3_append(['p', '#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['p', '#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], R11)",
+      "answers": [
+        "n3_append(['#', 'p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['#', 'p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], S11)",
+      "answers": [
+        "n3_append(['p', 'e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['p', 'e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], T11)",
+      "answers": [
+        "n3_append(['e', 'a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['e', 'a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], U11)",
+      "answers": [
+        "n3_append(['a', 'r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['a', 'r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append(['r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], V11)",
+      "answers": [
+        "n3_append(['r'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], ['r', ':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_append([], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], W11)",
+      "answers": [
+        "n3_append([], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'], [':', ' ', '4', ' ', 'x', ' ', '0', '.', '7', '5', ' ', '=', ' ', '3', '.', '0', '0', '\\n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_str_result('- http://example.org/shop#pear: 4 x 0.75 = 3.00\\n', X11)",
+      "answers": [
+        "n3_str_result('- http://example.org/shop#pear: 4 x 0.75 = 3.00\\n', literal('- http://example.org/shop#pear: 4 x 0.75 = 3.00\\n', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    }
+  ]
+}

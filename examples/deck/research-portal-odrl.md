@@ -2,7 +2,7 @@
 
 *The research portal's policy gate as an ODRL snapshot, with a derived recipient jurisdiction.*
 
-[research-portal-odrl.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/research-portal-odrl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-portal-odrl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-portal-odrl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-portal-odrl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=research-portal-odrl)
+[research-portal-odrl.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/research-portal-odrl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-portal-odrl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-portal-odrl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-portal-odrl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=research-portal-odrl)
 
 ---
 
@@ -95,7 +95,7 @@ device decisions of gate 2 or compliance with the law.
 ```sh
 node bin/eyemind.js --odrl --owl2rl examples/research-portal-odrl.ttl
 node bin/eyemind.js --odrl --owl2rl --proof examples/research-portal-odrl.ttl
-node bin/eyemind.js --odrl --owl2rl --check-proof examples/proof/research-portal-odrl.js examples/research-portal-odrl.ttl
+node bin/eyemind.js --odrl --owl2rl --check-proof examples/proof/research-portal-odrl.jsonld examples/research-portal-odrl.ttl
 ```
 
 Run with `--odrl` alone: the jurisdiction observation is missing, so every

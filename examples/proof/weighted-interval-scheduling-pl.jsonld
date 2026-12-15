@@ -1,0 +1,5831 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['candidate_count', 8])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['best_value', 13])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['chosen_interval', interval(1, 1, 4, 5)])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['chosen_interval', interval(4, 4, 7, 4)])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['chosen_interval', interval(8, 8, 11, 4)])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Step",
+      "fact": "weighted_interval_answer('candidate_count', 8)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "I__0",
+          "value": "A"
+        },
+        {
+          "variable": "Start__1",
+          "value": "B"
+        },
+        {
+          "variable": "Finish__2",
+          "value": "C"
+        },
+        {
+          "variable": "Value__3",
+          "value": "D"
+        },
+        {
+          "variable": "_4",
+          "value": "[[1, 1, 4, 5], [2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]]"
+        },
+        {
+          "variable": "_5",
+          "value": "[[1, 1, 4, 5], [2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]]"
+        },
+        {
+          "variable": "_6",
+          "value": "8"
+        },
+        {
+          "variable": "Count",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "findall_sorted([A, B, C, D], interval(A, B, C, D), [[1, 1, 4, 5], [2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]])",
+        "struct('$pl:distinct', [[1, 1, 4, 5], [2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], [[1, 1, 4, 5], [2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]])",
+        "struct('$pl:count', [[1, 1, 4, 5], [2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 8)",
+        "unify(8, 8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "weighted_interval_answer('best_value', 13)",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "[1, 4, 8]"
+        },
+        {
+          "variable": "Best",
+          "value": "13"
+        }
+      ],
+      "uses": [
+        "optimal_schedule([1, 4, 8], 13)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "optimal_schedule([1, 4, 8], 13)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Last",
+          "value": "8"
+        },
+        {
+          "variable": "Value",
+          "value": "13"
+        },
+        {
+          "variable": "Ids",
+          "value": "[1, 4, 8]"
+        }
+      ],
+      "uses": [
+        "last_interval(8)",
+        "best_to(8, 13)",
+        "chosen_to(8, [1, 4, 8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "best_to(8, 13)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "_0",
+          "value": "4"
+        },
+        {
+          "variable": "Take",
+          "value": "13"
+        },
+        {
+          "variable": "Skip",
+          "value": "10"
+        },
+        {
+          "variable": "_2",
+          "value": "13"
+        },
+        {
+          "variable": "_3",
+          "value": "10"
+        },
+        {
+          "variable": "Best",
+          "value": "13"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 8)",
+        "alternatives(8, 4, 13, 10)",
+        "once(or(and(is_number(13), unify(13, 13)), struct('$pl:eval', 13, 13)))",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "is(13, max(13, 10))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 8)",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "_1",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:best_to/2:bf', 8)",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "gt(8, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:best_to/2:bf', 8)",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Last",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "last_interval(8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alternatives(8, 4, 13, 10)",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "Skip",
+          "value": "10"
+        },
+        {
+          "variable": "Compatible",
+          "value": "4"
+        },
+        {
+          "variable": "Prefix",
+          "value": "9"
+        },
+        {
+          "variable": "_3",
+          "value": "4"
+        },
+        {
+          "variable": "_4",
+          "value": "9"
+        },
+        {
+          "variable": "Take",
+          "value": "13"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:4', 8, 4, 10, 4)",
+        "best_to(4, 9)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(9), unify(9, 9)), struct('$pl:eval', 9, 9)))",
+        "is(13, add(4, 9))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:4', 8, 4, 10, 4)",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "Skip",
+          "value": "10"
+        },
+        {
+          "variable": "Compatible",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:3', 8, 4, 10)",
+        "previous_compatible(8, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:3', 8, 4, 10)",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "Previous",
+          "value": "7"
+        },
+        {
+          "variable": "Skip",
+          "value": "10"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 8, 4, 7)",
+        "best_to(7, 10)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 8, 4, 7)",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "_0",
+          "value": "8"
+        },
+        {
+          "variable": "_1",
+          "value": "11"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "_2",
+          "value": "8"
+        },
+        {
+          "variable": "Previous",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 8)",
+        "interval(8, 8, 11, 4)",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "is(7, sub(8, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 8)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:alternatives/4:bfff', 8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:alternatives/4:bfff', 8)",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "best_to(7, 10)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        },
+        {
+          "variable": "Take",
+          "value": "10"
+        },
+        {
+          "variable": "Skip",
+          "value": "9"
+        },
+        {
+          "variable": "_2",
+          "value": "10"
+        },
+        {
+          "variable": "_3",
+          "value": "9"
+        },
+        {
+          "variable": "Best",
+          "value": "10"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 7)",
+        "alternatives(7, 3, 10, 9)",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "once(or(and(is_number(9), unify(9, 9)), struct('$pl:eval', 9, 9)))",
+        "is(10, max(10, 9))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 7)",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        },
+        {
+          "variable": "_1",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:best_to/2:bf', 7)",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "gt(7, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:best_to/2:bf', 7)",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "Previous",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 8, 4, 7)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alternatives(7, 3, 10, 9)",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        },
+        {
+          "variable": "Value",
+          "value": "2"
+        },
+        {
+          "variable": "Skip",
+          "value": "9"
+        },
+        {
+          "variable": "Compatible",
+          "value": "3"
+        },
+        {
+          "variable": "Prefix",
+          "value": "8"
+        },
+        {
+          "variable": "_3",
+          "value": "2"
+        },
+        {
+          "variable": "_4",
+          "value": "8"
+        },
+        {
+          "variable": "Take",
+          "value": "10"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:4', 7, 2, 9, 3)",
+        "best_to(3, 8)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "is(10, add(2, 8))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:4', 7, 2, 9, 3)",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        },
+        {
+          "variable": "Value",
+          "value": "2"
+        },
+        {
+          "variable": "Skip",
+          "value": "9"
+        },
+        {
+          "variable": "Compatible",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:3', 7, 2, 9)",
+        "previous_compatible(7, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:3', 7, 2, 9)",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        },
+        {
+          "variable": "Value",
+          "value": "2"
+        },
+        {
+          "variable": "Previous",
+          "value": "6"
+        },
+        {
+          "variable": "Skip",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 7, 2, 6)",
+        "best_to(6, 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 7, 2, 6)",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        },
+        {
+          "variable": "_0",
+          "value": "6"
+        },
+        {
+          "variable": "_1",
+          "value": "10"
+        },
+        {
+          "variable": "Value",
+          "value": "2"
+        },
+        {
+          "variable": "_2",
+          "value": "7"
+        },
+        {
+          "variable": "Previous",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 7)",
+        "interval(7, 6, 10, 2)",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "is(6, sub(7, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 7)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:alternatives/4:bfff', 7)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:alternatives/4:bfff', 7)",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 7)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "best_to(6, 9)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "6"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "Take",
+          "value": "8"
+        },
+        {
+          "variable": "Skip",
+          "value": "9"
+        },
+        {
+          "variable": "_2",
+          "value": "8"
+        },
+        {
+          "variable": "_3",
+          "value": "9"
+        },
+        {
+          "variable": "Best",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 6)",
+        "alternatives(6, 2, 8, 9)",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "once(or(and(is_number(9), unify(9, 9)), struct('$pl:eval', 9, 9)))",
+        "is(9, max(8, 9))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 6)",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "6"
+        },
+        {
+          "variable": "_1",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:best_to/2:bf', 6)",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "gt(6, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:best_to/2:bf', 6)",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        },
+        {
+          "variable": "Value",
+          "value": "2"
+        },
+        {
+          "variable": "Previous",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 7, 2, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alternatives(6, 2, 8, 9)",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "6"
+        },
+        {
+          "variable": "Value",
+          "value": "3"
+        },
+        {
+          "variable": "Skip",
+          "value": "9"
+        },
+        {
+          "variable": "Compatible",
+          "value": "2"
+        },
+        {
+          "variable": "Prefix",
+          "value": "5"
+        },
+        {
+          "variable": "_3",
+          "value": "3"
+        },
+        {
+          "variable": "_4",
+          "value": "5"
+        },
+        {
+          "variable": "Take",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:4', 6, 3, 9, 2)",
+        "best_to(2, 5)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(8, add(3, 5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:4', 6, 3, 9, 2)",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "6"
+        },
+        {
+          "variable": "Value",
+          "value": "3"
+        },
+        {
+          "variable": "Skip",
+          "value": "9"
+        },
+        {
+          "variable": "Compatible",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:3', 6, 3, 9)",
+        "previous_compatible(6, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:3', 6, 3, 9)",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "6"
+        },
+        {
+          "variable": "Value",
+          "value": "3"
+        },
+        {
+          "variable": "Previous",
+          "value": "5"
+        },
+        {
+          "variable": "Skip",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 6, 3, 5)",
+        "best_to(5, 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 6, 3, 5)",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "6"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        },
+        {
+          "variable": "_1",
+          "value": "9"
+        },
+        {
+          "variable": "Value",
+          "value": "3"
+        },
+        {
+          "variable": "_2",
+          "value": "6"
+        },
+        {
+          "variable": "Previous",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 6)",
+        "interval(6, 5, 9, 3)",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(5, sub(6, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 6)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:alternatives/4:bfff', 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:alternatives/4:bfff', 6)",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "best_to(5, 9)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "5"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "Take",
+          "value": "6"
+        },
+        {
+          "variable": "Skip",
+          "value": "9"
+        },
+        {
+          "variable": "_2",
+          "value": "6"
+        },
+        {
+          "variable": "_3",
+          "value": "9"
+        },
+        {
+          "variable": "Best",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 5)",
+        "alternatives(5, 0, 6, 9)",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(9), unify(9, 9)), struct('$pl:eval', 9, 9)))",
+        "is(9, max(6, 9))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 5)",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "5"
+        },
+        {
+          "variable": "_1",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:best_to/2:bf', 5)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "gt(5, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:best_to/2:bf', 5)",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "6"
+        },
+        {
+          "variable": "Value",
+          "value": "3"
+        },
+        {
+          "variable": "Previous",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 6, 3, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alternatives(5, 0, 6, 9)",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "5"
+        },
+        {
+          "variable": "Value",
+          "value": "6"
+        },
+        {
+          "variable": "Skip",
+          "value": "9"
+        },
+        {
+          "variable": "Compatible",
+          "value": "0"
+        },
+        {
+          "variable": "Prefix",
+          "value": "0"
+        },
+        {
+          "variable": "_3",
+          "value": "6"
+        },
+        {
+          "variable": "_4",
+          "value": "0"
+        },
+        {
+          "variable": "Take",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:4', 5, 6, 9, 0)",
+        "best_to(0, 0)",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(6, add(6, 0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:4', 5, 6, 9, 0)",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "5"
+        },
+        {
+          "variable": "Value",
+          "value": "6"
+        },
+        {
+          "variable": "Skip",
+          "value": "9"
+        },
+        {
+          "variable": "Compatible",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:3', 5, 6, 9)",
+        "previous_compatible(5, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:3', 5, 6, 9)",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "5"
+        },
+        {
+          "variable": "Value",
+          "value": "6"
+        },
+        {
+          "variable": "Previous",
+          "value": "4"
+        },
+        {
+          "variable": "Skip",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 5, 6, 4)",
+        "best_to(4, 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 5, 6, 4)",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "5"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        },
+        {
+          "variable": "_1",
+          "value": "9"
+        },
+        {
+          "variable": "Value",
+          "value": "6"
+        },
+        {
+          "variable": "_2",
+          "value": "5"
+        },
+        {
+          "variable": "Previous",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 5)",
+        "interval(5, 3, 9, 6)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(4, sub(5, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 5)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:alternatives/4:bfff', 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:alternatives/4:bfff', 5)",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "best_to(4, 9)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Take",
+          "value": "9"
+        },
+        {
+          "variable": "Skip",
+          "value": "8"
+        },
+        {
+          "variable": "_2",
+          "value": "9"
+        },
+        {
+          "variable": "_3",
+          "value": "8"
+        },
+        {
+          "variable": "Best",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 4)",
+        "alternatives(4, 1, 9, 8)",
+        "once(or(and(is_number(9), unify(9, 9)), struct('$pl:eval', 9, 9)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "is(9, max(9, 8))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 4)",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "_1",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:best_to/2:bf', 4)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "gt(4, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:best_to/2:bf', 4)",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "5"
+        },
+        {
+          "variable": "Value",
+          "value": "6"
+        },
+        {
+          "variable": "Previous",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 5, 6, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alternatives(4, 1, 9, 8)",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "Skip",
+          "value": "8"
+        },
+        {
+          "variable": "Compatible",
+          "value": "1"
+        },
+        {
+          "variable": "Prefix",
+          "value": "5"
+        },
+        {
+          "variable": "_3",
+          "value": "4"
+        },
+        {
+          "variable": "_4",
+          "value": "5"
+        },
+        {
+          "variable": "Take",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:4', 4, 4, 8, 1)",
+        "best_to(1, 5)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(9, add(4, 5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:4', 4, 4, 8, 1)",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "Skip",
+          "value": "8"
+        },
+        {
+          "variable": "Compatible",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:3', 4, 4, 8)",
+        "previous_compatible(4, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:3', 4, 4, 8)",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "Previous",
+          "value": "3"
+        },
+        {
+          "variable": "Skip",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 4, 4, 3)",
+        "best_to(3, 8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 4, 4, 3)",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "_0",
+          "value": "4"
+        },
+        {
+          "variable": "_1",
+          "value": "7"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "_2",
+          "value": "4"
+        },
+        {
+          "variable": "Previous",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 4)",
+        "interval(4, 4, 7, 4)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "is(3, sub(4, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 4)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:alternatives/4:bfff', 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:alternatives/4:bfff', 4)",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "best_to(3, 8)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "3"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "Take",
+          "value": "8"
+        },
+        {
+          "variable": "Skip",
+          "value": "5"
+        },
+        {
+          "variable": "_2",
+          "value": "8"
+        },
+        {
+          "variable": "_3",
+          "value": "5"
+        },
+        {
+          "variable": "Best",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 3)",
+        "alternatives(3, 0, 8, 5)",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(8, max(8, 5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 3)",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "3"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:best_to/2:bf', 3)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "gt(3, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:best_to/2:bf', 3)",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "Previous",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 4, 4, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alternatives(3, 0, 8, 5)",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "3"
+        },
+        {
+          "variable": "Value",
+          "value": "8"
+        },
+        {
+          "variable": "Skip",
+          "value": "5"
+        },
+        {
+          "variable": "Compatible",
+          "value": "0"
+        },
+        {
+          "variable": "Prefix",
+          "value": "0"
+        },
+        {
+          "variable": "_3",
+          "value": "8"
+        },
+        {
+          "variable": "_4",
+          "value": "0"
+        },
+        {
+          "variable": "Take",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:4', 3, 8, 5, 0)",
+        "best_to(0, 0)",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(8, add(8, 0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:4', 3, 8, 5, 0)",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "3"
+        },
+        {
+          "variable": "Value",
+          "value": "8"
+        },
+        {
+          "variable": "Skip",
+          "value": "5"
+        },
+        {
+          "variable": "Compatible",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:3', 3, 8, 5)",
+        "previous_compatible(3, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:3', 3, 8, 5)",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "3"
+        },
+        {
+          "variable": "Value",
+          "value": "8"
+        },
+        {
+          "variable": "Previous",
+          "value": "2"
+        },
+        {
+          "variable": "Skip",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 3, 8, 2)",
+        "best_to(2, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 3, 8, 2)",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "3"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "6"
+        },
+        {
+          "variable": "Value",
+          "value": "8"
+        },
+        {
+          "variable": "_2",
+          "value": "3"
+        },
+        {
+          "variable": "Previous",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 3)",
+        "interval(3, 0, 6, 8)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(2, sub(3, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 3)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:alternatives/4:bfff', 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:alternatives/4:bfff', 3)",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "best_to(2, 5)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "Take",
+          "value": "1"
+        },
+        {
+          "variable": "Skip",
+          "value": "5"
+        },
+        {
+          "variable": "_2",
+          "value": "1"
+        },
+        {
+          "variable": "_3",
+          "value": "5"
+        },
+        {
+          "variable": "Best",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 2)",
+        "alternatives(2, 0, 1, 5)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(5, max(1, 5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 2)",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:best_to/2:bf', 2)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "gt(2, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:best_to/2:bf', 2)",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "3"
+        },
+        {
+          "variable": "Value",
+          "value": "8"
+        },
+        {
+          "variable": "Previous",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 3, 8, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alternatives(2, 0, 1, 5)",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "Value",
+          "value": "1"
+        },
+        {
+          "variable": "Skip",
+          "value": "5"
+        },
+        {
+          "variable": "Compatible",
+          "value": "0"
+        },
+        {
+          "variable": "Prefix",
+          "value": "0"
+        },
+        {
+          "variable": "_3",
+          "value": "1"
+        },
+        {
+          "variable": "_4",
+          "value": "0"
+        },
+        {
+          "variable": "Take",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:4', 2, 1, 5, 0)",
+        "best_to(0, 0)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(1, 0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:4', 2, 1, 5, 0)",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "Value",
+          "value": "1"
+        },
+        {
+          "variable": "Skip",
+          "value": "5"
+        },
+        {
+          "variable": "Compatible",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:3', 2, 1, 5)",
+        "previous_compatible(2, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:3', 2, 1, 5)",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "Value",
+          "value": "1"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        },
+        {
+          "variable": "Skip",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 2, 1, 1)",
+        "best_to(1, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 2, 1, 1)",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        },
+        {
+          "variable": "_1",
+          "value": "5"
+        },
+        {
+          "variable": "Value",
+          "value": "1"
+        },
+        {
+          "variable": "_2",
+          "value": "2"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 2)",
+        "interval(2, 3, 5, 1)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(1, sub(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 2)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:alternatives/4:bfff', 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:alternatives/4:bfff', 2)",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "best_to(1, 5)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "Take",
+          "value": "5"
+        },
+        {
+          "variable": "Skip",
+          "value": "0"
+        },
+        {
+          "variable": "_2",
+          "value": "5"
+        },
+        {
+          "variable": "_3",
+          "value": "0"
+        },
+        {
+          "variable": "Best",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 1)",
+        "alternatives(1, 0, 5, 0)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(5, max(5, 0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 1)",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:best_to/2:bf', 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "gt(1, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:best_to/2:bf', 1)",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "Value",
+          "value": "1"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 2, 1, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alternatives(1, 0, 5, 0)",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "Value",
+          "value": "5"
+        },
+        {
+          "variable": "Skip",
+          "value": "0"
+        },
+        {
+          "variable": "Compatible",
+          "value": "0"
+        },
+        {
+          "variable": "Prefix",
+          "value": "0"
+        },
+        {
+          "variable": "_3",
+          "value": "5"
+        },
+        {
+          "variable": "_4",
+          "value": "0"
+        },
+        {
+          "variable": "Take",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:4', 1, 5, 0, 0)",
+        "best_to(0, 0)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(5, add(5, 0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:4', 1, 5, 0, 0)",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "Value",
+          "value": "5"
+        },
+        {
+          "variable": "Skip",
+          "value": "0"
+        },
+        {
+          "variable": "Compatible",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:3', 1, 5, 0)",
+        "previous_compatible(1, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:3', 1, 5, 0)",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "Value",
+          "value": "5"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        },
+        {
+          "variable": "Skip",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 1, 5, 0)",
+        "best_to(0, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 1, 5, 0)",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "4"
+        },
+        {
+          "variable": "Value",
+          "value": "5"
+        },
+        {
+          "variable": "_2",
+          "value": "1"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 1)",
+        "interval(1, 1, 4, 5)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(0, sub(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 1)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:alternatives/4:bfff', 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:alternatives/4:bfff', 1)",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "best_to(0, 0)",
+      "by": "clause(14)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "previous_compatible(1, 0)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "4"
+        },
+        {
+          "variable": "_2",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "interval(1, 1, 4, 5)",
+        "not(has_compatible(1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "previous_compatible(2, 0)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "2"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        },
+        {
+          "variable": "_1",
+          "value": "5"
+        },
+        {
+          "variable": "_2",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "interval(2, 3, 5, 1)",
+        "not(has_compatible(2))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "previous_compatible(3, 0)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "3"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "6"
+        },
+        {
+          "variable": "_2",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "interval(3, 0, 6, 8)",
+        "not(has_compatible(3))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "previous_compatible(4, 1)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "_0",
+          "value": "4"
+        },
+        {
+          "variable": "_1",
+          "value": "7"
+        },
+        {
+          "variable": "_2",
+          "value": "4"
+        },
+        {
+          "variable": "K__3",
+          "value": "E"
+        },
+        {
+          "variable": "_4",
+          "value": "[[[1], 1]]"
+        },
+        {
+          "variable": "_5",
+          "value": "[[[1], 1]]"
+        },
+        {
+          "variable": "_6",
+          "value": "1"
+        },
+        {
+          "variable": "J",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "interval(4, 4, 7, 4)",
+        "findall_sorted([[E], E], compatible_before(4, E), [[[1], 1]])",
+        "struct('$pl:distinct', [[[1], 1]], [[[1], 1]])",
+        "struct('$pl:max', [[[1], 1]], 1)",
+        "unify(1, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "previous_compatible(5, 0)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "5"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        },
+        {
+          "variable": "_1",
+          "value": "9"
+        },
+        {
+          "variable": "_2",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "interval(5, 3, 9, 6)",
+        "not(has_compatible(5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "previous_compatible(6, 2)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "6"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        },
+        {
+          "variable": "_1",
+          "value": "9"
+        },
+        {
+          "variable": "_2",
+          "value": "3"
+        },
+        {
+          "variable": "K__3",
+          "value": "E"
+        },
+        {
+          "variable": "_4",
+          "value": "[[[1], 1], [[2], 2]]"
+        },
+        {
+          "variable": "_5",
+          "value": "[[[1], 1], [[2], 2]]"
+        },
+        {
+          "variable": "_6",
+          "value": "2"
+        },
+        {
+          "variable": "J",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "interval(6, 5, 9, 3)",
+        "findall_sorted([[E], E], compatible_before(6, E), [[[1], 1], [[2], 2]])",
+        "struct('$pl:distinct', [[[1], 1], [[2], 2]], [[[1], 1], [[2], 2]])",
+        "struct('$pl:max', [[[1], 1], [[2], 2]], 2)",
+        "unify(2, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "previous_compatible(7, 3)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        },
+        {
+          "variable": "_0",
+          "value": "6"
+        },
+        {
+          "variable": "_1",
+          "value": "10"
+        },
+        {
+          "variable": "_2",
+          "value": "2"
+        },
+        {
+          "variable": "K__3",
+          "value": "E"
+        },
+        {
+          "variable": "_4",
+          "value": "[[[1], 1], [[2], 2], [[3], 3]]"
+        },
+        {
+          "variable": "_5",
+          "value": "[[[1], 1], [[2], 2], [[3], 3]]"
+        },
+        {
+          "variable": "_6",
+          "value": "3"
+        },
+        {
+          "variable": "J",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "interval(7, 6, 10, 2)",
+        "findall_sorted([[E], E], compatible_before(7, E), [[[1], 1], [[2], 2], [[3], 3]])",
+        "struct('$pl:distinct', [[[1], 1], [[2], 2], [[3], 3]], [[[1], 1], [[2], 2], [[3], 3]])",
+        "struct('$pl:max', [[[1], 1], [[2], 2], [[3], 3]], 3)",
+        "unify(3, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "previous_compatible(8, 4)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "_0",
+          "value": "8"
+        },
+        {
+          "variable": "_1",
+          "value": "11"
+        },
+        {
+          "variable": "_2",
+          "value": "4"
+        },
+        {
+          "variable": "K__3",
+          "value": "E"
+        },
+        {
+          "variable": "_4",
+          "value": "[[[1], 1], [[2], 2], [[3], 3], [[4], 4]]"
+        },
+        {
+          "variable": "_5",
+          "value": "[[[1], 1], [[2], 2], [[3], 3], [[4], 4]]"
+        },
+        {
+          "variable": "_6",
+          "value": "4"
+        },
+        {
+          "variable": "J",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "interval(8, 8, 11, 4)",
+        "findall_sorted([[E], E], compatible_before(8, E), [[[1], 1], [[2], 2], [[3], 3], [[4], 4]])",
+        "struct('$pl:distinct', [[[1], 1], [[2], 2], [[3], 3], [[4], 4]], [[[1], 1], [[2], 2], [[3], 3], [[4], 4]])",
+        "struct('$pl:max', [[[1], 1], [[2], 2], [[3], 3], [[4], 4]], 4)",
+        "unify(4, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "chosen_to(8, [1, 4, 8])",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Prefix",
+          "value": "[1, 4]"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[1, 4, 8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 8, [1, 4])",
+        "append([1, 4], [8], [1, 4, 8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:3', 8, [1, 4])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Compatible",
+          "value": "4"
+        },
+        {
+          "variable": "Prefix",
+          "value": "[1, 4]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 8, 4)",
+        "chosen_to(4, [1, 4])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 8, 4)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Compatible",
+          "value": "4"
+        },
+        {
+          "variable": "Take",
+          "value": "13"
+        },
+        {
+          "variable": "Skip",
+          "value": "10"
+        },
+        {
+          "variable": "_1",
+          "value": "13"
+        },
+        {
+          "variable": "_2",
+          "value": "10"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 8)",
+        "alternatives(8, 4, 13, 10)",
+        "once(or(and(is_number(13), unify(13, 13)), struct('$pl:eval', 13, 13)))",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "ge(13, 10)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 8)",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "_0",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:chosen_to/2:bf', 8)",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "gt(8, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:chosen_to/2:bf', 8)",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Last",
+          "value": "8"
+        },
+        {
+          "variable": "Value",
+          "value": "13"
+        }
+      ],
+      "uses": [
+        "last_interval(8)",
+        "best_to(8, 13)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "chosen_to(4, [1, 4])",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "Prefix",
+          "value": "[1]"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[1, 4]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 4, [1])",
+        "append([1], [4], [1, 4])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:3', 4, [1])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "Compatible",
+          "value": "1"
+        },
+        {
+          "variable": "Prefix",
+          "value": "[1]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 4, 1)",
+        "chosen_to(1, [1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 4, 1)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "Compatible",
+          "value": "1"
+        },
+        {
+          "variable": "Take",
+          "value": "9"
+        },
+        {
+          "variable": "Skip",
+          "value": "8"
+        },
+        {
+          "variable": "_1",
+          "value": "9"
+        },
+        {
+          "variable": "_2",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 4)",
+        "alternatives(4, 1, 9, 8)",
+        "once(or(and(is_number(9), unify(9, 9)), struct('$pl:eval', 9, 9)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "ge(9, 8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 4)",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "_0",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:chosen_to/2:bf', 4)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "gt(4, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:chosen_to/2:bf', 4)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Compatible",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 8, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "chosen_to(1, [1])",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "Prefix",
+          "value": "[]"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[1]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 1, [])",
+        "append([], [1], [1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:3', 1, [])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "Compatible",
+          "value": "0"
+        },
+        {
+          "variable": "Prefix",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 1, 0)",
+        "chosen_to(0, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 1, 0)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "Compatible",
+          "value": "0"
+        },
+        {
+          "variable": "Take",
+          "value": "5"
+        },
+        {
+          "variable": "Skip",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "5"
+        },
+        {
+          "variable": "_2",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 1)",
+        "alternatives(1, 0, 5, 0)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "ge(5, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 1)",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:chosen_to/2:bf', 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "gt(1, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:chosen_to/2:bf', 1)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "Compatible",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 4, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "chosen_to(0, [])",
+      "by": "clause(15)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "append([], [1], [1])",
+      "by": "clause(72)",
+      "bindings": [
+        {
+          "variable": "Right",
+          "value": "[1]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [], [1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [], [1])",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "Prefix",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 1, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([1], [4], [1, 4])",
+      "by": "clause(74)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Right",
+          "value": "[4]"
+        },
+        {
+          "variable": "Joined",
+          "value": "[4]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 1, [], [4])",
+        "append([], [4], [4])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 1, [], [4])",
+      "by": "clause(73)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Right",
+          "value": "[4]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [1], [4])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [1], [4])",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "Prefix",
+          "value": "[1]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 4, [1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([], [4], [4])",
+      "by": "clause(72)",
+      "bindings": [
+        {
+          "variable": "Right",
+          "value": "[4]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [], [4])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [], [4])",
+      "by": "clause(75)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Right",
+          "value": "[4]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 1, [], [4])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([1, 4], [8], [1, 4, 8])",
+      "by": "clause(74)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4]"
+        },
+        {
+          "variable": "Right",
+          "value": "[8]"
+        },
+        {
+          "variable": "Joined",
+          "value": "[4, 8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 1, [4], [8])",
+        "append([4], [8], [4, 8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 1, [4], [8])",
+      "by": "clause(73)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4]"
+        },
+        {
+          "variable": "Right",
+          "value": "[8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [1, 4], [8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [1, 4], [8])",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Prefix",
+          "value": "[1, 4]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 8, [1, 4])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([4], [8], [4, 8])",
+      "by": "clause(74)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "4"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Right",
+          "value": "[8]"
+        },
+        {
+          "variable": "Joined",
+          "value": "[8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 4, [], [8])",
+        "append([], [8], [8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 4, [], [8])",
+      "by": "clause(73)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "4"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Right",
+          "value": "[8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [4], [8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [4], [8])",
+      "by": "clause(75)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4]"
+        },
+        {
+          "variable": "Right",
+          "value": "[8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 1, [4], [8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([], [8], [8])",
+      "by": "clause(72)",
+      "bindings": [
+        {
+          "variable": "Right",
+          "value": "[8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [], [8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [], [8])",
+      "by": "clause(75)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "4"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Right",
+          "value": "[8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 4, [], [8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "weighted_interval_answer('chosen_interval', interval(1, 1, 4, 5))",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "Start",
+          "value": "1"
+        },
+        {
+          "variable": "Finish",
+          "value": "4"
+        },
+        {
+          "variable": "Value",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "chosen_interval(1)",
+        "interval(1, 1, 4, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "chosen_interval(1)",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Ids",
+          "value": "[1, 4, 8]"
+        },
+        {
+          "variable": "_0",
+          "value": "13"
+        },
+        {
+          "variable": "I",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "optimal_schedule([1, 4, 8], 13)",
+        "member(1, [1, 4, 8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "member(1, [1, 4, 8])",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "[4, 8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:member/2:fb', [1, 4, 8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:member/2:fb', [1, 4, 8])",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Ids",
+          "value": "[1, 4, 8]"
+        },
+        {
+          "variable": "_0",
+          "value": "13"
+        }
+      ],
+      "uses": [
+        "optimal_schedule([1, 4, 8], 13)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "weighted_interval_answer('chosen_interval', interval(4, 4, 7, 4))",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "Start",
+          "value": "4"
+        },
+        {
+          "variable": "Finish",
+          "value": "7"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "chosen_interval(4)",
+        "interval(4, 4, 7, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "chosen_interval(4)",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Ids",
+          "value": "[1, 4, 8]"
+        },
+        {
+          "variable": "_0",
+          "value": "13"
+        },
+        {
+          "variable": "I",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "optimal_schedule([1, 4, 8], 13)",
+        "member(4, [1, 4, 8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "member(4, [1, 4, 8])",
+      "by": "clause(60)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4, 8]"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', 1, [4, 8])",
+        "member(4, [4, 8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:1', 1, [4, 8])",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4, 8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:member/2:fb', [1, 4, 8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "member(4, [4, 8])",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "4"
+        },
+        {
+          "variable": "_0",
+          "value": "[8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:member/2:fb', [4, 8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:member/2:fb', [4, 8])",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4, 8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', 1, [4, 8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "weighted_interval_answer('chosen_interval', interval(8, 8, 11, 4))",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Start",
+          "value": "8"
+        },
+        {
+          "variable": "Finish",
+          "value": "11"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "chosen_interval(8)",
+        "interval(8, 8, 11, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "chosen_interval(8)",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Ids",
+          "value": "[1, 4, 8]"
+        },
+        {
+          "variable": "_0",
+          "value": "13"
+        },
+        {
+          "variable": "I",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "optimal_schedule([1, 4, 8], 13)",
+        "member(8, [1, 4, 8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "member(8, [1, 4, 8])",
+      "by": "clause(60)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4, 8]"
+        },
+        {
+          "variable": "Value",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', 1, [4, 8])",
+        "member(8, [4, 8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "member(8, [4, 8])",
+      "by": "clause(60)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "4"
+        },
+        {
+          "variable": "Rest",
+          "value": "[8]"
+        },
+        {
+          "variable": "Value",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', 4, [8])",
+        "member(8, [8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:1', 4, [8])",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "4"
+        },
+        {
+          "variable": "Rest",
+          "value": "[8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:member/2:fb', [4, 8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "member(8, [8])",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "8"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:member/2:fb', [8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:member/2:fb', [8])",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "4"
+        },
+        {
+          "variable": "Rest",
+          "value": "[8]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', 4, [8])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:best_to/2:bf', 0)",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "Value",
+          "value": "5"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 1, 5, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 8)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "_1",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:chosen_to/2:bf', 8)",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "gt(8, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 4)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "_1",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:chosen_to/2:bf', 4)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "gt(4, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 1)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:chosen_to/2:bf', 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "gt(1, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:chosen_to/2:bf', 0)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "1"
+        },
+        {
+          "variable": "Compatible",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 1, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "compatible_before(4, 1)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "Start",
+          "value": "4"
+        },
+        {
+          "variable": "_0",
+          "value": "7"
+        },
+        {
+          "variable": "_1",
+          "value": "4"
+        },
+        {
+          "variable": "J",
+          "value": "1"
+        },
+        {
+          "variable": "_2",
+          "value": "1"
+        },
+        {
+          "variable": "Finish",
+          "value": "4"
+        },
+        {
+          "variable": "_3",
+          "value": "5"
+        },
+        {
+          "variable": "_4",
+          "value": "1"
+        },
+        {
+          "variable": "_5",
+          "value": "4"
+        },
+        {
+          "variable": "_6",
+          "value": "4"
+        },
+        {
+          "variable": "_7",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "interval(4, 4, 7, 4)",
+        "interval(1, 1, 4, 5)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "lt(1, 4)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "le(4, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "compatible_before(6, 1)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "6"
+        },
+        {
+          "variable": "Start",
+          "value": "5"
+        },
+        {
+          "variable": "_0",
+          "value": "9"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        },
+        {
+          "variable": "J",
+          "value": "1"
+        },
+        {
+          "variable": "_2",
+          "value": "1"
+        },
+        {
+          "variable": "Finish",
+          "value": "4"
+        },
+        {
+          "variable": "_3",
+          "value": "5"
+        },
+        {
+          "variable": "_4",
+          "value": "1"
+        },
+        {
+          "variable": "_5",
+          "value": "6"
+        },
+        {
+          "variable": "_6",
+          "value": "4"
+        },
+        {
+          "variable": "_7",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "interval(6, 5, 9, 3)",
+        "interval(1, 1, 4, 5)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "lt(1, 6)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "le(4, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "compatible_before(6, 2)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "6"
+        },
+        {
+          "variable": "Start",
+          "value": "5"
+        },
+        {
+          "variable": "_0",
+          "value": "9"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        },
+        {
+          "variable": "J",
+          "value": "2"
+        },
+        {
+          "variable": "_2",
+          "value": "3"
+        },
+        {
+          "variable": "Finish",
+          "value": "5"
+        },
+        {
+          "variable": "_3",
+          "value": "1"
+        },
+        {
+          "variable": "_4",
+          "value": "2"
+        },
+        {
+          "variable": "_5",
+          "value": "6"
+        },
+        {
+          "variable": "_6",
+          "value": "5"
+        },
+        {
+          "variable": "_7",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "interval(6, 5, 9, 3)",
+        "interval(2, 3, 5, 1)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "lt(2, 6)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "le(5, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "compatible_before(7, 1)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        },
+        {
+          "variable": "Start",
+          "value": "6"
+        },
+        {
+          "variable": "_0",
+          "value": "10"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "J",
+          "value": "1"
+        },
+        {
+          "variable": "_2",
+          "value": "1"
+        },
+        {
+          "variable": "Finish",
+          "value": "4"
+        },
+        {
+          "variable": "_3",
+          "value": "5"
+        },
+        {
+          "variable": "_4",
+          "value": "1"
+        },
+        {
+          "variable": "_5",
+          "value": "7"
+        },
+        {
+          "variable": "_6",
+          "value": "4"
+        },
+        {
+          "variable": "_7",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "interval(7, 6, 10, 2)",
+        "interval(1, 1, 4, 5)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "lt(1, 7)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "le(4, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "compatible_before(7, 2)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        },
+        {
+          "variable": "Start",
+          "value": "6"
+        },
+        {
+          "variable": "_0",
+          "value": "10"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "J",
+          "value": "2"
+        },
+        {
+          "variable": "_2",
+          "value": "3"
+        },
+        {
+          "variable": "Finish",
+          "value": "5"
+        },
+        {
+          "variable": "_3",
+          "value": "1"
+        },
+        {
+          "variable": "_4",
+          "value": "2"
+        },
+        {
+          "variable": "_5",
+          "value": "7"
+        },
+        {
+          "variable": "_6",
+          "value": "5"
+        },
+        {
+          "variable": "_7",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "interval(7, 6, 10, 2)",
+        "interval(2, 3, 5, 1)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "lt(2, 7)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "le(5, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "compatible_before(7, 3)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        },
+        {
+          "variable": "Start",
+          "value": "6"
+        },
+        {
+          "variable": "_0",
+          "value": "10"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "J",
+          "value": "3"
+        },
+        {
+          "variable": "_2",
+          "value": "0"
+        },
+        {
+          "variable": "Finish",
+          "value": "6"
+        },
+        {
+          "variable": "_3",
+          "value": "8"
+        },
+        {
+          "variable": "_4",
+          "value": "3"
+        },
+        {
+          "variable": "_5",
+          "value": "7"
+        },
+        {
+          "variable": "_6",
+          "value": "6"
+        },
+        {
+          "variable": "_7",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "interval(7, 6, 10, 2)",
+        "interval(3, 0, 6, 8)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "lt(3, 7)",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "le(6, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "compatible_before(8, 1)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Start",
+          "value": "8"
+        },
+        {
+          "variable": "_0",
+          "value": "11"
+        },
+        {
+          "variable": "_1",
+          "value": "4"
+        },
+        {
+          "variable": "J",
+          "value": "1"
+        },
+        {
+          "variable": "_2",
+          "value": "1"
+        },
+        {
+          "variable": "Finish",
+          "value": "4"
+        },
+        {
+          "variable": "_3",
+          "value": "5"
+        },
+        {
+          "variable": "_4",
+          "value": "1"
+        },
+        {
+          "variable": "_5",
+          "value": "8"
+        },
+        {
+          "variable": "_6",
+          "value": "4"
+        },
+        {
+          "variable": "_7",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "interval(8, 8, 11, 4)",
+        "interval(1, 1, 4, 5)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "lt(1, 8)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "le(4, 8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "compatible_before(8, 2)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Start",
+          "value": "8"
+        },
+        {
+          "variable": "_0",
+          "value": "11"
+        },
+        {
+          "variable": "_1",
+          "value": "4"
+        },
+        {
+          "variable": "J",
+          "value": "2"
+        },
+        {
+          "variable": "_2",
+          "value": "3"
+        },
+        {
+          "variable": "Finish",
+          "value": "5"
+        },
+        {
+          "variable": "_3",
+          "value": "1"
+        },
+        {
+          "variable": "_4",
+          "value": "2"
+        },
+        {
+          "variable": "_5",
+          "value": "8"
+        },
+        {
+          "variable": "_6",
+          "value": "5"
+        },
+        {
+          "variable": "_7",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "interval(8, 8, 11, 4)",
+        "interval(2, 3, 5, 1)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "lt(2, 8)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "le(5, 8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "compatible_before(8, 3)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Start",
+          "value": "8"
+        },
+        {
+          "variable": "_0",
+          "value": "11"
+        },
+        {
+          "variable": "_1",
+          "value": "4"
+        },
+        {
+          "variable": "J",
+          "value": "3"
+        },
+        {
+          "variable": "_2",
+          "value": "0"
+        },
+        {
+          "variable": "Finish",
+          "value": "6"
+        },
+        {
+          "variable": "_3",
+          "value": "8"
+        },
+        {
+          "variable": "_4",
+          "value": "3"
+        },
+        {
+          "variable": "_5",
+          "value": "8"
+        },
+        {
+          "variable": "_6",
+          "value": "6"
+        },
+        {
+          "variable": "_7",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "interval(8, 8, 11, 4)",
+        "interval(3, 0, 6, 8)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "lt(3, 8)",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "le(6, 8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "compatible_before(8, 4)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "Start",
+          "value": "8"
+        },
+        {
+          "variable": "_0",
+          "value": "11"
+        },
+        {
+          "variable": "_1",
+          "value": "4"
+        },
+        {
+          "variable": "J",
+          "value": "4"
+        },
+        {
+          "variable": "_2",
+          "value": "4"
+        },
+        {
+          "variable": "Finish",
+          "value": "7"
+        },
+        {
+          "variable": "_3",
+          "value": "4"
+        },
+        {
+          "variable": "_4",
+          "value": "4"
+        },
+        {
+          "variable": "_5",
+          "value": "8"
+        },
+        {
+          "variable": "_6",
+          "value": "7"
+        },
+        {
+          "variable": "_7",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "interval(8, 8, 11, 4)",
+        "interval(4, 4, 7, 4)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "lt(4, 8)",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "le(7, 8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "has_compatible(4)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "4"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "compatible_before(4, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "has_compatible(6)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "6"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "compatible_before(6, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "has_compatible(7)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "7"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "compatible_before(7, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "has_compatible(8)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "8"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "compatible_before(8, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:member/2:fb', [])",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "8"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', 8, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:1', 8, [])",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "8"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:member/2:fb', [8])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "weighted_interval_answer(F, G)",
+      "facts": [
+        "weighted_interval_answer('candidate_count', 8)",
+        "weighted_interval_answer('best_value', 13)",
+        "weighted_interval_answer('chosen_interval', interval(1, 1, 4, 5))",
+        "weighted_interval_answer('chosen_interval', interval(4, 4, 7, 4))",
+        "weighted_interval_answer('chosen_interval', interval(8, 8, 11, 4))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "optimal_schedule(F, G)",
+      "facts": [
+        "optimal_schedule([1, 4, 8], 13)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "chosen_interval(F)",
+      "facts": [
+        "chosen_interval(1)",
+        "chosen_interval(4)",
+        "chosen_interval(8)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "best_to(F, G)",
+      "facts": [
+        "best_to(1, 5)",
+        "best_to(2, 5)",
+        "best_to(3, 8)",
+        "best_to(4, 9)",
+        "best_to(5, 9)",
+        "best_to(6, 9)",
+        "best_to(7, 10)",
+        "best_to(8, 13)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "chosen_to(F, G)",
+      "facts": [
+        "chosen_to(1, [1])",
+        "chosen_to(4, [1, 4])",
+        "chosen_to(8, [1, 4, 8])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:1', F)",
+      "facts": [
+        "struct('$pl:sup:1:1', 8)",
+        "struct('$pl:sup:1:1', 7)",
+        "struct('$pl:sup:1:1', 6)",
+        "struct('$pl:sup:1:1', 5)",
+        "struct('$pl:sup:1:1', 4)",
+        "struct('$pl:sup:1:1', 3)",
+        "struct('$pl:sup:1:1', 2)",
+        "struct('$pl:sup:1:1', 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "alternatives(F, G, H, I)",
+      "facts": [
+        "alternatives(1, 0, 5, 0)",
+        "alternatives(2, 0, 1, 5)",
+        "alternatives(3, 0, 8, 5)",
+        "alternatives(4, 1, 9, 8)",
+        "alternatives(5, 0, 6, 9)",
+        "alternatives(6, 2, 8, 9)",
+        "alternatives(7, 3, 10, 9)",
+        "alternatives(8, 4, 13, 10)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:6:1', F, G)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:best_to/2:bf', F)",
+      "facts": [
+        "struct('$pl:call:best_to/2:bf', 8)",
+        "struct('$pl:call:best_to/2:bf', 7)",
+        "struct('$pl:call:best_to/2:bf', 6)",
+        "struct('$pl:call:best_to/2:bf', 5)",
+        "struct('$pl:call:best_to/2:bf', 4)",
+        "struct('$pl:call:best_to/2:bf', 3)",
+        "struct('$pl:call:best_to/2:bf', 2)",
+        "struct('$pl:call:best_to/2:bf', 1)",
+        "struct('$pl:call:best_to/2:bf', 0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:7:2', F, G, H)",
+      "facts": [
+        "struct('$pl:sup:7:2', 8, 4, 7)",
+        "struct('$pl:sup:7:2', 7, 2, 6)",
+        "struct('$pl:sup:7:2', 6, 3, 5)",
+        "struct('$pl:sup:7:2', 5, 6, 4)",
+        "struct('$pl:sup:7:2', 4, 4, 3)",
+        "struct('$pl:sup:7:2', 3, 8, 2)",
+        "struct('$pl:sup:7:2', 2, 1, 1)",
+        "struct('$pl:sup:7:2', 1, 5, 0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:7:4', F, G, H, I)",
+      "facts": [
+        "struct('$pl:sup:7:4', 1, 5, 0, 0)",
+        "struct('$pl:sup:7:4', 2, 1, 5, 0)",
+        "struct('$pl:sup:7:4', 3, 8, 5, 0)",
+        "struct('$pl:sup:7:4', 4, 4, 8, 1)",
+        "struct('$pl:sup:7:4', 5, 6, 9, 0)",
+        "struct('$pl:sup:7:4', 6, 3, 9, 2)",
+        "struct('$pl:sup:7:4', 7, 2, 9, 3)",
+        "struct('$pl:sup:7:4', 8, 4, 10, 4)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:7:1', F)",
+      "facts": [
+        "struct('$pl:sup:7:1', 8)",
+        "struct('$pl:sup:7:1', 7)",
+        "struct('$pl:sup:7:1', 6)",
+        "struct('$pl:sup:7:1', 5)",
+        "struct('$pl:sup:7:1', 4)",
+        "struct('$pl:sup:7:1', 3)",
+        "struct('$pl:sup:7:1', 2)",
+        "struct('$pl:sup:7:1', 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:alternatives/4:bfff', F)",
+      "facts": [
+        "struct('$pl:call:alternatives/4:bfff', 8)",
+        "struct('$pl:call:alternatives/4:bfff', 7)",
+        "struct('$pl:call:alternatives/4:bfff', 6)",
+        "struct('$pl:call:alternatives/4:bfff', 5)",
+        "struct('$pl:call:alternatives/4:bfff', 4)",
+        "struct('$pl:call:alternatives/4:bfff', 3)",
+        "struct('$pl:call:alternatives/4:bfff', 2)",
+        "struct('$pl:call:alternatives/4:bfff', 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:1', F)",
+      "facts": [
+        "struct('$pl:sup:2:1', 8)",
+        "struct('$pl:sup:2:1', 4)",
+        "struct('$pl:sup:2:1', 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:3:1', F)",
+      "facts": [
+        "struct('$pl:sup:3:1', 8)",
+        "struct('$pl:sup:3:1', 4)",
+        "struct('$pl:sup:3:1', 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:chosen_to/2:bf', F)",
+      "facts": [
+        "struct('$pl:call:chosen_to/2:bf', 8)",
+        "struct('$pl:call:chosen_to/2:bf', 4)",
+        "struct('$pl:call:chosen_to/2:bf', 1)",
+        "struct('$pl:call:chosen_to/2:bf', 0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:2', F, G)",
+      "facts": [
+        "struct('$pl:sup:2:2', 8, 4)",
+        "struct('$pl:sup:2:2', 4, 1)",
+        "struct('$pl:sup:2:2', 1, 0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:3:2', F, G)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:7:3', F, G, H)",
+      "facts": [
+        "struct('$pl:sup:7:3', 1, 5, 0)",
+        "struct('$pl:sup:7:3', 2, 1, 5)",
+        "struct('$pl:sup:7:3', 3, 8, 5)",
+        "struct('$pl:sup:7:3', 4, 4, 8)",
+        "struct('$pl:sup:7:3', 5, 6, 9)",
+        "struct('$pl:sup:7:3', 6, 3, 9)",
+        "struct('$pl:sup:7:3', 7, 2, 9)",
+        "struct('$pl:sup:7:3', 8, 4, 10)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "previous_compatible(F, G)",
+      "facts": [
+        "previous_compatible(4, 1)",
+        "previous_compatible(6, 2)",
+        "previous_compatible(7, 3)",
+        "previous_compatible(8, 4)",
+        "previous_compatible(1, 0)",
+        "previous_compatible(2, 0)",
+        "previous_compatible(3, 0)",
+        "previous_compatible(5, 0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "compatible_before(F, G)",
+      "facts": [
+        "compatible_before(4, 1)",
+        "compatible_before(6, 1)",
+        "compatible_before(6, 2)",
+        "compatible_before(7, 1)",
+        "compatible_before(7, 2)",
+        "compatible_before(7, 3)",
+        "compatible_before(8, 1)",
+        "compatible_before(8, 2)",
+        "compatible_before(8, 3)",
+        "compatible_before(8, 4)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "has_compatible(F)",
+      "facts": [
+        "has_compatible(4)",
+        "has_compatible(6)",
+        "has_compatible(7)",
+        "has_compatible(8)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:3', F, G)",
+      "facts": [
+        "struct('$pl:sup:2:3', 1, [])",
+        "struct('$pl:sup:2:3', 4, [1])",
+        "struct('$pl:sup:2:3', 8, [1, 4])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "append(F, G, H)",
+      "facts": [
+        "append([], [1], [1])",
+        "append([], [4], [4])",
+        "append([1], [4], [1, 4])",
+        "append([], [8], [8])",
+        "append([4], [8], [4, 8])",
+        "append([1, 4], [8], [1, 4, 8])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:append/3:bbf', F, G)",
+      "facts": [
+        "struct('$pl:call:append/3:bbf', [], [1])",
+        "struct('$pl:call:append/3:bbf', [1], [4])",
+        "struct('$pl:call:append/3:bbf', [], [4])",
+        "struct('$pl:call:append/3:bbf', [1, 4], [8])",
+        "struct('$pl:call:append/3:bbf', [4], [8])",
+        "struct('$pl:call:append/3:bbf', [], [8])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:9:1', F, G, H)",
+      "facts": [
+        "struct('$pl:sup:9:1', 1, [], [4])",
+        "struct('$pl:sup:9:1', 1, [4], [8])",
+        "struct('$pl:sup:9:1', 4, [], [8])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "member(F, G)",
+      "facts": [
+        "member(1, [1, 4, 8])",
+        "member(4, [4, 8])",
+        "member(4, [1, 4, 8])",
+        "member(8, [8])",
+        "member(8, [4, 8])",
+        "member(8, [1, 4, 8])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:member/2:fb', F)",
+      "facts": [
+        "struct('$pl:call:member/2:fb', [1, 4, 8])",
+        "struct('$pl:call:member/2:fb', [4, 8])",
+        "struct('$pl:call:member/2:fb', [8])",
+        "struct('$pl:call:member/2:fb', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:5:1', F, G)",
+      "facts": [
+        "struct('$pl:sup:5:1', 1, [4, 8])",
+        "struct('$pl:sup:5:1', 4, [8])",
+        "struct('$pl:sup:5:1', 8, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['candidate_count', 8])",
+        "struct('$pl:answer', 1, ['best_value', 13])",
+        "struct('$pl:answer', 1, ['chosen_interval', interval(1, 1, 4, 5)])",
+        "struct('$pl:answer', 1, ['chosen_interval', interval(4, 4, 7, 4)])",
+        "struct('$pl:answer', 1, ['chosen_interval', interval(8, 8, 11, 4)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "weighted_interval_answer(C, D)",
+      "answers": [
+        "weighted_interval_answer('candidate_count', 8)",
+        "weighted_interval_answer('best_value', 13)",
+        "weighted_interval_answer('chosen_interval', interval(1, 1, 4, 5))",
+        "weighted_interval_answer('chosen_interval', interval(4, 4, 7, 4))",
+        "weighted_interval_answer('chosen_interval', interval(8, 8, 11, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "optimal_schedule(_4, F)",
+      "answers": [
+        "optimal_schedule([1, 4, 8], 13)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "chosen_interval(G)",
+      "answers": [
+        "chosen_interval(1)",
+        "chosen_interval(4)",
+        "chosen_interval(8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[1, 1, 4, 5], [2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], _7)",
+      "answers": [
+        "struct('$pl:distinct', [[1, 1, 4, 5], [2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], [[1, 1, 4, 5], [2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], I)",
+      "answers": [
+        "struct('$pl:distinct', [[2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], [[2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], J)",
+      "answers": [
+        "struct('$pl:distinct', [[3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], [[3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], K)",
+      "answers": [
+        "struct('$pl:distinct', [[4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], [[4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], L)",
+      "answers": [
+        "struct('$pl:distinct', [[5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], [[5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], M)",
+      "answers": [
+        "struct('$pl:distinct', [[6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], [[6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[7, 6, 10, 2], [8, 8, 11, 4]], N)",
+      "answers": [
+        "struct('$pl:distinct', [[7, 6, 10, 2], [8, 8, 11, 4]], [[7, 6, 10, 2], [8, 8, 11, 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[8, 8, 11, 4]], O)",
+      "answers": [
+        "struct('$pl:distinct', [[8, 8, 11, 4]], [[8, 8, 11, 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[1, 1, 4, 5], [2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], _15)",
+      "answers": [
+        "struct('$pl:count', [[1, 1, 4, 5], [2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[1, 1, 4, 5], [2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 0, Q)",
+      "answers": [
+        "struct('$pl:count', [[1, 1, 4, 5], [2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 0, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 1, R)",
+      "answers": [
+        "struct('$pl:count', [[2, 3, 5, 1], [3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 1, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 2, S)",
+      "answers": [
+        "struct('$pl:count', [[3, 0, 6, 8], [4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 2, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 3, T)",
+      "answers": [
+        "struct('$pl:count', [[4, 4, 7, 4], [5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 3, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 4, U)",
+      "answers": [
+        "struct('$pl:count', [[5, 3, 9, 6], [6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 4, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 5, V)",
+      "answers": [
+        "struct('$pl:count', [[6, 5, 9, 3], [7, 6, 10, 2], [8, 8, 11, 4]], 5, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[7, 6, 10, 2], [8, 8, 11, 4]], 6, W)",
+      "answers": [
+        "struct('$pl:count', [[7, 6, 10, 2], [8, 8, 11, 4]], 6, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[8, 8, 11, 4]], 7, X)",
+      "answers": [
+        "struct('$pl:count', [[8, 8, 11, 4]], 7, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 8, Y)",
+      "answers": [
+        "struct('$pl:count', [], 8, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "best_to(8, Z)",
+      "answers": [
+        "best_to(8, 13)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "chosen_to(8, A1)",
+      "answers": [
+        "chosen_to(8, [1, 4, 8])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:1', B1)",
+      "answers": [
+        "struct('$pl:sup:1:1', 8)",
+        "struct('$pl:sup:1:1', 7)",
+        "struct('$pl:sup:1:1', 6)",
+        "struct('$pl:sup:1:1', 5)",
+        "struct('$pl:sup:1:1', 4)",
+        "struct('$pl:sup:1:1', 3)",
+        "struct('$pl:sup:1:1', 2)",
+        "struct('$pl:sup:1:1', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alternatives(8, _28, D1, E1)",
+      "answers": [
+        "alternatives(8, 4, 13, 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alternatives(7, _28, D1, E1)",
+      "answers": [
+        "alternatives(7, 3, 10, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alternatives(6, _28, D1, E1)",
+      "answers": [
+        "alternatives(6, 2, 8, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alternatives(5, _28, D1, E1)",
+      "answers": [
+        "alternatives(5, 0, 6, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alternatives(4, _28, D1, E1)",
+      "answers": [
+        "alternatives(4, 1, 9, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alternatives(3, _28, D1, E1)",
+      "answers": [
+        "alternatives(3, 0, 8, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alternatives(2, _28, D1, E1)",
+      "answers": [
+        "alternatives(2, 0, 1, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alternatives(1, _28, D1, E1)",
+      "answers": [
+        "alternatives(1, 0, 5, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:6:1', F1, G1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:best_to/2:bf', H1)",
+      "answers": [
+        "struct('$pl:call:best_to/2:bf', 8)",
+        "struct('$pl:call:best_to/2:bf', 7)",
+        "struct('$pl:call:best_to/2:bf', 6)",
+        "struct('$pl:call:best_to/2:bf', 5)",
+        "struct('$pl:call:best_to/2:bf', 4)",
+        "struct('$pl:call:best_to/2:bf', 3)",
+        "struct('$pl:call:best_to/2:bf', 2)",
+        "struct('$pl:call:best_to/2:bf', 1)",
+        "struct('$pl:call:best_to/2:bf', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:7:2', I1, J1, K1)",
+      "answers": [
+        "struct('$pl:sup:7:2', 8, 4, 7)",
+        "struct('$pl:sup:7:2', 7, 2, 6)",
+        "struct('$pl:sup:7:2', 6, 3, 5)",
+        "struct('$pl:sup:7:2', 5, 6, 4)",
+        "struct('$pl:sup:7:2', 4, 4, 3)",
+        "struct('$pl:sup:7:2', 3, 8, 2)",
+        "struct('$pl:sup:7:2', 2, 1, 1)",
+        "struct('$pl:sup:7:2', 1, 5, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:7:4', L1, M1, N1, O1)",
+      "answers": [
+        "struct('$pl:sup:7:4', 1, 5, 0, 0)",
+        "struct('$pl:sup:7:4', 2, 1, 5, 0)",
+        "struct('$pl:sup:7:4', 3, 8, 5, 0)",
+        "struct('$pl:sup:7:4', 4, 4, 8, 1)",
+        "struct('$pl:sup:7:4', 5, 6, 9, 0)",
+        "struct('$pl:sup:7:4', 6, 3, 9, 2)",
+        "struct('$pl:sup:7:4', 7, 2, 9, 3)",
+        "struct('$pl:sup:7:4', 8, 4, 10, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:7:1', P1)",
+      "answers": [
+        "struct('$pl:sup:7:1', 8)",
+        "struct('$pl:sup:7:1', 7)",
+        "struct('$pl:sup:7:1', 6)",
+        "struct('$pl:sup:7:1', 5)",
+        "struct('$pl:sup:7:1', 4)",
+        "struct('$pl:sup:7:1', 3)",
+        "struct('$pl:sup:7:1', 2)",
+        "struct('$pl:sup:7:1', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:alternatives/4:bfff', Q1)",
+      "answers": [
+        "struct('$pl:call:alternatives/4:bfff', 8)",
+        "struct('$pl:call:alternatives/4:bfff', 7)",
+        "struct('$pl:call:alternatives/4:bfff', 6)",
+        "struct('$pl:call:alternatives/4:bfff', 5)",
+        "struct('$pl:call:alternatives/4:bfff', 4)",
+        "struct('$pl:call:alternatives/4:bfff', 3)",
+        "struct('$pl:call:alternatives/4:bfff', 2)",
+        "struct('$pl:call:alternatives/4:bfff', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:1', R1)",
+      "answers": [
+        "struct('$pl:sup:2:1', 8)",
+        "struct('$pl:sup:2:1', 4)",
+        "struct('$pl:sup:2:1', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:3:1', S1)",
+      "answers": [
+        "struct('$pl:sup:3:1', 8)",
+        "struct('$pl:sup:3:1', 4)",
+        "struct('$pl:sup:3:1', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:chosen_to/2:bf', T1)",
+      "answers": [
+        "struct('$pl:call:chosen_to/2:bf', 8)",
+        "struct('$pl:call:chosen_to/2:bf', 4)",
+        "struct('$pl:call:chosen_to/2:bf', 1)",
+        "struct('$pl:call:chosen_to/2:bf', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:2', U1, V1)",
+      "answers": [
+        "struct('$pl:sup:2:2', 8, 4)",
+        "struct('$pl:sup:2:2', 4, 1)",
+        "struct('$pl:sup:2:2', 1, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:3:2', W1, X1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alternatives(8, Y1, Z1, A2)",
+      "answers": [
+        "alternatives(8, 4, 13, 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alternatives(4, Y1, Z1, A2)",
+      "answers": [
+        "alternatives(4, 1, 9, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alternatives(1, Y1, Z1, A2)",
+      "answers": [
+        "alternatives(1, 0, 5, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "best_to(0, B2)",
+      "answers": [
+        "best_to(0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "best_to(1, B2)",
+      "answers": [
+        "best_to(1, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "best_to(2, B2)",
+      "answers": [
+        "best_to(2, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "best_to(3, B2)",
+      "answers": [
+        "best_to(3, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "best_to(4, B2)",
+      "answers": [
+        "best_to(4, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:7:3', C2, D2, E2)",
+      "answers": [
+        "struct('$pl:sup:7:3', 1, 5, 0)",
+        "struct('$pl:sup:7:3', 2, 1, 5)",
+        "struct('$pl:sup:7:3', 3, 8, 5)",
+        "struct('$pl:sup:7:3', 4, 4, 8)",
+        "struct('$pl:sup:7:3', 5, 6, 9)",
+        "struct('$pl:sup:7:3', 6, 3, 9)",
+        "struct('$pl:sup:7:3', 7, 2, 9)",
+        "struct('$pl:sup:7:3', 8, 4, 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "previous_compatible(1, F2)",
+      "answers": [
+        "previous_compatible(1, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "previous_compatible(2, F2)",
+      "answers": [
+        "previous_compatible(2, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "previous_compatible(3, F2)",
+      "answers": [
+        "previous_compatible(3, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "previous_compatible(4, F2)",
+      "answers": [
+        "previous_compatible(4, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "previous_compatible(5, F2)",
+      "answers": [
+        "previous_compatible(5, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "previous_compatible(6, F2)",
+      "answers": [
+        "previous_compatible(6, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "previous_compatible(7, F2)",
+      "answers": [
+        "previous_compatible(7, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "previous_compatible(8, F2)",
+      "answers": [
+        "previous_compatible(8, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "best_to(7, G2)",
+      "answers": [
+        "best_to(7, 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "best_to(6, G2)",
+      "answers": [
+        "best_to(6, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "best_to(5, G2)",
+      "answers": [
+        "best_to(5, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compatible_before(1, H2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [], _60)",
+      "answers": [
+        "struct('$pl:distinct', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [], _61)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compatible_before(2, H2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compatible_before(3, H2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compatible_before(4, H2)",
+      "answers": [
+        "compatible_before(4, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[1], 1]], _60)",
+      "answers": [
+        "struct('$pl:distinct', [[[1], 1]], [[[1], 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [[[1], 1]], _61)",
+      "answers": [
+        "struct('$pl:max', [[[1], 1]], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:eval', 1, K2)",
+      "answers": [
+        "struct('$pl:eval', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [], 1, L2)",
+      "answers": [
+        "struct('$pl:max', [], 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compatible_before(5, H2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compatible_before(6, H2)",
+      "answers": [
+        "compatible_before(6, 1)",
+        "compatible_before(6, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[1], 1], [[2], 2]], _60)",
+      "answers": [
+        "struct('$pl:distinct', [[[1], 1], [[2], 2]], [[[1], 1], [[2], 2]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[2], 2]], M2)",
+      "answers": [
+        "struct('$pl:distinct', [[[2], 2]], [[[2], 2]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [[[1], 1], [[2], 2]], _61)",
+      "answers": [
+        "struct('$pl:max', [[[1], 1], [[2], 2]], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [[[2], 2]], 1, N2)",
+      "answers": [
+        "struct('$pl:max', [[[2], 2]], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:eval', 2, O2)",
+      "answers": [
+        "struct('$pl:eval', 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [], 2, P2)",
+      "answers": [
+        "struct('$pl:max', [], 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compatible_before(7, H2)",
+      "answers": [
+        "compatible_before(7, 1)",
+        "compatible_before(7, 2)",
+        "compatible_before(7, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[1], 1], [[2], 2], [[3], 3]], _60)",
+      "answers": [
+        "struct('$pl:distinct', [[[1], 1], [[2], 2], [[3], 3]], [[[1], 1], [[2], 2], [[3], 3]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[2], 2], [[3], 3]], Q2)",
+      "answers": [
+        "struct('$pl:distinct', [[[2], 2], [[3], 3]], [[[2], 2], [[3], 3]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[3], 3]], R2)",
+      "answers": [
+        "struct('$pl:distinct', [[[3], 3]], [[[3], 3]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [[[1], 1], [[2], 2], [[3], 3]], _61)",
+      "answers": [
+        "struct('$pl:max', [[[1], 1], [[2], 2], [[3], 3]], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [[[2], 2], [[3], 3]], 1, S2)",
+      "answers": [
+        "struct('$pl:max', [[[2], 2], [[3], 3]], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [[[3], 3]], 2, T2)",
+      "answers": [
+        "struct('$pl:max', [[[3], 3]], 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:eval', 3, U2)",
+      "answers": [
+        "struct('$pl:eval', 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [], 3, V2)",
+      "answers": [
+        "struct('$pl:max', [], 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compatible_before(8, H2)",
+      "answers": [
+        "compatible_before(8, 1)",
+        "compatible_before(8, 2)",
+        "compatible_before(8, 3)",
+        "compatible_before(8, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[1], 1], [[2], 2], [[3], 3], [[4], 4]], _60)",
+      "answers": [
+        "struct('$pl:distinct', [[[1], 1], [[2], 2], [[3], 3], [[4], 4]], [[[1], 1], [[2], 2], [[3], 3], [[4], 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[2], 2], [[3], 3], [[4], 4]], W2)",
+      "answers": [
+        "struct('$pl:distinct', [[[2], 2], [[3], 3], [[4], 4]], [[[2], 2], [[3], 3], [[4], 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[3], 3], [[4], 4]], X2)",
+      "answers": [
+        "struct('$pl:distinct', [[[3], 3], [[4], 4]], [[[3], 3], [[4], 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[4], 4]], Y2)",
+      "answers": [
+        "struct('$pl:distinct', [[[4], 4]], [[[4], 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [[[1], 1], [[2], 2], [[3], 3], [[4], 4]], _61)",
+      "answers": [
+        "struct('$pl:max', [[[1], 1], [[2], 2], [[3], 3], [[4], 4]], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [[[2], 2], [[3], 3], [[4], 4]], 1, Z2)",
+      "answers": [
+        "struct('$pl:max', [[[2], 2], [[3], 3], [[4], 4]], 1, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [[[3], 3], [[4], 4]], 2, A3)",
+      "answers": [
+        "struct('$pl:max', [[[3], 3], [[4], 4]], 2, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [[[4], 4]], 3, B3)",
+      "answers": [
+        "struct('$pl:max', [[[4], 4]], 3, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:eval', 4, C3)",
+      "answers": [
+        "struct('$pl:eval', 4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [], 4, D3)",
+      "answers": [
+        "struct('$pl:max', [], 4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_compatible(1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_compatible(2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_compatible(3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_compatible(4)",
+      "answers": [
+        "has_compatible(4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_compatible(5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_compatible(6)",
+      "answers": [
+        "has_compatible(6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_compatible(7)",
+      "answers": [
+        "has_compatible(7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_compatible(8)",
+      "answers": [
+        "has_compatible(8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compatible_before(E3, _83)",
+      "answers": [
+        "compatible_before(4, 1)",
+        "compatible_before(6, 1)",
+        "compatible_before(6, 2)",
+        "compatible_before(7, 1)",
+        "compatible_before(7, 2)",
+        "compatible_before(7, 3)",
+        "compatible_before(8, 1)",
+        "compatible_before(8, 2)",
+        "compatible_before(8, 3)",
+        "compatible_before(8, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:3', G3, H3)",
+      "answers": [
+        "struct('$pl:sup:2:3', 1, [])",
+        "struct('$pl:sup:2:3', 4, [1])",
+        "struct('$pl:sup:2:3', 8, [1, 4])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], [1], I3)",
+      "answers": [
+        "append([], [1], [1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([1], [4], I3)",
+      "answers": [
+        "append([1], [4], [1, 4])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([1, 4], [8], I3)",
+      "answers": [
+        "append([1, 4], [8], [1, 4, 8])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "chosen_to(4, J3)",
+      "answers": [
+        "chosen_to(4, [1, 4])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "chosen_to(1, J3)",
+      "answers": [
+        "chosen_to(1, [1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "chosen_to(0, J3)",
+      "answers": [
+        "chosen_to(0, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:append/3:bbf', [], K3)",
+      "answers": [
+        "struct('$pl:call:append/3:bbf', [], [1])",
+        "struct('$pl:call:append/3:bbf', [], [4])",
+        "struct('$pl:call:append/3:bbf', [], [8])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:9:1', L3, M3, N3)",
+      "answers": [
+        "struct('$pl:sup:9:1', 1, [], [4])",
+        "struct('$pl:sup:9:1', 1, [4], [8])",
+        "struct('$pl:sup:9:1', 4, [], [8])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], [4], O3)",
+      "answers": [
+        "append([], [4], [4])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([4], [8], O3)",
+      "answers": [
+        "append([4], [8], [4, 8])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], [8], O3)",
+      "answers": [
+        "append([], [8], [8])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:append/3:bbf', [P3, ...Q3], R3)",
+      "answers": [
+        "struct('$pl:call:append/3:bbf', [1], [4])",
+        "struct('$pl:call:append/3:bbf', [1, 4], [8])",
+        "struct('$pl:call:append/3:bbf', [4], [8])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "optimal_schedule(S3, _97)",
+      "answers": [
+        "optimal_schedule([1, 4, 8], 13)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(U3, [1, 4, 8])",
+      "answers": [
+        "member(1, [1, 4, 8])",
+        "member(4, [1, 4, 8])",
+        "member(8, [1, 4, 8])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:member/2:fb', [V3, ..._100])",
+      "answers": [
+        "struct('$pl:call:member/2:fb', [1, 4, 8])",
+        "struct('$pl:call:member/2:fb', [4, 8])",
+        "struct('$pl:call:member/2:fb', [8])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:5:1', _101, Y3)",
+      "answers": [
+        "struct('$pl:sup:5:1', 1, [4, 8])",
+        "struct('$pl:sup:5:1', 4, [8])",
+        "struct('$pl:sup:5:1', 8, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(Z3, [4, 8])",
+      "answers": [
+        "member(4, [4, 8])",
+        "member(8, [4, 8])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(Z3, [8])",
+      "answers": [
+        "member(8, [8])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(Z3, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:member/2:fb', [_104, ...B4])",
+      "answers": [
+        "struct('$pl:call:member/2:fb', [1, 4, 8])",
+        "struct('$pl:call:member/2:fb', [4, 8])",
+        "struct('$pl:call:member/2:fb', [8])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 2)",
+      "answers": [
+        "struct('$pl:check', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "optimal_schedule([1, 4, 8], 13)",
+      "answers": [
+        "optimal_schedule([1, 4, 8], 13)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "previous_compatible(1, 0)",
+      "answers": [
+        "previous_compatible(1, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "previous_compatible(4, 1)",
+      "answers": [
+        "previous_compatible(4, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "previous_compatible(8, 4)",
+      "answers": [
+        "previous_compatible(8, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "weighted_interval_answer('candidate_count', 8)",
+      "answers": [
+        "weighted_interval_answer('candidate_count', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[1], [4], [8]], _106)",
+      "answers": [
+        "struct('$pl:distinct', [[1], [4], [8]], [[1], [4], [8]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[4], [8]], D4)",
+      "answers": [
+        "struct('$pl:distinct', [[4], [8]], [[4], [8]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[8]], E4)",
+      "answers": [
+        "struct('$pl:distinct', [[8]], [[8]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[1], [4], [8]], _109)",
+      "answers": [
+        "struct('$pl:count', [[1], [4], [8]], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[1], [4], [8]], 0, G4)",
+      "answers": [
+        "struct('$pl:count', [[1], [4], [8]], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[4], [8]], 1, H4)",
+      "answers": [
+        "struct('$pl:count', [[4], [8]], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[8]], 2, I4)",
+      "answers": [
+        "struct('$pl:count', [[8]], 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 3, J4)",
+      "answers": [
+        "struct('$pl:count', [], 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "chosen_interval(5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "best_to(0, 0)",
+      "answers": [
+        "best_to(0, 0)"
+      ]
+    }
+  ]
+}

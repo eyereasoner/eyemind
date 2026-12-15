@@ -1,0 +1,54 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'oordeel', 'proefgevallen', 'proefaanvraag', 'toegekend')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'oordeel', 'proefgevallen', 'grensgeval', 'afgewezen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'bedrag', 'proefgevallen', 'proefaanvraag', 1234568)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'bedrag', 'proefgevallen', 'grensgeval', 0)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'oordeel', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'oordeel', 'proefgevallen', 'proefaanvraag', 'toegekend')",
+        "struct('le:answer', 'oordeel', 'proefgevallen', 'grensgeval', 'afgewezen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "krijgt_als_oordeel('proefgevallen', D, E)",
+      "answers": [
+        "krijgt_als_oordeel('proefgevallen', 'proefaanvraag', 'toegekend')",
+        "krijgt_als_oordeel('proefgevallen', 'grensgeval', 'afgewezen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'bedrag', F, G, H)",
+      "answers": [
+        "struct('le:answer', 'bedrag', 'proefgevallen', 'proefaanvraag', 1234568)",
+        "struct('le:answer', 'bedrag', 'proefgevallen', 'grensgeval', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "krijgt_een_tegemoetkoming_van_honderdsten_van_een_eurocent('proefgevallen', I, J)",
+      "answers": [
+        "krijgt_een_tegemoetkoming_van_honderdsten_van_een_eurocent('proefgevallen', 'proefaanvraag', 1234568)",
+        "krijgt_een_tegemoetkoming_van_honderdsten_van_een_eurocent('proefgevallen', 'grensgeval', 0)"
+      ]
+    }
+  ]
+}

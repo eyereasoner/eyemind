@@ -1,0 +1,370 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['milo'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['rex'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['milo'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['rex'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, [])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 5, [2])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 11)"
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a('milo', 'ready-player')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Player",
+          "value": "'milo'"
+        }
+      ],
+      "uses": [
+        "is_a('milo', 'player')",
+        "not(needs('milo', 'rest'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a('milo', 'player')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a('rex', 'ready-player')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Player",
+          "value": "'rex'"
+        }
+      ],
+      "uses": [
+        "is_a('rex', 'player')",
+        "not(needs('rex', 'rest'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a('rex', 'player')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a('milo', 'eager-player')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Player",
+          "value": "'milo'"
+        }
+      ],
+      "uses": [
+        "is_a('milo', 'player')",
+        "not(is_a('milo', 'tired-player'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a('rex', 'eager-player')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Player",
+          "value": "'rex'"
+        }
+      ],
+      "uses": [
+        "is_a('rex', 'player')",
+        "not(is_a('rex', 'tired-player'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs('luna', 'rest')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Player",
+          "value": "'luna'"
+        }
+      ],
+      "uses": [
+        "is_a('luna', 'tired-player')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a('luna', 'tired-player')",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_a(A, B)",
+      "facts": [
+        "is_a('milo', 'ready-player')",
+        "is_a('rex', 'ready-player')",
+        "is_a('milo', 'eager-player')",
+        "is_a('rex', 'eager-player')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "needs(A, B)",
+      "facts": [
+        "needs('luna', 'rest')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, ['milo'])",
+        "struct('$pl:answer', 1, ['rex'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a(B, 'ready-player')",
+      "answers": [
+        "is_a('milo', 'ready-player')",
+        "is_a('rex', 'ready-player')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a(C, 'player')",
+      "answers": [
+        "is_a('milo', 'player')",
+        "is_a('luna', 'player')",
+        "is_a('rex', 'player')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs('milo', 'rest')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs('luna', 'rest')",
+      "answers": [
+        "needs('luna', 'rest')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs('rex', 'rest')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a('milo', 'tired-player')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a('luna', 'tired-player')",
+      "answers": [
+        "is_a('luna', 'tired-player')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a('rex', 'tired-player')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a(D, 'tired-player')",
+      "answers": [
+        "is_a('luna', 'tired-player')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [E])",
+      "answers": [
+        "struct('$pl:answer', 2, ['milo'])",
+        "struct('$pl:answer', 2, ['rex'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a(F, 'eager-player')",
+      "answers": [
+        "is_a('milo', 'eager-player')",
+        "is_a('rex', 'eager-player')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [])",
+      "answers": [
+        "struct('$pl:answer', 3, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 4, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 5, [G])",
+      "answers": [
+        "struct('$pl:answer', 5, [2])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['milo'], ['rex']], _7)",
+      "answers": [
+        "struct('$pl:distinct', [['milo'], ['rex']], [['milo'], ['rex']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['rex']], I)",
+      "answers": [
+        "struct('$pl:distinct', [['rex']], [['rex']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['milo'], ['rex']], _9)",
+      "answers": [
+        "struct('$pl:count', [['milo'], ['rex']], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['milo'], ['rex']], 0, K)",
+      "answers": [
+        "struct('$pl:count', [['milo'], ['rex']], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['rex']], 1, L)",
+      "answers": [
+        "struct('$pl:count', [['rex']], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 2, M)",
+      "answers": [
+        "struct('$pl:count', [], 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a('milo', 'ready-player')",
+      "answers": [
+        "is_a('milo', 'ready-player')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a('rex', 'ready-player')",
+      "answers": [
+        "is_a('rex', 'ready-player')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a('luna', 'ready-player')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 10)",
+      "answers": [
+        "struct('$pl:check', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 11)",
+      "answers": [
+        "struct('$pl:check', 11)"
+      ]
+    }
+  ]
+}

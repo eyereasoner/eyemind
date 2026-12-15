@@ -1,6 +1,6 @@
 # Propriedade do diamante
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-pt-le.js) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-pt-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-pt-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-pt-le.jsonld) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-pt-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-pt-le)
 
 [Todas as versões linguísticas](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-en-le)
 
@@ -36,5 +36,5 @@ O veredicto **checked** confirma que o fecho repara uma aresta isolada, conserva
 
 ```sh
 node bin/eyemind.js examples/diamond-property-pt.le
-node bin/eyemind.js --check-proof examples/proof/diamond-property-pt-le.js examples/diamond-property-pt.le
+node bin/eyemind.js --check-proof examples/proof/diamond-property-pt-le.jsonld examples/diamond-property-pt.le
 ```

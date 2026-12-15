@@ -1,0 +1,24 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 12,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'masas', 'laboratorio', 'agua', 18015)",
+    "struct('le:answer', 'masas', 'laboratorio', 'dióxido de carbono', 44009)",
+    "struct('le:answer', 'masas', 'laboratorio', 'metano', 16043)",
+    "struct('le:answer', 'masas', 'laboratorio', 'amoníaco', 17031)",
+    "struct('le:answer', 'masas', 'laboratorio', 'cloruro de sodio', 58443)",
+    "struct('le:answer', 'masas', 'laboratorio', 'glucosa', 180156)",
+    "struct('le:answer', 'oxígeno', 'laboratorio', 888, 'agua')",
+    "struct('le:answer', 'oxígeno', 'laboratorio', 727, 'dióxido de carbono')",
+    "struct('le:answer', 'oxígeno', 'laboratorio', 532, 'glucosa')",
+    "struct('le:answer', 'más-ligeros', 'laboratorio', 'metano')",
+    "struct('le:answer', 'más-ligeros', 'laboratorio', 'amoníaco')",
+    "struct('le:answer', 'más-pesado', 'laboratorio', 'glucosa')"
+  ],
+  "halted": false,
+  "failures": []
+}

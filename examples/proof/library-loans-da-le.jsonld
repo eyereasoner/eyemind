@@ -1,0 +1,42 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'forsinkede', iri('https://example.org/library#loan1'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'påmindelser', 'Ann')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'forsinkede', A)",
+      "answers": [
+        "struct('le:answer', 'forsinkede', iri('https://example.org/library#loan1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "er_forsinket_den(B, date(2026, 11, 28))",
+      "answers": [
+        "er_forsinket_den(iri('https://example.org/library#loan1'), date(2026, 11, 28))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'påmindelser', C)",
+      "answers": [
+        "struct('le:answer', 'påmindelser', 'Ann')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('får_en_påmindelse_den', D, date(2026, 11, 28))",
+      "answers": [
+        "struct('får_en_påmindelse_den', 'Ann', date(2026, 11, 28))"
+      ]
+    }
+  ]
+}

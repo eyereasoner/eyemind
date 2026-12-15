@@ -1,0 +1,426 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Massen', 'Labor', 'Wasser', 18015)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Massen', 'Labor', 'Kohlendioxid', 44009)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Massen', 'Labor', 'Methan', 16043)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Massen', 'Labor', 'Ammoniak', 17031)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Massen', 'Labor', 'Natriumchlorid', 58443)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Massen', 'Labor', 'Glucose', 180156)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Sauerstoffanteile', 'Labor', 888, 'Wasser')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Sauerstoffanteile', 'Labor', 727, 'Kohlendioxid')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Sauerstoffanteile', 'Labor', 532, 'Glucose')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Leichtere', 'Labor', 'Methan')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Leichtere', 'Labor', 'Ammoniak')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Schwerste', 'Labor', 'Glucose')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Massen', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'Massen', 'Labor', 'Wasser', 18015)",
+        "struct('le:answer', 'Massen', 'Labor', 'Wasser', 18015)",
+        "struct('le:answer', 'Massen', 'Labor', 'Kohlendioxid', 44009)",
+        "struct('le:answer', 'Massen', 'Labor', 'Kohlendioxid', 44009)",
+        "struct('le:answer', 'Massen', 'Labor', 'Methan', 16043)",
+        "struct('le:answer', 'Massen', 'Labor', 'Methan', 16043)",
+        "struct('le:answer', 'Massen', 'Labor', 'Ammoniak', 17031)",
+        "struct('le:answer', 'Massen', 'Labor', 'Ammoniak', 17031)",
+        "struct('le:answer', 'Massen', 'Labor', 'Natriumchlorid', 58443)",
+        "struct('le:answer', 'Massen', 'Labor', 'Natriumchlorid', 58443)",
+        "struct('le:answer', 'Massen', 'Labor', 'Glucose', 180156)",
+        "struct('le:answer', 'Massen', 'Labor', 'Glucose', 180156)",
+        "struct('le:answer', 'Massen', 'Labor', 'Glucose', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', D, E)",
+      "answers": [
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Wasser', 18015)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Wasser', 18015)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Kohlendioxid', 44009)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Kohlendioxid', 44009)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Methan', 16043)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Methan', 16043)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Ammoniak', 17031)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Ammoniak', 17031)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Natriumchlorid', 58443)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Natriumchlorid', 58443)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Glucose', 180156)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Glucose', 180156)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Glucose', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [2016, 15999], F)",
+      "answers": [
+        "struct('le:sum', [2016, 15999], 18015)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [15999], G)",
+      "answers": [
+        "struct('le:sum', [15999], 15999)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [], H)",
+      "answers": [
+        "struct('le:sum', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12011, 31998], F)",
+      "answers": [
+        "struct('le:sum', [12011, 31998], 44009)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [31998], I)",
+      "answers": [
+        "struct('le:sum', [31998], 31998)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [4032, 12011], F)",
+      "answers": [
+        "struct('le:sum', [4032, 12011], 16043)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12011], J)",
+      "answers": [
+        "struct('le:sum', [12011], 12011)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [3024, 14007], F)",
+      "answers": [
+        "struct('le:sum', [3024, 14007], 17031)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [14007], K)",
+      "answers": [
+        "struct('le:sum', [14007], 14007)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [22990, 35453], F)",
+      "answers": [
+        "struct('le:sum', [22990, 35453], 58443)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [35453], L)",
+      "answers": [
+        "struct('le:sum', [35453], 35453)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12096, 72066, 95994], F)",
+      "answers": [
+        "struct('le:sum', [12096, 72066, 95994], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [72066, 95994], M)",
+      "answers": [
+        "struct('le:sum', [72066, 95994], 168060)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [95994], N)",
+      "answers": [
+        "struct('le:sum', [95994], 95994)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Sauerstoffanteile', O, P, Q)",
+      "answers": [
+        "struct('le:answer', 'Sauerstoffanteile', 'Labor', 888, 'Wasser')",
+        "struct('le:answer', 'Sauerstoffanteile', 'Labor', 888, 'Wasser')",
+        "struct('le:answer', 'Sauerstoffanteile', 'Labor', 727, 'Kohlendioxid')",
+        "struct('le:answer', 'Sauerstoffanteile', 'Labor', 727, 'Kohlendioxid')",
+        "struct('le:answer', 'Sauerstoffanteile', 'Labor', 532, 'Glucose')",
+        "struct('le:answer', 'Sauerstoffanteile', 'Labor', 532, 'Glucose')",
+        "struct('le:answer', 'Sauerstoffanteile', 'Labor', 532, 'Glucose')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "macht_Promille_der_Masse_von_aus('Labor', 'Sauerstoff', R, S)",
+      "answers": [
+        "macht_Promille_der_Masse_von_aus('Labor', 'Sauerstoff', 888, 'Wasser')",
+        "macht_Promille_der_Masse_von_aus('Labor', 'Sauerstoff', 888, 'Wasser')",
+        "macht_Promille_der_Masse_von_aus('Labor', 'Sauerstoff', 727, 'Kohlendioxid')",
+        "macht_Promille_der_Masse_von_aus('Labor', 'Sauerstoff', 727, 'Kohlendioxid')",
+        "macht_Promille_der_Masse_von_aus('Labor', 'Sauerstoff', 532, 'Glucose')",
+        "macht_Promille_der_Masse_von_aus('Labor', 'Sauerstoff', 532, 'Glucose')",
+        "macht_Promille_der_Masse_von_aus('Labor', 'Sauerstoff', 532, 'Glucose')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Wasser', T)",
+      "answers": [
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Wasser', 18015)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Wasser', 18015)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Kohlendioxid', T)",
+      "answers": [
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Kohlendioxid', 44009)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Kohlendioxid', 44009)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Glucose', T)",
+      "answers": [
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Glucose', 180156)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Glucose', 180156)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Glucose', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Schwerste', U, V)",
+      "answers": [
+        "struct('le:answer', 'Schwerste', 'Labor', 'Glucose')",
+        "struct('le:answer', 'Schwerste', 'Labor', 'Glucose')",
+        "struct('le:answer', 'Schwerste', 'Labor', 'Glucose')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_die_schwerste_Verbindung('Labor', W)",
+      "answers": [
+        "ist_die_schwerste_Verbindung('Labor', 'Glucose')",
+        "ist_die_schwerste_Verbindung('Labor', 'Glucose')",
+        "ist_die_schwerste_Verbindung('Labor', 'Glucose')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "die_schwerste_Verbindung_hat_die_molare_Masse_mg_pro_Mol('Labor', X)",
+      "answers": [
+        "die_schwerste_Verbindung_hat_die_molare_Masse_mg_pro_Mol('Labor', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [16043, 16043, 17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], Y)",
+      "answers": [
+        "struct('le:max', [16043, 16043, 17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [16043, 17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], Z)",
+      "answers": [
+        "struct('le:max', [16043, 17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], A1)",
+      "answers": [
+        "struct('le:max', [17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], B1)",
+      "answers": [
+        "struct('le:max', [17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], C1)",
+      "answers": [
+        "struct('le:max', [18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], D1)",
+      "answers": [
+        "struct('le:max', [18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [44009, 44009, 58443, 58443, 180156, 180156, 180156], E1)",
+      "answers": [
+        "struct('le:max', [44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [44009, 58443, 58443, 180156, 180156, 180156], F1)",
+      "answers": [
+        "struct('le:max', [44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [58443, 58443, 180156, 180156, 180156], G1)",
+      "answers": [
+        "struct('le:max', [58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [58443, 180156, 180156, 180156], H1)",
+      "answers": [
+        "struct('le:max', [58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [180156, 180156, 180156], I1)",
+      "answers": [
+        "struct('le:max', [180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [180156, 180156], J1)",
+      "answers": [
+        "struct('le:max', [180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [180156], K1)",
+      "answers": [
+        "struct('le:max', [180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', L1, 180156)",
+      "answers": [
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Glucose', 180156)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Glucose', 180156)",
+        "struct('die_molare_Masse_von_beträgt_mg_pro_Mol', 'Labor', 'Glucose', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [2016, 15999], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12011, 31998], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [4032, 12011], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [3024, 14007], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [22990, 35453], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12096, 72066, 95994], 180156)",
+      "answers": [
+        "struct('le:sum', [12096, 72066, 95994], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Leichtere', M1, N1)",
+      "answers": [
+        "struct('le:answer', 'Leichtere', 'Labor', 'Methan')",
+        "struct('le:answer', 'Leichtere', 'Labor', 'Methan')",
+        "struct('le:answer', 'Leichtere', 'Labor', 'Methan')",
+        "struct('le:answer', 'Leichtere', 'Labor', 'Methan')",
+        "struct('le:answer', 'Leichtere', 'Labor', 'Ammoniak')",
+        "struct('le:answer', 'Leichtere', 'Labor', 'Ammoniak')",
+        "struct('le:answer', 'Leichtere', 'Labor', 'Ammoniak')",
+        "struct('le:answer', 'Leichtere', 'Labor', 'Ammoniak')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_eine_geringere_molare_Masse_als('Labor', O1, 'Wasser')",
+      "answers": [
+        "hat_eine_geringere_molare_Masse_als('Labor', 'Methan', 'Wasser')",
+        "hat_eine_geringere_molare_Masse_als('Labor', 'Methan', 'Wasser')",
+        "hat_eine_geringere_molare_Masse_als('Labor', 'Methan', 'Wasser')",
+        "hat_eine_geringere_molare_Masse_als('Labor', 'Methan', 'Wasser')",
+        "hat_eine_geringere_molare_Masse_als('Labor', 'Ammoniak', 'Wasser')",
+        "hat_eine_geringere_molare_Masse_als('Labor', 'Ammoniak', 'Wasser')",
+        "hat_eine_geringere_molare_Masse_als('Labor', 'Ammoniak', 'Wasser')",
+        "hat_eine_geringere_molare_Masse_als('Labor', 'Ammoniak', 'Wasser')"
+      ]
+    }
+  ]
+}

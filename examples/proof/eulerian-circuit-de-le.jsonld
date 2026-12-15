@@ -1,0 +1,1076 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'sechs Knoten', 'v1', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'sechs Knoten', 'v2', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'sechs Knoten', 'v3', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'sechs Knoten', 'v4', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'sechs Knoten', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'sechs Knoten', 'v6', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'offene Kette', 'v1', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'offene Kette', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'offene Kette', 'v3', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v1', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v3', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v4', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v6', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Kreise', 'sechs Knoten', 'Kreis vorhanden')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Kreise', 'offene Kette', 'ungerader Grad')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Kreise', 'zwei Dreiecke', 'nicht zusammenhängend')"
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_erreichbar('sechs Knoten', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sechs Knoten'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "ist_der_Startknoten('sechs Knoten', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_erreichbar('offene Kette', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'offene Kette'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "ist_der_Startknoten('offene Kette', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_erreichbar('zwei Dreiecke', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'zwei Dreiecke'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "ist_der_Startknoten('zwei Dreiecke', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_erreichbar('sechs Knoten', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sechs Knoten'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "ist_erreichbar('sechs Knoten', 'v1')",
+        "ist_benachbart_zu('sechs Knoten', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_erreichbar('sechs Knoten', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sechs Knoten'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "ist_erreichbar('sechs Knoten', 'v1')",
+        "ist_benachbart_zu('sechs Knoten', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_erreichbar('sechs Knoten', 'v5')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sechs Knoten'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v5'"
+        }
+      ],
+      "uses": [
+        "ist_erreichbar('sechs Knoten', 'v1')",
+        "ist_benachbart_zu('sechs Knoten', 'v1', 'v5')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_erreichbar('sechs Knoten', 'v6')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sechs Knoten'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v6'"
+        }
+      ],
+      "uses": [
+        "ist_erreichbar('sechs Knoten', 'v1')",
+        "ist_benachbart_zu('sechs Knoten', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_erreichbar('offene Kette', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'offene Kette'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "ist_erreichbar('offene Kette', 'v1')",
+        "ist_benachbart_zu('offene Kette', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_erreichbar('zwei Dreiecke', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'zwei Dreiecke'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "ist_erreichbar('zwei Dreiecke', 'v1')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_erreichbar('zwei Dreiecke', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'zwei Dreiecke'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "ist_erreichbar('zwei Dreiecke', 'v1')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_erreichbar('sechs Knoten', 'v4')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sechs Knoten'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v4'"
+        }
+      ],
+      "uses": [
+        "ist_erreichbar('sechs Knoten', 'v2')",
+        "ist_benachbart_zu('sechs Knoten', 'v2', 'v4')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_erreichbar('offene Kette', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'offene Kette'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "ist_erreichbar('offene Kette', 'v2')",
+        "ist_benachbart_zu('offene Kette', 'v2', 'v3')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "ist_erreichbar(A, B)",
+      "facts": [
+        "ist_erreichbar('sechs Knoten', 'v1')",
+        "ist_erreichbar('offene Kette', 'v1')",
+        "ist_erreichbar('zwei Dreiecke', 'v1')",
+        "ist_erreichbar('sechs Knoten', 'v2')",
+        "ist_erreichbar('sechs Knoten', 'v3')",
+        "ist_erreichbar('sechs Knoten', 'v5')",
+        "ist_erreichbar('sechs Knoten', 'v6')",
+        "ist_erreichbar('offene Kette', 'v2')",
+        "ist_erreichbar('zwei Dreiecke', 'v2')",
+        "ist_erreichbar('zwei Dreiecke', 'v3')",
+        "ist_erreichbar('sechs Knoten', 'v4')",
+        "ist_erreichbar('offene Kette', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Grade', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v1', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v1', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v1', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v1', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v2', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v2', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v2', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v3', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v3', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v4', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v4', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v2', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v3', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v5', 2)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v6', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v3', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v4', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v6', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v4', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v6', 4)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v5', 2)",
+        "struct('le:answer', 'Grade', 'sechs Knoten', 'v6', 4)",
+        "struct('le:answer', 'Grade', 'offene Kette', 'v1', 1)",
+        "struct('le:answer', 'Grade', 'offene Kette', 'v2', 2)",
+        "struct('le:answer', 'Grade', 'offene Kette', 'v2', 2)",
+        "struct('le:answer', 'Grade', 'offene Kette', 'v3', 1)",
+        "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v1', 2)",
+        "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v2', 2)",
+        "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v3', 2)",
+        "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v4', 2)",
+        "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v5', 2)",
+        "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v6', 2)",
+        "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v2', 2)",
+        "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v3', 2)",
+        "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v1', 2)",
+        "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v5', 2)",
+        "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v6', 2)",
+        "struct('le:answer', 'Grade', 'zwei Dreiecke', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_den_Grad('sechs Knoten', D, E)",
+      "answers": [
+        "hat_den_Grad('sechs Knoten', 'v1', 4)",
+        "hat_den_Grad('sechs Knoten', 'v1', 4)",
+        "hat_den_Grad('sechs Knoten', 'v1', 4)",
+        "hat_den_Grad('sechs Knoten', 'v1', 4)",
+        "hat_den_Grad('sechs Knoten', 'v2', 4)",
+        "hat_den_Grad('sechs Knoten', 'v2', 4)",
+        "hat_den_Grad('sechs Knoten', 'v2', 4)",
+        "hat_den_Grad('sechs Knoten', 'v3', 4)",
+        "hat_den_Grad('sechs Knoten', 'v3', 4)",
+        "hat_den_Grad('sechs Knoten', 'v4', 4)",
+        "hat_den_Grad('sechs Knoten', 'v4', 4)",
+        "hat_den_Grad('sechs Knoten', 'v2', 4)",
+        "hat_den_Grad('sechs Knoten', 'v3', 4)",
+        "hat_den_Grad('sechs Knoten', 'v5', 2)",
+        "hat_den_Grad('sechs Knoten', 'v6', 4)",
+        "hat_den_Grad('sechs Knoten', 'v3', 4)",
+        "hat_den_Grad('sechs Knoten', 'v4', 4)",
+        "hat_den_Grad('sechs Knoten', 'v6', 4)",
+        "hat_den_Grad('sechs Knoten', 'v4', 4)",
+        "hat_den_Grad('sechs Knoten', 'v6', 4)",
+        "hat_den_Grad('sechs Knoten', 'v5', 2)",
+        "hat_den_Grad('sechs Knoten', 'v6', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_dem_Graphen', 'sechs Knoten', F)",
+      "answers": [
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v1')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v1')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v1')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v1')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v2')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v2')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v2')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v3')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v3')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v4')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v4')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v2')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v3')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v5')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v6')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v3')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v4')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v6')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v4')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v6')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v5')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('sechs Knoten', G, H)",
+      "answers": [
+        "ist_benachbart_zu('sechs Knoten', 'v1', 'v2')",
+        "ist_benachbart_zu('sechs Knoten', 'v1', 'v3')",
+        "ist_benachbart_zu('sechs Knoten', 'v1', 'v5')",
+        "ist_benachbart_zu('sechs Knoten', 'v1', 'v6')",
+        "ist_benachbart_zu('sechs Knoten', 'v2', 'v3')",
+        "ist_benachbart_zu('sechs Knoten', 'v2', 'v4')",
+        "ist_benachbart_zu('sechs Knoten', 'v2', 'v6')",
+        "ist_benachbart_zu('sechs Knoten', 'v3', 'v4')",
+        "ist_benachbart_zu('sechs Knoten', 'v3', 'v6')",
+        "ist_benachbart_zu('sechs Knoten', 'v4', 'v5')",
+        "ist_benachbart_zu('sechs Knoten', 'v4', 'v6')",
+        "ist_benachbart_zu('sechs Knoten', 'v2', 'v1')",
+        "ist_benachbart_zu('sechs Knoten', 'v3', 'v1')",
+        "ist_benachbart_zu('sechs Knoten', 'v5', 'v1')",
+        "ist_benachbart_zu('sechs Knoten', 'v6', 'v1')",
+        "ist_benachbart_zu('sechs Knoten', 'v3', 'v2')",
+        "ist_benachbart_zu('sechs Knoten', 'v4', 'v2')",
+        "ist_benachbart_zu('sechs Knoten', 'v6', 'v2')",
+        "ist_benachbart_zu('sechs Knoten', 'v4', 'v3')",
+        "ist_benachbart_zu('sechs Knoten', 'v6', 'v3')",
+        "ist_benachbart_zu('sechs Knoten', 'v5', 'v4')",
+        "ist_benachbart_zu('sechs Knoten', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('sechs Knoten', 'v1', I)",
+      "answers": [
+        "ist_benachbart_zu('sechs Knoten', 'v1', 'v2')",
+        "ist_benachbart_zu('sechs Knoten', 'v1', 'v3')",
+        "ist_benachbart_zu('sechs Knoten', 'v1', 'v5')",
+        "ist_benachbart_zu('sechs Knoten', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v5', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v5', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v5', 'v6'], K)",
+      "answers": [
+        "struct('le:count', ['v3', 'v5', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5', 'v6'], L)",
+      "answers": [
+        "struct('le:count', ['v5', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v6'], M)",
+      "answers": [
+        "struct('le:count', ['v6'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', [], N)",
+      "answers": [
+        "struct('le:count', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('sechs Knoten', 'v2', I)",
+      "answers": [
+        "ist_benachbart_zu('sechs Knoten', 'v2', 'v3')",
+        "ist_benachbart_zu('sechs Knoten', 'v2', 'v4')",
+        "ist_benachbart_zu('sechs Knoten', 'v2', 'v6')",
+        "ist_benachbart_zu('sechs Knoten', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4', 'v6'], O)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v6'], P)",
+      "answers": [
+        "struct('le:count', ['v4', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('sechs Knoten', 'v3', I)",
+      "answers": [
+        "ist_benachbart_zu('sechs Knoten', 'v3', 'v4')",
+        "ist_benachbart_zu('sechs Knoten', 'v3', 'v6')",
+        "ist_benachbart_zu('sechs Knoten', 'v3', 'v1')",
+        "ist_benachbart_zu('sechs Knoten', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v4', 'v6'], Q)",
+      "answers": [
+        "struct('le:count', ['v2', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('sechs Knoten', 'v4', I)",
+      "answers": [
+        "ist_benachbart_zu('sechs Knoten', 'v4', 'v5')",
+        "ist_benachbart_zu('sechs Knoten', 'v4', 'v6')",
+        "ist_benachbart_zu('sechs Knoten', 'v4', 'v2')",
+        "ist_benachbart_zu('sechs Knoten', 'v4', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('sechs Knoten', 'v5', I)",
+      "answers": [
+        "ist_benachbart_zu('sechs Knoten', 'v5', 'v1')",
+        "ist_benachbart_zu('sechs Knoten', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4'], R)",
+      "answers": [
+        "struct('le:count', ['v4'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('sechs Knoten', 'v6', I)",
+      "answers": [
+        "ist_benachbart_zu('sechs Knoten', 'v6', 'v1')",
+        "ist_benachbart_zu('sechs Knoten', 'v6', 'v2')",
+        "ist_benachbart_zu('sechs Knoten', 'v6', 'v3')",
+        "ist_benachbart_zu('sechs Knoten', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v3', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v3', 'v4'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v4'], S)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v4'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4'], T)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_den_Grad('offene Kette', D, E)",
+      "answers": [
+        "hat_den_Grad('offene Kette', 'v1', 1)",
+        "hat_den_Grad('offene Kette', 'v2', 2)",
+        "hat_den_Grad('offene Kette', 'v2', 2)",
+        "hat_den_Grad('offene Kette', 'v3', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_dem_Graphen', 'offene Kette', U)",
+      "answers": [
+        "struct('gehört_zu_dem_Graphen', 'offene Kette', 'v1')",
+        "struct('gehört_zu_dem_Graphen', 'offene Kette', 'v2')",
+        "struct('gehört_zu_dem_Graphen', 'offene Kette', 'v2')",
+        "struct('gehört_zu_dem_Graphen', 'offene Kette', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('offene Kette', V, W)",
+      "answers": [
+        "ist_benachbart_zu('offene Kette', 'v1', 'v2')",
+        "ist_benachbart_zu('offene Kette', 'v2', 'v3')",
+        "ist_benachbart_zu('offene Kette', 'v2', 'v1')",
+        "ist_benachbart_zu('offene Kette', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('offene Kette', 'v1', X)",
+      "answers": [
+        "ist_benachbart_zu('offene Kette', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2'], Y)",
+      "answers": [
+        "struct('le:count', ['v2'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('offene Kette', 'v2', X)",
+      "answers": [
+        "ist_benachbart_zu('offene Kette', 'v2', 'v3')",
+        "ist_benachbart_zu('offene Kette', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3'], Y)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3'], Z)",
+      "answers": [
+        "struct('le:count', ['v3'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('offene Kette', 'v3', X)",
+      "answers": [
+        "ist_benachbart_zu('offene Kette', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_den_Grad('zwei Dreiecke', D, E)",
+      "answers": [
+        "hat_den_Grad('zwei Dreiecke', 'v1', 2)",
+        "hat_den_Grad('zwei Dreiecke', 'v2', 2)",
+        "hat_den_Grad('zwei Dreiecke', 'v3', 2)",
+        "hat_den_Grad('zwei Dreiecke', 'v4', 2)",
+        "hat_den_Grad('zwei Dreiecke', 'v5', 2)",
+        "hat_den_Grad('zwei Dreiecke', 'v6', 2)",
+        "hat_den_Grad('zwei Dreiecke', 'v2', 2)",
+        "hat_den_Grad('zwei Dreiecke', 'v3', 2)",
+        "hat_den_Grad('zwei Dreiecke', 'v1', 2)",
+        "hat_den_Grad('zwei Dreiecke', 'v5', 2)",
+        "hat_den_Grad('zwei Dreiecke', 'v6', 2)",
+        "hat_den_Grad('zwei Dreiecke', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', A1)",
+      "answers": [
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v1')",
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v2')",
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v3')",
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v4')",
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v5')",
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v6')",
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v2')",
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v3')",
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v1')",
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v5')",
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v6')",
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('zwei Dreiecke', B1, C1)",
+      "answers": [
+        "ist_benachbart_zu('zwei Dreiecke', 'v1', 'v2')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v2', 'v3')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v3', 'v1')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v4', 'v5')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v5', 'v6')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v6', 'v4')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v2', 'v1')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v3', 'v2')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v1', 'v3')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v5', 'v4')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v6', 'v5')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('zwei Dreiecke', 'v1', D1)",
+      "answers": [
+        "ist_benachbart_zu('zwei Dreiecke', 'v1', 'v2')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3'], E1)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('zwei Dreiecke', 'v2', D1)",
+      "answers": [
+        "ist_benachbart_zu('zwei Dreiecke', 'v2', 'v3')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('zwei Dreiecke', 'v3', D1)",
+      "answers": [
+        "ist_benachbart_zu('zwei Dreiecke', 'v3', 'v1')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2'], E1)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('zwei Dreiecke', 'v4', D1)",
+      "answers": [
+        "ist_benachbart_zu('zwei Dreiecke', 'v4', 'v5')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('zwei Dreiecke', 'v5', D1)",
+      "answers": [
+        "ist_benachbart_zu('zwei Dreiecke', 'v5', 'v6')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_benachbart_zu('zwei Dreiecke', 'v6', D1)",
+      "answers": [
+        "ist_benachbart_zu('zwei Dreiecke', 'v6', 'v4')",
+        "ist_benachbart_zu('zwei Dreiecke', 'v6', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v5'], E1)",
+      "answers": [
+        "struct('le:count', ['v4', 'v5'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5'], F1)",
+      "answers": [
+        "struct('le:count', ['v5'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Kreise', G1, H1)",
+      "answers": [
+        "struct('le:answer', 'Kreise', 'sechs Knoten', 'Kreis vorhanden')",
+        "struct('le:answer', 'Kreise', 'sechs Knoten', 'Kreis vorhanden')",
+        "struct('le:answer', 'Kreise', 'sechs Knoten', 'Kreis vorhanden')",
+        "struct('le:answer', 'Kreise', 'sechs Knoten', 'Kreis vorhanden')",
+        "struct('le:answer', 'Kreise', 'offene Kette', 'ungerader Grad')",
+        "struct('le:answer', 'Kreise', 'offene Kette', 'ungerader Grad')",
+        "struct('le:answer', 'Kreise', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('le:answer', 'Kreise', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('le:answer', 'Kreise', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('le:answer', 'Kreise', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('le:answer', 'Kreise', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('le:answer', 'Kreise', 'zwei Dreiecke', 'nicht zusammenhängend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_Graph_erhält_das_Urteil', 'sechs Knoten', I1)",
+      "answers": [
+        "struct('der_Graph_erhält_das_Urteil', 'sechs Knoten', 'Kreis vorhanden')",
+        "struct('der_Graph_erhält_das_Urteil', 'sechs Knoten', 'Kreis vorhanden')",
+        "struct('der_Graph_erhält_das_Urteil', 'sechs Knoten', 'Kreis vorhanden')",
+        "struct('der_Graph_erhält_das_Urteil', 'sechs Knoten', 'Kreis vorhanden')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('sechs Knoten', 'v1')",
+      "answers": [
+        "ist_erreichbar('sechs Knoten', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('sechs Knoten', 'v2')",
+      "answers": [
+        "ist_erreichbar('sechs Knoten', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('sechs Knoten', 'v3')",
+      "answers": [
+        "ist_erreichbar('sechs Knoten', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('sechs Knoten', 'v4')",
+      "answers": [
+        "ist_erreichbar('sechs Knoten', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('sechs Knoten', 'v5')",
+      "answers": [
+        "ist_erreichbar('sechs Knoten', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('sechs Knoten', 'v6')",
+      "answers": [
+        "ist_erreichbar('sechs Knoten', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v1')",
+      "answers": [
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v1')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v1')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v1')",
+        "struct('gehört_zu_dem_Graphen', 'sechs Knoten', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_Graph_erhält_das_Urteil#1', 'sechs Knoten', 'nicht zusammenhängend')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_Graph_erhält_das_Urteil#1', 'sechs Knoten', 'ungerader Grad')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_Graph_erhält_das_Urteil', 'offene Kette', I1)",
+      "answers": [
+        "struct('der_Graph_erhält_das_Urteil', 'offene Kette', 'ungerader Grad')",
+        "struct('der_Graph_erhält_das_Urteil', 'offene Kette', 'ungerader Grad')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('offene Kette', 'v1')",
+      "answers": [
+        "ist_erreichbar('offene Kette', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('offene Kette', 'v2')",
+      "answers": [
+        "ist_erreichbar('offene Kette', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('offene Kette', 'v3')",
+      "answers": [
+        "ist_erreichbar('offene Kette', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_dem_Graphen', 'offene Kette', 'v1')",
+      "answers": [
+        "struct('gehört_zu_dem_Graphen', 'offene Kette', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_Graph_erhält_das_Urteil#1', 'offene Kette', 'nicht zusammenhängend')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_Graph_erhält_das_Urteil#1', 'offene Kette', 'ungerader Grad')",
+      "answers": [
+        "struct('der_Graph_erhält_das_Urteil#1', 'offene Kette', 'ungerader Grad')",
+        "struct('der_Graph_erhält_das_Urteil#1', 'offene Kette', 'ungerader Grad')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_Graph_erhält_das_Urteil', 'zwei Dreiecke', I1)",
+      "answers": [
+        "struct('der_Graph_erhält_das_Urteil', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('der_Graph_erhält_das_Urteil', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('der_Graph_erhält_das_Urteil', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('der_Graph_erhält_das_Urteil', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('der_Graph_erhält_das_Urteil', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('der_Graph_erhält_das_Urteil', 'zwei Dreiecke', 'nicht zusammenhängend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('zwei Dreiecke', 'v1')",
+      "answers": [
+        "ist_erreichbar('zwei Dreiecke', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('zwei Dreiecke', 'v2')",
+      "answers": [
+        "ist_erreichbar('zwei Dreiecke', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('zwei Dreiecke', 'v3')",
+      "answers": [
+        "ist_erreichbar('zwei Dreiecke', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('zwei Dreiecke', 'v4')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('zwei Dreiecke', 'v5')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar('zwei Dreiecke', 'v6')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v1')",
+      "answers": [
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v1')",
+        "struct('gehört_zu_dem_Graphen', 'zwei Dreiecke', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('der_Graph_erhält_das_Urteil#1', 'zwei Dreiecke', 'nicht zusammenhängend')",
+      "answers": [
+        "struct('der_Graph_erhält_das_Urteil#1', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('der_Graph_erhält_das_Urteil#1', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('der_Graph_erhält_das_Urteil#1', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('der_Graph_erhält_das_Urteil#1', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('der_Graph_erhält_das_Urteil#1', 'zwei Dreiecke', 'nicht zusammenhängend')",
+        "struct('der_Graph_erhält_das_Urteil#1', 'zwei Dreiecke', 'nicht zusammenhängend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_erreichbar(J1, K1)",
+      "answers": [
+        "ist_erreichbar('sechs Knoten', 'v1')",
+        "ist_erreichbar('offene Kette', 'v1')",
+        "ist_erreichbar('zwei Dreiecke', 'v1')",
+        "ist_erreichbar('sechs Knoten', 'v2')",
+        "ist_erreichbar('sechs Knoten', 'v3')",
+        "ist_erreichbar('sechs Knoten', 'v5')",
+        "ist_erreichbar('sechs Knoten', 'v6')",
+        "ist_erreichbar('offene Kette', 'v2')",
+        "ist_erreichbar('zwei Dreiecke', 'v2')",
+        "ist_erreichbar('zwei Dreiecke', 'v3')",
+        "ist_erreichbar('sechs Knoten', 'v4')",
+        "ist_erreichbar('offene Kette', 'v3')"
+      ]
+    }
+  ]
+}

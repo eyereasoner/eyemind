@@ -1,6 +1,6 @@
 # Audited grants
 
-[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/audited-grants.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/audited-grants.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/audited-grants.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/audited-grants.js) · [Try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=audited-grants)
+[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/audited-grants.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/audited-grants.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/audited-grants.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/audited-grants.jsonld) · [Try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=audited-grants)
 
 ## The question
 
@@ -18,7 +18,7 @@ The audit reads the grant policy’s saved proof and check report with `FactsFro
 {
       "@type": "FactsFrom",
       "comment": "The policy's proof and its check report, as facts: the proof's claims, and each of its records as proof_record(Record); the report's answers and its verdict.",
-      "document": "proof/grant-policy.js"
+      "document": "proof/grant-policy.jsonld"
     }
 ```
 
@@ -47,7 +47,7 @@ The audit’s own proof establishes the explanations from its inputs. The inner 
 
 ```sh
 eyemind examples/audited-grants.jsonld
-eyemind --check-proof examples/proof/audited-grants.js examples/audited-grants.jsonld
+eyemind --check-proof examples/proof/audited-grants.jsonld examples/audited-grants.jsonld
 ```
 
 The [Grant policy](grant-policy) deck shows how to reproduce the policy’s proof and check report.

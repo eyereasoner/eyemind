@@ -1,0 +1,755 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['line7_shift_a', 0.6666666666666673])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['line8_shift_b', 1.6666666666666607])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['line8_shift_b', 'capable_process'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['line7_shift_a', 'needs_process_adjustment'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Step",
+      "fact": "cpk('line7_shift_a', 0.6666666666666673)",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line7_shift_a'"
+        },
+        {
+          "variable": "Margin",
+          "value": "0.08000000000000007"
+        },
+        {
+          "variable": "ThreeSigma",
+          "value": "0.12"
+        },
+        {
+          "variable": "_0",
+          "value": "0.08000000000000007"
+        },
+        {
+          "variable": "_1",
+          "value": "0.12"
+        },
+        {
+          "variable": "Cpk",
+          "value": "0.6666666666666673"
+        }
+      ],
+      "uses": [
+        "nearest_spec_margin_mm('line7_shift_a', 0.08000000000000007)",
+        "three_sigma_mm('line7_shift_a', 0.12)",
+        "once(or(and(is_number(0.08000000000000007), unify(0.08000000000000007, 0.08000000000000007)), struct('$pl:eval', 0.08000000000000007, 0.08000000000000007)))",
+        "once(or(and(is_number(0.12), unify(0.12, 0.12)), struct('$pl:eval', 0.12, 0.12)))",
+        "is(0.6666666666666673, div(0.08000000000000007, 0.12))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nearest_spec_margin_mm('line7_shift_a', 0.08000000000000007)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line7_shift_a'"
+        },
+        {
+          "variable": "UpperMargin",
+          "value": "0.08000000000000007"
+        },
+        {
+          "variable": "LowerMargin",
+          "value": "0.11999999999999922"
+        },
+        {
+          "variable": "_0",
+          "value": "0.08000000000000007"
+        },
+        {
+          "variable": "_1",
+          "value": "0.11999999999999922"
+        },
+        {
+          "variable": "Margin",
+          "value": "0.08000000000000007"
+        }
+      ],
+      "uses": [
+        "upper_margin_mm('line7_shift_a', 0.08000000000000007)",
+        "lower_margin_mm('line7_shift_a', 0.11999999999999922)",
+        "once(or(and(is_number(0.08000000000000007), unify(0.08000000000000007, 0.08000000000000007)), struct('$pl:eval', 0.08000000000000007, 0.08000000000000007)))",
+        "once(or(and(is_number(0.11999999999999922), unify(0.11999999999999922, 0.11999999999999922)), struct('$pl:eval', 0.11999999999999922, 0.11999999999999922)))",
+        "is(0.08000000000000007, min(0.08000000000000007, 0.11999999999999922))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "upper_margin_mm('line7_shift_a', 0.08000000000000007)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line7_shift_a'"
+        },
+        {
+          "variable": "Upper",
+          "value": "10.2"
+        },
+        {
+          "variable": "Mean",
+          "value": "10.12"
+        },
+        {
+          "variable": "_0",
+          "value": "10.2"
+        },
+        {
+          "variable": "_1",
+          "value": "10.12"
+        },
+        {
+          "variable": "Margin",
+          "value": "0.08000000000000007"
+        }
+      ],
+      "uses": [
+        "spec('line7_shift_a', 'upper_mm', 10.2)",
+        "summary('line7_shift_a', 'mean_mm', 10.12)",
+        "once(or(and(is_number(10.2), unify(10.2, 10.2)), struct('$pl:eval', 10.2, 10.2)))",
+        "once(or(and(is_number(10.12), unify(10.12, 10.12)), struct('$pl:eval', 10.12, 10.12)))",
+        "is(0.08000000000000007, sub(10.2, 10.12))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "lower_margin_mm('line7_shift_a', 0.11999999999999922)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line7_shift_a'"
+        },
+        {
+          "variable": "Mean",
+          "value": "10.12"
+        },
+        {
+          "variable": "Lower",
+          "value": "10.0"
+        },
+        {
+          "variable": "_0",
+          "value": "10.12"
+        },
+        {
+          "variable": "_1",
+          "value": "10.0"
+        },
+        {
+          "variable": "Margin",
+          "value": "0.11999999999999922"
+        }
+      ],
+      "uses": [
+        "summary('line7_shift_a', 'mean_mm', 10.12)",
+        "spec('line7_shift_a', 'lower_mm', 10.0)",
+        "once(or(and(is_number(10.12), unify(10.12, 10.12)), struct('$pl:eval', 10.12, 10.12)))",
+        "once(or(and(is_number(10.0), unify(10.0, 10.0)), struct('$pl:eval', 10.0, 10.0)))",
+        "is(0.11999999999999922, sub(10.12, 10.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "three_sigma_mm('line7_shift_a', 0.12)",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line7_shift_a'"
+        },
+        {
+          "variable": "Sigma",
+          "value": "0.04"
+        },
+        {
+          "variable": "_0",
+          "value": "0.04"
+        },
+        {
+          "variable": "ThreeSigma",
+          "value": "0.12"
+        }
+      ],
+      "uses": [
+        "summary('line7_shift_a', 'sigma_mm', 0.04)",
+        "once(or(and(is_number(0.04), unify(0.04, 0.04)), struct('$pl:eval', 0.04, 0.04)))",
+        "is(0.12, mul(3.0, 0.04))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "cpk('line8_shift_b', 1.6666666666666607)",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line8_shift_b'"
+        },
+        {
+          "variable": "Margin",
+          "value": "0.09999999999999964"
+        },
+        {
+          "variable": "ThreeSigma",
+          "value": "0.06"
+        },
+        {
+          "variable": "_0",
+          "value": "0.09999999999999964"
+        },
+        {
+          "variable": "_1",
+          "value": "0.06"
+        },
+        {
+          "variable": "Cpk",
+          "value": "1.6666666666666607"
+        }
+      ],
+      "uses": [
+        "nearest_spec_margin_mm('line8_shift_b', 0.09999999999999964)",
+        "three_sigma_mm('line8_shift_b', 0.06)",
+        "once(or(and(is_number(0.09999999999999964), unify(0.09999999999999964, 0.09999999999999964)), struct('$pl:eval', 0.09999999999999964, 0.09999999999999964)))",
+        "once(or(and(is_number(0.06), unify(0.06, 0.06)), struct('$pl:eval', 0.06, 0.06)))",
+        "is(1.6666666666666607, div(0.09999999999999964, 0.06))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nearest_spec_margin_mm('line8_shift_b', 0.09999999999999964)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line8_shift_b'"
+        },
+        {
+          "variable": "UpperMargin",
+          "value": "0.09999999999999964"
+        },
+        {
+          "variable": "LowerMargin",
+          "value": "0.09999999999999964"
+        },
+        {
+          "variable": "_0",
+          "value": "0.09999999999999964"
+        },
+        {
+          "variable": "_1",
+          "value": "0.09999999999999964"
+        },
+        {
+          "variable": "Margin",
+          "value": "0.09999999999999964"
+        }
+      ],
+      "uses": [
+        "upper_margin_mm('line8_shift_b', 0.09999999999999964)",
+        "lower_margin_mm('line8_shift_b', 0.09999999999999964)",
+        "once(or(and(is_number(0.09999999999999964), unify(0.09999999999999964, 0.09999999999999964)), struct('$pl:eval', 0.09999999999999964, 0.09999999999999964)))",
+        "once(or(and(is_number(0.09999999999999964), unify(0.09999999999999964, 0.09999999999999964)), struct('$pl:eval', 0.09999999999999964, 0.09999999999999964)))",
+        "is(0.09999999999999964, min(0.09999999999999964, 0.09999999999999964))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "upper_margin_mm('line8_shift_b', 0.09999999999999964)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line8_shift_b'"
+        },
+        {
+          "variable": "Upper",
+          "value": "10.2"
+        },
+        {
+          "variable": "Mean",
+          "value": "10.1"
+        },
+        {
+          "variable": "_0",
+          "value": "10.2"
+        },
+        {
+          "variable": "_1",
+          "value": "10.1"
+        },
+        {
+          "variable": "Margin",
+          "value": "0.09999999999999964"
+        }
+      ],
+      "uses": [
+        "spec('line8_shift_b', 'upper_mm', 10.2)",
+        "summary('line8_shift_b', 'mean_mm', 10.1)",
+        "once(or(and(is_number(10.2), unify(10.2, 10.2)), struct('$pl:eval', 10.2, 10.2)))",
+        "once(or(and(is_number(10.1), unify(10.1, 10.1)), struct('$pl:eval', 10.1, 10.1)))",
+        "is(0.09999999999999964, sub(10.2, 10.1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "lower_margin_mm('line8_shift_b', 0.09999999999999964)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line8_shift_b'"
+        },
+        {
+          "variable": "Mean",
+          "value": "10.1"
+        },
+        {
+          "variable": "Lower",
+          "value": "10.0"
+        },
+        {
+          "variable": "_0",
+          "value": "10.1"
+        },
+        {
+          "variable": "_1",
+          "value": "10.0"
+        },
+        {
+          "variable": "Margin",
+          "value": "0.09999999999999964"
+        }
+      ],
+      "uses": [
+        "summary('line8_shift_b', 'mean_mm', 10.1)",
+        "spec('line8_shift_b', 'lower_mm', 10.0)",
+        "once(or(and(is_number(10.1), unify(10.1, 10.1)), struct('$pl:eval', 10.1, 10.1)))",
+        "once(or(and(is_number(10.0), unify(10.0, 10.0)), struct('$pl:eval', 10.0, 10.0)))",
+        "is(0.09999999999999964, sub(10.1, 10.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "three_sigma_mm('line8_shift_b', 0.06)",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line8_shift_b'"
+        },
+        {
+          "variable": "Sigma",
+          "value": "0.02"
+        },
+        {
+          "variable": "_0",
+          "value": "0.02"
+        },
+        {
+          "variable": "ThreeSigma",
+          "value": "0.06"
+        }
+      ],
+      "uses": [
+        "summary('line8_shift_b', 'sigma_mm', 0.02)",
+        "once(or(and(is_number(0.02), unify(0.02, 0.02)), struct('$pl:eval', 0.02, 0.02)))",
+        "is(0.06, mul(3.0, 0.02))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "status('line8_shift_b', 'capable_process')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line8_shift_b'"
+        }
+      ],
+      "uses": [
+        "capable('line8_shift_b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "capable('line8_shift_b')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line8_shift_b'"
+        },
+        {
+          "variable": "Cpk",
+          "value": "1.6666666666666607"
+        },
+        {
+          "variable": "Threshold",
+          "value": "1.33"
+        },
+        {
+          "variable": "_0",
+          "value": "1.6666666666666607"
+        },
+        {
+          "variable": "_1",
+          "value": "1.33"
+        }
+      ],
+      "uses": [
+        "cpk('line8_shift_b', 1.6666666666666607)",
+        "capability_threshold('cpk', 1.33)",
+        "once(or(and(is_number(1.6666666666666607), unify(1.6666666666666607, 1.6666666666666607)), struct('$pl:eval', 1.6666666666666607, 1.6666666666666607)))",
+        "once(or(and(is_number(1.33), unify(1.33, 1.33)), struct('$pl:eval', 1.33, 1.33)))",
+        "ge(1.6666666666666607, 1.33)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "status('line7_shift_a', 'needs_process_adjustment')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line7_shift_a'"
+        }
+      ],
+      "uses": [
+        "needs_adjustment('line7_shift_a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_adjustment('line7_shift_a')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Run",
+          "value": "'line7_shift_a'"
+        },
+        {
+          "variable": "Cpk",
+          "value": "0.6666666666666673"
+        },
+        {
+          "variable": "Threshold",
+          "value": "1.33"
+        },
+        {
+          "variable": "_0",
+          "value": "0.6666666666666673"
+        },
+        {
+          "variable": "_1",
+          "value": "1.33"
+        }
+      ],
+      "uses": [
+        "cpk('line7_shift_a', 0.6666666666666673)",
+        "capability_threshold('cpk', 1.33)",
+        "once(or(and(is_number(0.6666666666666673), unify(0.6666666666666673, 0.6666666666666673)), struct('$pl:eval', 0.6666666666666673, 0.6666666666666673)))",
+        "once(or(and(is_number(1.33), unify(1.33, 1.33)), struct('$pl:eval', 1.33, 1.33)))",
+        "lt(0.6666666666666673, 1.33)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "cpk(A, B)",
+      "facts": [
+        "cpk('line7_shift_a', 0.6666666666666673)",
+        "cpk('line8_shift_b', 1.6666666666666607)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "nearest_spec_margin_mm(A, B)",
+      "facts": [
+        "nearest_spec_margin_mm('line7_shift_a', 0.08000000000000007)",
+        "nearest_spec_margin_mm('line8_shift_b', 0.09999999999999964)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "three_sigma_mm(A, B)",
+      "facts": [
+        "three_sigma_mm('line7_shift_a', 0.12)",
+        "three_sigma_mm('line8_shift_b', 0.06)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "upper_margin_mm(A, B)",
+      "facts": [
+        "upper_margin_mm('line7_shift_a', 0.08000000000000007)",
+        "upper_margin_mm('line8_shift_b', 0.09999999999999964)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "lower_margin_mm(A, B)",
+      "facts": [
+        "lower_margin_mm('line7_shift_a', 0.11999999999999922)",
+        "lower_margin_mm('line8_shift_b', 0.09999999999999964)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "status(A, B)",
+      "facts": [
+        "status('line8_shift_b', 'capable_process')",
+        "status('line7_shift_a', 'needs_process_adjustment')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "capable(A)",
+      "facts": [
+        "capable('line8_shift_b')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "needs_adjustment(A)",
+      "facts": [
+        "needs_adjustment('line7_shift_a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['line7_shift_a', 0.6666666666666673])",
+        "struct('$pl:answer', 1, ['line8_shift_b', 1.6666666666666607])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cpk(C, D)",
+      "answers": [
+        "cpk('line7_shift_a', 0.6666666666666673)",
+        "cpk('line8_shift_b', 1.6666666666666607)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nearest_spec_margin_mm(E, F)",
+      "answers": [
+        "nearest_spec_margin_mm('line7_shift_a', 0.08000000000000007)",
+        "nearest_spec_margin_mm('line8_shift_b', 0.09999999999999964)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "three_sigma_mm('line7_shift_a', G)",
+      "answers": [
+        "three_sigma_mm('line7_shift_a', 0.12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "three_sigma_mm('line8_shift_b', G)",
+      "answers": [
+        "three_sigma_mm('line8_shift_b', 0.06)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "upper_margin_mm(H, I)",
+      "answers": [
+        "upper_margin_mm('line7_shift_a', 0.08000000000000007)",
+        "upper_margin_mm('line8_shift_b', 0.09999999999999964)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lower_margin_mm('line7_shift_a', J)",
+      "answers": [
+        "lower_margin_mm('line7_shift_a', 0.11999999999999922)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lower_margin_mm('line8_shift_b', J)",
+      "answers": [
+        "lower_margin_mm('line8_shift_b', 0.09999999999999964)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [K, L])",
+      "answers": [
+        "struct('$pl:answer', 2, ['line8_shift_b', 'capable_process'])",
+        "struct('$pl:answer', 2, ['line7_shift_a', 'needs_process_adjustment'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "status(M, N)",
+      "answers": [
+        "status('line8_shift_b', 'capable_process')",
+        "status('line7_shift_a', 'needs_process_adjustment')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "capable(O)",
+      "answers": [
+        "capable('line8_shift_b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_adjustment(P)",
+      "answers": [
+        "needs_adjustment('line7_shift_a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "status('line7_shift_a', 'needs_process_adjustment')",
+      "answers": [
+        "status('line7_shift_a', 'needs_process_adjustment')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "status('line8_shift_b', 'capable_process')",
+      "answers": [
+        "status('line8_shift_b', 'capable_process')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cpk('line7_shift_a', Q)",
+      "answers": [
+        "cpk('line7_shift_a', 0.6666666666666673)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cpk('line8_shift_b', R)",
+      "answers": [
+        "cpk('line8_shift_b', 1.6666666666666607)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['line7_shift_a', 'needs_process_adjustment'], ['line8_shift_b', 'capable_process']], _18)",
+      "answers": [
+        "struct('$pl:distinct', [['line7_shift_a', 'needs_process_adjustment'], ['line8_shift_b', 'capable_process']], [['line7_shift_a', 'needs_process_adjustment'], ['line8_shift_b', 'capable_process']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['line8_shift_b', 'capable_process']], T)",
+      "answers": [
+        "struct('$pl:distinct', [['line8_shift_b', 'capable_process']], [['line8_shift_b', 'capable_process']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['line7_shift_a', 'needs_process_adjustment'], ['line8_shift_b', 'capable_process']], _20)",
+      "answers": [
+        "struct('$pl:count', [['line7_shift_a', 'needs_process_adjustment'], ['line8_shift_b', 'capable_process']], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['line7_shift_a', 'needs_process_adjustment'], ['line8_shift_b', 'capable_process']], 0, V)",
+      "answers": [
+        "struct('$pl:count', [['line7_shift_a', 'needs_process_adjustment'], ['line8_shift_b', 'capable_process']], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['line8_shift_b', 'capable_process']], 1, W)",
+      "answers": [
+        "struct('$pl:count', [['line8_shift_b', 'capable_process']], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 2, X)",
+      "answers": [
+        "struct('$pl:count', [], 2, 2)"
+      ]
+    }
+  ]
+}

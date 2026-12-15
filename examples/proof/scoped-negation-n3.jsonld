@@ -1,0 +1,110 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/orders#order2'), iri('https://example.org/orders#hold'), iri('https://example.org/orders#addressCheck'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/orders#order1'), iri('https://example.org/orders#action'), iri('https://example.org/orders#ship'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/orders#order2'), iri('https://example.org/orders#hold'), iri('https://example.org/orders#addressCheck'))",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders#order2')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders#order2'), iri('https://example.org/orders#address'), iri('https://example.org/orders#unverified'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/orders#order2'), iri('https://example.org/orders#address'), iri('https://example.org/orders#unverified'))",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/orders#order1'), iri('https://example.org/orders#action'), iri('https://example.org/orders#ship'))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders#order1')"
+        },
+        {
+          "variable": "_1",
+          "value": "A"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders#order1'), iri('https://example.org/orders#status'), iri('https://example.org/orders#paid'))",
+        "not(rdf(iri('https://example.org/orders#order1'), iri('https://example.org/orders#hold'), A))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/orders#order1'), iri('https://example.org/orders#status'), iri('https://example.org/orders#paid'))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(B, C, D)",
+      "facts": [
+        "rdf(iri('https://example.org/orders#order2'), iri('https://example.org/orders#hold'), iri('https://example.org/orders#addressCheck'))",
+        "rdf(iri('https://example.org/orders#order1'), iri('https://example.org/orders#action'), iri('https://example.org/orders#ship'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('https://example.org/orders#action'), iri('https://example.org/orders#ship'))",
+      "answers": [
+        "rdf(iri('https://example.org/orders#order1'), iri('https://example.org/orders#action'), iri('https://example.org/orders#ship'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(B, iri('https://example.org/orders#status'), iri('https://example.org/orders#paid'))",
+      "answers": [
+        "rdf(iri('https://example.org/orders#order1'), iri('https://example.org/orders#status'), iri('https://example.org/orders#paid'))",
+        "rdf(iri('https://example.org/orders#order2'), iri('https://example.org/orders#status'), iri('https://example.org/orders#paid'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/orders#order1'), iri('https://example.org/orders#hold'), _2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/orders#order2'), iri('https://example.org/orders#hold'), _2)",
+      "answers": [
+        "rdf(iri('https://example.org/orders#order2'), iri('https://example.org/orders#hold'), iri('https://example.org/orders#addressCheck'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('https://example.org/orders#address'), iri('https://example.org/orders#unverified'))",
+      "answers": [
+        "rdf(iri('https://example.org/orders#order2'), iri('https://example.org/orders#address'), iri('https://example.org/orders#unverified'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(E, iri('https://example.org/orders#hold'), iri('https://example.org/orders#addressCheck'))",
+      "answers": [
+        "rdf(iri('https://example.org/orders#order2'), iri('https://example.org/orders#hold'), iri('https://example.org/orders#addressCheck'))"
+      ]
+    }
+  ]
+}

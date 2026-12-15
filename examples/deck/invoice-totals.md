@@ -1,6 +1,6 @@
 # Adding invoice lines
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/invoice-totals.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/invoice-totals.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/invoice-totals.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/invoice-totals.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/invoice-totals.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=invoice-totals)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/invoice-totals.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/invoice-totals.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/invoice-totals.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/invoice-totals.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/invoice-totals.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=invoice-totals)
 
 ## The question
 
@@ -52,5 +52,5 @@ report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/invoice-totals.jsonld examples/data/invoice-totals.jsonld
 node bin/eyemind.js --proof examples/invoice-totals.jsonld examples/data/invoice-totals.jsonld
-node bin/eyemind.js --check-proof examples/proof/invoice-totals.js examples/invoice-totals.jsonld examples/data/invoice-totals.jsonld
+node bin/eyemind.js --check-proof examples/proof/invoice-totals.jsonld examples/invoice-totals.jsonld examples/data/invoice-totals.jsonld
 ```

@@ -1,0 +1,473 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-otwarte', 'sprawa-otwarta', 'wysoki-i-fałsz', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-otwarte', 'sprawa-otwarta', 'wysoki-lub-prawda', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-wysoki', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-podwyższony', 750)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'nie-wysoki', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'klasa-czynszu', 'wysoka')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'wysoki-i-fałsz', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'wysoki-lub-prawda', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'wysoki-i-znany', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'wysoki-lub-nieznany', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-równy-partnerowi', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'listy-równe', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'lista-w-listach', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'zbiory-równe', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'status-rejestru', 'pola-otwarte', 'sprawa-otwarta', 'decyzja', 'nieobecne')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'status-rejestru', 'pola-otwarte', 'sprawa-otwarta', 'kod-partnera', 'znane')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'status-rejestru', 'pola-otwarte', 'sprawa-otwarta', 'czynsz', 'nieznane')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'status-rejestru', 'pola-otwarte', 'sprawa-otwarta', 'czynsz-partnera', 'nieznane')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'status-rejestru', 'pola-wypełnione', 'sprawa-wypełniona', 'decyzja', 'nieobecne')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'status-rejestru', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz', 'znane')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'status-rejestru', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-partnera', 'znane')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'status-rejestru', 'pola-wypełnione', 'sprawa-wypełniona', 'kod-partnera', 'znane')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'listy-równe', 'czynsz')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'lista-w-listach', 'czynsz')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'zbiory-równe', 'czynsz')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'czynsz-wysoki', 'czynsz')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'czynsz-podwyższony', 'czynsz')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'nie-wysoki', 'czynsz')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'klasa-czynszu', 'czynsz')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'czynsz-równy-partnerowi', 'czynsz')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'czynsz-równy-partnerowi', 'czynsz-partnera')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'wysoki-i-znany', 'czynsz')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'wysoki-lub-nieznany', 'czynsz')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'status-rejestru', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'status-rejestru', 'pola-otwarte', 'sprawa-otwarta', 'decyzja', 'nieobecne')",
+        "struct('le:answer', 'status-rejestru', 'pola-otwarte', 'sprawa-otwarta', 'kod-partnera', 'znane')",
+        "struct('le:answer', 'status-rejestru', 'pola-otwarte', 'sprawa-otwarta', 'czynsz', 'nieznane')",
+        "struct('le:answer', 'status-rejestru', 'pola-otwarte', 'sprawa-otwarta', 'czynsz-partnera', 'nieznane')",
+        "struct('le:answer', 'status-rejestru', 'pola-wypełnione', 'sprawa-wypełniona', 'decyzja', 'nieobecne')",
+        "struct('le:answer', 'status-rejestru', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz', 'znane')",
+        "struct('le:answer', 'status-rejestru', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-partnera', 'znane')",
+        "struct('le:answer', 'status-rejestru', 'pola-wypełnione', 'sprawa-wypełniona', 'kod-partnera', 'znane')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_dla_status_rejestru('pola-otwarte', E, F, G)",
+      "answers": [
+        "ma_dla_status_rejestru('pola-otwarte', 'sprawa-otwarta', 'decyzja', 'nieobecne')",
+        "ma_dla_status_rejestru('pola-otwarte', 'sprawa-otwarta', 'kod-partnera', 'znane')",
+        "ma_dla_status_rejestru('pola-otwarte', 'sprawa-otwarta', 'czynsz', 'nieznane')",
+        "ma_dla_status_rejestru('pola-otwarte', 'sprawa-otwarta', 'czynsz-partnera', 'nieznane')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_status_rejestru#1', 'pola-otwarte', 'sprawa-otwarta', 'czynsz', 'znane')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_status_rejestru#1', 'pola-otwarte', 'sprawa-otwarta', 'czynsz', 'nieobecne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_status_rejestru#1', 'pola-otwarte', 'sprawa-otwarta', 'czynsz-partnera', 'znane')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_status_rejestru#1', 'pola-otwarte', 'sprawa-otwarta', 'czynsz-partnera', 'nieobecne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_status_rejestru#1', 'pola-otwarte', 'sprawa-otwarta', 'kod-partnera', 'znane')",
+      "answers": [
+        "struct('ma_dla_status_rejestru#1', 'pola-otwarte', 'sprawa-otwarta', 'kod-partnera', 'znane')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_status_rejestru#1', 'pola-otwarte', 'sprawa-otwarta', 'decyzja', 'znane')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_status_rejestru#1', 'pola-otwarte', 'sprawa-otwarta', 'decyzja', 'nieobecne')",
+      "answers": [
+        "struct('ma_dla_status_rejestru#1', 'pola-otwarte', 'sprawa-otwarta', 'decyzja', 'nieobecne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_dla_status_rejestru('pola-wypełnione', E, F, G)",
+      "answers": [
+        "ma_dla_status_rejestru('pola-wypełnione', 'sprawa-wypełniona', 'decyzja', 'nieobecne')",
+        "ma_dla_status_rejestru('pola-wypełnione', 'sprawa-wypełniona', 'czynsz', 'znane')",
+        "ma_dla_status_rejestru('pola-wypełnione', 'sprawa-wypełniona', 'czynsz-partnera', 'znane')",
+        "ma_dla_status_rejestru('pola-wypełnione', 'sprawa-wypełniona', 'kod-partnera', 'znane')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_status_rejestru#1', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz', 'znane')",
+      "answers": [
+        "struct('ma_dla_status_rejestru#1', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz', 'znane')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_status_rejestru#1', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-partnera', 'znane')",
+      "answers": [
+        "struct('ma_dla_status_rejestru#1', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-partnera', 'znane')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_status_rejestru#1', 'pola-wypełnione', 'sprawa-wypełniona', 'kod-partnera', 'znane')",
+      "answers": [
+        "struct('ma_dla_status_rejestru#1', 'pola-wypełnione', 'sprawa-wypełniona', 'kod-partnera', 'znane')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_status_rejestru#1', 'pola-wypełnione', 'sprawa-wypełniona', 'decyzja', 'znane')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_status_rejestru#1', 'pola-wypełnione', 'sprawa-wypełniona', 'decyzja', 'nieobecne')",
+      "answers": [
+        "struct('ma_dla_status_rejestru#1', 'pola-wypełnione', 'sprawa-wypełniona', 'decyzja', 'nieobecne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'wartości', H, I, J, K)",
+      "answers": [
+        "struct('le:answer', 'wartości', 'pola-otwarte', 'sprawa-otwarta', 'wysoki-i-fałsz', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'wartości', 'pola-otwarte', 'sprawa-otwarta', 'wysoki-lub-prawda', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-wysoki', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-podwyższony', 750)",
+        "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'nie-wysoki', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'klasa-czynszu', 'wysoka')",
+        "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'wysoki-i-fałsz', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'wysoki-lub-prawda', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'wysoki-i-znany', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'wysoki-lub-nieznany', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-równy-partnerowi', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'listy-równe', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'lista-w-listach', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'wartości', 'pola-wypełnione', 'sprawa-wypełniona', 'zbiory-równe', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_dla_wartość', 'pola-otwarte', L, M, N)",
+      "answers": [
+        "struct('otrzymuje_dla_wartość', 'pola-otwarte', 'sprawa-otwarta', 'wysoki-i-fałsz', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('otrzymuje_dla_wartość', 'pola-otwarte', 'sprawa-otwarta', 'wysoki-lub-prawda', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_dla_wartość', 'pola-otwarte', O, 'czynsz-wysoki', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_dla_wartość', 'pola-otwarte', P, 'czynsz-wysoki', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_testu_prawdziwość', 'pola-otwarte', Q, 'samo-równe', R)",
+      "answers": [
+        "struct('ma_dla_testu_prawdziwość', 'pola-otwarte', 'sprawa-otwarta', 'samo-równe', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_testu_prawdziwość', 'pola-otwarte', Q, 'samo-różne', R)",
+      "answers": [
+        "struct('ma_dla_testu_prawdziwość', 'pola-otwarte', 'sprawa-otwarta', 'samo-różne', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_dla_wartość', 'pola-otwarte', 'sprawa-otwarta', 'czynsz-wysoki', S)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_dla_wartość', 'pola-wypełnione', L, M, N)",
+      "answers": [
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-wysoki', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-podwyższony', 750)",
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'nie-wysoki', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'klasa-czynszu', 'wysoka')",
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'wysoki-i-fałsz', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'wysoki-lub-prawda', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'wysoki-i-znany', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'wysoki-lub-nieznany', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-równy-partnerowi', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'listy-równe', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'lista-w-listach', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'zbiory-równe', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_dla_wartość', 'pola-wypełnione', T, 'czynsz-wysoki', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_dla_wartość', 'pola-wypełnione', U, 'czynsz-wysoki', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": [
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-wysoki', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_testu_prawdziwość', 'pola-wypełnione', V, 'samo-równe', W)",
+      "answers": [
+        "struct('ma_dla_testu_prawdziwość', 'pola-wypełnione', 'sprawa-wypełniona', 'samo-równe', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_dla_testu_prawdziwość', 'pola-wypełnione', V, 'samo-różne', W)",
+      "answers": [
+        "struct('ma_dla_testu_prawdziwość', 'pola-wypełnione', 'sprawa-wypełniona', 'samo-różne', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-wysoki', X)",
+      "answers": [
+        "struct('otrzymuje_dla_wartość', 'pola-wypełnione', 'sprawa-wypełniona', 'czynsz-wysoki', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'braki', Y, Z, A1, B1)",
+      "answers": [
+        "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'listy-równe', 'czynsz')",
+        "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'lista-w-listach', 'czynsz')",
+        "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'zbiory-równe', 'czynsz')",
+        "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'czynsz-wysoki', 'czynsz')",
+        "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'czynsz-podwyższony', 'czynsz')",
+        "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'nie-wysoki', 'czynsz')",
+        "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'klasa-czynszu', 'czynsz')",
+        "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'czynsz-równy-partnerowi', 'czynsz')",
+        "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'czynsz-równy-partnerowi', 'czynsz-partnera')",
+        "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'wysoki-i-znany', 'czynsz')",
+        "struct('le:answer', 'braki', 'pola-otwarte', 'sprawa-otwarta', 'wysoki-lub-nieznany', 'czynsz')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wykazuje_dla_brak_danej('pola-otwarte', C1, D1, E1)",
+      "answers": [
+        "wykazuje_dla_brak_danej('pola-otwarte', 'sprawa-otwarta', 'listy-równe', 'czynsz')",
+        "wykazuje_dla_brak_danej('pola-otwarte', 'sprawa-otwarta', 'lista-w-listach', 'czynsz')",
+        "wykazuje_dla_brak_danej('pola-otwarte', 'sprawa-otwarta', 'zbiory-równe', 'czynsz')",
+        "wykazuje_dla_brak_danej('pola-otwarte', 'sprawa-otwarta', 'czynsz-wysoki', 'czynsz')",
+        "wykazuje_dla_brak_danej('pola-otwarte', 'sprawa-otwarta', 'czynsz-podwyższony', 'czynsz')",
+        "wykazuje_dla_brak_danej('pola-otwarte', 'sprawa-otwarta', 'nie-wysoki', 'czynsz')",
+        "wykazuje_dla_brak_danej('pola-otwarte', 'sprawa-otwarta', 'klasa-czynszu', 'czynsz')",
+        "wykazuje_dla_brak_danej('pola-otwarte', 'sprawa-otwarta', 'czynsz-równy-partnerowi', 'czynsz')",
+        "wykazuje_dla_brak_danej('pola-otwarte', 'sprawa-otwarta', 'czynsz-równy-partnerowi', 'czynsz-partnera')",
+        "wykazuje_dla_brak_danej('pola-otwarte', 'sprawa-otwarta', 'wysoki-i-znany', 'czynsz')",
+        "wykazuje_dla_brak_danej('pola-otwarte', 'sprawa-otwarta', 'wysoki-lub-nieznany', 'czynsz')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wymaga('pola-otwarte', F1, G1)",
+      "answers": [
+        "wymaga('pola-otwarte', 'listy-równe', 'czynsz')",
+        "wymaga('pola-otwarte', 'lista-w-listach', 'czynsz')",
+        "wymaga('pola-otwarte', 'zbiory-równe', 'czynsz')",
+        "wymaga('pola-otwarte', 'listy-równe', 'kod-partnera')",
+        "wymaga('pola-otwarte', 'lista-w-listach', 'kod-partnera')",
+        "wymaga('pola-otwarte', 'zbiory-równe', 'kod-partnera')",
+        "wymaga('pola-otwarte', 'czynsz-wysoki', 'czynsz')",
+        "wymaga('pola-otwarte', 'czynsz-podwyższony', 'czynsz')",
+        "wymaga('pola-otwarte', 'nie-wysoki', 'czynsz')",
+        "wymaga('pola-otwarte', 'klasa-czynszu', 'czynsz')",
+        "wymaga('pola-otwarte', 'czynsz-równy-partnerowi', 'czynsz')",
+        "wymaga('pola-otwarte', 'czynsz-równy-partnerowi', 'czynsz-partnera')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_dla_status_rejestru('pola-otwarte', H1, 'czynsz', 'nieznane')",
+      "answers": [
+        "ma_dla_status_rejestru('pola-otwarte', 'sprawa-otwarta', 'czynsz', 'nieznane')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_dla_status_rejestru('pola-otwarte', H1, 'kod-partnera', 'nieznane')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_dla_status_rejestru('pola-otwarte', H1, 'czynsz-partnera', 'nieznane')",
+      "answers": [
+        "ma_dla_status_rejestru('pola-otwarte', 'sprawa-otwarta', 'czynsz-partnera', 'nieznane')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_dla_status_rejestru('pola-otwarte', 'sprawa-otwarta', 'czynsz', 'nieznane')",
+      "answers": [
+        "ma_dla_status_rejestru('pola-otwarte', 'sprawa-otwarta', 'czynsz', 'nieznane')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wykazuje_dla_brak_danej('pola-wypełnione', C1, D1, E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wymaga('pola-wypełnione', I1, J1)",
+      "answers": [
+        "wymaga('pola-wypełnione', 'listy-równe', 'czynsz')",
+        "wymaga('pola-wypełnione', 'lista-w-listach', 'czynsz')",
+        "wymaga('pola-wypełnione', 'zbiory-równe', 'czynsz')",
+        "wymaga('pola-wypełnione', 'listy-równe', 'kod-partnera')",
+        "wymaga('pola-wypełnione', 'lista-w-listach', 'kod-partnera')",
+        "wymaga('pola-wypełnione', 'zbiory-równe', 'kod-partnera')",
+        "wymaga('pola-wypełnione', 'czynsz-wysoki', 'czynsz')",
+        "wymaga('pola-wypełnione', 'czynsz-podwyższony', 'czynsz')",
+        "wymaga('pola-wypełnione', 'nie-wysoki', 'czynsz')",
+        "wymaga('pola-wypełnione', 'klasa-czynszu', 'czynsz')",
+        "wymaga('pola-wypełnione', 'czynsz-równy-partnerowi', 'czynsz')",
+        "wymaga('pola-wypełnione', 'czynsz-równy-partnerowi', 'czynsz-partnera')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_dla_status_rejestru('pola-wypełnione', K1, 'czynsz', 'nieznane')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_dla_status_rejestru('pola-wypełnione', K1, 'kod-partnera', 'nieznane')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_dla_status_rejestru('pola-wypełnione', K1, 'czynsz-partnera', 'nieznane')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_dla_status_rejestru('pola-wypełnione', 'sprawa-wypełniona', 'czynsz', 'nieznane')",
+      "answers": []
+    }
+  ]
+}

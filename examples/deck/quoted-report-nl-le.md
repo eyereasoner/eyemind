@@ -2,7 +2,7 @@
 
 *De bewering blijft in het citaat staan. De geregistreerde meting staat apart.*
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/quoted-report-nl.le) · [N3-gegevens](https://github.com/eyereasoner/eyemind/blob/main/examples/data/quoted-report-nl.n3) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quoted-report-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quoted-report-nl-le.js) · [Controle](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quoted-report-nl-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=quoted-report-nl-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/quoted-report-nl.le) · [N3-gegevens](https://github.com/eyereasoner/eyemind/blob/main/examples/data/quoted-report-nl.n3) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quoted-report-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quoted-report-nl-le.jsonld) · [Controle](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quoted-report-nl-le.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=quoted-report-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le)
 
@@ -45,5 +45,5 @@ citaat van het oorspronkelijke rapport en 6 bij de geregistreerde meting.
 
 ```sh
 node bin/eyemind.js --explain examples/quoted-report-nl.le examples/data/quoted-report-nl.n3
-node bin/eyemind.js --check-proof examples/proof/quoted-report-nl-le.js examples/quoted-report-nl.le examples/data/quoted-report-nl.n3
+node bin/eyemind.js --check-proof examples/proof/quoted-report-nl-le.jsonld examples/quoted-report-nl.le examples/data/quoted-report-nl.n3
 ```

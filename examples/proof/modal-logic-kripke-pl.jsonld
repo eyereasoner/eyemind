@@ -1,0 +1,4574 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['all_accessible_worlds_clear', 'w0', box(atom('clear')), 'true'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['repair_is_possible', 'w0', diamond(atom('repaired')), 'true'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['repair_not_necessary', 'w0', box(atom('repaired')), 'false'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear'))), 'true'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Step",
+      "fact": "modal_result('all_accessible_worlds_clear', 'w0', box(atom('clear')), 'true')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'all_accessible_worlds_clear'"
+        },
+        {
+          "variable": "World",
+          "value": "'w0'"
+        },
+        {
+          "variable": "Formula",
+          "value": "box(atom('clear'))"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "formula('all_accessible_worlds_clear', 'w0', box(atom('clear')))",
+        "evaluate('w0', box(atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate('w0', box(atom('clear')), 'true')",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:2', 'w0', atom('clear'), ['w1', 'w2'])",
+        "all_worlds(['w1', 'w2'], atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:2', 'w0', atom('clear'), ['w1', 'w2'])",
+      "by": "clause(63)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 'w0', atom('clear'))",
+        "successors('w0', ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 'w0', atom('clear'))",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', 'w0', box(atom('clear')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', 'w0', box(atom('clear')))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'all_accessible_worlds_clear'"
+        },
+        {
+          "variable": "World",
+          "value": "'w0'"
+        },
+        {
+          "variable": "Formula",
+          "value": "box(atom('clear'))"
+        }
+      ],
+      "uses": [
+        "formula('all_accessible_worlds_clear', 'w0', box(atom('clear')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "successors('w0', ['w1', 'w2'])",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "Next__0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "[[['w1'], 'w1'], [['w2'], 'w2']]"
+        },
+        {
+          "variable": "_2",
+          "value": "[[['w1'], 'w1'], [['w2'], 'w2']]"
+        },
+        {
+          "variable": "_3",
+          "value": "['w1', 'w2']"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        }
+      ],
+      "uses": [
+        "world('w0')",
+        "findall_sorted([[A], A], accessible('w0', A), [[['w1'], 'w1'], [['w2'], 'w2']])",
+        "struct('$pl:distinct', [[['w1'], 'w1'], [['w2'], 'w2']], [[['w1'], 'w1'], [['w2'], 'w2']])",
+        "struct('$pl:items', [[['w1'], 'w1'], [['w2'], 'w2']], ['w1', 'w2'])",
+        "unify(['w1', 'w2'], ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "all_worlds(['w1', 'w2'], atom('clear'), 'true')",
+      "by": "clause(106)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:16:3', 'w1', ['w2'], atom('clear'), 'true', 'true', 'true')",
+        "bool_and('true', 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:16:3', 'w1', ['w2'], atom('clear'), 'true', 'true', 'true')",
+      "by": "clause(105)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:16:2', 'w1', ['w2'], atom('clear'), 'true', 'true')",
+        "all_worlds(['w2'], atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:16:2', 'w1', ['w2'], atom('clear'), 'true', 'true')",
+      "by": "clause(104)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:16:1', 'w1', ['w2'], atom('clear'), 'true')",
+        "evaluate('w1', atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:16:1', 'w1', ['w2'], atom('clear'), 'true')",
+      "by": "clause(103)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:all_worlds/3:bbb', ['w1', 'w2'], atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:all_worlds/3:bbb', ['w1', 'w2'], atom('clear'), 'true')",
+      "by": "clause(83)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'w0', atom('clear'), 'true', ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:2', 'w0', atom('clear'), 'true', ['w1', 'w2'])",
+      "by": "clause(81)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'w0', atom('clear'), 'true')",
+        "successors('w0', ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'w0', atom('clear'), 'true')",
+      "by": "clause(80)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbb', 'w0', box(atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate('w1', atom('clear'), 'true')",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "P",
+          "value": "'clear'"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'w1', 'clear')",
+        "atomic_value('w1', 'clear', 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 'w1', 'clear')",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "P",
+          "value": "'clear'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', 'w1', atom('clear'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', 'w1', atom('clear'))",
+      "by": "clause(93)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'w1', ['w2'], atom('clear'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'w1', ['w2'], atom('clear'))",
+      "by": "clause(89)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:all_worlds/3:bbf', ['w1', 'w2'], atom('clear'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:all_worlds/3:bbf', ['w1', 'w2'], atom('clear'))",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:2', 'w0', atom('clear'), ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "atomic_value('w1', 'clear', 'true')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "P",
+          "value": "'clear'"
+        }
+      ],
+      "uses": [
+        "true_at('w1', 'clear')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "all_worlds(['w2'], atom('clear'), 'true')",
+      "by": "clause(92)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:3', 'w2', [], atom('clear'), 'true', 'true')",
+        "bool_and('true', 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:3', 'w2', [], atom('clear'), 'true', 'true')",
+      "by": "clause(91)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:2', 'w2', [], atom('clear'), 'true')",
+        "all_worlds([], atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:2', 'w2', [], atom('clear'), 'true')",
+      "by": "clause(90)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'w2', [], atom('clear'))",
+        "evaluate('w2', atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'w2', [], atom('clear'))",
+      "by": "clause(89)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:all_worlds/3:bbf', ['w2'], atom('clear'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:all_worlds/3:bbf', ['w2'], atom('clear'))",
+      "by": "clause(94)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:2', 'w1', ['w2'], atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:2', 'w1', ['w2'], atom('clear'), 'true')",
+      "by": "clause(90)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'w1', ['w2'], atom('clear'))",
+        "evaluate('w1', atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate('w2', atom('clear'), 'true')",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "P",
+          "value": "'clear'"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'w2', 'clear')",
+        "atomic_value('w2', 'clear', 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 'w2', 'clear')",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "P",
+          "value": "'clear'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', 'w2', atom('clear'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', 'w2', atom('clear'))",
+      "by": "clause(93)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'w2', [], atom('clear'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "atomic_value('w2', 'clear', 'true')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "P",
+          "value": "'clear'"
+        }
+      ],
+      "uses": [
+        "true_at('w2', 'clear')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "all_worlds([], atom('clear'), 'true')",
+      "by": "clause(88)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "atom('clear')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:all_worlds/3:bbf', [], atom('clear'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:all_worlds/3:bbf', [], atom('clear'))",
+      "by": "clause(94)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:2', 'w2', [], atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "modal_result('repair_is_possible', 'w0', diamond(atom('repaired')), 'true')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'repair_is_possible'"
+        },
+        {
+          "variable": "World",
+          "value": "'w0'"
+        },
+        {
+          "variable": "Formula",
+          "value": "diamond(atom('repaired'))"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "formula('repair_is_possible', 'w0', diamond(atom('repaired')))",
+        "evaluate('w0', diamond(atom('repaired')), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate('w0', diamond(atom('repaired')), 'true')",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:2', 'w0', atom('repaired'), ['w1', 'w2'])",
+        "some_world(['w1', 'w2'], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:2', 'w0', atom('repaired'), ['w1', 'w2'])",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', 'w0', atom('repaired'))",
+        "successors('w0', ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:1', 'w0', atom('repaired'))",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', 'w0', diamond(atom('repaired')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', 'w0', diamond(atom('repaired')))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'repair_is_possible'"
+        },
+        {
+          "variable": "World",
+          "value": "'w0'"
+        },
+        {
+          "variable": "Formula",
+          "value": "diamond(atom('repaired'))"
+        }
+      ],
+      "uses": [
+        "formula('repair_is_possible', 'w0', diamond(atom('repaired')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "some_world(['w1', 'w2'], atom('repaired'), 'true')",
+      "by": "clause(113)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Head",
+          "value": "'false'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:18:3', 'w1', ['w2'], atom('repaired'), 'true', 'false', 'true')",
+        "bool_or('false', 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:18:3', 'w1', ['w2'], atom('repaired'), 'true', 'false', 'true')",
+      "by": "clause(112)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Head",
+          "value": "'false'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:18:2', 'w1', ['w2'], atom('repaired'), 'true', 'false')",
+        "some_world(['w2'], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:18:2', 'w1', ['w2'], atom('repaired'), 'true', 'false')",
+      "by": "clause(111)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Head",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:18:1', 'w1', ['w2'], atom('repaired'), 'true')",
+        "evaluate('w1', atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:18:1', 'w1', ['w2'], atom('repaired'), 'true')",
+      "by": "clause(110)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:some_world/3:bbb', ['w1', 'w2'], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:some_world/3:bbb', ['w1', 'w2'], atom('repaired'), 'true')",
+      "by": "clause(87)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:10:2', 'w0', atom('repaired'), 'true', ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:10:2', 'w0', atom('repaired'), 'true', ['w1', 'w2'])",
+      "by": "clause(85)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:10:1', 'w0', atom('repaired'), 'true')",
+        "successors('w0', ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:10:1', 'w0', atom('repaired'), 'true')",
+      "by": "clause(84)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbb', 'w0', diamond(atom('repaired')), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate('w1', atom('repaired'), 'false')",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "P",
+          "value": "'repaired'"
+        },
+        {
+          "variable": "Value",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'w1', 'repaired')",
+        "atomic_value('w1', 'repaired', 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 'w1', 'repaired')",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "P",
+          "value": "'repaired'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', 'w1', atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', 'w1', atom('repaired'))",
+      "by": "clause(93)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'w1', ['w2'], atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'w1', ['w2'], atom('repaired'))",
+      "by": "clause(89)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:all_worlds/3:bbf', ['w1', 'w2'], atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:all_worlds/3:bbf', ['w1', 'w2'], atom('repaired'))",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:2', 'w0', atom('repaired'), ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:2', 'w0', atom('repaired'), ['w1', 'w2'])",
+      "by": "clause(63)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 'w0', atom('repaired'))",
+        "successors('w0', ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 'w0', atom('repaired'))",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', 'w0', box(atom('repaired')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', 'w0', box(atom('repaired')))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'repair_not_necessary'"
+        },
+        {
+          "variable": "World",
+          "value": "'w0'"
+        },
+        {
+          "variable": "Formula",
+          "value": "box(atom('repaired'))"
+        }
+      ],
+      "uses": [
+        "formula('repair_not_necessary', 'w0', box(atom('repaired')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "atomic_value('w1', 'repaired', 'false')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "P",
+          "value": "'repaired'"
+        }
+      ],
+      "uses": [
+        "world('w1')",
+        "proposition('repaired')",
+        "not(true_at('w1', 'repaired'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "some_world(['w2'], atom('repaired'), 'true')",
+      "by": "clause(99)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'false'"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:3', 'w2', [], atom('repaired'), 'true', 'false')",
+        "bool_or('true', 'false', 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:3', 'w2', [], atom('repaired'), 'true', 'false')",
+      "by": "clause(98)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:2', 'w2', [], atom('repaired'), 'true')",
+        "some_world([], atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:2', 'w2', [], atom('repaired'), 'true')",
+      "by": "clause(97)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:1', 'w2', [], atom('repaired'))",
+        "evaluate('w2', atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:1', 'w2', [], atom('repaired'))",
+      "by": "clause(96)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:some_world/3:bbf', ['w2'], atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:some_world/3:bbf', ['w2'], atom('repaired'))",
+      "by": "clause(101)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:2', 'w1', ['w2'], atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:2', 'w1', ['w2'], atom('repaired'), 'false')",
+      "by": "clause(97)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:1', 'w1', ['w2'], atom('repaired'))",
+        "evaluate('w1', atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:1', 'w1', ['w2'], atom('repaired'))",
+      "by": "clause(96)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:some_world/3:bbf', ['w1', 'w2'], atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:some_world/3:bbf', ['w1', 'w2'], atom('repaired'))",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:2', 'w0', atom('repaired'), ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate('w2', atom('repaired'), 'true')",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "P",
+          "value": "'repaired'"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'w2', 'repaired')",
+        "atomic_value('w2', 'repaired', 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 'w2', 'repaired')",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "P",
+          "value": "'repaired'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', 'w2', atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', 'w2', atom('repaired'))",
+      "by": "clause(93)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'w2', [], atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'w2', [], atom('repaired'))",
+      "by": "clause(89)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:all_worlds/3:bbf', ['w2'], atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:all_worlds/3:bbf', ['w2'], atom('repaired'))",
+      "by": "clause(94)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:2', 'w1', ['w2'], atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:2', 'w1', ['w2'], atom('repaired'), 'false')",
+      "by": "clause(90)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'w1', ['w2'], atom('repaired'))",
+        "evaluate('w1', atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "atomic_value('w2', 'repaired', 'true')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "P",
+          "value": "'repaired'"
+        }
+      ],
+      "uses": [
+        "true_at('w2', 'repaired')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "some_world([], atom('repaired'), 'false')",
+      "by": "clause(95)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "atom('repaired')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:some_world/3:bbf', [], atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:some_world/3:bbf', [], atom('repaired'))",
+      "by": "clause(101)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:2', 'w2', [], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "modal_result('repair_not_necessary', 'w0', box(atom('repaired')), 'false')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'repair_not_necessary'"
+        },
+        {
+          "variable": "World",
+          "value": "'w0'"
+        },
+        {
+          "variable": "Formula",
+          "value": "box(atom('repaired'))"
+        },
+        {
+          "variable": "Value",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "formula('repair_not_necessary', 'w0', box(atom('repaired')))",
+        "evaluate('w0', box(atom('repaired')), 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate('w0', box(atom('repaired')), 'false')",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        },
+        {
+          "variable": "Value",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:2', 'w0', atom('repaired'), ['w1', 'w2'])",
+        "all_worlds(['w1', 'w2'], atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "all_worlds(['w1', 'w2'], atom('repaired'), 'false')",
+      "by": "clause(106)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'false'"
+        },
+        {
+          "variable": "Head",
+          "value": "'false'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:16:3', 'w1', ['w2'], atom('repaired'), 'false', 'false', 'true')",
+        "bool_and('false', 'true', 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:16:3', 'w1', ['w2'], atom('repaired'), 'false', 'false', 'true')",
+      "by": "clause(105)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'false'"
+        },
+        {
+          "variable": "Head",
+          "value": "'false'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:16:2', 'w1', ['w2'], atom('repaired'), 'false', 'false')",
+        "all_worlds(['w2'], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:16:2', 'w1', ['w2'], atom('repaired'), 'false', 'false')",
+      "by": "clause(104)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'false'"
+        },
+        {
+          "variable": "Head",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:16:1', 'w1', ['w2'], atom('repaired'), 'false')",
+        "evaluate('w1', atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:16:1', 'w1', ['w2'], atom('repaired'), 'false')",
+      "by": "clause(103)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:all_worlds/3:bbb', ['w1', 'w2'], atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:all_worlds/3:bbb', ['w1', 'w2'], atom('repaired'), 'false')",
+      "by": "clause(83)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'false'"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'w0', atom('repaired'), 'false', ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:2', 'w0', atom('repaired'), 'false', ['w1', 'w2'])",
+      "by": "clause(81)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'false'"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w2']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'w0', atom('repaired'), 'false')",
+        "successors('w0', ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'w0', atom('repaired'), 'false')",
+      "by": "clause(80)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Value",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbb', 'w0', box(atom('repaired')), 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "all_worlds(['w2'], atom('repaired'), 'true')",
+      "by": "clause(92)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:3', 'w2', [], atom('repaired'), 'true', 'true')",
+        "bool_and('true', 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:3', 'w2', [], atom('repaired'), 'true', 'true')",
+      "by": "clause(91)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:2', 'w2', [], atom('repaired'), 'true')",
+        "all_worlds([], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:2', 'w2', [], atom('repaired'), 'true')",
+      "by": "clause(90)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'w2', [], atom('repaired'))",
+        "evaluate('w2', atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "all_worlds([], atom('repaired'), 'true')",
+      "by": "clause(88)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "atom('repaired')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:all_worlds/3:bbf', [], atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:all_worlds/3:bbf', [], atom('repaired'))",
+      "by": "clause(94)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:2', 'w2', [], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "modal_result('nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear'))), 'true')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'nested_possibility'"
+        },
+        {
+          "variable": "World",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Formula",
+          "value": "diamond(and(atom('clear'), atom('clear')))"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "formula('nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear'))))",
+        "evaluate('w1', diamond(and(atom('clear'), atom('clear'))), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate('w1', diamond(and(atom('clear'), atom('clear'))), 'true')",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w3']"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:2', 'w1', and(atom('clear'), atom('clear')), ['w1', 'w3'])",
+        "some_world(['w1', 'w3'], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:2', 'w1', and(atom('clear'), atom('clear')), ['w1', 'w3'])",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w3']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', 'w1', and(atom('clear'), atom('clear')))",
+        "successors('w1', ['w1', 'w3'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:1', 'w1', and(atom('clear'), atom('clear')))",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', 'w1', diamond(and(atom('clear'), atom('clear'))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', 'w1', diamond(and(atom('clear'), atom('clear'))))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'nested_possibility'"
+        },
+        {
+          "variable": "World",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Formula",
+          "value": "diamond(and(atom('clear'), atom('clear')))"
+        }
+      ],
+      "uses": [
+        "formula('nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear'))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "successors('w1', ['w1', 'w3'])",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Next__0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "[[['w1'], 'w1'], [['w3'], 'w3']]"
+        },
+        {
+          "variable": "_2",
+          "value": "[[['w1'], 'w1'], [['w3'], 'w3']]"
+        },
+        {
+          "variable": "_3",
+          "value": "['w1', 'w3']"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w3']"
+        }
+      ],
+      "uses": [
+        "world('w1')",
+        "findall_sorted([[A], A], accessible('w1', A), [[['w1'], 'w1'], [['w3'], 'w3']])",
+        "struct('$pl:distinct', [[['w1'], 'w1'], [['w3'], 'w3']], [[['w1'], 'w1'], [['w3'], 'w3']])",
+        "struct('$pl:items', [[['w1'], 'w1'], [['w3'], 'w3']], ['w1', 'w3'])",
+        "unify(['w1', 'w3'], ['w1', 'w3'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "some_world(['w1', 'w3'], and(atom('clear'), atom('clear')), 'true')",
+      "by": "clause(113)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w3']"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:18:3', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true', 'true', 'true')",
+        "bool_or('true', 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:18:3', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true', 'true', 'true')",
+      "by": "clause(112)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w3']"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:18:2', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true', 'true')",
+        "some_world(['w3'], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:18:2', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true', 'true')",
+      "by": "clause(111)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w3']"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:18:1', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true')",
+        "evaluate('w1', and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:18:1', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true')",
+      "by": "clause(110)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w3']"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:some_world/3:bbb', ['w1', 'w3'], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:some_world/3:bbb', ['w1', 'w3'], and(atom('clear'), atom('clear')), 'true')",
+      "by": "clause(87)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w3']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:10:2', 'w1', and(atom('clear'), atom('clear')), 'true', ['w1', 'w3'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:10:2', 'w1', and(atom('clear'), atom('clear')), 'true', ['w1', 'w3'])",
+      "by": "clause(85)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w3']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:10:1', 'w1', and(atom('clear'), atom('clear')), 'true')",
+        "successors('w1', ['w1', 'w3'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:10:1', 'w1', and(atom('clear'), atom('clear')), 'true')",
+      "by": "clause(84)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbb', 'w1', diamond(and(atom('clear'), atom('clear'))), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate('w1', and(atom('clear'), atom('clear')), 'true')",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "A",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "B",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "AV",
+          "value": "'true'"
+        },
+        {
+          "variable": "BV",
+          "value": "'true'"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:3', 'w1', atom('clear'), atom('clear'), 'true', 'true')",
+        "bool_and('true', 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:3', 'w1', atom('clear'), atom('clear'), 'true', 'true')",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "A",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "B",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "AV",
+          "value": "'true'"
+        },
+        {
+          "variable": "BV",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:2', 'w1', atom('clear'), atom('clear'), 'true')",
+        "evaluate('w1', atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:2', 'w1', atom('clear'), atom('clear'), 'true')",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "A",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "B",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "AV",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 'w1', atom('clear'), atom('clear'))",
+        "evaluate('w1', atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 'w1', atom('clear'), atom('clear'))",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "A",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "B",
+          "value": "atom('clear')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', 'w1', and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', 'w1', and(atom('clear'), atom('clear')))",
+      "by": "clause(100)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w3']"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:1', 'w1', ['w3'], and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:1', 'w1', ['w3'], and(atom('clear'), atom('clear')))",
+      "by": "clause(96)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w3']"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:some_world/3:bbf', ['w1', 'w3'], and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:some_world/3:bbf', ['w1', 'w3'], and(atom('clear'), atom('clear')))",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w1', 'w3']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:2', 'w1', and(atom('clear'), atom('clear')), ['w1', 'w3'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "some_world(['w3'], and(atom('clear'), atom('clear')), 'true')",
+      "by": "clause(99)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'false'"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:3', 'w3', [], and(atom('clear'), atom('clear')), 'true', 'false')",
+        "bool_or('true', 'false', 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:3', 'w3', [], and(atom('clear'), atom('clear')), 'true', 'false')",
+      "by": "clause(98)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:2', 'w3', [], and(atom('clear'), atom('clear')), 'true')",
+        "some_world([], and(atom('clear'), atom('clear')), 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:2', 'w3', [], and(atom('clear'), atom('clear')), 'true')",
+      "by": "clause(97)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:1', 'w3', [], and(atom('clear'), atom('clear')))",
+        "evaluate('w3', and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:1', 'w3', [], and(atom('clear'), atom('clear')))",
+      "by": "clause(96)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:some_world/3:bbf', ['w3'], and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:some_world/3:bbf', ['w3'], and(atom('clear'), atom('clear')))",
+      "by": "clause(101)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w3']"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:2', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:2', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true')",
+      "by": "clause(97)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w3']"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:1', 'w1', ['w3'], and(atom('clear'), atom('clear')))",
+        "evaluate('w1', and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate('w3', and(atom('clear'), atom('clear')), 'true')",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "A",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "B",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "AV",
+          "value": "'true'"
+        },
+        {
+          "variable": "BV",
+          "value": "'true'"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:3', 'w3', atom('clear'), atom('clear'), 'true', 'true')",
+        "bool_and('true', 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:3', 'w3', atom('clear'), atom('clear'), 'true', 'true')",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "A",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "B",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "AV",
+          "value": "'true'"
+        },
+        {
+          "variable": "BV",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:2', 'w3', atom('clear'), atom('clear'), 'true')",
+        "evaluate('w3', atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:2', 'w3', atom('clear'), atom('clear'), 'true')",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "A",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "B",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "AV",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 'w3', atom('clear'), atom('clear'))",
+        "evaluate('w3', atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 'w3', atom('clear'), atom('clear'))",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "A",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "B",
+          "value": "atom('clear')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', 'w3', and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', 'w3', and(atom('clear'), atom('clear')))",
+      "by": "clause(100)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:1', 'w3', [], and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate('w3', atom('clear'), 'true')",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "P",
+          "value": "'clear'"
+        },
+        {
+          "variable": "Value",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'w3', 'clear')",
+        "atomic_value('w3', 'clear', 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 'w3', 'clear')",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "P",
+          "value": "'clear'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', 'w3', atom('clear'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', 'w3', atom('clear'))",
+      "by": "clause(60)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "A",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "B",
+          "value": "atom('clear')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 'w3', atom('clear'), atom('clear'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "atomic_value('w3', 'clear', 'true')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "P",
+          "value": "'clear'"
+        }
+      ],
+      "uses": [
+        "true_at('w3', 'clear')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "some_world([], and(atom('clear'), atom('clear')), 'false')",
+      "by": "clause(95)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "and(atom('clear'), atom('clear'))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:some_world/3:bbf', [], and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:some_world/3:bbf', [], and(atom('clear'), atom('clear')))",
+      "by": "clause(101)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:2', 'w3', [], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "atomic_value('w0', 'clear', 'false')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "P",
+          "value": "'clear'"
+        }
+      ],
+      "uses": [
+        "world('w0')",
+        "proposition('clear')",
+        "not(true_at('w0', 'clear'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "atomic_value('w0', 'repaired', 'false')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w0'"
+        },
+        {
+          "variable": "P",
+          "value": "'repaired'"
+        }
+      ],
+      "uses": [
+        "world('w0')",
+        "proposition('repaired')",
+        "not(true_at('w0', 'repaired'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "atomic_value('w3', 'repaired', 'false')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "P",
+          "value": "'repaired'"
+        }
+      ],
+      "uses": [
+        "world('w3')",
+        "proposition('repaired')",
+        "not(true_at('w3', 'repaired'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "successors('w2', ['w2'])",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w2'"
+        },
+        {
+          "variable": "Next__0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "[[['w2'], 'w2']]"
+        },
+        {
+          "variable": "_2",
+          "value": "[[['w2'], 'w2']]"
+        },
+        {
+          "variable": "_3",
+          "value": "['w2']"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w2']"
+        }
+      ],
+      "uses": [
+        "world('w2')",
+        "findall_sorted([[A], A], accessible('w2', A), [[['w2'], 'w2']])",
+        "struct('$pl:distinct', [[['w2'], 'w2']], [[['w2'], 'w2']])",
+        "struct('$pl:items', [[['w2'], 'w2']], ['w2'])",
+        "unify(['w2'], ['w2'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "successors('w3', ['w3'])",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w3'"
+        },
+        {
+          "variable": "Next__0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "[[['w3'], 'w3']]"
+        },
+        {
+          "variable": "_2",
+          "value": "[[['w3'], 'w3']]"
+        },
+        {
+          "variable": "_3",
+          "value": "['w3']"
+        },
+        {
+          "variable": "Worlds",
+          "value": "['w3']"
+        }
+      ],
+      "uses": [
+        "world('w3')",
+        "findall_sorted([[A], A], accessible('w3', A), [[['w3'], 'w3']])",
+        "struct('$pl:distinct', [[['w3'], 'w3']], [[['w3'], 'w3']])",
+        "struct('$pl:items', [[['w3'], 'w3']], ['w3'])",
+        "unify(['w3'], ['w3'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:3', 'w1', ['w2'], atom('clear'), 'true', 'true')",
+      "by": "clause(91)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('clear')"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:2', 'w1', ['w2'], atom('clear'), 'true')",
+        "all_worlds(['w2'], atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:3', 'w1', ['w2'], atom('repaired'), 'false', 'true')",
+      "by": "clause(91)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'false'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:2', 'w1', ['w2'], atom('repaired'), 'false')",
+        "all_worlds(['w2'], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:3', 'w1', ['w2'], atom('repaired'), 'false', 'true')",
+      "by": "clause(98)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w2']"
+        },
+        {
+          "variable": "F",
+          "value": "atom('repaired')"
+        },
+        {
+          "variable": "Head",
+          "value": "'false'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:2', 'w1', ['w2'], atom('repaired'), 'false')",
+        "some_world(['w2'], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:3', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true', 'true')",
+      "by": "clause(98)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "'w1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['w3']"
+        },
+        {
+          "variable": "F",
+          "value": "and(atom('clear'), atom('clear'))"
+        },
+        {
+          "variable": "Head",
+          "value": "'true'"
+        },
+        {
+          "variable": "Tail",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:2', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true')",
+        "some_world(['w3'], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "modal_result(B, C, D, E)",
+      "facts": [
+        "modal_result('all_accessible_worlds_clear', 'w0', box(atom('clear')), 'true')",
+        "modal_result('repair_is_possible', 'w0', diamond(atom('repaired')), 'true')",
+        "modal_result('repair_not_necessary', 'w0', box(atom('repaired')), 'false')",
+        "modal_result('nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear'))), 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "evaluate(B, C, D)",
+      "facts": [
+        "evaluate('w1', atom('clear'), 'true')",
+        "evaluate('w1', atom('repaired'), 'false')",
+        "evaluate('w1', and(atom('clear'), atom('clear')), 'true')",
+        "evaluate('w2', atom('clear'), 'true')",
+        "evaluate('w2', atom('repaired'), 'true')",
+        "evaluate('w3', atom('clear'), 'true')",
+        "evaluate('w3', and(atom('clear'), atom('clear')), 'true')",
+        "evaluate('w0', box(atom('clear')), 'true')",
+        "evaluate('w0', box(atom('repaired')), 'false')",
+        "evaluate('w0', diamond(atom('repaired')), 'true')",
+        "evaluate('w1', diamond(and(atom('clear'), atom('clear'))), 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:1', B)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:1', B, C)",
+      "facts": [
+        "struct('$pl:sup:2:1', 'w1', 'clear')",
+        "struct('$pl:sup:2:1', 'w1', 'repaired')",
+        "struct('$pl:sup:2:1', 'w2', 'clear')",
+        "struct('$pl:sup:2:1', 'w2', 'repaired')",
+        "struct('$pl:sup:2:1', 'w3', 'clear')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "atomic_value(B, C, D)",
+      "facts": [
+        "atomic_value('w1', 'clear', 'true')",
+        "atomic_value('w2', 'clear', 'true')",
+        "atomic_value('w3', 'clear', 'true')",
+        "atomic_value('w2', 'repaired', 'true')",
+        "atomic_value('w0', 'clear', 'false')",
+        "atomic_value('w0', 'repaired', 'false')",
+        "atomic_value('w1', 'repaired', 'false')",
+        "atomic_value('w3', 'repaired', 'false')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:3:3', B, C, D, E, F)",
+      "facts": [
+        "struct('$pl:sup:3:3', 'w1', atom('clear'), atom('clear'), 'true', 'true')",
+        "struct('$pl:sup:3:3', 'w3', atom('clear'), atom('clear'), 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:4:2', B, C, D)",
+      "facts": [
+        "struct('$pl:sup:4:2', 'w0', atom('clear'), ['w1', 'w2'])",
+        "struct('$pl:sup:4:2', 'w0', atom('repaired'), ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "all_worlds(B, C, D)",
+      "facts": [
+        "all_worlds([], atom('clear'), 'true')",
+        "all_worlds([], atom('repaired'), 'true')",
+        "all_worlds(['w2'], atom('clear'), 'true')",
+        "all_worlds(['w2'], atom('repaired'), 'true')",
+        "all_worlds(['w1', 'w2'], atom('clear'), 'true')",
+        "all_worlds(['w1', 'w2'], atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:5:2', B, C, D)",
+      "facts": [
+        "struct('$pl:sup:5:2', 'w0', atom('repaired'), ['w1', 'w2'])",
+        "struct('$pl:sup:5:2', 'w1', and(atom('clear'), atom('clear')), ['w1', 'w3'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "some_world(B, C, D)",
+      "facts": [
+        "some_world([], atom('repaired'), 'false')",
+        "some_world(['w2'], atom('repaired'), 'true')",
+        "some_world(['w1', 'w2'], atom('repaired'), 'true')",
+        "some_world([], and(atom('clear'), atom('clear')), 'false')",
+        "some_world(['w3'], and(atom('clear'), atom('clear')), 'true')",
+        "some_world(['w1', 'w3'], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:6:1', B)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:7:1', B, C, D)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:8:3', B, C, D, E, F, G)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:9:2', B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:9:2', 'w0', atom('clear'), 'true', ['w1', 'w2'])",
+        "struct('$pl:sup:9:2', 'w0', atom('repaired'), 'false', ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:10:2', B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:10:2', 'w0', atom('repaired'), 'true', ['w1', 'w2'])",
+        "struct('$pl:sup:10:2', 'w1', and(atom('clear'), atom('clear')), 'true', ['w1', 'w3'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:evaluate/3:bbf', B, C)",
+      "facts": [
+        "struct('$pl:call:evaluate/3:bbf', 'w0', box(atom('clear')))",
+        "struct('$pl:call:evaluate/3:bbf', 'w0', diamond(atom('repaired')))",
+        "struct('$pl:call:evaluate/3:bbf', 'w1', diamond(and(atom('clear'), atom('clear'))))",
+        "struct('$pl:call:evaluate/3:bbf', 'w0', box(atom('repaired')))",
+        "struct('$pl:call:evaluate/3:bbf', 'w1', atom('clear'))",
+        "struct('$pl:call:evaluate/3:bbf', 'w1', atom('repaired'))",
+        "struct('$pl:call:evaluate/3:bbf', 'w1', and(atom('clear'), atom('clear')))",
+        "struct('$pl:call:evaluate/3:bbf', 'w2', atom('clear'))",
+        "struct('$pl:call:evaluate/3:bbf', 'w2', atom('repaired'))",
+        "struct('$pl:call:evaluate/3:bbf', 'w3', and(atom('clear'), atom('clear')))",
+        "struct('$pl:call:evaluate/3:bbf', 'w3', atom('clear'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:3:1', B, C, D)",
+      "facts": [
+        "struct('$pl:sup:3:1', 'w1', atom('clear'), atom('clear'))",
+        "struct('$pl:sup:3:1', 'w3', atom('clear'), atom('clear'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:3:2', B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:3:2', 'w1', atom('clear'), atom('clear'), 'true')",
+        "struct('$pl:sup:3:2', 'w3', atom('clear'), atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:8:1', B, C, D, E)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:8:2', B, C, D, E, F)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:12:1', B, C, D)",
+      "facts": [
+        "struct('$pl:sup:12:1', 'w1', ['w2'], atom('clear'))",
+        "struct('$pl:sup:12:1', 'w1', ['w2'], atom('repaired'))",
+        "struct('$pl:sup:12:1', 'w2', [], atom('clear'))",
+        "struct('$pl:sup:12:1', 'w2', [], atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:14:1', B, C, D)",
+      "facts": [
+        "struct('$pl:sup:14:1', 'w1', ['w2'], atom('repaired'))",
+        "struct('$pl:sup:14:1', 'w1', ['w3'], and(atom('clear'), atom('clear')))",
+        "struct('$pl:sup:14:1', 'w2', [], atom('repaired'))",
+        "struct('$pl:sup:14:1', 'w3', [], and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:16:1', B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:16:1', 'w1', ['w2'], atom('clear'), 'true')",
+        "struct('$pl:sup:16:1', 'w1', ['w2'], atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:18:1', B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:18:1', 'w1', ['w2'], atom('repaired'), 'true')",
+        "struct('$pl:sup:18:1', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:all_worlds/3:bbf', B, C)",
+      "facts": [
+        "struct('$pl:call:all_worlds/3:bbf', ['w1', 'w2'], atom('clear'))",
+        "struct('$pl:call:all_worlds/3:bbf', ['w1', 'w2'], atom('repaired'))",
+        "struct('$pl:call:all_worlds/3:bbf', ['w2'], atom('clear'))",
+        "struct('$pl:call:all_worlds/3:bbf', ['w2'], atom('repaired'))",
+        "struct('$pl:call:all_worlds/3:bbf', [], atom('clear'))",
+        "struct('$pl:call:all_worlds/3:bbf', [], atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:12:2', B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:12:2', 'w1', ['w2'], atom('clear'), 'true')",
+        "struct('$pl:sup:12:2', 'w1', ['w2'], atom('repaired'), 'false')",
+        "struct('$pl:sup:12:2', 'w2', [], atom('clear'), 'true')",
+        "struct('$pl:sup:12:2', 'w2', [], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:16:2', B, C, D, E, F)",
+      "facts": [
+        "struct('$pl:sup:16:2', 'w1', ['w2'], atom('clear'), 'true', 'true')",
+        "struct('$pl:sup:16:2', 'w1', ['w2'], atom('repaired'), 'false', 'false')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:some_world/3:bbf', B, C)",
+      "facts": [
+        "struct('$pl:call:some_world/3:bbf', ['w1', 'w2'], atom('repaired'))",
+        "struct('$pl:call:some_world/3:bbf', ['w1', 'w3'], and(atom('clear'), atom('clear')))",
+        "struct('$pl:call:some_world/3:bbf', ['w2'], atom('repaired'))",
+        "struct('$pl:call:some_world/3:bbf', ['w3'], and(atom('clear'), atom('clear')))",
+        "struct('$pl:call:some_world/3:bbf', [], atom('repaired'))",
+        "struct('$pl:call:some_world/3:bbf', [], and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:14:2', B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:14:2', 'w1', ['w2'], atom('repaired'), 'false')",
+        "struct('$pl:sup:14:2', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true')",
+        "struct('$pl:sup:14:2', 'w2', [], atom('repaired'), 'true')",
+        "struct('$pl:sup:14:2', 'w3', [], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:18:2', B, C, D, E, F)",
+      "facts": [
+        "struct('$pl:sup:18:2', 'w1', ['w2'], atom('repaired'), 'true', 'false')",
+        "struct('$pl:sup:18:2', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:all_worlds/3:bbb', B, C, D)",
+      "facts": [
+        "struct('$pl:call:all_worlds/3:bbb', ['w1', 'w2'], atom('clear'), 'true')",
+        "struct('$pl:call:all_worlds/3:bbb', ['w1', 'w2'], atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:some_world/3:bbb', B, C, D)",
+      "facts": [
+        "struct('$pl:call:some_world/3:bbb', ['w1', 'w2'], atom('repaired'), 'true')",
+        "struct('$pl:call:some_world/3:bbb', ['w1', 'w3'], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:4:1', B, C)",
+      "facts": [
+        "struct('$pl:sup:4:1', 'w0', atom('clear'))",
+        "struct('$pl:sup:4:1', 'w0', atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "successors(B, C)",
+      "facts": [
+        "successors('w0', ['w1', 'w2'])",
+        "successors('w1', ['w1', 'w3'])",
+        "successors('w2', ['w2'])",
+        "successors('w3', ['w3'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:12:3', B, C, D, E, F)",
+      "facts": [
+        "struct('$pl:sup:12:3', 'w2', [], atom('clear'), 'true', 'true')",
+        "struct('$pl:sup:12:3', 'w2', [], atom('repaired'), 'true', 'true')",
+        "struct('$pl:sup:12:3', 'w1', ['w2'], atom('clear'), 'true', 'true')",
+        "struct('$pl:sup:12:3', 'w1', ['w2'], atom('repaired'), 'false', 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:16:3', B, C, D, E, F, G)",
+      "facts": [
+        "struct('$pl:sup:16:3', 'w1', ['w2'], atom('clear'), 'true', 'true', 'true')",
+        "struct('$pl:sup:16:3', 'w1', ['w2'], atom('repaired'), 'false', 'false', 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:5:1', B, C)",
+      "facts": [
+        "struct('$pl:sup:5:1', 'w0', atom('repaired'))",
+        "struct('$pl:sup:5:1', 'w1', and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:14:3', B, C, D, E, F)",
+      "facts": [
+        "struct('$pl:sup:14:3', 'w2', [], atom('repaired'), 'true', 'false')",
+        "struct('$pl:sup:14:3', 'w1', ['w2'], atom('repaired'), 'false', 'true')",
+        "struct('$pl:sup:14:3', 'w3', [], and(atom('clear'), atom('clear')), 'true', 'false')",
+        "struct('$pl:sup:14:3', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:18:3', B, C, D, E, F, G)",
+      "facts": [
+        "struct('$pl:sup:18:3', 'w1', ['w2'], atom('repaired'), 'true', 'false', 'true')",
+        "struct('$pl:sup:18:3', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true', 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:9:1', B, C, D)",
+      "facts": [
+        "struct('$pl:sup:9:1', 'w0', atom('clear'), 'true')",
+        "struct('$pl:sup:9:1', 'w0', atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:10:1', B, C, D)",
+      "facts": [
+        "struct('$pl:sup:10:1', 'w0', atom('repaired'), 'true')",
+        "struct('$pl:sup:10:1', 'w1', and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B, C, D])",
+      "answers": [
+        "struct('$pl:answer', 1, ['all_accessible_worlds_clear', 'w0', box(atom('clear')), 'true'])",
+        "struct('$pl:answer', 1, ['repair_is_possible', 'w0', diamond(atom('repaired')), 'true'])",
+        "struct('$pl:answer', 1, ['repair_not_necessary', 'w0', box(atom('repaired')), 'false'])",
+        "struct('$pl:answer', 1, ['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear'))), 'true'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "modal_result(E, F, G, H)",
+      "answers": [
+        "modal_result('all_accessible_worlds_clear', 'w0', box(atom('clear')), 'true')",
+        "modal_result('repair_is_possible', 'w0', diamond(atom('repaired')), 'true')",
+        "modal_result('repair_not_necessary', 'w0', box(atom('repaired')), 'false')",
+        "modal_result('nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear'))), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w0', box(atom('clear')), I)",
+      "answers": [
+        "evaluate('w0', box(atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w0', diamond(atom('repaired')), I)",
+      "answers": [
+        "evaluate('w0', diamond(atom('repaired')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w1', diamond(and(atom('clear'), atom('clear'))), I)",
+      "answers": [
+        "evaluate('w1', diamond(and(atom('clear'), atom('clear'))), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w0', box(atom('repaired')), I)",
+      "answers": [
+        "evaluate('w0', box(atom('repaired')), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:1', J)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:1', K, L)",
+      "answers": [
+        "struct('$pl:sup:2:1', 'w1', 'clear')",
+        "struct('$pl:sup:2:1', 'w1', 'repaired')",
+        "struct('$pl:sup:2:1', 'w2', 'clear')",
+        "struct('$pl:sup:2:1', 'w2', 'repaired')",
+        "struct('$pl:sup:2:1', 'w3', 'clear')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "atomic_value('w1', 'clear', M)",
+      "answers": [
+        "atomic_value('w1', 'clear', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "atomic_value('w1', 'repaired', M)",
+      "answers": [
+        "atomic_value('w1', 'repaired', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "atomic_value('w2', 'clear', M)",
+      "answers": [
+        "atomic_value('w2', 'clear', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "atomic_value('w2', 'repaired', M)",
+      "answers": [
+        "atomic_value('w2', 'repaired', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "atomic_value('w3', 'clear', M)",
+      "answers": [
+        "atomic_value('w3', 'clear', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:3:3', N, O, P, Q, R)",
+      "answers": [
+        "struct('$pl:sup:3:3', 'w1', atom('clear'), atom('clear'), 'true', 'true')",
+        "struct('$pl:sup:3:3', 'w3', atom('clear'), atom('clear'), 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:4:2', S, T, U)",
+      "answers": [
+        "struct('$pl:sup:4:2', 'w0', atom('clear'), ['w1', 'w2'])",
+        "struct('$pl:sup:4:2', 'w0', atom('repaired'), ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "all_worlds(['w1', 'w2'], atom('clear'), V)",
+      "answers": [
+        "all_worlds(['w1', 'w2'], atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "all_worlds(['w1', 'w2'], atom('repaired'), V)",
+      "answers": [
+        "all_worlds(['w1', 'w2'], atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:5:2', W, X, Y)",
+      "answers": [
+        "struct('$pl:sup:5:2', 'w0', atom('repaired'), ['w1', 'w2'])",
+        "struct('$pl:sup:5:2', 'w1', and(atom('clear'), atom('clear')), ['w1', 'w3'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "some_world(['w1', 'w2'], atom('repaired'), Z)",
+      "answers": [
+        "some_world(['w1', 'w2'], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "some_world(['w1', 'w3'], and(atom('clear'), atom('clear')), Z)",
+      "answers": [
+        "some_world(['w1', 'w3'], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:6:1', A1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:7:1', B1, C1, D1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:8:3', E1, F1, G1, H1, I1, J1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:9:2', K1, L1, M1, N1)",
+      "answers": [
+        "struct('$pl:sup:9:2', 'w0', atom('clear'), 'true', ['w1', 'w2'])",
+        "struct('$pl:sup:9:2', 'w0', atom('repaired'), 'false', ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "all_worlds(['w1', 'w2'], atom('clear'), 'true')",
+      "answers": [
+        "all_worlds(['w1', 'w2'], atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "all_worlds(['w1', 'w2'], atom('repaired'), 'false')",
+      "answers": [
+        "all_worlds(['w1', 'w2'], atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:10:2', O1, P1, Q1, R1)",
+      "answers": [
+        "struct('$pl:sup:10:2', 'w0', atom('repaired'), 'true', ['w1', 'w2'])",
+        "struct('$pl:sup:10:2', 'w1', and(atom('clear'), atom('clear')), 'true', ['w1', 'w3'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "some_world(['w1', 'w2'], atom('repaired'), 'true')",
+      "answers": [
+        "some_world(['w1', 'w2'], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "some_world(['w1', 'w3'], and(atom('clear'), atom('clear')), 'true')",
+      "answers": [
+        "some_world(['w1', 'w3'], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:evaluate/3:bbf', S1, 'top')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:3:1', T1, U1, V1)",
+      "answers": [
+        "struct('$pl:sup:3:1', 'w1', atom('clear'), atom('clear'))",
+        "struct('$pl:sup:3:1', 'w3', atom('clear'), atom('clear'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:3:2', W1, X1, Y1, Z1)",
+      "answers": [
+        "struct('$pl:sup:3:2', 'w1', atom('clear'), atom('clear'), 'true')",
+        "struct('$pl:sup:3:2', 'w3', atom('clear'), atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:8:1', A2, B2, C2, D2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:8:2', E2, F2, G2, H2, I2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:12:1', J2, K2, L2)",
+      "answers": [
+        "struct('$pl:sup:12:1', 'w1', ['w2'], atom('clear'))",
+        "struct('$pl:sup:12:1', 'w1', ['w2'], atom('repaired'))",
+        "struct('$pl:sup:12:1', 'w2', [], atom('clear'))",
+        "struct('$pl:sup:12:1', 'w2', [], atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:14:1', M2, N2, O2)",
+      "answers": [
+        "struct('$pl:sup:14:1', 'w1', ['w2'], atom('repaired'))",
+        "struct('$pl:sup:14:1', 'w1', ['w3'], and(atom('clear'), atom('clear')))",
+        "struct('$pl:sup:14:1', 'w2', [], atom('repaired'))",
+        "struct('$pl:sup:14:1', 'w3', [], and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:16:1', P2, Q2, R2, S2)",
+      "answers": [
+        "struct('$pl:sup:16:1', 'w1', ['w2'], atom('clear'), 'true')",
+        "struct('$pl:sup:16:1', 'w1', ['w2'], atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:18:1', T2, U2, V2, W2)",
+      "answers": [
+        "struct('$pl:sup:18:1', 'w1', ['w2'], atom('repaired'), 'true')",
+        "struct('$pl:sup:18:1', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:evaluate/3:bbf', X2, and(Y2, Z2))",
+      "answers": [
+        "struct('$pl:call:evaluate/3:bbf', 'w1', and(atom('clear'), atom('clear')))",
+        "struct('$pl:call:evaluate/3:bbf', 'w3', and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w1', atom('clear'), A3)",
+      "answers": [
+        "evaluate('w1', atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w3', atom('clear'), A3)",
+      "answers": [
+        "evaluate('w3', atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:all_worlds/3:bbf', [B3, ...C3], D3)",
+      "answers": [
+        "struct('$pl:call:all_worlds/3:bbf', ['w1', 'w2'], atom('clear'))",
+        "struct('$pl:call:all_worlds/3:bbf', ['w1', 'w2'], atom('repaired'))",
+        "struct('$pl:call:all_worlds/3:bbf', ['w2'], atom('clear'))",
+        "struct('$pl:call:all_worlds/3:bbf', ['w2'], atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:12:2', E3, F3, G3, H3)",
+      "answers": [
+        "struct('$pl:sup:12:2', 'w1', ['w2'], atom('clear'), 'true')",
+        "struct('$pl:sup:12:2', 'w1', ['w2'], atom('repaired'), 'false')",
+        "struct('$pl:sup:12:2', 'w2', [], atom('clear'), 'true')",
+        "struct('$pl:sup:12:2', 'w2', [], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:16:2', I3, J3, K3, L3, M3)",
+      "answers": [
+        "struct('$pl:sup:16:2', 'w1', ['w2'], atom('clear'), 'true', 'true')",
+        "struct('$pl:sup:16:2', 'w1', ['w2'], atom('repaired'), 'false', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w1', atom('repaired'), N3)",
+      "answers": [
+        "evaluate('w1', atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w2', atom('clear'), N3)",
+      "answers": [
+        "evaluate('w2', atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w2', atom('repaired'), N3)",
+      "answers": [
+        "evaluate('w2', atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:some_world/3:bbf', [O3, ...P3], Q3)",
+      "answers": [
+        "struct('$pl:call:some_world/3:bbf', ['w1', 'w2'], atom('repaired'))",
+        "struct('$pl:call:some_world/3:bbf', ['w1', 'w3'], and(atom('clear'), atom('clear')))",
+        "struct('$pl:call:some_world/3:bbf', ['w2'], atom('repaired'))",
+        "struct('$pl:call:some_world/3:bbf', ['w3'], and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:14:2', R3, S3, T3, U3)",
+      "answers": [
+        "struct('$pl:sup:14:2', 'w1', ['w2'], atom('repaired'), 'false')",
+        "struct('$pl:sup:14:2', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true')",
+        "struct('$pl:sup:14:2', 'w2', [], atom('repaired'), 'true')",
+        "struct('$pl:sup:14:2', 'w3', [], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:18:2', V3, W3, X3, Y3, Z3)",
+      "answers": [
+        "struct('$pl:sup:18:2', 'w1', ['w2'], atom('repaired'), 'true', 'false')",
+        "struct('$pl:sup:18:2', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w1', and(atom('clear'), atom('clear')), A4)",
+      "answers": [
+        "evaluate('w1', and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w3', and(atom('clear'), atom('clear')), A4)",
+      "answers": [
+        "evaluate('w3', and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:all_worlds/3:bbb', [B4, ...C4], D4, E4)",
+      "answers": [
+        "struct('$pl:call:all_worlds/3:bbb', ['w1', 'w2'], atom('clear'), 'true')",
+        "struct('$pl:call:all_worlds/3:bbb', ['w1', 'w2'], atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:some_world/3:bbb', [F4, ...G4], H4, I4)",
+      "answers": [
+        "struct('$pl:call:some_world/3:bbb', ['w1', 'w2'], atom('repaired'), 'true')",
+        "struct('$pl:call:some_world/3:bbb', ['w1', 'w3'], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:evaluate/3:bbf', J4, atom(K4))",
+      "answers": [
+        "struct('$pl:call:evaluate/3:bbf', 'w1', atom('clear'))",
+        "struct('$pl:call:evaluate/3:bbf', 'w1', atom('repaired'))",
+        "struct('$pl:call:evaluate/3:bbf', 'w2', atom('clear'))",
+        "struct('$pl:call:evaluate/3:bbf', 'w2', atom('repaired'))",
+        "struct('$pl:call:evaluate/3:bbf', 'w3', atom('clear'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:4:1', L4, M4)",
+      "answers": [
+        "struct('$pl:sup:4:1', 'w0', atom('clear'))",
+        "struct('$pl:sup:4:1', 'w0', atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "successors('w0', N4)",
+      "answers": [
+        "successors('w0', ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:evaluate/3:bbf', O4, box(P4))",
+      "answers": [
+        "struct('$pl:call:evaluate/3:bbf', 'w0', box(atom('clear')))",
+        "struct('$pl:call:evaluate/3:bbf', 'w0', box(atom('repaired')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['w1'], 'w1'], [['w2'], 'w2']], _120)",
+      "answers": [
+        "struct('$pl:distinct', [[['w1'], 'w1'], [['w2'], 'w2']], [[['w1'], 'w1'], [['w2'], 'w2']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['w2'], 'w2']], R4)",
+      "answers": [
+        "struct('$pl:distinct', [[['w2'], 'w2']], [[['w2'], 'w2']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['w1'], 'w1'], [['w2'], 'w2']], _122)",
+      "answers": [
+        "struct('$pl:items', [[['w1'], 'w1'], [['w2'], 'w2']], ['w1', 'w2'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['w2'], 'w2']], T4)",
+      "answers": [
+        "struct('$pl:items', [[['w2'], 'w2']], ['w2'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [], U4)",
+      "answers": [
+        "struct('$pl:items', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['w1'], 'w1'], [['w3'], 'w3']], _120)",
+      "answers": [
+        "struct('$pl:distinct', [[['w1'], 'w1'], [['w3'], 'w3']], [[['w1'], 'w1'], [['w3'], 'w3']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['w3'], 'w3']], V4)",
+      "answers": [
+        "struct('$pl:distinct', [[['w3'], 'w3']], [[['w3'], 'w3']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['w1'], 'w1'], [['w3'], 'w3']], _122)",
+      "answers": [
+        "struct('$pl:items', [[['w1'], 'w1'], [['w3'], 'w3']], ['w1', 'w3'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['w3'], 'w3']], W4)",
+      "answers": [
+        "struct('$pl:items', [[['w3'], 'w3']], ['w3'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['w2'], 'w2']], _120)",
+      "answers": [
+        "struct('$pl:distinct', [[['w2'], 'w2']], [[['w2'], 'w2']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['w2'], 'w2']], _122)",
+      "answers": [
+        "struct('$pl:items', [[['w2'], 'w2']], ['w2'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['w3'], 'w3']], _120)",
+      "answers": [
+        "struct('$pl:distinct', [[['w3'], 'w3']], [[['w3'], 'w3']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['w3'], 'w3']], _122)",
+      "answers": [
+        "struct('$pl:items', [[['w3'], 'w3']], ['w3'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:all_worlds/3:bbf', [], _127)",
+      "answers": [
+        "struct('$pl:call:all_worlds/3:bbf', [], atom('clear'))",
+        "struct('$pl:call:all_worlds/3:bbf', [], atom('repaired'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:12:3', Y4, Z4, A5, B5, C5)",
+      "answers": [
+        "struct('$pl:sup:12:3', 'w2', [], atom('clear'), 'true', 'true')",
+        "struct('$pl:sup:12:3', 'w2', [], atom('repaired'), 'true', 'true')",
+        "struct('$pl:sup:12:3', 'w1', ['w2'], atom('clear'), 'true', 'true')",
+        "struct('$pl:sup:12:3', 'w1', ['w2'], atom('repaired'), 'false', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:all_worlds/3:bbb', [], _133, 'true')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:16:3', E5, F5, G5, H5, I5, J5)",
+      "answers": [
+        "struct('$pl:sup:16:3', 'w1', ['w2'], atom('clear'), 'true', 'true', 'true')",
+        "struct('$pl:sup:16:3', 'w1', ['w2'], atom('repaired'), 'false', 'false', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "all_worlds(['w2'], atom('clear'), K5)",
+      "answers": [
+        "all_worlds(['w2'], atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "all_worlds(['w2'], atom('repaired'), K5)",
+      "answers": [
+        "all_worlds(['w2'], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "all_worlds([], atom('clear'), K5)",
+      "answers": [
+        "all_worlds([], atom('clear'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "all_worlds([], atom('repaired'), K5)",
+      "answers": [
+        "all_worlds([], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:5:1', L5, M5)",
+      "answers": [
+        "struct('$pl:sup:5:1', 'w0', atom('repaired'))",
+        "struct('$pl:sup:5:1', 'w1', and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "successors('w1', N5)",
+      "answers": [
+        "successors('w1', ['w1', 'w3'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:evaluate/3:bbf', O5, diamond(P5))",
+      "answers": [
+        "struct('$pl:call:evaluate/3:bbf', 'w0', diamond(atom('repaired')))",
+        "struct('$pl:call:evaluate/3:bbf', 'w1', diamond(and(atom('clear'), atom('clear'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:some_world/3:bbf', [], _146)",
+      "answers": [
+        "struct('$pl:call:some_world/3:bbf', [], atom('repaired'))",
+        "struct('$pl:call:some_world/3:bbf', [], and(atom('clear'), atom('clear')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:14:3', R5, S5, T5, U5, V5)",
+      "answers": [
+        "struct('$pl:sup:14:3', 'w2', [], atom('repaired'), 'true', 'false')",
+        "struct('$pl:sup:14:3', 'w1', ['w2'], atom('repaired'), 'false', 'true')",
+        "struct('$pl:sup:14:3', 'w3', [], and(atom('clear'), atom('clear')), 'true', 'false')",
+        "struct('$pl:sup:14:3', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:some_world/3:bbb', [], _152, 'false')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:18:3', X5, Y5, Z5, A6, B6, C6)",
+      "answers": [
+        "struct('$pl:sup:18:3', 'w1', ['w2'], atom('repaired'), 'true', 'false', 'true')",
+        "struct('$pl:sup:18:3', 'w1', ['w3'], and(atom('clear'), atom('clear')), 'true', 'true', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "some_world(['w2'], atom('repaired'), D6)",
+      "answers": [
+        "some_world(['w2'], atom('repaired'), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "some_world(['w3'], and(atom('clear'), atom('clear')), D6)",
+      "answers": [
+        "some_world(['w3'], and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "some_world([], atom('repaired'), D6)",
+      "answers": [
+        "some_world([], atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "some_world([], and(atom('clear'), atom('clear')), D6)",
+      "answers": [
+        "some_world([], and(atom('clear'), atom('clear')), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:9:1', E6, F6, G6)",
+      "answers": [
+        "struct('$pl:sup:9:1', 'w0', atom('clear'), 'true')",
+        "struct('$pl:sup:9:1', 'w0', atom('repaired'), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:10:1', H6, I6, J6)",
+      "answers": [
+        "struct('$pl:sup:10:1', 'w0', atom('repaired'), 'true')",
+        "struct('$pl:sup:10:1', 'w1', and(atom('clear'), atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 2)",
+      "answers": [
+        "struct('$pl:check', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w0', box(atom('clear')), 'true')",
+      "answers": [
+        "evaluate('w0', box(atom('clear')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w0', diamond(atom('repaired')), 'true')",
+      "answers": [
+        "evaluate('w0', diamond(atom('repaired')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w0', box(atom('repaired')), 'false')",
+      "answers": [
+        "evaluate('w0', box(atom('repaired')), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('w1', diamond(and(atom('clear'), atom('clear'))), 'true')",
+      "answers": [
+        "evaluate('w1', diamond(and(atom('clear'), atom('clear'))), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "modal_result(K6, L6, M6, 'true')",
+      "answers": [
+        "modal_result('all_accessible_worlds_clear', 'w0', box(atom('clear')), 'true')",
+        "modal_result('repair_is_possible', 'w0', diamond(atom('repaired')), 'true')",
+        "modal_result('nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear'))), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['all_accessible_worlds_clear', 'w0', box(atom('clear'))], ['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear')))], ['repair_is_possible', 'w0', diamond(atom('repaired'))]], _169)",
+      "answers": [
+        "struct('$pl:distinct', [['all_accessible_worlds_clear', 'w0', box(atom('clear'))], ['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear')))], ['repair_is_possible', 'w0', diamond(atom('repaired'))]], [['all_accessible_worlds_clear', 'w0', box(atom('clear'))], ['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear')))], ['repair_is_possible', 'w0', diamond(atom('repaired'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear')))], ['repair_is_possible', 'w0', diamond(atom('repaired'))]], O6)",
+      "answers": [
+        "struct('$pl:distinct', [['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear')))], ['repair_is_possible', 'w0', diamond(atom('repaired'))]], [['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear')))], ['repair_is_possible', 'w0', diamond(atom('repaired'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['repair_is_possible', 'w0', diamond(atom('repaired'))]], P6)",
+      "answers": [
+        "struct('$pl:distinct', [['repair_is_possible', 'w0', diamond(atom('repaired'))]], [['repair_is_possible', 'w0', diamond(atom('repaired'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['all_accessible_worlds_clear', 'w0', box(atom('clear'))], ['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear')))], ['repair_is_possible', 'w0', diamond(atom('repaired'))]], _172)",
+      "answers": [
+        "struct('$pl:count', [['all_accessible_worlds_clear', 'w0', box(atom('clear'))], ['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear')))], ['repair_is_possible', 'w0', diamond(atom('repaired'))]], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['all_accessible_worlds_clear', 'w0', box(atom('clear'))], ['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear')))], ['repair_is_possible', 'w0', diamond(atom('repaired'))]], 0, R6)",
+      "answers": [
+        "struct('$pl:count', [['all_accessible_worlds_clear', 'w0', box(atom('clear'))], ['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear')))], ['repair_is_possible', 'w0', diamond(atom('repaired'))]], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear')))], ['repair_is_possible', 'w0', diamond(atom('repaired'))]], 1, S6)",
+      "answers": [
+        "struct('$pl:count', [['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear')))], ['repair_is_possible', 'w0', diamond(atom('repaired'))]], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['repair_is_possible', 'w0', diamond(atom('repaired'))]], 2, T6)",
+      "answers": [
+        "struct('$pl:count', [['repair_is_possible', 'w0', diamond(atom('repaired'))]], 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 3, U6)",
+      "answers": [
+        "struct('$pl:count', [], 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "modal_result(V6, W6, X6, 'false')",
+      "answers": [
+        "modal_result('repair_not_necessary', 'w0', box(atom('repaired')), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['repair_not_necessary', 'w0', box(atom('repaired'))]], _180)",
+      "answers": [
+        "struct('$pl:distinct', [['repair_not_necessary', 'w0', box(atom('repaired'))]], [['repair_not_necessary', 'w0', box(atom('repaired'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['repair_not_necessary', 'w0', box(atom('repaired'))]], _181)",
+      "answers": [
+        "struct('$pl:count', [['repair_not_necessary', 'w0', box(atom('repaired'))]], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['repair_not_necessary', 'w0', box(atom('repaired'))]], 0, A7)",
+      "answers": [
+        "struct('$pl:count', [['repair_not_necessary', 'w0', box(atom('repaired'))]], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 1, B7)",
+      "answers": [
+        "struct('$pl:count', [], 1, 1)"
+      ]
+    }
+  ]
+}

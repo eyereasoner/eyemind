@@ -2,7 +2,7 @@
 
 *Un solo modello di valutazione per un posto auto riservato e una Carta europea della disabilità.*
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le)
 
@@ -65,5 +65,5 @@ dati mancanti che derivano dai criteri dimostrativi e dagli scenari forniti.
 
 ```sh
 node bin/eyemind.js examples/mobility-dossiers-it.le
-node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-it-le.js examples/mobility-dossiers-it.le
+node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-it-le.jsonld examples/mobility-dossiers-it.le
 ```

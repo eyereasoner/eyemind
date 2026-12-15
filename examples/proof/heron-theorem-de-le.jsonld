@@ -1,0 +1,374 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Flächen', 'Seiten', 'rechtwinklig', 6.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Flächen', 'Seiten', 'gleichseitig', 0.4330127018922193)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Flächen', 'Seiten', 'gleichschenklig', 12.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Flächen', 'Seiten', 'ungleichseitig', 26.832815729997478)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Flächen', 'Seiten', 'kollinear', 0.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Flächen', 'Seiten', 'gebrochene Seiten', 5.84605155211618)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Prüfungen', 'Seiten', 'rechtwinklig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Prüfungen', 'Seiten', 'gleichseitig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Prüfungen', 'Seiten', 'gleichschenklig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Prüfungen', 'Seiten', 'ungleichseitig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Prüfungen', 'Seiten', 'kollinear')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Prüfungen', 'Seiten', 'gebrochene Seiten')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Status', 'Seiten', 'rechtwinklig', 'gültig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Status', 'Seiten', 'gleichseitig', 'gültig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Status', 'Seiten', 'gleichschenklig', 'gültig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Status', 'Seiten', 'ungleichseitig', 'gültig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Status', 'Seiten', 'gebrochene Seiten', 'gültig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Status', 'Seiten', 'kollinear', 'entartet')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Status', 'Seiten', 'zu lang', 'ungültig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Status', 'Seiten', 'Nullseite', 'ungültig')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Status', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'Status', 'Seiten', 'rechtwinklig', 'gültig')",
+        "struct('le:answer', 'Status', 'Seiten', 'gleichseitig', 'gültig')",
+        "struct('le:answer', 'Status', 'Seiten', 'gleichschenklig', 'gültig')",
+        "struct('le:answer', 'Status', 'Seiten', 'ungleichseitig', 'gültig')",
+        "struct('le:answer', 'Status', 'Seiten', 'gebrochene Seiten', 'gültig')",
+        "struct('le:answer', 'Status', 'Seiten', 'kollinear', 'entartet')",
+        "struct('le:answer', 'Status', 'Seiten', 'zu lang', 'ungültig')",
+        "struct('le:answer', 'Status', 'Seiten', 'Nullseite', 'ungültig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_den_Status('Seiten', D, E)",
+      "answers": [
+        "hat_den_Status('Seiten', 'rechtwinklig', 'gültig')",
+        "hat_den_Status('Seiten', 'gleichseitig', 'gültig')",
+        "hat_den_Status('Seiten', 'gleichschenklig', 'gültig')",
+        "hat_den_Status('Seiten', 'ungleichseitig', 'gültig')",
+        "hat_den_Status('Seiten', 'gebrochene Seiten', 'gültig')",
+        "hat_den_Status('Seiten', 'kollinear', 'entartet')",
+        "hat_den_Status('Seiten', 'zu lang', 'ungültig')",
+        "hat_den_Status('Seiten', 'Nullseite', 'ungültig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', F, G)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'rechtwinklig', 5760000)",
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'gleichseitig', 30000)",
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'gleichschenklig', 23040000)",
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'ungleichseitig', 115200000)",
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'kollinear', 0)",
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'gebrochene Seiten', 5468211)",
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'zu lang', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', H, 0)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'kollinear', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'rechtwinklig', _8)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'rechtwinklig', 5760000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'gleichseitig', _8)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'gleichseitig', 30000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'gleichschenklig', _8)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'gleichschenklig', 23040000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'ungleichseitig', _8)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'ungleichseitig', 115200000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'kollinear', _8)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'kollinear', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'gebrochene Seiten', _8)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'gebrochene Seiten', 5468211)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'zu lang', _8)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'zu lang', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'Nullseite', _8)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Flächen', J, K, L)",
+      "answers": [
+        "struct('le:answer', 'Flächen', 'Seiten', 'rechtwinklig', 6.0)",
+        "struct('le:answer', 'Flächen', 'Seiten', 'gleichseitig', 0.4330127018922193)",
+        "struct('le:answer', 'Flächen', 'Seiten', 'gleichschenklig', 12.0)",
+        "struct('le:answer', 'Flächen', 'Seiten', 'ungleichseitig', 26.832815729997478)",
+        "struct('le:answer', 'Flächen', 'Seiten', 'kollinear', 0.0)",
+        "struct('le:answer', 'Flächen', 'Seiten', 'gebrochene Seiten', 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_den_Flächeninhalt_Quadrateinheiten', 'Seiten', M, N)",
+      "answers": [
+        "struct('hat_den_Flächeninhalt_Quadrateinheiten', 'Seiten', 'rechtwinklig', 6.0)",
+        "struct('hat_den_Flächeninhalt_Quadrateinheiten', 'Seiten', 'gleichseitig', 0.4330127018922193)",
+        "struct('hat_den_Flächeninhalt_Quadrateinheiten', 'Seiten', 'gleichschenklig', 12.0)",
+        "struct('hat_den_Flächeninhalt_Quadrateinheiten', 'Seiten', 'ungleichseitig', 26.832815729997478)",
+        "struct('hat_den_Flächeninhalt_Quadrateinheiten', 'Seiten', 'kollinear', 0.0)",
+        "struct('hat_den_Flächeninhalt_Quadrateinheiten', 'Seiten', 'gebrochene Seiten', 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(5760000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(5760000), 400, 6.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 2400.0, 400, P)",
+      "answers": [
+        "struct('le:quotient', 2400.0, 400, 6.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(30000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(30000), 400, 0.4330127018922193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 173.20508075688772, 400, Q)",
+      "answers": [
+        "struct('le:quotient', 173.20508075688772, 400, 0.4330127018922193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(23040000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(23040000), 400, 12.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 4800.0, 400, R)",
+      "answers": [
+        "struct('le:quotient', 4800.0, 400, 12.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(115200000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(115200000), 400, 26.832815729997478)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 10733.126291998991, 400, S)",
+      "answers": [
+        "struct('le:quotient', 10733.126291998991, 400, 26.832815729997478)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(0), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(0), 400, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 0.0, 400, T)",
+      "answers": [
+        "struct('le:quotient', 0.0, 400, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(5468211), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(5468211), 400, 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 2338.420620846472, 400, U)",
+      "answers": [
+        "struct('le:quotient', 2338.420620846472, 400, 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Prüfungen', V, W)",
+      "answers": [
+        "struct('le:answer', 'Prüfungen', 'Seiten', 'rechtwinklig')",
+        "struct('le:answer', 'Prüfungen', 'Seiten', 'gleichseitig')",
+        "struct('le:answer', 'Prüfungen', 'Seiten', 'gleichschenklig')",
+        "struct('le:answer', 'Prüfungen', 'Seiten', 'ungleichseitig')",
+        "struct('le:answer', 'Prüfungen', 'Seiten', 'kollinear')",
+        "struct('le:answer', 'Prüfungen', 'Seiten', 'gebrochene Seiten')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erfüllt_die_Identität_für_das_Flächenquadrat', 'Seiten', X)",
+      "answers": [
+        "struct('erfüllt_die_Identität_für_das_Flächenquadrat', 'Seiten', 'rechtwinklig')",
+        "struct('erfüllt_die_Identität_für_das_Flächenquadrat', 'Seiten', 'gleichseitig')",
+        "struct('erfüllt_die_Identität_für_das_Flächenquadrat', 'Seiten', 'gleichschenklig')",
+        "struct('erfüllt_die_Identität_für_das_Flächenquadrat', 'Seiten', 'ungleichseitig')",
+        "struct('erfüllt_die_Identität_für_das_Flächenquadrat', 'Seiten', 'kollinear')",
+        "struct('erfüllt_die_Identität_für_das_Flächenquadrat', 'Seiten', 'gebrochene Seiten')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'rechtwinklig', Y)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'rechtwinklig', 5760000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'gleichseitig', Y)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'gleichseitig', 30000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'gleichschenklig', Y)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'gleichschenklig', 23040000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'ungleichseitig', Y)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'ungleichseitig', 115200000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'kollinear', Y)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'kollinear', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'gebrochene Seiten', Y)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'gebrochene Seiten', 5468211)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'zu lang', Y)",
+      "answers": [
+        "struct('hat_das_Flächenprodukt', 'Seiten', 'zu lang', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_das_Flächenprodukt', 'Seiten', 'Nullseite', Y)",
+      "answers": []
+    }
+  ]
+}

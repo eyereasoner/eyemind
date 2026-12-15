@@ -1,6 +1,6 @@
 # Erreichbare Zahlen
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/reachable-number-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachable-number-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachable-number-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachable-number-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=reachable-number-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/reachable-number-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachable-number-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachable-number-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachable-number-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=reachable-number-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-en-le)
 
@@ -30,5 +30,5 @@ Das Urteil **checked** bestätigt die Herleitung der Zahl 3 aus der Zahl 0.
 
 ```sh
 node bin/eyemind.js --tabling examples/reachable-number-de.le
-node bin/eyemind.js --check-proof examples/proof/reachable-number-de-le.js --tabling examples/reachable-number-de.le
+node bin/eyemind.js --check-proof examples/proof/reachable-number-de-le.jsonld --tabling examples/reachable-number-de.le
 ```

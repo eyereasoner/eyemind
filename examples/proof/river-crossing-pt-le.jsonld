@@ -1,0 +1,368 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'planos', ['cabra', 'nada', 'lobo', 'cabra', 'couve', 'nada', 'cabra'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'planos', ['cabra', 'nada', 'couve', 'cabra', 'lobo', 'nada', 'cabra'])"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'planos', A)",
+      "answers": [
+        "struct('le:answer', 'planos', ['cabra', 'nada', 'lobo', 'cabra', 'couve', 'nada', 'cabra'])",
+        "struct('le:answer', 'planos', ['cabra', 'nada', 'lobo', 'cabra', 'couve', 'nada', 'cabra'])",
+        "struct('le:answer', 'planos', ['cabra', 'nada', 'couve', 'cabra', 'lobo', 'nada', 'cabra'])",
+        "struct('le:answer', 'planos', ['cabra', 'nada', 'couve', 'cabra', 'lobo', 'nada', 'cabra'])",
+        "struct('le:answer', 'planos', ['cabra', 'nada', 'lobo', 'cabra', 'couve', 'nada', 'cabra'])",
+        "struct('le:answer', 'planos', ['cabra', 'nada', 'lobo', 'cabra', 'couve', 'nada', 'cabra'])",
+        "struct('le:answer', 'planos', ['cabra', 'nada', 'couve', 'cabra', 'lobo', 'nada', 'cabra'])",
+        "struct('le:answer', 'planos', ['cabra', 'nada', 'couve', 'cabra', 'lobo', 'nada', 'cabra'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', B, ['direita', 'direita', 'direita', 'direita'], 7)",
+      "answers": [
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['cabra', 'nada', 'lobo', 'cabra', 'couve', 'nada', 'cabra'], ['direita', 'direita', 'direita', 'direita'], 7)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['cabra', 'nada', 'lobo', 'cabra', 'couve', 'nada', 'cabra'], ['direita', 'direita', 'direita', 'direita'], 7)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['cabra', 'nada', 'couve', 'cabra', 'lobo', 'nada', 'cabra'], ['direita', 'direita', 'direita', 'direita'], 7)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['cabra', 'nada', 'couve', 'cabra', 'lobo', 'nada', 'cabra'], ['direita', 'direita', 'direita', 'direita'], 7)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['cabra', 'nada', 'lobo', 'cabra', 'couve', 'nada', 'cabra'], ['direita', 'direita', 'direita', 'direita'], 7)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['cabra', 'nada', 'lobo', 'cabra', 'couve', 'nada', 'cabra'], ['direita', 'direita', 'direita', 'direita'], 7)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['cabra', 'nada', 'couve', 'cabra', 'lobo', 'nada', 'cabra'], ['direita', 'direita', 'direita', 'direita'], 7)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['cabra', 'nada', 'couve', 'cabra', 'lobo', 'nada', 'cabra'], ['direita', 'direita', 'direita', 'direita'], 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_com_carga(['direita', 'direita', 'direita', 'direita'], C, D)",
+      "answers": [
+        "passa_a_com_carga(['direita', 'direita', 'direita', 'direita'], ['esquerda', 'direita', 'direita', 'direita'], 'nada')",
+        "passa_a_com_carga(['direita', 'direita', 'direita', 'direita'], ['esquerda', 'esquerda', 'direita', 'direita'], 'lobo')",
+        "passa_a_com_carga(['direita', 'direita', 'direita', 'direita'], ['esquerda', 'direita', 'esquerda', 'direita'], 'cabra')",
+        "passa_a_com_carga(['direita', 'direita', 'direita', 'direita'], ['esquerda', 'direita', 'direita', 'esquerda'], 'couve')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['esquerda', 'direita', 'direita', 'direita'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['esquerda', 'esquerda', 'direita', 'direita'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['esquerda', 'direita', 'esquerda', 'direita'])",
+      "answers": [
+        "struct('é_seguro', ['esquerda', 'direita', 'esquerda', 'direita'])",
+        "struct('é_seguro', ['esquerda', 'direita', 'esquerda', 'direita'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', E, ['esquerda', 'direita', 'esquerda', 'direita'], 6)",
+      "answers": [
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['nada', 'lobo', 'cabra', 'couve', 'nada', 'cabra'], ['esquerda', 'direita', 'esquerda', 'direita'], 6)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['nada', 'lobo', 'cabra', 'couve', 'nada', 'cabra'], ['esquerda', 'direita', 'esquerda', 'direita'], 6)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['nada', 'couve', 'cabra', 'lobo', 'nada', 'cabra'], ['esquerda', 'direita', 'esquerda', 'direita'], 6)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['nada', 'couve', 'cabra', 'lobo', 'nada', 'cabra'], ['esquerda', 'direita', 'esquerda', 'direita'], 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_com_carga(['esquerda', 'direita', 'esquerda', 'direita'], F, G)",
+      "answers": [
+        "passa_a_com_carga(['esquerda', 'direita', 'esquerda', 'direita'], ['direita', 'direita', 'esquerda', 'direita'], 'nada')",
+        "passa_a_com_carga(['esquerda', 'direita', 'esquerda', 'direita'], ['direita', 'direita', 'direita', 'direita'], 'cabra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['direita', 'direita', 'esquerda', 'direita'])",
+      "answers": [
+        "struct('é_seguro', ['direita', 'direita', 'esquerda', 'direita'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', H, ['direita', 'direita', 'esquerda', 'direita'], 5)",
+      "answers": [
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['lobo', 'cabra', 'couve', 'nada', 'cabra'], ['direita', 'direita', 'esquerda', 'direita'], 5)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['lobo', 'cabra', 'couve', 'nada', 'cabra'], ['direita', 'direita', 'esquerda', 'direita'], 5)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['couve', 'cabra', 'lobo', 'nada', 'cabra'], ['direita', 'direita', 'esquerda', 'direita'], 5)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['couve', 'cabra', 'lobo', 'nada', 'cabra'], ['direita', 'direita', 'esquerda', 'direita'], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_com_carga(['direita', 'direita', 'esquerda', 'direita'], I, J)",
+      "answers": [
+        "passa_a_com_carga(['direita', 'direita', 'esquerda', 'direita'], ['esquerda', 'direita', 'esquerda', 'direita'], 'nada')",
+        "passa_a_com_carga(['direita', 'direita', 'esquerda', 'direita'], ['esquerda', 'esquerda', 'esquerda', 'direita'], 'lobo')",
+        "passa_a_com_carga(['direita', 'direita', 'esquerda', 'direita'], ['esquerda', 'direita', 'esquerda', 'esquerda'], 'couve')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', K, ['esquerda', 'direita', 'esquerda', 'direita'], 4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', L, ['direita', 'direita', 'esquerda', 'direita'], 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', M, ['esquerda', 'direita', 'esquerda', 'direita'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', N, ['direita', 'direita', 'esquerda', 'direita'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', O, ['esquerda', 'direita', 'esquerda', 'direita'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['esquerda', 'esquerda', 'esquerda', 'direita'])",
+      "answers": [
+        "struct('é_seguro', ['esquerda', 'esquerda', 'esquerda', 'direita'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', O, ['esquerda', 'esquerda', 'esquerda', 'direita'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['esquerda', 'direita', 'esquerda', 'esquerda'])",
+      "answers": [
+        "struct('é_seguro', ['esquerda', 'direita', 'esquerda', 'esquerda'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', O, ['esquerda', 'direita', 'esquerda', 'esquerda'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['direita', 'direita', 'direita', 'direita'])",
+      "answers": [
+        "struct('é_seguro', ['direita', 'direita', 'direita', 'direita'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', N, ['direita', 'direita', 'direita', 'direita'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['esquerda', 'direita', 'direita', 'esquerda'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', M, ['esquerda', 'esquerda', 'esquerda', 'direita'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_com_carga(['esquerda', 'esquerda', 'esquerda', 'direita'], P, Q)",
+      "answers": [
+        "passa_a_com_carga(['esquerda', 'esquerda', 'esquerda', 'direita'], ['direita', 'esquerda', 'esquerda', 'direita'], 'nada')",
+        "passa_a_com_carga(['esquerda', 'esquerda', 'esquerda', 'direita'], ['direita', 'direita', 'esquerda', 'direita'], 'lobo')",
+        "passa_a_com_carga(['esquerda', 'esquerda', 'esquerda', 'direita'], ['direita', 'esquerda', 'direita', 'direita'], 'cabra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['direita', 'esquerda', 'esquerda', 'direita'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['direita', 'esquerda', 'direita', 'direita'])",
+      "answers": [
+        "struct('é_seguro', ['direita', 'esquerda', 'direita', 'direita'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', R, ['direita', 'esquerda', 'direita', 'direita'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_com_carga(['direita', 'esquerda', 'direita', 'direita'], S, T)",
+      "answers": [
+        "passa_a_com_carga(['direita', 'esquerda', 'direita', 'direita'], ['esquerda', 'esquerda', 'direita', 'direita'], 'nada')",
+        "passa_a_com_carga(['direita', 'esquerda', 'direita', 'direita'], ['esquerda', 'esquerda', 'esquerda', 'direita'], 'cabra')",
+        "passa_a_com_carga(['direita', 'esquerda', 'direita', 'direita'], ['esquerda', 'esquerda', 'direita', 'esquerda'], 'couve')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['esquerda', 'esquerda', 'direita', 'esquerda'])",
+      "answers": [
+        "struct('é_seguro', ['esquerda', 'esquerda', 'direita', 'esquerda'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', U, ['esquerda', 'esquerda', 'direita', 'esquerda'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', M, ['esquerda', 'direita', 'esquerda', 'esquerda'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_com_carga(['esquerda', 'direita', 'esquerda', 'esquerda'], V, W)",
+      "answers": [
+        "passa_a_com_carga(['esquerda', 'direita', 'esquerda', 'esquerda'], ['direita', 'direita', 'esquerda', 'esquerda'], 'nada')",
+        "passa_a_com_carga(['esquerda', 'direita', 'esquerda', 'esquerda'], ['direita', 'direita', 'direita', 'esquerda'], 'cabra')",
+        "passa_a_com_carga(['esquerda', 'direita', 'esquerda', 'esquerda'], ['direita', 'direita', 'esquerda', 'direita'], 'couve')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['direita', 'direita', 'esquerda', 'esquerda'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['direita', 'direita', 'direita', 'esquerda'])",
+      "answers": [
+        "struct('é_seguro', ['direita', 'direita', 'direita', 'esquerda'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', X, ['direita', 'direita', 'direita', 'esquerda'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_com_carga(['direita', 'direita', 'direita', 'esquerda'], Y, Z)",
+      "answers": [
+        "passa_a_com_carga(['direita', 'direita', 'direita', 'esquerda'], ['esquerda', 'direita', 'direita', 'esquerda'], 'nada')",
+        "passa_a_com_carga(['direita', 'direita', 'direita', 'esquerda'], ['esquerda', 'esquerda', 'direita', 'esquerda'], 'lobo')",
+        "passa_a_com_carga(['direita', 'direita', 'direita', 'esquerda'], ['esquerda', 'direita', 'esquerda', 'esquerda'], 'cabra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', L, ['direita', 'direita', 'direita', 'direita'], 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', K, ['esquerda', 'esquerda', 'esquerda', 'direita'], 4)",
+      "answers": [
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['cabra', 'couve', 'nada', 'cabra'], ['esquerda', 'esquerda', 'esquerda', 'direita'], 4)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['cabra', 'couve', 'nada', 'cabra'], ['esquerda', 'esquerda', 'esquerda', 'direita'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', A1, ['direita', 'esquerda', 'direita', 'direita'], 3)",
+      "answers": [
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['couve', 'nada', 'cabra'], ['direita', 'esquerda', 'direita', 'direita'], 3)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['couve', 'nada', 'cabra'], ['direita', 'esquerda', 'direita', 'direita'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', B1, ['esquerda', 'esquerda', 'direita', 'esquerda'], 2)",
+      "answers": [
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['nada', 'cabra'], ['esquerda', 'esquerda', 'direita', 'esquerda'], 2)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['nada', 'cabra'], ['esquerda', 'esquerda', 'direita', 'esquerda'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_com_carga(['esquerda', 'esquerda', 'direita', 'esquerda'], C1, D1)",
+      "answers": [
+        "passa_a_com_carga(['esquerda', 'esquerda', 'direita', 'esquerda'], ['direita', 'esquerda', 'direita', 'esquerda'], 'nada')",
+        "passa_a_com_carga(['esquerda', 'esquerda', 'direita', 'esquerda'], ['direita', 'direita', 'direita', 'esquerda'], 'lobo')",
+        "passa_a_com_carga(['esquerda', 'esquerda', 'direita', 'esquerda'], ['direita', 'esquerda', 'direita', 'direita'], 'couve')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['direita', 'esquerda', 'direita', 'esquerda'])",
+      "answers": [
+        "struct('é_seguro', ['direita', 'esquerda', 'direita', 'esquerda'])",
+        "struct('é_seguro', ['direita', 'esquerda', 'direita', 'esquerda'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', E1, ['direita', 'esquerda', 'direita', 'esquerda'], 1)",
+      "answers": [
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['cabra'], ['direita', 'esquerda', 'direita', 'esquerda'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_com_carga(['direita', 'esquerda', 'direita', 'esquerda'], F1, G1)",
+      "answers": [
+        "passa_a_com_carga(['direita', 'esquerda', 'direita', 'esquerda'], ['esquerda', 'esquerda', 'direita', 'esquerda'], 'nada')",
+        "passa_a_com_carga(['direita', 'esquerda', 'direita', 'esquerda'], ['esquerda', 'esquerda', 'esquerda', 'esquerda'], 'cabra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_seguro', ['esquerda', 'esquerda', 'esquerda', 'esquerda'])",
+      "answers": [
+        "struct('é_seguro', ['esquerda', 'esquerda', 'esquerda', 'esquerda'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', H1, ['esquerda', 'esquerda', 'esquerda', 'esquerda'], 0)",
+      "answers": [
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', [], ['esquerda', 'esquerda', 'esquerda', 'esquerda'], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', K, ['esquerda', 'direita', 'esquerda', 'esquerda'], 4)",
+      "answers": [
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['cabra', 'lobo', 'nada', 'cabra'], ['esquerda', 'direita', 'esquerda', 'esquerda'], 4)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['cabra', 'lobo', 'nada', 'cabra'], ['esquerda', 'direita', 'esquerda', 'esquerda'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', I1, ['direita', 'direita', 'direita', 'esquerda'], 3)",
+      "answers": [
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['lobo', 'nada', 'cabra'], ['direita', 'direita', 'direita', 'esquerda'], 3)",
+        "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', ['lobo', 'nada', 'cabra'], ['direita', 'direita', 'direita', 'esquerda'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_todos_de_a_a_margem_esquerda_em_até_travessias', H, ['direita', 'direita', 'direita', 'direita'], 5)",
+      "answers": []
+    }
+  ]
+}

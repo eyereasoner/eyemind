@@ -2,7 +2,7 @@
 
 *Two successive eliminations show that the beetle is nice.*
 
-[beetle6-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-en-le)
+[beetle6-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-pl-le)
 
@@ -61,7 +61,7 @@ alternative.
 node bin/eyemind.js examples/beetle6-en.le
 node bin/eyemind.js --program examples/beetle6-en.le > /tmp/beetle6-en-le.js
 node bin/eyemind.js --proof examples/beetle6-en.le
-node bin/eyemind.js --check-proof examples/proof/beetle6-en-le.js examples/beetle6-en.le
+node bin/eyemind.js --check-proof examples/proof/beetle6-en-le.jsonld examples/beetle6-en.le
 node bin/eyemind.js --explain examples/beetle6-en.le
 ```
 

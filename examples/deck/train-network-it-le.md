@@ -1,6 +1,6 @@
 # Una rete ferroviaria con cicli
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=train-network-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=train-network-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/train-network-nl-le)
 
@@ -34,5 +34,5 @@ Il verdetto **checked** verifica la chiusura delle tratte, compreso il ritorno a
 
 ```sh
 node bin/eyemind.js examples/train-network-it.le
-node bin/eyemind.js --check-proof examples/proof/train-network-it-le.js examples/train-network-it.le
+node bin/eyemind.js --check-proof examples/proof/train-network-it-le.jsonld examples/train-network-it.le
 ```

@@ -1,0 +1,528 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "sdcoding(0, 0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "sdcoding(1, 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "sdcoding(2, 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "sdcoding(3, 3)"
+    },
+    {
+      "@type": "Step",
+      "fact": "sdcoding(0, 0)",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "0"
+        },
+        {
+          "variable": "M",
+          "value": "0"
+        },
+        {
+          "variable": "Path",
+          "value": "A"
+        },
+        {
+          "variable": "Paths",
+          "value": "[['true', 'true', 'true']]"
+        }
+      ],
+      "uses": [
+        "message(0)",
+        "message(0)",
+        "findall(A, path(0, 0, A), [['true', 'true', 'true']])",
+        "odd([['true', 'true', 'true']])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sdcoding(1, 1)",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "M",
+          "value": "1"
+        },
+        {
+          "variable": "Path",
+          "value": "A"
+        },
+        {
+          "variable": "Paths",
+          "value": "[['false', 'false', 'true']]"
+        }
+      ],
+      "uses": [
+        "message(1)",
+        "message(1)",
+        "findall(A, path(1, 1, A), [['false', 'false', 'true']])",
+        "odd([['false', 'false', 'true']])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sdcoding(2, 2)",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "M",
+          "value": "2"
+        },
+        {
+          "variable": "Path",
+          "value": "A"
+        },
+        {
+          "variable": "Paths",
+          "value": "[['true', 'true', 'false']]"
+        }
+      ],
+      "uses": [
+        "message(2)",
+        "message(2)",
+        "findall(A, path(2, 2, A), [['true', 'true', 'false']])",
+        "odd([['true', 'true', 'false']])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sdcoding(3, 3)",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "3"
+        },
+        {
+          "variable": "M",
+          "value": "3"
+        },
+        {
+          "variable": "Path",
+          "value": "A"
+        },
+        {
+          "variable": "Paths",
+          "value": "[['false', 'false', 'false']]"
+        }
+      ],
+      "uses": [
+        "message(3)",
+        "message(3)",
+        "findall(A, path(3, 3, A), [['false', 'false', 'false']])",
+        "odd([['false', 'false', 'false']])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sdcoding(B, C)",
+      "facts": [
+        "sdcoding(0, 0)",
+        "sdcoding(1, 1)",
+        "sdcoding(2, 2)",
+        "sdcoding(3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sdcoding(_0, _1)",
+      "answers": [
+        "sdcoding(0, 0)",
+        "sdcoding(1, 1)",
+        "sdcoding(2, 2)",
+        "sdcoding(3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(0, 0, C)",
+      "answers": [
+        "path(0, 0, ['true', 'true', 'true'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alice(0, ['false', D])",
+      "answers": [
+        "alice(0, ['false', 'false'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['false', 'false'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gk('false', 'false')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alice(0, ['true', D])",
+      "answers": [
+        "alice(0, ['true', 'true'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['true', 'true'], 0)",
+      "answers": [
+        "bob(['true', 'true'], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gk('true', 'true')",
+      "answers": [
+        "gk('true', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odd([['true', 'true', 'true']])",
+      "answers": [
+        "odd([['true', 'true', 'true']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(0, 1, C)",
+      "answers": [
+        "path(0, 1, ['false', 'false', 'false'])",
+        "path(0, 1, ['true', 'true', 'true'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['false', 'false'], 1)",
+      "answers": [
+        "bob(['false', 'false'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['true', 'true'], 1)",
+      "answers": [
+        "bob(['true', 'true'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odd([['false', 'false', 'false'], ['true', 'true', 'true']])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odd([])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(0, 2, C)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['false', 'false'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['true', 'true'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(0, 3, C)",
+      "answers": [
+        "path(0, 3, ['false', 'false', 'false'])",
+        "path(0, 3, ['true', 'true', 'true'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['false', 'false'], 3)",
+      "answers": [
+        "bob(['false', 'false'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['true', 'true'], 3)",
+      "answers": [
+        "bob(['true', 'true'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(1, 0, C)",
+      "answers": [
+        "path(1, 0, ['false', 'false', 'true'])",
+        "path(1, 0, ['true', 'true', 'false'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alice(1, ['false', E])",
+      "answers": [
+        "alice(1, ['false', 'true'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['true', 'false'], 0)",
+      "answers": [
+        "bob(['true', 'false'], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gk('true', 'false')",
+      "answers": [
+        "gk('true', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alice(1, ['true', E])",
+      "answers": [
+        "alice(1, ['true', 'false'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['false', 'true'], 0)",
+      "answers": [
+        "bob(['false', 'true'], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gk('false', 'true')",
+      "answers": [
+        "gk('false', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odd([['false', 'false', 'true'], ['true', 'true', 'false']])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(1, 1, C)",
+      "answers": [
+        "path(1, 1, ['false', 'false', 'true'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['true', 'false'], 1)",
+      "answers": [
+        "bob(['true', 'false'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['false', 'true'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odd([['false', 'false', 'true']])",
+      "answers": [
+        "odd([['false', 'false', 'true']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(1, 2, C)",
+      "answers": [
+        "path(1, 2, ['false', 'false', 'true'])",
+        "path(1, 2, ['true', 'true', 'false'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['true', 'false'], 2)",
+      "answers": [
+        "bob(['true', 'false'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['false', 'true'], 2)",
+      "answers": [
+        "bob(['false', 'true'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(1, 3, C)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['true', 'false'], 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bob(['false', 'true'], 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(2, 0, C)",
+      "answers": [
+        "path(2, 0, ['true', 'true', 'false'])",
+        "path(2, 0, ['true', 'true', 'true'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alice(2, ['false', F])",
+      "answers": [
+        "alice(2, ['false', 'false'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alice(2, ['true', F])",
+      "answers": [
+        "alice(2, ['true', 'false'])",
+        "alice(2, ['true', 'true'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odd([['true', 'true', 'false'], ['true', 'true', 'true']])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(2, 1, C)",
+      "answers": [
+        "path(2, 1, ['false', 'false', 'false'])",
+        "path(2, 1, ['true', 'true', 'true'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(2, 2, C)",
+      "answers": [
+        "path(2, 2, ['true', 'true', 'false'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odd([['true', 'true', 'false']])",
+      "answers": [
+        "odd([['true', 'true', 'false']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(2, 3, C)",
+      "answers": [
+        "path(2, 3, ['false', 'false', 'false'])",
+        "path(2, 3, ['true', 'true', 'true'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(3, 0, C)",
+      "answers": [
+        "path(3, 0, ['false', 'false', 'true'])",
+        "path(3, 0, ['true', 'true', 'false'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alice(3, ['false', G])",
+      "answers": [
+        "alice(3, ['false', 'false'])",
+        "alice(3, ['false', 'true'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "kg('false', H)",
+      "answers": [
+        "kg('false', 'false')",
+        "kg('false', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alice(3, ['true', G])",
+      "answers": [
+        "alice(3, ['true', 'false'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "kg('true', I)",
+      "answers": [
+        "kg('true', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(3, 1, C)",
+      "answers": [
+        "path(3, 1, ['false', 'false', 'false'])",
+        "path(3, 1, ['false', 'false', 'true'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odd([['false', 'false', 'false'], ['false', 'false', 'true']])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(3, 2, C)",
+      "answers": [
+        "path(3, 2, ['false', 'false', 'true'])",
+        "path(3, 2, ['true', 'true', 'false'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path(3, 3, C)",
+      "answers": [
+        "path(3, 3, ['false', 'false', 'false'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odd([['false', 'false', 'false']])",
+      "answers": [
+        "odd([['false', 'false', 'false']])"
+      ]
+    }
+  ]
+}

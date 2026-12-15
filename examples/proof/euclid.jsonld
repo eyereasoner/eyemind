@@ -1,0 +1,1204 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#pair_1071_462'), iri('http://example.org/euclid#gcd'), 21, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#pair_35_64'), iri('http://example.org/euclid#gcd'), 1, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#pair_48_180'), iri('http://example.org/euclid#gcd'), 12, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#pair_1071_462'), iri('http://example.org/euclid#lcm'), 23562, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#pair_35_64'), iri('http://example.org/euclid#lcm'), 2240, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#pair_48_180'), iri('http://example.org/euclid#lcm'), 720, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#pair_35_64'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euclid#CoprimePair'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#fraction_1071_462'), iri('http://example.org/euclid#lowestDenominator'), 22, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#fraction_10_7'), iri('http://example.org/euclid#lowestDenominator'), 7, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#fraction_17_51'), iri('http://example.org/euclid#lowestDenominator'), 3, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#fraction_84_126'), iri('http://example.org/euclid#lowestDenominator'), 3, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#fraction_1071_462'), iri('http://example.org/euclid#lowestNumerator'), 51, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#fraction_10_7'), iri('http://example.org/euclid#lowestNumerator'), 10, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#fraction_17_51'), iri('http://example.org/euclid#lowestNumerator'), 1, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euclid#fraction_84_126'), iri('http://example.org/euclid#lowestNumerator'), 2, 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(1071, 462, 21)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "1071"
+        },
+        {
+          "variable": "V_b",
+          "value": "462"
+        },
+        {
+          "variable": "V_g",
+          "value": "21"
+        },
+        {
+          "variable": "V_r",
+          "value": "147"
+        }
+      ],
+      "uses": [
+        "gt(462, 0)",
+        "is(147, mod(1071, 462))",
+        "gcd(462, 147, 21)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(462, 147, 21)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "462"
+        },
+        {
+          "variable": "V_b",
+          "value": "147"
+        },
+        {
+          "variable": "V_g",
+          "value": "21"
+        },
+        {
+          "variable": "V_r",
+          "value": "21"
+        }
+      ],
+      "uses": [
+        "gt(147, 0)",
+        "is(21, mod(462, 147))",
+        "gcd(147, 21, 21)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(147, 21, 21)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "147"
+        },
+        {
+          "variable": "V_b",
+          "value": "21"
+        },
+        {
+          "variable": "V_g",
+          "value": "21"
+        },
+        {
+          "variable": "V_r",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "gt(21, 0)",
+        "is(0, mod(147, 21))",
+        "gcd(21, 0, 21)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(21, 0, 21)",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "21"
+        }
+      ],
+      "uses": [
+        "gt(21, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(35, 64, 1)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "35"
+        },
+        {
+          "variable": "V_b",
+          "value": "64"
+        },
+        {
+          "variable": "V_g",
+          "value": "1"
+        },
+        {
+          "variable": "V_r",
+          "value": "35"
+        }
+      ],
+      "uses": [
+        "gt(64, 0)",
+        "is(35, mod(35, 64))",
+        "gcd(64, 35, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(64, 35, 1)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "64"
+        },
+        {
+          "variable": "V_b",
+          "value": "35"
+        },
+        {
+          "variable": "V_g",
+          "value": "1"
+        },
+        {
+          "variable": "V_r",
+          "value": "29"
+        }
+      ],
+      "uses": [
+        "gt(35, 0)",
+        "is(29, mod(64, 35))",
+        "gcd(35, 29, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(35, 29, 1)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "35"
+        },
+        {
+          "variable": "V_b",
+          "value": "29"
+        },
+        {
+          "variable": "V_g",
+          "value": "1"
+        },
+        {
+          "variable": "V_r",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "gt(29, 0)",
+        "is(6, mod(35, 29))",
+        "gcd(29, 6, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(29, 6, 1)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "29"
+        },
+        {
+          "variable": "V_b",
+          "value": "6"
+        },
+        {
+          "variable": "V_g",
+          "value": "1"
+        },
+        {
+          "variable": "V_r",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "gt(6, 0)",
+        "is(5, mod(29, 6))",
+        "gcd(6, 5, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(6, 5, 1)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "6"
+        },
+        {
+          "variable": "V_b",
+          "value": "5"
+        },
+        {
+          "variable": "V_g",
+          "value": "1"
+        },
+        {
+          "variable": "V_r",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "gt(5, 0)",
+        "is(1, mod(6, 5))",
+        "gcd(5, 1, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(5, 1, 1)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "5"
+        },
+        {
+          "variable": "V_b",
+          "value": "1"
+        },
+        {
+          "variable": "V_g",
+          "value": "1"
+        },
+        {
+          "variable": "V_r",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "gt(1, 0)",
+        "is(0, mod(5, 1))",
+        "gcd(1, 0, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(1, 0, 1)",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "gt(1, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(48, 180, 12)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "48"
+        },
+        {
+          "variable": "V_b",
+          "value": "180"
+        },
+        {
+          "variable": "V_g",
+          "value": "12"
+        },
+        {
+          "variable": "V_r",
+          "value": "48"
+        }
+      ],
+      "uses": [
+        "gt(180, 0)",
+        "is(48, mod(48, 180))",
+        "gcd(180, 48, 12)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(180, 48, 12)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "180"
+        },
+        {
+          "variable": "V_b",
+          "value": "48"
+        },
+        {
+          "variable": "V_g",
+          "value": "12"
+        },
+        {
+          "variable": "V_r",
+          "value": "36"
+        }
+      ],
+      "uses": [
+        "gt(48, 0)",
+        "is(36, mod(180, 48))",
+        "gcd(48, 36, 12)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(48, 36, 12)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "48"
+        },
+        {
+          "variable": "V_b",
+          "value": "36"
+        },
+        {
+          "variable": "V_g",
+          "value": "12"
+        },
+        {
+          "variable": "V_r",
+          "value": "12"
+        }
+      ],
+      "uses": [
+        "gt(36, 0)",
+        "is(12, mod(48, 36))",
+        "gcd(36, 12, 12)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(36, 12, 12)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "36"
+        },
+        {
+          "variable": "V_b",
+          "value": "12"
+        },
+        {
+          "variable": "V_g",
+          "value": "12"
+        },
+        {
+          "variable": "V_r",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "gt(12, 0)",
+        "is(0, mod(36, 12))",
+        "gcd(12, 0, 12)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(12, 0, 12)",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "12"
+        }
+      ],
+      "uses": [
+        "gt(12, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(10, 7, 1)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "10"
+        },
+        {
+          "variable": "V_b",
+          "value": "7"
+        },
+        {
+          "variable": "V_g",
+          "value": "1"
+        },
+        {
+          "variable": "V_r",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "gt(7, 0)",
+        "is(3, mod(10, 7))",
+        "gcd(7, 3, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(7, 3, 1)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "7"
+        },
+        {
+          "variable": "V_b",
+          "value": "3"
+        },
+        {
+          "variable": "V_g",
+          "value": "1"
+        },
+        {
+          "variable": "V_r",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "gt(3, 0)",
+        "is(1, mod(7, 3))",
+        "gcd(3, 1, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(3, 1, 1)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "3"
+        },
+        {
+          "variable": "V_b",
+          "value": "1"
+        },
+        {
+          "variable": "V_g",
+          "value": "1"
+        },
+        {
+          "variable": "V_r",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "gt(1, 0)",
+        "is(0, mod(3, 1))",
+        "gcd(1, 0, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(17, 51, 17)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "17"
+        },
+        {
+          "variable": "V_b",
+          "value": "51"
+        },
+        {
+          "variable": "V_g",
+          "value": "17"
+        },
+        {
+          "variable": "V_r",
+          "value": "17"
+        }
+      ],
+      "uses": [
+        "gt(51, 0)",
+        "is(17, mod(17, 51))",
+        "gcd(51, 17, 17)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(51, 17, 17)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "51"
+        },
+        {
+          "variable": "V_b",
+          "value": "17"
+        },
+        {
+          "variable": "V_g",
+          "value": "17"
+        },
+        {
+          "variable": "V_r",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "gt(17, 0)",
+        "is(0, mod(51, 17))",
+        "gcd(17, 0, 17)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(17, 0, 17)",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "17"
+        }
+      ],
+      "uses": [
+        "gt(17, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(84, 126, 42)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "84"
+        },
+        {
+          "variable": "V_b",
+          "value": "126"
+        },
+        {
+          "variable": "V_g",
+          "value": "42"
+        },
+        {
+          "variable": "V_r",
+          "value": "84"
+        }
+      ],
+      "uses": [
+        "gt(126, 0)",
+        "is(84, mod(84, 126))",
+        "gcd(126, 84, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(126, 84, 42)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "126"
+        },
+        {
+          "variable": "V_b",
+          "value": "84"
+        },
+        {
+          "variable": "V_g",
+          "value": "42"
+        },
+        {
+          "variable": "V_r",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "gt(84, 0)",
+        "is(42, mod(126, 84))",
+        "gcd(84, 42, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(84, 42, 42)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "84"
+        },
+        {
+          "variable": "V_b",
+          "value": "42"
+        },
+        {
+          "variable": "V_g",
+          "value": "42"
+        },
+        {
+          "variable": "V_r",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "gt(42, 0)",
+        "is(0, mod(84, 42))",
+        "gcd(42, 0, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gcd(42, 0, 42)",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "gt(42, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('http://example.org/euclid#pair_1071_462'), iri('http://example.org/euclid#gcd'), 21, 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#pair_35_64'), iri('http://example.org/euclid#gcd'), 1, 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#pair_48_180'), iri('http://example.org/euclid#gcd'), 12, 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#pair_1071_462'), iri('http://example.org/euclid#lcm'), 23562, 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#pair_35_64'), iri('http://example.org/euclid#lcm'), 2240, 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#pair_48_180'), iri('http://example.org/euclid#lcm'), 720, 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#pair_35_64'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euclid#CoprimePair'), 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#fraction_1071_462'), iri('http://example.org/euclid#lowestDenominator'), 22, 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#fraction_10_7'), iri('http://example.org/euclid#lowestDenominator'), 7, 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#fraction_17_51'), iri('http://example.org/euclid#lowestDenominator'), 3, 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#fraction_84_126'), iri('http://example.org/euclid#lowestDenominator'), 3, 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#fraction_1071_462'), iri('http://example.org/euclid#lowestNumerator'), 51, 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#fraction_10_7'), iri('http://example.org/euclid#lowestNumerator'), 10, 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#fraction_17_51'), iri('http://example.org/euclid#lowestNumerator'), 1, 'default_graph')",
+        "result_rdf(iri('http://example.org/euclid#fraction_84_126'), iri('http://example.org/euclid#lowestNumerator'), 2, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(1071, 462, E)",
+      "answers": [
+        "gcd(1071, 462, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lcm(1071, 462, F)",
+      "answers": [
+        "lcm(1071, 462, 23562)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(21)",
+      "answers": [
+        "ls_object(21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(35, 64, E)",
+      "answers": [
+        "gcd(35, 64, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lcm(35, 64, F)",
+      "answers": [
+        "lcm(35, 64, 2240)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(1)",
+      "answers": [
+        "ls_object(1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(48, 180, E)",
+      "answers": [
+        "gcd(48, 180, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lcm(48, 180, F)",
+      "answers": [
+        "lcm(48, 180, 720)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(12)",
+      "answers": [
+        "ls_object(12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(12)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(12)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(23562)",
+      "answers": [
+        "ls_object(23562)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(23562)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(23562)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(2240)",
+      "answers": [
+        "ls_object(2240)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(2240)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(2240)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(720)",
+      "answers": [
+        "ls_object(720)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(720)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(720)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(1071, 462, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(35, 64, 1)",
+      "answers": [
+        "gcd(35, 64, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(48, 180, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(22)",
+      "answers": [
+        "ls_object(22)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(10, 7, G)",
+      "answers": [
+        "gcd(10, 7, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(7)",
+      "answers": [
+        "ls_object(7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(17, 51, G)",
+      "answers": [
+        "gcd(17, 51, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(3)",
+      "answers": [
+        "ls_object(3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(84, 126, G)",
+      "answers": [
+        "gcd(84, 126, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(51)",
+      "answers": [
+        "ls_object(51)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(51)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(51)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(10)",
+      "answers": [
+        "ls_object(10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(2)",
+      "answers": [
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(126, 84, H)",
+      "answers": [
+        "gcd(126, 84, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(84, 42, I)",
+      "answers": [
+        "gcd(84, 42, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(42, 0, J)",
+      "answers": [
+        "gcd(42, 0, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(51, 17, K)",
+      "answers": [
+        "gcd(51, 17, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(17, 0, L)",
+      "answers": [
+        "gcd(17, 0, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(7, 3, M)",
+      "answers": [
+        "gcd(7, 3, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(3, 1, N)",
+      "answers": [
+        "gcd(3, 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(1, 0, O)",
+      "answers": [
+        "gcd(1, 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(180, 48, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(48, 36, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(36, 12, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(12, 0, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(462, 147, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(147, 21, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(21, 0, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(180, 48, P)",
+      "answers": [
+        "gcd(180, 48, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(48, 36, Q)",
+      "answers": [
+        "gcd(48, 36, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(36, 12, R)",
+      "answers": [
+        "gcd(36, 12, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(12, 0, S)",
+      "answers": [
+        "gcd(12, 0, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(64, 35, T)",
+      "answers": [
+        "gcd(64, 35, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(35, 29, U)",
+      "answers": [
+        "gcd(35, 29, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(29, 6, V)",
+      "answers": [
+        "gcd(29, 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(6, 5, W)",
+      "answers": [
+        "gcd(6, 5, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(5, 1, X)",
+      "answers": [
+        "gcd(5, 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(462, 147, Y)",
+      "answers": [
+        "gcd(462, 147, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(147, 21, Z)",
+      "answers": [
+        "gcd(147, 21, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gcd(21, 0, A1)",
+      "answers": [
+        "gcd(21, 0, 21)"
+      ]
+    }
+  ]
+}

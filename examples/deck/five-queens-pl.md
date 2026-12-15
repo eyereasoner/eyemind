@@ -2,7 +2,7 @@
 
 *The library's numlist, permutation and nth1 with forall place five queens in all ten ways.*
 
-[five-queens-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/five-queens-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/five-queens-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/five-queens-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/five-queens-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=five-queens-pl)
+[five-queens-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/five-queens-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/five-queens-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/five-queens-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/five-queens-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=five-queens-pl)
 
 ## The question
 

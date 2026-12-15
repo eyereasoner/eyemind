@@ -1,0 +1,25 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 13,
+  "steps": 50,
+  "answers": [
+    "result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#algorithms'), 'default_graph')",
+    "result_rdf(iri('http://example.org/curriculum#ada'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#calculus'), 'default_graph')",
+    "result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#databases'), 'default_graph')",
+    "result_rdf(iri('http://example.org/curriculum#ada'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#discrete_math'), 'default_graph')",
+    "result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#linear_algebra'), 'default_graph')",
+    "result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#probability'), 'default_graph')",
+    "result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#theory_of_computation'), 'default_graph')",
+    "result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#stillNeeds'), iri('http://example.org/curriculum#algorithms'), 'default_graph')",
+    "result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#stillNeeds'), iri('http://example.org/curriculum#linear_algebra'), 'default_graph')",
+    "result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#stillNeeds'), iri('http://example.org/curriculum#probability'), 'default_graph')",
+    "result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#coursesLeft'), 3, 'default_graph')",
+    "result_rdf(iri('http://example.org/curriculum#thesis_proposal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/curriculum#PrerequisiteCycle'), 'default_graph')",
+    "result_rdf(iri('http://example.org/curriculum#research_seminar'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/curriculum#PrerequisiteCycle'), 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

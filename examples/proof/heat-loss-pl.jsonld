@@ -1,0 +1,318 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['wall1', 25.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['wall1', 0.020833333333333332])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['wall1', 1200.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 4, ['wall1', 'high_heat_loss'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Step",
+      "fact": "temperature_difference('wall1', 25.0)",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Wall",
+          "value": "'wall1'"
+        },
+        {
+          "variable": "Indoor",
+          "value": "21.0"
+        },
+        {
+          "variable": "Outdoor",
+          "value": "-4.0"
+        },
+        {
+          "variable": "_0",
+          "value": "21.0"
+        },
+        {
+          "variable": "_1",
+          "value": "-4.0"
+        },
+        {
+          "variable": "DeltaT",
+          "value": "25.0"
+        }
+      ],
+      "uses": [
+        "wall('wall1', 'indoor_C', 21.0)",
+        "wall('wall1', 'outdoor_C', -4.0)",
+        "once(or(and(is_number(21.0), unify(21.0, 21.0)), struct('$pl:eval', 21.0, 21.0)))",
+        "once(or(and(is_number(-4.0), unify(-4.0, -4.0)), struct('$pl:eval', -4.0, -4.0)))",
+        "is(25.0, sub(21.0, -4.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "thermal_resistance('wall1', 0.020833333333333332)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Wall",
+          "value": "'wall1'"
+        },
+        {
+          "variable": "Thickness",
+          "value": "0.2"
+        },
+        {
+          "variable": "Conductivity",
+          "value": "0.8"
+        },
+        {
+          "variable": "Area",
+          "value": "12.0"
+        },
+        {
+          "variable": "_0",
+          "value": "0.8"
+        },
+        {
+          "variable": "_1",
+          "value": "12.0"
+        },
+        {
+          "variable": "Conductance",
+          "value": "9.600000000000001"
+        },
+        {
+          "variable": "_2",
+          "value": "0.2"
+        },
+        {
+          "variable": "_3",
+          "value": "9.600000000000001"
+        },
+        {
+          "variable": "Resistance",
+          "value": "0.020833333333333332"
+        }
+      ],
+      "uses": [
+        "wall('wall1', 'thickness_m', 0.2)",
+        "wall('wall1', 'conductivity_W_mK', 0.8)",
+        "wall('wall1', 'area_m2', 12.0)",
+        "once(or(and(is_number(0.8), unify(0.8, 0.8)), struct('$pl:eval', 0.8, 0.8)))",
+        "once(or(and(is_number(12.0), unify(12.0, 12.0)), struct('$pl:eval', 12.0, 12.0)))",
+        "is(9.600000000000001, mul(0.8, 12.0))",
+        "once(or(and(is_number(0.2), unify(0.2, 0.2)), struct('$pl:eval', 0.2, 0.2)))",
+        "once(or(and(is_number(9.600000000000001), unify(9.600000000000001, 9.600000000000001)), struct('$pl:eval', 9.600000000000001, 9.600000000000001)))",
+        "is(0.020833333333333332, div(0.2, 9.600000000000001))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "heat_loss('wall1', 1200.0)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Wall",
+          "value": "'wall1'"
+        },
+        {
+          "variable": "DeltaT",
+          "value": "25.0"
+        },
+        {
+          "variable": "Resistance",
+          "value": "0.020833333333333332"
+        },
+        {
+          "variable": "_0",
+          "value": "25.0"
+        },
+        {
+          "variable": "_1",
+          "value": "0.020833333333333332"
+        },
+        {
+          "variable": "HeatLoss",
+          "value": "1200.0"
+        }
+      ],
+      "uses": [
+        "temperature_difference('wall1', 25.0)",
+        "thermal_resistance('wall1', 0.020833333333333332)",
+        "once(or(and(is_number(25.0), unify(25.0, 25.0)), struct('$pl:eval', 25.0, 25.0)))",
+        "once(or(and(is_number(0.020833333333333332), unify(0.020833333333333332, 0.020833333333333332)), struct('$pl:eval', 0.020833333333333332, 0.020833333333333332)))",
+        "is(1200.0, div(25.0, 0.020833333333333332))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "status('wall1', 'high_heat_loss')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Wall",
+          "value": "'wall1'"
+        },
+        {
+          "variable": "HeatLoss",
+          "value": "1200.0"
+        },
+        {
+          "variable": "_0",
+          "value": "1200.0"
+        }
+      ],
+      "uses": [
+        "heat_loss('wall1', 1200.0)",
+        "once(or(and(is_number(1200.0), unify(1200.0, 1200.0)), struct('$pl:eval', 1200.0, 1200.0)))",
+        "gt(1200.0, 1000.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "temperature_difference(A, B)",
+      "facts": [
+        "temperature_difference('wall1', 25.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "thermal_resistance(A, B)",
+      "facts": [
+        "thermal_resistance('wall1', 0.020833333333333332)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "heat_loss(A, B)",
+      "facts": [
+        "heat_loss('wall1', 1200.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "status(A, B)",
+      "facts": [
+        "status('wall1', 'high_heat_loss')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['wall1', 25.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "temperature_difference(C, D)",
+      "answers": [
+        "temperature_difference('wall1', 25.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [E, F])",
+      "answers": [
+        "struct('$pl:answer', 2, ['wall1', 0.020833333333333332])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "thermal_resistance(G, H)",
+      "answers": [
+        "thermal_resistance('wall1', 0.020833333333333332)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [I, J])",
+      "answers": [
+        "struct('$pl:answer', 3, ['wall1', 1200.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heat_loss(K, L)",
+      "answers": [
+        "heat_loss('wall1', 1200.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "thermal_resistance('wall1', M)",
+      "answers": [
+        "thermal_resistance('wall1', 0.020833333333333332)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 4, [N, O])",
+      "answers": [
+        "struct('$pl:answer', 4, ['wall1', 'high_heat_loss'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "status(P, Q)",
+      "answers": [
+        "status('wall1', 'high_heat_loss')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "temperature_difference('wall1', 25.0)",
+      "answers": [
+        "temperature_difference('wall1', 25.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heat_loss('wall1', R)",
+      "answers": [
+        "heat_loss('wall1', 1200.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 4,
+  "steps": 0,
+  "answers": [
+    "route('paris', 'brussels')",
+    "route('paris', 'lille')",
+    "or(train('paris', 'brussels'), bus('paris', 'lille'))",
+    "once(route('paris', 'brussels'))"
+  ],
+  "halted": false,
+  "failures": []
+}

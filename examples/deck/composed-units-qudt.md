@@ -1,6 +1,6 @@
 # Composed QUDT units
 
-[source](https://github.com/eyereasoner/eyemind/blob/main/examples/composed-units-qudt.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/composed-units-qudt.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/composed-units-qudt.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/composed-units-qudt.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=composed-units-qudt)
+[source](https://github.com/eyereasoner/eyemind/blob/main/examples/composed-units-qudt.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/composed-units-qudt.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/composed-units-qudt.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/composed-units-qudt.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=composed-units-qudt)
 
 ---
 
@@ -71,7 +71,7 @@ conflict reports are conclusions too; exit code 0 means evaluation completed.
 
 ```sh
 node bin/eyemind.js --qudt examples/composed-units-qudt.ttl
-node bin/eyemind.js --qudt --check-proof examples/proof/composed-units-qudt.js examples/composed-units-qudt.ttl
+node bin/eyemind.js --qudt --check-proof examples/proof/composed-units-qudt.jsonld examples/composed-units-qudt.ttl
 ```
 
 Change the factor `unit:NanoGM` to `unit:MicroGM`: the benzene concentration

@@ -1,0 +1,172 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'contraintes', 'charges', 'étagère légère', 8333.333333333334)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'contraintes', 'charges', 'poutre du plancher', 11250)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'contraintes', 'charges', 'poutre surchargée', 22500)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'contraintes', 'charges', 'poutre plus haute', 5000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'verdicts', 'charges', 'étagère légère', 'dans la limite')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'verdicts', 'charges', 'poutre du plancher', 'dans la limite')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'verdicts', 'charges', 'poutre plus haute', 'dans la limite')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'verdicts', 'charges', 'poutre surchargée', 'au-dessus de la limite')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'contraintes', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'contraintes', 'charges', 'étagère légère', 8333.333333333334)",
+        "struct('le:answer', 'contraintes', 'charges', 'poutre du plancher', 11250)",
+        "struct('le:answer', 'contraintes', 'charges', 'poutre surchargée', 22500)",
+        "struct('le:answer', 'contraintes', 'charges', 'poutre plus haute', 5000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_une_contrainte_de_flexion_de_kPa('charges', D, E)",
+      "answers": [
+        "a_une_contrainte_de_flexion_de_kPa('charges', 'étagère légère', 8333.333333333334)",
+        "a_une_contrainte_de_flexion_de_kPa('charges', 'poutre du plancher', 11250)",
+        "a_une_contrainte_de_flexion_de_kPa('charges', 'poutre surchargée', 22500)",
+        "a_une_contrainte_de_flexion_de_kPa('charges', 'poutre plus haute', 5000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_numérateur_et_pour_dénominateur_de_la_contrainte', 'charges', F, G, H)",
+      "answers": [
+        "struct('a_pour_numérateur_et_pour_dénominateur_de_la_contrainte', 'charges', 'étagère légère', 1200000000, 144000)",
+        "struct('a_pour_numérateur_et_pour_dénominateur_de_la_contrainte', 'charges', 'poutre du plancher', 22500000000, 2000000)",
+        "struct('a_pour_numérateur_et_pour_dénominateur_de_la_contrainte', 'charges', 'poutre surchargée', 45000000000, 2000000)",
+        "struct('a_pour_numérateur_et_pour_dénominateur_de_la_contrainte', 'charges', 'poutre plus haute', 22500000000, 4500000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 1200000000, 144000, I)",
+      "answers": [
+        "struct('le:divide', 1200000000, 144000, 8333.333333333334)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 1200000000, 144000, J)",
+      "answers": [
+        "struct('le:quotient', 1200000000, 144000, 8333.333333333334)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 22500000000, 2000000, I)",
+      "answers": [
+        "struct('le:divide', 22500000000, 2000000, 11250)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 22500000000, 2000000, K)",
+      "answers": [
+        "struct('le:quotient', 22500000000, 2000000, 11250)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 45000000000, 2000000, I)",
+      "answers": [
+        "struct('le:divide', 45000000000, 2000000, 22500)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 45000000000, 2000000, L)",
+      "answers": [
+        "struct('le:quotient', 45000000000, 2000000, 22500)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 22500000000, 4500000, I)",
+      "answers": [
+        "struct('le:divide', 22500000000, 4500000, 5000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 22500000000, 4500000, M)",
+      "answers": [
+        "struct('le:quotient', 22500000000, 4500000, 5000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'verdicts', N, O, P)",
+      "answers": [
+        "struct('le:answer', 'verdicts', 'charges', 'étagère légère', 'dans la limite')",
+        "struct('le:answer', 'verdicts', 'charges', 'poutre du plancher', 'dans la limite')",
+        "struct('le:answer', 'verdicts', 'charges', 'poutre plus haute', 'dans la limite')",
+        "struct('le:answer', 'verdicts', 'charges', 'poutre surchargée', 'au-dessus de la limite')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_le_verdict', 'charges', Q, R)",
+      "answers": [
+        "struct('reçoit_le_verdict', 'charges', 'étagère légère', 'dans la limite')",
+        "struct('reçoit_le_verdict', 'charges', 'poutre du plancher', 'dans la limite')",
+        "struct('reçoit_le_verdict', 'charges', 'poutre plus haute', 'dans la limite')",
+        "struct('reçoit_le_verdict', 'charges', 'poutre surchargée', 'au-dessus de la limite')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_numérateur_et_pour_dénominateur_de_la_contrainte', 'charges', 'étagère légère', S, T)",
+      "answers": [
+        "struct('a_pour_numérateur_et_pour_dénominateur_de_la_contrainte', 'charges', 'étagère légère', 1200000000, 144000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_numérateur_et_pour_dénominateur_de_la_contrainte', 'charges', 'poutre du plancher', S, T)",
+      "answers": [
+        "struct('a_pour_numérateur_et_pour_dénominateur_de_la_contrainte', 'charges', 'poutre du plancher', 22500000000, 2000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_numérateur_et_pour_dénominateur_de_la_contrainte', 'charges', 'poutre surchargée', S, T)",
+      "answers": [
+        "struct('a_pour_numérateur_et_pour_dénominateur_de_la_contrainte', 'charges', 'poutre surchargée', 45000000000, 2000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_numérateur_et_pour_dénominateur_de_la_contrainte', 'charges', 'poutre plus haute', S, T)",
+      "answers": [
+        "struct('a_pour_numérateur_et_pour_dénominateur_de_la_contrainte', 'charges', 'poutre plus haute', 22500000000, 4500000)"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 *Matching shapes: how eyemind fills in the blanks by fitting patterns together.*
 
-[unification.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/unification.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unification.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unification.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unification.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=unification)
+[unification.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/unification.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unification.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unification.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unification.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=unification)
 
 ---
 
@@ -251,7 +251,7 @@ of `['a', 'b']`.
 eyemind examples/unification.jsonld            # the answers
 eyemind --proof examples/unification.jsonld    # answers with their proof
 eyemind -c examples/unification.jsonld
-eyemind --check-proof examples/proof/unification.js examples/unification.jsonld
+eyemind --check-proof examples/proof/unification.jsonld examples/unification.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=unification).

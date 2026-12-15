@@ -1,6 +1,6 @@
 # Raporty cytujące grafy
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/quoted-report-pl.le) · [Dane](https://github.com/eyereasoner/eyemind/blob/main/examples/data/quoted-report-pl.n3) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quoted-report-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quoted-report-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quoted-report-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=quoted-report-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/quoted-report-pl.le) · [Dane](https://github.com/eyereasoner/eyemind/blob/main/examples/data/quoted-report-pl.n3) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quoted-report-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quoted-report-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quoted-report-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=quoted-report-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le)
 
@@ -31,5 +31,5 @@ Werdykt **checked** potwierdza wynik 4 w pierwotnym raporcie i wynik 6 w danych 
 
 ```sh
 node bin/eyemind.js examples/quoted-report-pl.le examples/data/quoted-report-pl.n3
-node bin/eyemind.js --check-proof examples/proof/quoted-report-pl-le.js examples/quoted-report-pl.le examples/data/quoted-report-pl.n3
+node bin/eyemind.js --check-proof examples/proof/quoted-report-pl-le.jsonld examples/quoted-report-pl.le examples/data/quoted-report-pl.n3
 ```

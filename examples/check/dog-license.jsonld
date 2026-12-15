@@ -1,0 +1,15 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 3,
+  "steps": 3,
+  "answers": [
+    "dog_count('alice', 5)",
+    "dog_count('bob', 2)",
+    "requires('alice', 'dog_license')"
+  ],
+  "halted": false,
+  "failures": []
+}

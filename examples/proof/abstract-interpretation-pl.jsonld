@@ -1,0 +1,1487 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['countdown', 'input', 'neg'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['countdown', 'input', 'zero'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['countdown', 'input', 'pos'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['guarded', 'input', 'neg'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['guarded', 'input', 'zero'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['guarded', 'input', 'pos'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['countdown', 'negative_branch', 'pos'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['countdown', 'nonnegative_branch', 'zero'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['countdown', 'nonnegative_branch', 'pos'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['guarded', 'negative_branch', 'pos'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['guarded', 'nonnegative_branch', 'zero'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['guarded', 'nonnegative_branch', 'pos'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['countdown', 'loop_head', 'pos'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['countdown', 'loop_head', 'zero'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['guarded', 'check', 'pos'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['guarded', 'check', 'zero'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['countdown', 'loop_body', 'zero'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['countdown', 'loop_body', 'pos'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['countdown', 'divide', 'zero'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['guarded', 'divide', 'pos'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['guarded', 'zero_result', 'zero'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['countdown', possible_division_by_zero('divide')])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['guarded', 'divide'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 12)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 13)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 11)"
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('countdown', 'input', 'neg')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "Point",
+          "value": "'input'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'neg'"
+        }
+      ],
+      "uses": [
+        "entry('countdown', 'input')",
+        "input_sign('neg')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('countdown', 'input', 'zero')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "Point",
+          "value": "'input'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'zero'"
+        }
+      ],
+      "uses": [
+        "entry('countdown', 'input')",
+        "input_sign('zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('countdown', 'input', 'pos')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "Point",
+          "value": "'input'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'pos'"
+        }
+      ],
+      "uses": [
+        "entry('countdown', 'input')",
+        "input_sign('pos')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('guarded', 'input', 'neg')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "Point",
+          "value": "'input'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'neg'"
+        }
+      ],
+      "uses": [
+        "entry('guarded', 'input')",
+        "input_sign('neg')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('guarded', 'input', 'zero')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "Point",
+          "value": "'input'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'zero'"
+        }
+      ],
+      "uses": [
+        "entry('guarded', 'input')",
+        "input_sign('zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('guarded', 'input', 'pos')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "Point",
+          "value": "'input'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'pos'"
+        }
+      ],
+      "uses": [
+        "entry('guarded', 'input')",
+        "input_sign('pos')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('countdown', 'negative_branch', 'pos')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "From",
+          "value": "'input'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'neg'"
+        },
+        {
+          "variable": "To",
+          "value": "'negative_branch'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'negative'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'negate'"
+        },
+        {
+          "variable": "Result",
+          "value": "'pos'"
+        }
+      ],
+      "uses": [
+        "abs_state('countdown', 'input', 'neg')",
+        "transition('countdown', 'input', 'negative_branch', 'negative', 'negate')",
+        "accepts('negative', 'neg')",
+        "transfer('negate', 'neg', 'pos')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('countdown', 'nonnegative_branch', 'zero')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "From",
+          "value": "'input'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'zero'"
+        },
+        {
+          "variable": "To",
+          "value": "'nonnegative_branch'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'nonnegative'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'identity'"
+        },
+        {
+          "variable": "Result",
+          "value": "'zero'"
+        }
+      ],
+      "uses": [
+        "abs_state('countdown', 'input', 'zero')",
+        "transition('countdown', 'input', 'nonnegative_branch', 'nonnegative', 'identity')",
+        "accepts('nonnegative', 'zero')",
+        "transfer('identity', 'zero', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('countdown', 'nonnegative_branch', 'pos')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "From",
+          "value": "'input'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'pos'"
+        },
+        {
+          "variable": "To",
+          "value": "'nonnegative_branch'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'nonnegative'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'identity'"
+        },
+        {
+          "variable": "Result",
+          "value": "'pos'"
+        }
+      ],
+      "uses": [
+        "abs_state('countdown', 'input', 'pos')",
+        "transition('countdown', 'input', 'nonnegative_branch', 'nonnegative', 'identity')",
+        "accepts('nonnegative', 'pos')",
+        "transfer('identity', 'pos', 'pos')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('guarded', 'negative_branch', 'pos')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "From",
+          "value": "'input'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'neg'"
+        },
+        {
+          "variable": "To",
+          "value": "'negative_branch'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'negative'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'negate'"
+        },
+        {
+          "variable": "Result",
+          "value": "'pos'"
+        }
+      ],
+      "uses": [
+        "abs_state('guarded', 'input', 'neg')",
+        "transition('guarded', 'input', 'negative_branch', 'negative', 'negate')",
+        "accepts('negative', 'neg')",
+        "transfer('negate', 'neg', 'pos')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('guarded', 'nonnegative_branch', 'zero')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "From",
+          "value": "'input'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'zero'"
+        },
+        {
+          "variable": "To",
+          "value": "'nonnegative_branch'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'nonnegative'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'identity'"
+        },
+        {
+          "variable": "Result",
+          "value": "'zero'"
+        }
+      ],
+      "uses": [
+        "abs_state('guarded', 'input', 'zero')",
+        "transition('guarded', 'input', 'nonnegative_branch', 'nonnegative', 'identity')",
+        "accepts('nonnegative', 'zero')",
+        "transfer('identity', 'zero', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('guarded', 'nonnegative_branch', 'pos')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "From",
+          "value": "'input'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'pos'"
+        },
+        {
+          "variable": "To",
+          "value": "'nonnegative_branch'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'nonnegative'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'identity'"
+        },
+        {
+          "variable": "Result",
+          "value": "'pos'"
+        }
+      ],
+      "uses": [
+        "abs_state('guarded', 'input', 'pos')",
+        "transition('guarded', 'input', 'nonnegative_branch', 'nonnegative', 'identity')",
+        "accepts('nonnegative', 'pos')",
+        "transfer('identity', 'pos', 'pos')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('countdown', 'loop_head', 'pos')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "From",
+          "value": "'negative_branch'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'pos'"
+        },
+        {
+          "variable": "To",
+          "value": "'loop_head'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'any'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'identity'"
+        },
+        {
+          "variable": "Result",
+          "value": "'pos'"
+        }
+      ],
+      "uses": [
+        "abs_state('countdown', 'negative_branch', 'pos')",
+        "transition('countdown', 'negative_branch', 'loop_head', 'any', 'identity')",
+        "accepts('any', 'pos')",
+        "transfer('identity', 'pos', 'pos')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('countdown', 'loop_head', 'zero')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "From",
+          "value": "'nonnegative_branch'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'zero'"
+        },
+        {
+          "variable": "To",
+          "value": "'loop_head'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'any'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'identity'"
+        },
+        {
+          "variable": "Result",
+          "value": "'zero'"
+        }
+      ],
+      "uses": [
+        "abs_state('countdown', 'nonnegative_branch', 'zero')",
+        "transition('countdown', 'nonnegative_branch', 'loop_head', 'any', 'identity')",
+        "accepts('any', 'zero')",
+        "transfer('identity', 'zero', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('guarded', 'check', 'pos')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "From",
+          "value": "'negative_branch'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'pos'"
+        },
+        {
+          "variable": "To",
+          "value": "'check'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'any'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'identity'"
+        },
+        {
+          "variable": "Result",
+          "value": "'pos'"
+        }
+      ],
+      "uses": [
+        "abs_state('guarded', 'negative_branch', 'pos')",
+        "transition('guarded', 'negative_branch', 'check', 'any', 'identity')",
+        "accepts('any', 'pos')",
+        "transfer('identity', 'pos', 'pos')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('guarded', 'check', 'zero')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "From",
+          "value": "'nonnegative_branch'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'zero'"
+        },
+        {
+          "variable": "To",
+          "value": "'check'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'any'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'identity'"
+        },
+        {
+          "variable": "Result",
+          "value": "'zero'"
+        }
+      ],
+      "uses": [
+        "abs_state('guarded', 'nonnegative_branch', 'zero')",
+        "transition('guarded', 'nonnegative_branch', 'check', 'any', 'identity')",
+        "accepts('any', 'zero')",
+        "transfer('identity', 'zero', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('countdown', 'loop_body', 'zero')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "From",
+          "value": "'loop_head'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'pos'"
+        },
+        {
+          "variable": "To",
+          "value": "'loop_body'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'positive'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'decrement'"
+        },
+        {
+          "variable": "Result",
+          "value": "'zero'"
+        }
+      ],
+      "uses": [
+        "abs_state('countdown', 'loop_head', 'pos')",
+        "transition('countdown', 'loop_head', 'loop_body', 'positive', 'decrement')",
+        "accepts('positive', 'pos')",
+        "transfer('decrement', 'pos', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('countdown', 'loop_body', 'pos')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "From",
+          "value": "'loop_head'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'pos'"
+        },
+        {
+          "variable": "To",
+          "value": "'loop_body'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'positive'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'decrement'"
+        },
+        {
+          "variable": "Result",
+          "value": "'pos'"
+        }
+      ],
+      "uses": [
+        "abs_state('countdown', 'loop_head', 'pos')",
+        "transition('countdown', 'loop_head', 'loop_body', 'positive', 'decrement')",
+        "accepts('positive', 'pos')",
+        "transfer('decrement', 'pos', 'pos')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('countdown', 'divide', 'zero')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "From",
+          "value": "'loop_head'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'zero'"
+        },
+        {
+          "variable": "To",
+          "value": "'divide'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'nonpositive'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'identity'"
+        },
+        {
+          "variable": "Result",
+          "value": "'zero'"
+        }
+      ],
+      "uses": [
+        "abs_state('countdown', 'loop_head', 'zero')",
+        "transition('countdown', 'loop_head', 'divide', 'nonpositive', 'identity')",
+        "accepts('nonpositive', 'zero')",
+        "transfer('identity', 'zero', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('guarded', 'divide', 'pos')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "From",
+          "value": "'check'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'pos'"
+        },
+        {
+          "variable": "To",
+          "value": "'divide'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'positive'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'identity'"
+        },
+        {
+          "variable": "Result",
+          "value": "'pos'"
+        }
+      ],
+      "uses": [
+        "abs_state('guarded', 'check', 'pos')",
+        "transition('guarded', 'check', 'divide', 'positive', 'identity')",
+        "accepts('positive', 'pos')",
+        "transfer('identity', 'pos', 'pos')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_state('guarded', 'zero_result', 'zero')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "From",
+          "value": "'check'"
+        },
+        {
+          "variable": "Sign",
+          "value": "'zero'"
+        },
+        {
+          "variable": "To",
+          "value": "'zero_result'"
+        },
+        {
+          "variable": "Guard",
+          "value": "'nonpositive'"
+        },
+        {
+          "variable": "Operation",
+          "value": "'identity'"
+        },
+        {
+          "variable": "Result",
+          "value": "'zero'"
+        }
+      ],
+      "uses": [
+        "abs_state('guarded', 'check', 'zero')",
+        "transition('guarded', 'check', 'zero_result', 'nonpositive', 'identity')",
+        "accepts('nonpositive', 'zero')",
+        "transfer('identity', 'zero', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "abs_warning('countdown', possible_division_by_zero('divide'))",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "Point",
+          "value": "'divide'"
+        }
+      ],
+      "uses": [
+        "division('countdown', 'divide')",
+        "zero_possible('countdown', 'divide')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "zero_possible('countdown', 'divide')",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "Point",
+          "value": "'divide'"
+        }
+      ],
+      "uses": [
+        "abs_state('countdown', 'divide', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "zero_possible('countdown', 'input')",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "Point",
+          "value": "'input'"
+        }
+      ],
+      "uses": [
+        "abs_state('countdown', 'input', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "zero_possible('guarded', 'input')",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "Point",
+          "value": "'input'"
+        }
+      ],
+      "uses": [
+        "abs_state('guarded', 'input', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "zero_possible('countdown', 'nonnegative_branch')",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "Point",
+          "value": "'nonnegative_branch'"
+        }
+      ],
+      "uses": [
+        "abs_state('countdown', 'nonnegative_branch', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "zero_possible('guarded', 'nonnegative_branch')",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "Point",
+          "value": "'nonnegative_branch'"
+        }
+      ],
+      "uses": [
+        "abs_state('guarded', 'nonnegative_branch', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "zero_possible('countdown', 'loop_head')",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "Point",
+          "value": "'loop_head'"
+        }
+      ],
+      "uses": [
+        "abs_state('countdown', 'loop_head', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "zero_possible('guarded', 'check')",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "Point",
+          "value": "'check'"
+        }
+      ],
+      "uses": [
+        "abs_state('guarded', 'check', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "zero_possible('countdown', 'loop_body')",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "Point",
+          "value": "'loop_body'"
+        }
+      ],
+      "uses": [
+        "abs_state('countdown', 'loop_body', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "zero_possible('guarded', 'zero_result')",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "Point",
+          "value": "'zero_result'"
+        }
+      ],
+      "uses": [
+        "abs_state('guarded', 'zero_result', 'zero')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "nonzero_divisor('guarded', 'divide')",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "Point",
+          "value": "'divide'"
+        }
+      ],
+      "uses": [
+        "reachable_division('guarded', 'divide')",
+        "not(zero_possible('guarded', 'divide'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable_division('guarded', 'divide')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'guarded'"
+        },
+        {
+          "variable": "Point",
+          "value": "'divide'"
+        },
+        {
+          "variable": "_0",
+          "value": "'pos'"
+        }
+      ],
+      "uses": [
+        "division('guarded', 'divide')",
+        "abs_state('guarded', 'divide', 'pos')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reachable_division('countdown', 'divide')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Program",
+          "value": "'countdown'"
+        },
+        {
+          "variable": "Point",
+          "value": "'divide'"
+        },
+        {
+          "variable": "_0",
+          "value": "'zero'"
+        }
+      ],
+      "uses": [
+        "division('countdown', 'divide')",
+        "abs_state('countdown', 'divide', 'zero')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "abs_state(A, B, C)",
+      "facts": [
+        "abs_state('countdown', 'input', 'neg')",
+        "abs_state('countdown', 'input', 'zero')",
+        "abs_state('countdown', 'input', 'pos')",
+        "abs_state('guarded', 'input', 'neg')",
+        "abs_state('guarded', 'input', 'zero')",
+        "abs_state('guarded', 'input', 'pos')",
+        "abs_state('countdown', 'negative_branch', 'pos')",
+        "abs_state('countdown', 'nonnegative_branch', 'zero')",
+        "abs_state('countdown', 'nonnegative_branch', 'pos')",
+        "abs_state('guarded', 'negative_branch', 'pos')",
+        "abs_state('guarded', 'nonnegative_branch', 'zero')",
+        "abs_state('guarded', 'nonnegative_branch', 'pos')",
+        "abs_state('countdown', 'loop_head', 'pos')",
+        "abs_state('countdown', 'loop_head', 'zero')",
+        "abs_state('guarded', 'check', 'pos')",
+        "abs_state('guarded', 'check', 'zero')",
+        "abs_state('countdown', 'loop_body', 'zero')",
+        "abs_state('countdown', 'loop_body', 'pos')",
+        "abs_state('countdown', 'divide', 'zero')",
+        "abs_state('guarded', 'divide', 'pos')",
+        "abs_state('guarded', 'zero_result', 'zero')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "abs_warning(A, B)",
+      "facts": [
+        "abs_warning('countdown', possible_division_by_zero('divide'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "zero_possible(A, B)",
+      "facts": [
+        "zero_possible('countdown', 'input')",
+        "zero_possible('guarded', 'input')",
+        "zero_possible('countdown', 'nonnegative_branch')",
+        "zero_possible('guarded', 'nonnegative_branch')",
+        "zero_possible('countdown', 'loop_head')",
+        "zero_possible('guarded', 'check')",
+        "zero_possible('countdown', 'loop_body')",
+        "zero_possible('countdown', 'divide')",
+        "zero_possible('guarded', 'zero_result')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "nonzero_divisor(A, B)",
+      "facts": [
+        "nonzero_divisor('guarded', 'divide')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "reachable_division(A, B)",
+      "facts": [
+        "reachable_division('countdown', 'divide')",
+        "reachable_division('guarded', 'divide')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B, C])",
+      "answers": [
+        "struct('$pl:answer', 1, ['countdown', 'input', 'neg'])",
+        "struct('$pl:answer', 1, ['countdown', 'input', 'zero'])",
+        "struct('$pl:answer', 1, ['countdown', 'input', 'pos'])",
+        "struct('$pl:answer', 1, ['guarded', 'input', 'neg'])",
+        "struct('$pl:answer', 1, ['guarded', 'input', 'zero'])",
+        "struct('$pl:answer', 1, ['guarded', 'input', 'pos'])",
+        "struct('$pl:answer', 1, ['countdown', 'negative_branch', 'pos'])",
+        "struct('$pl:answer', 1, ['countdown', 'nonnegative_branch', 'zero'])",
+        "struct('$pl:answer', 1, ['countdown', 'nonnegative_branch', 'pos'])",
+        "struct('$pl:answer', 1, ['guarded', 'negative_branch', 'pos'])",
+        "struct('$pl:answer', 1, ['guarded', 'nonnegative_branch', 'zero'])",
+        "struct('$pl:answer', 1, ['guarded', 'nonnegative_branch', 'pos'])",
+        "struct('$pl:answer', 1, ['countdown', 'loop_head', 'pos'])",
+        "struct('$pl:answer', 1, ['countdown', 'loop_head', 'zero'])",
+        "struct('$pl:answer', 1, ['guarded', 'check', 'pos'])",
+        "struct('$pl:answer', 1, ['guarded', 'check', 'zero'])",
+        "struct('$pl:answer', 1, ['countdown', 'loop_body', 'zero'])",
+        "struct('$pl:answer', 1, ['countdown', 'loop_body', 'pos'])",
+        "struct('$pl:answer', 1, ['countdown', 'divide', 'zero'])",
+        "struct('$pl:answer', 1, ['guarded', 'divide', 'pos'])",
+        "struct('$pl:answer', 1, ['guarded', 'zero_result', 'zero'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "abs_state(D, E, F)",
+      "answers": [
+        "abs_state('countdown', 'input', 'neg')",
+        "abs_state('countdown', 'input', 'zero')",
+        "abs_state('countdown', 'input', 'pos')",
+        "abs_state('guarded', 'input', 'neg')",
+        "abs_state('guarded', 'input', 'zero')",
+        "abs_state('guarded', 'input', 'pos')",
+        "abs_state('countdown', 'negative_branch', 'pos')",
+        "abs_state('countdown', 'nonnegative_branch', 'zero')",
+        "abs_state('countdown', 'nonnegative_branch', 'pos')",
+        "abs_state('guarded', 'negative_branch', 'pos')",
+        "abs_state('guarded', 'nonnegative_branch', 'zero')",
+        "abs_state('guarded', 'nonnegative_branch', 'pos')",
+        "abs_state('countdown', 'loop_head', 'pos')",
+        "abs_state('countdown', 'loop_head', 'zero')",
+        "abs_state('guarded', 'check', 'pos')",
+        "abs_state('guarded', 'check', 'zero')",
+        "abs_state('countdown', 'loop_body', 'zero')",
+        "abs_state('countdown', 'loop_body', 'pos')",
+        "abs_state('countdown', 'divide', 'zero')",
+        "abs_state('guarded', 'divide', 'pos')",
+        "abs_state('guarded', 'zero_result', 'zero')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [G, H])",
+      "answers": [
+        "struct('$pl:answer', 2, ['countdown', possible_division_by_zero('divide')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "abs_warning(I, J)",
+      "answers": [
+        "abs_warning('countdown', possible_division_by_zero('divide'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "zero_possible('countdown', 'divide')",
+      "answers": [
+        "zero_possible('countdown', 'divide')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "zero_possible('guarded', 'divide')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "abs_state(K, L, 'zero')",
+      "answers": [
+        "abs_state('countdown', 'input', 'zero')",
+        "abs_state('guarded', 'input', 'zero')",
+        "abs_state('countdown', 'nonnegative_branch', 'zero')",
+        "abs_state('guarded', 'nonnegative_branch', 'zero')",
+        "abs_state('countdown', 'loop_head', 'zero')",
+        "abs_state('guarded', 'check', 'zero')",
+        "abs_state('countdown', 'loop_body', 'zero')",
+        "abs_state('countdown', 'divide', 'zero')",
+        "abs_state('guarded', 'zero_result', 'zero')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [M, N])",
+      "answers": [
+        "struct('$pl:answer', 3, ['guarded', 'divide'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nonzero_divisor(O, P)",
+      "answers": [
+        "nonzero_divisor('guarded', 'divide')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable_division(Q, R)",
+      "answers": [
+        "reachable_division('countdown', 'divide')",
+        "reachable_division('guarded', 'divide')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "abs_state('countdown', 'divide', _18)",
+      "answers": [
+        "abs_state('countdown', 'divide', 'zero')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "abs_state('guarded', 'divide', _18)",
+      "answers": [
+        "abs_state('guarded', 'divide', 'pos')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "abs_warning('countdown', possible_division_by_zero('divide'))",
+      "answers": [
+        "abs_warning('countdown', possible_division_by_zero('divide'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "abs_state('countdown', 'loop_head', 'zero')",
+      "answers": [
+        "abs_state('countdown', 'loop_head', 'zero')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "abs_state('countdown', 'loop_head', 'pos')",
+      "answers": [
+        "abs_state('countdown', 'loop_head', 'pos')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "abs_state('countdown', 'loop_head', 'neg')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "abs_state('countdown', 'divide', 'zero')",
+      "answers": [
+        "abs_state('countdown', 'divide', 'zero')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "abs_state('guarded', 'divide', 'pos')",
+      "answers": [
+        "abs_state('guarded', 'divide', 'pos')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 10)",
+      "answers": [
+        "struct('$pl:check', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nonzero_divisor('guarded', 'divide')",
+      "answers": [
+        "nonzero_divisor('guarded', 'divide')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 11)",
+      "answers": [
+        "struct('$pl:check', 11)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "nonzero_divisor('countdown', 'divide')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 12)",
+      "answers": [
+        "struct('$pl:check', 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "abs_warning('guarded', possible_division_by_zero('divide'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 13)",
+      "answers": [
+        "struct('$pl:check', 13)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['countdown', possible_division_by_zero('divide')]], _19)",
+      "answers": [
+        "struct('$pl:distinct', [['countdown', possible_division_by_zero('divide')]], [['countdown', possible_division_by_zero('divide')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['countdown', possible_division_by_zero('divide')]], _20)",
+      "answers": [
+        "struct('$pl:count', [['countdown', possible_division_by_zero('divide')]], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['countdown', possible_division_by_zero('divide')]], 0, V)",
+      "answers": [
+        "struct('$pl:count', [['countdown', possible_division_by_zero('divide')]], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 1, W)",
+      "answers": [
+        "struct('$pl:count', [], 1, 1)"
+      ]
+    }
+  ]
+}

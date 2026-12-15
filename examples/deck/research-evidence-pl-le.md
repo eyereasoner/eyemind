@@ -1,6 +1,6 @@
 # Zmieniające się dowody naukowe
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le)
 
@@ -38,7 +38,7 @@ Werdykt **checked** potwierdza, że każdy przegląd wybrał właściwe raporty 
 
 ```sh
 node bin/eyemind.js examples/research-evidence-pl.le
-node bin/eyemind.js --check-proof examples/proof/research-evidence-pl-le.js examples/research-evidence-pl.le
+node bin/eyemind.js --check-proof examples/proof/research-evidence-pl-le.jsonld examples/research-evidence-pl.le
 ```
 
 Przesuń korektę na `2026-04-11`: przegląd z 10 kwietnia pozostaje wtedy przy mieszane-wyniki, a wynik zgłasza niezgodności.

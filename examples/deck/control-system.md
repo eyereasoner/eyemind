@@ -2,7 +2,7 @@
 
 *Two machine settings computed from sensor readings, with every sum shown.*
 
-[control-system.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/control-system.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/control-system.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/control-system.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/control-system.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=control-system)
+[control-system.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/control-system.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/control-system.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/control-system.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/control-system.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=control-system)
 
 ---
 

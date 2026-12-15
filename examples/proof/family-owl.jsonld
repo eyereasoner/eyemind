@@ -1,0 +1,1313 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charles'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charlie'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family#Charles'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family#Charlie'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#child'), iri('https://example.org/family#Alice'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family#Bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family#Alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charles'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charlie'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charles'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Conflict'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#left'), iri('https://example.org/family#Charles'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#right'), iri('https://example.org/family#Charlie'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#rule'), literal('eq-diff1', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charles'), 'default_graph')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V_p1",
+          "value": "iri('https://example.org/family#father')"
+        },
+        {
+          "variable": "V_p2",
+          "value": "iri('https://example.org/family#parent')"
+        },
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Bob')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family#Charles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "ls_iri(iri('https://example.org/family#parent'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/family#parent'), 'default_graph')",
+      "by": "clause(6)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charles'), 'default_graph')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V_p1",
+          "value": "iri('https://example.org/family#father')"
+        },
+        {
+          "variable": "V_p2",
+          "value": "iri('https://example.org/family#parent')"
+        },
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Bob')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family#Charlie')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "ls_iri(iri('https://example.org/family#parent'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charlie'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Charles'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "V_p1",
+          "value": "iri('https://example.org/family#parent')"
+        },
+        {
+          "variable": "V_p2",
+          "value": "iri('https://example.org/family#child')"
+        },
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Bob')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family#Charles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('https://example.org/family#child'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "ls_subject(iri('https://example.org/family#Charles'))",
+        "ls_iri(iri('https://example.org/family#child'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('https://example.org/family#child'), 'default_graph')",
+      "by": "clause(10)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Charlie'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "V_p1",
+          "value": "iri('https://example.org/family#parent')"
+        },
+        {
+          "variable": "V_p2",
+          "value": "iri('https://example.org/family#child')"
+        },
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Bob')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family#Charlie')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('https://example.org/family#child'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "ls_subject(iri('https://example.org/family#Charlie'))",
+        "ls_iri(iri('https://example.org/family#child'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#child'), iri('https://example.org/family#Alice'), 'default_graph')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "V_p1",
+          "value": "iri('https://example.org/family#parent')"
+        },
+        {
+          "variable": "V_p2",
+          "value": "iri('https://example.org/family#child')"
+        },
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Alice')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family#Bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('https://example.org/family#child'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#parent'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "ls_subject(iri('https://example.org/family#Bob'))",
+        "ls_iri(iri('https://example.org/family#child'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#parent'), iri('https://example.org/family#Bob'), 'default_graph')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Bob')"
+        },
+        {
+          "variable": "V_p",
+          "value": "iri('https://example.org/family#parent')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('https://example.org/family#Charles')"
+        },
+        {
+          "variable": "V_c",
+          "value": "iri('https://example.org/family#Person')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('https://example.org/family#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('https://example.org/family#Person'), 'default_graph')",
+      "by": "clause(8)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Alice')"
+        },
+        {
+          "variable": "V_p",
+          "value": "iri('https://example.org/family#parent')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('https://example.org/family#Bob')"
+        },
+        {
+          "variable": "V_c",
+          "value": "iri('https://example.org/family#Person')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#parent'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('https://example.org/family#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "iri('https://example.org/family#Bob')"
+        },
+        {
+          "variable": "V_p",
+          "value": "iri('https://example.org/family#parent')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family#Charles')"
+        },
+        {
+          "variable": "V_c",
+          "value": "iri('https://example.org/family#Person')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('https://example.org/family#Person'), 'default_graph')",
+        "ls_subject(iri('https://example.org/family#Charles'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('https://example.org/family#Person'), 'default_graph')",
+      "by": "clause(9)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "iri('https://example.org/family#Bob')"
+        },
+        {
+          "variable": "V_p",
+          "value": "iri('https://example.org/family#parent')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family#Charlie')"
+        },
+        {
+          "variable": "V_c",
+          "value": "iri('https://example.org/family#Person')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('https://example.org/family#Person'), 'default_graph')",
+        "ls_subject(iri('https://example.org/family#Charlie'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charles'), 'default_graph')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "V_p",
+          "value": "iri('https://example.org/family#grandparent')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('family-owl.jsonld#2', 'c14n1')"
+        },
+        {
+          "variable": "B_2",
+          "value": "bnode('family-owl.jsonld#2', 'c14n0')"
+        },
+        {
+          "variable": "V_p2",
+          "value": "iri('https://example.org/family#parent')"
+        },
+        {
+          "variable": "V_p1",
+          "value": "iri('https://example.org/family#parent')"
+        },
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Alice')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family#Bob')"
+        },
+        {
+          "variable": "V_z",
+          "value": "iri('https://example.org/family#Charles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#grandparent'), iri('http://www.w3.org/2002/07/owl#propertyChainAxiom'), bnode('family-owl.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('family-owl.jsonld#2', 'c14n0'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#parent'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "ls_iri(iri('https://example.org/family#grandparent'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#grandparent'), iri('http://www.w3.org/2002/07/owl#propertyChainAxiom'), bnode('family-owl.jsonld#2', 'c14n1'), 'default_graph')",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')",
+      "by": "clause(11)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 'default_graph')",
+      "by": "clause(12)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')",
+      "by": "clause(13)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('family-owl.jsonld#2', 'c14n0'), 'default_graph')",
+      "by": "clause(14)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "V_p",
+          "value": "iri('https://example.org/family#grandparent')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('family-owl.jsonld#2', 'c14n1')"
+        },
+        {
+          "variable": "B_2",
+          "value": "bnode('family-owl.jsonld#2', 'c14n0')"
+        },
+        {
+          "variable": "V_p2",
+          "value": "iri('https://example.org/family#parent')"
+        },
+        {
+          "variable": "V_p1",
+          "value": "iri('https://example.org/family#parent')"
+        },
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Alice')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family#Bob')"
+        },
+        {
+          "variable": "V_z",
+          "value": "iri('https://example.org/family#Charlie')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#grandparent'), iri('http://www.w3.org/2002/07/owl#propertyChainAxiom'), bnode('family-owl.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('family-owl.jsonld#2', 'c14n0'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#parent'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "ls_iri(iri('https://example.org/family#grandparent'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "V_p",
+          "value": "iri('https://example.org/family#father')"
+        },
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Bob')"
+        },
+        {
+          "variable": "V_y1",
+          "value": "iri('https://example.org/family#Charles')"
+        },
+        {
+          "variable": "V_y2",
+          "value": "iri('https://example.org/family#Charlie')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#FunctionalProperty'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "not_identical(iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie'))",
+        "ls_subject(iri('https://example.org/family#Charles'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#FunctionalProperty'), 'default_graph')",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charles'), 'default_graph')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "V_p",
+          "value": "iri('https://example.org/family#father')"
+        },
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Bob')"
+        },
+        {
+          "variable": "V_y1",
+          "value": "iri('https://example.org/family#Charlie')"
+        },
+        {
+          "variable": "V_y2",
+          "value": "iri('https://example.org/family#Charles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#FunctionalProperty'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "not_identical(iri('https://example.org/family#Charlie'), iri('https://example.org/family#Charles'))",
+        "ls_subject(iri('https://example.org/family#Charlie'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Conflict'), 'default_graph')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Charles')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family#Charlie')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#differentFrom'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#differentFrom'), iri('https://example.org/family#Charlie'), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#left'), iri('https://example.org/family#Charles'), 'default_graph')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Charles')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family#Charlie')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#differentFrom'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#right'), iri('https://example.org/family#Charlie'), 'default_graph')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Charles')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family#Charlie')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#differentFrom'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#rule'), literal('eq-diff1', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family#Charles')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family#Charlie')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#differentFrom'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#child'), iri('https://example.org/family#Alice'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Conflict'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#left'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#right'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#rule'), literal('eq-diff1', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, B, C, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#child'), iri('https://example.org/family#Alice'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Conflict'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#left'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#right'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#rule'), literal('eq-diff1', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#parent'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#differentFrom'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#FunctionalProperty'), 'default_graph')",
+        "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(iri('https://example.org/family#grandparent'), iri('http://www.w3.org/2002/07/owl#propertyChainAxiom'), bnode('family-owl.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('https://example.org/family#child'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('family-owl.jsonld#2', 'c14n0'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), E, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/family#parent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(F, iri('https://example.org/family#father'), G, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charlie'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/family#parent'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/family#parent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/family#parent')",
+      "answers": [
+        "ls_iri_text('https://example.org/family#parent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(H, iri('http://www.w3.org/2002/07/owl#inverseOf'), I, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('https://example.org/family#child'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(J, iri('https://example.org/family#parent'), K, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#parent'), iri('https://example.org/family#Bob'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/family#Charles'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/family#Charles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/family#Charles'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/family#Charles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/family#Charles'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/family#Charles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/family#Charles')",
+      "answers": [
+        "ls_iri_text('https://example.org/family#Charles')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/family#child'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/family#child'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/family#child')",
+      "answers": [
+        "ls_iri_text('https://example.org/family#child')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/family#Charlie'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/family#Charlie'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/family#Charlie'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/family#Charlie'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/family#Charlie'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/family#Charlie'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/family#Charlie')",
+      "answers": [
+        "ls_iri_text('https://example.org/family#Charlie')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/family#Bob'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/family#Bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/family#Bob'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/family#Bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/family#Bob'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/family#Bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/family#Bob')",
+      "answers": [
+        "ls_iri_text('https://example.org/family#Bob')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(L, iri('https://example.org/family#child'), M, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#Charles'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#child'), iri('https://example.org/family#Alice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/family#Alice'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/family#Alice'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/family#Alice'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/family#Alice'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/family#Alice'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/family#Alice'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/family#Alice')",
+      "answers": [
+        "ls_iri_text('https://example.org/family#Alice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(N, O, _15, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#child'), iri('https://example.org/family#Alice'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Conflict'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#left'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#right'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#rule'), literal('eq-diff1', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#parent'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#differentFrom'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#FunctionalProperty'), 'default_graph')",
+        "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(iri('https://example.org/family#grandparent'), iri('http://www.w3.org/2002/07/owl#propertyChainAxiom'), bnode('family-owl.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('https://example.org/family#child'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('family-owl.jsonld#2', 'c14n0'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('https://example.org/family#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#child'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#grandparent'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#left'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#right'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#rule'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2002/07/owl#differentFrom'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2002/07/owl#propertyChainAxiom'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), Q, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(_17, S, T, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#child'), iri('https://example.org/family#Alice'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Conflict'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#left'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#right'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#rule'), literal('eq-diff1', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#parent'), iri('https://example.org/family#Bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#differentFrom'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#FunctionalProperty'), 'default_graph')",
+        "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(iri('https://example.org/family#grandparent'), iri('http://www.w3.org/2002/07/owl#propertyChainAxiom'), bnode('family-owl.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('https://example.org/family#child'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('family-owl.jsonld#2', 'c14n0'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#parent'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('https://example.org/family#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#child'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#grandparent'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#left'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#right'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#rule'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2002/07/owl#differentFrom'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2002/07/owl#propertyChainAxiom'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/2000/01/rdf-schema#range'), U, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(V, iri('http://www.w3.org/2002/07/owl#propertyChainAxiom'), W, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#grandparent'), iri('http://www.w3.org/2002/07/owl#propertyChainAxiom'), bnode('family-owl.jsonld#2', 'c14n1'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(X, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), Y, 'default_graph')",
+      "answers": [
+        "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')",
+        "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 'default_graph')",
+      "answers": [
+        "rdf(bnode('family-owl.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), Z, 'default_graph')",
+      "answers": [
+        "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/family#parent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('family-owl.jsonld#2', 'c14n0'), 'default_graph')",
+      "answers": [
+        "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('family-owl.jsonld#2', 'c14n0'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#Charles'), iri('https://example.org/family#parent'), A1, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#Charlie'), iri('https://example.org/family#parent'), A1, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), A1, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charlie'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/family#grandparent'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/family#grandparent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/family#grandparent')",
+      "answers": [
+        "ls_iri_text('https://example.org/family#grandparent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('family-owl.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(B1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#FunctionalProperty'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#FunctionalProperty'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), C1, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charles'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#father'), iri('https://example.org/family#Charlie'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D1, iri('http://www.w3.org/2002/07/owl#differentFrom'), E1, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#differentFrom'), iri('https://example.org/family#Charlie'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(F1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), G1, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#Bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Conflict'), 'default_graph')",
+        "rdf(iri('https://example.org/family#father'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#FunctionalProperty'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(H1, iri('http://www.w3.org/2002/07/owl#sameAs'), I1, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')",
+        "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charles'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(J1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Conflict'), 'default_graph')",
+      "answers": [
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Conflict'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(K1, iri('https://example.org/family#left'), L1, 'default_graph')",
+      "answers": [
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#left'), iri('https://example.org/family#Charles'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(M1, iri('https://example.org/family#right'), N1, 'default_graph')",
+      "answers": [
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#right'), iri('https://example.org/family#Charlie'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(O1, iri('https://example.org/family#rule'), literal('eq-diff1', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+      "answers": [
+        "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#rule'), literal('eq-diff1', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 *Inclusion rules propagate pointer targets through copies, a store and a load until nothing new follows.*
 
-[pointer-analysis-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/pointer-analysis-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pointer-analysis-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pointer-analysis-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pointer-analysis-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pointer-analysis-pl)
+[pointer-analysis-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/pointer-analysis-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pointer-analysis-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pointer-analysis-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pointer-analysis-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pointer-analysis-pl)
 
 ## The question
 
@@ -72,5 +72,5 @@ listing of `points_to` facts, closed under the rules.
 ```sh
 node bin/eyemind.js examples/pointer-analysis-pl.pl
 node bin/eyemind.js --proof examples/pointer-analysis-pl.pl
-node bin/eyemind.js --check-proof examples/proof/pointer-analysis-pl.js examples/pointer-analysis-pl.pl
+node bin/eyemind.js --check-proof examples/proof/pointer-analysis-pl.jsonld examples/pointer-analysis-pl.pl
 ```

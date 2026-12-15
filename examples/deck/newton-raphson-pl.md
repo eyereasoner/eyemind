@@ -2,7 +2,7 @@
 
 *Tabled recursion over floats approximates √2, e and π by Newton-Raphson iteration.*
 
-[newton-raphson-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/newton-raphson-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/newton-raphson-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/newton-raphson-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/newton-raphson-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=newton-raphson-pl)
+[newton-raphson-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/newton-raphson-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/newton-raphson-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/newton-raphson-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/newton-raphson-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=newton-raphson-pl)
 
 ## The question
 
@@ -70,5 +70,5 @@ implementation.
 ```sh
 node bin/eyemind.js examples/newton-raphson-pl.pl
 node bin/eyemind.js --proof examples/newton-raphson-pl.pl
-node bin/eyemind.js --check-proof examples/proof/newton-raphson-pl.js examples/newton-raphson-pl.pl
+node bin/eyemind.js --check-proof examples/proof/newton-raphson-pl.jsonld examples/newton-raphson-pl.pl
 ```

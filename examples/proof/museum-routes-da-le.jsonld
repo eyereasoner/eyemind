@@ -1,0 +1,390 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ruter', 'åbne døre', 'indgangen', 'gården', 'galleriet')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ruter', 'åbne døre', 'gården', 'østlige sal', 'vestlige sal')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ruter', 'åbne døre', 'galleriet', 'vestlige sal', 'atrium')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ruter', 'lukket atrium', 'indgangen', 'gården', 'galleriet')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ruter', 'lukket atrium', 'gården', 'østlige sal', 'vestlige sal')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ruter', 'lukket atrium', 'galleriet', 'vestlige sal', 'atrium')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'adgang', 'åbne døre')"
+    },
+    {
+      "@type": "Step",
+      "fact": "giver_adgang_til_udstillingen('åbne døre', 'østlige sal')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'åbne døre'"
+        },
+        {
+          "variable": "X",
+          "value": "'østlige sal'"
+        }
+      ],
+      "uses": [
+        "struct('har_en_åben_dør_til_udstillingen', 'åbne døre', 'østlige sal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "giver_adgang_til_udstillingen('lukket atrium', 'østlige sal')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'lukket atrium'"
+        },
+        {
+          "variable": "X",
+          "value": "'østlige sal'"
+        }
+      ],
+      "uses": [
+        "struct('har_en_åben_dør_til_udstillingen', 'lukket atrium', 'østlige sal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "giver_adgang_til_udstillingen('åbne døre', 'vestlige sal')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'åbne døre'"
+        },
+        {
+          "variable": "X",
+          "value": "'vestlige sal'"
+        }
+      ],
+      "uses": [
+        "struct('har_en_åben_dør_til_udstillingen', 'åbne døre', 'vestlige sal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "giver_adgang_til_udstillingen('lukket atrium', 'vestlige sal')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'lukket atrium'"
+        },
+        {
+          "variable": "X",
+          "value": "'vestlige sal'"
+        }
+      ],
+      "uses": [
+        "struct('har_en_åben_dør_til_udstillingen', 'lukket atrium', 'vestlige sal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "giver_adgang_til_udstillingen('åbne døre', 'atrium')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'åbne døre'"
+        },
+        {
+          "variable": "X",
+          "value": "'atrium'"
+        }
+      ],
+      "uses": [
+        "struct('har_en_åben_dør_til_udstillingen', 'åbne døre', 'atrium')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "giver_adgang_til_udstillingen('åbne døre', 'gården')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'åbne døre'"
+        },
+        {
+          "variable": "X",
+          "value": "'gården'"
+        },
+        {
+          "variable": "Y",
+          "value": "'østlige sal'"
+        },
+        {
+          "variable": "Z",
+          "value": "'vestlige sal'"
+        }
+      ],
+      "uses": [
+        "struct('fører_til_eller_til', 'åbne døre', 'gården', 'østlige sal', 'vestlige sal')",
+        "giver_adgang_til_udstillingen('åbne døre', 'østlige sal')",
+        "giver_adgang_til_udstillingen('åbne døre', 'vestlige sal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "giver_adgang_til_udstillingen('lukket atrium', 'gården')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'lukket atrium'"
+        },
+        {
+          "variable": "X",
+          "value": "'gården'"
+        },
+        {
+          "variable": "Y",
+          "value": "'østlige sal'"
+        },
+        {
+          "variable": "Z",
+          "value": "'vestlige sal'"
+        }
+      ],
+      "uses": [
+        "struct('fører_til_eller_til', 'lukket atrium', 'gården', 'østlige sal', 'vestlige sal')",
+        "giver_adgang_til_udstillingen('lukket atrium', 'østlige sal')",
+        "giver_adgang_til_udstillingen('lukket atrium', 'vestlige sal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "giver_adgang_til_udstillingen('åbne døre', 'galleriet')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'åbne døre'"
+        },
+        {
+          "variable": "X",
+          "value": "'galleriet'"
+        },
+        {
+          "variable": "Y",
+          "value": "'vestlige sal'"
+        },
+        {
+          "variable": "Z",
+          "value": "'atrium'"
+        }
+      ],
+      "uses": [
+        "struct('fører_til_eller_til', 'åbne døre', 'galleriet', 'vestlige sal', 'atrium')",
+        "giver_adgang_til_udstillingen('åbne døre', 'vestlige sal')",
+        "giver_adgang_til_udstillingen('åbne døre', 'atrium')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "giver_adgang_til_udstillingen('åbne døre', 'indgangen')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'åbne døre'"
+        },
+        {
+          "variable": "X",
+          "value": "'indgangen'"
+        },
+        {
+          "variable": "Y",
+          "value": "'gården'"
+        },
+        {
+          "variable": "Z",
+          "value": "'galleriet'"
+        }
+      ],
+      "uses": [
+        "struct('fører_til_eller_til', 'åbne døre', 'indgangen', 'gården', 'galleriet')",
+        "giver_adgang_til_udstillingen('åbne døre', 'gården')",
+        "giver_adgang_til_udstillingen('åbne døre', 'galleriet')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "giver_adgang_til_udstillingen(A, B)",
+      "facts": [
+        "giver_adgang_til_udstillingen('åbne døre', 'østlige sal')",
+        "giver_adgang_til_udstillingen('lukket atrium', 'østlige sal')",
+        "giver_adgang_til_udstillingen('åbne døre', 'vestlige sal')",
+        "giver_adgang_til_udstillingen('lukket atrium', 'vestlige sal')",
+        "giver_adgang_til_udstillingen('åbne døre', 'atrium')",
+        "giver_adgang_til_udstillingen('åbne døre', 'gården')",
+        "giver_adgang_til_udstillingen('lukket atrium', 'gården')",
+        "giver_adgang_til_udstillingen('åbne døre', 'galleriet')",
+        "giver_adgang_til_udstillingen('åbne døre', 'indgangen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'ruter', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'ruter', 'åbne døre', 'indgangen', 'gården', 'galleriet')",
+        "struct('le:answer', 'ruter', 'åbne døre', 'gården', 'østlige sal', 'vestlige sal')",
+        "struct('le:answer', 'ruter', 'åbne døre', 'galleriet', 'vestlige sal', 'atrium')",
+        "struct('le:answer', 'ruter', 'lukket atrium', 'indgangen', 'gården', 'galleriet')",
+        "struct('le:answer', 'ruter', 'lukket atrium', 'gården', 'østlige sal', 'vestlige sal')",
+        "struct('le:answer', 'ruter', 'lukket atrium', 'galleriet', 'vestlige sal', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('fører_til_eller_til', 'åbne døre', E, F, G)",
+      "answers": [
+        "struct('fører_til_eller_til', 'åbne døre', 'indgangen', 'gården', 'galleriet')",
+        "struct('fører_til_eller_til', 'åbne døre', 'gården', 'østlige sal', 'vestlige sal')",
+        "struct('fører_til_eller_til', 'åbne døre', 'galleriet', 'vestlige sal', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('fører_til_eller_til', 'lukket atrium', E, F, G)",
+      "answers": [
+        "struct('fører_til_eller_til', 'lukket atrium', 'indgangen', 'gården', 'galleriet')",
+        "struct('fører_til_eller_til', 'lukket atrium', 'gården', 'østlige sal', 'vestlige sal')",
+        "struct('fører_til_eller_til', 'lukket atrium', 'galleriet', 'vestlige sal', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'adgang', H)",
+      "answers": [
+        "struct('le:answer', 'adgang', 'åbne døre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('når_udstillingen_ad_alle_ruter', 'åbne døre', 'alex')",
+      "answers": [
+        "struct('når_udstillingen_ad_alle_ruter', 'åbne døre', 'alex')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "giver_adgang_til_udstillingen('åbne døre', 'indgangen')",
+      "answers": [
+        "giver_adgang_til_udstillingen('åbne døre', 'indgangen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('når_udstillingen_ad_alle_ruter', 'lukket atrium', 'alex')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "giver_adgang_til_udstillingen('lukket atrium', 'indgangen')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('fører_til_eller_til', I, J, K, L)",
+      "answers": [
+        "struct('fører_til_eller_til', 'åbne døre', 'indgangen', 'gården', 'galleriet')",
+        "struct('fører_til_eller_til', 'lukket atrium', 'indgangen', 'gården', 'galleriet')",
+        "struct('fører_til_eller_til', 'åbne døre', 'gården', 'østlige sal', 'vestlige sal')",
+        "struct('fører_til_eller_til', 'lukket atrium', 'gården', 'østlige sal', 'vestlige sal')",
+        "struct('fører_til_eller_til', 'åbne døre', 'galleriet', 'vestlige sal', 'atrium')",
+        "struct('fører_til_eller_til', 'lukket atrium', 'galleriet', 'vestlige sal', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "giver_adgang_til_udstillingen('åbne døre', 'gården')",
+      "answers": [
+        "giver_adgang_til_udstillingen('åbne døre', 'gården')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "giver_adgang_til_udstillingen('åbne døre', 'galleriet')",
+      "answers": [
+        "giver_adgang_til_udstillingen('åbne døre', 'galleriet')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "giver_adgang_til_udstillingen('lukket atrium', 'gården')",
+      "answers": [
+        "giver_adgang_til_udstillingen('lukket atrium', 'gården')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "giver_adgang_til_udstillingen('lukket atrium', 'galleriet')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "giver_adgang_til_udstillingen('åbne døre', 'østlige sal')",
+      "answers": [
+        "giver_adgang_til_udstillingen('åbne døre', 'østlige sal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "giver_adgang_til_udstillingen('åbne døre', 'vestlige sal')",
+      "answers": [
+        "giver_adgang_til_udstillingen('åbne døre', 'vestlige sal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "giver_adgang_til_udstillingen('lukket atrium', 'østlige sal')",
+      "answers": [
+        "giver_adgang_til_udstillingen('lukket atrium', 'østlige sal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "giver_adgang_til_udstillingen('lukket atrium', 'vestlige sal')",
+      "answers": [
+        "giver_adgang_til_udstillingen('lukket atrium', 'vestlige sal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "giver_adgang_til_udstillingen('åbne døre', 'atrium')",
+      "answers": [
+        "giver_adgang_til_udstillingen('åbne døre', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "giver_adgang_til_udstillingen('lukket atrium', 'atrium')",
+      "answers": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Ruter gennem museet
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-en-le)
 
@@ -36,5 +36,5 @@ Resultatet **checked** bekræfter adgangen med åbne døre i alle tre sale. Med 
 
 ```sh
 node bin/eyemind.js examples/museum-routes-da.le
-node bin/eyemind.js --check-proof examples/proof/museum-routes-da-le.js examples/museum-routes-da.le
+node bin/eyemind.js --check-proof examples/proof/museum-routes-da-le.jsonld examples/museum-routes-da.le
 ```

@@ -1,0 +1,13 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 1,
+  "steps": 0,
+  "answers": [
+    "result_rdf(iri('http://example.org/bank#account'), iri('http://example.org/bank#balance'), 65, 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

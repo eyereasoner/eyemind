@@ -1,0 +1,13 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 1,
+  "steps": 2,
+  "answers": [
+    "derived_need('sugar_insight', 'low_sugar')"
+  ],
+  "halted": false,
+  "failures": []
+}

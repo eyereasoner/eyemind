@@ -1,0 +1,161 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/library#loan1'), iri('https://example.org/library#overdueOn'), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/library#ann'), iri('https://example.org/library#name'), literal('Ann', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/library#ann'), iri('https://example.org/library#remindOn'), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), 'default_graph')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('https://example.org/library#loan1'), iri('https://example.org/library#overdueOn'), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), 'default_graph')",
+        "result_rdf(iri('https://example.org/library#ann'), iri('https://example.org/library#name'), literal('Ann', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "result_rdf(iri('https://example.org/library#ann'), iri('https://example.org/library#remindOn'), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "overdue(E, literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "answers": [
+        "overdue(iri('https://example.org/library#loan1'), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date')), '>')",
+      "answers": [
+        "srl_order(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date')), '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date')), '>')",
+      "answers": [
+        "srl_order_(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date')), '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date')), _5, G, H)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), I, J)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_boolean(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), K)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('https://example.org/library#loan1'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-15', datatype('http://www.w3.org/2001/XMLSchema#date')), '>')",
+      "answers": [
+        "srl_order(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-15', datatype('http://www.w3.org/2001/XMLSchema#date')), '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-15', datatype('http://www.w3.org/2001/XMLSchema#date')), '>')",
+      "answers": [
+        "srl_order_(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-15', datatype('http://www.w3.org/2001/XMLSchema#date')), '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-15', datatype('http://www.w3.org/2001/XMLSchema#date')), _11, M, N)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('https://example.org/library#loan2'))",
+      "answers": [
+        "ls_pattern1(iri('https://example.org/library#loan2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-12-05', datatype('http://www.w3.org/2001/XMLSchema#date')), '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-12-05', datatype('http://www.w3.org/2001/XMLSchema#date')), '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-12-05', datatype('http://www.w3.org/2001/XMLSchema#date')), _14, P, Q)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/library#loan1'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/library#loan1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/library#loan1'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/library#loan1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/library#loan1'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/library#loan1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/library#loan1')",
+      "answers": [
+        "ls_iri_text('https://example.org/library#loan1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "answers": [
+        "ls_object(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://www.w3.org/2001/XMLSchema#date')",
+      "answers": [
+        "ls_iri_text('http://www.w3.org/2001/XMLSchema#date')"
+      ]
+    }
+  ]
+}

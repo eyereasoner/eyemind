@@ -2,7 +2,7 @@
 
 *Blockers explain why chargers do not fit a depot, and the cheapest compatible one is recommended.*
 
-[explainable-ev-depot-configuration-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/explainable-ev-depot-configuration-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/explainable-ev-depot-configuration-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/explainable-ev-depot-configuration-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/explainable-ev-depot-configuration-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=explainable-ev-depot-configuration-pl)
+[explainable-ev-depot-configuration-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/explainable-ev-depot-configuration-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/explainable-ev-depot-configuration-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/explainable-ev-depot-configuration-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/explainable-ev-depot-configuration-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=explainable-ev-depot-configuration-pl)
 
 ## The question
 
@@ -79,5 +79,5 @@ fleet22, and the minimum rests on the complete listing of priced options.
 ```sh
 node bin/eyemind.js examples/explainable-ev-depot-configuration-pl.pl
 node bin/eyemind.js --proof examples/explainable-ev-depot-configuration-pl.pl
-node bin/eyemind.js --check-proof examples/proof/explainable-ev-depot-configuration-pl.js examples/explainable-ev-depot-configuration-pl.pl
+node bin/eyemind.js --check-proof examples/proof/explainable-ev-depot-configuration-pl.jsonld examples/explainable-ev-depot-configuration-pl.pl
 ```

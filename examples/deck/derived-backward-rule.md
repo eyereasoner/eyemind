@@ -2,7 +2,7 @@
 
 *An inverse relation becomes a rule that answers questions.*
 
-[derived-backward-rule.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/derived-backward-rule.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/derived-backward-rule.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/derived-backward-rule.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/derived-backward-rule.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=derived-backward-rule)
+[derived-backward-rule.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/derived-backward-rule.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/derived-backward-rule.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/derived-backward-rule.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/derived-backward-rule.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=derived-backward-rule)
 
 ---
 
@@ -195,7 +195,7 @@ generating premise, the inverse-pair fact.
 eyemind examples/derived-backward-rule.jsonld
 eyemind --proof examples/derived-backward-rule.jsonld
 eyemind -c examples/derived-backward-rule.jsonld
-eyemind --check-proof examples/proof/derived-backward-rule.js examples/derived-backward-rule.jsonld
+eyemind --check-proof examples/proof/derived-backward-rule.jsonld examples/derived-backward-rule.jsonld
 ```
 
 Remove the inverse-pair fact: rule 5 is never switched on, nobody is known to

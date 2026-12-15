@@ -1,6 +1,6 @@
 # SKOS thesaurus rules
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/thesaurus.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/thesaurus.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/thesaurus.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/thesaurus.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/thesaurus.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=thesaurus)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/thesaurus.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/thesaurus.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/thesaurus.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/thesaurus.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/thesaurus.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=thesaurus)
 
 ## The question
 
@@ -54,5 +54,5 @@ ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/thesaurus.jsonld examples/data/thesaurus.jsonld
 node bin/eyemind.js --proof examples/thesaurus.jsonld examples/data/thesaurus.jsonld
-node bin/eyemind.js --check-proof examples/proof/thesaurus.js examples/thesaurus.jsonld examples/data/thesaurus.jsonld
+node bin/eyemind.js --check-proof examples/proof/thesaurus.jsonld examples/thesaurus.jsonld examples/data/thesaurus.jsonld
 ```

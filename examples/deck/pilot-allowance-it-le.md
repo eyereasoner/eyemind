@@ -1,6 +1,6 @@
 # Integrazione sperimentale del reddito
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-nl-le)
 
@@ -33,5 +33,5 @@ Il verdetto **checked** conferma 12345,68 centesimi per la domanda di prova e un
 
 ```sh
 node bin/eyemind.js examples/pilot-allowance-it.le
-node bin/eyemind.js --check-proof examples/proof/pilot-allowance-it-le.js examples/pilot-allowance-it.le
+node bin/eyemind.js --check-proof examples/proof/pilot-allowance-it-le.jsonld examples/pilot-allowance-it.le
 ```

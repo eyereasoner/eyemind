@@ -2,7 +2,7 @@
 
 *Steps that consume tokens from a state list make bread and stop a coin from being spent twice.*
 
-[linear-logic-resources-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/linear-logic-resources-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/linear-logic-resources-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/linear-logic-resources-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/linear-logic-resources-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=linear-logic-resources-pl)
+[linear-logic-resources-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/linear-logic-resources-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/linear-logic-resources-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/linear-logic-resources-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/linear-logic-resources-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=linear-logic-resources-pl)
 
 ## The question
 
@@ -61,5 +61,5 @@ having no answer.
 ```sh
 node bin/eyemind.js examples/linear-logic-resources-pl.pl
 node bin/eyemind.js --proof examples/linear-logic-resources-pl.pl
-node bin/eyemind.js --check-proof examples/proof/linear-logic-resources-pl.js examples/linear-logic-resources-pl.pl
+node bin/eyemind.js --check-proof examples/proof/linear-logic-resources-pl.jsonld examples/linear-logic-resources-pl.pl
 ```

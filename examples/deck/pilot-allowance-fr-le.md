@@ -1,6 +1,6 @@
 # Complément de revenu expérimental
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-nl-le)
 
@@ -33,5 +33,5 @@ Le verdict **checked** confirme 12345,68 centimes pour le dossier de test et un 
 
 ```sh
 node bin/eyemind.js examples/pilot-allowance-fr.le
-node bin/eyemind.js --check-proof examples/proof/pilot-allowance-fr-le.js examples/pilot-allowance-fr.le
+node bin/eyemind.js --check-proof examples/proof/pilot-allowance-fr-le.jsonld examples/pilot-allowance-fr.le
 ```

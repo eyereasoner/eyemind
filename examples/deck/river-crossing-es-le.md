@@ -1,6 +1,6 @@
 # El lobo, la cabra y la col
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le)
 
@@ -31,5 +31,5 @@ El veredicto **checked** confirma dos planes de siete cruces. En ambos la cabra 
 
 ```sh
 node bin/eyemind.js examples/river-crossing-es.le
-node bin/eyemind.js --check-proof examples/proof/river-crossing-es-le.js examples/river-crossing-es.le
+node bin/eyemind.js --check-proof examples/proof/river-crossing-es-le.jsonld examples/river-crossing-es.le
 ```

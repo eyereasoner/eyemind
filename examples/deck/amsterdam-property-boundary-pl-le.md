@@ -1,6 +1,6 @@
 # Granica działki w Amsterdamie w Logicznym Polskim
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le)
 
@@ -41,7 +41,7 @@ Werdykt **checked** potwierdza, że fikcyjna reguła pasuje do gminy, daty i kod
 
 ```sh
 node bin/eyemind.js examples/amsterdam-property-boundary-pl.le
-node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-pl-le.js examples/amsterdam-property-boundary-pl.le
+node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-pl-le.jsonld examples/amsterdam-property-boundary-pl.le
 ```
 
 Zmień kod pocztowy `drzewo-zewnętrzne` z 1019 na 1018. Lokalna odległość jednego metra obowiązuje wtedy w obu sprawach.

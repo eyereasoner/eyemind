@@ -1,6 +1,6 @@
 # Recorridos por el museo
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-en-le)
 
@@ -36,5 +36,5 @@ El veredicto **checked** confirma el acceso si las tres salas tienen puertas abi
 
 ```sh
 node bin/eyemind.js examples/museum-routes-es.le
-node bin/eyemind.js --check-proof examples/proof/museum-routes-es-le.js examples/museum-routes-es.le
+node bin/eyemind.js --check-proof examples/proof/museum-routes-es-le.jsonld examples/museum-routes-es.le
 ```

@@ -2,7 +2,7 @@
 
 *Het oorspronkelijke rapport en de correctie houden elk hun eigen score.*
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/named-graphs-nl.le) · [TriG-gegevens](https://github.com/eyereasoner/eyemind/blob/main/examples/data/named-graphs-nl.trig) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/named-graphs-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/named-graphs-nl-le.js) · [Controle](https://github.com/eyereasoner/eyemind/blob/main/examples/check/named-graphs-nl-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=named-graphs-nl-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/named-graphs-nl.le) · [TriG-gegevens](https://github.com/eyereasoner/eyemind/blob/main/examples/data/named-graphs-nl.trig) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/named-graphs-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/named-graphs-nl-le.jsonld) · [Controle](https://github.com/eyereasoner/eyemind/blob/main/examples/check/named-graphs-nl-le.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=named-graphs-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-en-le)
 
@@ -44,5 +44,5 @@ bevatten zowel de score als de graafnaam.
 
 ```sh
 node bin/eyemind.js examples/named-graphs-nl.le examples/data/named-graphs-nl.trig
-node bin/eyemind.js --check-proof examples/proof/named-graphs-nl-le.js examples/named-graphs-nl.le examples/data/named-graphs-nl.trig
+node bin/eyemind.js --check-proof examples/proof/named-graphs-nl-le.jsonld examples/named-graphs-nl.le examples/data/named-graphs-nl.trig
 ```

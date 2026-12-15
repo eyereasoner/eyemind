@@ -1,0 +1,347 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'relatórios', 'registo de publicações', 'relatório-piloto', 'arrefecimento', 'piloto-telhado', date(2026, 2, 10))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'relatórios', 'registo de publicações', 'relatório-piloto', 'arrefecimento', 'piloto-telhado', date(2026, 3, 10))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'relatórios', 'registo de publicações', 'relatório-de-replicação', 'efeito-incerto', 'replicação-telhado', date(2026, 3, 10))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'relatórios', 'registo de publicações', 'relatório-piloto', 'arrefecimento', 'piloto-telhado', date(2026, 4, 10))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'relatórios', 'registo de publicações', 'relatório-corrigido', 'arrefecimento', 'replicação-telhado', date(2026, 4, 10))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'avaliações', 'registo de publicações', date(2026, 1, 31), 'sem-resultados')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'avaliações', 'registo de publicações', date(2026, 2, 10), 'apoio-preliminar')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'avaliações', 'registo de publicações', date(2026, 3, 10), 'resultados-mistos')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'avaliações', 'registo de publicações', date(2026, 4, 10), 'apoio-replicado')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'avaliações', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'avaliações', 'registo de publicações', date(2026, 1, 31), 'sem-resultados')",
+        "struct('le:answer', 'avaliações', 'registo de publicações', date(2026, 2, 10), 'apoio-preliminar')",
+        "struct('le:answer', 'avaliações', 'registo de publicações', date(2026, 3, 10), 'resultados-mistos')",
+        "struct('le:answer', 'avaliações', 'registo de publicações', date(2026, 4, 10), 'apoio-replicado')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_a_data_de_a_hipótese_tem_a_avaliação', 'registo de publicações', D, E)",
+      "answers": [
+        "struct('a_a_data_de_a_hipótese_tem_a_avaliação', 'registo de publicações', date(2026, 1, 31), 'sem-resultados')",
+        "struct('a_a_data_de_a_hipótese_tem_a_avaliação', 'registo de publicações', date(2026, 2, 10), 'apoio-preliminar')",
+        "struct('a_a_data_de_a_hipótese_tem_a_avaliação', 'registo de publicações', date(2026, 3, 10), 'resultados-mistos')",
+        "struct('a_a_data_de_a_hipótese_tem_a_avaliação', 'registo de publicações', date(2026, 4, 10), 'apoio-replicado')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'arrefecimento', F, 0)",
+      "answers": [
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'arrefecimento', date(2026, 1, 31), 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'arrefecimento', ['arrefecimento', 'efeito-incerto'])",
+      "answers": [
+        "struct('le:member', 'arrefecimento', ['arrefecimento', 'efeito-incerto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'arrefecimento', ['efeito-incerto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'arrefecimento', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fornece_para_a_a_data_de('registo de publicações', G, 'arrefecimento', H, date(2026, 1, 31))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', [], 0)",
+      "answers": [
+        "struct('le:count', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fornece_para_a_a_data_de('registo de publicações', G, 'arrefecimento', H, date(2026, 2, 10))",
+      "answers": [
+        "fornece_para_a_a_data_de('registo de publicações', 'relatório-piloto', 'arrefecimento', 'piloto-telhado', date(2026, 2, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_relatório_mais_recente_de_o_que_a_a_data_de', 'registo de publicações', 'piloto-telhado', date(2026, 2, 10), date(2026, 2, 10))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['piloto-telhado'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', [], I)",
+      "answers": [
+        "struct('le:count', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fornece_para_a_a_data_de('registo de publicações', G, 'arrefecimento', H, date(2026, 3, 10))",
+      "answers": [
+        "fornece_para_a_a_data_de('registo de publicações', 'relatório-piloto', 'arrefecimento', 'piloto-telhado', date(2026, 3, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_relatório_mais_recente_de_o_que_a_a_data_de', 'registo de publicações', 'piloto-telhado', date(2026, 2, 10), date(2026, 3, 10))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fornece_para_a_a_data_de('registo de publicações', G, 'arrefecimento', H, date(2026, 4, 10))",
+      "answers": [
+        "fornece_para_a_a_data_de('registo de publicações', 'relatório-piloto', 'arrefecimento', 'piloto-telhado', date(2026, 4, 10))",
+        "fornece_para_a_a_data_de('registo de publicações', 'relatório-corrigido', 'arrefecimento', 'replicação-telhado', date(2026, 4, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_relatório_mais_recente_de_o_que_a_a_data_de', 'registo de publicações', 'piloto-telhado', date(2026, 2, 10), date(2026, 4, 10))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_relatório_mais_recente_de_o_que_a_a_data_de', 'registo de publicações', 'replicação-telhado', date(2026, 4, 10), date(2026, 4, 10))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['piloto-telhado', 'replicação-telhado'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['replicação-telhado'], J)",
+      "answers": [
+        "struct('le:count', ['replicação-telhado'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 1, 31), 0)",
+      "answers": [
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 1, 31), 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'efeito-incerto', ['arrefecimento', 'efeito-incerto'])",
+      "answers": [
+        "struct('le:member', 'efeito-incerto', ['arrefecimento', 'efeito-incerto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'efeito-incerto', ['efeito-incerto'])",
+      "answers": [
+        "struct('le:member', 'efeito-incerto', ['efeito-incerto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'efeito-incerto', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fornece_para_a_a_data_de('registo de publicações', K, 'efeito-incerto', L, date(2026, 1, 31))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 1, 31), M)",
+      "answers": [
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 1, 31), 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'arrefecimento', N, 1)",
+      "answers": [
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'arrefecimento', date(2026, 2, 10), 1)",
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'arrefecimento', date(2026, 3, 10), 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', [], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['piloto-telhado'], 1)",
+      "answers": [
+        "struct('le:count', ['piloto-telhado'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['piloto-telhado', 'replicação-telhado'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 2, 10), 0)",
+      "answers": [
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 2, 10), 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fornece_para_a_a_data_de('registo de publicações', O, 'efeito-incerto', P, date(2026, 2, 10))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 3, 10), 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fornece_para_a_a_data_de('registo de publicações', Q, 'efeito-incerto', R, date(2026, 3, 10))",
+      "answers": [
+        "fornece_para_a_a_data_de('registo de publicações', 'relatório-de-replicação', 'efeito-incerto', 'replicação-telhado', date(2026, 3, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_relatório_mais_recente_de_o_que_a_a_data_de', 'registo de publicações', 'replicação-telhado', date(2026, 3, 10), date(2026, 3, 10))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['replicação-telhado'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'arrefecimento', S, T)",
+      "answers": [
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'arrefecimento', date(2026, 1, 31), 0)",
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'arrefecimento', date(2026, 2, 10), 1)",
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'arrefecimento', date(2026, 3, 10), 1)",
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'arrefecimento', date(2026, 4, 10), 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['piloto-telhado'], U)",
+      "answers": [
+        "struct('le:count', ['piloto-telhado'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['piloto-telhado', 'replicação-telhado'], U)",
+      "answers": [
+        "struct('le:count', ['piloto-telhado', 'replicação-telhado'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 2, 10), V)",
+      "answers": [
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 2, 10), 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 3, 10), V)",
+      "answers": [
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 3, 10), 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 4, 10), V)",
+      "answers": [
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 4, 10), 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fornece_para_a_a_data_de('registo de publicações', W, 'efeito-incerto', X, date(2026, 4, 10))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_relatório_mais_recente_de_o_que_a_a_data_de', 'registo de publicações', 'replicação-telhado', date(2026, 3, 10), date(2026, 4, 10))",
+      "answers": [
+        "struct('tem_relatório_mais_recente_de_o_que_a_a_data_de', 'registo de publicações', 'replicação-telhado', date(2026, 3, 10), date(2026, 4, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 4, 10), 0)",
+      "answers": [
+        "struct('o_total_de_estudos_com_resultado_a_a_data_de_é', 'registo de publicações', 'efeito-incerto', date(2026, 4, 10), 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'relatórios', Y, Z, A1, B1, C1)",
+      "answers": [
+        "struct('le:answer', 'relatórios', 'registo de publicações', 'relatório-piloto', 'arrefecimento', 'piloto-telhado', date(2026, 2, 10))",
+        "struct('le:answer', 'relatórios', 'registo de publicações', 'relatório-piloto', 'arrefecimento', 'piloto-telhado', date(2026, 3, 10))",
+        "struct('le:answer', 'relatórios', 'registo de publicações', 'relatório-de-replicação', 'efeito-incerto', 'replicação-telhado', date(2026, 3, 10))",
+        "struct('le:answer', 'relatórios', 'registo de publicações', 'relatório-piloto', 'arrefecimento', 'piloto-telhado', date(2026, 4, 10))",
+        "struct('le:answer', 'relatórios', 'registo de publicações', 'relatório-corrigido', 'arrefecimento', 'replicação-telhado', date(2026, 4, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fornece_para_a_a_data_de('registo de publicações', D1, E1, F1, G1)",
+      "answers": [
+        "fornece_para_a_a_data_de('registo de publicações', 'relatório-piloto', 'arrefecimento', 'piloto-telhado', date(2026, 2, 10))",
+        "fornece_para_a_a_data_de('registo de publicações', 'relatório-piloto', 'arrefecimento', 'piloto-telhado', date(2026, 3, 10))",
+        "fornece_para_a_a_data_de('registo de publicações', 'relatório-de-replicação', 'efeito-incerto', 'replicação-telhado', date(2026, 3, 10))",
+        "fornece_para_a_a_data_de('registo de publicações', 'relatório-piloto', 'arrefecimento', 'piloto-telhado', date(2026, 4, 10))",
+        "fornece_para_a_a_data_de('registo de publicações', 'relatório-corrigido', 'arrefecimento', 'replicação-telhado', date(2026, 4, 10))"
+      ]
+    }
+  ]
+}

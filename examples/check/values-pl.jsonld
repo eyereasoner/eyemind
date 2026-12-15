@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 0,
+  "answers": [
+    "struct('$pl:answer', 1, ['text_record'])",
+    "struct('$pl:answer', 2, ['atom_record', '42'])",
+    "struct('$pl:answer', 2, ['text_record', struct('$string', '42')])",
+    "struct('$pl:answer', 2, ['number_record', 42])",
+    "struct('$pl:answer', 3, ['https://example.org/city/Brussels', struct('$string', 'Bruxelles')])"
+  ],
+  "halted": false,
+  "failures": []
+}

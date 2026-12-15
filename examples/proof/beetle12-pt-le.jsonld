@@ -1,0 +1,459 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'belo')"
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('bonito11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'bonito11'"
+        }
+      ],
+      "uses": [
+        "implica_belo('bonito11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('bonito12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'bonito12'"
+        }
+      ],
+      "uses": [
+        "implica_belo('bonito12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('bonito21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'bonito21'"
+        }
+      ],
+      "uses": [
+        "implica_belo('bonito21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('bonito22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'bonito22'"
+        }
+      ],
+      "uses": [
+        "implica_belo('bonito22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('agradável11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'agradável11'"
+        }
+      ],
+      "uses": [
+        "implica_belo('agradável11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('agradável12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'agradável12'"
+        }
+      ],
+      "uses": [
+        "implica_belo('agradável12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('agradável21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'agradável21'"
+        }
+      ],
+      "uses": [
+        "implica_belo('agradável21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('agradável22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'agradável22'"
+        }
+      ],
+      "uses": [
+        "implica_belo('agradável22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('azul')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'azul'"
+        }
+      ],
+      "uses": [
+        "implica_belo('azul')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('bonito1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'bonito1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'bonito11'"
+        },
+        {
+          "variable": "W",
+          "value": "'bonito12'"
+        }
+      ],
+      "uses": [
+        "implica_ou('bonito1', 'bonito11', 'bonito12')",
+        "garante_a_beleza('bonito11')",
+        "garante_a_beleza('bonito12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('bonito2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'bonito2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'bonito21'"
+        },
+        {
+          "variable": "W",
+          "value": "'bonito22'"
+        }
+      ],
+      "uses": [
+        "implica_ou('bonito2', 'bonito21', 'bonito22')",
+        "garante_a_beleza('bonito21')",
+        "garante_a_beleza('bonito22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('agradável1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'agradável1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'agradável11'"
+        },
+        {
+          "variable": "W",
+          "value": "'agradável12'"
+        }
+      ],
+      "uses": [
+        "implica_ou('agradável1', 'agradável11', 'agradável12')",
+        "garante_a_beleza('agradável11')",
+        "garante_a_beleza('agradável12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('agradável2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'agradável2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'agradável21'"
+        },
+        {
+          "variable": "W",
+          "value": "'agradável22'"
+        }
+      ],
+      "uses": [
+        "implica_ou('agradável2', 'agradável21', 'agradável22')",
+        "garante_a_beleza('agradável21')",
+        "garante_a_beleza('agradável22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('bonito')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'bonito'"
+        },
+        {
+          "variable": "Z",
+          "value": "'bonito1'"
+        },
+        {
+          "variable": "W",
+          "value": "'bonito2'"
+        }
+      ],
+      "uses": [
+        "implica_ou('bonito', 'bonito1', 'bonito2')",
+        "garante_a_beleza('bonito1')",
+        "garante_a_beleza('bonito2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('agradável')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'agradável'"
+        },
+        {
+          "variable": "Z",
+          "value": "'agradável1'"
+        },
+        {
+          "variable": "W",
+          "value": "'agradável2'"
+        }
+      ],
+      "uses": [
+        "implica_ou('agradável', 'agradável1', 'agradável2')",
+        "garante_a_beleza('agradável1')",
+        "garante_a_beleza('agradável2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garante_a_beleza('verde')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'verde'"
+        },
+        {
+          "variable": "Z",
+          "value": "'agradável'"
+        },
+        {
+          "variable": "W",
+          "value": "'bonito'"
+        }
+      ],
+      "uses": [
+        "implica_ou('verde', 'agradável', 'bonito')",
+        "garante_a_beleza('agradável')",
+        "garante_a_beleza('bonito')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "garante_a_beleza(A)",
+      "facts": [
+        "garante_a_beleza('bonito11')",
+        "garante_a_beleza('bonito12')",
+        "garante_a_beleza('bonito21')",
+        "garante_a_beleza('bonito22')",
+        "garante_a_beleza('agradável11')",
+        "garante_a_beleza('agradável12')",
+        "garante_a_beleza('agradável21')",
+        "garante_a_beleza('agradável22')",
+        "garante_a_beleza('azul')",
+        "garante_a_beleza('bonito1')",
+        "garante_a_beleza('bonito2')",
+        "garante_a_beleza('agradável1')",
+        "garante_a_beleza('agradável2')",
+        "garante_a_beleza('bonito')",
+        "garante_a_beleza('agradável')",
+        "garante_a_beleza('verde')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'belo')",
+      "answers": [
+        "struct('le:answer', 'belo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_belo', 'o Carocha')",
+      "answers": [
+        "struct('é_belo', 'o Carocha')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_a_propriedade_ou('o Carocha', A, B)",
+      "answers": [
+        "tem_a_propriedade_ou('o Carocha', 'verde', 'azul')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('verde')",
+      "answers": [
+        "garante_a_beleza('verde')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('azul')",
+      "answers": [
+        "garante_a_beleza('azul')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('agradável')",
+      "answers": [
+        "garante_a_beleza('agradável')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('bonito')",
+      "answers": [
+        "garante_a_beleza('bonito')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('bonito1')",
+      "answers": [
+        "garante_a_beleza('bonito1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('bonito2')",
+      "answers": [
+        "garante_a_beleza('bonito2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('bonito11')",
+      "answers": [
+        "garante_a_beleza('bonito11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('bonito12')",
+      "answers": [
+        "garante_a_beleza('bonito12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('bonito21')",
+      "answers": [
+        "garante_a_beleza('bonito21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('bonito22')",
+      "answers": [
+        "garante_a_beleza('bonito22')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('agradável1')",
+      "answers": [
+        "garante_a_beleza('agradável1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('agradável2')",
+      "answers": [
+        "garante_a_beleza('agradável2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('agradável11')",
+      "answers": [
+        "garante_a_beleza('agradável11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('agradável12')",
+      "answers": [
+        "garante_a_beleza('agradável12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('agradável21')",
+      "answers": [
+        "garante_a_beleza('agradável21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garante_a_beleza('agradável22')",
+      "answers": [
+        "garante_a_beleza('agradável22')"
+      ]
+    }
+  ]
+}

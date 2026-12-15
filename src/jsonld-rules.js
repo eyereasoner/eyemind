@@ -650,7 +650,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     if (g !== DEFAULT) continue;
     if (property === `${RDF}type` && isIri(object) && object.args[0] === `${JRL}Program`) programs.push(subject);
     if (property === `${JRL}where` || property === `${JRL}subject`) {
-      error('write patterns as JSON-LD graphs in if and then, and ordered goals in and; see JRL-SPEC Section 3');
+      error('write patterns as JSON-LD graphs in if and then, and ordered goals in and; see LS-SPEC Section 17');
     }
   }
   if (programs.length !== 1) error('expected one JSON-LD Rules Program');

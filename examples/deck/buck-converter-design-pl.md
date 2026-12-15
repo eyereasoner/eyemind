@@ -2,7 +2,7 @@
 
 *Float arithmetic computes the ripple of an ideal buck converter and compares it with its limits.*
 
-[buck-converter-design-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/buck-converter-design-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/buck-converter-design-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/buck-converter-design-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/buck-converter-design-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=buck-converter-design-pl)
+[buck-converter-design-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/buck-converter-design-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/buck-converter-design-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/buck-converter-design-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/buck-converter-design-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=buck-converter-design-pl)
 
 ## The question
 
@@ -73,5 +73,5 @@ facts.
 ```sh
 node bin/eyemind.js examples/buck-converter-design-pl.pl
 node bin/eyemind.js --proof examples/buck-converter-design-pl.pl
-node bin/eyemind.js --check-proof examples/proof/buck-converter-design-pl.js examples/buck-converter-design-pl.pl
+node bin/eyemind.js --check-proof examples/proof/buck-converter-design-pl.jsonld examples/buck-converter-design-pl.pl
 ```

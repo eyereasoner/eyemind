@@ -1,0 +1,303 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "posterior('paper_jam', 18000, 37200, 0.4838709677419355)"
+    },
+    {
+      "@type": "Claim",
+      "term": "posterior('network_loss', 14250, 37200, 0.38306451612903225)"
+    },
+    {
+      "@type": "Claim",
+      "term": "posterior('power_loss', 4950, 37200, 0.13306451612903225)"
+    },
+    {
+      "@type": "Step",
+      "fact": "posterior('paper_jam', 18000, 37200, 0.4838709677419355)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Fault",
+          "value": "'paper_jam'"
+        },
+        {
+          "variable": "Numerator",
+          "value": "18000"
+        },
+        {
+          "variable": "Denominator",
+          "value": "37200"
+        },
+        {
+          "variable": "Probability",
+          "value": "0.4838709677419355"
+        }
+      ],
+      "uses": [
+        "weight('paper_jam', 18000)",
+        "total(37200)",
+        "gt(37200, 0)",
+        "is(0.4838709677419355, div(18000, 37200))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "weight('paper_jam', 18000)",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Fault",
+          "value": "'paper_jam'"
+        },
+        {
+          "variable": "Prior",
+          "value": "20"
+        },
+        {
+          "variable": "Jam",
+          "value": "90"
+        },
+        {
+          "variable": "Offline",
+          "value": "10"
+        },
+        {
+          "variable": "Weight",
+          "value": "18000"
+        }
+      ],
+      "uses": [
+        "fault('paper_jam', 20, 90, 10)",
+        "is(18000, mul(mul(20, 90), 10))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "total(37200)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "W",
+          "value": "A"
+        },
+        {
+          "variable": "Fault",
+          "value": "B"
+        },
+        {
+          "variable": "Weights",
+          "value": "[4950, 14250, 18000]"
+        },
+        {
+          "variable": "Total",
+          "value": "37200"
+        }
+      ],
+      "uses": [
+        "findall_sorted(A, weight(B, A), [4950, 14250, 18000])",
+        "sum_weights([4950, 14250, 18000], 37200)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "posterior('network_loss', 14250, 37200, 0.38306451612903225)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Fault",
+          "value": "'network_loss'"
+        },
+        {
+          "variable": "Numerator",
+          "value": "14250"
+        },
+        {
+          "variable": "Denominator",
+          "value": "37200"
+        },
+        {
+          "variable": "Probability",
+          "value": "0.38306451612903225"
+        }
+      ],
+      "uses": [
+        "weight('network_loss', 14250)",
+        "total(37200)",
+        "gt(37200, 0)",
+        "is(0.38306451612903225, div(14250, 37200))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "weight('network_loss', 14250)",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Fault",
+          "value": "'network_loss'"
+        },
+        {
+          "variable": "Prior",
+          "value": "30"
+        },
+        {
+          "variable": "Jam",
+          "value": "5"
+        },
+        {
+          "variable": "Offline",
+          "value": "95"
+        },
+        {
+          "variable": "Weight",
+          "value": "14250"
+        }
+      ],
+      "uses": [
+        "fault('network_loss', 30, 5, 95)",
+        "is(14250, mul(mul(30, 5), 95))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "posterior('power_loss', 4950, 37200, 0.13306451612903225)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Fault",
+          "value": "'power_loss'"
+        },
+        {
+          "variable": "Numerator",
+          "value": "4950"
+        },
+        {
+          "variable": "Denominator",
+          "value": "37200"
+        },
+        {
+          "variable": "Probability",
+          "value": "0.13306451612903225"
+        }
+      ],
+      "uses": [
+        "weight('power_loss', 4950)",
+        "total(37200)",
+        "gt(37200, 0)",
+        "is(0.13306451612903225, div(4950, 37200))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "weight('power_loss', 4950)",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Fault",
+          "value": "'power_loss'"
+        },
+        {
+          "variable": "Prior",
+          "value": "50"
+        },
+        {
+          "variable": "Jam",
+          "value": "1"
+        },
+        {
+          "variable": "Offline",
+          "value": "99"
+        },
+        {
+          "variable": "Weight",
+          "value": "4950"
+        }
+      ],
+      "uses": [
+        "fault('power_loss', 50, 1, 99)",
+        "is(4950, mul(mul(50, 1), 99))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "posterior(C, D, E, F)",
+      "facts": [
+        "posterior('paper_jam', 18000, 37200, 0.4838709677419355)",
+        "posterior('network_loss', 14250, 37200, 0.38306451612903225)",
+        "posterior('power_loss', 4950, 37200, 0.13306451612903225)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "weight(C, D)",
+      "facts": [
+        "weight('paper_jam', 18000)",
+        "weight('network_loss', 14250)",
+        "weight('power_loss', 4950)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "total(C)",
+      "facts": [
+        "total(37200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "posterior(A, B, C, D)",
+      "answers": [
+        "posterior('paper_jam', 18000, 37200, 0.4838709677419355)",
+        "posterior('network_loss', 14250, 37200, 0.38306451612903225)",
+        "posterior('power_loss', 4950, 37200, 0.13306451612903225)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "weight(E, F)",
+      "answers": [
+        "weight('paper_jam', 18000)",
+        "weight('network_loss', 14250)",
+        "weight('power_loss', 4950)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "total(G)",
+      "answers": [
+        "total(37200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum_weights([4950, 14250, 18000], H)",
+      "answers": [
+        "sum_weights([4950, 14250, 18000], 37200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum_weights([14250, 18000], I)",
+      "answers": [
+        "sum_weights([14250, 18000], 32250)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum_weights([18000], J)",
+      "answers": [
+        "sum_weights([18000], 18000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum_weights([], K)",
+      "answers": [
+        "sum_weights([], 0)"
+      ]
+    }
+  ]
+}

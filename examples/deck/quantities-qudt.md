@@ -1,6 +1,6 @@
 # QUDT quantities
 
-[source](https://github.com/eyereasoner/eyemind/blob/main/examples/quantities-qudt.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quantities-qudt.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quantities-qudt.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quantities-qudt.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=quantities-qudt)
+[source](https://github.com/eyereasoner/eyemind/blob/main/examples/quantities-qudt.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quantities-qudt.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quantities-qudt.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quantities-qudt.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=quantities-qudt)
 
 ---
 
@@ -42,7 +42,7 @@ conflict reports are conclusions too; exit code 0 means evaluation completed.
 node bin/eyemind.js --qudt examples/quantities-qudt.ttl
 node bin/eyemind.js --qudt --program --to jrl examples/quantities-qudt.ttl > /tmp/quantities-qudt.jsonld
 node bin/eyemind.js --to turtle /tmp/quantities-qudt.jsonld
-node bin/eyemind.js --qudt --check-proof examples/proof/quantities-qudt.js examples/quantities-qudt.ttl
+node bin/eyemind.js --qudt --check-proof examples/proof/quantities-qudt.jsonld examples/quantities-qudt.ttl
 ```
 
 Change the speed literal to `"72 km/h"^^cdt:speed`: its normalized value becomes 20 m/s. The offline unit catalog is finite; input metadata can extend it.

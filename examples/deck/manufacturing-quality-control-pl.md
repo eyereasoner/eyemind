@@ -2,7 +2,7 @@
 
 *Process capability indexes show that one production line needs adjustment and the other is capable.*
 
-[manufacturing-quality-control-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/manufacturing-quality-control-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/manufacturing-quality-control-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/manufacturing-quality-control-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/manufacturing-quality-control-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=manufacturing-quality-control-pl)
+[manufacturing-quality-control-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/manufacturing-quality-control-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/manufacturing-quality-control-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/manufacturing-quality-control-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/manufacturing-quality-control-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=manufacturing-quality-control-pl)
 
 ## The question
 
@@ -68,5 +68,5 @@ statuses rests on the complete listing of `status/2`.
 ```sh
 node bin/eyemind.js examples/manufacturing-quality-control-pl.pl
 node bin/eyemind.js --proof examples/manufacturing-quality-control-pl.pl
-node bin/eyemind.js --check-proof examples/proof/manufacturing-quality-control-pl.js examples/manufacturing-quality-control-pl.pl
+node bin/eyemind.js --check-proof examples/proof/manufacturing-quality-control-pl.jsonld examples/manufacturing-quality-control-pl.pl
 ```

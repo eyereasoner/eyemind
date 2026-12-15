@@ -1,0 +1,274 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'proprietà', 'verde')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'simpatico')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'proprietà', 'simpatico')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ha_la_proprietà', 'il Maggiolino', 'verde')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'il Maggiolino'"
+        },
+        {
+          "variable": "Y",
+          "value": "'verde'"
+        },
+        {
+          "variable": "Z",
+          "value": "'blu'"
+        }
+      ],
+      "uses": [
+        "struct('ha_la_proprietà_o', 'il Maggiolino', 'verde', 'blu')",
+        "struct('esclude_la_proprietà', 'il Maggiolino', 'blu')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ha_la_proprietà_o', 'il Maggiolino', 'verde', 'blu')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'il Maggiolino'"
+        }
+      ],
+      "uses": [
+        "struct('è_un’_automobile', 'il Maggiolino')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('esclude_la_proprietà', 'il Maggiolino', 'blu')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'blu'"
+        },
+        {
+          "variable": "Z",
+          "value": "'bello'"
+        },
+        {
+          "variable": "X",
+          "value": "'il Maggiolino'"
+        }
+      ],
+      "uses": [
+        "implica('blu', 'bello')",
+        "struct('esclude_la_proprietà', 'il Maggiolino', 'bello')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('esclude_la_proprietà', 'il Maggiolino', 'bello')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'il Maggiolino'"
+        }
+      ],
+      "uses": [
+        "struct('è_un’_automobile', 'il Maggiolino')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ha_la_proprietà', 'il Maggiolino', 'simpatico')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'il Maggiolino'"
+        },
+        {
+          "variable": "Y",
+          "value": "'simpatico'"
+        },
+        {
+          "variable": "Z",
+          "value": "'carino'"
+        }
+      ],
+      "uses": [
+        "struct('ha_la_proprietà_o', 'il Maggiolino', 'simpatico', 'carino')",
+        "struct('esclude_la_proprietà', 'il Maggiolino', 'carino')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ha_la_proprietà_o', 'il Maggiolino', 'simpatico', 'carino')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'il Maggiolino'"
+        },
+        {
+          "variable": "W",
+          "value": "'verde'"
+        },
+        {
+          "variable": "Y",
+          "value": "'simpatico'"
+        },
+        {
+          "variable": "Z",
+          "value": "'carino'"
+        }
+      ],
+      "uses": [
+        "struct('ha_la_proprietà', 'il Maggiolino', 'verde')",
+        "implica_o('verde', 'simpatico', 'carino')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('esclude_la_proprietà', 'il Maggiolino', 'carino')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'carino'"
+        },
+        {
+          "variable": "Z",
+          "value": "'bello'"
+        },
+        {
+          "variable": "X",
+          "value": "'il Maggiolino'"
+        }
+      ],
+      "uses": [
+        "implica('carino', 'bello')",
+        "struct('esclude_la_proprietà', 'il Maggiolino', 'bello')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('ha_la_proprietà', A, B)",
+      "facts": [
+        "struct('ha_la_proprietà', 'il Maggiolino', 'verde')",
+        "struct('ha_la_proprietà', 'il Maggiolino', 'simpatico')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('ha_la_proprietà_o', A, B, C)",
+      "facts": [
+        "struct('ha_la_proprietà_o', 'il Maggiolino', 'verde', 'blu')",
+        "struct('ha_la_proprietà_o', 'il Maggiolino', 'simpatico', 'carino')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('esclude_la_proprietà', A, B)",
+      "facts": [
+        "struct('esclude_la_proprietà', 'il Maggiolino', 'bello')",
+        "struct('esclude_la_proprietà', 'il Maggiolino', 'carino')",
+        "struct('esclude_la_proprietà', 'il Maggiolino', 'blu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'simpatico')",
+      "answers": [
+        "struct('le:answer', 'simpatico')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_simpatico', 'il Maggiolino')",
+      "answers": [
+        "struct('è_simpatico', 'il Maggiolino')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ha_la_proprietà', 'il Maggiolino', 'simpatico')",
+      "answers": [
+        "struct('ha_la_proprietà', 'il Maggiolino', 'simpatico')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ha_la_proprietà_o', A, B, C)",
+      "answers": [
+        "struct('ha_la_proprietà_o', 'il Maggiolino', 'verde', 'blu')",
+        "struct('ha_la_proprietà_o', 'il Maggiolino', 'simpatico', 'carino')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('esclude_la_proprietà', 'il Maggiolino', 'blu')",
+      "answers": [
+        "struct('esclude_la_proprietà', 'il Maggiolino', 'blu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('esclude_la_proprietà', 'il Maggiolino', 'carino')",
+      "answers": [
+        "struct('esclude_la_proprietà', 'il Maggiolino', 'carino')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('esclude_la_proprietà', 'il Maggiolino', 'verde')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('esclude_la_proprietà', 'il Maggiolino', 'simpatico')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ha_la_proprietà', D, E)",
+      "answers": [
+        "struct('ha_la_proprietà', 'il Maggiolino', 'verde')",
+        "struct('ha_la_proprietà', 'il Maggiolino', 'simpatico')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('esclude_la_proprietà', F, 'bello')",
+      "answers": [
+        "struct('esclude_la_proprietà', 'il Maggiolino', 'bello')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'proprietà', G)",
+      "answers": [
+        "struct('le:answer', 'proprietà', 'verde')",
+        "struct('le:answer', 'proprietà', 'simpatico')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ha_la_proprietà', 'il Maggiolino', H)",
+      "answers": [
+        "struct('ha_la_proprietà', 'il Maggiolino', 'verde')",
+        "struct('ha_la_proprietà', 'il Maggiolino', 'simpatico')"
+      ]
+    }
+  ]
+}

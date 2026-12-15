@@ -1,0 +1,117 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result('example', 12)"
+    },
+    {
+      "@type": "Step",
+      "fact": "result('example', 12)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'example'"
+        },
+        {
+          "variable": "Node",
+          "value": "'total'"
+        },
+        {
+          "variable": "Value",
+          "value": "12"
+        }
+      ],
+      "uses": [
+        "root('example', 'total')",
+        "value('total', 12)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "result(A, B)",
+      "facts": [
+        "result('example', 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result(A, B)",
+      "answers": [
+        "result('example', 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('total', C)",
+      "answers": [
+        "value('total', 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('product', D)",
+      "answers": [
+        "value('product', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('n2', E)",
+      "answers": [
+        "value('n2', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('n3', F)",
+      "answers": [
+        "value('n3', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "calculate('mul', 2, 3, G)",
+      "answers": [
+        "calculate('mul', 2, 3, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('difference', H)",
+      "answers": [
+        "value('difference', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('n10', I)",
+      "answers": [
+        "value('n10', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('n4', J)",
+      "answers": [
+        "value('n4', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "calculate('sub', 10, 4, K)",
+      "answers": [
+        "calculate('sub', 10, 4, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "calculate('add', 6, 6, L)",
+      "answers": [
+        "calculate('add', 6, 6, 12)"
+      ]
+    }
+  ]
+}

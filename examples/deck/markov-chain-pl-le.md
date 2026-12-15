@@ -1,6 +1,6 @@
 # Kroki łańcucha Markowa
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/markov-chain-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/markov-chain-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/markov-chain-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/markov-chain-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=markov-chain-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/markov-chain-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/markov-chain-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/markov-chain-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/markov-chain-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=markov-chain-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-en-le)
 
@@ -39,5 +39,5 @@ Werdykt **checked** potwierdza trzy aktualizacje dla poprawnej macierzy. Z niepe
 
 ```sh
 node bin/eyemind.js examples/markov-chain-pl.le
-node bin/eyemind.js --check-proof examples/proof/markov-chain-pl-le.js examples/markov-chain-pl.le
+node bin/eyemind.js --check-proof examples/proof/markov-chain-pl-le.jsonld examples/markov-chain-pl.le
 ```

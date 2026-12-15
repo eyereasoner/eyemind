@@ -2,7 +2,7 @@
 
 *Én vurderingsmodel for en reserveret parkeringsplads og et EU-handicapkort.*
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le)
 
@@ -62,5 +62,5 @@ manglende oplysninger, der følger af de givne demokriterier og scenarier.
 
 ```sh
 node bin/eyemind.js examples/mobility-dossiers-da.le
-node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-da-le.js examples/mobility-dossiers-da.le
+node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-da-le.jsonld examples/mobility-dossiers-da.le
 ```

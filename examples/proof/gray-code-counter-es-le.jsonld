@@ -1,0 +1,324 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'secuencias', 'ejecuciones', 'ciclo completo', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'secuencias', 'ejecuciones', 'reloj intermitente', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'cambios', 'ejecuciones', 'ciclo completo')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'secuencias', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'secuencias', 'ejecuciones', 'ciclo completo', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])",
+        "struct('le:answer', 'secuencias', 'ejecuciones', 'reloj intermitente', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "produce_la_secuencia('ejecuciones', D, E)",
+      "answers": [
+        "produce_la_secuencia('ejecuciones', 'ciclo completo', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])",
+        "produce_la_secuencia('ejecuciones', 'reloj intermitente', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], F)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [0, 0, 0], 1, G)",
+      "answers": [
+        "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [0, 0, 0], 1, [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 1], [1, 1, 1, 1, 1, 1, 1, 1], H)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 1], [1, 1, 1, 1, 1, 1, 1, 1], [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [0, 0, 1], 1, I)",
+      "answers": [
+        "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [0, 0, 1], 1, [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 1, 1], [1, 1, 1, 1, 1, 1, 1], J)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 1, 1], [1, 1, 1, 1, 1, 1, 1], [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [0, 1, 1], 1, K)",
+      "answers": [
+        "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [0, 1, 1], 1, [0, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 1, 0], [1, 1, 1, 1, 1, 1], L)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 1, 0], [1, 1, 1, 1, 1, 1], [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [0, 1, 0], 1, M)",
+      "answers": [
+        "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [0, 1, 0], 1, [1, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [1, 1, 0], [1, 1, 1, 1, 1], N)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [1, 1, 0], [1, 1, 1, 1, 1], [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [1, 1, 0], 1, O)",
+      "answers": [
+        "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [1, 1, 0], 1, [1, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [1, 1, 1], [1, 1, 1, 1], P)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [1, 1, 1], [1, 1, 1, 1], [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [1, 1, 1], 1, Q)",
+      "answers": [
+        "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [1, 1, 1], 1, [1, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [1, 0, 1], [1, 1, 1], R)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [1, 0, 1], [1, 1, 1], [[1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [1, 0, 1], 1, S)",
+      "answers": [
+        "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [1, 0, 1], 1, [1, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [1, 0, 0], [1, 1], T)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [1, 0, 0], [1, 1], [[0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [1, 0, 0], 1, U)",
+      "answers": [
+        "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [1, 0, 0], 1, [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 0], [1], V)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 0], [1], [[0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 1], [], W)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 1], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 0], [1, 0, 1, 0, 1], F)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 0], [1, 0, 1, 0, 1], [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 1], [0, 1, 0, 1], X)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 1], [0, 1, 0, 1], [[0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [0, 0, 1], 0, Y)",
+      "answers": [
+        "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [0, 0, 1], 0, [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 1], [1, 0, 1], Z)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 0, 1], [1, 0, 1], [[0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 1, 1], [0, 1], A1)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 1, 1], [0, 1], [[0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [0, 1, 1], 0, B1)",
+      "answers": [
+        "struct('el_estado_siguiente_desde_con_señal_es', 'ejecuciones', [0, 1, 1], 0, [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 1, 1], [1], C1)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 1, 1], [1], [[0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 1, 0], [], D1)",
+      "answers": [
+        "struct('la_secuencia_desde_con_señales_es', 'ejecuciones', [0, 1, 0], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'cambios', E1, F1)",
+      "answers": [
+        "struct('le:answer', 'cambios', 'ejecuciones', 'ciclo completo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cambia_un_bit_por_paso('ejecuciones', G1)",
+      "answers": [
+        "cambia_un_bit_por_paso('ejecuciones', 'ciclo completo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "produce_la_secuencia('ejecuciones', 'ciclo completo', H1)",
+      "answers": [
+        "produce_la_secuencia('ejecuciones', 'ciclo completo', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cambia_un_bit_por_paso_desde('ejecuciones', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 0])",
+      "answers": [
+        "cambia_un_bit_por_paso_desde('ejecuciones', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cambia_un_bit_por_paso_desde('ejecuciones', [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 1])",
+      "answers": [
+        "cambia_un_bit_por_paso_desde('ejecuciones', [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cambia_un_bit_por_paso_desde('ejecuciones', [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 1])",
+      "answers": [
+        "cambia_un_bit_por_paso_desde('ejecuciones', [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cambia_un_bit_por_paso_desde('ejecuciones', [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 0])",
+      "answers": [
+        "cambia_un_bit_por_paso_desde('ejecuciones', [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cambia_un_bit_por_paso_desde('ejecuciones', [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 0])",
+      "answers": [
+        "cambia_un_bit_por_paso_desde('ejecuciones', [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cambia_un_bit_por_paso_desde('ejecuciones', [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 1])",
+      "answers": [
+        "cambia_un_bit_por_paso_desde('ejecuciones', [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cambia_un_bit_por_paso_desde('ejecuciones', [[1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 0, 1])",
+      "answers": [
+        "cambia_un_bit_por_paso_desde('ejecuciones', [[1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cambia_un_bit_por_paso_desde('ejecuciones', [[0, 0, 0], [0, 0, 1]], [1, 0, 0])",
+      "answers": [
+        "cambia_un_bit_por_paso_desde('ejecuciones', [[0, 0, 0], [0, 0, 1]], [1, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cambia_un_bit_por_paso_desde('ejecuciones', [[0, 0, 1]], [0, 0, 0])",
+      "answers": [
+        "cambia_un_bit_por_paso_desde('ejecuciones', [[0, 0, 1]], [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cambia_un_bit_por_paso_desde('ejecuciones', [], [0, 0, 1])",
+      "answers": [
+        "cambia_un_bit_por_paso_desde('ejecuciones', [], [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "produce_la_secuencia('ejecuciones', 'reloj intermitente', H1)",
+      "answers": [
+        "produce_la_secuencia('ejecuciones', 'reloj intermitente', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cambia_un_bit_por_paso_desde('ejecuciones', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]], [0, 0, 0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cambia_un_bit_por_paso_desde('ejecuciones', [[0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]], [0, 0, 1])",
+      "answers": []
+    }
+  ]
+}

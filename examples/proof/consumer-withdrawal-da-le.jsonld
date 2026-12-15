@@ -1,0 +1,503 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'udelukkede', 'webbutik', 'kedelreparation', 'artikel 16(a)')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'udelukkede', 'webbutik', 'gravureret-ring-ordre', 'artikel 16(c)')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'udelukkede', 'webbutik', 'ansigtscremeordre', 'artikel 16(e)')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frister', 'webbutik', 'hovedtelefonordre', date(2026, 3, 18))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frister', 'webbutik', 'jakkeordre', date(2026, 3, 18))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frister', 'webbutik', 'sprogkursusordre', date(2026, 3, 16))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frister', 'webbutik', 'kaffemaskineordre', date(2026, 4, 24))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gyldige', 'webbutik', 'hovedtelefonordre')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gyldige', 'webbutik', 'kaffemaskineordre')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gyldige', 'webbutik', 'sprogkursusordre')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'for-sene', 'webbutik', 'jakkeordre')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'tilbagebetalinger', 'webbutik', 125, 'hovedtelefonordre', date(2026, 3, 29))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'tilbagebetalinger', 'webbutik', 210, 'kaffemaskineordre', date(2026, 5, 4))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'tilbagebetalinger', 'webbutik', 300, 'sprogkursusordre', date(2026, 3, 24))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'tilbageholdte', 'webbutik', 'kaffemaskineordre')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'frister', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'frister', 'webbutik', 'hovedtelefonordre', date(2026, 3, 18))",
+        "struct('le:answer', 'frister', 'webbutik', 'jakkeordre', date(2026, 3, 18))",
+        "struct('le:answer', 'frister', 'webbutik', 'sprogkursusordre', date(2026, 3, 16))",
+        "struct('le:answer', 'frister', 'webbutik', 'kaffemaskineordre', date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_slutter_den('webbutik', D, E)",
+      "answers": [
+        "fortrydelsesfristen_for_slutter_den('webbutik', 'hovedtelefonordre', date(2026, 3, 18))",
+        "fortrydelsesfristen_for_slutter_den('webbutik', 'jakkeordre', date(2026, 3, 18))",
+        "fortrydelsesfristen_for_slutter_den('webbutik', 'sprogkursusordre', date(2026, 3, 16))",
+        "fortrydelsesfristen_for_slutter_den('webbutik', 'kaffemaskineordre', date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_begynder_den('webbutik', F, G)",
+      "answers": [
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'hovedtelefonordre', date(2026, 3, 4))",
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'jakkeordre', date(2026, 3, 4))",
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'gravureret-ring-ordre', date(2026, 3, 5))",
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'ansigtscremeordre', date(2026, 3, 5))",
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'kaffemaskineordre', date(2026, 3, 4))",
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'sprogkursusordre', date(2026, 3, 2))",
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'kedelreparation', date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', H, 14, date(2026, 3, 4))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 18), 14, date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 4), I)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 4), 20516)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20530, J)",
+      "answers": [
+        "struct('le:date_of', 20530, date(2026, 3, 18))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesretten_for_er_udelukket_ved('webbutik', 'hovedtelefonordre', _10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesretten_for_er_udelukket_ved('webbutik', 'jakkeordre', _10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', H, 14, date(2026, 3, 5))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 19), 14, date(2026, 3, 5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 5), L)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 5), 20517)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20531, M)",
+      "answers": [
+        "struct('le:date_of', 20531, date(2026, 3, 19))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesretten_for_er_udelukket_ved('webbutik', 'gravureret-ring-ordre', _10)",
+      "answers": [
+        "fortrydelsesretten_for_er_udelukket_ved('webbutik', 'gravureret-ring-ordre', 'artikel 16(c)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesretten_for_er_udelukket_ved('webbutik', 'ansigtscremeordre', _10)",
+      "answers": [
+        "fortrydelsesretten_for_er_udelukket_ved('webbutik', 'ansigtscremeordre', 'artikel 16(e)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', H, 14, date(2026, 3, 2))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 16), 14, date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 2), N)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 2), 20514)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20528, O)",
+      "answers": [
+        "struct('le:date_of', 20528, date(2026, 3, 16))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesretten_for_er_udelukket_ved('webbutik', 'sprogkursusordre', _10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesretten_for_er_udelukket_ved('webbutik', 'kedelreparation', _10)",
+      "answers": [
+        "fortrydelsesretten_for_er_udelukket_ved('webbutik', 'kedelreparation', 'artikel 16(a)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', P, 14, date(2026, 4, 10))",
+      "answers": [
+        "struct('le:days_after', date(2026, 4, 24), 14, date(2026, 4, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 4, 10), Q)",
+      "answers": [
+        "struct('le:day_number', date(2026, 4, 10), 20553)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20567, R)",
+      "answers": [
+        "struct('le:date_of', 20567, date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesretten_for_er_udelukket_ved('webbutik', 'kaffemaskineordre', _18)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'udelukkede', T, U, V)",
+      "answers": [
+        "struct('le:answer', 'udelukkede', 'webbutik', 'kedelreparation', 'artikel 16(a)')",
+        "struct('le:answer', 'udelukkede', 'webbutik', 'gravureret-ring-ordre', 'artikel 16(c)')",
+        "struct('le:answer', 'udelukkede', 'webbutik', 'ansigtscremeordre', 'artikel 16(e)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesretten_for_er_udelukket_ved('webbutik', W, X)",
+      "answers": [
+        "fortrydelsesretten_for_er_udelukket_ved('webbutik', 'kedelreparation', 'artikel 16(a)')",
+        "fortrydelsesretten_for_er_udelukket_ved('webbutik', 'gravureret-ring-ordre', 'artikel 16(c)')",
+        "fortrydelsesretten_for_er_udelukket_ved('webbutik', 'ansigtscremeordre', 'artikel 16(e)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'gyldige', Y, Z)",
+      "answers": [
+        "struct('le:answer', 'gyldige', 'webbutik', 'hovedtelefonordre')",
+        "struct('le:answer', 'gyldige', 'webbutik', 'kaffemaskineordre')",
+        "struct('le:answer', 'gyldige', 'webbutik', 'sprogkursusordre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsen_af_er_gyldig('webbutik', A1)",
+      "answers": [
+        "fortrydelsen_af_er_gyldig('webbutik', 'hovedtelefonordre')",
+        "fortrydelsen_af_er_gyldig('webbutik', 'kaffemaskineordre')",
+        "fortrydelsen_af_er_gyldig('webbutik', 'sprogkursusordre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_slutter_den('webbutik', 'hovedtelefonordre', B1)",
+      "answers": [
+        "fortrydelsesfristen_for_slutter_den('webbutik', 'hovedtelefonordre', date(2026, 3, 18))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_begynder_den('webbutik', 'hovedtelefonordre', C1)",
+      "answers": [
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'hovedtelefonordre', date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_slutter_den('webbutik', 'jakkeordre', B1)",
+      "answers": [
+        "fortrydelsesfristen_for_slutter_den('webbutik', 'jakkeordre', date(2026, 3, 18))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_begynder_den('webbutik', 'jakkeordre', D1)",
+      "answers": [
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'jakkeordre', date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_slutter_den('webbutik', 'gravureret-ring-ordre', B1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_begynder_den('webbutik', 'gravureret-ring-ordre', E1)",
+      "answers": [
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'gravureret-ring-ordre', date(2026, 3, 5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_slutter_den('webbutik', 'ansigtscremeordre', B1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_begynder_den('webbutik', 'ansigtscremeordre', F1)",
+      "answers": [
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'ansigtscremeordre', date(2026, 3, 5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_slutter_den('webbutik', 'kaffemaskineordre', B1)",
+      "answers": [
+        "fortrydelsesfristen_for_slutter_den('webbutik', 'kaffemaskineordre', date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_begynder_den('webbutik', 'kaffemaskineordre', G1)",
+      "answers": [
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'kaffemaskineordre', date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_slutter_den('webbutik', 'sprogkursusordre', B1)",
+      "answers": [
+        "fortrydelsesfristen_for_slutter_den('webbutik', 'sprogkursusordre', date(2026, 3, 16))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_begynder_den('webbutik', 'sprogkursusordre', H1)",
+      "answers": [
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'sprogkursusordre', date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_slutter_den('webbutik', 'kedelreparation', B1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsesfristen_for_begynder_den('webbutik', 'kedelreparation', I1)",
+      "answers": [
+        "fortrydelsesfristen_for_begynder_den('webbutik', 'kedelreparation', date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'for-sene', J1, K1)",
+      "answers": [
+        "struct('le:answer', 'for-sene', 'webbutik', 'jakkeordre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fortrydelsen_af_er_for_sen('webbutik', L1)",
+      "answers": [
+        "fortrydelsen_af_er_for_sen('webbutik', 'jakkeordre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'tilbagebetalinger', M1, N1, O1, P1)",
+      "answers": [
+        "struct('le:answer', 'tilbagebetalinger', 'webbutik', 125, 'hovedtelefonordre', date(2026, 3, 29))",
+        "struct('le:answer', 'tilbagebetalinger', 'webbutik', 210, 'kaffemaskineordre', date(2026, 5, 4))",
+        "struct('le:answer', 'tilbagebetalinger', 'webbutik', 300, 'sprogkursusordre', date(2026, 3, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('sælgeren_skal_tilbagebetale_for_senest_den', 'webbutik', Q1, R1, S1)",
+      "answers": [
+        "struct('sælgeren_skal_tilbagebetale_for_senest_den', 'webbutik', 125, 'hovedtelefonordre', date(2026, 3, 29))",
+        "struct('sælgeren_skal_tilbagebetale_for_senest_den', 'webbutik', 210, 'kaffemaskineordre', date(2026, 5, 4))",
+        "struct('sælgeren_skal_tilbagebetale_for_senest_den', 'webbutik', 300, 'sprogkursusordre', date(2026, 3, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', T1, 14, date(2026, 3, 15))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 29), 14, date(2026, 3, 15))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 15), U1)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 15), 20527)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20541, V1)",
+      "answers": [
+        "struct('le:date_of', 20541, date(2026, 3, 29))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [5, 120], W1)",
+      "answers": [
+        "struct('le:sum', [5, 120], 125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [120], X1)",
+      "answers": [
+        "struct('le:sum', [120], 120)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [], Y1)",
+      "answers": [
+        "struct('le:sum', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', T1, 14, date(2026, 4, 20))",
+      "answers": [
+        "struct('le:days_after', date(2026, 5, 4), 14, date(2026, 4, 20))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 4, 20), Z1)",
+      "answers": [
+        "struct('le:day_number', date(2026, 4, 20), 20563)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20577, A2)",
+      "answers": [
+        "struct('le:date_of', 20577, date(2026, 5, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [10, 200], W1)",
+      "answers": [
+        "struct('le:sum', [10, 200], 210)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [200], B2)",
+      "answers": [
+        "struct('le:sum', [200], 200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', T1, 14, date(2026, 3, 10))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 24), 14, date(2026, 3, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 10), C2)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 10), 20522)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20536, D2)",
+      "answers": [
+        "struct('le:date_of', 20536, date(2026, 3, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [300], W1)",
+      "answers": [
+        "struct('le:sum', [300], 300)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'tilbageholdte', E2, F2)",
+      "answers": [
+        "struct('le:answer', 'tilbageholdte', 'webbutik', 'kaffemaskineordre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('sælgeren_må_tilbageholde_tilbagebetalingen_for', 'webbutik', G2)",
+      "answers": [
+        "struct('sælgeren_må_tilbageholde_tilbagebetalingen_for', 'webbutik', 'kaffemaskineordre')"
+      ]
+    }
+  ]
+}

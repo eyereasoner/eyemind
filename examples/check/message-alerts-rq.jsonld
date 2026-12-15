@@ -1,0 +1,15 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 3,
+  "steps": 4,
+  "answers": [
+    "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'))",
+    "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'))",
+    "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#temperature'), 29)"
+  ],
+  "halted": false,
+  "failures": []
+}

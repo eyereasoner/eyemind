@@ -50,7 +50,7 @@ export const tests = {
     assert.ok(JSON.parse(read('.zenodo.json')).description.startsWith(description));
     const readme = read('README.md').split('\n\n').find((paragraph) => paragraph.startsWith('eyemind is ')).replace(/\n/g, ' ');
     assert.ok(readme.includes(description.replace(/^A /, '')), 'the README opens with the package description');
-    const pages = ['README.md', 'BOOK.md', 'AGENTS.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'JRL-SPEC.md', '_layouts/default.html',
+    const pages = ['README.md', 'BOOK.md', 'AGENTS.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', '_layouts/default.html',
       ...['playground', 'examples', 'examples/deck', 'conformance', 'le-conformance', 'pl-conformance', 'jrl-conformance', 'src', 'tools']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(md|html|js)$/.test(name)).map((name) => `${dir}/${name}`))];
     for (const path of pages) assert.doesNotMatch(read(path), /(?:eyemind|\.\.)\/guides\//, `${path} links the guides`);
@@ -137,7 +137,7 @@ export const tests = {
   },
 
   'links to the book from other documents name its headings'() {
-    const documents = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'JRL-SPEC.md', 'conformance/README.md',
+    const documents = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'conformance/README.md',
       ...readdirSync(join(ROOT, 'examples', 'deck')).map((name) => `examples/deck/${name}`)];
     const headings = anchors('BOOK.md');
     for (const path of documents) {

@@ -1,6 +1,6 @@
 # En pendulmodel med størrelser
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-da-le.js) · [Legeplads](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-da-le.jsonld) · [Legeplads](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-en-le)
 
@@ -39,5 +39,5 @@ Resultatet **checked** bekræfter omregningen, beregningen og begge kontroller u
 
 ```sh
 node bin/eyemind.js examples/pendulum-model-da.le
-node bin/eyemind.js --check-proof examples/proof/pendulum-model-da-le.js examples/pendulum-model-da.le
+node bin/eyemind.js --check-proof examples/proof/pendulum-model-da-le.jsonld examples/pendulum-model-da.le
 ```

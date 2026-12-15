@@ -2,7 +2,7 @@
 
 *Un único modelo de evaluación para una plaza de aparcamiento reservada y una Tarjeta Europea de Discapacidad.*
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le)
 
@@ -67,5 +67,5 @@ demostración y de los escenarios dados.
 
 ```sh
 node bin/eyemind.js examples/mobility-dossiers-es.le
-node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-es-le.js examples/mobility-dossiers-es.le
+node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-es-le.jsonld examples/mobility-dossiers-es.le
 ```

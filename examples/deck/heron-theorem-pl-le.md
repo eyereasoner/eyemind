@@ -1,6 +1,6 @@
 # Wzór Herona
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le)
 
@@ -49,5 +49,5 @@ Werdykt **checked** potwierdza sześć pól, w tym zero dla przypadku zdegenerow
 
 ```sh
 node bin/eyemind.js examples/heron-theorem-pl.le
-node bin/eyemind.js --check-proof examples/proof/heron-theorem-pl-le.js examples/heron-theorem-pl.le
+node bin/eyemind.js --check-proof examples/proof/heron-theorem-pl-le.jsonld examples/heron-theorem-pl.le
 ```

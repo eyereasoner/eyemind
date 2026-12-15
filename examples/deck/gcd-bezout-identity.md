@@ -2,7 +2,7 @@
 
 *An integer answer comes with an identity you can substitute into.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/gcd-bezout-identity.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gcd-bezout-identity.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gcd-bezout-identity.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gcd-bezout-identity.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=gcd-bezout-identity)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/gcd-bezout-identity.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gcd-bezout-identity.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gcd-bezout-identity.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gcd-bezout-identity.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=gcd-bezout-identity)
 
 ---
 
@@ -244,7 +244,7 @@ adjusted to the signs of the original inputs. Zero contributes zero, so
 ## The proof, line by line
 
 `eyemind --proof` writes down how it reached each answer. The full proof is
-97 lines ([read it all](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gcd-bezout-identity.js)).
+97 lines ([read it all](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gcd-bezout-identity.jsonld)).
 Below are its claims and everything it records for the first pair, 48 and
 18: its certificate and its identity check, verbatim:
 

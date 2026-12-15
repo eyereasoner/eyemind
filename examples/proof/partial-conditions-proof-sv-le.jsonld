@@ -1,0 +1,88 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grunder', 'testansökningar', 'ansökan-Ada', 'Ada', 'äldre-än-65', 'födelsedatum')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grunder', 'testansökningar', 'ansökan-Ada', 'Ada', 'inkomst-under-gräns', 'inkomstuppgift')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grunder', 'testansökningar', 'ansökan-Bo', 'Bo', 'äldre-än-65', 'bevisbekräftelse')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grunder', 'testansökningar', 'ansökan-Bo', 'Bo', 'inkomst-under-gräns', 'bevisbekräftelse')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rabattkort', 'testansökningar', 'ansökan-Ada', 'Ada')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rabattkort', 'testansökningar', 'ansökan-Bo', 'Bo')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'grunder', A, B, C, D, E)",
+      "answers": [
+        "struct('le:answer', 'grunder', 'testansökningar', 'ansökan-Ada', 'Ada', 'äldre-än-65', 'födelsedatum')",
+        "struct('le:answer', 'grunder', 'testansökningar', 'ansökan-Ada', 'Ada', 'inkomst-under-gräns', 'inkomstuppgift')",
+        "struct('le:answer', 'grunder', 'testansökningar', 'ansökan-Bo', 'Bo', 'äldre-än-65', 'bevisbekräftelse')",
+        "struct('le:answer', 'grunder', 'testansökningar', 'ansökan-Bo', 'Bo', 'inkomst-under-gräns', 'bevisbekräftelse')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('från_visar_genom', 'testansökningar', F, G, H, I)",
+      "answers": [
+        "struct('från_visar_genom', 'testansökningar', 'ansökan-Ada', 'Ada', 'äldre-än-65', 'födelsedatum')",
+        "struct('från_visar_genom', 'testansökningar', 'ansökan-Ada', 'Ada', 'inkomst-under-gräns', 'inkomstuppgift')",
+        "struct('från_visar_genom', 'testansökningar', 'ansökan-Bo', 'Bo', 'äldre-än-65', 'bevisbekräftelse')",
+        "struct('från_visar_genom', 'testansökningar', 'ansökan-Bo', 'Bo', 'inkomst-under-gräns', 'bevisbekräftelse')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'rabattkort', J, K, L)",
+      "answers": [
+        "struct('le:answer', 'rabattkort', 'testansökningar', 'ansökan-Ada', 'Ada')",
+        "struct('le:answer', 'rabattkort', 'testansökningar', 'ansökan-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('från_uppfyller_villkoren_för_rabattkortet', 'testansökningar', M, N)",
+      "answers": [
+        "struct('från_uppfyller_villkoren_för_rabattkortet', 'testansökningar', 'ansökan-Ada', 'Ada')",
+        "struct('från_uppfyller_villkoren_för_rabattkortet', 'testansökningar', 'ansökan-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('från_visar_genom', 'testansökningar', O, P, 'äldre-än-65', Q)",
+      "answers": [
+        "struct('från_visar_genom', 'testansökningar', 'ansökan-Ada', 'Ada', 'äldre-än-65', 'födelsedatum')",
+        "struct('från_visar_genom', 'testansökningar', 'ansökan-Bo', 'Bo', 'äldre-än-65', 'bevisbekräftelse')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('från_visar_genom', 'testansökningar', 'ansökan-Ada', 'Ada', 'inkomst-under-gräns', R)",
+      "answers": [
+        "struct('från_visar_genom', 'testansökningar', 'ansökan-Ada', 'Ada', 'inkomst-under-gräns', 'inkomstuppgift')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('från_visar_genom', 'testansökningar', 'ansökan-Bo', 'Bo', 'inkomst-under-gräns', R)",
+      "answers": [
+        "struct('från_visar_genom', 'testansökningar', 'ansökan-Bo', 'Bo', 'inkomst-under-gräns', 'bevisbekräftelse')"
+      ]
+    }
+  ]
+}

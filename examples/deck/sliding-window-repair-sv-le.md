@@ -1,6 +1,6 @@
 # Konfliktlösning i ett glidande fönster
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/sliding-window-repair-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sliding-window-repair-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sliding-window-repair-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sliding-window-repair-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=sliding-window-repair-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/sliding-window-repair-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sliding-window-repair-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sliding-window-repair-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sliding-window-repair-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=sliding-window-repair-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le)
 
@@ -38,5 +38,5 @@ Utlåtandet **checked** bekräftar oavgjort i fönster 4, en stängd dörr från
 
 ```sh
 node bin/eyemind.js examples/sliding-window-repair-sv.le
-node bin/eyemind.js --check-proof examples/proof/sliding-window-repair-sv-le.js examples/sliding-window-repair-sv.le
+node bin/eyemind.js --check-proof examples/proof/sliding-window-repair-sv-le.jsonld examples/sliding-window-repair-sv.le
 ```

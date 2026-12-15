@@ -1,0 +1,201 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'best', 'town', ['atrium', 'library', 'harbor'], 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'best', 'town', ['atrium', 'garden', 'harbor'], 10)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'best', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'best', 'town', ['atrium', 'library', 'harbor'], 10)",
+        "struct('le:answer', 'best', 'town', ['atrium', 'garden', 'harbor'], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a_best_route_from_to_in_minutes('town', D, 'atrium', 'harbor', E)",
+      "answers": [
+        "is_a_best_route_from_to_in_minutes('town', ['atrium', 'library', 'harbor'], 'atrium', 'harbor', 10)",
+        "is_a_best_route_from_to_in_minutes('town', ['atrium', 'garden', 'harbor'], 'atrium', 'harbor', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_from_to_in_minutes_using_at_most_roads('town', F, 'atrium', 'harbor', G, 4)",
+      "answers": [
+        "leads_from_to_in_minutes_using_at_most_roads('town', ['atrium', 'harbor'], 'atrium', 'harbor', 15, 4)",
+        "leads_from_to_in_minutes_using_at_most_roads('town', ['atrium', 'library', 'harbor'], 'atrium', 'harbor', 10, 4)",
+        "leads_from_to_in_minutes_using_at_most_roads('town', ['atrium', 'garden', 'harbor'], 'atrium', 'harbor', 10, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_from_to_in_minutes_using_at_most_roads('town', H, 'library', 'harbor', I, 3)",
+      "answers": [
+        "leads_from_to_in_minutes_using_at_most_roads('town', ['library', 'harbor'], 'library', 'harbor', 6, 3)",
+        "leads_from_to_in_minutes_using_at_most_roads('town', ['library', 'atrium', 'harbor'], 'library', 'harbor', 17, 3)",
+        "leads_from_to_in_minutes_using_at_most_roads('town', ['library', 'atrium', 'garden', 'harbor'], 'library', 'harbor', 12, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_from_to_in_minutes_using_at_most_roads('town', J, 'harbor', 'harbor', K, 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_from_to_in_minutes_using_at_most_roads('town', J, 'atrium', 'harbor', K, 2)",
+      "answers": [
+        "leads_from_to_in_minutes_using_at_most_roads('town', ['atrium', 'harbor'], 'atrium', 'harbor', 15, 2)",
+        "leads_from_to_in_minutes_using_at_most_roads('town', ['atrium', 'library', 'harbor'], 'atrium', 'harbor', 10, 2)",
+        "leads_from_to_in_minutes_using_at_most_roads('town', ['atrium', 'garden', 'harbor'], 'atrium', 'harbor', 10, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_from_to_in_minutes_using_at_most_roads('town', L, 'library', 'harbor', M, 1)",
+      "answers": [
+        "leads_from_to_in_minutes_using_at_most_roads('town', ['library', 'harbor'], 'library', 'harbor', 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['library', 'harbor'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['harbor'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_from_to_in_minutes_using_at_most_roads('town', L, 'garden', 'harbor', M, 1)",
+      "answers": [
+        "leads_from_to_in_minutes_using_at_most_roads('town', ['garden', 'harbor'], 'garden', 'harbor', 7, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['garden', 'harbor'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_from_to_in_minutes_using_at_most_roads('town', L, 'harbor', 'harbor', M, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'library', ['atrium', 'harbor'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'library', ['harbor'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'library', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'library', ['atrium', 'library', 'harbor'])",
+      "answers": [
+        "struct('le:member', 'library', ['atrium', 'library', 'harbor'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'library', ['library', 'harbor'])",
+      "answers": [
+        "struct('le:member', 'library', ['library', 'harbor'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'library', ['atrium', 'garden', 'harbor'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'library', ['garden', 'harbor'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['library', 'atrium', 'harbor'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['library', 'atrium', 'harbor'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['atrium', 'harbor'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['atrium', 'harbor'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['library', 'atrium', 'garden', 'harbor'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['library', 'atrium', 'garden', 'harbor'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['atrium', 'garden', 'harbor'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['atrium', 'garden', 'harbor'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_from_to_in_minutes_using_at_most_roads('town', H, 'garden', 'harbor', I, 3)",
+      "answers": [
+        "leads_from_to_in_minutes_using_at_most_roads('town', ['garden', 'harbor'], 'garden', 'harbor', 7, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_from_to_in_minutes_using_at_most_roads('town', H, 'harbor', 'harbor', I, 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 10, 15], N)",
+      "answers": [
+        "struct('le:min', [10, 10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 15], O)",
+      "answers": [
+        "struct('le:min', [10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [15], P)",
+      "answers": [
+        "struct('le:min', [15], 15)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['demo', 2.0, 20.0, 60.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Step",
+      "fact": "decay('demo', 2.0, 20.0, 60.0)",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Sample",
+          "value": "'demo'"
+        },
+        {
+          "variable": "Initial",
+          "value": "80.0"
+        },
+        {
+          "variable": "HalfLife",
+          "value": "8.0"
+        },
+        {
+          "variable": "Elapsed",
+          "value": "16.0"
+        },
+        {
+          "variable": "_0",
+          "value": "80.0"
+        },
+        {
+          "variable": "_1",
+          "value": "8.0"
+        },
+        {
+          "variable": "_2",
+          "value": "16.0"
+        },
+        {
+          "variable": "_3",
+          "value": "16.0"
+        },
+        {
+          "variable": "_4",
+          "value": "8.0"
+        },
+        {
+          "variable": "HalfLives",
+          "value": "2.0"
+        },
+        {
+          "variable": "_5",
+          "value": "80.0"
+        },
+        {
+          "variable": "_6",
+          "value": "2.0"
+        },
+        {
+          "variable": "_7",
+          "value": "0.25"
+        },
+        {
+          "variable": "Remaining",
+          "value": "20.0"
+        },
+        {
+          "variable": "_8",
+          "value": "80.0"
+        },
+        {
+          "variable": "_9",
+          "value": "20.0"
+        },
+        {
+          "variable": "Decayed",
+          "value": "60.0"
+        }
+      ],
+      "uses": [
+        "sample('demo', 80.0, 8.0, 16.0)",
+        "once(or(and(is_number(80.0), unify(80.0, 80.0)), struct('$pl:eval', 80.0, 80.0)))",
+        "ge(80.0, 0)",
+        "once(or(and(is_number(8.0), unify(8.0, 8.0)), struct('$pl:eval', 8.0, 8.0)))",
+        "gt(8.0, 0)",
+        "once(or(and(is_number(16.0), unify(16.0, 16.0)), struct('$pl:eval', 16.0, 16.0)))",
+        "ge(16.0, 0)",
+        "once(or(and(is_number(16.0), unify(16.0, 16.0)), struct('$pl:eval', 16.0, 16.0)))",
+        "once(or(and(is_number(8.0), unify(8.0, 8.0)), struct('$pl:eval', 8.0, 8.0)))",
+        "is(2.0, div(16.0, 8.0))",
+        "once(or(and(is_number(80.0), unify(80.0, 80.0)), struct('$pl:eval', 80.0, 80.0)))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "struct('$pl:real_power', 0.5, 2.0, 0.25)",
+        "is(20.0, mul(80.0, 0.25))",
+        "once(or(and(is_number(80.0), unify(80.0, 80.0)), struct('$pl:eval', 80.0, 80.0)))",
+        "once(or(and(is_number(20.0), unify(20.0, 20.0)), struct('$pl:eval', 20.0, 20.0)))",
+        "is(60.0, sub(80.0, 20.0))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "decay(A, B, C, D)",
+      "facts": [
+        "decay('demo', 2.0, 20.0, 60.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B, C, D])",
+      "answers": [
+        "struct('$pl:answer', 1, ['demo', 2.0, 20.0, 60.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decay(E, F, G, H)",
+      "answers": [
+        "decay('demo', 2.0, 20.0, 60.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_power', 0.5, 2.0, _8)",
+      "answers": [
+        "struct('$pl:real_power', 0.5, 2.0, 0.25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_pow', float(0.5), 2.0, J)",
+      "answers": [
+        "struct('$pl:real_pow', float(0.5), 2.0, 0.25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 2)",
+      "answers": [
+        "struct('$pl:check', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decay('demo', 2.0, 20.0, 60.0)",
+      "answers": [
+        "decay('demo', 2.0, 20.0, 60.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decay('demo', _10, L, M)",
+      "answers": [
+        "decay('demo', 2.0, 20.0, 60.0)"
+      ]
+    }
+  ]
+}

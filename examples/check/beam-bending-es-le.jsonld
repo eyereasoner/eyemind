@@ -1,0 +1,20 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 8,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'tensiones', 'cargas', 'estante ligero', 8333.333333333334)",
+    "struct('le:answer', 'tensiones', 'cargas', 'viga del suelo', 11250)",
+    "struct('le:answer', 'tensiones', 'cargas', 'viga sobrecargada', 22500)",
+    "struct('le:answer', 'tensiones', 'cargas', 'viga más alta', 5000)",
+    "struct('le:answer', 'veredictos', 'cargas', 'estante ligero', 'dentro del límite')",
+    "struct('le:answer', 'veredictos', 'cargas', 'viga del suelo', 'dentro del límite')",
+    "struct('le:answer', 'veredictos', 'cargas', 'viga más alta', 'dentro del límite')",
+    "struct('le:answer', 'veredictos', 'cargas', 'viga sobrecargada', 'por encima del límite')"
+  ],
+  "halted": false,
+  "failures": []
+}

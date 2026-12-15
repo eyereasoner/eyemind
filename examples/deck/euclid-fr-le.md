@@ -1,6 +1,6 @@
 # Algorithme d’Euclide
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=euclid-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=euclid-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/euclid-en-le)
 
@@ -37,5 +37,5 @@ Le verdict **checked** confirme les diviseurs, les multiples et les fractions si
 
 ```sh
 node bin/eyemind.js examples/euclid-fr.le
-node bin/eyemind.js --check-proof examples/proof/euclid-fr-le.js examples/euclid-fr.le
+node bin/eyemind.js --check-proof examples/proof/euclid-fr-le.jsonld examples/euclid-fr.le
 ```

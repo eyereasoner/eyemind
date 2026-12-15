@@ -1,6 +1,6 @@
 # Zginanie belek
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-en-le)
 
@@ -37,5 +37,5 @@ Werdykt **checked** potwierdza, że tylko obciążenie 10 000 N daje naprężen
 
 ```sh
 node bin/eyemind.js examples/beam-bending-pl.le
-node bin/eyemind.js --check-proof examples/proof/beam-bending-pl-le.js examples/beam-bending-pl.le
+node bin/eyemind.js --check-proof examples/proof/beam-bending-pl-le.jsonld examples/beam-bending-pl.le
 ```

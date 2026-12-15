@@ -1,6 +1,6 @@
 # Bibliotheksausleihen in RDF
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-de.le) · [Daten](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-de.ttl) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-de.le) · [Daten](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-de.ttl) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-en-le)
 
@@ -31,5 +31,5 @@ Das Urteil **checked** bestätigt, dass nur lib:loan1 überfällig ist und Ann e
 
 ```sh
 node bin/eyemind.js examples/library-loans-de.le examples/data/library-loans-de.ttl
-node bin/eyemind.js --check-proof examples/proof/library-loans-de-le.js examples/library-loans-de.le examples/data/library-loans-de.ttl
+node bin/eyemind.js --check-proof examples/proof/library-loans-de-le.jsonld examples/library-loans-de.le examples/data/library-loans-de.ttl
 ```

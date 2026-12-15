@@ -2,7 +2,7 @@
 
 *A radix-2 fast Fourier transform, written as tabled rules over complex terms, turns eight samples into eight frequency components.*
 
-[fft8-numeric-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/fft8-numeric-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/fft8-numeric-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/fft8-numeric-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/fft8-numeric-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=fft8-numeric-pl)
+[fft8-numeric-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/fft8-numeric-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/fft8-numeric-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/fft8-numeric-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/fft8-numeric-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=fft8-numeric-pl)
 
 ## The question
 
@@ -72,5 +72,5 @@ with every float operation recomputed.
 ```sh
 node bin/eyemind.js examples/fft8-numeric-pl.pl
 node bin/eyemind.js --proof examples/fft8-numeric-pl.pl
-node bin/eyemind.js --check-proof examples/proof/fft8-numeric-pl.js examples/fft8-numeric-pl.pl
+node bin/eyemind.js --check-proof examples/proof/fft8-numeric-pl.jsonld examples/fft8-numeric-pl.pl
 ```

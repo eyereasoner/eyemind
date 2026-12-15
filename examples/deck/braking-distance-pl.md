@@ -2,7 +2,7 @@
 
 *Float arithmetic compares reaction plus braking distance with the gap ahead.*
 
-[braking-distance-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/braking-distance-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/braking-distance-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/braking-distance-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/braking-distance-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=braking-distance-pl)
+[braking-distance-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/braking-distance-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/braking-distance-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/braking-distance-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/braking-distance-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=braking-distance-pl)
 
 ## The question
 
@@ -73,5 +73,5 @@ the scenario facts with the same float operations and comparisons.
 ```sh
 node bin/eyemind.js examples/braking-distance-pl.pl
 node bin/eyemind.js --proof examples/braking-distance-pl.pl
-node bin/eyemind.js --check-proof examples/proof/braking-distance-pl.js examples/braking-distance-pl.pl
+node bin/eyemind.js --check-proof examples/proof/braking-distance-pl.jsonld examples/braking-distance-pl.pl
 ```

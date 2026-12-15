@@ -2,7 +2,7 @@
 
 *Two ways of reasoning in one tiny program: pushing facts forward, and asking questions backward.*
 
-[backward.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/backward.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/backward.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/backward.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/backward.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=backward)
+[backward.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/backward.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/backward.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/backward.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/backward.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=backward)
 
 ---
 

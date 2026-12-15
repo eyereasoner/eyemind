@@ -1,6 +1,6 @@
 # Sieć kolejowa z cyklami
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=train-network-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=train-network-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/train-network-nl-le)
 
@@ -34,5 +34,5 @@ Werdykt **checked** potwierdza domknięcie połączeń, w tym powrót do Amsterd
 
 ```sh
 node bin/eyemind.js examples/train-network-pl.le
-node bin/eyemind.js --check-proof examples/proof/train-network-pl-le.js examples/train-network-pl.le
+node bin/eyemind.js --check-proof examples/proof/train-network-pl-le.jsonld examples/train-network-pl.le
 ```

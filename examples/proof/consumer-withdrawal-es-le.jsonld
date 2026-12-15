@@ -1,0 +1,503 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'excluidos', 'tienda online', 'reparación-caldera', 'artículo 16(a)')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'excluidos', 'tienda online', 'pedido-anillo-grabado', 'artículo 16(c)')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'excluidos', 'tienda online', 'pedido-crema-facial', 'artículo 16(e)')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'plazos', 'tienda online', 'pedido-auriculares', date(2026, 3, 18))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'plazos', 'tienda online', 'pedido-chaqueta', date(2026, 3, 18))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'plazos', 'tienda online', 'pedido-curso-de-idiomas', date(2026, 3, 16))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'plazos', 'tienda online', 'pedido-cafetera', date(2026, 4, 24))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'válidos', 'tienda online', 'pedido-auriculares')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'válidos', 'tienda online', 'pedido-cafetera')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'válidos', 'tienda online', 'pedido-curso-de-idiomas')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'tardíos', 'tienda online', 'pedido-chaqueta')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'reembolsos', 'tienda online', 125, 'pedido-auriculares', date(2026, 3, 29))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'reembolsos', 'tienda online', 210, 'pedido-cafetera', date(2026, 5, 4))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'reembolsos', 'tienda online', 300, 'pedido-curso-de-idiomas', date(2026, 3, 24))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'retenidos', 'tienda online', 'pedido-cafetera')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'plazos', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'plazos', 'tienda online', 'pedido-auriculares', date(2026, 3, 18))",
+        "struct('le:answer', 'plazos', 'tienda online', 'pedido-chaqueta', date(2026, 3, 18))",
+        "struct('le:answer', 'plazos', 'tienda online', 'pedido-curso-de-idiomas', date(2026, 3, 16))",
+        "struct('le:answer', 'plazos', 'tienda online', 'pedido-cafetera', date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', D, E)",
+      "answers": [
+        "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-auriculares', date(2026, 3, 18))",
+        "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-chaqueta', date(2026, 3, 18))",
+        "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-curso-de-idiomas', date(2026, 3, 16))",
+        "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-cafetera', date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', F, G)",
+      "answers": [
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-auriculares', date(2026, 3, 4))",
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-chaqueta', date(2026, 3, 4))",
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-anillo-grabado', date(2026, 3, 5))",
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-crema-facial', date(2026, 3, 5))",
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-cafetera', date(2026, 3, 4))",
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-curso-de-idiomas', date(2026, 3, 2))",
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'reparación-caldera', date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', H, 14, date(2026, 3, 4))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 18), 14, date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 4), I)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 4), 20516)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20530, J)",
+      "answers": [
+        "struct('le:date_of', 20530, date(2026, 3, 18))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', 'pedido-auriculares', _10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', 'pedido-chaqueta', _10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', H, 14, date(2026, 3, 5))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 19), 14, date(2026, 3, 5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 5), L)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 5), 20517)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20531, M)",
+      "answers": [
+        "struct('le:date_of', 20531, date(2026, 3, 19))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', 'pedido-anillo-grabado', _10)",
+      "answers": [
+        "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', 'pedido-anillo-grabado', 'artículo 16(c)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', 'pedido-crema-facial', _10)",
+      "answers": [
+        "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', 'pedido-crema-facial', 'artículo 16(e)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', H, 14, date(2026, 3, 2))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 16), 14, date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 2), N)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 2), 20514)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20528, O)",
+      "answers": [
+        "struct('le:date_of', 20528, date(2026, 3, 16))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', 'pedido-curso-de-idiomas', _10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', 'reparación-caldera', _10)",
+      "answers": [
+        "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', 'reparación-caldera', 'artículo 16(a)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', P, 14, date(2026, 4, 10))",
+      "answers": [
+        "struct('le:days_after', date(2026, 4, 24), 14, date(2026, 4, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 4, 10), Q)",
+      "answers": [
+        "struct('le:day_number', date(2026, 4, 10), 20553)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20567, R)",
+      "answers": [
+        "struct('le:date_of', 20567, date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', 'pedido-cafetera', _18)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'excluidos', T, U, V)",
+      "answers": [
+        "struct('le:answer', 'excluidos', 'tienda online', 'reparación-caldera', 'artículo 16(a)')",
+        "struct('le:answer', 'excluidos', 'tienda online', 'pedido-anillo-grabado', 'artículo 16(c)')",
+        "struct('le:answer', 'excluidos', 'tienda online', 'pedido-crema-facial', 'artículo 16(e)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', W, X)",
+      "answers": [
+        "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', 'reparación-caldera', 'artículo 16(a)')",
+        "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', 'pedido-anillo-grabado', 'artículo 16(c)')",
+        "el_derecho_de_desistimiento_de_queda_excluido_por('tienda online', 'pedido-crema-facial', 'artículo 16(e)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'válidos', Y, Z)",
+      "answers": [
+        "struct('le:answer', 'válidos', 'tienda online', 'pedido-auriculares')",
+        "struct('le:answer', 'válidos', 'tienda online', 'pedido-cafetera')",
+        "struct('le:answer', 'válidos', 'tienda online', 'pedido-curso-de-idiomas')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_desistimiento_de_es_válido', 'tienda online', A1)",
+      "answers": [
+        "struct('el_desistimiento_de_es_válido', 'tienda online', 'pedido-auriculares')",
+        "struct('el_desistimiento_de_es_válido', 'tienda online', 'pedido-cafetera')",
+        "struct('el_desistimiento_de_es_válido', 'tienda online', 'pedido-curso-de-idiomas')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-auriculares', B1)",
+      "answers": [
+        "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-auriculares', date(2026, 3, 18))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-auriculares', C1)",
+      "answers": [
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-auriculares', date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-chaqueta', B1)",
+      "answers": [
+        "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-chaqueta', date(2026, 3, 18))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-chaqueta', D1)",
+      "answers": [
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-chaqueta', date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-anillo-grabado', B1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-anillo-grabado', E1)",
+      "answers": [
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-anillo-grabado', date(2026, 3, 5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-crema-facial', B1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-crema-facial', F1)",
+      "answers": [
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-crema-facial', date(2026, 3, 5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-cafetera', B1)",
+      "answers": [
+        "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-cafetera', date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-cafetera', G1)",
+      "answers": [
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-cafetera', date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-curso-de-idiomas', B1)",
+      "answers": [
+        "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'pedido-curso-de-idiomas', date(2026, 3, 16))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-curso-de-idiomas', H1)",
+      "answers": [
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'pedido-curso-de-idiomas', date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_termina_con_fecha('tienda online', 'reparación-caldera', B1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'reparación-caldera', I1)",
+      "answers": [
+        "el_plazo_de_desistimiento_de_empieza_con_fecha('tienda online', 'reparación-caldera', date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'tardíos', J1, K1)",
+      "answers": [
+        "struct('le:answer', 'tardíos', 'tienda online', 'pedido-chaqueta')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_desistimiento_de_es_tardío', 'tienda online', L1)",
+      "answers": [
+        "struct('el_desistimiento_de_es_tardío', 'tienda online', 'pedido-chaqueta')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'reembolsos', M1, N1, O1, P1)",
+      "answers": [
+        "struct('le:answer', 'reembolsos', 'tienda online', 125, 'pedido-auriculares', date(2026, 3, 29))",
+        "struct('le:answer', 'reembolsos', 'tienda online', 210, 'pedido-cafetera', date(2026, 5, 4))",
+        "struct('le:answer', 'reembolsos', 'tienda online', 300, 'pedido-curso-de-idiomas', date(2026, 3, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_comerciante_debe_reembolsar_por_a_más_tardar_con_fecha', 'tienda online', Q1, R1, S1)",
+      "answers": [
+        "struct('el_comerciante_debe_reembolsar_por_a_más_tardar_con_fecha', 'tienda online', 125, 'pedido-auriculares', date(2026, 3, 29))",
+        "struct('el_comerciante_debe_reembolsar_por_a_más_tardar_con_fecha', 'tienda online', 210, 'pedido-cafetera', date(2026, 5, 4))",
+        "struct('el_comerciante_debe_reembolsar_por_a_más_tardar_con_fecha', 'tienda online', 300, 'pedido-curso-de-idiomas', date(2026, 3, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', T1, 14, date(2026, 3, 15))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 29), 14, date(2026, 3, 15))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 15), U1)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 15), 20527)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20541, V1)",
+      "answers": [
+        "struct('le:date_of', 20541, date(2026, 3, 29))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [5, 120], W1)",
+      "answers": [
+        "struct('le:sum', [5, 120], 125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [120], X1)",
+      "answers": [
+        "struct('le:sum', [120], 120)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [], Y1)",
+      "answers": [
+        "struct('le:sum', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', T1, 14, date(2026, 4, 20))",
+      "answers": [
+        "struct('le:days_after', date(2026, 5, 4), 14, date(2026, 4, 20))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 4, 20), Z1)",
+      "answers": [
+        "struct('le:day_number', date(2026, 4, 20), 20563)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20577, A2)",
+      "answers": [
+        "struct('le:date_of', 20577, date(2026, 5, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [10, 200], W1)",
+      "answers": [
+        "struct('le:sum', [10, 200], 210)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [200], B2)",
+      "answers": [
+        "struct('le:sum', [200], 200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', T1, 14, date(2026, 3, 10))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 24), 14, date(2026, 3, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 10), C2)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 10), 20522)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20536, D2)",
+      "answers": [
+        "struct('le:date_of', 20536, date(2026, 3, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [300], W1)",
+      "answers": [
+        "struct('le:sum', [300], 300)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'retenidos', E2, F2)",
+      "answers": [
+        "struct('le:answer', 'retenidos', 'tienda online', 'pedido-cafetera')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "el_comerciante_puede_retener_el_reembolso_de('tienda online', G2)",
+      "answers": [
+        "el_comerciante_puede_retener_el_reembolso_de('tienda online', 'pedido-cafetera')"
+      ]
+    }
+  ]
+}

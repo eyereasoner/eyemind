@@ -1,0 +1,254 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/report'), iri('http://example.org/credibleObserver'), bnode('n3', 'someone'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/report'), iri('http://example.org/credibleObserver'), bnode('n3', 'someone'))",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Source",
+          "value": "iri('http://example.org/report')"
+        },
+        {
+          "variable": "G",
+          "value": "graph([rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))])"
+        },
+        {
+          "variable": "Who",
+          "value": "bnode('n3', 'someone')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/report'), iri('http://example.org/says'), graph([rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))]))",
+        "n3_graph_match(graph([rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))]), graph([rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))]), [f(bnode('n3', 'someone'))])",
+        "rdf(bnode('n3', 'someone'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Astronomer'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/report'), iri('http://example.org/says'), graph([rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))]))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('n3', 'someone'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Astronomer'))",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('http://example.org/report'), iri('http://example.org/credibleObserver'), bnode('n3', 'someone'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('http://example.org/credibleObserver'), B)",
+      "answers": [
+        "rdf(iri('http://example.org/report'), iri('http://example.org/credibleObserver'), bnode('n3', 'someone'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(C, iri('http://example.org/says'), D)",
+      "answers": [
+        "rdf(iri('http://example.org/report'), iri('http://example.org/says'), graph([rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))]))",
+        "rdf(iri('http://example.org/rumor'), iri('http://example.org/says'), graph([rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_graph_match(graph([rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))]), graph([rdf(E, iri('http://example.org/saw'), iri('http://example.org/comet'))]), [f(E)])",
+      "answers": [
+        "n3_graph_match(graph([rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))]), graph([rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))]), [f(bnode('n3', 'someone'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(F, iri('http://example.org/saw'), iri('http://example.org/comet'))], [rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))])",
+      "answers": [
+        "n3_all_members([rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))], [rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(G, iri('http://example.org/saw'), iri('http://example.org/comet')), [rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))])",
+      "answers": [
+        "n3_member(rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet')), [rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(H, iri('http://example.org/saw'), iri('http://example.org/comet')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([], [rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))])",
+      "answers": [
+        "n3_all_members([], [rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))], [rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))])",
+      "answers": [
+        "n3_all_members([rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))], [rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet')), [rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))])",
+      "answers": [
+        "n3_member(rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet')), [rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_locals([f(bnode('n3', 'someone'))], [], _8)",
+      "answers": [
+        "n3_locals([f(bnode('n3', 'someone'))], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_locals([], [], J)",
+      "answers": [
+        "n3_locals([], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sort([], K)",
+      "answers": [
+        "n3_sort([], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length([], L)",
+      "answers": [
+        "n3_length([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length([], 0)",
+      "answers": [
+        "n3_length([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('n3', 'someone'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Astronomer'))",
+      "answers": [
+        "rdf(bnode('n3', 'someone'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Astronomer'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_graph_match(graph([rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))]), graph([rdf(E, iri('http://example.org/saw'), iri('http://example.org/comet'))]), [f(E)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(M, iri('http://example.org/saw'), iri('http://example.org/comet'))], [rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(N, iri('http://example.org/saw'), iri('http://example.org/comet')), [rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_graph_match(graph([rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))]), graph([rdf(O, iri('http://example.org/waved'), iri('http://example.org/hello'))]), [f(O)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(P, iri('http://example.org/waved'), iri('http://example.org/hello'))], [rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(Q, iri('http://example.org/waved'), iri('http://example.org/hello')), [rdf(bnode('n3', 'someone'), iri('http://example.org/saw'), iri('http://example.org/comet'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(R, iri('http://example.org/waved'), iri('http://example.org/hello')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_graph_match(graph([rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))]), graph([rdf(O, iri('http://example.org/waved'), iri('http://example.org/hello'))]), [f(O)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(S, iri('http://example.org/waved'), iri('http://example.org/hello'))], [rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))])",
+      "answers": [
+        "n3_all_members([rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))], [rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(T, iri('http://example.org/waved'), iri('http://example.org/hello')), [rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))])",
+      "answers": [
+        "n3_member(rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello')), [rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([], [rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))])",
+      "answers": [
+        "n3_all_members([], [rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))], [rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))])",
+      "answers": [
+        "n3_all_members([rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))], [rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello')), [rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))])",
+      "answers": [
+        "n3_member(rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello')), [rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(qbnode('someone_2.2'), iri('http://example.org/waved'), iri('http://example.org/hello')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_locals([f(qbnode('someone_2.2'))], [], _20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(V, iri('http://example.org/wavingAstronomer'), W)",
+      "answers": []
+    }
+  ]
+}

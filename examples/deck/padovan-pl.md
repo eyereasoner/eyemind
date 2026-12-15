@@ -2,7 +2,7 @@
 
 *A tabled recursion with an accumulator computes Padovan numbers exactly, and their ratios approach the plastic constant.*
 
-[padovan-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/padovan-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/padovan-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/padovan-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/padovan-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=padovan-pl)
+[padovan-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/padovan-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/padovan-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/padovan-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/padovan-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=padovan-pl)
 
 ## The question
 
@@ -71,5 +71,5 @@ divide.
 ```sh
 node bin/eyemind.js examples/padovan-pl.pl
 node bin/eyemind.js --proof examples/padovan-pl.pl
-node bin/eyemind.js --check-proof examples/proof/padovan-pl.js examples/padovan-pl.pl
+node bin/eyemind.js --check-proof examples/proof/padovan-pl.jsonld examples/padovan-pl.pl
 ```

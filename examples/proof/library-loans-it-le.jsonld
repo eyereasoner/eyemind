@@ -1,0 +1,42 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ritardi', iri('https://example.org/library#loan1'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'promemoria', 'Ann')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'ritardi', A)",
+      "answers": [
+        "struct('le:answer', 'ritardi', iri('https://example.org/library#loan1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_in_ritardo_il', B, date(2026, 11, 28))",
+      "answers": [
+        "struct('è_in_ritardo_il', iri('https://example.org/library#loan1'), date(2026, 11, 28))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'promemoria', C)",
+      "answers": [
+        "struct('le:answer', 'promemoria', 'Ann')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "riceve_un_promemoria_il(D, date(2026, 11, 28))",
+      "answers": [
+        "riceve_un_promemoria_il('Ann', date(2026, 11, 28))"
+      ]
+    }
+  ]
+}

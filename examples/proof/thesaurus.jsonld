@@ -1,0 +1,973 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), iri('https://example.org/transport#scheme'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#activeTravel'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#cycling'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#related'), iri('https://example.org/transport#walking'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#walking'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#cycling'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), iri('https://example.org/transport#scheme'), 'default_graph')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "V_scheme",
+          "value": "iri('https://example.org/transport#scheme')"
+        },
+        {
+          "variable": "V_concept",
+          "value": "iri('https://example.org/transport#travel')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#scheme'), iri('http://www.w3.org/2004/02/skos/core#hasTopConcept'), iri('https://example.org/transport#travel'), 'default_graph')",
+        "ls_subject(iri('https://example.org/transport#travel'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#scheme'), iri('http://www.w3.org/2004/02/skos/core#hasTopConcept'), iri('https://example.org/transport#travel'), 'default_graph')",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#activeTravel')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#travel')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broader'), iri('https://example.org/transport#travel'), 'default_graph')",
+        "ls_subject(iri('https://example.org/transport#travel'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broader'), iri('https://example.org/transport#travel'), 'default_graph')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#cycling'), 'default_graph')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#cycling')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#activeTravel')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broader'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+        "ls_subject(iri('https://example.org/transport#activeTravel'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broader'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#activeTravel')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#travel')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broader'), iri('https://example.org/transport#travel'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#cycling')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#activeTravel')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broader'), iri('https://example.org/transport#activeTravel'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#cycling')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#activeTravel')"
+        },
+        {
+          "variable": "V_z",
+          "value": "iri('https://example.org/transport#travel')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#activeTravel')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#travel')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')",
+        "ls_subject(iri('https://example.org/transport#travel'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#cycling')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#activeTravel')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+        "ls_subject(iri('https://example.org/transport#activeTravel'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#cycling')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#travel')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')",
+        "ls_subject(iri('https://example.org/transport#travel'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#related'), iri('https://example.org/transport#walking'), 'default_graph')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#walking')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#cycling')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#walking'), iri('http://www.w3.org/2004/02/skos/core#related'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "ls_subject(iri('https://example.org/transport#cycling'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#walking'), iri('http://www.w3.org/2004/02/skos/core#related'), iri('https://example.org/transport#cycling'), 'default_graph')",
+      "by": "clause(9)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#biking')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#bikeTravel')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
+        "ls_subject(iri('https://example.org/transport#bikeTravel'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#cycling')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#biking')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+        "ls_subject(iri('https://example.org/transport#biking'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#bikeTravel')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#biking')"
+        },
+        {
+          "variable": "V_z",
+          "value": "iri('https://example.org/transport#cycling')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#bikeTravel')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#biking')"
+        },
+        {
+          "variable": "V_z",
+          "value": "iri('https://example.org/transport#bikeTravel')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#biking')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#cycling')"
+        },
+        {
+          "variable": "V_z",
+          "value": "iri('https://example.org/transport#biking')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#cycling')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#biking')"
+        },
+        {
+          "variable": "V_z",
+          "value": "iri('https://example.org/transport#cycling')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/transport#cycling')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/transport#biking')"
+        },
+        {
+          "variable": "V_z",
+          "value": "iri('https://example.org/transport#bikeTravel')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#walking'), 'default_graph')",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_cell",
+          "value": "bnode('thesaurus.jsonld#2', 'c14n0')"
+        },
+        {
+          "variable": "V_concept",
+          "value": "iri('https://example.org/transport#walking')"
+        },
+        {
+          "variable": "V_collection",
+          "value": "iri('https://example.org/transport#activeModes')"
+        }
+      ],
+      "uses": [
+        "rdf(bnode('thesaurus.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/transport#walking'), 'default_graph')",
+        "in_list(iri('https://example.org/transport#activeModes'), bnode('thesaurus.jsonld#2', 'c14n0'))",
+        "is_ground(iri('https://example.org/transport#activeModes'))",
+        "ls_subject(iri('https://example.org/transport#activeModes'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('thesaurus.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/transport#walking'), 'default_graph')",
+      "by": "clause(10)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "in_list(iri('https://example.org/transport#activeModes'), bnode('thesaurus.jsonld#2', 'c14n0'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_collection",
+          "value": "iri('https://example.org/transport#activeModes')"
+        },
+        {
+          "variable": "V_rest",
+          "value": "bnode('thesaurus.jsonld#2', 'c14n0')"
+        },
+        {
+          "variable": "V_cell",
+          "value": "bnode('thesaurus.jsonld#2', 'c14n1')"
+        }
+      ],
+      "uses": [
+        "rdf(bnode('thesaurus.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('thesaurus.jsonld#2', 'c14n0'), 'default_graph')",
+        "in_list(iri('https://example.org/transport#activeModes'), bnode('thesaurus.jsonld#2', 'c14n1'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('thesaurus.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('thesaurus.jsonld#2', 'c14n0'), 'default_graph')",
+      "by": "clause(13)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "in_list(iri('https://example.org/transport#activeModes'), bnode('thesaurus.jsonld#2', 'c14n1'))",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V_collection",
+          "value": "iri('https://example.org/transport#activeModes')"
+        },
+        {
+          "variable": "V_list",
+          "value": "bnode('thesaurus.jsonld#2', 'c14n1')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#memberList'), bnode('thesaurus.jsonld#2', 'c14n1'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#memberList'), bnode('thesaurus.jsonld#2', 'c14n1'), 'default_graph')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#cycling'), 'default_graph')",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_cell",
+          "value": "bnode('thesaurus.jsonld#2', 'c14n1')"
+        },
+        {
+          "variable": "V_concept",
+          "value": "iri('https://example.org/transport#cycling')"
+        },
+        {
+          "variable": "V_collection",
+          "value": "iri('https://example.org/transport#activeModes')"
+        }
+      ],
+      "uses": [
+        "rdf(bnode('thesaurus.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "in_list(iri('https://example.org/transport#activeModes'), bnode('thesaurus.jsonld#2', 'c14n1'))",
+        "is_ground(iri('https://example.org/transport#activeModes'))",
+        "ls_subject(iri('https://example.org/transport#activeModes'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('thesaurus.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/transport#cycling'), 'default_graph')",
+      "by": "clause(12)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), iri('https://example.org/transport#scheme'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#related'), iri('https://example.org/transport#walking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#walking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#cycling'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), B, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), iri('https://example.org/transport#scheme'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(C, iri('http://www.w3.org/2004/02/skos/core#hasTopConcept'), D, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#scheme'), iri('http://www.w3.org/2004/02/skos/core#hasTopConcept'), iri('https://example.org/transport#travel'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/transport#travel'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/transport#travel'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/transport#travel'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/transport#travel'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/transport#travel'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/transport#travel'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/transport#travel')",
+      "answers": [
+        "ls_iri_text('https://example.org/transport#travel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(E, iri('http://www.w3.org/2004/02/skos/core#broader'), F, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broader'), iri('https://example.org/transport#travel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broader'), iri('https://example.org/transport#activeTravel'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/transport#activeTravel'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/transport#activeTravel'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/transport#activeTravel'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/transport#activeTravel'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/transport#activeTravel'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/transport#activeTravel'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/transport#activeTravel')",
+      "answers": [
+        "ls_iri_text('https://example.org/transport#activeTravel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(G, iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), H, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), I, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), I, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(J, iri('http://www.w3.org/2004/02/skos/core#related'), K, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#related'), iri('https://example.org/transport#walking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#walking'), iri('http://www.w3.org/2004/02/skos/core#related'), iri('https://example.org/transport#cycling'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/transport#walking'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/transport#walking'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/transport#walking'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/transport#walking'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/transport#walking'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/transport#walking'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/transport#walking')",
+      "answers": [
+        "ls_iri_text('https://example.org/transport#walking')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/transport#cycling'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/transport#cycling'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/transport#cycling'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/transport#cycling'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/transport#cycling'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/transport#cycling'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/transport#cycling')",
+      "answers": [
+        "ls_iri_text('https://example.org/transport#cycling')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(L, iri('http://www.w3.org/2004/02/skos/core#exactMatch'), M, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/transport#biking'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/transport#biking'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/transport#biking'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/transport#biking'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/transport#biking'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/transport#biking'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/transport#biking')",
+      "answers": [
+        "ls_iri_text('https://example.org/transport#biking')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/transport#bikeTravel'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/transport#bikeTravel'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/transport#bikeTravel'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/transport#bikeTravel'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/transport#bikeTravel'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/transport#bikeTravel'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/transport#bikeTravel')",
+      "answers": [
+        "ls_iri_text('https://example.org/transport#bikeTravel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), N, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), N, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), N, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(O, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), P, 'default_graph')",
+      "answers": [
+        "rdf(bnode('thesaurus.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/transport#walking'), 'default_graph')",
+        "rdf(bnode('thesaurus.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/transport#cycling'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_list(Q, bnode('thesaurus.jsonld#2', 'c14n0'))",
+      "answers": [
+        "in_list(iri('https://example.org/transport#activeModes'), bnode('thesaurus.jsonld#2', 'c14n0'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(R, iri('http://www.w3.org/2004/02/skos/core#memberList'), bnode('thesaurus.jsonld#2', 'c14n0'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(S, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('thesaurus.jsonld#2', 'c14n0'), 'default_graph')",
+      "answers": [
+        "rdf(bnode('thesaurus.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('thesaurus.jsonld#2', 'c14n0'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_list(T, bnode('thesaurus.jsonld#2', 'c14n1'))",
+      "answers": [
+        "in_list(iri('https://example.org/transport#activeModes'), bnode('thesaurus.jsonld#2', 'c14n1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(U, iri('http://www.w3.org/2004/02/skos/core#memberList'), bnode('thesaurus.jsonld#2', 'c14n1'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#memberList'), bnode('thesaurus.jsonld#2', 'c14n1'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(V, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('thesaurus.jsonld#2', 'c14n1'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/transport#activeModes'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/transport#activeModes'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/transport#activeModes'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/transport#activeModes'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/transport#activeModes'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/transport#activeModes'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/transport#activeModes')",
+      "answers": [
+        "ls_iri_text('https://example.org/transport#activeModes')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(W, iri('http://www.w3.org/2004/02/skos/core#narrower'), X, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#cycling'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(Y, iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), Z, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A1, iri('http://www.w3.org/2004/02/skos/core#member'), B1, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#walking'), 'default_graph')",
+        "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#cycling'), 'default_graph')"
+      ]
+    }
+  ]
+}

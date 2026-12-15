@@ -1,6 +1,6 @@
 # Diamanteigenschaft
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-en-le)
 
@@ -36,5 +36,5 @@ Das Urteil **checked** bestätigt, dass die Hülle eine einzelne Kante repariert
 
 ```sh
 node bin/eyemind.js examples/diamond-property-de.le
-node bin/eyemind.js --check-proof examples/proof/diamond-property-de-le.js examples/diamond-property-de.le
+node bin/eyemind.js --check-proof examples/proof/diamond-property-de-le.jsonld examples/diamond-property-de.le
 ```

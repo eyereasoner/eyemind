@@ -1,0 +1,19 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 7,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'połączenia', 'połączone rozgałęzienie', 'szczyt')",
+    "struct('le:answer', 'diamenty', 'połączone rozgałęzienie', 'pierwotna', 'zachodzi')",
+    "struct('le:answer', 'diamenty', 'połączone rozgałęzienie', 'domknięcie zwrotne', 'zachodzi')",
+    "struct('le:answer', 'diamenty', 'pojedyncza krawędź', 'domknięcie zwrotne', 'zachodzi')",
+    "struct('le:answer', 'diamenty', 'pojedyncza krawędź', 'pierwotna', 'nie zachodzi')",
+    "struct('le:answer', 'diamenty', 'otwarte rozgałęzienie', 'pierwotna', 'nie zachodzi')",
+    "struct('le:answer', 'diamenty', 'otwarte rozgałęzienie', 'domknięcie zwrotne', 'nie zachodzi')"
+  ],
+  "halted": false,
+  "failures": []
+}

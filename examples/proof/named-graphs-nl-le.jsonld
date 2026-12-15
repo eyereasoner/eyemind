@@ -1,0 +1,22 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gerapporteerde_scores', 4, iri('https://example.org/study/original'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gerapporteerde_scores', 6, iri('https://example.org/study/corrected'))"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'gerapporteerde_scores', A, B)",
+      "answers": [
+        "struct('le:answer', 'gerapporteerde_scores', 4, iri('https://example.org/study/original'))",
+        "struct('le:answer', 'gerapporteerde_scores', 6, iri('https://example.org/study/corrected'))"
+      ]
+    }
+  ]
+}

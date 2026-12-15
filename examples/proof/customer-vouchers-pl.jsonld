@@ -1,0 +1,317 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['ada', skolem(9, 'Voucher', ['ada', 15]), 15])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Step",
+      "fact": "voucher('ada', skolem(9, 'Voucher', ['ada', 15]), 15)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Customer",
+          "value": "'ada'"
+        },
+        {
+          "variable": "Total",
+          "value": "15"
+        },
+        {
+          "variable": "Voucher",
+          "value": "skolem(9, 'Voucher', ['ada', 15])"
+        }
+      ],
+      "uses": [
+        "eligible('ada', 15)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "eligible('ada', 15)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Customer",
+          "value": "'ada'"
+        },
+        {
+          "variable": "Total",
+          "value": "15"
+        },
+        {
+          "variable": "_0",
+          "value": "15"
+        }
+      ],
+      "uses": [
+        "subtotal('ada', 15)",
+        "not(blocked('ada'))",
+        "once(or(and(is_number(15), unify(15, 15)), struct('$pl:eval', 15, 15)))",
+        "ge(15, 10)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "subtotal('ada', 15)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Customer",
+          "value": "'ada'"
+        },
+        {
+          "variable": "Price__1",
+          "value": "A"
+        },
+        {
+          "variable": "_2",
+          "value": "B"
+        },
+        {
+          "variable": "_3",
+          "value": "[[[3, 'pen'], 3], [[12, 'book'], 12]]"
+        },
+        {
+          "variable": "_4",
+          "value": "[[[3, 'pen'], 3], [[12, 'book'], 12]]"
+        },
+        {
+          "variable": "_5",
+          "value": "15"
+        },
+        {
+          "variable": "Total",
+          "value": "15"
+        }
+      ],
+      "uses": [
+        "customer('ada')",
+        "findall_sorted([[A, B], A], line('ada', B, A), [[[3, 'pen'], 3], [[12, 'book'], 12]])",
+        "struct('$pl:distinct', [[[3, 'pen'], 3], [[12, 'book'], 12]], [[[3, 'pen'], 3], [[12, 'book'], 12]])",
+        "struct('$pl:sum', [[[3, 'pen'], 3], [[12, 'book'], 12]], 15)",
+        "unify(15, 15)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "subtotal('bea', 7)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Customer",
+          "value": "'bea'"
+        },
+        {
+          "variable": "Price__1",
+          "value": "A"
+        },
+        {
+          "variable": "_2",
+          "value": "B"
+        },
+        {
+          "variable": "_3",
+          "value": "[[[7, 'map'], 7]]"
+        },
+        {
+          "variable": "_4",
+          "value": "[[[7, 'map'], 7]]"
+        },
+        {
+          "variable": "_5",
+          "value": "7"
+        },
+        {
+          "variable": "Total",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "customer('bea')",
+        "findall_sorted([[A, B], A], line('bea', B, A), [[[7, 'map'], 7]])",
+        "struct('$pl:distinct', [[[7, 'map'], 7]], [[[7, 'map'], 7]])",
+        "struct('$pl:sum', [[[7, 'map'], 7]], 7)",
+        "unify(7, 7)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "voucher(C, D, E)",
+      "facts": [
+        "voucher('ada', skolem(9, 'Voucher', ['ada', 15]), 15)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "eligible(C, D)",
+      "facts": [
+        "eligible('ada', 15)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "subtotal(C, D)",
+      "facts": [
+        "subtotal('ada', 15)",
+        "subtotal('bea', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B, C])",
+      "answers": [
+        "struct('$pl:answer', 1, ['ada', skolem(9, 'Voucher', ['ada', 15]), 15])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "voucher(D, E, F)",
+      "answers": [
+        "voucher('ada', skolem(9, 'Voucher', ['ada', 15]), 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "eligible(G, H)",
+      "answers": [
+        "eligible('ada', 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "subtotal(I, J)",
+      "answers": [
+        "subtotal('ada', 15)",
+        "subtotal('bea', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[3, 'pen'], 3], [[12, 'book'], 12]], _10)",
+      "answers": [
+        "struct('$pl:distinct', [[[3, 'pen'], 3], [[12, 'book'], 12]], [[[3, 'pen'], 3], [[12, 'book'], 12]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[12, 'book'], 12]], L)",
+      "answers": [
+        "struct('$pl:distinct', [[[12, 'book'], 12]], [[[12, 'book'], 12]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sum', [[[3, 'pen'], 3], [[12, 'book'], 12]], _12)",
+      "answers": [
+        "struct('$pl:sum', [[[3, 'pen'], 3], [[12, 'book'], 12]], 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sum', [[[3, 'pen'], 3], [[12, 'book'], 12]], 0, N)",
+      "answers": [
+        "struct('$pl:sum', [[[3, 'pen'], 3], [[12, 'book'], 12]], 0, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:eval', 3, O)",
+      "answers": [
+        "struct('$pl:eval', 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sum', [[[12, 'book'], 12]], 3, P)",
+      "answers": [
+        "struct('$pl:sum', [[[12, 'book'], 12]], 3, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:eval', 12, Q)",
+      "answers": [
+        "struct('$pl:eval', 12, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sum', [], 15, R)",
+      "answers": [
+        "struct('$pl:sum', [], 15, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[7, 'map'], 7]], _10)",
+      "answers": [
+        "struct('$pl:distinct', [[[7, 'map'], 7]], [[[7, 'map'], 7]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sum', [[[7, 'map'], 7]], _12)",
+      "answers": [
+        "struct('$pl:sum', [[[7, 'map'], 7]], 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sum', [[[7, 'map'], 7]], 0, S)",
+      "answers": [
+        "struct('$pl:sum', [[[7, 'map'], 7]], 0, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:eval', 7, T)",
+      "answers": [
+        "struct('$pl:eval', 7, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sum', [], 7, U)",
+      "answers": [
+        "struct('$pl:sum', [], 7, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 2)",
+      "answers": [
+        "struct('$pl:check', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "subtotal('bea', 7)",
+      "answers": [
+        "subtotal('bea', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "eligible('bea', _21)",
+      "answers": []
+    }
+  ]
+}

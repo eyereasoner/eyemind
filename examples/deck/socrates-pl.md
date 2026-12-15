@@ -2,7 +2,7 @@
 
 *Class membership follows the subclass hierarchy, in the Prolog subset compiled to LS.*
 
-[socrates-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-pl)
+[socrates-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-pl)
 
 ## The question
 
@@ -68,5 +68,5 @@ proof establishes the answers under the rule and facts.
 node bin/eyemind.js examples/socrates-pl.pl
 node bin/eyemind.js --program examples/socrates-pl.pl > /tmp/socrates-pl.js
 node bin/eyemind.js --proof examples/socrates-pl.pl
-node bin/eyemind.js --check-proof examples/proof/socrates-pl.js examples/socrates-pl.pl
+node bin/eyemind.js --check-proof examples/proof/socrates-pl.jsonld examples/socrates-pl.pl
 ```

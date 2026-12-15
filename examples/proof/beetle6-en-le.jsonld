@@ -1,0 +1,274 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'properties', 'green')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'nice')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'properties', 'nice')"
+    },
+    {
+      "@type": "Step",
+      "fact": "has_property('beetle', 'green')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Thing",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "Property",
+          "value": "'green'"
+        },
+        {
+          "variable": "ExcludedProperty",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "has_property_or('beetle', 'green', 'blue')",
+        "cannot_have_property('beetle', 'blue')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "has_property_or('beetle', 'green', 'blue')",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "is_a_car('beetle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "cannot_have_property('beetle', 'blue')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'blue'"
+        },
+        {
+          "variable": "Consequence",
+          "value": "'beautiful'"
+        },
+        {
+          "variable": "Thing",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "entails('blue', 'beautiful')",
+        "cannot_have_property('beetle', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "cannot_have_property('beetle', 'beautiful')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "is_a_car('beetle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "has_property('beetle', 'nice')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Thing",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "Property",
+          "value": "'nice'"
+        },
+        {
+          "variable": "ExcludedProperty",
+          "value": "'pretty'"
+        }
+      ],
+      "uses": [
+        "has_property_or('beetle', 'nice', 'pretty')",
+        "cannot_have_property('beetle', 'pretty')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "has_property_or('beetle', 'nice', 'pretty')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Thing",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "KnownProperty",
+          "value": "'green'"
+        },
+        {
+          "variable": "FirstProperty",
+          "value": "'nice'"
+        },
+        {
+          "variable": "SecondProperty",
+          "value": "'pretty'"
+        }
+      ],
+      "uses": [
+        "has_property('beetle', 'green')",
+        "entails_or('green', 'nice', 'pretty')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "cannot_have_property('beetle', 'pretty')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'pretty'"
+        },
+        {
+          "variable": "Consequence",
+          "value": "'beautiful'"
+        },
+        {
+          "variable": "Thing",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "entails('pretty', 'beautiful')",
+        "cannot_have_property('beetle', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "has_property(A, B)",
+      "facts": [
+        "has_property('beetle', 'green')",
+        "has_property('beetle', 'nice')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "has_property_or(A, B, C)",
+      "facts": [
+        "has_property_or('beetle', 'green', 'blue')",
+        "has_property_or('beetle', 'nice', 'pretty')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "cannot_have_property(A, B)",
+      "facts": [
+        "cannot_have_property('beetle', 'beautiful')",
+        "cannot_have_property('beetle', 'pretty')",
+        "cannot_have_property('beetle', 'blue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'nice')",
+      "answers": [
+        "struct('le:answer', 'nice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_nice('beetle')",
+      "answers": [
+        "is_nice('beetle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_property('beetle', 'nice')",
+      "answers": [
+        "has_property('beetle', 'nice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_property_or(A, B, C)",
+      "answers": [
+        "has_property_or('beetle', 'green', 'blue')",
+        "has_property_or('beetle', 'nice', 'pretty')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cannot_have_property('beetle', 'blue')",
+      "answers": [
+        "cannot_have_property('beetle', 'blue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cannot_have_property('beetle', 'pretty')",
+      "answers": [
+        "cannot_have_property('beetle', 'pretty')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cannot_have_property('beetle', 'green')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cannot_have_property('beetle', 'nice')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_property(D, E)",
+      "answers": [
+        "has_property('beetle', 'green')",
+        "has_property('beetle', 'nice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "cannot_have_property(F, 'beautiful')",
+      "answers": [
+        "cannot_have_property('beetle', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'properties', G)",
+      "answers": [
+        "struct('le:answer', 'properties', 'green')",
+        "struct('le:answer', 'properties', 'nice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_property('beetle', H)",
+      "answers": [
+        "has_property('beetle', 'green')",
+        "has_property('beetle', 'nice')"
+      ]
+    }
+  ]
+}

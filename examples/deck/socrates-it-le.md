@@ -1,6 +1,6 @@
 # Socrate è mortale
 
-[programma](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-it.le) · [risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-it.le) · [prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-it-le.js) · [rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-it-le.js) · [editor](https://eyereasoner.github.io/eyemind/playground/#example=socrates-it-le)
+[programma](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-it.le) · [risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-it.le) · [prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-it-le.jsonld) · [rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-it-le.jsonld) · [editor](https://eyereasoner.github.io/eyemind/playground/#example=socrates-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/socrates-en-le)
 
@@ -36,5 +36,5 @@ Esegui il programma e verifica la prova salvata.
 
 ```sh
 node bin/eyemind.js examples/socrates-it.le
-node bin/eyemind.js --check-proof examples/proof/socrates-it-le.js examples/socrates-it.le
+node bin/eyemind.js --check-proof examples/proof/socrates-it-le.jsonld examples/socrates-it.le
 ```

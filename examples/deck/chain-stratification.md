@@ -1,6 +1,6 @@
 # Chain-stratified examiners
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/chain-stratification.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/chain-stratification.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/chain-stratification.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/chain-stratification.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/chain-stratification.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=chain-stratification)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/chain-stratification.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/chain-stratification.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/chain-stratification.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/chain-stratification.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/chain-stratification.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=chain-stratification)
 
 ## The question
 
@@ -55,5 +55,5 @@ of student types, which holds Ann but not Tim. The report ends with
 ```sh
 node bin/eyemind.js examples/chain-stratification.jsonld examples/data/chain-stratification.jsonld
 node bin/eyemind.js --proof examples/chain-stratification.jsonld examples/data/chain-stratification.jsonld
-node bin/eyemind.js --check-proof examples/proof/chain-stratification.js examples/chain-stratification.jsonld examples/data/chain-stratification.jsonld
+node bin/eyemind.js --check-proof examples/proof/chain-stratification.jsonld examples/chain-stratification.jsonld examples/data/chain-stratification.jsonld
 ```

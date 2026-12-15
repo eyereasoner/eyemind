@@ -2,7 +2,7 @@
 
 *The atom '42', the string "42" and the integer 42 are three different values, and a quoted atom holds a complete IRI.*
 
-[values-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/values-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/values-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/values-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/values-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=values-pl)
+[values-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/values-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/values-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/values-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/values-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=values-pl)
 
 ## The question
 
@@ -67,5 +67,5 @@ against the three `value/2` facts.
 ```sh
 node bin/eyemind.js examples/values-pl.pl
 node bin/eyemind.js --proof examples/values-pl.pl
-node bin/eyemind.js --check-proof examples/proof/values-pl.js examples/values-pl.pl
+node bin/eyemind.js --check-proof examples/proof/values-pl.jsonld examples/values-pl.pl
 ```

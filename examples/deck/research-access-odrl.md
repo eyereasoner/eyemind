@@ -2,7 +2,7 @@
 
 *Ontology and thesaurus inference supply the observations an ODRL snapshot decides on.*
 
-[research-access-odrl.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/research-access-odrl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-access-odrl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-access-odrl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-access-odrl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=research-access-odrl)
+[research-access-odrl.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/research-access-odrl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-access-odrl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-access-odrl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-access-odrl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=research-access-odrl)
 
 ---
 
@@ -88,7 +88,7 @@ the mappings are right.
 ```sh
 node bin/eyemind.js --odrl --owl2rl --skos examples/research-access-odrl.ttl
 node bin/eyemind.js --odrl --owl2rl --skos --proof examples/research-access-odrl.ttl
-node bin/eyemind.js --odrl --owl2rl --skos --check-proof examples/proof/research-access-odrl.js examples/research-access-odrl.ttl
+node bin/eyemind.js --odrl --owl2rl --skos --check-proof examples/proof/research-access-odrl.jsonld examples/research-access-odrl.ttl
 ```
 
 Run with `--odrl` alone: without the mappings and the chain no constraint can

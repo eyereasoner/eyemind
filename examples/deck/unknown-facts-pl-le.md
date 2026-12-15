@@ -2,7 +2,7 @@
 
 *Puste pole i potwierdzony brak mają każde swoje własne znaczenie.*
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-nl-le)
 
@@ -67,7 +67,7 @@ czynsz pozostaje otwarty.
 
 ```sh
 node bin/eyemind.js examples/unknown-facts-pl.le
-node bin/eyemind.js --check-proof examples/proof/unknown-facts-pl-le.js examples/unknown-facts-pl.le
+node bin/eyemind.js --check-proof examples/proof/unknown-facts-pl-le.jsonld examples/unknown-facts-pl.le
 ```
 
 Podaj otwartej sprawie kwotę czynszu. Wtedy wynikają z niej między

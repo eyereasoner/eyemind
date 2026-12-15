@@ -1,0 +1,1338 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "flies('tweety', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flies('falco', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flies('mythic', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wings('tweety', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wings('falco', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wings('mythic', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flies('tweety', 'false')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flies('opus', 'false')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wings('batsy', 'false')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flies('batsy', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wings('batsy', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "swims('nemo', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wings('nemo', 'false')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flies('mythic', 'false')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flight_status('tweety', 'both')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flight_status('mythic', 'both')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wing_status('batsy', 'both')"
+    },
+    {
+      "@type": "Claim",
+      "term": "inconsistent('tweety', 'flies')"
+    },
+    {
+      "@type": "Claim",
+      "term": "needs_review('tweety', 'flies')"
+    },
+    {
+      "@type": "Claim",
+      "term": "inconsistent('mythic', 'flies')"
+    },
+    {
+      "@type": "Claim",
+      "term": "needs_review('mythic', 'flies')"
+    },
+    {
+      "@type": "Claim",
+      "term": "inconsistent('batsy', 'wings')"
+    },
+    {
+      "@type": "Claim",
+      "term": "needs_review('batsy', 'wings')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flies_safely('tweety', 'undecided')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flies_safely('mythic', 'undecided')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wings_safely('batsy', 'undecided')"
+    },
+    {
+      "@type": "Claim",
+      "term": "moves_by('tweety', 'unknown')"
+    },
+    {
+      "@type": "Claim",
+      "term": "migrates('tweety', 'undecided')"
+    },
+    {
+      "@type": "Claim",
+      "term": "moves_by('mythic', 'unknown')"
+    },
+    {
+      "@type": "Claim",
+      "term": "migrates('mythic', 'undecided')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flight_status('falco', 'true_only')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flight_status('batsy', 'true_only')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flight_status('opus', 'false_only')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wing_status('tweety', 'true_only')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wing_status('falco', 'true_only')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wing_status('mythic', 'true_only')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wing_status('nemo', 'false_only')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flies_safely('falco', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flies_safely('batsy', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "flies_safely('opus', 'false')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wings_safely('tweety', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wings_safely('falco', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wings_safely('mythic', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "wings_safely('nemo', 'false')"
+    },
+    {
+      "@type": "Claim",
+      "term": "moves_by('falco', 'flying')"
+    },
+    {
+      "@type": "Claim",
+      "term": "migrates('falco', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "moves_by('batsy', 'flying')"
+    },
+    {
+      "@type": "Claim",
+      "term": "migrates('batsy', 'true')"
+    },
+    {
+      "@type": "Claim",
+      "term": "moves_by('opus', 'walking')"
+    },
+    {
+      "@type": "Claim",
+      "term": "migrates('opus', 'false')"
+    },
+    {
+      "@type": "Step",
+      "fact": "flies('tweety', 'true')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'tweety'"
+        }
+      ],
+      "uses": [
+        "bird('tweety')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flies('falco', 'true')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'falco'"
+        }
+      ],
+      "uses": [
+        "bird('falco')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flies('mythic', 'true')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'mythic'"
+        }
+      ],
+      "uses": [
+        "bird('mythic')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flies('tweety', 'false')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'tweety'"
+        }
+      ],
+      "uses": [
+        "penguin('tweety')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flies('opus', 'false')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'opus'"
+        }
+      ],
+      "uses": [
+        "penguin('opus')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flies('batsy', 'true')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'batsy'"
+        }
+      ],
+      "uses": [
+        "bat('batsy')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flies('mythic', 'false')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'mythic'"
+        },
+        {
+          "variable": "Value",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "observed('mythic', 'flies', 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wings('tweety', 'true')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'tweety'"
+        }
+      ],
+      "uses": [
+        "bird('tweety')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wings('falco', 'true')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'falco'"
+        }
+      ],
+      "uses": [
+        "bird('falco')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wings('mythic', 'true')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'mythic'"
+        }
+      ],
+      "uses": [
+        "bird('mythic')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wings('batsy', 'false')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'batsy'"
+        }
+      ],
+      "uses": [
+        "mammal('batsy')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wings('batsy', 'true')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'batsy'"
+        }
+      ],
+      "uses": [
+        "bat('batsy')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wings('nemo', 'false')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'nemo'"
+        }
+      ],
+      "uses": [
+        "fish('nemo')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "swims('nemo', 'true')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'nemo'"
+        }
+      ],
+      "uses": [
+        "fish('nemo')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flight_status('tweety', 'both')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'tweety'"
+        }
+      ],
+      "uses": [
+        "flies('tweety', 'true')",
+        "flies('tweety', 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flight_status('mythic', 'both')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'mythic'"
+        }
+      ],
+      "uses": [
+        "flies('mythic', 'true')",
+        "flies('mythic', 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flight_status('falco', 'true_only')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'falco'"
+        }
+      ],
+      "uses": [
+        "flies('falco', 'true')",
+        "not(flies('falco', 'false'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flight_status('batsy', 'true_only')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'batsy'"
+        }
+      ],
+      "uses": [
+        "flies('batsy', 'true')",
+        "not(flies('batsy', 'false'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flight_status('opus', 'false_only')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'opus'"
+        }
+      ],
+      "uses": [
+        "flies('opus', 'false')",
+        "not(flies('opus', 'true'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wing_status('batsy', 'both')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'batsy'"
+        }
+      ],
+      "uses": [
+        "wings('batsy', 'true')",
+        "wings('batsy', 'false')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wing_status('tweety', 'true_only')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'tweety'"
+        }
+      ],
+      "uses": [
+        "wings('tweety', 'true')",
+        "not(wings('tweety', 'false'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wing_status('falco', 'true_only')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'falco'"
+        }
+      ],
+      "uses": [
+        "wings('falco', 'true')",
+        "not(wings('falco', 'false'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wing_status('mythic', 'true_only')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'mythic'"
+        }
+      ],
+      "uses": [
+        "wings('mythic', 'true')",
+        "not(wings('mythic', 'false'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wing_status('nemo', 'false_only')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'nemo'"
+        }
+      ],
+      "uses": [
+        "wings('nemo', 'false')",
+        "not(wings('nemo', 'true'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inconsistent('tweety', 'flies')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'tweety'"
+        }
+      ],
+      "uses": [
+        "flight_status('tweety', 'both')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inconsistent('mythic', 'flies')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'mythic'"
+        }
+      ],
+      "uses": [
+        "flight_status('mythic', 'both')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inconsistent('batsy', 'wings')",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'batsy'"
+        }
+      ],
+      "uses": [
+        "wing_status('batsy', 'both')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_review('tweety', 'flies')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'tweety'"
+        }
+      ],
+      "uses": [
+        "flight_status('tweety', 'both')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_review('mythic', 'flies')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'mythic'"
+        }
+      ],
+      "uses": [
+        "flight_status('mythic', 'both')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_review('batsy', 'wings')",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'batsy'"
+        }
+      ],
+      "uses": [
+        "wing_status('batsy', 'both')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flies_safely('tweety', 'undecided')",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'tweety'"
+        }
+      ],
+      "uses": [
+        "flight_status('tweety', 'both')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flies_safely('mythic', 'undecided')",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'mythic'"
+        }
+      ],
+      "uses": [
+        "flight_status('mythic', 'both')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flies_safely('falco', 'true')",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'falco'"
+        }
+      ],
+      "uses": [
+        "flight_status('falco', 'true_only')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flies_safely('batsy', 'true')",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'batsy'"
+        }
+      ],
+      "uses": [
+        "flight_status('batsy', 'true_only')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "flies_safely('opus', 'false')",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'opus'"
+        }
+      ],
+      "uses": [
+        "flight_status('opus', 'false_only')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wings_safely('batsy', 'undecided')",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'batsy'"
+        }
+      ],
+      "uses": [
+        "wing_status('batsy', 'both')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wings_safely('tweety', 'true')",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'tweety'"
+        }
+      ],
+      "uses": [
+        "wing_status('tweety', 'true_only')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wings_safely('falco', 'true')",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'falco'"
+        }
+      ],
+      "uses": [
+        "wing_status('falco', 'true_only')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wings_safely('mythic', 'true')",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'mythic'"
+        }
+      ],
+      "uses": [
+        "wing_status('mythic', 'true_only')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "wings_safely('nemo', 'false')",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'nemo'"
+        }
+      ],
+      "uses": [
+        "wing_status('nemo', 'false_only')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "moves_by('tweety', 'unknown')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'tweety'"
+        }
+      ],
+      "uses": [
+        "flight_status('tweety', 'both')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "moves_by('mythic', 'unknown')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'mythic'"
+        }
+      ],
+      "uses": [
+        "flight_status('mythic', 'both')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "moves_by('falco', 'flying')",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'falco'"
+        }
+      ],
+      "uses": [
+        "flight_status('falco', 'true_only')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "moves_by('batsy', 'flying')",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'batsy'"
+        }
+      ],
+      "uses": [
+        "flight_status('batsy', 'true_only')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "moves_by('opus', 'walking')",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'opus'"
+        }
+      ],
+      "uses": [
+        "flight_status('opus', 'false_only')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "migrates('tweety', 'undecided')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'tweety'"
+        }
+      ],
+      "uses": [
+        "flight_status('tweety', 'both')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "migrates('mythic', 'undecided')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'mythic'"
+        }
+      ],
+      "uses": [
+        "flight_status('mythic', 'both')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "migrates('falco', 'true')",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'falco'"
+        }
+      ],
+      "uses": [
+        "flight_status('falco', 'true_only')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "migrates('batsy', 'true')",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'batsy'"
+        }
+      ],
+      "uses": [
+        "flight_status('batsy', 'true_only')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "migrates('opus', 'false')",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'opus'"
+        }
+      ],
+      "uses": [
+        "flight_status('opus', 'false_only')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "flies(A, B)",
+      "facts": [
+        "flies('tweety', 'true')",
+        "flies('falco', 'true')",
+        "flies('mythic', 'true')",
+        "flies('tweety', 'false')",
+        "flies('opus', 'false')",
+        "flies('batsy', 'true')",
+        "flies('mythic', 'false')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "wings(A, B)",
+      "facts": [
+        "wings('tweety', 'true')",
+        "wings('falco', 'true')",
+        "wings('mythic', 'true')",
+        "wings('batsy', 'false')",
+        "wings('batsy', 'true')",
+        "wings('nemo', 'false')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "swims(A, B)",
+      "facts": [
+        "swims('nemo', 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "flight_status(A, B)",
+      "facts": [
+        "flight_status('tweety', 'both')",
+        "flight_status('mythic', 'both')",
+        "flight_status('falco', 'true_only')",
+        "flight_status('batsy', 'true_only')",
+        "flight_status('opus', 'false_only')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "wing_status(A, B)",
+      "facts": [
+        "wing_status('batsy', 'both')",
+        "wing_status('tweety', 'true_only')",
+        "wing_status('falco', 'true_only')",
+        "wing_status('mythic', 'true_only')",
+        "wing_status('nemo', 'false_only')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inconsistent(A, B)",
+      "facts": [
+        "inconsistent('tweety', 'flies')",
+        "inconsistent('mythic', 'flies')",
+        "inconsistent('batsy', 'wings')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "needs_review(A, B)",
+      "facts": [
+        "needs_review('tweety', 'flies')",
+        "needs_review('mythic', 'flies')",
+        "needs_review('batsy', 'wings')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "flies_safely(A, B)",
+      "facts": [
+        "flies_safely('tweety', 'undecided')",
+        "flies_safely('mythic', 'undecided')",
+        "flies_safely('falco', 'true')",
+        "flies_safely('batsy', 'true')",
+        "flies_safely('opus', 'false')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "wings_safely(A, B)",
+      "facts": [
+        "wings_safely('batsy', 'undecided')",
+        "wings_safely('tweety', 'true')",
+        "wings_safely('falco', 'true')",
+        "wings_safely('mythic', 'true')",
+        "wings_safely('nemo', 'false')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "moves_by(A, B)",
+      "facts": [
+        "moves_by('tweety', 'unknown')",
+        "moves_by('mythic', 'unknown')",
+        "moves_by('falco', 'flying')",
+        "moves_by('batsy', 'flying')",
+        "moves_by('opus', 'walking')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "migrates(A, B)",
+      "facts": [
+        "migrates('tweety', 'undecided')",
+        "migrates('mythic', 'undecided')",
+        "migrates('falco', 'true')",
+        "migrates('batsy', 'true')",
+        "migrates('opus', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flies(A, 'true')",
+      "answers": [
+        "flies('tweety', 'true')",
+        "flies('falco', 'true')",
+        "flies('mythic', 'true')",
+        "flies('batsy', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wings(B, 'true')",
+      "answers": [
+        "wings('tweety', 'true')",
+        "wings('falco', 'true')",
+        "wings('mythic', 'true')",
+        "wings('batsy', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flies(C, 'false')",
+      "answers": [
+        "flies('tweety', 'false')",
+        "flies('opus', 'false')",
+        "flies('mythic', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wings(D, 'false')",
+      "answers": [
+        "wings('batsy', 'false')",
+        "wings('nemo', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "swims(E, 'true')",
+      "answers": [
+        "swims('nemo', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flies(F, G)",
+      "answers": [
+        "flies('tweety', 'true')",
+        "flies('falco', 'true')",
+        "flies('mythic', 'true')",
+        "flies('tweety', 'false')",
+        "flies('opus', 'false')",
+        "flies('batsy', 'true')",
+        "flies('mythic', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flight_status(H, 'both')",
+      "answers": [
+        "flight_status('tweety', 'both')",
+        "flight_status('mythic', 'both')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flies('tweety', 'false')",
+      "answers": [
+        "flies('tweety', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flies('falco', 'false')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flies('mythic', 'false')",
+      "answers": [
+        "flies('mythic', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flies('batsy', 'false')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flies('tweety', 'true')",
+      "answers": [
+        "flies('tweety', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flies('opus', 'true')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flies('mythic', 'true')",
+      "answers": [
+        "flies('mythic', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flight_status(I, 'true_only')",
+      "answers": [
+        "flight_status('falco', 'true_only')",
+        "flight_status('batsy', 'true_only')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flight_status(J, 'false_only')",
+      "answers": [
+        "flight_status('opus', 'false_only')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wing_status(K, 'both')",
+      "answers": [
+        "wing_status('batsy', 'both')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wings('tweety', 'false')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wings('falco', 'false')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wings('mythic', 'false')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wings('batsy', 'false')",
+      "answers": [
+        "wings('batsy', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wings('batsy', 'true')",
+      "answers": [
+        "wings('batsy', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wings('nemo', 'true')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wing_status(L, 'true_only')",
+      "answers": [
+        "wing_status('tweety', 'true_only')",
+        "wing_status('falco', 'true_only')",
+        "wing_status('mythic', 'true_only')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wing_status(M, 'false_only')",
+      "answers": [
+        "wing_status('nemo', 'false_only')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inconsistent(N, 'flies')",
+      "answers": [
+        "inconsistent('tweety', 'flies')",
+        "inconsistent('mythic', 'flies')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_review(O, 'flies')",
+      "answers": [
+        "needs_review('tweety', 'flies')",
+        "needs_review('mythic', 'flies')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inconsistent(P, 'wings')",
+      "answers": [
+        "inconsistent('batsy', 'wings')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_review(Q, 'wings')",
+      "answers": [
+        "needs_review('batsy', 'wings')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flies_safely(R, 'true')",
+      "answers": [
+        "flies_safely('falco', 'true')",
+        "flies_safely('batsy', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flies_safely(S, 'false')",
+      "answers": [
+        "flies_safely('opus', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flies_safely(T, 'undecided')",
+      "answers": [
+        "flies_safely('tweety', 'undecided')",
+        "flies_safely('mythic', 'undecided')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wings_safely(U, 'true')",
+      "answers": [
+        "wings_safely('tweety', 'true')",
+        "wings_safely('falco', 'true')",
+        "wings_safely('mythic', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wings_safely(V, 'false')",
+      "answers": [
+        "wings_safely('nemo', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wings_safely(W, 'undecided')",
+      "answers": [
+        "wings_safely('batsy', 'undecided')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves_by(X, 'flying')",
+      "answers": [
+        "moves_by('falco', 'flying')",
+        "moves_by('batsy', 'flying')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "migrates(Y, 'true')",
+      "answers": [
+        "migrates('falco', 'true')",
+        "migrates('batsy', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves_by(Z, 'walking')",
+      "answers": [
+        "moves_by('opus', 'walking')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "migrates(A1, 'false')",
+      "answers": [
+        "migrates('opus', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves_by(B1, 'unknown')",
+      "answers": [
+        "moves_by('tweety', 'unknown')",
+        "moves_by('mythic', 'unknown')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "migrates(C1, 'undecided')",
+      "answers": [
+        "migrates('tweety', 'undecided')",
+        "migrates('mythic', 'undecided')"
+      ]
+    }
+  ]
+}

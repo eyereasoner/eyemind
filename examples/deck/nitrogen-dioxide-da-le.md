@@ -2,7 +2,7 @@
 
 *Hvilke timer lå over timegrænseværdien, og hvorfor mangler en måling?*
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/nitrogen-dioxide-da.le) · [Turtle-data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/nitrogen-dioxide-da.ttl) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/nitrogen-dioxide-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/nitrogen-dioxide-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/nitrogen-dioxide-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=nitrogen-dioxide-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/nitrogen-dioxide-da.le) · [Turtle-data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/nitrogen-dioxide-da.ttl) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/nitrogen-dioxide-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/nitrogen-dioxide-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/nitrogen-dioxide-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=nitrogen-dioxide-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-nl-le)
 
@@ -90,7 +90,7 @@ fra fuldstændige tabeller.
 
 ```sh
 node bin/eyemind.js examples/nitrogen-dioxide-da.le examples/data/nitrogen-dioxide-da.ttl
-node bin/eyemind.js --check-proof examples/proof/nitrogen-dioxide-da-le.js examples/nitrogen-dioxide-da.le examples/data/nitrogen-dioxide-da.ttl
+node bin/eyemind.js --check-proof examples/proof/nitrogen-dioxide-da-le.jsonld examples/nitrogen-dioxide-da.le examples/data/nitrogen-dioxide-da.ttl
 node bin/eyemind.js --explain examples/nitrogen-dioxide-da.le examples/data/nitrogen-dioxide-da.ttl
 ```
 

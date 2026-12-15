@@ -1,0 +1,27 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 15,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'excluidos', 'tienda online', 'reparación-caldera', 'artículo 16(a)')",
+    "struct('le:answer', 'excluidos', 'tienda online', 'pedido-anillo-grabado', 'artículo 16(c)')",
+    "struct('le:answer', 'excluidos', 'tienda online', 'pedido-crema-facial', 'artículo 16(e)')",
+    "struct('le:answer', 'plazos', 'tienda online', 'pedido-auriculares', date(2026, 3, 18))",
+    "struct('le:answer', 'plazos', 'tienda online', 'pedido-chaqueta', date(2026, 3, 18))",
+    "struct('le:answer', 'plazos', 'tienda online', 'pedido-curso-de-idiomas', date(2026, 3, 16))",
+    "struct('le:answer', 'plazos', 'tienda online', 'pedido-cafetera', date(2026, 4, 24))",
+    "struct('le:answer', 'válidos', 'tienda online', 'pedido-auriculares')",
+    "struct('le:answer', 'válidos', 'tienda online', 'pedido-cafetera')",
+    "struct('le:answer', 'válidos', 'tienda online', 'pedido-curso-de-idiomas')",
+    "struct('le:answer', 'tardíos', 'tienda online', 'pedido-chaqueta')",
+    "struct('le:answer', 'reembolsos', 'tienda online', 125, 'pedido-auriculares', date(2026, 3, 29))",
+    "struct('le:answer', 'reembolsos', 'tienda online', 210, 'pedido-cafetera', date(2026, 5, 4))",
+    "struct('le:answer', 'reembolsos', 'tienda online', 300, 'pedido-curso-de-idiomas', date(2026, 3, 24))",
+    "struct('le:answer', 'retenidos', 'tienda online', 'pedido-cafetera')"
+  ],
+  "halted": false,
+  "failures": []
+}

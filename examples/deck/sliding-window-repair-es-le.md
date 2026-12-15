@@ -1,6 +1,6 @@
 # Resolución con ventana deslizante
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/sliding-window-repair-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sliding-window-repair-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sliding-window-repair-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sliding-window-repair-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=sliding-window-repair-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/sliding-window-repair-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sliding-window-repair-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sliding-window-repair-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sliding-window-repair-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=sliding-window-repair-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le)
 
@@ -38,5 +38,5 @@ El veredicto **checked** confirma el empate en la ventana 4, la puerta cerrada d
 
 ```sh
 node bin/eyemind.js examples/sliding-window-repair-es.le
-node bin/eyemind.js --check-proof examples/proof/sliding-window-repair-es-le.js examples/sliding-window-repair-es.le
+node bin/eyemind.js --check-proof examples/proof/sliding-window-repair-es-le.jsonld examples/sliding-window-repair-es.le
 ```

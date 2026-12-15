@@ -1,6 +1,6 @@
 # Forskningsbelägg som förändras
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le)
 
@@ -38,7 +38,7 @@ Utlåtandet **checked** bekräftar att varje granskning valde rätt rapporter ur
 
 ```sh
 node bin/eyemind.js examples/research-evidence-sv.le
-node bin/eyemind.js --check-proof examples/proof/research-evidence-sv-le.js examples/research-evidence-sv.le
+node bin/eyemind.js --check-proof examples/proof/research-evidence-sv-le.jsonld examples/research-evidence-sv.le
 ```
 
 Flytta rättelsen till `2026-04-11`: granskningen den 10 april stannar då vid blandade-fynd, och utdata visar avvikelserna.

@@ -2,7 +2,7 @@
 
 *A Prolog grammar gives two trees for one sentence.*
 
-[attachment-grammar-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/attachment-grammar-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/attachment-grammar-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/attachment-grammar-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/attachment-grammar-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=attachment-grammar-pl)
+[attachment-grammar-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/attachment-grammar-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/attachment-grammar-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/attachment-grammar-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/attachment-grammar-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=attachment-grammar-pl)
 
 ## The question
 
@@ -60,7 +60,7 @@ ambiguous sentence. They represent two possible readings of the note.
 
 ```sh
 node bin/eyemind.js examples/attachment-grammar-pl.pl
-node bin/eyemind.js --check-proof examples/proof/attachment-grammar-pl.js examples/attachment-grammar-pl.pl
+node bin/eyemind.js --check-proof examples/proof/attachment-grammar-pl.jsonld examples/attachment-grammar-pl.pl
 ```
 
 Add this query to see what the grammar leaves unread.

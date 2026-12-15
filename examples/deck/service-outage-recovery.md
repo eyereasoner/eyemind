@@ -2,7 +2,7 @@
 
 *Choose repairs from their effects on business functions.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/service-outage-recovery.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/service-outage-recovery.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/service-outage-recovery.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/service-outage-recovery.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=service-outage-recovery)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/service-outage-recovery.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/service-outage-recovery.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/service-outage-recovery.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/service-outage-recovery.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=service-outage-recovery)
 
 ---
 
@@ -168,7 +168,7 @@ Why the plan works:
 
 `eyemind --proof` writes down how it reached each answer. The full proof has
 346 steps, 7 listings and 389 call tables, about 200 KB; see the
-[proof file](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/service-outage-recovery.js).
+[proof file](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/service-outage-recovery.jsonld).
 Below are its claims and the lines behind the main answer,
 `best_repair(['catalog_replica', 'bank_backup'], 3)`. The `// …` lines mark
 what is left out.
@@ -322,7 +322,7 @@ dependency model.
 eyemind examples/service-outage-recovery.jsonld
 eyemind --proof examples/service-outage-recovery.jsonld
 eyemind -c examples/service-outage-recovery.jsonld
-eyemind --check-proof examples/proof/service-outage-recovery.js examples/service-outage-recovery.jsonld
+eyemind --check-proof examples/proof/service-outage-recovery.jsonld examples/service-outage-recovery.jsonld
 eyemind --goal 'feasible_repair(Plan, Cost)' examples/service-outage-recovery.jsonld
 ```
 

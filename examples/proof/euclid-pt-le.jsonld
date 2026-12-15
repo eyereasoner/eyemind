@@ -1,0 +1,387 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'pares', 'números', 1071, 462, 21, 23562)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'pares', 'números', 35, 64, 1, 2240)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'pares', 'números', 48, 180, 12, 720)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'coprimos', 'números', 35, 64)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frações', 'números', 84, 126, 2, 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frações', 'números', 1071, 462, 51, 22)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frações', 'números', 17, 51, 1, 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'frações', 'números', 10, 7, 10, 7)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'pares', A, B, C, D, E)",
+      "answers": [
+        "struct('le:answer', 'pares', 'números', 1071, 462, 21, 23562)",
+        "struct('le:answer', 'pares', 'números', 35, 64, 1, 2240)",
+        "struct('le:answer', 'pares', 'números', 48, 180, 12, 720)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_par_e_tem_máximo_divisor_comum_e_mínimo_múltiplo_comum', 'números', F, G, H, I)",
+      "answers": [
+        "struct('o_par_e_tem_máximo_divisor_comum_e_mínimo_múltiplo_comum', 'números', 1071, 462, 21, 23562)",
+        "struct('o_par_e_tem_máximo_divisor_comum_e_mínimo_múltiplo_comum', 'números', 35, 64, 1, 2240)",
+        "struct('o_par_e_tem_máximo_divisor_comum_e_mínimo_múltiplo_comum', 'números', 48, 180, 12, 720)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 1071, 462, J)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 1071, 462, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 462, 147, K)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 462, 147, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 147, 21, L)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 147, 21, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 21, 0, M)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 21, 0, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_mínimo_múltiplo_comum_de_e_é', 'números', 1071, 462, N)",
+      "answers": [
+        "struct('o_mínimo_múltiplo_comum_de_e_é', 'números', 1071, 462, 23562)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 35, 64, J)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 35, 64, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 64, 35, O)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 64, 35, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 35, 29, P)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 35, 29, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 29, 6, Q)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 29, 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 6, 5, R)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 6, 5, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 5, 1, S)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 5, 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 1, 0, T)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 1, 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_mínimo_múltiplo_comum_de_e_é', 'números', 35, 64, N)",
+      "answers": [
+        "struct('o_mínimo_múltiplo_comum_de_e_é', 'números', 35, 64, 2240)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 48, 180, J)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 48, 180, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 180, 48, U)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 180, 48, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 48, 36, V)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 48, 36, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 36, 12, W)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 36, 12, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 12, 0, X)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 12, 0, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_mínimo_múltiplo_comum_de_e_é', 'números', 48, 180, N)",
+      "answers": [
+        "struct('o_mínimo_múltiplo_comum_de_e_é', 'números', 48, 180, 720)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'coprimos', Y, Z, A1)",
+      "answers": [
+        "struct('le:answer', 'coprimos', 'números', 35, 64)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('e_são_coprimos', 'números', B1, C1)",
+      "answers": [
+        "struct('e_são_coprimos', 'números', 35, 64)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 1071, 462, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 462, 147, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 147, 21, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 21, 0, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 35, 64, 1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 35, 64, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 64, 35, 1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 64, 35, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 35, 29, 1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 35, 29, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 29, 6, 1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 29, 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 6, 5, 1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 6, 5, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 5, 1, 1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 5, 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 1, 0, 1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 1, 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 48, 180, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 180, 48, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 48, 36, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 36, 12, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 12, 0, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'frações', D1, E1, F1, G1, H1)",
+      "answers": [
+        "struct('le:answer', 'frações', 'números', 84, 126, 2, 3)",
+        "struct('le:answer', 'frações', 'números', 1071, 462, 51, 22)",
+        "struct('le:answer', 'frações', 'números', 17, 51, 1, 3)",
+        "struct('le:answer', 'frações', 'números', 10, 7, 10, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('sobre_reduz-se_a_sobre', 'números', I1, J1, K1, L1)",
+      "answers": [
+        "struct('sobre_reduz-se_a_sobre', 'números', 84, 126, 2, 3)",
+        "struct('sobre_reduz-se_a_sobre', 'números', 1071, 462, 51, 22)",
+        "struct('sobre_reduz-se_a_sobre', 'números', 17, 51, 1, 3)",
+        "struct('sobre_reduz-se_a_sobre', 'números', 10, 7, 10, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 84, 126, M1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 84, 126, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 126, 84, N1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 126, 84, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 84, 42, O1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 84, 42, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 42, 0, P1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 42, 0, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 17, 51, M1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 17, 51, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 51, 17, Q1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 51, 17, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 17, 0, R1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 17, 0, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 10, 7, M1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 10, 7, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 7, 3, S1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 7, 3, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_máximo_divisor_comum_de_e_é', 'números', 3, 1, T1)",
+      "answers": [
+        "struct('o_máximo_divisor_comum_de_e_é', 'números', 3, 1, 1)"
+      ]
+    }
+  ]
+}

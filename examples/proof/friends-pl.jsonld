@@ -1,0 +1,159 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['milo'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['milo'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['luna'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a('milo', 'friend')",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Person",
+          "value": "'milo'"
+        },
+        {
+          "variable": "Friend",
+          "value": "'luna'"
+        }
+      ],
+      "uses": [
+        "likes('milo', 'luna')",
+        "is_a('luna', 'cat')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a('luna', 'cat')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_a(A, B)",
+      "facts": [
+        "is_a('milo', 'friend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, ['milo'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a(B, 'friend')",
+      "answers": [
+        "is_a('milo', 'friend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a('luna', 'cat')",
+      "answers": [
+        "is_a('luna', 'cat')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [C])",
+      "answers": [
+        "struct('$pl:answer', 2, ['milo'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [D])",
+      "answers": [
+        "struct('$pl:answer', 3, ['luna'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a('milo', 'friend')",
+      "answers": [
+        "is_a('milo', 'friend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['milo']], _4)",
+      "answers": [
+        "struct('$pl:distinct', [['milo']], [['milo']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['milo']], _5)",
+      "answers": [
+        "struct('$pl:count', [['milo']], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['milo']], 0, G)",
+      "answers": [
+        "struct('$pl:count', [['milo']], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 1, H)",
+      "answers": [
+        "struct('$pl:count', [], 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a('luna', 'friend')",
+      "answers": []
+    }
+  ]
+}

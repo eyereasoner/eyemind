@@ -2,7 +2,7 @@
 
 *Ten levels down a family tree of categories, ignoring every dead end on the way.*
 
-[deep-taxonomy-10.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-10.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-10.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-10.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-10.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-10)
+[deep-taxonomy-10.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-10.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-10.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-10.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-10.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-10)
 
 ---
 
@@ -192,7 +192,7 @@ eyemind examples/deep-taxonomy-10.jsonld
 eyemind --stats examples/deep-taxonomy-10.jsonld
 eyemind --proof examples/deep-taxonomy-10.jsonld
 eyemind -c examples/deep-taxonomy-10.jsonld
-eyemind --check-proof examples/proof/deep-taxonomy-10.js examples/deep-taxonomy-10.jsonld
+eyemind --check-proof examples/proof/deep-taxonomy-10.jsonld examples/deep-taxonomy-10.jsonld
 ```
 
 `--stats` adds a line counting the work: 11 inferences, one per step of the

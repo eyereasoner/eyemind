@@ -1,6 +1,6 @@
 # Four colours for the EU map
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/four-color.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/four-color.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/four-color.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/four-color.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/four-color.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=four-color)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/four-color.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/four-color.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/four-color.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/four-color.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/four-color.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=four-color)
 
 ## The question
 
@@ -60,5 +60,5 @@ colouring of one map, not the four colour theorem.
 ```sh
 node bin/eyemind.js examples/four-color.jsonld examples/data/four-color.jsonld
 node bin/eyemind.js --proof examples/four-color.jsonld examples/data/four-color.jsonld
-node bin/eyemind.js --check-proof examples/proof/four-color.js examples/four-color.jsonld examples/data/four-color.jsonld
+node bin/eyemind.js --check-proof examples/proof/four-color.jsonld examples/four-color.jsonld examples/data/four-color.jsonld
 ```

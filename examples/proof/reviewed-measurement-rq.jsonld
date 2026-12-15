@@ -1,0 +1,67 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "sparql_ask('true')"
+    },
+    {
+      "@type": "Step",
+      "fact": "sparql_ask('true')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Station",
+          "value": "A"
+        },
+        {
+          "variable": "Reading",
+          "value": "B"
+        },
+        {
+          "variable": "Review",
+          "value": "C"
+        },
+        {
+          "variable": "Rows",
+          "value": "[[iri('https://example.org/stations#northStation'), 18, iri('https://example.org/stations#northReview')]]"
+        },
+        {
+          "variable": "B",
+          "value": "'true'"
+        }
+      ],
+      "uses": [
+        "findall_sorted([A, B, C], and(srl_member([A], [[iri('https://example.org/stations#northStation')]]), rdf(A, iri('https://example.org/stations#temperatureC'), B, 'default_graph'), rdf(C, iri('https://example.org/stations#about'), triple(A, iri('https://example.org/stations#temperatureC'), B), 'default_graph'), rdf(C, iri('https://example.org/stations#status'), iri('https://example.org/stations#accepted'), 'default_graph')), [[iri('https://example.org/stations#northStation'), 18, iri('https://example.org/stations#northReview')]])",
+        "sparql_nonempty([[iri('https://example.org/stations#northStation'), 18, iri('https://example.org/stations#northReview')]], 'true')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sparql_ask(D)",
+      "facts": [
+        "sparql_ask('true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_ask(A)",
+      "answers": [
+        "sparql_ask('true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_member([B], [[iri('https://example.org/stations#northStation')]])",
+      "answers": [
+        "srl_member([iri('https://example.org/stations#northStation')], [[iri('https://example.org/stations#northStation')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_member([C], [])",
+      "answers": []
+    }
+  ]
+}

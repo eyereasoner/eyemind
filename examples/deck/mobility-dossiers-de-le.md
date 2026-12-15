@@ -2,7 +2,7 @@
 
 *Ein Beurteilungsmodell für einen Behindertenparkplatz und einen EU-Behindertenausweis.*
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le)
 
@@ -65,5 +65,5 @@ fehlenden Angaben, die aus den eingegebenen Demokriterien und Szenarien folgen.
 
 ```sh
 node bin/eyemind.js examples/mobility-dossiers-de.le
-node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-de-le.js examples/mobility-dossiers-de.le
+node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-de-le.jsonld examples/mobility-dossiers-de.le
 ```

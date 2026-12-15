@@ -2,7 +2,7 @@
 
 *A tour operator's cancellation terms as an ODRL snapshot, with its state of the world validated.*
 
-[package-holiday-odrl.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/package-holiday-odrl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/package-holiday-odrl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/package-holiday-odrl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/package-holiday-odrl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=package-holiday-odrl)
+[package-holiday-odrl.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/package-holiday-odrl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/package-holiday-odrl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/package-holiday-odrl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/package-holiday-odrl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=package-holiday-odrl)
 
 ---
 
@@ -83,7 +83,7 @@ or which fee is owed.
 ```sh
 node bin/eyemind.js --odrl --shacl examples/package-holiday-odrl.ttl
 node bin/eyemind.js --odrl --shacl --proof examples/package-holiday-odrl.ttl
-node bin/eyemind.js --odrl --shacl --check-proof examples/proof/package-holiday-odrl.js examples/package-holiday-odrl.ttl
+node bin/eyemind.js --odrl --shacl --check-proof examples/proof/package-holiday-odrl.jsonld examples/package-holiday-odrl.ttl
 ```
 
 Give r8 the role `:leadTraveller` and it is allowed. Give r2 a second

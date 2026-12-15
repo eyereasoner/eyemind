@@ -1,0 +1,54 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'afgørelser', 'testtilfælde', 'testansøgning', 'bevilget')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'afgørelser', 'testtilfælde', 'grænsetilfælde', 'afvist')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'beløb', 'testtilfælde', 'testansøgning', 1234568)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'beløb', 'testtilfælde', 'grænsetilfælde', 0)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'afgørelser', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'afgørelser', 'testtilfælde', 'testansøgning', 'bevilget')",
+        "struct('le:answer', 'afgørelser', 'testtilfælde', 'grænsetilfælde', 'afvist')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('får_afgørelsen', 'testtilfælde', D, E)",
+      "answers": [
+        "struct('får_afgørelsen', 'testtilfælde', 'testansøgning', 'bevilget')",
+        "struct('får_afgørelsen', 'testtilfælde', 'grænsetilfælde', 'afvist')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'beløb', F, G, H)",
+      "answers": [
+        "struct('le:answer', 'beløb', 'testtilfælde', 'testansøgning', 1234568)",
+        "struct('le:answer', 'beløb', 'testtilfælde', 'grænsetilfælde', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('får_et_tillæg_på_hundrededele_af_en_eurocent', 'testtilfælde', I, J)",
+      "answers": [
+        "struct('får_et_tillæg_på_hundrededele_af_en_eurocent', 'testtilfælde', 'testansøgning', 1234568)",
+        "struct('får_et_tillæg_på_hundrededele_af_en_eurocent', 'testtilfælde', 'grænsetilfælde', 0)"
+      ]
+    }
+  ]
+}

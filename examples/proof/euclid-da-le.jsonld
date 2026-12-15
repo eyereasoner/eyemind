@@ -1,0 +1,387 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'par', 'tal', 1071, 462, 21, 23562)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'par', 'tal', 35, 64, 1, 2240)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'par', 'tal', 48, 180, 12, 720)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'primiske', 'tal', 35, 64)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'brøker', 'tal', 84, 126, 2, 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'brøker', 'tal', 1071, 462, 51, 22)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'brøker', 'tal', 17, 51, 1, 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'brøker', 'tal', 10, 7, 10, 7)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'par', A, B, C, D, E)",
+      "answers": [
+        "struct('le:answer', 'par', 'tal', 1071, 462, 21, 23562)",
+        "struct('le:answer', 'par', 'tal', 35, 64, 1, 2240)",
+        "struct('le:answer', 'par', 'tal', 48, 180, 12, 720)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('parret_og_har_største_fælles_divisor_og_mindste_fælles_multiplum', 'tal', F, G, H, I)",
+      "answers": [
+        "struct('parret_og_har_største_fælles_divisor_og_mindste_fælles_multiplum', 'tal', 1071, 462, 21, 23562)",
+        "struct('parret_og_har_største_fælles_divisor_og_mindste_fælles_multiplum', 'tal', 35, 64, 1, 2240)",
+        "struct('parret_og_har_største_fælles_divisor_og_mindste_fælles_multiplum', 'tal', 48, 180, 12, 720)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 1071, 462, J)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 1071, 462, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 462, 147, K)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 462, 147, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 147, 21, L)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 147, 21, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 21, 0, M)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 21, 0, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('mindste_fælles_multiplum_for_og_er', 'tal', 1071, 462, N)",
+      "answers": [
+        "struct('mindste_fælles_multiplum_for_og_er', 'tal', 1071, 462, 23562)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 35, 64, J)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 35, 64, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 64, 35, O)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 64, 35, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 35, 29, P)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 35, 29, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 29, 6, Q)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 29, 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 6, 5, R)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 6, 5, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 5, 1, S)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 5, 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 1, 0, T)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 1, 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('mindste_fælles_multiplum_for_og_er', 'tal', 35, 64, N)",
+      "answers": [
+        "struct('mindste_fælles_multiplum_for_og_er', 'tal', 35, 64, 2240)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 48, 180, J)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 48, 180, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 180, 48, U)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 180, 48, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 48, 36, V)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 48, 36, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 36, 12, W)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 36, 12, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 12, 0, X)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 12, 0, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('mindste_fælles_multiplum_for_og_er', 'tal', 48, 180, N)",
+      "answers": [
+        "struct('mindste_fælles_multiplum_for_og_er', 'tal', 48, 180, 720)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'primiske', Y, Z, A1)",
+      "answers": [
+        "struct('le:answer', 'primiske', 'tal', 35, 64)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "og_er_indbyrdes_primiske('tal', B1, C1)",
+      "answers": [
+        "og_er_indbyrdes_primiske('tal', 35, 64)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 1071, 462, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 462, 147, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 147, 21, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 21, 0, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 35, 64, 1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 35, 64, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 64, 35, 1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 64, 35, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 35, 29, 1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 35, 29, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 29, 6, 1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 29, 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 6, 5, 1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 6, 5, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 5, 1, 1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 5, 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 1, 0, 1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 1, 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 48, 180, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 180, 48, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 48, 36, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 36, 12, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 12, 0, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'brøker', D1, E1, F1, G1, H1)",
+      "answers": [
+        "struct('le:answer', 'brøker', 'tal', 84, 126, 2, 3)",
+        "struct('le:answer', 'brøker', 'tal', 1071, 462, 51, 22)",
+        "struct('le:answer', 'brøker', 'tal', 17, 51, 1, 3)",
+        "struct('le:answer', 'brøker', 'tal', 10, 7, 10, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "over_forkortes_til_over('tal', I1, J1, K1, L1)",
+      "answers": [
+        "over_forkortes_til_over('tal', 84, 126, 2, 3)",
+        "over_forkortes_til_over('tal', 1071, 462, 51, 22)",
+        "over_forkortes_til_over('tal', 17, 51, 1, 3)",
+        "over_forkortes_til_over('tal', 10, 7, 10, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 84, 126, M1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 84, 126, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 126, 84, N1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 126, 84, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 84, 42, O1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 84, 42, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 42, 0, P1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 42, 0, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 17, 51, M1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 17, 51, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 51, 17, Q1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 51, 17, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 17, 0, R1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 17, 0, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 10, 7, M1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 10, 7, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 7, 3, S1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 7, 3, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('største_fælles_divisor_for_og_er', 'tal', 3, 1, T1)",
+      "answers": [
+        "struct('største_fælles_divisor_for_og_er', 'tal', 3, 1, 1)"
+      ]
+    }
+  ]
+}

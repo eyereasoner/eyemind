@@ -2,7 +2,7 @@
 
 *Hoeveel weegt een mol glucose, exact tot op de milligram?*
 
-[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-nl-le)
+[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-nl-le.jsonld) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-nl-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-en-le)
 
@@ -79,7 +79,7 @@ de gehele getallen houden elke som en elk aandeel exact.
 
 ```sh
 node bin/eyemind.js examples/molar-mass-nl.le
-node bin/eyemind.js --check-proof examples/proof/molar-mass-nl-le.js examples/molar-mass-nl.le
+node bin/eyemind.js --check-proof examples/proof/molar-mass-nl-le.jsonld examples/molar-mass-nl.le
 node bin/eyemind.js --explain examples/molar-mass-nl.le
 ```
 

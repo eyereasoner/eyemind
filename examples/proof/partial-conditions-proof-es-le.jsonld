@@ -1,0 +1,88 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Ada', 'Ada', 'mayor-de-65', 'fecha-de-nacimiento')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Ada', 'Ada', 'ingresos-bajo-límite', 'dato-de-ingresos')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Bo', 'Bo', 'mayor-de-65', 'confirmación-de-prueba')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Bo', 'Bo', 'ingresos-bajo-límite', 'confirmación-de-prueba')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'tarjeta de descuento', 'solicitudes ficticias', 'solicitud-Ada', 'Ada')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'tarjeta de descuento', 'solicitudes ficticias', 'solicitud-Bo', 'Bo')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'fundamentos', A, B, C, D, E)",
+      "answers": [
+        "struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Ada', 'Ada', 'mayor-de-65', 'fecha-de-nacimiento')",
+        "struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Ada', 'Ada', 'ingresos-bajo-límite', 'dato-de-ingresos')",
+        "struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Bo', 'Bo', 'mayor-de-65', 'confirmación-de-prueba')",
+        "struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Bo', 'Bo', 'ingresos-bajo-límite', 'confirmación-de-prueba')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_demuestra_mediante('solicitudes ficticias', F, G, H, I)",
+      "answers": [
+        "de_demuestra_mediante('solicitudes ficticias', 'solicitud-Ada', 'Ada', 'mayor-de-65', 'fecha-de-nacimiento')",
+        "de_demuestra_mediante('solicitudes ficticias', 'solicitud-Ada', 'Ada', 'ingresos-bajo-límite', 'dato-de-ingresos')",
+        "de_demuestra_mediante('solicitudes ficticias', 'solicitud-Bo', 'Bo', 'mayor-de-65', 'confirmación-de-prueba')",
+        "de_demuestra_mediante('solicitudes ficticias', 'solicitud-Bo', 'Bo', 'ingresos-bajo-límite', 'confirmación-de-prueba')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'tarjeta de descuento', J, K, L)",
+      "answers": [
+        "struct('le:answer', 'tarjeta de descuento', 'solicitudes ficticias', 'solicitud-Ada', 'Ada')",
+        "struct('le:answer', 'tarjeta de descuento', 'solicitudes ficticias', 'solicitud-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_cumple_las_condiciones_de_la_tarjeta_de_descuento('solicitudes ficticias', M, N)",
+      "answers": [
+        "de_cumple_las_condiciones_de_la_tarjeta_de_descuento('solicitudes ficticias', 'solicitud-Ada', 'Ada')",
+        "de_cumple_las_condiciones_de_la_tarjeta_de_descuento('solicitudes ficticias', 'solicitud-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_demuestra_mediante('solicitudes ficticias', O, P, 'mayor-de-65', Q)",
+      "answers": [
+        "de_demuestra_mediante('solicitudes ficticias', 'solicitud-Ada', 'Ada', 'mayor-de-65', 'fecha-de-nacimiento')",
+        "de_demuestra_mediante('solicitudes ficticias', 'solicitud-Bo', 'Bo', 'mayor-de-65', 'confirmación-de-prueba')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_demuestra_mediante('solicitudes ficticias', 'solicitud-Ada', 'Ada', 'ingresos-bajo-límite', R)",
+      "answers": [
+        "de_demuestra_mediante('solicitudes ficticias', 'solicitud-Ada', 'Ada', 'ingresos-bajo-límite', 'dato-de-ingresos')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_demuestra_mediante('solicitudes ficticias', 'solicitud-Bo', 'Bo', 'ingresos-bajo-límite', R)",
+      "answers": [
+        "de_demuestra_mediante('solicitudes ficticias', 'solicitud-Bo', 'Bo', 'ingresos-bajo-límite', 'confirmación-de-prueba')"
+      ]
+    }
+  ]
+}

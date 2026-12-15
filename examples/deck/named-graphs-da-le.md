@@ -1,6 +1,6 @@
 # Navngivne grafer
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/named-graphs-da.le) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/named-graphs-da.trig) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/named-graphs-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/named-graphs-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/named-graphs-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=named-graphs-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/named-graphs-da.le) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/named-graphs-da.trig) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/named-graphs-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/named-graphs-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/named-graphs-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=named-graphs-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-en-le)
 
@@ -31,5 +31,5 @@ Resultatet **checked** bekræfter begge scorer med de tilhørende grafnavne.
 
 ```sh
 node bin/eyemind.js examples/named-graphs-da.le examples/data/named-graphs-da.trig
-node bin/eyemind.js --check-proof examples/proof/named-graphs-da-le.js examples/named-graphs-da.le examples/data/named-graphs-da.trig
+node bin/eyemind.js --check-proof examples/proof/named-graphs-da-le.jsonld examples/named-graphs-da.le examples/data/named-graphs-da.trig
 ```

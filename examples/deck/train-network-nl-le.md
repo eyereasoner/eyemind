@@ -2,7 +2,7 @@
 
 *Welke steden bereikt een treinreis vanuit Amsterdam, rond de cycli van het netwerk?*
 
-[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=train-network-nl-le)
+[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-nl-le.jsonld) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-nl-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=train-network-nl-le)
 
 [English](https://eyereasoner.github.io/eyemind/examples/deck/train-network-en-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/train-network-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/train-network-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/train-network-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/train-network-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/train-network-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/train-network-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/train-network-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/train-network-pl-le)
 
@@ -81,7 +81,7 @@ amsterdam bereikt amsterdam
 
 ```sh
 node bin/eyemind.js examples/train-network-nl.le
-node bin/eyemind.js --check-proof examples/proof/train-network-nl-le.js examples/train-network-nl.le
+node bin/eyemind.js --check-proof examples/proof/train-network-nl-le.jsonld examples/train-network-nl.le
 node bin/eyemind.js --explain examples/train-network-nl.le
 ```
 

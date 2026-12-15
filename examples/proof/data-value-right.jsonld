@@ -1,0 +1,1986 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "analysis('value_transparency', 'knowing that and how one\\'s data creates value, including in AI training', 'by interpretation', ['AI Act art. 53(1)(d)', 'GDPR art. 13-15'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "analysis('use_control', 'deciding on the uses through which one\\'s data creates value', 'by interpretation', ['GDPR art. 21', 'GDPR art. 7(3)'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "analysis('value_mobility', 'taking one\\'s data elsewhere, to have value created there', 'by interpretation', ['DMA art. 6(9)', 'GDPR art. 20'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "analysis('value_recognition', 'the law acknowledging that personal data has economic value', 'in existing law', ['Directive 2019/770 art. 3(1)'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "analysis('collective_exercise', 'exercising the right together, through an intermediary', 'by interpretation', ['DGA ch. III'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "analysis('individual_enforcement', 'enforcing the right oneself, before a court', 'in existing law', ['GDPR art. 79 and 82'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "analysis('value_share', 'receiving a share of the value one\\'s data creates', 'needs an autonomous right', [])"
+    },
+    {
+      "@type": "Claim",
+      "term": "evaluation('interpret_existing_law', ['collective_exercise', 'individual_enforcement', 'use_control', 'value_mobility', 'value_recognition', 'value_transparency'], [unaddressed('value_share')])"
+    },
+    {
+      "@type": "Claim",
+      "term": "evaluation('extend_portability', ['value_mobility', 'value_transparency'], [unaddressed('collective_exercise'), unaddressed('use_control'), unaddressed('value_share')])"
+    },
+    {
+      "@type": "Claim",
+      "term": "evaluation('data_dividend', ['collective_exercise', 'value_share'], ['gives the data subject no claim of their own', unaddressed('use_control'), unaddressed('value_mobility'), unaddressed('value_transparency')])"
+    },
+    {
+      "@type": "Claim",
+      "term": "evaluation('data_ownership', ['individual_enforcement', 'use_control', 'value_mobility', 'value_share'], ['treats personal data as a commodity', unaddressed('collective_exercise'), unaddressed('value_transparency')])"
+    },
+    {
+      "@type": "Claim",
+      "term": "evaluation('autonomous_right', ['collective_exercise', 'individual_enforcement', 'use_control', 'value_mobility', 'value_recognition', 'value_share', 'value_transparency'], [])"
+    },
+    {
+      "@type": "Claim",
+      "term": "recommended('autonomous_right')"
+    },
+    {
+      "@type": "Step",
+      "fact": "analysis('value_transparency', 'knowing that and how one\\'s data creates value, including in AI training', 'by interpretation', ['AI Act art. 53(1)(d)', 'GDPR art. 13-15'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_transparency'"
+        },
+        {
+          "variable": "Meaning",
+          "value": "'knowing that and how one\\'s data creates value, including in AI training'"
+        },
+        {
+          "variable": "How",
+          "value": "'by interpretation'"
+        },
+        {
+          "variable": "P",
+          "value": "A"
+        },
+        {
+          "variable": "D",
+          "value": "B"
+        },
+        {
+          "variable": "W",
+          "value": "C"
+        },
+        {
+          "variable": "Provisions",
+          "value": "['AI Act art. 53(1)(d)', 'GDPR art. 13-15']"
+        }
+      ],
+      "uses": [
+        "component('value_transparency', 'knowing that and how one\\'s data creates value, including in AI training')",
+        "fit('value_transparency', 'by interpretation')",
+        "findall_sorted(A, anchor(A, 'value_transparency', B, C), ['AI Act art. 53(1)(d)', 'GDPR art. 13-15'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fit('value_transparency', 'by interpretation')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_transparency'"
+        }
+      ],
+      "uses": [
+        "anchored('value_transparency')",
+        "not(fully_anchored('value_transparency'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "anchored('value_transparency')",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'GDPR art. 13-15'"
+        },
+        {
+          "variable": "C",
+          "value": "'value_transparency'"
+        },
+        {
+          "variable": "D",
+          "value": "'partial'"
+        },
+        {
+          "variable": "W",
+          "value": "'information on purposes and recipients, not on the value created'"
+        }
+      ],
+      "uses": [
+        "anchor('GDPR art. 13-15', 'value_transparency', 'partial', 'information on purposes and recipients, not on the value created')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "analysis('use_control', 'deciding on the uses through which one\\'s data creates value', 'by interpretation', ['GDPR art. 21', 'GDPR art. 7(3)'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'use_control'"
+        },
+        {
+          "variable": "Meaning",
+          "value": "'deciding on the uses through which one\\'s data creates value'"
+        },
+        {
+          "variable": "How",
+          "value": "'by interpretation'"
+        },
+        {
+          "variable": "P",
+          "value": "A"
+        },
+        {
+          "variable": "D",
+          "value": "B"
+        },
+        {
+          "variable": "W",
+          "value": "C"
+        },
+        {
+          "variable": "Provisions",
+          "value": "['GDPR art. 21', 'GDPR art. 7(3)']"
+        }
+      ],
+      "uses": [
+        "component('use_control', 'deciding on the uses through which one\\'s data creates value')",
+        "fit('use_control', 'by interpretation')",
+        "findall_sorted(A, anchor(A, 'use_control', B, C), ['GDPR art. 21', 'GDPR art. 7(3)'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fit('use_control', 'by interpretation')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'use_control'"
+        }
+      ],
+      "uses": [
+        "anchored('use_control')",
+        "not(fully_anchored('use_control'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "anchored('use_control')",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'GDPR art. 7(3)'"
+        },
+        {
+          "variable": "C",
+          "value": "'use_control'"
+        },
+        {
+          "variable": "D",
+          "value": "'partial'"
+        },
+        {
+          "variable": "W",
+          "value": "'consent can be withdrawn at any time, where processing rests on consent'"
+        }
+      ],
+      "uses": [
+        "anchor('GDPR art. 7(3)', 'use_control', 'partial', 'consent can be withdrawn at any time, where processing rests on consent')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "analysis('value_mobility', 'taking one\\'s data elsewhere, to have value created there', 'by interpretation', ['DMA art. 6(9)', 'GDPR art. 20'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_mobility'"
+        },
+        {
+          "variable": "Meaning",
+          "value": "'taking one\\'s data elsewhere, to have value created there'"
+        },
+        {
+          "variable": "How",
+          "value": "'by interpretation'"
+        },
+        {
+          "variable": "P",
+          "value": "A"
+        },
+        {
+          "variable": "D",
+          "value": "B"
+        },
+        {
+          "variable": "W",
+          "value": "C"
+        },
+        {
+          "variable": "Provisions",
+          "value": "['DMA art. 6(9)', 'GDPR art. 20']"
+        }
+      ],
+      "uses": [
+        "component('value_mobility', 'taking one\\'s data elsewhere, to have value created there')",
+        "fit('value_mobility', 'by interpretation')",
+        "findall_sorted(A, anchor(A, 'value_mobility', B, C), ['DMA art. 6(9)', 'GDPR art. 20'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fit('value_mobility', 'by interpretation')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_mobility'"
+        }
+      ],
+      "uses": [
+        "anchored('value_mobility')",
+        "not(fully_anchored('value_mobility'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "anchored('value_mobility')",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'GDPR art. 20'"
+        },
+        {
+          "variable": "C",
+          "value": "'value_mobility'"
+        },
+        {
+          "variable": "D",
+          "value": "'partial'"
+        },
+        {
+          "variable": "W",
+          "value": "'portability of data the data subject provided, on consent or contract'"
+        }
+      ],
+      "uses": [
+        "anchor('GDPR art. 20', 'value_mobility', 'partial', 'portability of data the data subject provided, on consent or contract')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "analysis('value_recognition', 'the law acknowledging that personal data has economic value', 'in existing law', ['Directive 2019/770 art. 3(1)'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_recognition'"
+        },
+        {
+          "variable": "Meaning",
+          "value": "'the law acknowledging that personal data has economic value'"
+        },
+        {
+          "variable": "How",
+          "value": "'in existing law'"
+        },
+        {
+          "variable": "P",
+          "value": "A"
+        },
+        {
+          "variable": "D",
+          "value": "B"
+        },
+        {
+          "variable": "W",
+          "value": "C"
+        },
+        {
+          "variable": "Provisions",
+          "value": "['Directive 2019/770 art. 3(1)']"
+        }
+      ],
+      "uses": [
+        "component('value_recognition', 'the law acknowledging that personal data has economic value')",
+        "fit('value_recognition', 'in existing law')",
+        "findall_sorted(A, anchor(A, 'value_recognition', B, C), ['Directive 2019/770 art. 3(1)'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fit('value_recognition', 'in existing law')",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_recognition'"
+        }
+      ],
+      "uses": [
+        "fully_anchored('value_recognition')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fully_anchored('value_recognition')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'Directive 2019/770 art. 3(1)'"
+        },
+        {
+          "variable": "C",
+          "value": "'value_recognition'"
+        },
+        {
+          "variable": "W",
+          "value": "'personal data recognized as what a consumer may provide in exchange for digital content'"
+        }
+      ],
+      "uses": [
+        "anchor('Directive 2019/770 art. 3(1)', 'value_recognition', 'full', 'personal data recognized as what a consumer may provide in exchange for digital content')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "analysis('collective_exercise', 'exercising the right together, through an intermediary', 'by interpretation', ['DGA ch. III'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'collective_exercise'"
+        },
+        {
+          "variable": "Meaning",
+          "value": "'exercising the right together, through an intermediary'"
+        },
+        {
+          "variable": "How",
+          "value": "'by interpretation'"
+        },
+        {
+          "variable": "P",
+          "value": "A"
+        },
+        {
+          "variable": "D",
+          "value": "B"
+        },
+        {
+          "variable": "W",
+          "value": "C"
+        },
+        {
+          "variable": "Provisions",
+          "value": "['DGA ch. III']"
+        }
+      ],
+      "uses": [
+        "component('collective_exercise', 'exercising the right together, through an intermediary')",
+        "fit('collective_exercise', 'by interpretation')",
+        "findall_sorted(A, anchor(A, 'collective_exercise', B, C), ['DGA ch. III'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fit('collective_exercise', 'by interpretation')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'collective_exercise'"
+        }
+      ],
+      "uses": [
+        "anchored('collective_exercise')",
+        "not(fully_anchored('collective_exercise'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "anchored('collective_exercise')",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'DGA ch. III'"
+        },
+        {
+          "variable": "C",
+          "value": "'collective_exercise'"
+        },
+        {
+          "variable": "D",
+          "value": "'partial'"
+        },
+        {
+          "variable": "W",
+          "value": "'data intermediation services, without bargaining over value'"
+        }
+      ],
+      "uses": [
+        "anchor('DGA ch. III', 'collective_exercise', 'partial', 'data intermediation services, without bargaining over value')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "analysis('individual_enforcement', 'enforcing the right oneself, before a court', 'in existing law', ['GDPR art. 79 and 82'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'individual_enforcement'"
+        },
+        {
+          "variable": "Meaning",
+          "value": "'enforcing the right oneself, before a court'"
+        },
+        {
+          "variable": "How",
+          "value": "'in existing law'"
+        },
+        {
+          "variable": "P",
+          "value": "A"
+        },
+        {
+          "variable": "D",
+          "value": "B"
+        },
+        {
+          "variable": "W",
+          "value": "C"
+        },
+        {
+          "variable": "Provisions",
+          "value": "['GDPR art. 79 and 82']"
+        }
+      ],
+      "uses": [
+        "component('individual_enforcement', 'enforcing the right oneself, before a court')",
+        "fit('individual_enforcement', 'in existing law')",
+        "findall_sorted(A, anchor(A, 'individual_enforcement', B, C), ['GDPR art. 79 and 82'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fit('individual_enforcement', 'in existing law')",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'individual_enforcement'"
+        }
+      ],
+      "uses": [
+        "fully_anchored('individual_enforcement')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fully_anchored('individual_enforcement')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'GDPR art. 79 and 82'"
+        },
+        {
+          "variable": "C",
+          "value": "'individual_enforcement'"
+        },
+        {
+          "variable": "W",
+          "value": "'a judicial remedy and compensation for the data subject'"
+        }
+      ],
+      "uses": [
+        "anchor('GDPR art. 79 and 82', 'individual_enforcement', 'full', 'a judicial remedy and compensation for the data subject')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "analysis('value_share', 'receiving a share of the value one\\'s data creates', 'needs an autonomous right', [])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_share'"
+        },
+        {
+          "variable": "Meaning",
+          "value": "'receiving a share of the value one\\'s data creates'"
+        },
+        {
+          "variable": "How",
+          "value": "'needs an autonomous right'"
+        },
+        {
+          "variable": "P",
+          "value": "A"
+        },
+        {
+          "variable": "D",
+          "value": "B"
+        },
+        {
+          "variable": "W",
+          "value": "C"
+        },
+        {
+          "variable": "Provisions",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "component('value_share', 'receiving a share of the value one\\'s data creates')",
+        "fit('value_share', 'needs an autonomous right')",
+        "findall_sorted(A, anchor(A, 'value_share', B, C), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fit('value_share', 'needs an autonomous right')",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_share'"
+        }
+      ],
+      "uses": [
+        "gap('value_share')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "gap('value_share')",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_share'"
+        },
+        {
+          "variable": "Description",
+          "value": "'receiving a share of the value one\\'s data creates'"
+        }
+      ],
+      "uses": [
+        "component('value_share', 'receiving a share of the value one\\'s data creates')",
+        "not(anchored('value_share'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "anchored('value_recognition')",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'Directive 2019/770 art. 3(1)'"
+        },
+        {
+          "variable": "C",
+          "value": "'value_recognition'"
+        },
+        {
+          "variable": "D",
+          "value": "'full'"
+        },
+        {
+          "variable": "W",
+          "value": "'personal data recognized as what a consumer may provide in exchange for digital content'"
+        }
+      ],
+      "uses": [
+        "anchor('Directive 2019/770 art. 3(1)', 'value_recognition', 'full', 'personal data recognized as what a consumer may provide in exchange for digital content')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "anchored('individual_enforcement')",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'GDPR art. 79 and 82'"
+        },
+        {
+          "variable": "C",
+          "value": "'individual_enforcement'"
+        },
+        {
+          "variable": "D",
+          "value": "'full'"
+        },
+        {
+          "variable": "W",
+          "value": "'a judicial remedy and compensation for the data subject'"
+        }
+      ],
+      "uses": [
+        "anchor('GDPR art. 79 and 82', 'individual_enforcement', 'full', 'a judicial remedy and compensation for the data subject')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluation('interpret_existing_law', ['collective_exercise', 'individual_enforcement', 'use_control', 'value_mobility', 'value_recognition', 'value_transparency'], [unaddressed('value_share')])",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'interpret_existing_law'"
+        },
+        {
+          "variable": "F",
+          "value": "'right'"
+        },
+        {
+          "variable": "C",
+          "value": "D"
+        },
+        {
+          "variable": "Delivered",
+          "value": "['collective_exercise', 'individual_enforcement', 'use_control', 'value_mobility', 'value_recognition', 'value_transparency']"
+        },
+        {
+          "variable": "Why",
+          "value": "E"
+        },
+        {
+          "variable": "Objections",
+          "value": "[unaddressed('value_share')]"
+        }
+      ],
+      "uses": [
+        "option('interpret_existing_law', 'right')",
+        "findall_sorted(D, delivers('interpret_existing_law', D), ['collective_exercise', 'individual_enforcement', 'use_control', 'value_mobility', 'value_recognition', 'value_transparency'])",
+        "findall_sorted(E, objection('interpret_existing_law', E), [unaddressed('value_share')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluation('extend_portability', ['value_mobility', 'value_transparency'], [unaddressed('collective_exercise'), unaddressed('use_control'), unaddressed('value_share')])",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'extend_portability'"
+        },
+        {
+          "variable": "F",
+          "value": "'right'"
+        },
+        {
+          "variable": "C",
+          "value": "D"
+        },
+        {
+          "variable": "Delivered",
+          "value": "['value_mobility', 'value_transparency']"
+        },
+        {
+          "variable": "Why",
+          "value": "E"
+        },
+        {
+          "variable": "Objections",
+          "value": "[unaddressed('collective_exercise'), unaddressed('use_control'), unaddressed('value_share')]"
+        }
+      ],
+      "uses": [
+        "option('extend_portability', 'right')",
+        "findall_sorted(D, delivers('extend_portability', D), ['value_mobility', 'value_transparency'])",
+        "findall_sorted(E, objection('extend_portability', E), [unaddressed('collective_exercise'), unaddressed('use_control'), unaddressed('value_share')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluation('data_dividend', ['collective_exercise', 'value_share'], ['gives the data subject no claim of their own', unaddressed('use_control'), unaddressed('value_mobility'), unaddressed('value_transparency')])",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'data_dividend'"
+        },
+        {
+          "variable": "F",
+          "value": "'levy'"
+        },
+        {
+          "variable": "C",
+          "value": "D"
+        },
+        {
+          "variable": "Delivered",
+          "value": "['collective_exercise', 'value_share']"
+        },
+        {
+          "variable": "Why",
+          "value": "E"
+        },
+        {
+          "variable": "Objections",
+          "value": "['gives the data subject no claim of their own', unaddressed('use_control'), unaddressed('value_mobility'), unaddressed('value_transparency')]"
+        }
+      ],
+      "uses": [
+        "option('data_dividend', 'levy')",
+        "findall_sorted(D, delivers('data_dividend', D), ['collective_exercise', 'value_share'])",
+        "findall_sorted(E, objection('data_dividend', E), ['gives the data subject no claim of their own', unaddressed('use_control'), unaddressed('value_mobility'), unaddressed('value_transparency')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluation('data_ownership', ['individual_enforcement', 'use_control', 'value_mobility', 'value_share'], ['treats personal data as a commodity', unaddressed('collective_exercise'), unaddressed('value_transparency')])",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'data_ownership'"
+        },
+        {
+          "variable": "F",
+          "value": "'property'"
+        },
+        {
+          "variable": "C",
+          "value": "D"
+        },
+        {
+          "variable": "Delivered",
+          "value": "['individual_enforcement', 'use_control', 'value_mobility', 'value_share']"
+        },
+        {
+          "variable": "Why",
+          "value": "E"
+        },
+        {
+          "variable": "Objections",
+          "value": "['treats personal data as a commodity', unaddressed('collective_exercise'), unaddressed('value_transparency')]"
+        }
+      ],
+      "uses": [
+        "option('data_ownership', 'property')",
+        "findall_sorted(D, delivers('data_ownership', D), ['individual_enforcement', 'use_control', 'value_mobility', 'value_share'])",
+        "findall_sorted(E, objection('data_ownership', E), ['treats personal data as a commodity', unaddressed('collective_exercise'), unaddressed('value_transparency')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluation('autonomous_right', ['collective_exercise', 'individual_enforcement', 'use_control', 'value_mobility', 'value_recognition', 'value_share', 'value_transparency'], [])",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'autonomous_right'"
+        },
+        {
+          "variable": "F",
+          "value": "'inalienable_right'"
+        },
+        {
+          "variable": "C",
+          "value": "D"
+        },
+        {
+          "variable": "Delivered",
+          "value": "['collective_exercise', 'individual_enforcement', 'use_control', 'value_mobility', 'value_recognition', 'value_share', 'value_transparency']"
+        },
+        {
+          "variable": "Why",
+          "value": "E"
+        },
+        {
+          "variable": "Objections",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "option('autonomous_right', 'inalienable_right')",
+        "findall_sorted(D, delivers('autonomous_right', D), ['collective_exercise', 'individual_enforcement', 'use_control', 'value_mobility', 'value_recognition', 'value_share', 'value_transparency'])",
+        "findall_sorted(E, objection('autonomous_right', E), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "delivers('interpret_existing_law', 'value_transparency')",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_transparency'"
+        }
+      ],
+      "uses": [
+        "anchored('value_transparency')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "delivers('interpret_existing_law', 'use_control')",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'use_control'"
+        }
+      ],
+      "uses": [
+        "anchored('use_control')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "delivers('interpret_existing_law', 'value_mobility')",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_mobility'"
+        }
+      ],
+      "uses": [
+        "anchored('value_mobility')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "delivers('interpret_existing_law', 'value_recognition')",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_recognition'"
+        }
+      ],
+      "uses": [
+        "anchored('value_recognition')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "delivers('interpret_existing_law', 'collective_exercise')",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'collective_exercise'"
+        }
+      ],
+      "uses": [
+        "anchored('collective_exercise')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "delivers('interpret_existing_law', 'individual_enforcement')",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'individual_enforcement'"
+        }
+      ],
+      "uses": [
+        "anchored('individual_enforcement')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objection('data_ownership', 'treats personal data as a commodity')",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'data_ownership'"
+        },
+        {
+          "variable": "F",
+          "value": "'property'"
+        }
+      ],
+      "uses": [
+        "option('data_ownership', 'property')",
+        "commodifies('property')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objection('interpret_existing_law', unaddressed('value_share'))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'interpret_existing_law'"
+        },
+        {
+          "variable": "F",
+          "value": "'right'"
+        },
+        {
+          "variable": "C",
+          "value": "'value_share'"
+        }
+      ],
+      "uses": [
+        "option('interpret_existing_law', 'right')",
+        "needs_development('value_share')",
+        "not(delivers('interpret_existing_law', 'value_share'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_development('value_share')",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_share'"
+        },
+        {
+          "variable": "Meaning",
+          "value": "'receiving a share of the value one\\'s data creates'"
+        }
+      ],
+      "uses": [
+        "component('value_share', 'receiving a share of the value one\\'s data creates')",
+        "not(fully_anchored('value_share'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objection('extend_portability', unaddressed('use_control'))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'extend_portability'"
+        },
+        {
+          "variable": "F",
+          "value": "'right'"
+        },
+        {
+          "variable": "C",
+          "value": "'use_control'"
+        }
+      ],
+      "uses": [
+        "option('extend_portability', 'right')",
+        "needs_development('use_control')",
+        "not(delivers('extend_portability', 'use_control'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_development('use_control')",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'use_control'"
+        },
+        {
+          "variable": "Meaning",
+          "value": "'deciding on the uses through which one\\'s data creates value'"
+        }
+      ],
+      "uses": [
+        "component('use_control', 'deciding on the uses through which one\\'s data creates value')",
+        "not(fully_anchored('use_control'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objection('extend_portability', unaddressed('collective_exercise'))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'extend_portability'"
+        },
+        {
+          "variable": "F",
+          "value": "'right'"
+        },
+        {
+          "variable": "C",
+          "value": "'collective_exercise'"
+        }
+      ],
+      "uses": [
+        "option('extend_portability', 'right')",
+        "needs_development('collective_exercise')",
+        "not(delivers('extend_portability', 'collective_exercise'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_development('collective_exercise')",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'collective_exercise'"
+        },
+        {
+          "variable": "Meaning",
+          "value": "'exercising the right together, through an intermediary'"
+        }
+      ],
+      "uses": [
+        "component('collective_exercise', 'exercising the right together, through an intermediary')",
+        "not(fully_anchored('collective_exercise'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objection('extend_portability', unaddressed('value_share'))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'extend_portability'"
+        },
+        {
+          "variable": "F",
+          "value": "'right'"
+        },
+        {
+          "variable": "C",
+          "value": "'value_share'"
+        }
+      ],
+      "uses": [
+        "option('extend_portability', 'right')",
+        "needs_development('value_share')",
+        "not(delivers('extend_portability', 'value_share'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objection('data_dividend', unaddressed('value_transparency'))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'data_dividend'"
+        },
+        {
+          "variable": "F",
+          "value": "'levy'"
+        },
+        {
+          "variable": "C",
+          "value": "'value_transparency'"
+        }
+      ],
+      "uses": [
+        "option('data_dividend', 'levy')",
+        "needs_development('value_transparency')",
+        "not(delivers('data_dividend', 'value_transparency'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_development('value_transparency')",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_transparency'"
+        },
+        {
+          "variable": "Meaning",
+          "value": "'knowing that and how one\\'s data creates value, including in AI training'"
+        }
+      ],
+      "uses": [
+        "component('value_transparency', 'knowing that and how one\\'s data creates value, including in AI training')",
+        "not(fully_anchored('value_transparency'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objection('data_dividend', unaddressed('use_control'))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'data_dividend'"
+        },
+        {
+          "variable": "F",
+          "value": "'levy'"
+        },
+        {
+          "variable": "C",
+          "value": "'use_control'"
+        }
+      ],
+      "uses": [
+        "option('data_dividend', 'levy')",
+        "needs_development('use_control')",
+        "not(delivers('data_dividend', 'use_control'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objection('data_dividend', unaddressed('value_mobility'))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'data_dividend'"
+        },
+        {
+          "variable": "F",
+          "value": "'levy'"
+        },
+        {
+          "variable": "C",
+          "value": "'value_mobility'"
+        }
+      ],
+      "uses": [
+        "option('data_dividend', 'levy')",
+        "needs_development('value_mobility')",
+        "not(delivers('data_dividend', 'value_mobility'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_development('value_mobility')",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'value_mobility'"
+        },
+        {
+          "variable": "Meaning",
+          "value": "'taking one\\'s data elsewhere, to have value created there'"
+        }
+      ],
+      "uses": [
+        "component('value_mobility', 'taking one\\'s data elsewhere, to have value created there')",
+        "not(fully_anchored('value_mobility'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objection('data_ownership', unaddressed('value_transparency'))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'data_ownership'"
+        },
+        {
+          "variable": "F",
+          "value": "'property'"
+        },
+        {
+          "variable": "C",
+          "value": "'value_transparency'"
+        }
+      ],
+      "uses": [
+        "option('data_ownership', 'property')",
+        "needs_development('value_transparency')",
+        "not(delivers('data_ownership', 'value_transparency'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objection('data_ownership', unaddressed('collective_exercise'))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'data_ownership'"
+        },
+        {
+          "variable": "F",
+          "value": "'property'"
+        },
+        {
+          "variable": "C",
+          "value": "'collective_exercise'"
+        }
+      ],
+      "uses": [
+        "option('data_ownership', 'property')",
+        "needs_development('collective_exercise')",
+        "not(delivers('data_ownership', 'collective_exercise'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objection('data_dividend', 'gives the data subject no claim of their own')",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'data_dividend'"
+        },
+        {
+          "variable": "F",
+          "value": "'levy'"
+        }
+      ],
+      "uses": [
+        "option('data_dividend', 'levy')",
+        "not(own_claim('levy'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "recommended('autonomous_right')",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'autonomous_right'"
+        },
+        {
+          "variable": "F",
+          "value": "'inalienable_right'"
+        }
+      ],
+      "uses": [
+        "option('autonomous_right', 'inalienable_right')",
+        "not(objectionable('autonomous_right'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objectionable('data_ownership')",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'data_ownership'"
+        },
+        {
+          "variable": "Why",
+          "value": "'treats personal data as a commodity'"
+        }
+      ],
+      "uses": [
+        "objection('data_ownership', 'treats personal data as a commodity')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objectionable('interpret_existing_law')",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'interpret_existing_law'"
+        },
+        {
+          "variable": "Why",
+          "value": "unaddressed('value_share')"
+        }
+      ],
+      "uses": [
+        "objection('interpret_existing_law', unaddressed('value_share'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objectionable('extend_portability')",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'extend_portability'"
+        },
+        {
+          "variable": "Why",
+          "value": "unaddressed('use_control')"
+        }
+      ],
+      "uses": [
+        "objection('extend_portability', unaddressed('use_control'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "objectionable('data_dividend')",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "O",
+          "value": "'data_dividend'"
+        },
+        {
+          "variable": "Why",
+          "value": "unaddressed('value_transparency')"
+        }
+      ],
+      "uses": [
+        "objection('data_dividend', unaddressed('value_transparency'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "analysis(F, G, H, I)",
+      "facts": [
+        "analysis('value_transparency', 'knowing that and how one\\'s data creates value, including in AI training', 'by interpretation', ['AI Act art. 53(1)(d)', 'GDPR art. 13-15'])",
+        "analysis('use_control', 'deciding on the uses through which one\\'s data creates value', 'by interpretation', ['GDPR art. 21', 'GDPR art. 7(3)'])",
+        "analysis('value_mobility', 'taking one\\'s data elsewhere, to have value created there', 'by interpretation', ['DMA art. 6(9)', 'GDPR art. 20'])",
+        "analysis('value_recognition', 'the law acknowledging that personal data has economic value', 'in existing law', ['Directive 2019/770 art. 3(1)'])",
+        "analysis('collective_exercise', 'exercising the right together, through an intermediary', 'by interpretation', ['DGA ch. III'])",
+        "analysis('individual_enforcement', 'enforcing the right oneself, before a court', 'in existing law', ['GDPR art. 79 and 82'])",
+        "analysis('value_share', 'receiving a share of the value one\\'s data creates', 'needs an autonomous right', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "fit(F, G)",
+      "facts": [
+        "fit('value_recognition', 'in existing law')",
+        "fit('individual_enforcement', 'in existing law')",
+        "fit('value_transparency', 'by interpretation')",
+        "fit('use_control', 'by interpretation')",
+        "fit('value_mobility', 'by interpretation')",
+        "fit('collective_exercise', 'by interpretation')",
+        "fit('value_share', 'needs an autonomous right')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "fully_anchored(F)",
+      "facts": [
+        "fully_anchored('value_recognition')",
+        "fully_anchored('individual_enforcement')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "anchored(F)",
+      "facts": [
+        "anchored('value_transparency')",
+        "anchored('use_control')",
+        "anchored('value_mobility')",
+        "anchored('value_recognition')",
+        "anchored('collective_exercise')",
+        "anchored('individual_enforcement')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "gap(F)",
+      "facts": [
+        "gap('value_share')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "evaluation(F, G, H)",
+      "facts": [
+        "evaluation('interpret_existing_law', ['collective_exercise', 'individual_enforcement', 'use_control', 'value_mobility', 'value_recognition', 'value_transparency'], [unaddressed('value_share')])",
+        "evaluation('extend_portability', ['value_mobility', 'value_transparency'], [unaddressed('collective_exercise'), unaddressed('use_control'), unaddressed('value_share')])",
+        "evaluation('data_dividend', ['collective_exercise', 'value_share'], ['gives the data subject no claim of their own', unaddressed('use_control'), unaddressed('value_mobility'), unaddressed('value_transparency')])",
+        "evaluation('data_ownership', ['individual_enforcement', 'use_control', 'value_mobility', 'value_share'], ['treats personal data as a commodity', unaddressed('collective_exercise'), unaddressed('value_transparency')])",
+        "evaluation('autonomous_right', ['collective_exercise', 'individual_enforcement', 'use_control', 'value_mobility', 'value_recognition', 'value_share', 'value_transparency'], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "delivers(F, G)",
+      "facts": [
+        "delivers('interpret_existing_law', 'value_transparency')",
+        "delivers('interpret_existing_law', 'use_control')",
+        "delivers('interpret_existing_law', 'value_mobility')",
+        "delivers('interpret_existing_law', 'value_recognition')",
+        "delivers('interpret_existing_law', 'collective_exercise')",
+        "delivers('interpret_existing_law', 'individual_enforcement')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "objection(F, G)",
+      "facts": [
+        "objection('data_ownership', 'treats personal data as a commodity')",
+        "objection('interpret_existing_law', unaddressed('value_share'))",
+        "objection('extend_portability', unaddressed('use_control'))",
+        "objection('extend_portability', unaddressed('collective_exercise'))",
+        "objection('extend_portability', unaddressed('value_share'))",
+        "objection('data_dividend', unaddressed('value_transparency'))",
+        "objection('data_dividend', unaddressed('use_control'))",
+        "objection('data_dividend', unaddressed('value_mobility'))",
+        "objection('data_ownership', unaddressed('value_transparency'))",
+        "objection('data_ownership', unaddressed('collective_exercise'))",
+        "objection('data_dividend', 'gives the data subject no claim of their own')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "needs_development(F)",
+      "facts": [
+        "needs_development('value_transparency')",
+        "needs_development('use_control')",
+        "needs_development('value_mobility')",
+        "needs_development('collective_exercise')",
+        "needs_development('value_share')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "recommended(F)",
+      "facts": [
+        "recommended('autonomous_right')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "objectionable(F)",
+      "facts": [
+        "objectionable('data_ownership')",
+        "objectionable('interpret_existing_law')",
+        "objectionable('extend_portability')",
+        "objectionable('data_dividend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "analysis(A, B, C, D)",
+      "answers": [
+        "analysis('value_transparency', 'knowing that and how one\\'s data creates value, including in AI training', 'by interpretation', ['AI Act art. 53(1)(d)', 'GDPR art. 13-15'])",
+        "analysis('use_control', 'deciding on the uses through which one\\'s data creates value', 'by interpretation', ['GDPR art. 21', 'GDPR art. 7(3)'])",
+        "analysis('value_mobility', 'taking one\\'s data elsewhere, to have value created there', 'by interpretation', ['DMA art. 6(9)', 'GDPR art. 20'])",
+        "analysis('value_recognition', 'the law acknowledging that personal data has economic value', 'in existing law', ['Directive 2019/770 art. 3(1)'])",
+        "analysis('collective_exercise', 'exercising the right together, through an intermediary', 'by interpretation', ['DGA ch. III'])",
+        "analysis('individual_enforcement', 'enforcing the right oneself, before a court', 'in existing law', ['GDPR art. 79 and 82'])",
+        "analysis('value_share', 'receiving a share of the value one\\'s data creates', 'needs an autonomous right', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fit('value_transparency', E)",
+      "answers": [
+        "fit('value_transparency', 'by interpretation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fit('use_control', E)",
+      "answers": [
+        "fit('use_control', 'by interpretation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fit('value_mobility', E)",
+      "answers": [
+        "fit('value_mobility', 'by interpretation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fit('value_recognition', E)",
+      "answers": [
+        "fit('value_recognition', 'in existing law')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fit('collective_exercise', E)",
+      "answers": [
+        "fit('collective_exercise', 'by interpretation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fit('individual_enforcement', E)",
+      "answers": [
+        "fit('individual_enforcement', 'in existing law')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fit('value_share', E)",
+      "answers": [
+        "fit('value_share', 'needs an autonomous right')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fully_anchored(F)",
+      "answers": [
+        "fully_anchored('value_recognition')",
+        "fully_anchored('individual_enforcement')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "anchored(G)",
+      "answers": [
+        "anchored('value_transparency')",
+        "anchored('use_control')",
+        "anchored('value_mobility')",
+        "anchored('value_recognition')",
+        "anchored('collective_exercise')",
+        "anchored('individual_enforcement')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fully_anchored('value_transparency')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fully_anchored('use_control')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fully_anchored('value_mobility')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fully_anchored('value_recognition')",
+      "answers": [
+        "fully_anchored('value_recognition')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fully_anchored('collective_exercise')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fully_anchored('individual_enforcement')",
+      "answers": [
+        "fully_anchored('individual_enforcement')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gap(H)",
+      "answers": [
+        "gap('value_share')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "anchored('value_transparency')",
+      "answers": [
+        "anchored('value_transparency')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "anchored('use_control')",
+      "answers": [
+        "anchored('use_control')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "anchored('value_mobility')",
+      "answers": [
+        "anchored('value_mobility')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "anchored('value_recognition')",
+      "answers": [
+        "anchored('value_recognition')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "anchored('collective_exercise')",
+      "answers": [
+        "anchored('collective_exercise')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "anchored('individual_enforcement')",
+      "answers": [
+        "anchored('individual_enforcement')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "anchored('value_share')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluation(I, J, K)",
+      "answers": [
+        "evaluation('interpret_existing_law', ['collective_exercise', 'individual_enforcement', 'use_control', 'value_mobility', 'value_recognition', 'value_transparency'], [unaddressed('value_share')])",
+        "evaluation('extend_portability', ['value_mobility', 'value_transparency'], [unaddressed('collective_exercise'), unaddressed('use_control'), unaddressed('value_share')])",
+        "evaluation('data_dividend', ['collective_exercise', 'value_share'], ['gives the data subject no claim of their own', unaddressed('use_control'), unaddressed('value_mobility'), unaddressed('value_transparency')])",
+        "evaluation('data_ownership', ['individual_enforcement', 'use_control', 'value_mobility', 'value_share'], ['treats personal data as a commodity', unaddressed('collective_exercise'), unaddressed('value_transparency')])",
+        "evaluation('autonomous_right', ['collective_exercise', 'individual_enforcement', 'use_control', 'value_mobility', 'value_recognition', 'value_share', 'value_transparency'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('interpret_existing_law', L)",
+      "answers": [
+        "delivers('interpret_existing_law', 'value_transparency')",
+        "delivers('interpret_existing_law', 'use_control')",
+        "delivers('interpret_existing_law', 'value_mobility')",
+        "delivers('interpret_existing_law', 'value_recognition')",
+        "delivers('interpret_existing_law', 'collective_exercise')",
+        "delivers('interpret_existing_law', 'individual_enforcement')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "objection('interpret_existing_law', M)",
+      "answers": [
+        "objection('interpret_existing_law', unaddressed('value_share'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('extend_portability', L)",
+      "answers": [
+        "delivers('extend_portability', 'value_mobility')",
+        "delivers('extend_portability', 'value_transparency')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "objection('extend_portability', M)",
+      "answers": [
+        "objection('extend_portability', unaddressed('use_control'))",
+        "objection('extend_portability', unaddressed('collective_exercise'))",
+        "objection('extend_portability', unaddressed('value_share'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('data_dividend', L)",
+      "answers": [
+        "delivers('data_dividend', 'value_share')",
+        "delivers('data_dividend', 'collective_exercise')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "objection('data_dividend', M)",
+      "answers": [
+        "objection('data_dividend', unaddressed('value_transparency'))",
+        "objection('data_dividend', unaddressed('use_control'))",
+        "objection('data_dividend', unaddressed('value_mobility'))",
+        "objection('data_dividend', 'gives the data subject no claim of their own')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('data_ownership', L)",
+      "answers": [
+        "delivers('data_ownership', 'value_share')",
+        "delivers('data_ownership', 'use_control')",
+        "delivers('data_ownership', 'value_mobility')",
+        "delivers('data_ownership', 'individual_enforcement')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "objection('data_ownership', M)",
+      "answers": [
+        "objection('data_ownership', 'treats personal data as a commodity')",
+        "objection('data_ownership', unaddressed('value_transparency'))",
+        "objection('data_ownership', unaddressed('collective_exercise'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('autonomous_right', L)",
+      "answers": [
+        "delivers('autonomous_right', 'value_transparency')",
+        "delivers('autonomous_right', 'use_control')",
+        "delivers('autonomous_right', 'value_mobility')",
+        "delivers('autonomous_right', 'value_recognition')",
+        "delivers('autonomous_right', 'collective_exercise')",
+        "delivers('autonomous_right', 'individual_enforcement')",
+        "delivers('autonomous_right', 'value_share')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "objection('autonomous_right', M)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_development(N)",
+      "answers": [
+        "needs_development('value_transparency')",
+        "needs_development('use_control')",
+        "needs_development('value_mobility')",
+        "needs_development('collective_exercise')",
+        "needs_development('value_share')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('interpret_existing_law', 'value_transparency')",
+      "answers": [
+        "delivers('interpret_existing_law', 'value_transparency')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('interpret_existing_law', 'use_control')",
+      "answers": [
+        "delivers('interpret_existing_law', 'use_control')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('interpret_existing_law', 'value_mobility')",
+      "answers": [
+        "delivers('interpret_existing_law', 'value_mobility')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('interpret_existing_law', 'collective_exercise')",
+      "answers": [
+        "delivers('interpret_existing_law', 'collective_exercise')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('interpret_existing_law', 'value_share')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('extend_portability', 'value_transparency')",
+      "answers": [
+        "delivers('extend_portability', 'value_transparency')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('extend_portability', 'use_control')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('extend_portability', 'value_mobility')",
+      "answers": [
+        "delivers('extend_portability', 'value_mobility')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('extend_portability', 'collective_exercise')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('extend_portability', 'value_share')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('data_dividend', 'value_transparency')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('data_dividend', 'use_control')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('data_dividend', 'value_mobility')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('data_dividend', 'collective_exercise')",
+      "answers": [
+        "delivers('data_dividend', 'collective_exercise')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('data_dividend', 'value_share')",
+      "answers": [
+        "delivers('data_dividend', 'value_share')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('data_ownership', 'value_transparency')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('data_ownership', 'use_control')",
+      "answers": [
+        "delivers('data_ownership', 'use_control')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('data_ownership', 'value_mobility')",
+      "answers": [
+        "delivers('data_ownership', 'value_mobility')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('data_ownership', 'collective_exercise')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('data_ownership', 'value_share')",
+      "answers": [
+        "delivers('data_ownership', 'value_share')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('autonomous_right', 'value_transparency')",
+      "answers": [
+        "delivers('autonomous_right', 'value_transparency')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('autonomous_right', 'use_control')",
+      "answers": [
+        "delivers('autonomous_right', 'use_control')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('autonomous_right', 'value_mobility')",
+      "answers": [
+        "delivers('autonomous_right', 'value_mobility')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('autonomous_right', 'collective_exercise')",
+      "answers": [
+        "delivers('autonomous_right', 'collective_exercise')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "delivers('autonomous_right', 'value_share')",
+      "answers": [
+        "delivers('autonomous_right', 'value_share')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fully_anchored('value_share')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "recommended(O)",
+      "answers": [
+        "recommended('autonomous_right')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "objectionable('interpret_existing_law')",
+      "answers": [
+        "objectionable('interpret_existing_law')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "objectionable('extend_portability')",
+      "answers": [
+        "objectionable('extend_portability')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "objectionable('data_dividend')",
+      "answers": [
+        "objectionable('data_dividend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "objectionable('data_ownership')",
+      "answers": [
+        "objectionable('data_ownership')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "objectionable('autonomous_right')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "objection(P, Q)",
+      "answers": [
+        "objection('data_ownership', 'treats personal data as a commodity')",
+        "objection('interpret_existing_law', unaddressed('value_share'))",
+        "objection('extend_portability', unaddressed('use_control'))",
+        "objection('extend_portability', unaddressed('collective_exercise'))",
+        "objection('extend_portability', unaddressed('value_share'))",
+        "objection('data_dividend', unaddressed('value_transparency'))",
+        "objection('data_dividend', unaddressed('use_control'))",
+        "objection('data_dividend', unaddressed('value_mobility'))",
+        "objection('data_ownership', unaddressed('value_transparency'))",
+        "objection('data_ownership', unaddressed('collective_exercise'))",
+        "objection('data_dividend', 'gives the data subject no claim of their own')"
+      ]
+    }
+  ]
+}

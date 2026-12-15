@@ -1,0 +1,503 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'uitgesloten', 'webwinkel', 'ketelreparatie', 'artikel 16(a)')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'uitgesloten', 'webwinkel', 'gegraveerde-ringbestelling', 'artikel 16(c)')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'uitgesloten', 'webwinkel', 'gezichtscrèmebestelling', 'artikel 16(e)')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'termijnen', 'webwinkel', 'koptelefoonbestelling', date(2026, 3, 18))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'termijnen', 'webwinkel', 'jasbestelling', date(2026, 3, 18))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'termijnen', 'webwinkel', 'taalcursusbestelling', date(2026, 3, 16))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'termijnen', 'webwinkel', 'koffiemachinebestelling', date(2026, 4, 24))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'geldig', 'webwinkel', 'koptelefoonbestelling')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'geldig', 'webwinkel', 'koffiemachinebestelling')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'geldig', 'webwinkel', 'taalcursusbestelling')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'laat', 'webwinkel', 'jasbestelling')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'terugbetalingen', 'webwinkel', 125, 'koptelefoonbestelling', date(2026, 3, 29))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'terugbetalingen', 'webwinkel', 210, 'koffiemachinebestelling', date(2026, 5, 4))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'terugbetalingen', 'webwinkel', 300, 'taalcursusbestelling', date(2026, 3, 24))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ingehouden', 'webwinkel', 'koffiemachinebestelling')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'termijnen', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'termijnen', 'webwinkel', 'koptelefoonbestelling', date(2026, 3, 18))",
+        "struct('le:answer', 'termijnen', 'webwinkel', 'jasbestelling', date(2026, 3, 18))",
+        "struct('le:answer', 'termijnen', 'webwinkel', 'taalcursusbestelling', date(2026, 3, 16))",
+        "struct('le:answer', 'termijnen', 'webwinkel', 'koffiemachinebestelling', date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_eindigt_op('webwinkel', D, E)",
+      "answers": [
+        "de_herroepingstermijn_van_eindigt_op('webwinkel', 'koptelefoonbestelling', date(2026, 3, 18))",
+        "de_herroepingstermijn_van_eindigt_op('webwinkel', 'jasbestelling', date(2026, 3, 18))",
+        "de_herroepingstermijn_van_eindigt_op('webwinkel', 'taalcursusbestelling', date(2026, 3, 16))",
+        "de_herroepingstermijn_van_eindigt_op('webwinkel', 'koffiemachinebestelling', date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_begint_op('webwinkel', F, G)",
+      "answers": [
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'koptelefoonbestelling', date(2026, 3, 4))",
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'jasbestelling', date(2026, 3, 4))",
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'gegraveerde-ringbestelling', date(2026, 3, 5))",
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'gezichtscrèmebestelling', date(2026, 3, 5))",
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'koffiemachinebestelling', date(2026, 3, 4))",
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'taalcursusbestelling', date(2026, 3, 2))",
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'ketelreparatie', date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', H, 14, date(2026, 3, 4))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 18), 14, date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 4), I)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 4), 20516)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20530, J)",
+      "answers": [
+        "struct('le:date_of', 20530, date(2026, 3, 18))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', 'koptelefoonbestelling', _10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', 'jasbestelling', _10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', H, 14, date(2026, 3, 5))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 19), 14, date(2026, 3, 5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 5), L)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 5), 20517)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20531, M)",
+      "answers": [
+        "struct('le:date_of', 20531, date(2026, 3, 19))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', 'gegraveerde-ringbestelling', _10)",
+      "answers": [
+        "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', 'gegraveerde-ringbestelling', 'artikel 16(c)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', 'gezichtscrèmebestelling', _10)",
+      "answers": [
+        "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', 'gezichtscrèmebestelling', 'artikel 16(e)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', H, 14, date(2026, 3, 2))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 16), 14, date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 2), N)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 2), 20514)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20528, O)",
+      "answers": [
+        "struct('le:date_of', 20528, date(2026, 3, 16))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', 'taalcursusbestelling', _10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', 'ketelreparatie', _10)",
+      "answers": [
+        "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', 'ketelreparatie', 'artikel 16(a)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', P, 14, date(2026, 4, 10))",
+      "answers": [
+        "struct('le:days_after', date(2026, 4, 24), 14, date(2026, 4, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 4, 10), Q)",
+      "answers": [
+        "struct('le:day_number', date(2026, 4, 10), 20553)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20567, R)",
+      "answers": [
+        "struct('le:date_of', 20567, date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', 'koffiemachinebestelling', _18)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'uitgesloten', T, U, V)",
+      "answers": [
+        "struct('le:answer', 'uitgesloten', 'webwinkel', 'ketelreparatie', 'artikel 16(a)')",
+        "struct('le:answer', 'uitgesloten', 'webwinkel', 'gegraveerde-ringbestelling', 'artikel 16(c)')",
+        "struct('le:answer', 'uitgesloten', 'webwinkel', 'gezichtscrèmebestelling', 'artikel 16(e)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', W, X)",
+      "answers": [
+        "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', 'ketelreparatie', 'artikel 16(a)')",
+        "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', 'gegraveerde-ringbestelling', 'artikel 16(c)')",
+        "het_herroepingsrecht_bij_is_uitgesloten_door('webwinkel', 'gezichtscrèmebestelling', 'artikel 16(e)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'geldig', Y, Z)",
+      "answers": [
+        "struct('le:answer', 'geldig', 'webwinkel', 'koptelefoonbestelling')",
+        "struct('le:answer', 'geldig', 'webwinkel', 'koffiemachinebestelling')",
+        "struct('le:answer', 'geldig', 'webwinkel', 'taalcursusbestelling')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroeping_van_is_geldig('webwinkel', A1)",
+      "answers": [
+        "de_herroeping_van_is_geldig('webwinkel', 'koptelefoonbestelling')",
+        "de_herroeping_van_is_geldig('webwinkel', 'koffiemachinebestelling')",
+        "de_herroeping_van_is_geldig('webwinkel', 'taalcursusbestelling')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_eindigt_op('webwinkel', 'koptelefoonbestelling', B1)",
+      "answers": [
+        "de_herroepingstermijn_van_eindigt_op('webwinkel', 'koptelefoonbestelling', date(2026, 3, 18))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_begint_op('webwinkel', 'koptelefoonbestelling', C1)",
+      "answers": [
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'koptelefoonbestelling', date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_eindigt_op('webwinkel', 'jasbestelling', B1)",
+      "answers": [
+        "de_herroepingstermijn_van_eindigt_op('webwinkel', 'jasbestelling', date(2026, 3, 18))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_begint_op('webwinkel', 'jasbestelling', D1)",
+      "answers": [
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'jasbestelling', date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_eindigt_op('webwinkel', 'gegraveerde-ringbestelling', B1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_begint_op('webwinkel', 'gegraveerde-ringbestelling', E1)",
+      "answers": [
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'gegraveerde-ringbestelling', date(2026, 3, 5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_eindigt_op('webwinkel', 'gezichtscrèmebestelling', B1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_begint_op('webwinkel', 'gezichtscrèmebestelling', F1)",
+      "answers": [
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'gezichtscrèmebestelling', date(2026, 3, 5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_eindigt_op('webwinkel', 'koffiemachinebestelling', B1)",
+      "answers": [
+        "de_herroepingstermijn_van_eindigt_op('webwinkel', 'koffiemachinebestelling', date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_begint_op('webwinkel', 'koffiemachinebestelling', G1)",
+      "answers": [
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'koffiemachinebestelling', date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_eindigt_op('webwinkel', 'taalcursusbestelling', B1)",
+      "answers": [
+        "de_herroepingstermijn_van_eindigt_op('webwinkel', 'taalcursusbestelling', date(2026, 3, 16))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_begint_op('webwinkel', 'taalcursusbestelling', H1)",
+      "answers": [
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'taalcursusbestelling', date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_eindigt_op('webwinkel', 'ketelreparatie', B1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroepingstermijn_van_begint_op('webwinkel', 'ketelreparatie', I1)",
+      "answers": [
+        "de_herroepingstermijn_van_begint_op('webwinkel', 'ketelreparatie', date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'laat', J1, K1)",
+      "answers": [
+        "struct('le:answer', 'laat', 'webwinkel', 'jasbestelling')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_herroeping_van_is_te_laat('webwinkel', L1)",
+      "answers": [
+        "de_herroeping_van_is_te_laat('webwinkel', 'jasbestelling')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'terugbetalingen', M1, N1, O1, P1)",
+      "answers": [
+        "struct('le:answer', 'terugbetalingen', 'webwinkel', 125, 'koptelefoonbestelling', date(2026, 3, 29))",
+        "struct('le:answer', 'terugbetalingen', 'webwinkel', 210, 'koffiemachinebestelling', date(2026, 5, 4))",
+        "struct('le:answer', 'terugbetalingen', 'webwinkel', 300, 'taalcursusbestelling', date(2026, 3, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_handelaar_moet_terugbetalen_voor_uiterlijk_op('webwinkel', Q1, R1, S1)",
+      "answers": [
+        "de_handelaar_moet_terugbetalen_voor_uiterlijk_op('webwinkel', 125, 'koptelefoonbestelling', date(2026, 3, 29))",
+        "de_handelaar_moet_terugbetalen_voor_uiterlijk_op('webwinkel', 210, 'koffiemachinebestelling', date(2026, 5, 4))",
+        "de_handelaar_moet_terugbetalen_voor_uiterlijk_op('webwinkel', 300, 'taalcursusbestelling', date(2026, 3, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', T1, 14, date(2026, 3, 15))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 29), 14, date(2026, 3, 15))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 15), U1)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 15), 20527)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20541, V1)",
+      "answers": [
+        "struct('le:date_of', 20541, date(2026, 3, 29))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [5, 120], W1)",
+      "answers": [
+        "struct('le:sum', [5, 120], 125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [120], X1)",
+      "answers": [
+        "struct('le:sum', [120], 120)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [], Y1)",
+      "answers": [
+        "struct('le:sum', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', T1, 14, date(2026, 4, 20))",
+      "answers": [
+        "struct('le:days_after', date(2026, 5, 4), 14, date(2026, 4, 20))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 4, 20), Z1)",
+      "answers": [
+        "struct('le:day_number', date(2026, 4, 20), 20563)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20577, A2)",
+      "answers": [
+        "struct('le:date_of', 20577, date(2026, 5, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [10, 200], W1)",
+      "answers": [
+        "struct('le:sum', [10, 200], 210)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [200], B2)",
+      "answers": [
+        "struct('le:sum', [200], 200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', T1, 14, date(2026, 3, 10))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 24), 14, date(2026, 3, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 10), C2)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 10), 20522)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20536, D2)",
+      "answers": [
+        "struct('le:date_of', 20536, date(2026, 3, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [300], W1)",
+      "answers": [
+        "struct('le:sum', [300], 300)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'ingehouden', E2, F2)",
+      "answers": [
+        "struct('le:answer', 'ingehouden', 'webwinkel', 'koffiemachinebestelling')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_handelaar_mag_de_terugbetaling_voor_inhouden('webwinkel', G2)",
+      "answers": [
+        "de_handelaar_mag_de_terugbetaling_voor_inhouden('webwinkel', 'koffiemachinebestelling')"
+      ]
+    }
+  ]
+}

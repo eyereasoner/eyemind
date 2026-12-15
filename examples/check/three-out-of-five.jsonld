@@ -1,0 +1,18 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 6,
+  "steps": 0,
+  "answers": [
+    "result_rdf(iri('http://example.org/review#complete_submission'), iri('http://example.org/review#score'), 5, 'default_graph')",
+    "result_rdf(iri('http://example.org/review#empty_submission'), iri('http://example.org/review#score'), 0, 'default_graph')",
+    "result_rdf(iri('http://example.org/review#near_miss'), iri('http://example.org/review#score'), 2, 'default_graph')",
+    "result_rdf(iri('http://example.org/review#sample'), iri('http://example.org/review#score'), 3, 'default_graph')",
+    "result_rdf(iri('http://example.org/review#complete_submission'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/review#Qualified'), 'default_graph')",
+    "result_rdf(iri('http://example.org/review#sample'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/review#Qualified'), 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

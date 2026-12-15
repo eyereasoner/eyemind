@@ -1,6 +1,6 @@
 # Britische Staatsbürgerschaft
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/british-citizenship-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/british-citizenship-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/british-citizenship-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/british-citizenship-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/british-citizenship-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/british-citizenship-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/british-citizenship-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/british-citizenship-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-en-le)
 
@@ -37,7 +37,7 @@ Das Urteil **checked** bestätigt, dass jede Staatsbürgerschaft aus einer der b
 
 ```sh
 node bin/eyemind.js examples/british-citizenship-de.le
-node bin/eyemind.js --check-proof examples/proof/british-citizenship-de-le.js examples/british-citizenship-de.le
+node bin/eyemind.js --check-proof examples/proof/british-citizenship-de-le.jsonld examples/british-citizenship-de.le
 ```
 
 Ändern Sie Ivans Datum in `1999-01-01`: Dara erhält dann die Staatsbürgerschaft, und die Ausgabe meldet eine Abweichung von den erwarteten Antworten.

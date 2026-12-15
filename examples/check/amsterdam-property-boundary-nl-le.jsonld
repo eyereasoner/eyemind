@@ -1,0 +1,22 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 10,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'ontbrekend', 'bomen', 'centrumboom', 'geoorloofdheid', 'toestemming-nabuur')",
+    "struct('le:answer', 'ontbrekend', 'bomen', 'centrumboom', 'verzetsrecht', 'hoger-dan-scheidsmuur')",
+    "struct('le:answer', 'ontbrekend', 'bomen', 'centrumboom', 'schadevergoeding', 'datum-aanmaning')",
+    "struct('le:answer', 'ontbrekend', 'bomen', 'buitenboom', 'geoorloofdheid', 'toestemming-nabuur')",
+    "struct('le:answer', 'ontbrekend', 'bomen', 'buitenboom', 'verzetsrecht', 'hoger-dan-scheidsmuur')",
+    "struct('le:answer', 'ontbrekend', 'bomen', 'buitenboom', 'schadevergoeding', 'datum-aanmaning')",
+    "struct('le:answer', 'centimeters', 'bomen', 'centrumboom', 100, 'fictieve APV 2.75')",
+    "struct('le:answer', 'centimeters', 'bomen', 'buitenboom', 200, 'BW 5:42 lid 2')",
+    "struct('le:answer', 'meters', 'bomen', 'centrumboom', 1)",
+    "struct('le:answer', 'meters', 'bomen', 'buitenboom', 2)"
+  ],
+  "halted": false,
+  "failures": []
+}

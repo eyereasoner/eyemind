@@ -1,0 +1,376 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#dependsOnRestricted'), iri('http://example.org/city-data#hospital-admissions'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#dependsOnRestricted'), iri('http://example.org/city-data#hospital-admissions'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#inheritsLicence'), iri('http://example.org/city-data#restricted-health-licence'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#inheritsLicence'), iri('http://example.org/city-data#restricted-health-licence'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#responsibleAgent'), iri('http://example.org/city-data#open-data-team'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#responsibleAgent'), iri('http://example.org/city-data#press-office'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#responsibleAgent'), iri('http://example.org/city-data#ben'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#responsibleAgent'), iri('http://example.org/city-data#cleo'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/city-data#monthly-air-report'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/city-data#ClearForRelease'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "depends_on(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#admissions-by-district'))",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "V_dataset",
+          "value": "iri('http://example.org/city-data#asthma-risk-map')"
+        },
+        {
+          "variable": "V_source",
+          "value": "iri('http://example.org/city-data#admissions-by-district')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/city-data#asthma-risk-map'), iri('http://www.w3.org/ns/prov#wasDerivedFrom'), iri('http://example.org/city-data#admissions-by-district'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends_on(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#air-quality-readings'))",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "V_dataset",
+          "value": "iri('http://example.org/city-data#asthma-risk-map')"
+        },
+        {
+          "variable": "V_source",
+          "value": "iri('http://example.org/city-data#air-quality-readings')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/city-data#asthma-risk-map'), iri('http://www.w3.org/ns/prov#wasDerivedFrom'), iri('http://example.org/city-data#air-quality-readings'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends_on(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#hospital-admissions'))",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "V_dataset",
+          "value": "iri('http://example.org/city-data#asthma-risk-map')"
+        },
+        {
+          "variable": "V_source",
+          "value": "iri('http://example.org/city-data#hospital-admissions')"
+        },
+        {
+          "variable": "V_step",
+          "value": "iri('http://example.org/city-data#admissions-by-district')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/city-data#asthma-risk-map'), iri('http://www.w3.org/ns/prov#wasDerivedFrom'), iri('http://example.org/city-data#admissions-by-district'), 'default_graph')",
+        "depends_on(iri('http://example.org/city-data#admissions-by-district'), iri('http://example.org/city-data#hospital-admissions'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends_on(iri('http://example.org/city-data#admissions-by-district'), iri('http://example.org/city-data#hospital-admissions'))",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "V_dataset",
+          "value": "iri('http://example.org/city-data#admissions-by-district')"
+        },
+        {
+          "variable": "V_source",
+          "value": "iri('http://example.org/city-data#hospital-admissions')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/city-data#admissions-by-district'), iri('http://www.w3.org/ns/prov#wasDerivedFrom'), iri('http://example.org/city-data#hospital-admissions'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends_on(iri('http://example.org/city-data#monthly-air-report'), iri('http://example.org/city-data#air-quality-readings'))",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "V_dataset",
+          "value": "iri('http://example.org/city-data#monthly-air-report')"
+        },
+        {
+          "variable": "V_source",
+          "value": "iri('http://example.org/city-data#air-quality-readings')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/city-data#monthly-air-report'), iri('http://www.w3.org/ns/prov#wasDerivedFrom'), iri('http://example.org/city-data#air-quality-readings'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends_on(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#admissions-by-district'))",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "V_dataset",
+          "value": "iri('http://example.org/city-data#risk-dashboard')"
+        },
+        {
+          "variable": "V_source",
+          "value": "iri('http://example.org/city-data#admissions-by-district')"
+        },
+        {
+          "variable": "V_step",
+          "value": "iri('http://example.org/city-data#asthma-risk-map')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/city-data#risk-dashboard'), iri('http://www.w3.org/ns/prov#wasDerivedFrom'), iri('http://example.org/city-data#asthma-risk-map'), 'default_graph')",
+        "depends_on(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#admissions-by-district'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends_on(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#air-quality-readings'))",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "V_dataset",
+          "value": "iri('http://example.org/city-data#risk-dashboard')"
+        },
+        {
+          "variable": "V_source",
+          "value": "iri('http://example.org/city-data#air-quality-readings')"
+        },
+        {
+          "variable": "V_step",
+          "value": "iri('http://example.org/city-data#asthma-risk-map')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/city-data#risk-dashboard'), iri('http://www.w3.org/ns/prov#wasDerivedFrom'), iri('http://example.org/city-data#asthma-risk-map'), 'default_graph')",
+        "depends_on(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#air-quality-readings'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends_on(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#asthma-risk-map'))",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "V_dataset",
+          "value": "iri('http://example.org/city-data#risk-dashboard')"
+        },
+        {
+          "variable": "V_source",
+          "value": "iri('http://example.org/city-data#asthma-risk-map')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/city-data#risk-dashboard'), iri('http://www.w3.org/ns/prov#wasDerivedFrom'), iri('http://example.org/city-data#asthma-risk-map'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends_on(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#hospital-admissions'))",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "V_dataset",
+          "value": "iri('http://example.org/city-data#risk-dashboard')"
+        },
+        {
+          "variable": "V_source",
+          "value": "iri('http://example.org/city-data#hospital-admissions')"
+        },
+        {
+          "variable": "V_step",
+          "value": "iri('http://example.org/city-data#asthma-risk-map')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/city-data#risk-dashboard'), iri('http://www.w3.org/ns/prov#wasDerivedFrom'), iri('http://example.org/city-data#asthma-risk-map'), 'default_graph')",
+        "depends_on(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#hospital-admissions'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#dependsOnRestricted'), iri('http://example.org/city-data#hospital-admissions'), 'default_graph')",
+        "result_rdf(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#dependsOnRestricted'), iri('http://example.org/city-data#hospital-admissions'), 'default_graph')",
+        "result_rdf(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#inheritsLicence'), iri('http://example.org/city-data#restricted-health-licence'), 'default_graph')",
+        "result_rdf(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#inheritsLicence'), iri('http://example.org/city-data#restricted-health-licence'), 'default_graph')",
+        "result_rdf(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#responsibleAgent'), iri('http://example.org/city-data#open-data-team'), 'default_graph')",
+        "result_rdf(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#responsibleAgent'), iri('http://example.org/city-data#press-office'), 'default_graph')",
+        "result_rdf(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#responsibleAgent'), iri('http://example.org/city-data#ben'), 'default_graph')",
+        "result_rdf(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#responsibleAgent'), iri('http://example.org/city-data#cleo'), 'default_graph')",
+        "result_rdf(iri('http://example.org/city-data#monthly-air-report'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/city-data#ClearForRelease'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "restricted(iri('http://example.org/city-data#asthma-risk-map'), E, F)",
+      "answers": [
+        "restricted(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#hospital-admissions'), iri('http://example.org/city-data#restricted-health-licence'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends_on(iri('http://example.org/city-data#asthma-risk-map'), G)",
+      "answers": [
+        "depends_on(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#admissions-by-district'))",
+        "depends_on(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#air-quality-readings'))",
+        "depends_on(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#hospital-admissions'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('http://example.org/city-data#hospital-admissions'))",
+      "answers": [
+        "ls_object(iri('http://example.org/city-data#hospital-admissions'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/city-data#hospital-admissions'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/city-data#hospital-admissions'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/city-data#hospital-admissions'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/city-data#hospital-admissions'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/city-data#hospital-admissions')",
+      "answers": [
+        "ls_iri_text('http://example.org/city-data#hospital-admissions')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "restricted(iri('http://example.org/city-data#monthly-air-report'), E, F)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends_on(iri('http://example.org/city-data#monthly-air-report'), H)",
+      "answers": [
+        "depends_on(iri('http://example.org/city-data#monthly-air-report'), iri('http://example.org/city-data#air-quality-readings'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "restricted(iri('http://example.org/city-data#risk-dashboard'), E, F)",
+      "answers": [
+        "restricted(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#hospital-admissions'), iri('http://example.org/city-data#restricted-health-licence'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends_on(iri('http://example.org/city-data#risk-dashboard'), I)",
+      "answers": [
+        "depends_on(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#admissions-by-district'))",
+        "depends_on(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#air-quality-readings'))",
+        "depends_on(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#asthma-risk-map'))",
+        "depends_on(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#hospital-admissions'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('http://example.org/city-data#restricted-health-licence'))",
+      "answers": [
+        "ls_object(iri('http://example.org/city-data#restricted-health-licence'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/city-data#restricted-health-licence'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/city-data#restricted-health-licence'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/city-data#restricted-health-licence'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/city-data#restricted-health-licence'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/city-data#restricted-health-licence')",
+      "answers": [
+        "ls_iri_text('http://example.org/city-data#restricted-health-licence')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "restricted(iri('http://example.org/city-data#asthma-risk-map'), _9, _10)",
+      "answers": [
+        "restricted(iri('http://example.org/city-data#asthma-risk-map'), iri('http://example.org/city-data#hospital-admissions'), iri('http://example.org/city-data#restricted-health-licence'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "restricted(iri('http://example.org/city-data#monthly-air-report'), _9, _10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "restricted(iri('http://example.org/city-data#risk-dashboard'), _9, _10)",
+      "answers": [
+        "restricted(iri('http://example.org/city-data#risk-dashboard'), iri('http://example.org/city-data#hospital-admissions'), iri('http://example.org/city-data#restricted-health-licence'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends_on(iri('http://example.org/city-data#admissions-by-district'), L)",
+      "answers": [
+        "depends_on(iri('http://example.org/city-data#admissions-by-district'), iri('http://example.org/city-data#hospital-admissions'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends_on(iri('http://example.org/city-data#air-quality-readings'), L)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends_on(iri('http://example.org/city-data#hospital-admissions'), M)",
+      "answers": []
+    }
+  ]
+}

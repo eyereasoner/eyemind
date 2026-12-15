@@ -1,6 +1,6 @@
 # Tower of Hanoi
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/hanoi.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/hanoi.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/hanoi.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/hanoi.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=hanoi)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/hanoi.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/hanoi.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/hanoi.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/hanoi.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=hanoi)
 
 ## The question
 
@@ -49,5 +49,5 @@ answers the query again from the program and reports `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/hanoi.jsonld
 node bin/eyemind.js --proof examples/hanoi.jsonld
-node bin/eyemind.js --check-proof examples/proof/hanoi.js examples/hanoi.jsonld
+node bin/eyemind.js --check-proof examples/proof/hanoi.jsonld examples/hanoi.jsonld
 ```

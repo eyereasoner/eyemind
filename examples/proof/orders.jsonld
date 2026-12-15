@@ -1,0 +1,278 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#total'), 25, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#total'), 25, 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), 'default_graph')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "V_order",
+          "value": "iri('http://example.org/orders#o1')"
+        },
+        {
+          "variable": "V_amount",
+          "value": "25"
+        },
+        {
+          "variable": "V_customer",
+          "value": "iri('http://example.org/orders#alice')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25, 'default_graph')",
+        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25, 'default_graph')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'), 'default_graph')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'), 'default_graph')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "V_order",
+          "value": "iri('http://example.org/orders#o1')"
+        },
+        {
+          "variable": "V_amount",
+          "value": "25"
+        },
+        {
+          "variable": "V_customer",
+          "value": "iri('http://example.org/orders#alice')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25, 'default_graph')",
+        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#total'), 25, 'default_graph')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "V_order",
+          "value": "iri('http://example.org/orders#o1')"
+        },
+        {
+          "variable": "V_amount",
+          "value": "25"
+        },
+        {
+          "variable": "V_customer",
+          "value": "iri('http://example.org/orders#alice')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25, 'default_graph')",
+        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), 'default_graph')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "V_order",
+          "value": "iri('http://example.org/orders#o2')"
+        },
+        {
+          "variable": "V_amount",
+          "value": "25"
+        },
+        {
+          "variable": "V_customer",
+          "value": "iri('http://example.org/orders#alice')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25, 'default_graph')",
+        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25, 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'), 'default_graph')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "V_order",
+          "value": "iri('http://example.org/orders#o2')"
+        },
+        {
+          "variable": "V_amount",
+          "value": "25"
+        },
+        {
+          "variable": "V_customer",
+          "value": "iri('http://example.org/orders#alice')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25, 'default_graph')",
+        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#total'), 25, 'default_graph')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "V_order",
+          "value": "iri('http://example.org/orders#o2')"
+        },
+        {
+          "variable": "V_amount",
+          "value": "25"
+        },
+        {
+          "variable": "V_customer",
+          "value": "iri('http://example.org/orders#alice')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25, 'default_graph')",
+        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), 'default_graph')",
+        "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'), 'default_graph')",
+        "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#total'), 25, 'default_graph')",
+        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), 'default_graph')",
+        "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'), 'default_graph')",
+        "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#total'), 25, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('http://example.org/orders#invoice'), B, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), 'default_graph')",
+        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(C, iri('http://example.org/orders#amount'), D, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25, 'default_graph')",
+        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), E, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), E, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(F, iri('http://example.org/orders#billedTo'), G, 'default_graph')",
+      "answers": [
+        "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'), 'default_graph')",
+        "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(H, iri('http://example.org/orders#total'), I, 'default_graph')",
+      "answers": [
+        "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#total'), 25, 'default_graph')",
+        "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#total'), 25, 'default_graph')"
+      ]
+    }
+  ]
+}

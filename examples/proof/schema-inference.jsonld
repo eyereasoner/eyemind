@@ -1,0 +1,475 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Animal'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Mammal'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#relatedTo'), iri('http://example.org/schema#bob'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/schema#alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/schema#bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V_a",
+          "value": "iri('http://example.org/schema#Cat')"
+        },
+        {
+          "variable": "V_b",
+          "value": "iri('http://example.org/schema#Mammal')"
+        },
+        {
+          "variable": "V_c",
+          "value": "iri('http://example.org/schema#Animal')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Mammal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#Mammal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Mammal'), 'default_graph')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/schema#Mammal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Animal'), 'default_graph')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/schema#koko')"
+        },
+        {
+          "variable": "V_a",
+          "value": "iri('http://example.org/schema#Cat')"
+        },
+        {
+          "variable": "V_b",
+          "value": "iri('http://example.org/schema#Animal')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Cat'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Cat'), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Mammal'), 'default_graph')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/schema#koko')"
+        },
+        {
+          "variable": "V_a",
+          "value": "iri('http://example.org/schema#Cat')"
+        },
+        {
+          "variable": "V_b",
+          "value": "iri('http://example.org/schema#Mammal')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Cat'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Mammal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#relatedTo'), iri('http://example.org/schema#bob'), 'default_graph')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "V_p",
+          "value": "iri('http://example.org/schema#parentOf')"
+        },
+        {
+          "variable": "V_q",
+          "value": "iri('http://example.org/schema#relatedTo')"
+        },
+        {
+          "variable": "V_s",
+          "value": "iri('http://example.org/schema#alice')"
+        },
+        {
+          "variable": "V_o",
+          "value": "iri('http://example.org/schema#bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/schema#relatedTo'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#parentOf'), iri('http://example.org/schema#bob'), 'default_graph')",
+        "ls_iri(iri('http://example.org/schema#relatedTo'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/schema#relatedTo'), 'default_graph')",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#parentOf'), iri('http://example.org/schema#bob'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/schema#alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V_s",
+          "value": "iri('http://example.org/schema#alice')"
+        },
+        {
+          "variable": "V_p",
+          "value": "iri('http://example.org/schema#parentOf')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/schema#bob')"
+        },
+        {
+          "variable": "V_class",
+          "value": "iri('http://example.org/schema#Person')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#parentOf'), iri('http://example.org/schema#bob'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://example.org/schema#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://example.org/schema#Person'), 'default_graph')",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/schema#bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/schema#alice')"
+        },
+        {
+          "variable": "V_p",
+          "value": "iri('http://example.org/schema#parentOf')"
+        },
+        {
+          "variable": "V_o",
+          "value": "iri('http://example.org/schema#bob')"
+        },
+        {
+          "variable": "V_class",
+          "value": "iri('http://example.org/schema#Person')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#parentOf'), iri('http://example.org/schema#bob'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "ls_subject(iri('http://example.org/schema#bob'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://example.org/schema#Person'), 'default_graph')",
+      "by": "clause(6)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Mammal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#relatedTo'), iri('http://example.org/schema#bob'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), B, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Mammal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#Mammal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/schema#Animal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), C, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/schema#Mammal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), C, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/schema#Mammal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), E, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Mammal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Cat'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/schema#Person'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), F, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), F, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Mammal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(G, iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), H, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/schema#relatedTo'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(I, iri('http://example.org/schema#parentOf'), J, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#parentOf'), iri('http://example.org/schema#bob'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/schema#relatedTo'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/schema#relatedTo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/schema#relatedTo')",
+      "answers": [
+        "ls_iri_text('http://example.org/schema#relatedTo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(K, L, _12, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Mammal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#relatedTo'), iri('http://example.org/schema#bob'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Mammal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#Mammal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#parentOf'), iri('http://example.org/schema#bob'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Cat'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/schema#relatedTo'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), N, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), N, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/schema#relatedTo'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), N, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), N, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://example.org/schema#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), N, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), N, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), N, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(_14, P, Q, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Mammal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#relatedTo'), iri('http://example.org/schema#bob'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Mammal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#Mammal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#parentOf'), iri('http://example.org/schema#bob'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Cat'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/schema#relatedTo'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#range'), R, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#range'), R, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/schema#relatedTo'), iri('http://www.w3.org/2000/01/rdf-schema#range'), R, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#range'), R, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://example.org/schema#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/schema#bob'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/schema#bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/schema#bob'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/schema#bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/schema#bob'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/schema#bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/schema#bob')",
+      "answers": [
+        "ls_iri_text('http://example.org/schema#bob')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/2000/01/rdf-schema#range'), R, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/2000/01/rdf-schema#range'), R, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2000/01/rdf-schema#range'), R, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(S, T, U, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Mammal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#relatedTo'), iri('http://example.org/schema#bob'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Mammal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#Mammal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#parentOf'), iri('http://example.org/schema#bob'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Cat'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://example.org/schema#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/schema#parentOf'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/schema#relatedTo'), 'default_graph')"
+      ]
+    }
+  ]
+}

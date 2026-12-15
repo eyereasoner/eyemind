@@ -1,0 +1,533 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "sparql_select(['person', 'level', 'manager', 'team'], [[iri('https://example.org/staff#ada'), 3, iri('https://example.org/staff#grace'), iri('https://example.org/staff#platform')], [iri('https://example.org/staff#linus'), 2, 'undef', iri('https://example.org/staff#tools')]])"
+    },
+    {
+      "@type": "Step",
+      "fact": "sparql_select(['person', 'level', 'manager', 'team'], [[iri('https://example.org/staff#ada'), 3, iri('https://example.org/staff#grace'), iri('https://example.org/staff#platform')], [iri('https://example.org/staff#linus'), 2, 'undef', iri('https://example.org/staff#tools')]])",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Person_2",
+          "value": "A"
+        },
+        {
+          "variable": "Level",
+          "value": "B"
+        },
+        {
+          "variable": "Manager_2",
+          "value": "C"
+        },
+        {
+          "variable": "Team",
+          "value": "D"
+        },
+        {
+          "variable": "Person",
+          "value": "E"
+        },
+        {
+          "variable": "Manager",
+          "value": "F"
+        },
+        {
+          "variable": "R",
+          "value": "G"
+        },
+        {
+          "variable": "C",
+          "value": "H"
+        },
+        {
+          "variable": "R_2",
+          "value": "I"
+        },
+        {
+          "variable": "R_3",
+          "value": "J"
+        },
+        {
+          "variable": "Rows",
+          "value": "[[iri('https://example.org/staff#ada'), 3, iri('https://example.org/staff#grace'), iri('https://example.org/staff#platform')], [iri('https://example.org/staff#linus'), 2, 'undef', iri('https://example.org/staff#tools')]]"
+        }
+      ],
+      "uses": [
+        "findall_sorted([A, B, C, D], and(rdf(E, iri('https://example.org/staff#knows'), iri('https://example.org/staff#rust'), 'default_graph'), rdf(E, iri('https://example.org/staff#level'), B, 'default_graph'), or(and(rdf(E, iri('https://example.org/staff#reportsTo'), F, 'default_graph'), unify(A, E), unify(C, F)), and(not(sparql_1(E, B)), unify(A, E), unify(C, 'undef'))), not(sparql_2(A)), once(or(and(srl_ge(B, 3, G), srl_ebv(G, H), or(and(unify(H, 'true'), unify(I, iri('https://example.org/staff#platform'))), and(unify(H, 'false'), unify(I, iri('https://example.org/staff#tools')))), unify(D, I)), unify(D, 'undef'))), srl_ge(B, 2, J), srl_true(J)), [[iri('https://example.org/staff#ada'), 3, iri('https://example.org/staff#grace'), iri('https://example.org/staff#platform')], [iri('https://example.org/staff#linus'), 2, 'undef', iri('https://example.org/staff#tools')]])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sparql_select(K, L)",
+      "facts": [
+        "sparql_select(['person', 'level', 'manager', 'team'], [[iri('https://example.org/staff#ada'), 3, iri('https://example.org/staff#grace'), iri('https://example.org/staff#platform')], [iri('https://example.org/staff#linus'), 2, 'undef', iri('https://example.org/staff#tools')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_select(A, B)",
+      "answers": [
+        "sparql_select(['person', 'level', 'manager', 'team'], [[iri('https://example.org/staff#ada'), 3, iri('https://example.org/staff#grace'), iri('https://example.org/staff#platform')], [iri('https://example.org/staff#linus'), 2, 'undef', iri('https://example.org/staff#tools')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_2(iri('https://example.org/staff#ada'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ge(3, 3, C)",
+      "answers": [
+        "srl_ge(3, 3, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(3, 3, D)",
+      "answers": [
+        "srl_order(3, 3, '=')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(3, 3, E)",
+      "answers": [
+        "srl_order_(3, 3, '=')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(3, 3, _5, G, H)",
+      "answers": [
+        "srl_pair(3, 3, 'integer', 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(3, I, J)",
+      "answers": [
+        "srl_num(3, 'integer', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_promote('integer', 'integer', K)",
+      "answers": [
+        "srl_promote('integer', 'integer', 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 3, L)",
+      "answers": [
+        "srl_numeric_value('integer', 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(3, 3, M)",
+      "answers": [
+        "srl_value_compare(3, 3, '=')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(3, 3, N)",
+      "answers": [
+        "srl_compare(3, 3, '=')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(3)",
+      "answers": [
+        "srl_float_operand(3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_boolean(3, O)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), P)",
+      "answers": [
+        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), Q)",
+      "answers": [
+        "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _17, S)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ge(3, 2, T)",
+      "answers": [
+        "srl_ge(3, 2, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(3, 2, U)",
+      "answers": [
+        "srl_order(3, 2, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(3, 2, V)",
+      "answers": [
+        "srl_order_(3, 2, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(3, 2, _22, X, Y)",
+      "answers": [
+        "srl_pair(3, 2, 'integer', 3, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(2, Z, A1)",
+      "answers": [
+        "srl_num(2, 'integer', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 2, B1)",
+      "answers": [
+        "srl_numeric_value('integer', 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(3, 2, C1)",
+      "answers": [
+        "srl_value_compare(3, 2, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(3, 2, D1)",
+      "answers": [
+        "srl_compare(3, 2, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(2)",
+      "answers": [
+        "srl_float_operand(2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": [
+        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "answers": [
+        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "answers": [
+        "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_1(iri('https://example.org/staff#ada'), 3)",
+      "answers": [
+        "sparql_1(iri('https://example.org/staff#ada'), 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_1(iri('https://example.org/staff#linus'), 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_2(iri('https://example.org/staff#linus'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ge(2, 3, C)",
+      "answers": [
+        "srl_ge(2, 3, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(2, 3, E1)",
+      "answers": [
+        "srl_order(2, 3, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(2, 3, F1)",
+      "answers": [
+        "srl_order_(2, 3, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(2, 3, _32, H1, I1)",
+      "answers": [
+        "srl_pair(2, 3, 'integer', 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(2, 3, J1)",
+      "answers": [
+        "srl_value_compare(2, 3, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(2, 3, K1)",
+      "answers": [
+        "srl_compare(2, 3, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_boolean(2, L1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), P)",
+      "answers": [
+        "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv_(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), M1)",
+      "answers": [
+        "srl_ebv_(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _39, O1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ge(2, 2, T)",
+      "answers": [
+        "srl_ge(2, 2, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(2, 2, P1)",
+      "answers": [
+        "srl_order(2, 2, '=')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(2, 2, Q1)",
+      "answers": [
+        "srl_order_(2, 2, '=')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(2, 2, _43, S1, T1)",
+      "answers": [
+        "srl_pair(2, 2, 'integer', 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(2, 2, U1)",
+      "answers": [
+        "srl_value_compare(2, 2, '=')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(2, 2, V1)",
+      "answers": [
+        "srl_compare(2, 2, '=')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_1(iri('https://example.org/staff#alan'), 4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_2(iri('https://example.org/staff#alan'))",
+      "answers": [
+        "sparql_2(iri('https://example.org/staff#alan'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_1(iri('https://example.org/staff#ken'), 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_2(iri('https://example.org/staff#ken'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ge(1, 3, C)",
+      "answers": [
+        "srl_ge(1, 3, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(1, 3, W1)",
+      "answers": [
+        "srl_order(1, 3, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(1, 3, X1)",
+      "answers": [
+        "srl_order_(1, 3, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(1, 3, _50, Z1, A2)",
+      "answers": [
+        "srl_pair(1, 3, 'integer', 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(1, B2, C2)",
+      "answers": [
+        "srl_num(1, 'integer', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 1, D2)",
+      "answers": [
+        "srl_numeric_value('integer', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(1, 3, E2)",
+      "answers": [
+        "srl_value_compare(1, 3, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(1, 3, F2)",
+      "answers": [
+        "srl_compare(1, 3, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(1)",
+      "answers": [
+        "srl_float_operand(1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_boolean(1, G2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ge(1, 2, T)",
+      "answers": [
+        "srl_ge(1, 2, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(1, 2, H2)",
+      "answers": [
+        "srl_order(1, 2, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(1, 2, I2)",
+      "answers": [
+        "srl_order_(1, 2, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(1, 2, _61, K2, L2)",
+      "answers": [
+        "srl_pair(1, 2, 'integer', 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(1, 2, M2)",
+      "answers": [
+        "srl_value_compare(1, 2, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(1, 2, N2)",
+      "answers": [
+        "srl_compare(1, 2, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_true(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv_(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "answers": []
+    }
+  ]
+}

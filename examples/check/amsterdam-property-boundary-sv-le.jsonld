@@ -1,0 +1,22 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 10,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'saknade', 'träd', 'centrumträd', 'tillåtlighet', 'grannens-samtycke')",
+    "struct('le:answer', 'saknade', 'träd', 'centrumträd', 'invändningsrätt', 'högre-än-skiljemur')",
+    "struct('le:answer', 'saknade', 'träd', 'centrumträd', 'skadestånd', 'kravdatum')",
+    "struct('le:answer', 'saknade', 'träd', 'ytterträd', 'tillåtlighet', 'grannens-samtycke')",
+    "struct('le:answer', 'saknade', 'träd', 'ytterträd', 'invändningsrätt', 'högre-än-skiljemur')",
+    "struct('le:answer', 'saknade', 'träd', 'ytterträd', 'skadestånd', 'kravdatum')",
+    "struct('le:answer', 'centimeter', 'träd', 'centrumträd', 100, 'fictieve APV 2.75')",
+    "struct('le:answer', 'centimeter', 'träd', 'ytterträd', 200, 'BW 5:42 lid 2')",
+    "struct('le:answer', 'meter', 'träd', 'centrumträd', 1)",
+    "struct('le:answer', 'meter', 'träd', 'ytterträd', 2)"
+  ],
+  "halted": false,
+  "failures": []
+}

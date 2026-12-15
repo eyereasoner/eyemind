@@ -1,0 +1,149 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'faltantes', 'árboles', 'árbol-centro', 'licitud', 'consentimiento-vecino')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'faltantes', 'árboles', 'árbol-centro', 'derecho-de-oposición', 'más-alto-que-muro-medianero')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'faltantes', 'árboles', 'árbol-centro', 'indemnización', 'fecha-requerimiento')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'faltantes', 'árboles', 'árbol-exterior', 'licitud', 'consentimiento-vecino')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'faltantes', 'árboles', 'árbol-exterior', 'derecho-de-oposición', 'más-alto-que-muro-medianero')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'faltantes', 'árboles', 'árbol-exterior', 'indemnización', 'fecha-requerimiento')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centímetros', 'árboles', 'árbol-centro', 100, 'fictieve APV 2.75')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centímetros', 'árboles', 'árbol-exterior', 200, 'BW 5:42 lid 2')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'metros', 'árboles', 'árbol-centro', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'metros', 'árboles', 'árbol-exterior', 2)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'centímetros', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'centímetros', 'árboles', 'árbol-centro', 100, 'fictieve APV 2.75')",
+        "struct('le:answer', 'centímetros', 'árboles', 'árbol-exterior', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('recibe_una_distancia_mínima_de_centímetros_en_virtud_de', 'árboles', E, F, G)",
+      "answers": [
+        "struct('recibe_una_distancia_mínima_de_centímetros_en_virtud_de', 'árboles', 'árbol-centro', 100, 'fictieve APV 2.75')",
+        "struct('recibe_una_distancia_mínima_de_centímetros_en_virtud_de', 'árboles', 'árbol-exterior', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('recibe_localmente_una_distancia_de_centímetros_en_virtud_de', 'árboles', H, I, J)",
+      "answers": [
+        "struct('recibe_localmente_una_distancia_de_centímetros_en_virtud_de', 'árboles', 'árbol-centro', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('recibe_localmente_una_distancia_de_centímetros_en_virtud_de', 'árboles', 'árbol-centro', _10, _11)",
+      "answers": [
+        "struct('recibe_localmente_una_distancia_de_centímetros_en_virtud_de', 'árboles', 'árbol-centro', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('recibe_localmente_una_distancia_de_centímetros_en_virtud_de', 'árboles', 'árbol-exterior', _10, _11)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'metros', M, N, O)",
+      "answers": [
+        "struct('le:answer', 'metros', 'árboles', 'árbol-centro', 1)",
+        "struct('le:answer', 'metros', 'árboles', 'árbol-exterior', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('recibe_una_distancia_mínima_en_metros_de', 'árboles', P, Q)",
+      "answers": [
+        "struct('recibe_una_distancia_mínima_en_metros_de', 'árboles', 'árbol-centro', 1)",
+        "struct('recibe_una_distancia_mínima_en_metros_de', 'árboles', 'árbol-exterior', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 100, 100, R)",
+      "answers": [
+        "struct('le:divide', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 100, 100, S)",
+      "answers": [
+        "struct('le:quotient', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 200, 100, R)",
+      "answers": [
+        "struct('le:divide', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 200, 100, T)",
+      "answers": [
+        "struct('le:quotient', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'faltantes', U, V, W, X)",
+      "answers": [
+        "struct('le:answer', 'faltantes', 'árboles', 'árbol-centro', 'licitud', 'consentimiento-vecino')",
+        "struct('le:answer', 'faltantes', 'árboles', 'árbol-centro', 'derecho-de-oposición', 'más-alto-que-muro-medianero')",
+        "struct('le:answer', 'faltantes', 'árboles', 'árbol-centro', 'indemnización', 'fecha-requerimiento')",
+        "struct('le:answer', 'faltantes', 'árboles', 'árbol-exterior', 'licitud', 'consentimiento-vecino')",
+        "struct('le:answer', 'faltantes', 'árboles', 'árbol-exterior', 'derecho-de-oposición', 'más-alto-que-muro-medianero')",
+        "struct('le:answer', 'faltantes', 'árboles', 'árbol-exterior', 'indemnización', 'fecha-requerimiento')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "carece_para_del_dato('árboles', Y, Z, A1)",
+      "answers": [
+        "carece_para_del_dato('árboles', 'árbol-centro', 'licitud', 'consentimiento-vecino')",
+        "carece_para_del_dato('árboles', 'árbol-centro', 'derecho-de-oposición', 'más-alto-que-muro-medianero')",
+        "carece_para_del_dato('árboles', 'árbol-centro', 'indemnización', 'fecha-requerimiento')",
+        "carece_para_del_dato('árboles', 'árbol-exterior', 'licitud', 'consentimiento-vecino')",
+        "carece_para_del_dato('árboles', 'árbol-exterior', 'derecho-de-oposición', 'más-alto-que-muro-medianero')",
+        "carece_para_del_dato('árboles', 'árbol-exterior', 'indemnización', 'fecha-requerimiento')"
+      ]
+    }
+  ]
+}

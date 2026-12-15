@@ -1,0 +1,1809 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/news#wire'), iri('http://example.org/news#corroboratedBy'), iri('http://example.org/news#blog'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/news#blog'), iri('http://example.org/news#corroboratedBy'), iri('http://example.org/news#wire'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/news#tabloid'), iri('http://example.org/news#reportsLeakOf'), iri('http://example.org/news#memo'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/news#wire'), iri('http://example.org/news#corroboratedBy'), iri('http://example.org/news#blog'), 'default_graph')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V_first",
+          "value": "iri('http://example.org/news#wire')"
+        },
+        {
+          "variable": "V_claim",
+          "value": "graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))])"
+        },
+        {
+          "variable": "V_second",
+          "value": "iri('http://example.org/news#blog')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/news#wire'), iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'default_graph')",
+        "rdf(iri('http://example.org/news#blog'), iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'default_graph')",
+        "not_unify(iri('http://example.org/news#wire'), iri('http://example.org/news#blog'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/news#wire'), iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'default_graph')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/news#blog'), iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/news#blog'), iri('http://example.org/news#corroboratedBy'), iri('http://example.org/news#wire'), 'default_graph')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V_first",
+          "value": "iri('http://example.org/news#blog')"
+        },
+        {
+          "variable": "V_claim",
+          "value": "graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))])"
+        },
+        {
+          "variable": "V_second",
+          "value": "iri('http://example.org/news#wire')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/news#blog'), iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'default_graph')",
+        "rdf(iri('http://example.org/news#wire'), iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'default_graph')",
+        "not_unify(iri('http://example.org/news#blog'), iri('http://example.org/news#wire'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'), 'default_graph')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "V_source",
+          "value": "iri('http://example.org/news#wire')"
+        },
+        {
+          "variable": "G_1",
+          "value": "graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))])"
+        },
+        {
+          "variable": "V_buyer",
+          "value": "iri('http://example.org/news#acme')"
+        },
+        {
+          "variable": "V_target",
+          "value": "iri('http://example.org/news#widgetCo')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/news#wire'), iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'default_graph')",
+        "ls_quoted(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo')))]), [])",
+        "rdf(iri('http://example.org/news#wire'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/news#TrustedSource'), 'default_graph')",
+        "is_ground(iri('http://example.org/news#widgetCo'))",
+        "is_ground(iri('http://example.org/news#acme'))",
+        "ls_subject(iri('http://example.org/news#acme'))",
+        "ls_object(iri('http://example.org/news#widgetCo'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/news#wire'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/news#TrustedSource'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/news#tabloid'), iri('http://example.org/news#reportsLeakOf'), iri('http://example.org/news#memo'), 'default_graph')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V_source",
+          "value": "iri('http://example.org/news#tabloid')"
+        },
+        {
+          "variable": "G_1",
+          "value": "graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))])"
+        },
+        {
+          "variable": "Q_1",
+          "value": "qbnode('c14n0')"
+        },
+        {
+          "variable": "V_document",
+          "value": "iri('http://example.org/news#memo')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/news#tabloid'), iri('http://example.org/news#says'), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'default_graph')",
+        "ls_quoted(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo')))]), [qbnode('c14n0')])",
+        "is_ground(iri('http://example.org/news#memo'))",
+        "ls_object(iri('http://example.org/news#memo'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/news#tabloid'), iri('http://example.org/news#says'), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'default_graph')",
+      "by": "clause(6)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('http://example.org/news#wire'), iri('http://example.org/news#corroboratedBy'), iri('http://example.org/news#blog'), 'default_graph')",
+        "rdf(iri('http://example.org/news#blog'), iri('http://example.org/news#corroboratedBy'), iri('http://example.org/news#wire'), 'default_graph')",
+        "rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'), 'default_graph')",
+        "rdf(iri('http://example.org/news#tabloid'), iri('http://example.org/news#reportsLeakOf'), iri('http://example.org/news#memo'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('http://example.org/news#acquired'), B, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(C, iri('http://example.org/news#says'), D, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/news#wire'), iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'default_graph')",
+        "rdf(iri('http://example.org/news#blog'), iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'default_graph')",
+        "rdf(iri('http://example.org/news#blog'), iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'default_graph')",
+        "rdf(iri('http://example.org/news#tabloid'), iri('http://example.org/news#says'), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(ls_capture(E), iri('http://example.org/news#acquired'), ls_capture(F))]), [])",
+      "answers": [
+        "ls_quoted(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo')))]), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(ls_capture(G), iri('http://example.org/news#acquired'), ls_capture(H))]))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo')))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(ls_capture(I), iri('http://example.org/news#acquired'), ls_capture(J))]))",
+      "answers": [
+        "ls_qm_('graph', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo')))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [rdf(ls_capture(K), iri('http://example.org/news#acquired'), ls_capture(L))], [rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))])",
+      "answers": [
+        "ls_qcover(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo')))], [rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qmember(M, [rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))])",
+      "answers": [
+        "ls_qmember(rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), [rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qmember(N, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(ls_capture(O), iri('http://example.org/news#acquired'), ls_capture(P)))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(ls_capture(Q), iri('http://example.org/news#acquired'), ls_capture(R)))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')], [ls_capture(S), iri('http://example.org/news#acquired'), ls_capture(T)])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')], [ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), ls_capture(U))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), ls_capture(iri('http://example.org/news#acme')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), ls_capture(V))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), ls_capture(iri('http://example.org/news#acme')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), W)",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), iri('http://example.org/news#acme'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), X)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), iri('http://example.org/news#acme'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalues(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), ['http://example.org/news#acme'], Y)",
+      "answers": [
+        "ls_qvalues(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), ['http://example.org/news#acme'], ['http://example.org/news#acme'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#acme', Z)",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#acme', 'http://example.org/news#acme')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#acme', A1)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#acme', 'http://example.org/news#acme')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalues(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [], B1)",
+      "answers": [
+        "ls_qvalues(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')], [iri('http://example.org/news#acquired'), ls_capture(C1)])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')], [iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acquired'), iri('http://example.org/news#acquired'))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acquired'), iri('http://example.org/news#acquired'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acquired'), iri('http://example.org/news#acquired'))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acquired'), iri('http://example.org/news#acquired'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), ['http://example.org/news#acquired'], ['http://example.org/news#acquired'])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), ['http://example.org/news#acquired'], ['http://example.org/news#acquired'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#acquired', 'http://example.org/news#acquired')",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#acquired', 'http://example.org/news#acquired')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#acquired', 'http://example.org/news#acquired')",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#acquired', 'http://example.org/news#acquired')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [], [])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#widgetCo')], [ls_capture(D1)])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#widgetCo')], [ls_capture(iri('http://example.org/news#widgetCo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), ls_capture(E1))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), ls_capture(iri('http://example.org/news#widgetCo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), ls_capture(F1))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), ls_capture(iri('http://example.org/news#widgetCo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), G1)",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#widgetCo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), H1)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#widgetCo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalues(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), ['http://example.org/news#widgetCo'], I1)",
+      "answers": [
+        "ls_qvalues(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), ['http://example.org/news#widgetCo'], ['http://example.org/news#widgetCo'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#widgetCo', J1)",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#widgetCo', 'http://example.org/news#widgetCo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#widgetCo', K1)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#widgetCo', 'http://example.org/news#widgetCo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [], [rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))])",
+      "answers": [
+        "ls_qcover(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [], [rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcovered(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))], [rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo')))])",
+      "answers": [
+        "ls_qcovered(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))], [rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo')))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qmember(L1, [rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo')))])",
+      "answers": [
+        "ls_qmember(rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo'))), [rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo')))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo'))))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo'))))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')], [ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo'))])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')], [ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), ls_capture(iri('http://example.org/news#acme')))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), ls_capture(iri('http://example.org/news#acme')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), ls_capture(iri('http://example.org/news#acme')))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), ls_capture(iri('http://example.org/news#acme')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), iri('http://example.org/news#acme'))",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), iri('http://example.org/news#acme'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), iri('http://example.org/news#acme'))",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), iri('http://example.org/news#acme'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')], [iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo'))])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')], [iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#widgetCo')], [ls_capture(iri('http://example.org/news#widgetCo'))])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#widgetCo')], [ls_capture(iri('http://example.org/news#widgetCo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), ls_capture(iri('http://example.org/news#widgetCo')))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), ls_capture(iri('http://example.org/news#widgetCo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), ls_capture(iri('http://example.org/news#widgetCo')))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), ls_capture(iri('http://example.org/news#widgetCo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#widgetCo'))",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#widgetCo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#widgetCo'))",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#widgetCo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcovered(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [], [rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo')))])",
+      "answers": [
+        "ls_qcovered(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [], [rdf(ls_capture(iri('http://example.org/news#acme')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#widgetCo')))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qblanks([])",
+      "answers": [
+        "ls_qblanks([])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qdistinct([])",
+      "answers": [
+        "ls_qdistinct([])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/news#wire'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/news#TrustedSource'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/news#wire'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/news#TrustedSource'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/news#acme'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/news#acme'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/news#acme'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/news#acme'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/news#acme'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/news#acme'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/news#acme')",
+      "answers": [
+        "ls_iri_text('http://example.org/news#acme')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('http://example.org/news#widgetCo'))",
+      "answers": [
+        "ls_object(iri('http://example.org/news#widgetCo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/news#widgetCo'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/news#widgetCo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/news#widgetCo'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/news#widgetCo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/news#widgetCo')",
+      "answers": [
+        "ls_iri_text('http://example.org/news#widgetCo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/news#blog'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/news#TrustedSource'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(ls_capture(E), iri('http://example.org/news#acquired'), ls_capture(F))]), [])",
+      "answers": [
+        "ls_quoted(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc')))]), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(ls_capture(M1), iri('http://example.org/news#acquired'), ls_capture(N1))]))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc')))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(ls_capture(O1), iri('http://example.org/news#acquired'), ls_capture(P1))]))",
+      "answers": [
+        "ls_qm_('graph', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc')))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [rdf(ls_capture(Q1), iri('http://example.org/news#acquired'), ls_capture(R1))], [rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))])",
+      "answers": [
+        "ls_qcover(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc')))], [rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qmember(S1, [rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))])",
+      "answers": [
+        "ls_qmember(rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), [rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(ls_capture(T1), iri('http://example.org/news#acquired'), ls_capture(U1)))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(ls_capture(V1), iri('http://example.org/news#acquired'), ls_capture(W1)))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')], [ls_capture(X1), iri('http://example.org/news#acquired'), ls_capture(Y1)])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')], [ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), ls_capture(Z1))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), ls_capture(iri('http://example.org/news#widgetCo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), ls_capture(A2))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), ls_capture(iri('http://example.org/news#widgetCo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), B2)",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#widgetCo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), C2)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#widgetCo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalues(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), ['http://example.org/news#widgetCo'], D2)",
+      "answers": [
+        "ls_qvalues(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), ['http://example.org/news#widgetCo'], ['http://example.org/news#widgetCo'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#widgetCo', E2)",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#widgetCo', 'http://example.org/news#widgetCo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#widgetCo', F2)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#widgetCo', 'http://example.org/news#widgetCo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalues(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [], G2)",
+      "answers": [
+        "ls_qvalues(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')], [iri('http://example.org/news#acquired'), ls_capture(H2)])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')], [iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#acquired'), iri('http://example.org/news#acquired'))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#acquired'), iri('http://example.org/news#acquired'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#acquired'), iri('http://example.org/news#acquired'))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#acquired'), iri('http://example.org/news#acquired'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), ['http://example.org/news#acquired'], ['http://example.org/news#acquired'])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), ['http://example.org/news#acquired'], ['http://example.org/news#acquired'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#acquired', 'http://example.org/news#acquired')",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#acquired', 'http://example.org/news#acquired')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#acquired', 'http://example.org/news#acquired')",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#acquired', 'http://example.org/news#acquired')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [], [])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#gadgetInc')], [ls_capture(I2)])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#gadgetInc')], [ls_capture(iri('http://example.org/news#gadgetInc'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), ls_capture(J2))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), ls_capture(iri('http://example.org/news#gadgetInc')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), ls_capture(K2))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), ls_capture(iri('http://example.org/news#gadgetInc')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), L2)",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), iri('http://example.org/news#gadgetInc'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), M2)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), iri('http://example.org/news#gadgetInc'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalues(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), ['http://example.org/news#gadgetInc'], N2)",
+      "answers": [
+        "ls_qvalues(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), ['http://example.org/news#gadgetInc'], ['http://example.org/news#gadgetInc'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#gadgetInc', O2)",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#gadgetInc', 'http://example.org/news#gadgetInc')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#gadgetInc', P2)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#gadgetInc', 'http://example.org/news#gadgetInc')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [], [rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))])",
+      "answers": [
+        "ls_qcover(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [], [rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcovered(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))], [rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc')))])",
+      "answers": [
+        "ls_qcovered(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))], [rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc')))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qmember(Q2, [rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc')))])",
+      "answers": [
+        "ls_qmember(rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc'))), [rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc')))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc'))))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc'))))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')], [ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc'))])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')], [ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), ls_capture(iri('http://example.org/news#widgetCo')))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), ls_capture(iri('http://example.org/news#widgetCo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), ls_capture(iri('http://example.org/news#widgetCo')))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), ls_capture(iri('http://example.org/news#widgetCo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#widgetCo'))",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#widgetCo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#widgetCo'))",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#widgetCo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')], [iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc'))])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')], [iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#gadgetInc')], [ls_capture(iri('http://example.org/news#gadgetInc'))])",
+      "answers": [
+        "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#gadgetInc')], [ls_capture(iri('http://example.org/news#gadgetInc'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), ls_capture(iri('http://example.org/news#gadgetInc')))",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), ls_capture(iri('http://example.org/news#gadgetInc')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), ls_capture(iri('http://example.org/news#gadgetInc')))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), ls_capture(iri('http://example.org/news#gadgetInc')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), iri('http://example.org/news#gadgetInc'))",
+      "answers": [
+        "ls_qvalue(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), iri('http://example.org/news#gadgetInc'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), iri('http://example.org/news#gadgetInc'))",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#gadgetInc'), iri('http://example.org/news#gadgetInc'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcovered(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [], [rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc')))])",
+      "answers": [
+        "ls_qcovered(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [], [rdf(ls_capture(iri('http://example.org/news#widgetCo')), iri('http://example.org/news#acquired'), ls_capture(iri('http://example.org/news#gadgetInc')))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(ls_capture(E), iri('http://example.org/news#acquired'), ls_capture(F))]), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(ls_capture(R2), iri('http://example.org/news#acquired'), ls_capture(S2))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(ls_capture(T2), iri('http://example.org/news#acquired'), ls_capture(U2))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [rdf(ls_capture(V2), iri('http://example.org/news#acquired'), ls_capture(W2))], [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qmember(X2, [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))])",
+      "answers": [
+        "ls_qmember(rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(ls_capture(Y2), iri('http://example.org/news#acquired'), ls_capture(Z2)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(ls_capture(A3), iri('http://example.org/news#acquired'), ls_capture(B3)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')], [ls_capture(C3), iri('http://example.org/news#acquired'), ls_capture(D3)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), qbnode('c14n0'), ls_capture(E3))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), qbnode('c14n0'), ls_capture(F3))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), qbnode('c14n0'), G3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('local', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), qbnode('c14n0'), H3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(I3, iri('http://example.org/news#leaked'), ls_capture(J3))]), [I3])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(K3, iri('http://example.org/news#leaked'), ls_capture(L3))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(M3, iri('http://example.org/news#leaked'), ls_capture(N3))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [rdf(O3, iri('http://example.org/news#leaked'), ls_capture(P3))], [rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(Q3, iri('http://example.org/news#leaked'), ls_capture(R3)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(S3, iri('http://example.org/news#leaked'), ls_capture(T3)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')], [U3, iri('http://example.org/news#leaked'), ls_capture(V3)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), W3)",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), iri('http://example.org/news#acme'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')], [iri('http://example.org/news#leaked'), ls_capture(X3)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acquired'), iri('http://example.org/news#leaked'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acquired'), iri('http://example.org/news#leaked'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), ['http://example.org/news#acquired'], ['http://example.org/news#leaked'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#acquired', 'http://example.org/news#leaked')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#acquired', 'http://example.org/news#leaked')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(I3, iri('http://example.org/news#leaked'), ls_capture(J3))]), [I3])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(Y3, iri('http://example.org/news#leaked'), ls_capture(Z3))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(A4, iri('http://example.org/news#leaked'), ls_capture(B4))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [rdf(C4, iri('http://example.org/news#leaked'), ls_capture(D4))], [rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(E4, iri('http://example.org/news#leaked'), ls_capture(F4)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(G4, iri('http://example.org/news#leaked'), ls_capture(H4)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')], [I4, iri('http://example.org/news#leaked'), ls_capture(J4)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), K4)",
+      "answers": [
+        "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#widgetCo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')], [iri('http://example.org/news#leaked'), ls_capture(L4)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#acquired'), iri('http://example.org/news#leaked'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#acquired'), iri('http://example.org/news#leaked'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), ['http://example.org/news#acquired'], ['http://example.org/news#leaked'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#acquired', 'http://example.org/news#leaked')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#acquired', 'http://example.org/news#leaked')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(I3, iri('http://example.org/news#leaked'), ls_capture(J3))]), [I3])",
+      "answers": [
+        "ls_quoted(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo')))]), [qbnode('c14n0')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(M4, iri('http://example.org/news#leaked'), ls_capture(N4))]))",
+      "answers": [
+        "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo')))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(O4, iri('http://example.org/news#leaked'), ls_capture(P4))]))",
+      "answers": [
+        "ls_qm_('graph', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo')))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [rdf(Q4, iri('http://example.org/news#leaked'), ls_capture(R4))], [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))])",
+      "answers": [
+        "ls_qcover(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo')))], [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(S4, iri('http://example.org/news#leaked'), ls_capture(T4)))",
+      "answers": [
+        "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(U4, iri('http://example.org/news#leaked'), ls_capture(V4)))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')], [W4, iri('http://example.org/news#leaked'), ls_capture(X4)])",
+      "answers": [
+        "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')], [qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), qbnode('c14n0'), Y4)",
+      "answers": [
+        "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), qbnode('c14n0'), qbnode('c14n0'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')], [iri('http://example.org/news#leaked'), ls_capture(Z4)])",
+      "answers": [
+        "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')], [iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#leaked'), iri('http://example.org/news#leaked'))",
+      "answers": [
+        "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#leaked'), iri('http://example.org/news#leaked'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#leaked'), iri('http://example.org/news#leaked'))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#leaked'), iri('http://example.org/news#leaked'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), ['http://example.org/news#leaked'], ['http://example.org/news#leaked'])",
+      "answers": [
+        "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), ['http://example.org/news#leaked'], ['http://example.org/news#leaked'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'http://example.org/news#leaked', 'http://example.org/news#leaked')",
+      "answers": [
+        "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'http://example.org/news#leaked', 'http://example.org/news#leaked')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'http://example.org/news#leaked', 'http://example.org/news#leaked')",
+      "answers": [
+        "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'http://example.org/news#leaked', 'http://example.org/news#leaked')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [], [])",
+      "answers": [
+        "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [iri('http://example.org/news#memo')], [ls_capture(A5)])",
+      "answers": [
+        "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [iri('http://example.org/news#memo')], [ls_capture(iri('http://example.org/news#memo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), ls_capture(B5))",
+      "answers": [
+        "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), ls_capture(iri('http://example.org/news#memo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), ls_capture(C5))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), ls_capture(iri('http://example.org/news#memo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), D5)",
+      "answers": [
+        "ls_qvalue(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), iri('http://example.org/news#memo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), E5)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), iri('http://example.org/news#memo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalues(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), ['http://example.org/news#memo'], F5)",
+      "answers": [
+        "ls_qvalues(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), ['http://example.org/news#memo'], ['http://example.org/news#memo'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'http://example.org/news#memo', G5)",
+      "answers": [
+        "ls_qvalue(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'http://example.org/news#memo', 'http://example.org/news#memo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'http://example.org/news#memo', H5)",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'http://example.org/news#memo', 'http://example.org/news#memo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalues(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [], I5)",
+      "answers": [
+        "ls_qvalues(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [], [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))])",
+      "answers": [
+        "ls_qcover(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [], [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcovered(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))], [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo')))])",
+      "answers": [
+        "ls_qcovered(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))], [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo')))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qmember(J5, [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo')))])",
+      "answers": [
+        "ls_qmember(rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo'))), [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo')))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo'))))",
+      "answers": [
+        "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo'))))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')], [qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo'))])",
+      "answers": [
+        "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')], [qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), qbnode('c14n0'), qbnode('c14n0'))",
+      "answers": [
+        "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), qbnode('c14n0'), qbnode('c14n0'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), qbnode('c14n0'), qbnode('c14n0'))",
+      "answers": [
+        "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), qbnode('c14n0'), qbnode('c14n0'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), ['c14n0'], ['c14n0'])",
+      "answers": [
+        "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), ['c14n0'], ['c14n0'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'c14n0', 'c14n0')",
+      "answers": [
+        "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'c14n0', 'c14n0')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'c14n0', 'c14n0')",
+      "answers": [
+        "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'c14n0', 'c14n0')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')], [iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo'))])",
+      "answers": [
+        "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')], [iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [iri('http://example.org/news#memo')], [ls_capture(iri('http://example.org/news#memo'))])",
+      "answers": [
+        "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [iri('http://example.org/news#memo')], [ls_capture(iri('http://example.org/news#memo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), ls_capture(iri('http://example.org/news#memo')))",
+      "answers": [
+        "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), ls_capture(iri('http://example.org/news#memo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('capture', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), ls_capture(iri('http://example.org/news#memo')))",
+      "answers": [
+        "ls_qm_('capture', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), ls_capture(iri('http://example.org/news#memo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), iri('http://example.org/news#memo'))",
+      "answers": [
+        "ls_qvalue(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), iri('http://example.org/news#memo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qvalue_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), iri('http://example.org/news#memo'))",
+      "answers": [
+        "ls_qvalue_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), iri('http://example.org/news#memo'), iri('http://example.org/news#memo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcovered(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [], [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo')))])",
+      "answers": [
+        "ls_qcovered(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [], [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), ls_capture(iri('http://example.org/news#memo')))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qblanks([qbnode('c14n0')])",
+      "answers": [
+        "ls_qblanks([qbnode('c14n0')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qdistinct([qbnode('c14n0')])",
+      "answers": [
+        "ls_qdistinct([qbnode('c14n0')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qmember(qbnode('c14n0'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('http://example.org/news#memo'))",
+      "answers": [
+        "ls_object(iri('http://example.org/news#memo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/news#memo'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/news#memo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/news#memo'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/news#memo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/news#memo')",
+      "answers": [
+        "ls_iri_text('http://example.org/news#memo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(ls_capture(K5), iri('http://example.org/news#leaked'), ls_capture(L5))]), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(ls_capture(M5), iri('http://example.org/news#leaked'), ls_capture(N5))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(ls_capture(O5), iri('http://example.org/news#leaked'), ls_capture(P5))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [rdf(ls_capture(Q5), iri('http://example.org/news#leaked'), ls_capture(R5))], [rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(ls_capture(S5), iri('http://example.org/news#leaked'), ls_capture(T5)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(ls_capture(U5), iri('http://example.org/news#leaked'), ls_capture(V5)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')], [ls_capture(W5), iri('http://example.org/news#leaked'), ls_capture(X5)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(ls_capture(K5), iri('http://example.org/news#leaked'), ls_capture(L5))]), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(ls_capture(Y5), iri('http://example.org/news#leaked'), ls_capture(Z5))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(ls_capture(A6), iri('http://example.org/news#leaked'), ls_capture(B6))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [rdf(ls_capture(C6), iri('http://example.org/news#leaked'), ls_capture(D6))], [rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(ls_capture(E6), iri('http://example.org/news#leaked'), ls_capture(F6)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(ls_capture(G6), iri('http://example.org/news#leaked'), ls_capture(H6)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')], [ls_capture(I6), iri('http://example.org/news#leaked'), ls_capture(J6)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(ls_capture(K5), iri('http://example.org/news#leaked'), ls_capture(L5))]), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(ls_capture(K6), iri('http://example.org/news#leaked'), ls_capture(L6))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(ls_capture(M6), iri('http://example.org/news#leaked'), ls_capture(N6))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [rdf(ls_capture(O6), iri('http://example.org/news#leaked'), ls_capture(P6))], [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(ls_capture(Q6), iri('http://example.org/news#leaked'), ls_capture(R6)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(ls_capture(S6), iri('http://example.org/news#leaked'), ls_capture(T6)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')], [ls_capture(U6), iri('http://example.org/news#leaked'), ls_capture(V6)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(W6))]), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(X6))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), graph([rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(Y6))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(Z6))], [rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(A7)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')), rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(B7)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), [iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo')], [iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(C7)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), iri('http://example.org/news#acmeCorporation'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), iri('http://example.org/news#acme'), iri('http://example.org/news#acmeCorporation'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), ['http://example.org/news#acme'], ['http://example.org/news#acmeCorporation'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#acme', 'http://example.org/news#acmeCorporation')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'http://example.org/news#acme', 'http://example.org/news#acmeCorporation')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(W6))]), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(D7))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), graph([rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(E7))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(F7))], [rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(G7)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')), rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(H7)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), [iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc')], [iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(I7)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acmeCorporation'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acmeCorporation'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), ['http://example.org/news#widgetCo'], ['http://example.org/news#acmeCorporation'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#widgetCo', 'http://example.org/news#acmeCorporation')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'http://example.org/news#widgetCo', 'http://example.org/news#acmeCorporation')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_quoted(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(W6))]), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(J7))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('graph', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), graph([rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(K7))]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qcover(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(L7))], [rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(M7)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')), rdf(iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(N7)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qargs(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), [qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo')], [iri('http://example.org/news#acmeCorporation'), iri('http://example.org/news#acquired'), ls_capture(O7)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm(graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), qbnode('c14n0'), iri('http://example.org/news#acmeCorporation'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_qm_('term', graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), qbnode('c14n0'), iri('http://example.org/news#acmeCorporation'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(P7, iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/news#wire'), iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'default_graph')",
+        "rdf(iri('http://example.org/news#blog'), iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'))]), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(P7, iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/news#blog'), iri('http://example.org/news#says'), graph([rdf(iri('http://example.org/news#widgetCo'), iri('http://example.org/news#acquired'), iri('http://example.org/news#gadgetInc'))]), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(P7, iri('http://example.org/news#says'), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/news#tabloid'), iri('http://example.org/news#says'), graph([rdf(qbnode('c14n0'), iri('http://example.org/news#leaked'), iri('http://example.org/news#memo'))]), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(Q7, iri('http://example.org/news#reportsLeakOf'), R7, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/news#tabloid'), iri('http://example.org/news#reportsLeakOf'), iri('http://example.org/news#memo'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(S7, iri('http://example.org/news#namesLeaker'), T7, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(U7, iri('http://example.org/news#mentionsAcmeCorporation'), V7, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(W7, iri('http://example.org/news#corroboratedBy'), X7, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/news#wire'), iri('http://example.org/news#corroboratedBy'), iri('http://example.org/news#blog'), 'default_graph')",
+        "rdf(iri('http://example.org/news#blog'), iri('http://example.org/news#corroboratedBy'), iri('http://example.org/news#wire'), 'default_graph')"
+      ]
+    }
+  ]
+}

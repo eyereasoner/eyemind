@@ -1,0 +1,458 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['x', 'object_a'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['z', 'object_b'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['y', 'object_a'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['q', 'object_b'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['object_a', 'object_b'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['r', 'object_b'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Step",
+      "fact": "points_to('x', 'object_a')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Var",
+          "value": "'x'"
+        },
+        {
+          "variable": "Object",
+          "value": "'object_a'"
+        }
+      ],
+      "uses": [
+        "addr('x', 'object_a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "points_to('z', 'object_b')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Var",
+          "value": "'z'"
+        },
+        {
+          "variable": "Object",
+          "value": "'object_b'"
+        }
+      ],
+      "uses": [
+        "addr('z', 'object_b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "points_to('y', 'object_a')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "To",
+          "value": "'y'"
+        },
+        {
+          "variable": "From",
+          "value": "'x'"
+        },
+        {
+          "variable": "Object",
+          "value": "'object_a'"
+        }
+      ],
+      "uses": [
+        "assign('y', 'x')",
+        "points_to('x', 'object_a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "points_to('q', 'object_b')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "To",
+          "value": "'q'"
+        },
+        {
+          "variable": "Pointer",
+          "value": "'x'"
+        },
+        {
+          "variable": "HeapObject",
+          "value": "'object_a'"
+        },
+        {
+          "variable": "ValueObject",
+          "value": "'object_b'"
+        }
+      ],
+      "uses": [
+        "load('q', 'x')",
+        "points_to('x', 'object_a')",
+        "field_points_to('object_a', 'object_b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "field_points_to('object_a', 'object_b')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Pointer",
+          "value": "'y'"
+        },
+        {
+          "variable": "Value",
+          "value": "'z'"
+        },
+        {
+          "variable": "HeapObject",
+          "value": "'object_a'"
+        },
+        {
+          "variable": "ValueObject",
+          "value": "'object_b'"
+        }
+      ],
+      "uses": [
+        "store('y', 'z')",
+        "points_to('y', 'object_a')",
+        "points_to('z', 'object_b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "points_to('r', 'object_b')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "To",
+          "value": "'r'"
+        },
+        {
+          "variable": "From",
+          "value": "'q'"
+        },
+        {
+          "variable": "Object",
+          "value": "'object_b'"
+        }
+      ],
+      "uses": [
+        "assign('r', 'q')",
+        "points_to('q', 'object_b')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "points_to(A, B)",
+      "facts": [
+        "points_to('x', 'object_a')",
+        "points_to('z', 'object_b')",
+        "points_to('y', 'object_a')",
+        "points_to('q', 'object_b')",
+        "points_to('r', 'object_b')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "field_points_to(A, B)",
+      "facts": [
+        "field_points_to('object_a', 'object_b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['x', 'object_a'])",
+        "struct('$pl:answer', 1, ['z', 'object_b'])",
+        "struct('$pl:answer', 1, ['y', 'object_a'])",
+        "struct('$pl:answer', 1, ['q', 'object_b'])",
+        "struct('$pl:answer', 1, ['r', 'object_b'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "points_to(C, D)",
+      "answers": [
+        "points_to('x', 'object_a')",
+        "points_to('z', 'object_b')",
+        "points_to('y', 'object_a')",
+        "points_to('q', 'object_b')",
+        "points_to('r', 'object_b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "points_to('x', E)",
+      "answers": [
+        "points_to('x', 'object_a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "points_to('q', E)",
+      "answers": [
+        "points_to('q', 'object_b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "field_points_to('object_a', F)",
+      "answers": [
+        "field_points_to('object_a', 'object_b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "points_to('y', G)",
+      "answers": [
+        "points_to('y', 'object_a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "points_to('z', H)",
+      "answers": [
+        "points_to('z', 'object_b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [I, J])",
+      "answers": [
+        "struct('$pl:answer', 2, ['object_a', 'object_b'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "field_points_to(K, L)",
+      "answers": [
+        "field_points_to('object_a', 'object_b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "points_to('x', 'object_a')",
+      "answers": [
+        "points_to('x', 'object_a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "points_to('y', 'object_a')",
+      "answers": [
+        "points_to('y', 'object_a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "points_to('q', 'object_b')",
+      "answers": [
+        "points_to('q', 'object_b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "points_to('r', 'object_b')",
+      "answers": [
+        "points_to('r', 'object_b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "field_points_to('object_a', 'object_b')",
+      "answers": [
+        "field_points_to('object_a', 'object_b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "points_to('q', 'object_a')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['q', 'object_b'], ['r', 'object_b'], ['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], _12)",
+      "answers": [
+        "struct('$pl:distinct', [['q', 'object_b'], ['r', 'object_b'], ['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], [['q', 'object_b'], ['r', 'object_b'], ['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['r', 'object_b'], ['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], N)",
+      "answers": [
+        "struct('$pl:distinct', [['r', 'object_b'], ['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], [['r', 'object_b'], ['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], O)",
+      "answers": [
+        "struct('$pl:distinct', [['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], [['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['y', 'object_a'], ['z', 'object_b']], P)",
+      "answers": [
+        "struct('$pl:distinct', [['y', 'object_a'], ['z', 'object_b']], [['y', 'object_a'], ['z', 'object_b']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['z', 'object_b']], Q)",
+      "answers": [
+        "struct('$pl:distinct', [['z', 'object_b']], [['z', 'object_b']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['q', 'object_b'], ['r', 'object_b'], ['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], _17)",
+      "answers": [
+        "struct('$pl:count', [['q', 'object_b'], ['r', 'object_b'], ['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['q', 'object_b'], ['r', 'object_b'], ['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], 0, S)",
+      "answers": [
+        "struct('$pl:count', [['q', 'object_b'], ['r', 'object_b'], ['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], 0, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['r', 'object_b'], ['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], 1, T)",
+      "answers": [
+        "struct('$pl:count', [['r', 'object_b'], ['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], 1, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], 2, U)",
+      "answers": [
+        "struct('$pl:count', [['x', 'object_a'], ['y', 'object_a'], ['z', 'object_b']], 2, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['y', 'object_a'], ['z', 'object_b']], 3, V)",
+      "answers": [
+        "struct('$pl:count', [['y', 'object_a'], ['z', 'object_b']], 3, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['z', 'object_b']], 4, W)",
+      "answers": [
+        "struct('$pl:count', [['z', 'object_b']], 4, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 5, X)",
+      "answers": [
+        "struct('$pl:count', [], 5, 5)"
+      ]
+    }
+  ]
+}

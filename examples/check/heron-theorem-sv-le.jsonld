@@ -1,0 +1,32 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 20,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'areor', 'sidor', 'rätvinklig', 6.0)",
+    "struct('le:answer', 'areor', 'sidor', 'liksidig', 0.4330127018922193)",
+    "struct('le:answer', 'areor', 'sidor', 'likbent', 12.0)",
+    "struct('le:answer', 'areor', 'sidor', 'olikbent', 26.832815729997478)",
+    "struct('le:answer', 'areor', 'sidor', 'kolinjär', 0.0)",
+    "struct('le:answer', 'areor', 'sidor', 'bråkdelssidor', 5.84605155211618)",
+    "struct('le:answer', 'kontroller', 'sidor', 'rätvinklig')",
+    "struct('le:answer', 'kontroller', 'sidor', 'liksidig')",
+    "struct('le:answer', 'kontroller', 'sidor', 'likbent')",
+    "struct('le:answer', 'kontroller', 'sidor', 'olikbent')",
+    "struct('le:answer', 'kontroller', 'sidor', 'kolinjär')",
+    "struct('le:answer', 'kontroller', 'sidor', 'bråkdelssidor')",
+    "struct('le:answer', 'statusar', 'sidor', 'rätvinklig', 'giltig')",
+    "struct('le:answer', 'statusar', 'sidor', 'liksidig', 'giltig')",
+    "struct('le:answer', 'statusar', 'sidor', 'likbent', 'giltig')",
+    "struct('le:answer', 'statusar', 'sidor', 'olikbent', 'giltig')",
+    "struct('le:answer', 'statusar', 'sidor', 'bråkdelssidor', 'giltig')",
+    "struct('le:answer', 'statusar', 'sidor', 'kolinjär', 'degenererad')",
+    "struct('le:answer', 'statusar', 'sidor', 'för lång', 'ogiltig')",
+    "struct('le:answer', 'statusar', 'sidor', 'nollsida', 'ogiltig')"
+  ],
+  "halted": false,
+  "failures": []
+}

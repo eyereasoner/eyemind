@@ -1,6 +1,6 @@
 # Bibliotheekleningen in RDF
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-nl.le) · [Gegevens](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-nl.ttl) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-nl.le) · [Gegevens](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-nl.ttl) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-en-le)
 
@@ -31,5 +31,5 @@ Het oordeel **checked** bevestigt dat alleen lib:loan1 te laat is en dat Ann een
 
 ```sh
 node bin/eyemind.js examples/library-loans-nl.le examples/data/library-loans-nl.ttl
-node bin/eyemind.js --check-proof examples/proof/library-loans-nl-le.js examples/library-loans-nl.le examples/data/library-loans-nl.ttl
+node bin/eyemind.js --check-proof examples/proof/library-loans-nl-le.jsonld examples/library-loans-nl.le examples/data/library-loans-nl.ttl
 ```

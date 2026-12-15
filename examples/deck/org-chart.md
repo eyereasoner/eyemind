@@ -1,6 +1,6 @@
 # Counting the people under each manager
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/org-chart.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/org-chart.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/org-chart.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/org-chart.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/org-chart.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=org-chart)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/org-chart.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/org-chart.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/org-chart.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/org-chart.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/org-chart.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=org-chart)
 
 ## The question
 
@@ -53,5 +53,5 @@ it. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/org-chart.jsonld examples/data/org-chart.jsonld
 node bin/eyemind.js --proof examples/org-chart.jsonld examples/data/org-chart.jsonld
-node bin/eyemind.js --check-proof examples/proof/org-chart.js examples/org-chart.jsonld examples/data/org-chart.jsonld
+node bin/eyemind.js --check-proof examples/proof/org-chart.jsonld examples/org-chart.jsonld examples/data/org-chart.jsonld
 ```

@@ -1,0 +1,116 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "flat_map(['s1', 's2', 's3'], 'p1', ['o1', 'o2', 'o3', 'o4'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "flat_map(['missing'], 'p1', [])"
+    },
+    {
+      "@type": "Claim",
+      "term": "flat_map(['s1'], 'p2', [])"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flat_map(['s1', 's2', 's3'], 'p1', A)",
+      "answers": [
+        "flat_map(['s1', 's2', 's3'], 'p1', ['o1', 'o2', 'o3', 'o4'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flat_map(['s2', 's3'], 'p1', B)",
+      "answers": [
+        "flat_map(['s2', 's3'], 'p1', ['o2', 'o3', 'o4'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flat_map(['s3'], 'p1', C)",
+      "answers": [
+        "flat_map(['s3'], 'p1', ['o3', 'o4'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flat_map([], 'p1', D)",
+      "answers": [
+        "flat_map([], 'p1', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['o3', 'o4'], [], E)",
+      "answers": [
+        "append(['o3', 'o4'], [], ['o3', 'o4'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['o4'], [], F)",
+      "answers": [
+        "append(['o4'], [], ['o4'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], [], G)",
+      "answers": [
+        "append([], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['o2'], ['o3', 'o4'], H)",
+      "answers": [
+        "append(['o2'], ['o3', 'o4'], ['o2', 'o3', 'o4'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], ['o3', 'o4'], I)",
+      "answers": [
+        "append([], ['o3', 'o4'], ['o3', 'o4'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['o1'], ['o2', 'o3', 'o4'], J)",
+      "answers": [
+        "append(['o1'], ['o2', 'o3', 'o4'], ['o1', 'o2', 'o3', 'o4'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], ['o2', 'o3', 'o4'], K)",
+      "answers": [
+        "append([], ['o2', 'o3', 'o4'], ['o2', 'o3', 'o4'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flat_map(['missing'], 'p1', L)",
+      "answers": [
+        "flat_map(['missing'], 'p1', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flat_map(['s1'], 'p2', M)",
+      "answers": [
+        "flat_map(['s1'], 'p2', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "flat_map([], 'p2', N)",
+      "answers": [
+        "flat_map([], 'p2', [])"
+      ]
+    }
+  ]
+}

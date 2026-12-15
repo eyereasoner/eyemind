@@ -1,6 +1,6 @@
 # Trasy przez muzeum
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-en-le)
 
@@ -36,5 +36,5 @@ Werdykt **checked** potwierdza gwarancję, gdy wszystkie trzy sale mają otwarte
 
 ```sh
 node bin/eyemind.js examples/museum-routes-pl.le
-node bin/eyemind.js --check-proof examples/proof/museum-routes-pl-le.js examples/museum-routes-pl.le
+node bin/eyemind.js --check-proof examples/proof/museum-routes-pl-le.jsonld examples/museum-routes-pl.le
 ```

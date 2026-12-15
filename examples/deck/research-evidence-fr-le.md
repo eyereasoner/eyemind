@@ -1,6 +1,6 @@
 # Des preuves de recherche qui évoluent
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le)
 
@@ -38,7 +38,7 @@ Le verdict **checked** confirme que chaque examen a retenu les bons rapports du 
 
 ```sh
 node bin/eyemind.js examples/research-evidence-fr.le
-node bin/eyemind.js --check-proof examples/proof/research-evidence-fr-le.js examples/research-evidence-fr.le
+node bin/eyemind.js --check-proof examples/proof/research-evidence-fr-le.jsonld examples/research-evidence-fr.le
 ```
 
 Déplacez la correction au `2026-04-11` : l'examen du 10 avril reste en résultats-mitigés, et la sortie signale les écarts.

@@ -2,7 +2,7 @@
 
 *Tabled, demand-driven recursion sums the splits of each Catalan number exactly, reusing every smaller count.*
 
-[catalan-convolution-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/catalan-convolution-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/catalan-convolution-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/catalan-convolution-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/catalan-convolution-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=catalan-convolution-pl)
+[catalan-convolution-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/catalan-convolution-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/catalan-convolution-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/catalan-convolution-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/catalan-convolution-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=catalan-convolution-pl)
 
 ## The question
 
@@ -73,5 +73,5 @@ listing of `in_range(0, 9, N)`.
 ```sh
 node bin/eyemind.js examples/catalan-convolution-pl.pl
 node bin/eyemind.js --proof examples/catalan-convolution-pl.pl
-node bin/eyemind.js --check-proof examples/proof/catalan-convolution-pl.js examples/catalan-convolution-pl.pl
+node bin/eyemind.js --check-proof examples/proof/catalan-convolution-pl.jsonld examples/catalan-convolution-pl.pl
 ```

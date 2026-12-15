@@ -1,0 +1,459 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'beautiful')"
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('pretty11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'pretty11'"
+        }
+      ],
+      "uses": [
+        "entails_beauty('pretty11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('pretty12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'pretty12'"
+        }
+      ],
+      "uses": [
+        "entails_beauty('pretty12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('pretty21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'pretty21'"
+        }
+      ],
+      "uses": [
+        "entails_beauty('pretty21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('pretty22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'pretty22'"
+        }
+      ],
+      "uses": [
+        "entails_beauty('pretty22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('nice11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'nice11'"
+        }
+      ],
+      "uses": [
+        "entails_beauty('nice11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('nice12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'nice12'"
+        }
+      ],
+      "uses": [
+        "entails_beauty('nice12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('nice21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'nice21'"
+        }
+      ],
+      "uses": [
+        "entails_beauty('nice21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('nice22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'nice22'"
+        }
+      ],
+      "uses": [
+        "entails_beauty('nice22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('blue')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "entails_beauty('blue')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('pretty1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'pretty1'"
+        },
+        {
+          "variable": "FirstProperty",
+          "value": "'pretty11'"
+        },
+        {
+          "variable": "SecondProperty",
+          "value": "'pretty12'"
+        }
+      ],
+      "uses": [
+        "entails_or('pretty1', 'pretty11', 'pretty12')",
+        "guarantees_beauty('pretty11')",
+        "guarantees_beauty('pretty12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('pretty2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'pretty2'"
+        },
+        {
+          "variable": "FirstProperty",
+          "value": "'pretty21'"
+        },
+        {
+          "variable": "SecondProperty",
+          "value": "'pretty22'"
+        }
+      ],
+      "uses": [
+        "entails_or('pretty2', 'pretty21', 'pretty22')",
+        "guarantees_beauty('pretty21')",
+        "guarantees_beauty('pretty22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('nice1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'nice1'"
+        },
+        {
+          "variable": "FirstProperty",
+          "value": "'nice11'"
+        },
+        {
+          "variable": "SecondProperty",
+          "value": "'nice12'"
+        }
+      ],
+      "uses": [
+        "entails_or('nice1', 'nice11', 'nice12')",
+        "guarantees_beauty('nice11')",
+        "guarantees_beauty('nice12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('nice2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'nice2'"
+        },
+        {
+          "variable": "FirstProperty",
+          "value": "'nice21'"
+        },
+        {
+          "variable": "SecondProperty",
+          "value": "'nice22'"
+        }
+      ],
+      "uses": [
+        "entails_or('nice2', 'nice21', 'nice22')",
+        "guarantees_beauty('nice21')",
+        "guarantees_beauty('nice22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('pretty')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'pretty'"
+        },
+        {
+          "variable": "FirstProperty",
+          "value": "'pretty1'"
+        },
+        {
+          "variable": "SecondProperty",
+          "value": "'pretty2'"
+        }
+      ],
+      "uses": [
+        "entails_or('pretty', 'pretty1', 'pretty2')",
+        "guarantees_beauty('pretty1')",
+        "guarantees_beauty('pretty2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('nice')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'nice'"
+        },
+        {
+          "variable": "FirstProperty",
+          "value": "'nice1'"
+        },
+        {
+          "variable": "SecondProperty",
+          "value": "'nice2'"
+        }
+      ],
+      "uses": [
+        "entails_or('nice', 'nice1', 'nice2')",
+        "guarantees_beauty('nice1')",
+        "guarantees_beauty('nice2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "guarantees_beauty('green')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Property",
+          "value": "'green'"
+        },
+        {
+          "variable": "FirstProperty",
+          "value": "'nice'"
+        },
+        {
+          "variable": "SecondProperty",
+          "value": "'pretty'"
+        }
+      ],
+      "uses": [
+        "entails_or('green', 'nice', 'pretty')",
+        "guarantees_beauty('nice')",
+        "guarantees_beauty('pretty')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "guarantees_beauty(A)",
+      "facts": [
+        "guarantees_beauty('pretty11')",
+        "guarantees_beauty('pretty12')",
+        "guarantees_beauty('pretty21')",
+        "guarantees_beauty('pretty22')",
+        "guarantees_beauty('nice11')",
+        "guarantees_beauty('nice12')",
+        "guarantees_beauty('nice21')",
+        "guarantees_beauty('nice22')",
+        "guarantees_beauty('blue')",
+        "guarantees_beauty('pretty1')",
+        "guarantees_beauty('pretty2')",
+        "guarantees_beauty('nice1')",
+        "guarantees_beauty('nice2')",
+        "guarantees_beauty('pretty')",
+        "guarantees_beauty('nice')",
+        "guarantees_beauty('green')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'beautiful')",
+      "answers": [
+        "struct('le:answer', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_beautiful('beetle')",
+      "answers": [
+        "is_beautiful('beetle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_property_or('beetle', A, B)",
+      "answers": [
+        "has_property_or('beetle', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('green')",
+      "answers": [
+        "guarantees_beauty('green')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('blue')",
+      "answers": [
+        "guarantees_beauty('blue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('nice')",
+      "answers": [
+        "guarantees_beauty('nice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('pretty')",
+      "answers": [
+        "guarantees_beauty('pretty')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('pretty1')",
+      "answers": [
+        "guarantees_beauty('pretty1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('pretty2')",
+      "answers": [
+        "guarantees_beauty('pretty2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('nice1')",
+      "answers": [
+        "guarantees_beauty('nice1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('nice2')",
+      "answers": [
+        "guarantees_beauty('nice2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('pretty11')",
+      "answers": [
+        "guarantees_beauty('pretty11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('pretty12')",
+      "answers": [
+        "guarantees_beauty('pretty12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('pretty21')",
+      "answers": [
+        "guarantees_beauty('pretty21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('pretty22')",
+      "answers": [
+        "guarantees_beauty('pretty22')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('nice11')",
+      "answers": [
+        "guarantees_beauty('nice11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('nice12')",
+      "answers": [
+        "guarantees_beauty('nice12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('nice21')",
+      "answers": [
+        "guarantees_beauty('nice21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "guarantees_beauty('nice22')",
+      "answers": [
+        "guarantees_beauty('nice22')"
+      ]
+    }
+  ]
+}

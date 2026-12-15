@@ -1,6 +1,6 @@
 # Confine di proprietà ad Amsterdam in Italiano Logico
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le)
 
@@ -41,7 +41,7 @@ L’esito **checked** conferma che la regola fittizia corrisponde al comune, all
 
 ```sh
 node bin/eyemind.js examples/amsterdam-property-boundary-it.le
-node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-it-le.js examples/amsterdam-property-boundary-it.le
+node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-it-le.jsonld examples/amsterdam-property-boundary-it.le
 ```
 
 Cambia il codice postale di `albero-esterno` da 1019 a 1018. La distanza locale di un metro vale allora per entrambe le pratiche.

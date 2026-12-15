@@ -1,0 +1,2855 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['sample', 7.5])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 2)"
+    },
+    {
+      "@type": "Step",
+      "fact": "polygon_area('sample', 7.5)",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Points",
+          "value": "[[3, 2], [6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]]"
+        },
+        {
+          "variable": "Area",
+          "value": "7.5"
+        }
+      ],
+      "uses": [
+        "sample_polygon([[3, 2], [6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+        "area([[3, 2], [6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], 7.5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[3, 2], [6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], 7.5)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "3"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "6"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]]"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "10.5"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Ad",
+          "value": "6"
+        },
+        {
+          "variable": "_2",
+          "value": "2"
+        },
+        {
+          "variable": "_3",
+          "value": "6"
+        },
+        {
+          "variable": "Bc",
+          "value": "12"
+        },
+        {
+          "variable": "_4",
+          "value": "6"
+        },
+        {
+          "variable": "_5",
+          "value": "12"
+        },
+        {
+          "variable": "Cross",
+          "value": "-6"
+        },
+        {
+          "variable": "_6",
+          "value": "-6"
+        },
+        {
+          "variable": "Half",
+          "value": "-3.0"
+        },
+        {
+          "variable": "_7",
+          "value": "-3.0"
+        },
+        {
+          "variable": "_8",
+          "value": "10.5"
+        },
+        {
+          "variable": "Total",
+          "value": "7.5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 3, 2, 6, 2, [[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+        "area([[6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], 10.5)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(6, mul(3, 2))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(12, mul(2, 6))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(12), unify(12, 12)), struct('$pl:eval', 12, 12)))",
+        "is(-6, sub(6, 12))",
+        "once(or(and(is_number(-6), unify(-6, -6)), struct('$pl:eval', -6, -6)))",
+        "is(-3.0, div(-6, 2.0))",
+        "once(or(and(is_number(-3.0), unify(-3.0, -3.0)), struct('$pl:eval', -3.0, -3.0)))",
+        "once(or(and(is_number(10.5), unify(10.5, 10.5)), struct('$pl:eval', 10.5, 10.5)))",
+        "is(7.5, add(-3.0, 10.5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 3, 2, 6, 2, [[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "3"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "6"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[3, 2], [6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[3, 2], [6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Points",
+          "value": "[[3, 2], [6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "sample_polygon([[3, 2], [6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], 10.5)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "6"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "7"
+        },
+        {
+          "variable": "D",
+          "value": "6"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[4, 6], [5, 5], [5, 3], [3, 2]]"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "-0.5"
+        },
+        {
+          "variable": "_0",
+          "value": "6"
+        },
+        {
+          "variable": "_1",
+          "value": "6"
+        },
+        {
+          "variable": "Ad",
+          "value": "36"
+        },
+        {
+          "variable": "_2",
+          "value": "2"
+        },
+        {
+          "variable": "_3",
+          "value": "7"
+        },
+        {
+          "variable": "Bc",
+          "value": "14"
+        },
+        {
+          "variable": "_4",
+          "value": "36"
+        },
+        {
+          "variable": "_5",
+          "value": "14"
+        },
+        {
+          "variable": "Cross",
+          "value": "22"
+        },
+        {
+          "variable": "_6",
+          "value": "22"
+        },
+        {
+          "variable": "Half",
+          "value": "11.0"
+        },
+        {
+          "variable": "_7",
+          "value": "11.0"
+        },
+        {
+          "variable": "_8",
+          "value": "-0.5"
+        },
+        {
+          "variable": "Total",
+          "value": "10.5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 6, 2, 7, 6, [[4, 6], [5, 5], [5, 3], [3, 2]])",
+        "area([[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], -0.5)",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(36, mul(6, 6))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "is(14, mul(2, 7))",
+        "once(or(and(is_number(36), unify(36, 36)), struct('$pl:eval', 36, 36)))",
+        "once(or(and(is_number(14), unify(14, 14)), struct('$pl:eval', 14, 14)))",
+        "is(22, sub(36, 14))",
+        "once(or(and(is_number(22), unify(22, 22)), struct('$pl:eval', 22, 22)))",
+        "is(11.0, div(22, 2.0))",
+        "once(or(and(is_number(11.0), unify(11.0, 11.0)), struct('$pl:eval', 11.0, 11.0)))",
+        "once(or(and(is_number(-0.5), unify(-0.5, -0.5)), struct('$pl:eval', -0.5, -0.5)))",
+        "is(10.5, add(11.0, -0.5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 6, 2, 7, 6, [[4, 6], [5, 5], [5, 3], [3, 2]])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "6"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "7"
+        },
+        {
+          "variable": "D",
+          "value": "6"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[4, 6], [5, 5], [5, 3], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "3"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "6"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 3, 2, 6, 2, [[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], -0.5)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "7"
+        },
+        {
+          "variable": "B",
+          "value": "6"
+        },
+        {
+          "variable": "C",
+          "value": "4"
+        },
+        {
+          "variable": "D",
+          "value": "6"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[5, 5], [5, 3], [3, 2]]"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "-9.5"
+        },
+        {
+          "variable": "_0",
+          "value": "7"
+        },
+        {
+          "variable": "_1",
+          "value": "6"
+        },
+        {
+          "variable": "Ad",
+          "value": "42"
+        },
+        {
+          "variable": "_2",
+          "value": "6"
+        },
+        {
+          "variable": "_3",
+          "value": "4"
+        },
+        {
+          "variable": "Bc",
+          "value": "24"
+        },
+        {
+          "variable": "_4",
+          "value": "42"
+        },
+        {
+          "variable": "_5",
+          "value": "24"
+        },
+        {
+          "variable": "Cross",
+          "value": "18"
+        },
+        {
+          "variable": "_6",
+          "value": "18"
+        },
+        {
+          "variable": "Half",
+          "value": "9.0"
+        },
+        {
+          "variable": "_7",
+          "value": "9.0"
+        },
+        {
+          "variable": "_8",
+          "value": "-9.5"
+        },
+        {
+          "variable": "Total",
+          "value": "-0.5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 7, 6, 4, 6, [[5, 5], [5, 3], [3, 2]])",
+        "area([[4, 6], [5, 5], [5, 3], [3, 2]], -9.5)",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(42, mul(7, 6))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "is(24, mul(6, 4))",
+        "once(or(and(is_number(42), unify(42, 42)), struct('$pl:eval', 42, 42)))",
+        "once(or(and(is_number(24), unify(24, 24)), struct('$pl:eval', 24, 24)))",
+        "is(18, sub(42, 24))",
+        "once(or(and(is_number(18), unify(18, 18)), struct('$pl:eval', 18, 18)))",
+        "is(9.0, div(18, 2.0))",
+        "once(or(and(is_number(9.0), unify(9.0, 9.0)), struct('$pl:eval', 9.0, 9.0)))",
+        "once(or(and(is_number(-9.5), unify(-9.5, -9.5)), struct('$pl:eval', -9.5, -9.5)))",
+        "is(-0.5, add(9.0, -9.5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 7, 6, 4, 6, [[5, 5], [5, 3], [3, 2]])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "7"
+        },
+        {
+          "variable": "B",
+          "value": "6"
+        },
+        {
+          "variable": "C",
+          "value": "4"
+        },
+        {
+          "variable": "D",
+          "value": "6"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[5, 5], [5, 3], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "6"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "7"
+        },
+        {
+          "variable": "D",
+          "value": "6"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[4, 6], [5, 5], [5, 3], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 6, 2, 7, 6, [[4, 6], [5, 5], [5, 3], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[4, 6], [5, 5], [5, 3], [3, 2]], -9.5)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "4"
+        },
+        {
+          "variable": "B",
+          "value": "6"
+        },
+        {
+          "variable": "C",
+          "value": "5"
+        },
+        {
+          "variable": "D",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[5, 3], [3, 2]]"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "-4.5"
+        },
+        {
+          "variable": "_0",
+          "value": "4"
+        },
+        {
+          "variable": "_1",
+          "value": "5"
+        },
+        {
+          "variable": "Ad",
+          "value": "20"
+        },
+        {
+          "variable": "_2",
+          "value": "6"
+        },
+        {
+          "variable": "_3",
+          "value": "5"
+        },
+        {
+          "variable": "Bc",
+          "value": "30"
+        },
+        {
+          "variable": "_4",
+          "value": "20"
+        },
+        {
+          "variable": "_5",
+          "value": "30"
+        },
+        {
+          "variable": "Cross",
+          "value": "-10"
+        },
+        {
+          "variable": "_6",
+          "value": "-10"
+        },
+        {
+          "variable": "Half",
+          "value": "-5.0"
+        },
+        {
+          "variable": "_7",
+          "value": "-5.0"
+        },
+        {
+          "variable": "_8",
+          "value": "-4.5"
+        },
+        {
+          "variable": "Total",
+          "value": "-9.5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 4, 6, 5, 5, [[5, 3], [3, 2]])",
+        "area([[5, 5], [5, 3], [3, 2]], -4.5)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(20, mul(4, 5))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(30, mul(6, 5))",
+        "once(or(and(is_number(20), unify(20, 20)), struct('$pl:eval', 20, 20)))",
+        "once(or(and(is_number(30), unify(30, 30)), struct('$pl:eval', 30, 30)))",
+        "is(-10, sub(20, 30))",
+        "once(or(and(is_number(-10), unify(-10, -10)), struct('$pl:eval', -10, -10)))",
+        "is(-5.0, div(-10, 2.0))",
+        "once(or(and(is_number(-5.0), unify(-5.0, -5.0)), struct('$pl:eval', -5.0, -5.0)))",
+        "once(or(and(is_number(-4.5), unify(-4.5, -4.5)), struct('$pl:eval', -4.5, -4.5)))",
+        "is(-9.5, add(-5.0, -4.5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 4, 6, 5, 5, [[5, 3], [3, 2]])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "4"
+        },
+        {
+          "variable": "B",
+          "value": "6"
+        },
+        {
+          "variable": "C",
+          "value": "5"
+        },
+        {
+          "variable": "D",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[5, 3], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[4, 6], [5, 5], [5, 3], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[4, 6], [5, 5], [5, 3], [3, 2]])",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "7"
+        },
+        {
+          "variable": "B",
+          "value": "6"
+        },
+        {
+          "variable": "C",
+          "value": "4"
+        },
+        {
+          "variable": "D",
+          "value": "6"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[5, 5], [5, 3], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 7, 6, 4, 6, [[5, 5], [5, 3], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[5, 5], [5, 3], [3, 2]], -4.5)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "5"
+        },
+        {
+          "variable": "C",
+          "value": "5"
+        },
+        {
+          "variable": "D",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[3, 2]]"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "0.5"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        },
+        {
+          "variable": "Ad",
+          "value": "15"
+        },
+        {
+          "variable": "_2",
+          "value": "5"
+        },
+        {
+          "variable": "_3",
+          "value": "5"
+        },
+        {
+          "variable": "Bc",
+          "value": "25"
+        },
+        {
+          "variable": "_4",
+          "value": "15"
+        },
+        {
+          "variable": "_5",
+          "value": "25"
+        },
+        {
+          "variable": "Cross",
+          "value": "-10"
+        },
+        {
+          "variable": "_6",
+          "value": "-10"
+        },
+        {
+          "variable": "Half",
+          "value": "-5.0"
+        },
+        {
+          "variable": "_7",
+          "value": "-5.0"
+        },
+        {
+          "variable": "_8",
+          "value": "0.5"
+        },
+        {
+          "variable": "Total",
+          "value": "-4.5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 5, 5, 5, 3, [[3, 2]])",
+        "area([[5, 3], [3, 2]], 0.5)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(15, mul(5, 3))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(25, mul(5, 5))",
+        "once(or(and(is_number(15), unify(15, 15)), struct('$pl:eval', 15, 15)))",
+        "once(or(and(is_number(25), unify(25, 25)), struct('$pl:eval', 25, 25)))",
+        "is(-10, sub(15, 25))",
+        "once(or(and(is_number(-10), unify(-10, -10)), struct('$pl:eval', -10, -10)))",
+        "is(-5.0, div(-10, 2.0))",
+        "once(or(and(is_number(-5.0), unify(-5.0, -5.0)), struct('$pl:eval', -5.0, -5.0)))",
+        "once(or(and(is_number(0.5), unify(0.5, 0.5)), struct('$pl:eval', 0.5, 0.5)))",
+        "is(-4.5, add(-5.0, 0.5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 5, 5, 5, 3, [[3, 2]])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "5"
+        },
+        {
+          "variable": "C",
+          "value": "5"
+        },
+        {
+          "variable": "D",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[5, 5], [5, 3], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[5, 5], [5, 3], [3, 2]])",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "4"
+        },
+        {
+          "variable": "B",
+          "value": "6"
+        },
+        {
+          "variable": "C",
+          "value": "5"
+        },
+        {
+          "variable": "D",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[5, 3], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 4, 6, 5, 5, [[5, 3], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[5, 3], [3, 2]], 0.5)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "3"
+        },
+        {
+          "variable": "C",
+          "value": "3"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "0"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Ad",
+          "value": "10"
+        },
+        {
+          "variable": "_2",
+          "value": "3"
+        },
+        {
+          "variable": "_3",
+          "value": "3"
+        },
+        {
+          "variable": "Bc",
+          "value": "9"
+        },
+        {
+          "variable": "_4",
+          "value": "10"
+        },
+        {
+          "variable": "_5",
+          "value": "9"
+        },
+        {
+          "variable": "Cross",
+          "value": "1"
+        },
+        {
+          "variable": "_6",
+          "value": "1"
+        },
+        {
+          "variable": "Half",
+          "value": "0.5"
+        },
+        {
+          "variable": "_7",
+          "value": "0.5"
+        },
+        {
+          "variable": "_8",
+          "value": "0"
+        },
+        {
+          "variable": "Total",
+          "value": "0.5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 5, 3, 3, 2, [])",
+        "area([[3, 2]], 0)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(10, mul(5, 2))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(9, mul(3, 3))",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "once(or(and(is_number(9), unify(9, 9)), struct('$pl:eval', 9, 9)))",
+        "is(1, sub(10, 9))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(0.5, div(1, 2.0))",
+        "once(or(and(is_number(0.5), unify(0.5, 0.5)), struct('$pl:eval', 0.5, 0.5)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(0.5, add(0.5, 0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 5, 3, 3, 2, [])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "3"
+        },
+        {
+          "variable": "C",
+          "value": "3"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[5, 3], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[5, 3], [3, 2]])",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "5"
+        },
+        {
+          "variable": "C",
+          "value": "5"
+        },
+        {
+          "variable": "D",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 5, 5, 5, 3, [[3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[3, 2]], 0)",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "[3, 2]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bb', [[3, 2]], 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[0, 0]], 0)",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "[0, 0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[0, 0]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[0, 0]])",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "0"
+        },
+        {
+          "variable": "D",
+          "value": "0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 0, 2, 0, 0, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 0, 2, 0, 0, [])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "0"
+        },
+        {
+          "variable": "D",
+          "value": "0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[0, 2], [0, 0]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[0, 2], [0, 0]])",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "2"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        },
+        {
+          "variable": "C",
+          "value": "0"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[0, 0]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 2, 0, 0, 2, [[0, 0]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 2, 0, 0, 2, [[0, 0]])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "2"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        },
+        {
+          "variable": "C",
+          "value": "0"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[0, 0]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[2, 0], [0, 2], [0, 0]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[2, 0], [0, 2], [0, 0]])",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        },
+        {
+          "variable": "C",
+          "value": "2"
+        },
+        {
+          "variable": "D",
+          "value": "0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[0, 2], [0, 0]]"
+        },
+        {
+          "variable": "Total",
+          "value": "2.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 0, 0, 2, 0, [[0, 2], [0, 0]], 2.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 0, 0, 2, 0, [[0, 2], [0, 0]], 2.0)",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        },
+        {
+          "variable": "C",
+          "value": "2"
+        },
+        {
+          "variable": "D",
+          "value": "0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[0, 2], [0, 0]]"
+        },
+        {
+          "variable": "Total",
+          "value": "2.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bb', [[0, 0], [2, 0], [0, 2], [0, 0]], 2.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[0, 2], [0, 0]], 0.0)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "0"
+        },
+        {
+          "variable": "D",
+          "value": "0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "0"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Ad",
+          "value": "0"
+        },
+        {
+          "variable": "_2",
+          "value": "2"
+        },
+        {
+          "variable": "_3",
+          "value": "0"
+        },
+        {
+          "variable": "Bc",
+          "value": "0"
+        },
+        {
+          "variable": "_4",
+          "value": "0"
+        },
+        {
+          "variable": "_5",
+          "value": "0"
+        },
+        {
+          "variable": "Cross",
+          "value": "0"
+        },
+        {
+          "variable": "_6",
+          "value": "0"
+        },
+        {
+          "variable": "Half",
+          "value": "0.0"
+        },
+        {
+          "variable": "_7",
+          "value": "0.0"
+        },
+        {
+          "variable": "_8",
+          "value": "0"
+        },
+        {
+          "variable": "Total",
+          "value": "0.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 0, 2, 0, 0, [])",
+        "area([[0, 0]], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(0, mul(0, 0))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(0, mul(2, 0))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(0, sub(0, 0))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(0.0, div(0, 2.0))",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(0.0, add(0.0, 0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[6, 2], [3, 2]], 3.0)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "6"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "3"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "0"
+        },
+        {
+          "variable": "_0",
+          "value": "6"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Ad",
+          "value": "12"
+        },
+        {
+          "variable": "_2",
+          "value": "2"
+        },
+        {
+          "variable": "_3",
+          "value": "3"
+        },
+        {
+          "variable": "Bc",
+          "value": "6"
+        },
+        {
+          "variable": "_4",
+          "value": "12"
+        },
+        {
+          "variable": "_5",
+          "value": "6"
+        },
+        {
+          "variable": "Cross",
+          "value": "6"
+        },
+        {
+          "variable": "_6",
+          "value": "6"
+        },
+        {
+          "variable": "Half",
+          "value": "3.0"
+        },
+        {
+          "variable": "_7",
+          "value": "3.0"
+        },
+        {
+          "variable": "_8",
+          "value": "0"
+        },
+        {
+          "variable": "Total",
+          "value": "3.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 6, 2, 3, 2, [])",
+        "area([[3, 2]], 0)",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(12, mul(6, 2))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(6, mul(2, 3))",
+        "once(or(and(is_number(12), unify(12, 12)), struct('$pl:eval', 12, 12)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(6, sub(12, 6))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(3.0, div(6, 2.0))",
+        "once(or(and(is_number(3.0), unify(3.0, 3.0)), struct('$pl:eval', 3.0, 3.0)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(3.0, add(3.0, 0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 6, 2, 3, 2, [])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "6"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "3"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[6, 2], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[6, 2], [3, 2]])",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "7"
+        },
+        {
+          "variable": "B",
+          "value": "6"
+        },
+        {
+          "variable": "C",
+          "value": "6"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 7, 6, 6, 2, [[3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 7, 6, 6, 2, [[3, 2]])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "7"
+        },
+        {
+          "variable": "B",
+          "value": "6"
+        },
+        {
+          "variable": "C",
+          "value": "6"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[7, 6], [6, 2], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[7, 6], [6, 2], [3, 2]])",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "4"
+        },
+        {
+          "variable": "B",
+          "value": "6"
+        },
+        {
+          "variable": "C",
+          "value": "7"
+        },
+        {
+          "variable": "D",
+          "value": "6"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[6, 2], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 4, 6, 7, 6, [[6, 2], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 4, 6, 7, 6, [[6, 2], [3, 2]])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "4"
+        },
+        {
+          "variable": "B",
+          "value": "6"
+        },
+        {
+          "variable": "C",
+          "value": "7"
+        },
+        {
+          "variable": "D",
+          "value": "6"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[6, 2], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[4, 6], [7, 6], [6, 2], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[4, 6], [7, 6], [6, 2], [3, 2]])",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "5"
+        },
+        {
+          "variable": "C",
+          "value": "4"
+        },
+        {
+          "variable": "D",
+          "value": "6"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[7, 6], [6, 2], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 5, 5, 4, 6, [[7, 6], [6, 2], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 5, 5, 4, 6, [[7, 6], [6, 2], [3, 2]])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "5"
+        },
+        {
+          "variable": "C",
+          "value": "4"
+        },
+        {
+          "variable": "D",
+          "value": "6"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[7, 6], [6, 2], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]])",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "3"
+        },
+        {
+          "variable": "C",
+          "value": "5"
+        },
+        {
+          "variable": "D",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[4, 6], [7, 6], [6, 2], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 5, 3, 5, 5, [[4, 6], [7, 6], [6, 2], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 5, 3, 5, 5, [[4, 6], [7, 6], [6, 2], [3, 2]])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "3"
+        },
+        {
+          "variable": "C",
+          "value": "5"
+        },
+        {
+          "variable": "D",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[4, 6], [7, 6], [6, 2], [3, 2]]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bf', [[5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]])",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "3"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "5"
+        },
+        {
+          "variable": "D",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]]"
+        },
+        {
+          "variable": "Total",
+          "value": "-7.5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 3, 2, 5, 3, [[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 3, 2, 5, 3, [[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.5)",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "3"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "5"
+        },
+        {
+          "variable": "D",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]]"
+        },
+        {
+          "variable": "Total",
+          "value": "-7.5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:area/2:bb', [[3, 2], [5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[2, 0], [0, 2], [0, 0]], 2.0)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "2"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        },
+        {
+          "variable": "C",
+          "value": "0"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[0, 0]]"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "0.0"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Ad",
+          "value": "4"
+        },
+        {
+          "variable": "_2",
+          "value": "0"
+        },
+        {
+          "variable": "_3",
+          "value": "0"
+        },
+        {
+          "variable": "Bc",
+          "value": "0"
+        },
+        {
+          "variable": "_4",
+          "value": "4"
+        },
+        {
+          "variable": "_5",
+          "value": "0"
+        },
+        {
+          "variable": "Cross",
+          "value": "4"
+        },
+        {
+          "variable": "_6",
+          "value": "4"
+        },
+        {
+          "variable": "Half",
+          "value": "2.0"
+        },
+        {
+          "variable": "_7",
+          "value": "2.0"
+        },
+        {
+          "variable": "_8",
+          "value": "0.0"
+        },
+        {
+          "variable": "Total",
+          "value": "2.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 2, 0, 0, 2, [[0, 0]])",
+        "area([[0, 2], [0, 0]], 0.0)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(4, mul(2, 2))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(0, mul(0, 0))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(4, sub(4, 0))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "is(2.0, div(4, 2.0))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "is(2.0, add(2.0, 0.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[7, 6], [6, 2], [3, 2]], -8.0)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "7"
+        },
+        {
+          "variable": "B",
+          "value": "6"
+        },
+        {
+          "variable": "C",
+          "value": "6"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[3, 2]]"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "3.0"
+        },
+        {
+          "variable": "_0",
+          "value": "7"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Ad",
+          "value": "14"
+        },
+        {
+          "variable": "_2",
+          "value": "6"
+        },
+        {
+          "variable": "_3",
+          "value": "6"
+        },
+        {
+          "variable": "Bc",
+          "value": "36"
+        },
+        {
+          "variable": "_4",
+          "value": "14"
+        },
+        {
+          "variable": "_5",
+          "value": "36"
+        },
+        {
+          "variable": "Cross",
+          "value": "-22"
+        },
+        {
+          "variable": "_6",
+          "value": "-22"
+        },
+        {
+          "variable": "Half",
+          "value": "-11.0"
+        },
+        {
+          "variable": "_7",
+          "value": "-11.0"
+        },
+        {
+          "variable": "_8",
+          "value": "3.0"
+        },
+        {
+          "variable": "Total",
+          "value": "-8.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 7, 6, 6, 2, [[3, 2]])",
+        "area([[6, 2], [3, 2]], 3.0)",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(14, mul(7, 2))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(36, mul(6, 6))",
+        "once(or(and(is_number(14), unify(14, 14)), struct('$pl:eval', 14, 14)))",
+        "once(or(and(is_number(36), unify(36, 36)), struct('$pl:eval', 36, 36)))",
+        "is(-22, sub(14, 36))",
+        "once(or(and(is_number(-22), unify(-22, -22)), struct('$pl:eval', -22, -22)))",
+        "is(-11.0, div(-22, 2.0))",
+        "once(or(and(is_number(-11.0), unify(-11.0, -11.0)), struct('$pl:eval', -11.0, -11.0)))",
+        "once(or(and(is_number(3.0), unify(3.0, 3.0)), struct('$pl:eval', 3.0, 3.0)))",
+        "is(-8.0, add(-11.0, 3.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[0, 0], [2, 0], [0, 2], [0, 0]], 2.0)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        },
+        {
+          "variable": "C",
+          "value": "2"
+        },
+        {
+          "variable": "D",
+          "value": "0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[0, 2], [0, 0]]"
+        },
+        {
+          "variable": "Total",
+          "value": "2.0"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "2.0"
+        },
+        {
+          "variable": "_9",
+          "value": "0"
+        },
+        {
+          "variable": "_10",
+          "value": "0"
+        },
+        {
+          "variable": "Ad",
+          "value": "0"
+        },
+        {
+          "variable": "_11",
+          "value": "0"
+        },
+        {
+          "variable": "_12",
+          "value": "2"
+        },
+        {
+          "variable": "Bc",
+          "value": "0"
+        },
+        {
+          "variable": "_13",
+          "value": "0"
+        },
+        {
+          "variable": "_14",
+          "value": "0"
+        },
+        {
+          "variable": "Cross",
+          "value": "0"
+        },
+        {
+          "variable": "_15",
+          "value": "0"
+        },
+        {
+          "variable": "Half",
+          "value": "0.0"
+        },
+        {
+          "variable": "_16",
+          "value": "0.0"
+        },
+        {
+          "variable": "_17",
+          "value": "2.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 0, 0, 2, 0, [[0, 2], [0, 0]], 2.0)",
+        "area([[2, 0], [0, 2], [0, 0]], 2.0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(0, mul(0, 0))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(0, mul(0, 2))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(0, sub(0, 0))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(0.0, div(0, 2.0))",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "is(2.0, add(0.0, 2.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[4, 6], [7, 6], [6, 2], [3, 2]], -17.0)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "4"
+        },
+        {
+          "variable": "B",
+          "value": "6"
+        },
+        {
+          "variable": "C",
+          "value": "7"
+        },
+        {
+          "variable": "D",
+          "value": "6"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[6, 2], [3, 2]]"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "-8.0"
+        },
+        {
+          "variable": "_0",
+          "value": "4"
+        },
+        {
+          "variable": "_1",
+          "value": "6"
+        },
+        {
+          "variable": "Ad",
+          "value": "24"
+        },
+        {
+          "variable": "_2",
+          "value": "6"
+        },
+        {
+          "variable": "_3",
+          "value": "7"
+        },
+        {
+          "variable": "Bc",
+          "value": "42"
+        },
+        {
+          "variable": "_4",
+          "value": "24"
+        },
+        {
+          "variable": "_5",
+          "value": "42"
+        },
+        {
+          "variable": "Cross",
+          "value": "-18"
+        },
+        {
+          "variable": "_6",
+          "value": "-18"
+        },
+        {
+          "variable": "Half",
+          "value": "-9.0"
+        },
+        {
+          "variable": "_7",
+          "value": "-9.0"
+        },
+        {
+          "variable": "_8",
+          "value": "-8.0"
+        },
+        {
+          "variable": "Total",
+          "value": "-17.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 4, 6, 7, 6, [[6, 2], [3, 2]])",
+        "area([[7, 6], [6, 2], [3, 2]], -8.0)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(24, mul(4, 6))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "is(42, mul(6, 7))",
+        "once(or(and(is_number(24), unify(24, 24)), struct('$pl:eval', 24, 24)))",
+        "once(or(and(is_number(42), unify(42, 42)), struct('$pl:eval', 42, 42)))",
+        "is(-18, sub(24, 42))",
+        "once(or(and(is_number(-18), unify(-18, -18)), struct('$pl:eval', -18, -18)))",
+        "is(-9.0, div(-18, 2.0))",
+        "once(or(and(is_number(-9.0), unify(-9.0, -9.0)), struct('$pl:eval', -9.0, -9.0)))",
+        "once(or(and(is_number(-8.0), unify(-8.0, -8.0)), struct('$pl:eval', -8.0, -8.0)))",
+        "is(-17.0, add(-9.0, -8.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -12.0)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "5"
+        },
+        {
+          "variable": "C",
+          "value": "4"
+        },
+        {
+          "variable": "D",
+          "value": "6"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[7, 6], [6, 2], [3, 2]]"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "-17.0"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        },
+        {
+          "variable": "_1",
+          "value": "6"
+        },
+        {
+          "variable": "Ad",
+          "value": "30"
+        },
+        {
+          "variable": "_2",
+          "value": "5"
+        },
+        {
+          "variable": "_3",
+          "value": "4"
+        },
+        {
+          "variable": "Bc",
+          "value": "20"
+        },
+        {
+          "variable": "_4",
+          "value": "30"
+        },
+        {
+          "variable": "_5",
+          "value": "20"
+        },
+        {
+          "variable": "Cross",
+          "value": "10"
+        },
+        {
+          "variable": "_6",
+          "value": "10"
+        },
+        {
+          "variable": "Half",
+          "value": "5.0"
+        },
+        {
+          "variable": "_7",
+          "value": "5.0"
+        },
+        {
+          "variable": "_8",
+          "value": "-17.0"
+        },
+        {
+          "variable": "Total",
+          "value": "-12.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 5, 5, 4, 6, [[7, 6], [6, 2], [3, 2]])",
+        "area([[4, 6], [7, 6], [6, 2], [3, 2]], -17.0)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(30, mul(5, 6))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "is(20, mul(5, 4))",
+        "once(or(and(is_number(30), unify(30, 30)), struct('$pl:eval', 30, 30)))",
+        "once(or(and(is_number(20), unify(20, 20)), struct('$pl:eval', 20, 20)))",
+        "is(10, sub(30, 20))",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "is(5.0, div(10, 2.0))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "once(or(and(is_number(-17.0), unify(-17.0, -17.0)), struct('$pl:eval', -17.0, -17.0)))",
+        "is(-12.0, add(5.0, -17.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.0)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "3"
+        },
+        {
+          "variable": "C",
+          "value": "5"
+        },
+        {
+          "variable": "D",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[4, 6], [7, 6], [6, 2], [3, 2]]"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "-12.0"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        },
+        {
+          "variable": "_1",
+          "value": "5"
+        },
+        {
+          "variable": "Ad",
+          "value": "25"
+        },
+        {
+          "variable": "_2",
+          "value": "3"
+        },
+        {
+          "variable": "_3",
+          "value": "5"
+        },
+        {
+          "variable": "Bc",
+          "value": "15"
+        },
+        {
+          "variable": "_4",
+          "value": "25"
+        },
+        {
+          "variable": "_5",
+          "value": "15"
+        },
+        {
+          "variable": "Cross",
+          "value": "10"
+        },
+        {
+          "variable": "_6",
+          "value": "10"
+        },
+        {
+          "variable": "Half",
+          "value": "5.0"
+        },
+        {
+          "variable": "_7",
+          "value": "5.0"
+        },
+        {
+          "variable": "_8",
+          "value": "-12.0"
+        },
+        {
+          "variable": "Total",
+          "value": "-7.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 5, 3, 5, 5, [[4, 6], [7, 6], [6, 2], [3, 2]])",
+        "area([[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -12.0)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(25, mul(5, 5))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(15, mul(3, 5))",
+        "once(or(and(is_number(25), unify(25, 25)), struct('$pl:eval', 25, 25)))",
+        "once(or(and(is_number(15), unify(15, 15)), struct('$pl:eval', 15, 15)))",
+        "is(10, sub(25, 15))",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "is(5.0, div(10, 2.0))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "once(or(and(is_number(-12.0), unify(-12.0, -12.0)), struct('$pl:eval', -12.0, -12.0)))",
+        "is(-7.0, add(5.0, -12.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "area([[3, 2], [5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.5)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "3"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        },
+        {
+          "variable": "C",
+          "value": "5"
+        },
+        {
+          "variable": "D",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]]"
+        },
+        {
+          "variable": "Total",
+          "value": "-7.5"
+        },
+        {
+          "variable": "Subtotal",
+          "value": "-7.0"
+        },
+        {
+          "variable": "_9",
+          "value": "3"
+        },
+        {
+          "variable": "_10",
+          "value": "3"
+        },
+        {
+          "variable": "Ad",
+          "value": "9"
+        },
+        {
+          "variable": "_11",
+          "value": "2"
+        },
+        {
+          "variable": "_12",
+          "value": "5"
+        },
+        {
+          "variable": "Bc",
+          "value": "10"
+        },
+        {
+          "variable": "_13",
+          "value": "9"
+        },
+        {
+          "variable": "_14",
+          "value": "10"
+        },
+        {
+          "variable": "Cross",
+          "value": "-1"
+        },
+        {
+          "variable": "_15",
+          "value": "-1"
+        },
+        {
+          "variable": "Half",
+          "value": "-0.5"
+        },
+        {
+          "variable": "_16",
+          "value": "-0.5"
+        },
+        {
+          "variable": "_17",
+          "value": "-7.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 3, 2, 5, 3, [[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.5)",
+        "area([[5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.0)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(9, mul(3, 3))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(10, mul(2, 5))",
+        "once(or(and(is_number(9), unify(9, 9)), struct('$pl:eval', 9, 9)))",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "is(-1, sub(9, 10))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "is(-0.5, div(-1, 2.0))",
+        "once(or(and(is_number(-0.5), unify(-0.5, -0.5)), struct('$pl:eval', -0.5, -0.5)))",
+        "once(or(and(is_number(-7.0), unify(-7.0, -7.0)), struct('$pl:eval', -7.0, -7.0)))",
+        "is(-7.5, add(-0.5, -7.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:area/2:bf', [[3, 2]])",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "3"
+        },
+        {
+          "variable": "C",
+          "value": "3"
+        },
+        {
+          "variable": "D",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 5, 3, 3, 2, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "polygon_area(A, B)",
+      "facts": [
+        "polygon_area('sample', 7.5)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "area(A, B)",
+      "facts": [
+        "area([[3, 2]], 0)",
+        "area([[0, 0]], 0)",
+        "area([[0, 2], [0, 0]], 0.0)",
+        "area([[5, 3], [3, 2]], 0.5)",
+        "area([[6, 2], [3, 2]], 3.0)",
+        "area([[2, 0], [0, 2], [0, 0]], 2.0)",
+        "area([[5, 5], [5, 3], [3, 2]], -4.5)",
+        "area([[7, 6], [6, 2], [3, 2]], -8.0)",
+        "area([[0, 0], [2, 0], [0, 2], [0, 0]], 2.0)",
+        "area([[4, 6], [5, 5], [5, 3], [3, 2]], -9.5)",
+        "area([[4, 6], [7, 6], [6, 2], [3, 2]], -17.0)",
+        "area([[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], -0.5)",
+        "area([[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -12.0)",
+        "area([[6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], 10.5)",
+        "area([[5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.0)",
+        "area([[3, 2], [5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.5)",
+        "area([[3, 2], [6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], 7.5)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:area/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:area/2:bf', [[3, 2], [6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[2, 0], [0, 2], [0, 0]])",
+        "struct('$pl:call:area/2:bf', [[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[0, 2], [0, 0]])",
+        "struct('$pl:call:area/2:bf', [[4, 6], [5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[4, 6], [7, 6], [6, 2], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[0, 0]])",
+        "struct('$pl:call:area/2:bf', [[5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[7, 6], [6, 2], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[5, 3], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[6, 2], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[3, 2]])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:1', A, B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:2:1', 3, 2, 6, 2, [[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:sup:2:1', 6, 2, 7, 6, [[4, 6], [5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:sup:2:1', 5, 3, 5, 5, [[4, 6], [7, 6], [6, 2], [3, 2]])",
+        "struct('$pl:sup:2:1', 2, 0, 0, 2, [[0, 0]])",
+        "struct('$pl:sup:2:1', 7, 6, 4, 6, [[5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:sup:2:1', 5, 5, 4, 6, [[7, 6], [6, 2], [3, 2]])",
+        "struct('$pl:sup:2:1', 0, 2, 0, 0, [])",
+        "struct('$pl:sup:2:1', 4, 6, 5, 5, [[5, 3], [3, 2]])",
+        "struct('$pl:sup:2:1', 4, 6, 7, 6, [[6, 2], [3, 2]])",
+        "struct('$pl:sup:2:1', 5, 5, 5, 3, [[3, 2]])",
+        "struct('$pl:sup:2:1', 7, 6, 6, 2, [[3, 2]])",
+        "struct('$pl:sup:2:1', 5, 3, 3, 2, [])",
+        "struct('$pl:sup:2:1', 6, 2, 3, 2, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:4:1', A, B, C, D, E, F)",
+      "facts": [
+        "struct('$pl:sup:4:1', 3, 2, 5, 3, [[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.5)",
+        "struct('$pl:sup:4:1', 0, 0, 2, 0, [[0, 2], [0, 0]], 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['sample', 7.5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "polygon_area(C, D)",
+      "answers": [
+        "polygon_area('sample', 7.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[3, 2], [6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], E)",
+      "answers": [
+        "area([[3, 2], [6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], 7.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:area/2:bf', [_5])",
+      "answers": [
+        "struct('$pl:call:area/2:bf', [[0, 0]])",
+        "struct('$pl:call:area/2:bf', [[3, 2]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:1', G, H, I, J, K)",
+      "answers": [
+        "struct('$pl:sup:2:1', 3, 2, 6, 2, [[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:sup:2:1', 6, 2, 7, 6, [[4, 6], [5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:sup:2:1', 5, 3, 5, 5, [[4, 6], [7, 6], [6, 2], [3, 2]])",
+        "struct('$pl:sup:2:1', 2, 0, 0, 2, [[0, 0]])",
+        "struct('$pl:sup:2:1', 7, 6, 4, 6, [[5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:sup:2:1', 5, 5, 4, 6, [[7, 6], [6, 2], [3, 2]])",
+        "struct('$pl:sup:2:1', 0, 2, 0, 0, [])",
+        "struct('$pl:sup:2:1', 4, 6, 5, 5, [[5, 3], [3, 2]])",
+        "struct('$pl:sup:2:1', 4, 6, 7, 6, [[6, 2], [3, 2]])",
+        "struct('$pl:sup:2:1', 5, 5, 5, 3, [[3, 2]])",
+        "struct('$pl:sup:2:1', 7, 6, 6, 2, [[3, 2]])",
+        "struct('$pl:sup:2:1', 5, 3, 3, 2, [])",
+        "struct('$pl:sup:2:1', 6, 2, 3, 2, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], L)",
+      "answers": [
+        "area([[6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], 10.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], L)",
+      "answers": [
+        "area([[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]], -0.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], L)",
+      "answers": [
+        "area([[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -12.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[0, 2], [0, 0]], L)",
+      "answers": [
+        "area([[0, 2], [0, 0]], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[4, 6], [5, 5], [5, 3], [3, 2]], L)",
+      "answers": [
+        "area([[4, 6], [5, 5], [5, 3], [3, 2]], -9.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[4, 6], [7, 6], [6, 2], [3, 2]], L)",
+      "answers": [
+        "area([[4, 6], [7, 6], [6, 2], [3, 2]], -17.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[0, 0]], L)",
+      "answers": [
+        "area([[0, 0]], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[5, 5], [5, 3], [3, 2]], L)",
+      "answers": [
+        "area([[5, 5], [5, 3], [3, 2]], -4.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[7, 6], [6, 2], [3, 2]], L)",
+      "answers": [
+        "area([[7, 6], [6, 2], [3, 2]], -8.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[5, 3], [3, 2]], L)",
+      "answers": [
+        "area([[5, 3], [3, 2]], 0.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[6, 2], [3, 2]], L)",
+      "answers": [
+        "area([[6, 2], [3, 2]], 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[3, 2]], L)",
+      "answers": [
+        "area([[3, 2]], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:4:1', M, N, O, P, Q, R)",
+      "answers": [
+        "struct('$pl:sup:4:1', 3, 2, 5, 3, [[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.5)",
+        "struct('$pl:sup:4:1', 0, 0, 2, 0, [[0, 2], [0, 0]], 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], S)",
+      "answers": [
+        "area([[5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[2, 0], [0, 2], [0, 0]], S)",
+      "answers": [
+        "area([[2, 0], [0, 2], [0, 0]], 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:area/2:bf', [[T, U], [V, W], ...X])",
+      "answers": [
+        "struct('$pl:call:area/2:bf', [[3, 2], [6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[6, 2], [7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[2, 0], [0, 2], [0, 0]])",
+        "struct('$pl:call:area/2:bf', [[7, 6], [4, 6], [5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[5, 5], [4, 6], [7, 6], [6, 2], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[0, 2], [0, 0]])",
+        "struct('$pl:call:area/2:bf', [[4, 6], [5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[4, 6], [7, 6], [6, 2], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[5, 5], [5, 3], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[7, 6], [6, 2], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[5, 3], [3, 2]])",
+        "struct('$pl:call:area/2:bf', [[6, 2], [3, 2]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 2)",
+      "answers": [
+        "struct('$pl:check', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "polygon_area('sample', 7.5)",
+      "answers": [
+        "polygon_area('sample', 7.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[3, 2]], 0)",
+      "answers": [
+        "area([[3, 2]], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[3, 2], [5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.5)",
+      "answers": [
+        "area([[3, 2], [5, 3], [5, 5], [4, 6], [7, 6], [6, 2], [3, 2]], -7.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "area([[0, 0], [2, 0], [0, 2], [0, 0]], 2.0)",
+      "answers": [
+        "area([[0, 0], [2, 0], [0, 2], [0, 0]], 2.0)"
+      ]
+    }
+  ]
+}

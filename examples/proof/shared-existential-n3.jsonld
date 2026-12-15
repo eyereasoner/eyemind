@@ -1,0 +1,106 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/bob'), iri('http://example.org/beloved'), bnode('n3', 'y'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/liz'), iri('http://example.org/beloved'), bnode('n3', 'y'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/bob'), iri('http://example.org/beloved'), bnode('n3', 'y'))",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Beloved",
+          "value": "bnode('n3', 'y')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/bob'), iri('http://example.org/loves'), bnode('n3', 'y'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/bob'), iri('http://example.org/loves'), bnode('n3', 'y'))",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/bob')"
+        }
+      ],
+      "uses": [
+        "'true'"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/liz'), iri('http://example.org/beloved'), bnode('n3', 'y'))",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Beloved",
+          "value": "bnode('n3', 'y')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/liz'), iri('http://example.org/loves'), bnode('n3', 'y'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/liz'), iri('http://example.org/loves'), bnode('n3', 'y'))",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/liz')"
+        }
+      ],
+      "uses": [
+        "'true'"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('http://example.org/bob'), iri('http://example.org/beloved'), bnode('n3', 'y'))",
+        "rdf(iri('http://example.org/liz'), iri('http://example.org/beloved'), bnode('n3', 'y'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/bob'), iri('http://example.org/beloved'), A)",
+      "answers": [
+        "rdf(iri('http://example.org/bob'), iri('http://example.org/beloved'), bnode('n3', 'y'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/bob'), iri('http://example.org/loves'), B)",
+      "answers": [
+        "rdf(iri('http://example.org/bob'), iri('http://example.org/loves'), bnode('n3', 'y'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/liz'), iri('http://example.org/loves'), C)",
+      "answers": [
+        "rdf(iri('http://example.org/liz'), iri('http://example.org/loves'), bnode('n3', 'y'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/liz'), iri('http://example.org/beloved'), D)",
+      "answers": [
+        "rdf(iri('http://example.org/liz'), iri('http://example.org/beloved'), bnode('n3', 'y'))"
+      ]
+    }
+  ]
+}

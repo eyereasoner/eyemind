@@ -2,7 +2,7 @@
 
 *Sending a quantum state with two ordinary bits, checked for every case.*
 
-[teleportation.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/teleportation.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/teleportation.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/teleportation.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/teleportation.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=teleportation)
+[teleportation.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/teleportation.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/teleportation.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/teleportation.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/teleportation.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=teleportation)
 
 ---
 
@@ -232,7 +232,7 @@ In every case Bob holds exactly what Alice sent, and the alarm never fires.
 `eyemind --proof` writes down how it reached each answer. Here is the
 proof with all its steps; of its 85 call tables only those for the first
 case are shown, and the
-[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/teleportation.js)
+[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/teleportation.jsonld)
 is online:
 
 ```js

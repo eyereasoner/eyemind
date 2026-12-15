@@ -2,7 +2,7 @@
 
 *Working out the type of each small program, from the types of its parts.*
 
-[type-inference.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/type-inference.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/type-inference.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/type-inference.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/type-inference.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=type-inference)
+[type-inference.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/type-inference.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/type-inference.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/type-inference.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/type-inference.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=type-inference)
 
 ---
 
@@ -275,7 +275,7 @@ Six programs, six types, and a short reason in words for two of them:
 ## The proof, line by line
 
 `eyemind --proof` writes down how it reached each answer. The full proof has
-44 call tables and is 13 KB of long lines ([read it all](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/type-inference.js)).
+44 call tables and is 13 KB of long lines ([read it all](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/type-inference.jsonld)).
 Below are its claims and the complete tables for the first three answers,
 verbatim:
 

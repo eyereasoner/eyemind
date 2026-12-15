@@ -1,6 +1,6 @@
 # Wolf, Ziege und Kohl
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le)
 
@@ -31,5 +31,5 @@ Das Urteil **checked** bestätigt zwei Pläne mit je sieben Überfahrten. Die Zi
 
 ```sh
 node bin/eyemind.js examples/river-crossing-de.le
-node bin/eyemind.js --check-proof examples/proof/river-crossing-de-le.js examples/river-crossing-de.le
+node bin/eyemind.js --check-proof examples/proof/river-crossing-de-le.jsonld examples/river-crossing-de.le
 ```

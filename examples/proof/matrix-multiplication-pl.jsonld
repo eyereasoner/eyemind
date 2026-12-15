@@ -1,0 +1,323 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [m(7, 2, 3, 1)])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, [m(1, 2, 3, 7)])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, [m(1, 2, 0, 1), m(1, 0, 3, 1), m(6, 0, 0, -6)])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Step",
+      "fact": "product('a', 'a', m(1, 4, 0, 1))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "A",
+          "value": "m(1, 2, 0, 1)"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        },
+        {
+          "variable": "B",
+          "value": "m(1, 2, 0, 1)"
+        },
+        {
+          "variable": "Product",
+          "value": "m(1, 4, 0, 1)"
+        }
+      ],
+      "uses": [
+        "matrix('a', m(1, 2, 0, 1))",
+        "matrix('a', m(1, 2, 0, 1))",
+        "multiply(m(1, 2, 0, 1), m(1, 2, 0, 1), m(1, 4, 0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('a', 'b', m(7, 2, 3, 1))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'a'"
+        },
+        {
+          "variable": "A",
+          "value": "m(1, 2, 0, 1)"
+        },
+        {
+          "variable": "Right",
+          "value": "'b'"
+        },
+        {
+          "variable": "B",
+          "value": "m(1, 0, 3, 1)"
+        },
+        {
+          "variable": "Product",
+          "value": "m(7, 2, 3, 1)"
+        }
+      ],
+      "uses": [
+        "matrix('a', m(1, 2, 0, 1))",
+        "matrix('b', m(1, 0, 3, 1))",
+        "multiply(m(1, 2, 0, 1), m(1, 0, 3, 1), m(7, 2, 3, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('b', 'a', m(1, 2, 3, 7))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'b'"
+        },
+        {
+          "variable": "A",
+          "value": "m(1, 0, 3, 1)"
+        },
+        {
+          "variable": "Right",
+          "value": "'a'"
+        },
+        {
+          "variable": "B",
+          "value": "m(1, 2, 0, 1)"
+        },
+        {
+          "variable": "Product",
+          "value": "m(1, 2, 3, 7)"
+        }
+      ],
+      "uses": [
+        "matrix('b', m(1, 0, 3, 1))",
+        "matrix('a', m(1, 2, 0, 1))",
+        "multiply(m(1, 0, 3, 1), m(1, 2, 0, 1), m(1, 2, 3, 7))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('b', 'b', m(1, 0, 6, 1))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'b'"
+        },
+        {
+          "variable": "A",
+          "value": "m(1, 0, 3, 1)"
+        },
+        {
+          "variable": "Right",
+          "value": "'b'"
+        },
+        {
+          "variable": "B",
+          "value": "m(1, 0, 3, 1)"
+        },
+        {
+          "variable": "Product",
+          "value": "m(1, 0, 6, 1)"
+        }
+      ],
+      "uses": [
+        "matrix('b', m(1, 0, 3, 1))",
+        "matrix('b', m(1, 0, 3, 1))",
+        "multiply(m(1, 0, 3, 1), m(1, 0, 3, 1), m(1, 0, 6, 1))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "product(A, B, C)",
+      "facts": [
+        "product('a', 'a', m(1, 4, 0, 1))",
+        "product('a', 'b', m(7, 2, 3, 1))",
+        "product('b', 'a', m(1, 2, 3, 7))",
+        "product('b', 'b', m(1, 0, 6, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, [m(7, 2, 3, 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('a', 'b', B)",
+      "answers": [
+        "product('a', 'b', m(7, 2, 3, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "multiply(m(1, 2, 0, 1), m(1, 2, 0, 1), C)",
+      "answers": [
+        "multiply(m(1, 2, 0, 1), m(1, 2, 0, 1), m(1, 4, 0, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "multiply(m(1, 2, 0, 1), m(1, 0, 3, 1), C)",
+      "answers": [
+        "multiply(m(1, 2, 0, 1), m(1, 0, 3, 1), m(7, 2, 3, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "multiply(m(1, 0, 3, 1), m(1, 2, 0, 1), C)",
+      "answers": [
+        "multiply(m(1, 0, 3, 1), m(1, 2, 0, 1), m(1, 2, 3, 7))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "multiply(m(1, 0, 3, 1), m(1, 0, 3, 1), C)",
+      "answers": [
+        "multiply(m(1, 0, 3, 1), m(1, 0, 3, 1), m(1, 0, 6, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [D])",
+      "answers": [
+        "struct('$pl:answer', 2, [m(1, 2, 3, 7)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('b', 'a', E)",
+      "answers": [
+        "product('b', 'a', m(1, 2, 3, 7))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [F, G, H])",
+      "answers": [
+        "struct('$pl:answer', 3, [m(1, 2, 0, 1), m(1, 0, 3, 1), m(6, 0, 0, -6)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "commutator(m(1, 2, 0, 1), m(1, 0, 3, 1), I)",
+      "answers": [
+        "commutator(m(1, 2, 0, 1), m(1, 0, 3, 1), m(6, 0, 0, -6))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "multiply(m(1, 2, 0, 1), m(1, 0, 3, 1), m(J, K, L, M))",
+      "answers": [
+        "multiply(m(1, 2, 0, 1), m(1, 0, 3, 1), m(7, 2, 3, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "multiply(m(1, 0, 3, 1), m(1, 2, 0, 1), m(N, O, P, Q))",
+      "answers": [
+        "multiply(m(1, 0, 3, 1), m(1, 2, 0, 1), m(1, 2, 3, 7))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('a', 'b', m(7, 2, 3, 1))",
+      "answers": [
+        "product('a', 'b', m(7, 2, 3, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('b', 'a', m(1, 2, 3, 7))",
+      "answers": [
+        "product('b', 'a', m(1, 2, 3, 7))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "multiply(m(1, 2, 0, 1), m(1, 0, 0, 1), m(1, 2, 0, 1))",
+      "answers": [
+        "multiply(m(1, 2, 0, 1), m(1, 0, 0, 1), m(1, 2, 0, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "commutator(m(1, 2, 0, 1), m(1, 0, 3, 1), m(6, 0, 0, -6))",
+      "answers": [
+        "commutator(m(1, 2, 0, 1), m(1, 0, 3, 1), m(6, 0, 0, -6))"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Supplied and minted fathers
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/restricted-chase.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/restricted-chase.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/restricted-chase.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/restricted-chase.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/restricted-chase.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=restricted-chase)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/restricted-chase.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/restricted-chase.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/restricted-chase.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/restricted-chase.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/restricted-chase.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=restricted-chase)
 
 ## The question
 
@@ -65,5 +65,5 @@ flag the proof leaves out. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/restricted-chase.jsonld examples/data/restricted-chase.jsonld
 node bin/eyemind.js --proof examples/restricted-chase.jsonld examples/data/restricted-chase.jsonld
-node bin/eyemind.js --check-proof examples/proof/restricted-chase.js examples/restricted-chase.jsonld examples/data/restricted-chase.jsonld
+node bin/eyemind.js --check-proof examples/proof/restricted-chase.jsonld examples/restricted-chase.jsonld examples/data/restricted-chase.jsonld
 ```

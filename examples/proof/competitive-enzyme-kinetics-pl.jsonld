@@ -1,0 +1,617 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['assay1', 90.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['assay1', 75.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['assay1', 42.857142857142854])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 4, ['assay1', 'significant_inhibition'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 5, ['assay1', struct('$string', 'competitive inhibitor raises effective Km and lowers reaction rate')])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 10)"
+    },
+    {
+      "@type": "Step",
+      "fact": "effective_km('assay1', 90.0)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Assay",
+          "value": "'assay1'"
+        },
+        {
+          "variable": "Km",
+          "value": "30.0"
+        },
+        {
+          "variable": "Multiplier",
+          "value": "3.0"
+        },
+        {
+          "variable": "_0",
+          "value": "30.0"
+        },
+        {
+          "variable": "_1",
+          "value": "3.0"
+        },
+        {
+          "variable": "EffectiveKm",
+          "value": "90.0"
+        }
+      ],
+      "uses": [
+        "assay('assay1', 'km_uM', 30.0)",
+        "competitive_multiplier('assay1', 3.0)",
+        "once(or(and(is_number(30.0), unify(30.0, 30.0)), struct('$pl:eval', 30.0, 30.0)))",
+        "once(or(and(is_number(3.0), unify(3.0, 3.0)), struct('$pl:eval', 3.0, 3.0)))",
+        "is(90.0, mul(30.0, 3.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "competitive_multiplier('assay1', 3.0)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Assay",
+          "value": "'assay1'"
+        },
+        {
+          "variable": "Inhibitor",
+          "value": "10.0"
+        },
+        {
+          "variable": "Ki",
+          "value": "5.0"
+        },
+        {
+          "variable": "_0",
+          "value": "10.0"
+        },
+        {
+          "variable": "_1",
+          "value": "5.0"
+        },
+        {
+          "variable": "Ratio",
+          "value": "2.0"
+        },
+        {
+          "variable": "_2",
+          "value": "2.0"
+        },
+        {
+          "variable": "Multiplier",
+          "value": "3.0"
+        }
+      ],
+      "uses": [
+        "assay('assay1', 'inhibitor_uM', 10.0)",
+        "assay('assay1', 'ki_uM', 5.0)",
+        "once(or(and(is_number(10.0), unify(10.0, 10.0)), struct('$pl:eval', 10.0, 10.0)))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "is(2.0, div(10.0, 5.0))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "is(3.0, add(1.0, 2.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "uninhibited_rate('assay1', 75.0)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Assay",
+          "value": "'assay1'"
+        },
+        {
+          "variable": "Vmax",
+          "value": "120.0"
+        },
+        {
+          "variable": "Substrate",
+          "value": "50.0"
+        },
+        {
+          "variable": "Km",
+          "value": "30.0"
+        },
+        {
+          "variable": "_0",
+          "value": "120.0"
+        },
+        {
+          "variable": "_1",
+          "value": "50.0"
+        },
+        {
+          "variable": "Numerator",
+          "value": "6000.0"
+        },
+        {
+          "variable": "_2",
+          "value": "30.0"
+        },
+        {
+          "variable": "_3",
+          "value": "50.0"
+        },
+        {
+          "variable": "Denominator",
+          "value": "80.0"
+        },
+        {
+          "variable": "_4",
+          "value": "6000.0"
+        },
+        {
+          "variable": "_5",
+          "value": "80.0"
+        },
+        {
+          "variable": "Rate",
+          "value": "75.0"
+        }
+      ],
+      "uses": [
+        "assay('assay1', 'vmax_uM_s', 120.0)",
+        "assay('assay1', 'substrate_uM', 50.0)",
+        "assay('assay1', 'km_uM', 30.0)",
+        "once(or(and(is_number(120.0), unify(120.0, 120.0)), struct('$pl:eval', 120.0, 120.0)))",
+        "once(or(and(is_number(50.0), unify(50.0, 50.0)), struct('$pl:eval', 50.0, 50.0)))",
+        "is(6000.0, mul(120.0, 50.0))",
+        "once(or(and(is_number(30.0), unify(30.0, 30.0)), struct('$pl:eval', 30.0, 30.0)))",
+        "once(or(and(is_number(50.0), unify(50.0, 50.0)), struct('$pl:eval', 50.0, 50.0)))",
+        "is(80.0, add(30.0, 50.0))",
+        "once(or(and(is_number(6000.0), unify(6000.0, 6000.0)), struct('$pl:eval', 6000.0, 6000.0)))",
+        "once(or(and(is_number(80.0), unify(80.0, 80.0)), struct('$pl:eval', 80.0, 80.0)))",
+        "is(75.0, div(6000.0, 80.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inhibited_rate('assay1', 42.857142857142854)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Assay",
+          "value": "'assay1'"
+        },
+        {
+          "variable": "Vmax",
+          "value": "120.0"
+        },
+        {
+          "variable": "Substrate",
+          "value": "50.0"
+        },
+        {
+          "variable": "EffectiveKm",
+          "value": "90.0"
+        },
+        {
+          "variable": "_0",
+          "value": "120.0"
+        },
+        {
+          "variable": "_1",
+          "value": "50.0"
+        },
+        {
+          "variable": "Numerator",
+          "value": "6000.0"
+        },
+        {
+          "variable": "_2",
+          "value": "90.0"
+        },
+        {
+          "variable": "_3",
+          "value": "50.0"
+        },
+        {
+          "variable": "Denominator",
+          "value": "140.0"
+        },
+        {
+          "variable": "_4",
+          "value": "6000.0"
+        },
+        {
+          "variable": "_5",
+          "value": "140.0"
+        },
+        {
+          "variable": "Rate",
+          "value": "42.857142857142854"
+        }
+      ],
+      "uses": [
+        "assay('assay1', 'vmax_uM_s', 120.0)",
+        "assay('assay1', 'substrate_uM', 50.0)",
+        "effective_km('assay1', 90.0)",
+        "once(or(and(is_number(120.0), unify(120.0, 120.0)), struct('$pl:eval', 120.0, 120.0)))",
+        "once(or(and(is_number(50.0), unify(50.0, 50.0)), struct('$pl:eval', 50.0, 50.0)))",
+        "is(6000.0, mul(120.0, 50.0))",
+        "once(or(and(is_number(90.0), unify(90.0, 90.0)), struct('$pl:eval', 90.0, 90.0)))",
+        "once(or(and(is_number(50.0), unify(50.0, 50.0)), struct('$pl:eval', 50.0, 50.0)))",
+        "is(140.0, add(90.0, 50.0))",
+        "once(or(and(is_number(6000.0), unify(6000.0, 6000.0)), struct('$pl:eval', 6000.0, 6000.0)))",
+        "once(or(and(is_number(140.0), unify(140.0, 140.0)), struct('$pl:eval', 140.0, 140.0)))",
+        "is(42.857142857142854, div(6000.0, 140.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "status('assay1', 'significant_inhibition')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Assay",
+          "value": "'assay1'"
+        }
+      ],
+      "uses": [
+        "significant_inhibition('assay1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "significant_inhibition('assay1')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Assay",
+          "value": "'assay1'"
+        },
+        {
+          "variable": "Fraction",
+          "value": "0.4285714285714286"
+        },
+        {
+          "variable": "Limit",
+          "value": "0.25"
+        },
+        {
+          "variable": "_0",
+          "value": "0.4285714285714286"
+        },
+        {
+          "variable": "_1",
+          "value": "0.25"
+        }
+      ],
+      "uses": [
+        "inhibition_fraction('assay1', 0.4285714285714286)",
+        "threshold('assay1', 'significant_inhibition_fraction', 0.25)",
+        "once(or(and(is_number(0.4285714285714286), unify(0.4285714285714286, 0.4285714285714286)), struct('$pl:eval', 0.4285714285714286, 0.4285714285714286)))",
+        "once(or(and(is_number(0.25), unify(0.25, 0.25)), struct('$pl:eval', 0.25, 0.25)))",
+        "gt(0.4285714285714286, 0.25)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inhibition_fraction('assay1', 0.4285714285714286)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "Assay",
+          "value": "'assay1'"
+        },
+        {
+          "variable": "Uninhibited",
+          "value": "75.0"
+        },
+        {
+          "variable": "Inhibited",
+          "value": "42.857142857142854"
+        },
+        {
+          "variable": "_0",
+          "value": "75.0"
+        },
+        {
+          "variable": "_1",
+          "value": "42.857142857142854"
+        },
+        {
+          "variable": "Delta",
+          "value": "32.142857142857146"
+        },
+        {
+          "variable": "_2",
+          "value": "32.142857142857146"
+        },
+        {
+          "variable": "_3",
+          "value": "75.0"
+        },
+        {
+          "variable": "Fraction",
+          "value": "0.4285714285714286"
+        }
+      ],
+      "uses": [
+        "uninhibited_rate('assay1', 75.0)",
+        "inhibited_rate('assay1', 42.857142857142854)",
+        "once(or(and(is_number(75.0), unify(75.0, 75.0)), struct('$pl:eval', 75.0, 75.0)))",
+        "once(or(and(is_number(42.857142857142854), unify(42.857142857142854, 42.857142857142854)), struct('$pl:eval', 42.857142857142854, 42.857142857142854)))",
+        "is(32.142857142857146, sub(75.0, 42.857142857142854))",
+        "once(or(and(is_number(32.142857142857146), unify(32.142857142857146, 32.142857142857146)), struct('$pl:eval', 32.142857142857146, 32.142857142857146)))",
+        "once(or(and(is_number(75.0), unify(75.0, 75.0)), struct('$pl:eval', 75.0, 75.0)))",
+        "is(0.4285714285714286, div(32.142857142857146, 75.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reason('assay1', struct('$string', 'competitive inhibitor raises effective Km and lowers reaction rate'))",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Assay",
+          "value": "'assay1'"
+        }
+      ],
+      "uses": [
+        "significant_inhibition('assay1')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "effective_km(A, B)",
+      "facts": [
+        "effective_km('assay1', 90.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "competitive_multiplier(A, B)",
+      "facts": [
+        "competitive_multiplier('assay1', 3.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "uninhibited_rate(A, B)",
+      "facts": [
+        "uninhibited_rate('assay1', 75.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inhibited_rate(A, B)",
+      "facts": [
+        "inhibited_rate('assay1', 42.857142857142854)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "status(A, B)",
+      "facts": [
+        "status('assay1', 'significant_inhibition')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "significant_inhibition(A)",
+      "facts": [
+        "significant_inhibition('assay1')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inhibition_fraction(A, B)",
+      "facts": [
+        "inhibition_fraction('assay1', 0.4285714285714286)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "reason(A, B)",
+      "facts": [
+        "reason('assay1', struct('$string', 'competitive inhibitor raises effective Km and lowers reaction rate'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['assay1', 90.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "effective_km(C, D)",
+      "answers": [
+        "effective_km('assay1', 90.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "competitive_multiplier('assay1', E)",
+      "answers": [
+        "competitive_multiplier('assay1', 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [F, G])",
+      "answers": [
+        "struct('$pl:answer', 2, ['assay1', 75.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "uninhibited_rate(H, I)",
+      "answers": [
+        "uninhibited_rate('assay1', 75.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [J, K])",
+      "answers": [
+        "struct('$pl:answer', 3, ['assay1', 42.857142857142854])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inhibited_rate(L, M)",
+      "answers": [
+        "inhibited_rate('assay1', 42.857142857142854)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "effective_km('assay1', N)",
+      "answers": [
+        "effective_km('assay1', 90.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 4, [O, P])",
+      "answers": [
+        "struct('$pl:answer', 4, ['assay1', 'significant_inhibition'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "status(Q, R)",
+      "answers": [
+        "status('assay1', 'significant_inhibition')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "significant_inhibition(S)",
+      "answers": [
+        "significant_inhibition('assay1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inhibition_fraction(T, U)",
+      "answers": [
+        "inhibition_fraction('assay1', 0.4285714285714286)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inhibited_rate('assay1', V)",
+      "answers": [
+        "inhibited_rate('assay1', 42.857142857142854)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 5, [W, X])",
+      "answers": [
+        "struct('$pl:answer', 5, ['assay1', struct('$string', 'competitive inhibitor raises effective Km and lowers reaction rate')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reason(Y, Z)",
+      "answers": [
+        "reason('assay1', struct('$string', 'competitive inhibitor raises effective Km and lowers reaction rate'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "effective_km('assay1', 90.0)",
+      "answers": [
+        "effective_km('assay1', 90.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "uninhibited_rate('assay1', 75.0)",
+      "answers": [
+        "uninhibited_rate('assay1', 75.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inhibition_fraction('assay1', A1)",
+      "answers": [
+        "inhibition_fraction('assay1', 0.4285714285714286)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 10)",
+      "answers": [
+        "struct('$pl:check', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "significant_inhibition('assay1')",
+      "answers": [
+        "significant_inhibition('assay1')"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'filas', 'matriz-válida', 'alpha', [80, 15, 5])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'filas', 'matriz-válida', 'beta', [10, 70, 20])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'filas', 'matriz-válida', 'gamma', [25, 25, 50])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'filas', 'fila-incompleta', 'alpha', [80, 15, 5])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'filas', 'fila-incompleta', 'gamma', [25, 25, 50])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'pasos', 'matriz-válida', 0, [60, 30, 10], 100)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'pasos', 'matriz-válida', 1, [5350, 3250, 1400], 10000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'pasos', 'matriz-válida', 2, [495500, 342750, 161750], 1000000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'pasos', 'matriz-válida', 3, [47111250, 35468750, 17420000], 100000000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'pasos', 'fila-incompleta', 0, [60, 30, 10], 100)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'filas', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'filas', 'matriz-válida', 'alpha', [80, 15, 5])",
+        "struct('le:answer', 'filas', 'matriz-válida', 'beta', [10, 70, 20])",
+        "struct('le:answer', 'filas', 'matriz-válida', 'gamma', [25, 25, 50])",
+        "struct('le:answer', 'filas', 'fila-incompleta', 'alpha', [80, 15, 5])",
+        "struct('le:answer', 'filas', 'fila-incompleta', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_la_fila_válida', 'matriz-válida', D, E)",
+      "answers": [
+        "struct('tiene_la_fila_válida', 'matriz-válida', 'alpha', [80, 15, 5])",
+        "struct('tiene_la_fila_válida', 'matriz-válida', 'beta', [10, 70, 20])",
+        "struct('tiene_la_fila_válida', 'matriz-válida', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_la_fila_válida', 'fila-incompleta', D, E)",
+      "answers": [
+        "struct('tiene_la_fila_válida', 'fila-incompleta', 'alpha', [80, 15, 5])",
+        "struct('tiene_la_fila_válida', 'fila-incompleta', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'pasos', F, G, H, I)",
+      "answers": [
+        "struct('le:answer', 'pasos', 'matriz-válida', 0, [60, 30, 10], 100)",
+        "struct('le:answer', 'pasos', 'matriz-válida', 1, [5350, 3250, 1400], 10000)",
+        "struct('le:answer', 'pasos', 'matriz-válida', 2, [495500, 342750, 161750], 1000000)",
+        "struct('le:answer', 'pasos', 'matriz-válida', 3, [47111250, 35468750, 17420000], 100000000)",
+        "struct('le:answer', 'pasos', 'fila-incompleta', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "en_el_paso_los_pesos_son_sobre('matriz-válida', J, K, L)",
+      "answers": [
+        "en_el_paso_los_pesos_son_sobre('matriz-válida', 0, [60, 30, 10], 100)",
+        "en_el_paso_los_pesos_son_sobre('matriz-válida', 1, [5350, 3250, 1400], 10000)",
+        "en_el_paso_los_pesos_son_sobre('matriz-válida', 2, [495500, 342750, 161750], 1000000)",
+        "en_el_paso_los_pesos_son_sobre('matriz-válida', 3, [47111250, 35468750, 17420000], 100000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 0, M, N)",
+      "answers": [
+        "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 1, M, N)",
+      "answers": [
+        "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 1, [5350, 3250, 1400], 10000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_la_fila_válida', 'matriz-válida', 'alpha', [O, P, Q])",
+      "answers": [
+        "struct('tiene_la_fila_válida', 'matriz-válida', 'alpha', [80, 15, 5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_la_fila_válida', 'matriz-válida', 'beta', [R, S, T])",
+      "answers": [
+        "struct('tiene_la_fila_válida', 'matriz-válida', 'beta', [10, 70, 20])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_la_fila_válida', 'matriz-válida', 'gamma', [U, V, W])",
+      "answers": [
+        "struct('tiene_la_fila_válida', 'matriz-válida', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 0, [X, Y, Z], A1)",
+      "answers": [
+        "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 2, M, N)",
+      "answers": [
+        "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 2, [495500, 342750, 161750], 1000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 1, [B1, C1, D1], E1)",
+      "answers": [
+        "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 1, [5350, 3250, 1400], 10000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 3, M, N)",
+      "answers": [
+        "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 3, [47111250, 35468750, 17420000], 100000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 2, [F1, G1, H1], I1)",
+      "answers": [
+        "struct('la_distribución_en_el_paso_es_sobre', 'matriz-válida', 2, [495500, 342750, 161750], 1000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "en_el_paso_los_pesos_son_sobre('fila-incompleta', J, K, L)",
+      "answers": [
+        "en_el_paso_los_pesos_son_sobre('fila-incompleta', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_distribución_en_el_paso_es_sobre', 'fila-incompleta', 0, J1, K1)",
+      "answers": [
+        "struct('la_distribución_en_el_paso_es_sobre', 'fila-incompleta', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_distribución_en_el_paso_es_sobre', 'fila-incompleta', 1, J1, K1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_la_fila_válida', 'fila-incompleta', 'alpha', [L1, M1, N1])",
+      "answers": [
+        "struct('tiene_la_fila_válida', 'fila-incompleta', 'alpha', [80, 15, 5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_la_fila_válida', 'fila-incompleta', 'beta', [O1, P1, Q1])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_distribución_en_el_paso_es_sobre', 'fila-incompleta', 2, J1, K1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_distribución_en_el_paso_es_sobre', 'fila-incompleta', 3, J1, K1)",
+      "answers": []
+    }
+  ]
+}

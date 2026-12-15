@@ -1,6 +1,6 @@
 # Algoritmo di Euclide
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=euclid-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=euclid-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/euclid-en-le)
 
@@ -37,5 +37,5 @@ Il verdetto **checked** conferma divisori, multipli e frazioni ridotte. Il massi
 
 ```sh
 node bin/eyemind.js examples/euclid-it.le
-node bin/eyemind.js --check-proof examples/proof/euclid-it-le.js examples/euclid-it.le
+node bin/eyemind.js --check-proof examples/proof/euclid-it-le.jsonld examples/euclid-it.le
 ```

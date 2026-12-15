@@ -1,6 +1,6 @@
 # Bibliotekslån i RDF
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-da.le) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-da.ttl) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-da.le) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-da.ttl) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-en-le)
 
@@ -31,5 +31,5 @@ Resultatet **checked** bekræfter, at kun lib:loan1 er forsinket, og at Ann får
 
 ```sh
 node bin/eyemind.js examples/library-loans-da.le examples/data/library-loans-da.ttl
-node bin/eyemind.js --check-proof examples/proof/library-loans-da-le.js examples/library-loans-da.le examples/data/library-loans-da.ttl
+node bin/eyemind.js --check-proof examples/proof/library-loans-da-le.jsonld examples/library-loans-da.le examples/data/library-loans-da.ttl
 ```

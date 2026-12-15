@@ -2,7 +2,7 @@
 
 *A rule derives that Milo is a friend because he likes a cat.*
 
-[friends-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/friends-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/friends-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/friends-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/friends-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=friends-pl)
+[friends-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/friends-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/friends-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/friends-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/friends-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=friends-pl)
 
 ## The question
 
@@ -62,5 +62,5 @@ complete listing of `is_a` facts.
 ```sh
 node bin/eyemind.js examples/friends-pl.pl
 node bin/eyemind.js --proof examples/friends-pl.pl
-node bin/eyemind.js --check-proof examples/proof/friends-pl.js examples/friends-pl.pl
+node bin/eyemind.js --check-proof examples/proof/friends-pl.jsonld examples/friends-pl.pl
 ```

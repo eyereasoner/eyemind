@@ -2,7 +2,7 @@
 
 *En tom ruta och en bekräftad frånvaro har var sin egen betydelse.*
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-nl-le)
 
@@ -67,7 +67,7 @@ fortfarande är öppen.
 
 ```sh
 node bin/eyemind.js examples/unknown-facts-sv.le
-node bin/eyemind.js --check-proof examples/proof/unknown-facts-sv-le.js examples/unknown-facts-sv.le
+node bin/eyemind.js --check-proof examples/proof/unknown-facts-sv-le.jsonld examples/unknown-facts-sv.le
 ```
 
 Ge det öppna ärendet ett hyresbelopp. Då följer bland annat

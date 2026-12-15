@@ -1,0 +1,13 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 1,
+  "steps": 1,
+  "answers": [
+    "sparql_select(['kind', 'airports'], [[literal('medium_airport', datatype('http://www.w3.org/2001/XMLSchema#string')), 19], [literal('large_airport', datatype('http://www.w3.org/2001/XMLSchema#string')), 13]])"
+  ],
+  "halted": false,
+  "failures": []
+}

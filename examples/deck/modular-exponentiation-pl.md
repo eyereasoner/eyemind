@@ -2,7 +2,7 @@
 
 *A tabled recursion halves the exponent at each step and finds that the composite 561 passes Fermat's test.*
 
-[modular-exponentiation-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/modular-exponentiation-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/modular-exponentiation-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/modular-exponentiation-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/modular-exponentiation-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=modular-exponentiation-pl)
+[modular-exponentiation-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/modular-exponentiation-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/modular-exponentiation-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/modular-exponentiation-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/modular-exponentiation-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=modular-exponentiation-pl)
 
 ## The question
 
@@ -68,5 +68,5 @@ from the exponent down to 0, about one for each bit of the exponent.
 ```sh
 node bin/eyemind.js examples/modular-exponentiation-pl.pl
 node bin/eyemind.js --proof examples/modular-exponentiation-pl.pl
-node bin/eyemind.js --check-proof examples/proof/modular-exponentiation-pl.js examples/modular-exponentiation-pl.pl
+node bin/eyemind.js --check-proof examples/proof/modular-exponentiation-pl.jsonld examples/modular-exponentiation-pl.pl
 ```

@@ -1,6 +1,6 @@
 # Częściowe warunki z dowodem w logicznym polskim
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-nl-le)
 
@@ -51,7 +51,7 @@ Kryptograficzne sprawdzenie należy do zewnętrznego weryfikatora.
 
 ```sh
 node bin/eyemind.js examples/partial-conditions-proof-pl.le
-node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-pl-le.js examples/partial-conditions-proof-pl.le
+node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-pl-le.jsonld examples/partial-conditions-proof-pl.le
 ```
 
 Usuń potwierdzenie dochodu dla Bo. Wtedy warunki spełnia już tylko Ada.

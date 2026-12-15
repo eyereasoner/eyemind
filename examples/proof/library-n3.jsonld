@@ -1,0 +1,463 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/members/ada'), iri('https://example.org/library#hasBorrowed'), literal('Dune', lang('en')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/members/grace'), iri('https://example.org/library#hasBorrowed'), literal('Solaris', lang('pl')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/members/ada'), iri('https://example.org/library#hasBorrowed'), literal('Good Omens', lang('en')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#overdue'), literal('Dune', lang('en')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#overdue'), literal('Good Omens', lang('en')))"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/members/ada'), iri('https://example.org/library#hasBorrowed'), literal('Dune', lang('en')))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "Loan",
+          "value": "iri('https://example.org/loans/1')"
+        },
+        {
+          "variable": "Book",
+          "value": "iri('https://example.org/books/dune')"
+        },
+        {
+          "variable": "Member",
+          "value": "iri('https://example.org/members/ada')"
+        },
+        {
+          "variable": "Title",
+          "value": "literal('Dune', lang('en'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/loans/1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/library#Loan'))",
+        "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#book'), iri('https://example.org/books/dune'))",
+        "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#borrower'), iri('https://example.org/members/ada'))",
+        "rdf(iri('https://example.org/books/dune'), iri('http://purl.org/dc/terms/title'), literal('Dune', lang('en')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/loans/1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/library#Loan'))",
+      "by": "clause(10)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#book'), iri('https://example.org/books/dune'))",
+      "by": "clause(11)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#borrower'), iri('https://example.org/members/ada'))",
+      "by": "clause(12)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/books/dune'), iri('http://purl.org/dc/terms/title'), literal('Dune', lang('en')))",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/members/grace'), iri('https://example.org/library#hasBorrowed'), literal('Solaris', lang('pl')))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "Loan",
+          "value": "iri('https://example.org/loans/2')"
+        },
+        {
+          "variable": "Book",
+          "value": "iri('https://example.org/books/solaris')"
+        },
+        {
+          "variable": "Member",
+          "value": "iri('https://example.org/members/grace')"
+        },
+        {
+          "variable": "Title",
+          "value": "literal('Solaris', lang('pl'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/loans/2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/library#Loan'))",
+        "rdf(iri('https://example.org/loans/2'), iri('https://example.org/library#book'), iri('https://example.org/books/solaris'))",
+        "rdf(iri('https://example.org/loans/2'), iri('https://example.org/library#borrower'), iri('https://example.org/members/grace'))",
+        "rdf(iri('https://example.org/books/solaris'), iri('http://purl.org/dc/terms/title'), literal('Solaris', lang('pl')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/loans/2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/library#Loan'))",
+      "by": "clause(14)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/loans/2'), iri('https://example.org/library#book'), iri('https://example.org/books/solaris'))",
+      "by": "clause(15)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/loans/2'), iri('https://example.org/library#borrower'), iri('https://example.org/members/grace'))",
+      "by": "clause(16)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/books/solaris'), iri('http://purl.org/dc/terms/title'), literal('Solaris', lang('pl')))",
+      "by": "clause(8)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/members/ada'), iri('https://example.org/library#hasBorrowed'), literal('Good Omens', lang('en')))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "Loan",
+          "value": "iri('https://example.org/loans/3')"
+        },
+        {
+          "variable": "Book",
+          "value": "iri('https://example.org/books/good-omens')"
+        },
+        {
+          "variable": "Member",
+          "value": "iri('https://example.org/members/ada')"
+        },
+        {
+          "variable": "Title",
+          "value": "literal('Good Omens', lang('en'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/loans/3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/library#Loan'))",
+        "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#book'), iri('https://example.org/books/good-omens'))",
+        "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#borrower'), iri('https://example.org/members/ada'))",
+        "rdf(iri('https://example.org/books/good-omens'), iri('http://purl.org/dc/terms/title'), literal('Good Omens', lang('en')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/loans/3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/library#Loan'))",
+      "by": "clause(18)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#book'), iri('https://example.org/books/good-omens'))",
+      "by": "clause(19)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#borrower'), iri('https://example.org/members/ada'))",
+      "by": "clause(20)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/books/good-omens'), iri('http://purl.org/dc/terms/title'), literal('Good Omens', lang('en')))",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#overdue'), literal('Dune', lang('en')))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "Loan",
+          "value": "iri('https://example.org/loans/1')"
+        },
+        {
+          "variable": "Due",
+          "value": "literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date'))"
+        },
+        {
+          "variable": "Book",
+          "value": "iri('https://example.org/books/dune')"
+        },
+        {
+          "variable": "Title",
+          "value": "literal('Dune', lang('en'))"
+        },
+        {
+          "variable": "Today",
+          "value": "literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/loans/1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/library#Loan'))",
+        "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#due'), literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+        "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#book'), iri('https://example.org/books/dune'))",
+        "rdf(iri('https://example.org/books/dune'), iri('http://purl.org/dc/terms/title'), literal('Dune', lang('en')))",
+        "rdf(iri('https://example.org/library#library'), iri('https://example.org/library#today'), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+        "n3_string_lessThan(literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#due'), literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "by": "clause(13)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/library#library'), iri('https://example.org/library#today'), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "by": "clause(22)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#overdue'), literal('Good Omens', lang('en')))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "Loan",
+          "value": "iri('https://example.org/loans/3')"
+        },
+        {
+          "variable": "Due",
+          "value": "literal('2026-11-27', datatype('http://www.w3.org/2001/XMLSchema#date'))"
+        },
+        {
+          "variable": "Book",
+          "value": "iri('https://example.org/books/good-omens')"
+        },
+        {
+          "variable": "Title",
+          "value": "literal('Good Omens', lang('en'))"
+        },
+        {
+          "variable": "Today",
+          "value": "literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/loans/3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/library#Loan'))",
+        "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#due'), literal('2026-11-27', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+        "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#book'), iri('https://example.org/books/good-omens'))",
+        "rdf(iri('https://example.org/books/good-omens'), iri('http://purl.org/dc/terms/title'), literal('Good Omens', lang('en')))",
+        "rdf(iri('https://example.org/library#library'), iri('https://example.org/library#today'), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+        "n3_string_lessThan(literal('2026-11-27', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#due'), literal('2026-11-27', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "by": "clause(21)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('https://example.org/members/ada'), iri('https://example.org/library#hasBorrowed'), literal('Dune', lang('en')))",
+        "rdf(iri('https://example.org/members/grace'), iri('https://example.org/library#hasBorrowed'), literal('Solaris', lang('pl')))",
+        "rdf(iri('https://example.org/members/ada'), iri('https://example.org/library#hasBorrowed'), literal('Good Omens', lang('en')))",
+        "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#overdue'), literal('Dune', lang('en')))",
+        "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#overdue'), literal('Good Omens', lang('en')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('https://example.org/library#hasBorrowed'), B)",
+      "answers": [
+        "rdf(iri('https://example.org/members/ada'), iri('https://example.org/library#hasBorrowed'), literal('Dune', lang('en')))",
+        "rdf(iri('https://example.org/members/grace'), iri('https://example.org/library#hasBorrowed'), literal('Solaris', lang('pl')))",
+        "rdf(iri('https://example.org/members/ada'), iri('https://example.org/library#hasBorrowed'), literal('Good Omens', lang('en')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(C, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/library#Loan'))",
+      "answers": [
+        "rdf(iri('https://example.org/loans/1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/library#Loan'))",
+        "rdf(iri('https://example.org/loans/2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/library#Loan'))",
+        "rdf(iri('https://example.org/loans/3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/library#Loan'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#book'), D)",
+      "answers": [
+        "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#book'), iri('https://example.org/books/dune'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#borrower'), E)",
+      "answers": [
+        "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#borrower'), iri('https://example.org/members/ada'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/books/dune'), iri('http://purl.org/dc/terms/title'), F)",
+      "answers": [
+        "rdf(iri('https://example.org/books/dune'), iri('http://purl.org/dc/terms/title'), literal('Dune', lang('en')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/loans/2'), iri('https://example.org/library#book'), D)",
+      "answers": [
+        "rdf(iri('https://example.org/loans/2'), iri('https://example.org/library#book'), iri('https://example.org/books/solaris'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/loans/2'), iri('https://example.org/library#borrower'), E)",
+      "answers": [
+        "rdf(iri('https://example.org/loans/2'), iri('https://example.org/library#borrower'), iri('https://example.org/members/grace'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/books/solaris'), iri('http://purl.org/dc/terms/title'), F)",
+      "answers": [
+        "rdf(iri('https://example.org/books/solaris'), iri('http://purl.org/dc/terms/title'), literal('Solaris', lang('pl')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#book'), D)",
+      "answers": [
+        "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#book'), iri('https://example.org/books/good-omens'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#borrower'), E)",
+      "answers": [
+        "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#borrower'), iri('https://example.org/members/ada'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/books/good-omens'), iri('http://purl.org/dc/terms/title'), F)",
+      "answers": [
+        "rdf(iri('https://example.org/books/good-omens'), iri('http://purl.org/dc/terms/title'), literal('Good Omens', lang('en')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#due'), G)",
+      "answers": [
+        "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#due'), literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/library#library'), iri('https://example.org/library#today'), H)",
+      "answers": [
+        "rdf(iri('https://example.org/library#library'), iri('https://example.org/library#today'), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_string_lessThan(literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "answers": [
+        "n3_string_lessThan(literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_str(literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date')), I)",
+      "answers": [
+        "n3_str(literal('2026-11-20', datatype('http://www.w3.org/2001/XMLSchema#date')), '2026-11-20')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_str(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), J)",
+      "answers": [
+        "n3_str(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), '2026-11-28')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/loans/2'), iri('https://example.org/library#due'), G)",
+      "answers": [
+        "rdf(iri('https://example.org/loans/2'), iri('https://example.org/library#due'), literal('2026-12-04', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_string_lessThan(literal('2026-12-04', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_str(literal('2026-12-04', datatype('http://www.w3.org/2001/XMLSchema#date')), K)",
+      "answers": [
+        "n3_str(literal('2026-12-04', datatype('http://www.w3.org/2001/XMLSchema#date')), '2026-12-04')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#due'), G)",
+      "answers": [
+        "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#due'), literal('2026-11-27', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_string_lessThan(literal('2026-11-27', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "answers": [
+        "n3_string_lessThan(literal('2026-11-27', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_str(literal('2026-11-27', datatype('http://www.w3.org/2001/XMLSchema#date')), L)",
+      "answers": [
+        "n3_str(literal('2026-11-27', datatype('http://www.w3.org/2001/XMLSchema#date')), '2026-11-27')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(M, iri('https://example.org/library#overdue'), N)",
+      "answers": [
+        "rdf(iri('https://example.org/loans/1'), iri('https://example.org/library#overdue'), literal('Dune', lang('en')))",
+        "rdf(iri('https://example.org/loans/3'), iri('https://example.org/library#overdue'), literal('Good Omens', lang('en')))"
+      ]
+    }
+  ]
+}

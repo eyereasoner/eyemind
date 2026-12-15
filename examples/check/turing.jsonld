@@ -1,0 +1,16 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 4,
+  "steps": 0,
+  "answers": [
+    "compute([1, 0, 1, 0, 0, 1], [1, 0, 1, 0, 1, 0, '#'])",
+    "compute([1, 0, 1, 1, 1, 1], [1, 1, 0, 0, 0, 0, '#'])",
+    "compute([1, 1, 1, 1, 1, 1], [1, 0, 0, 0, 0, 0, 0, '#'])",
+    "compute([], [1, '#'])"
+  ],
+  "halted": false,
+  "failures": []
+}

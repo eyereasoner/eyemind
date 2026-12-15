@@ -1,0 +1,1142 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/orders/first'), iri('https://example.org/orders/recordedAt'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/orders/first'), iri('https://example.org/orders/record'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/orders/first'), iri('https://example.org/orders/reference'), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/orders/second'), iri('https://example.org/orders/recordedAt'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/orders/second'), iri('https://example.org/orders/record'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/orders/second'), iri('https://example.org/orders/reference'), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/first'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/second'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/orders/first'), iri('https://example.org/orders/recordedAt'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders/first')"
+        },
+        {
+          "variable": "R",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Time",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Uuid",
+          "value": "'567640d9-7825-4b1a-8670-72e7537e6d6d'"
+        },
+        {
+          "variable": "Iri",
+          "value": "'urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'"
+        },
+        {
+          "variable": "R_2",
+          "value": "iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')"
+        },
+        {
+          "variable": "Iri_2",
+          "value": "iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')"
+        },
+        {
+          "variable": "Uuid_2",
+          "value": "'ed94111c-4eb9-43b6-a4ae-b143045578d2'"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Text",
+          "value": "literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/first'))",
+        "srl_now(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "unify(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "srl_uuid(1, 1, [iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '567640d9-7825-4b1a-8670-72e7537e6d6d')",
+        "atom_concat('urn:uuid:', '567640d9-7825-4b1a-8670-72e7537e6d6d', 'urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')",
+        "unify(iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "unify(iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "srl_uuid(1, 2, [iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'ed94111c-4eb9-43b6-a4ae-b143045578d2')",
+        "unify(literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/first'))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/orders/first'), iri('https://example.org/orders/record'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders/first')"
+        },
+        {
+          "variable": "R",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Time",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Uuid",
+          "value": "'567640d9-7825-4b1a-8670-72e7537e6d6d'"
+        },
+        {
+          "variable": "Iri",
+          "value": "'urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'"
+        },
+        {
+          "variable": "R_2",
+          "value": "iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')"
+        },
+        {
+          "variable": "Iri_2",
+          "value": "iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')"
+        },
+        {
+          "variable": "Uuid_2",
+          "value": "'ed94111c-4eb9-43b6-a4ae-b143045578d2'"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Text",
+          "value": "literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/first'))",
+        "srl_now(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "unify(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "srl_uuid(1, 1, [iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '567640d9-7825-4b1a-8670-72e7537e6d6d')",
+        "atom_concat('urn:uuid:', '567640d9-7825-4b1a-8670-72e7537e6d6d', 'urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')",
+        "unify(iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "unify(iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "srl_uuid(1, 2, [iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'ed94111c-4eb9-43b6-a4ae-b143045578d2')",
+        "unify(literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/orders/first'), iri('https://example.org/orders/reference'), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders/first')"
+        },
+        {
+          "variable": "R",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Time",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Uuid",
+          "value": "'567640d9-7825-4b1a-8670-72e7537e6d6d'"
+        },
+        {
+          "variable": "Iri",
+          "value": "'urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'"
+        },
+        {
+          "variable": "R_2",
+          "value": "iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')"
+        },
+        {
+          "variable": "Iri_2",
+          "value": "iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')"
+        },
+        {
+          "variable": "Uuid_2",
+          "value": "'ed94111c-4eb9-43b6-a4ae-b143045578d2'"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Text",
+          "value": "literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/first'))",
+        "srl_now(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "unify(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "srl_uuid(1, 1, [iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '567640d9-7825-4b1a-8670-72e7537e6d6d')",
+        "atom_concat('urn:uuid:', '567640d9-7825-4b1a-8670-72e7537e6d6d', 'urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')",
+        "unify(iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "unify(iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "srl_uuid(1, 2, [iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'ed94111c-4eb9-43b6-a4ae-b143045578d2')",
+        "unify(literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/orders/second'), iri('https://example.org/orders/recordedAt'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders/second')"
+        },
+        {
+          "variable": "R",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Time",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Uuid",
+          "value": "'7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'"
+        },
+        {
+          "variable": "Iri",
+          "value": "'urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'"
+        },
+        {
+          "variable": "R_2",
+          "value": "iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+        },
+        {
+          "variable": "Iri_2",
+          "value": "iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+        },
+        {
+          "variable": "Uuid_2",
+          "value": "'a7fe6c89-42f0-465d-acf3-1e613fa697e1'"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Text",
+          "value": "literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/second'))",
+        "srl_now(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "unify(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "srl_uuid(1, 1, [iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')",
+        "atom_concat('urn:uuid:', '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761', 'urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')",
+        "unify(iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "unify(iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "srl_uuid(1, 2, [iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'a7fe6c89-42f0-465d-acf3-1e613fa697e1')",
+        "unify(literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/second'))",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/orders/second'), iri('https://example.org/orders/record'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders/second')"
+        },
+        {
+          "variable": "R",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Time",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Uuid",
+          "value": "'7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'"
+        },
+        {
+          "variable": "Iri",
+          "value": "'urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'"
+        },
+        {
+          "variable": "R_2",
+          "value": "iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+        },
+        {
+          "variable": "Iri_2",
+          "value": "iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+        },
+        {
+          "variable": "Uuid_2",
+          "value": "'a7fe6c89-42f0-465d-acf3-1e613fa697e1'"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Text",
+          "value": "literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/second'))",
+        "srl_now(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "unify(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "srl_uuid(1, 1, [iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')",
+        "atom_concat('urn:uuid:', '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761', 'urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')",
+        "unify(iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "unify(iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "srl_uuid(1, 2, [iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'a7fe6c89-42f0-465d-acf3-1e613fa697e1')",
+        "unify(literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/orders/second'), iri('https://example.org/orders/reference'), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders/second')"
+        },
+        {
+          "variable": "R",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Time",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Uuid",
+          "value": "'7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'"
+        },
+        {
+          "variable": "Iri",
+          "value": "'urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'"
+        },
+        {
+          "variable": "R_2",
+          "value": "iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+        },
+        {
+          "variable": "Iri_2",
+          "value": "iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+        },
+        {
+          "variable": "Uuid_2",
+          "value": "'a7fe6c89-42f0-465d-acf3-1e613fa697e1'"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Text",
+          "value": "literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/second'))",
+        "srl_now(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "unify(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "srl_uuid(1, 1, [iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')",
+        "atom_concat('urn:uuid:', '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761', 'urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')",
+        "unify(iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "unify(iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "srl_uuid(1, 2, [iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'a7fe6c89-42f0-465d-acf3-1e613fa697e1')",
+        "unify(literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/orders/first'), iri('https://example.org/orders/recordedAt'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders/first')"
+        },
+        {
+          "variable": "R",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Time",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Uuid",
+          "value": "'567640d9-7825-4b1a-8670-72e7537e6d6d'"
+        },
+        {
+          "variable": "Iri",
+          "value": "'urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'"
+        },
+        {
+          "variable": "R_2",
+          "value": "iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')"
+        },
+        {
+          "variable": "Iri_2",
+          "value": "iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')"
+        },
+        {
+          "variable": "Uuid_2",
+          "value": "'ed94111c-4eb9-43b6-a4ae-b143045578d2'"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Text",
+          "value": "literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/first'))",
+        "srl_now(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "unify(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "srl_uuid(1, 1, [iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '567640d9-7825-4b1a-8670-72e7537e6d6d')",
+        "atom_concat('urn:uuid:', '567640d9-7825-4b1a-8670-72e7537e6d6d', 'urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')",
+        "unify(iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "unify(iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "srl_uuid(1, 2, [iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'ed94111c-4eb9-43b6-a4ae-b143045578d2')",
+        "unify(literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/orders/first'), iri('https://example.org/orders/record'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders/first')"
+        },
+        {
+          "variable": "R",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Time",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Uuid",
+          "value": "'567640d9-7825-4b1a-8670-72e7537e6d6d'"
+        },
+        {
+          "variable": "Iri",
+          "value": "'urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'"
+        },
+        {
+          "variable": "R_2",
+          "value": "iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')"
+        },
+        {
+          "variable": "Iri_2",
+          "value": "iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')"
+        },
+        {
+          "variable": "Uuid_2",
+          "value": "'ed94111c-4eb9-43b6-a4ae-b143045578d2'"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Text",
+          "value": "literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/first'))",
+        "srl_now(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "unify(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "srl_uuid(1, 1, [iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '567640d9-7825-4b1a-8670-72e7537e6d6d')",
+        "atom_concat('urn:uuid:', '567640d9-7825-4b1a-8670-72e7537e6d6d', 'urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')",
+        "unify(iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "unify(iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "srl_uuid(1, 2, [iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'ed94111c-4eb9-43b6-a4ae-b143045578d2')",
+        "unify(literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/orders/first'), iri('https://example.org/orders/reference'), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders/first')"
+        },
+        {
+          "variable": "R",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Time",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Uuid",
+          "value": "'567640d9-7825-4b1a-8670-72e7537e6d6d'"
+        },
+        {
+          "variable": "Iri",
+          "value": "'urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'"
+        },
+        {
+          "variable": "R_2",
+          "value": "iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')"
+        },
+        {
+          "variable": "Iri_2",
+          "value": "iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')"
+        },
+        {
+          "variable": "Uuid_2",
+          "value": "'ed94111c-4eb9-43b6-a4ae-b143045578d2'"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Text",
+          "value": "literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/first'))",
+        "srl_now(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "unify(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "srl_uuid(1, 1, [iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '567640d9-7825-4b1a-8670-72e7537e6d6d')",
+        "atom_concat('urn:uuid:', '567640d9-7825-4b1a-8670-72e7537e6d6d', 'urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d')",
+        "unify(iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "unify(iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "srl_uuid(1, 2, [iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'ed94111c-4eb9-43b6-a4ae-b143045578d2')",
+        "unify(literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/orders/second'), iri('https://example.org/orders/recordedAt'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders/second')"
+        },
+        {
+          "variable": "R",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Time",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Uuid",
+          "value": "'7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'"
+        },
+        {
+          "variable": "Iri",
+          "value": "'urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'"
+        },
+        {
+          "variable": "R_2",
+          "value": "iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+        },
+        {
+          "variable": "Iri_2",
+          "value": "iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+        },
+        {
+          "variable": "Uuid_2",
+          "value": "'a7fe6c89-42f0-465d-acf3-1e613fa697e1'"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Text",
+          "value": "literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/second'))",
+        "srl_now(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "unify(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "srl_uuid(1, 1, [iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')",
+        "atom_concat('urn:uuid:', '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761', 'urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')",
+        "unify(iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "unify(iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "srl_uuid(1, 2, [iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'a7fe6c89-42f0-465d-acf3-1e613fa697e1')",
+        "unify(literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/orders/second'), iri('https://example.org/orders/record'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders/second')"
+        },
+        {
+          "variable": "R",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Time",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Uuid",
+          "value": "'7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'"
+        },
+        {
+          "variable": "Iri",
+          "value": "'urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'"
+        },
+        {
+          "variable": "R_2",
+          "value": "iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+        },
+        {
+          "variable": "Iri_2",
+          "value": "iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+        },
+        {
+          "variable": "Uuid_2",
+          "value": "'a7fe6c89-42f0-465d-acf3-1e613fa697e1'"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Text",
+          "value": "literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/second'))",
+        "srl_now(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "unify(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "srl_uuid(1, 1, [iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')",
+        "atom_concat('urn:uuid:', '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761', 'urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')",
+        "unify(iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "unify(iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "srl_uuid(1, 2, [iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'a7fe6c89-42f0-465d-acf3-1e613fa697e1')",
+        "unify(literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/orders/second'), iri('https://example.org/orders/reference'), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "iri('https://example.org/orders/second')"
+        },
+        {
+          "variable": "R",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Time",
+          "value": "literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))"
+        },
+        {
+          "variable": "Uuid",
+          "value": "'7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'"
+        },
+        {
+          "variable": "Iri",
+          "value": "'urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'"
+        },
+        {
+          "variable": "R_2",
+          "value": "iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+        },
+        {
+          "variable": "Iri_2",
+          "value": "iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+        },
+        {
+          "variable": "Uuid_2",
+          "value": "'a7fe6c89-42f0-465d-acf3-1e613fa697e1'"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        },
+        {
+          "variable": "Text",
+          "value": "literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/second'))",
+        "srl_now(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "unify(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "srl_uuid(1, 1, [iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')",
+        "atom_concat('urn:uuid:', '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761', 'urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')",
+        "unify(iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "unify(iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "srl_uuid(1, 2, [iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'a7fe6c89-42f0-465d-acf3-1e613fa697e1')",
+        "unify(literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "unify(literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inf(A, B, C)",
+      "facts": [
+        "inf(iri('https://example.org/orders/first'), iri('https://example.org/orders/recordedAt'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "inf(iri('https://example.org/orders/first'), iri('https://example.org/orders/record'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "inf(iri('https://example.org/orders/first'), iri('https://example.org/orders/reference'), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('https://example.org/orders/second'), iri('https://example.org/orders/recordedAt'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "inf(iri('https://example.org/orders/second'), iri('https://example.org/orders/record'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "inf(iri('https://example.org/orders/second'), iri('https://example.org/orders/reference'), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('https://example.org/orders/first'), iri('https://example.org/orders/recordedAt'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "rdf(iri('https://example.org/orders/first'), iri('https://example.org/orders/record'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "rdf(iri('https://example.org/orders/first'), iri('https://example.org/orders/reference'), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "rdf(iri('https://example.org/orders/second'), iri('https://example.org/orders/recordedAt'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "rdf(iri('https://example.org/orders/second'), iri('https://example.org/orders/record'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "rdf(iri('https://example.org/orders/second'), iri('https://example.org/orders/reference'), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inf(A, B, C)",
+      "answers": [
+        "inf(iri('https://example.org/orders/first'), iri('https://example.org/orders/recordedAt'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "inf(iri('https://example.org/orders/first'), iri('https://example.org/orders/record'), iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'))",
+        "inf(iri('https://example.org/orders/first'), iri('https://example.org/orders/reference'), literal('ed94111c-4eb9-43b6-a4ae-b143045578d2', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('https://example.org/orders/second'), iri('https://example.org/orders/recordedAt'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
+        "inf(iri('https://example.org/orders/second'), iri('https://example.org/orders/record'), iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'))",
+        "inf(iri('https://example.org/orders/second'), iri('https://example.org/orders/reference'), literal('a7fe6c89-42f0-465d-acf3-1e613fa697e1', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/first'))",
+        "inf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/second'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), D)",
+      "answers": [
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/first'))",
+        "rdf(iri('https://example.org/orders/alice'), iri('https://example.org/orders/order'), iri('https://example.org/orders/second'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_now(E)",
+      "answers": [
+        "srl_now(literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_execution(F, _6)",
+      "answers": [
+        "srl_execution('2026-11-12T00:00:00.000Z', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_uuid(1, 1, [iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], H)",
+      "answers": [
+        "srl_uuid(1, 1, [iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '567640d9-7825-4b1a-8670-72e7537e6d6d')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_execution(_8, J)",
+      "answers": [
+        "srl_execution('2026-11-12T00:00:00.000Z', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['567640d9', '-', '7825', '-4', 'b1a', '-', '8', '670', '-', '72e7537e6d6d'], K)",
+      "answers": [
+        "srl_atoms_concat(['567640d9', '-', '7825', '-4', 'b1a', '-', '8', '670', '-', '72e7537e6d6d'], '567640d9-7825-4b1a-8670-72e7537e6d6d')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-', '7825', '-4', 'b1a', '-', '8', '670', '-', '72e7537e6d6d'], L)",
+      "answers": [
+        "srl_atoms_concat(['-', '7825', '-4', 'b1a', '-', '8', '670', '-', '72e7537e6d6d'], '-7825-4b1a-8670-72e7537e6d6d')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['7825', '-4', 'b1a', '-', '8', '670', '-', '72e7537e6d6d'], M)",
+      "answers": [
+        "srl_atoms_concat(['7825', '-4', 'b1a', '-', '8', '670', '-', '72e7537e6d6d'], '7825-4b1a-8670-72e7537e6d6d')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-4', 'b1a', '-', '8', '670', '-', '72e7537e6d6d'], N)",
+      "answers": [
+        "srl_atoms_concat(['-4', 'b1a', '-', '8', '670', '-', '72e7537e6d6d'], '-4b1a-8670-72e7537e6d6d')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['b1a', '-', '8', '670', '-', '72e7537e6d6d'], O)",
+      "answers": [
+        "srl_atoms_concat(['b1a', '-', '8', '670', '-', '72e7537e6d6d'], 'b1a-8670-72e7537e6d6d')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-', '8', '670', '-', '72e7537e6d6d'], P)",
+      "answers": [
+        "srl_atoms_concat(['-', '8', '670', '-', '72e7537e6d6d'], '-8670-72e7537e6d6d')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['8', '670', '-', '72e7537e6d6d'], Q)",
+      "answers": [
+        "srl_atoms_concat(['8', '670', '-', '72e7537e6d6d'], '8670-72e7537e6d6d')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['670', '-', '72e7537e6d6d'], R)",
+      "answers": [
+        "srl_atoms_concat(['670', '-', '72e7537e6d6d'], '670-72e7537e6d6d')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-', '72e7537e6d6d'], S)",
+      "answers": [
+        "srl_atoms_concat(['-', '72e7537e6d6d'], '-72e7537e6d6d')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['72e7537e6d6d'], T)",
+      "answers": [
+        "srl_atoms_concat(['72e7537e6d6d'], '72e7537e6d6d')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat([], U)",
+      "answers": [
+        "srl_atoms_concat([], '')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_uuid(1, 2, [iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], V)",
+      "answers": [
+        "srl_uuid(1, 2, [iri('urn:uuid:567640d9-7825-4b1a-8670-72e7537e6d6d'), iri('https://example.org/orders/first'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'ed94111c-4eb9-43b6-a4ae-b143045578d2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['ed94111c', '-', '4eb9', '-4', '3b6', '-', 'a', '4ae', '-', 'b143045578d2'], W)",
+      "answers": [
+        "srl_atoms_concat(['ed94111c', '-', '4eb9', '-4', '3b6', '-', 'a', '4ae', '-', 'b143045578d2'], 'ed94111c-4eb9-43b6-a4ae-b143045578d2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-', '4eb9', '-4', '3b6', '-', 'a', '4ae', '-', 'b143045578d2'], X)",
+      "answers": [
+        "srl_atoms_concat(['-', '4eb9', '-4', '3b6', '-', 'a', '4ae', '-', 'b143045578d2'], '-4eb9-43b6-a4ae-b143045578d2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['4eb9', '-4', '3b6', '-', 'a', '4ae', '-', 'b143045578d2'], Y)",
+      "answers": [
+        "srl_atoms_concat(['4eb9', '-4', '3b6', '-', 'a', '4ae', '-', 'b143045578d2'], '4eb9-43b6-a4ae-b143045578d2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-4', '3b6', '-', 'a', '4ae', '-', 'b143045578d2'], Z)",
+      "answers": [
+        "srl_atoms_concat(['-4', '3b6', '-', 'a', '4ae', '-', 'b143045578d2'], '-43b6-a4ae-b143045578d2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['3b6', '-', 'a', '4ae', '-', 'b143045578d2'], A1)",
+      "answers": [
+        "srl_atoms_concat(['3b6', '-', 'a', '4ae', '-', 'b143045578d2'], '3b6-a4ae-b143045578d2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-', 'a', '4ae', '-', 'b143045578d2'], B1)",
+      "answers": [
+        "srl_atoms_concat(['-', 'a', '4ae', '-', 'b143045578d2'], '-a4ae-b143045578d2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['a', '4ae', '-', 'b143045578d2'], C1)",
+      "answers": [
+        "srl_atoms_concat(['a', '4ae', '-', 'b143045578d2'], 'a4ae-b143045578d2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['4ae', '-', 'b143045578d2'], D1)",
+      "answers": [
+        "srl_atoms_concat(['4ae', '-', 'b143045578d2'], '4ae-b143045578d2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-', 'b143045578d2'], E1)",
+      "answers": [
+        "srl_atoms_concat(['-', 'b143045578d2'], '-b143045578d2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['b143045578d2'], F1)",
+      "answers": [
+        "srl_atoms_concat(['b143045578d2'], 'b143045578d2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_uuid(1, 1, [iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], H)",
+      "answers": [
+        "srl_uuid(1, 1, [iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['7fdb5e72', '-', 'd210', '-4', 'a7a', '-', 'a', '1e7', '-', 'cc9de9ec2761'], G1)",
+      "answers": [
+        "srl_atoms_concat(['7fdb5e72', '-', 'd210', '-4', 'a7a', '-', 'a', '1e7', '-', 'cc9de9ec2761'], '7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-', 'd210', '-4', 'a7a', '-', 'a', '1e7', '-', 'cc9de9ec2761'], H1)",
+      "answers": [
+        "srl_atoms_concat(['-', 'd210', '-4', 'a7a', '-', 'a', '1e7', '-', 'cc9de9ec2761'], '-d210-4a7a-a1e7-cc9de9ec2761')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['d210', '-4', 'a7a', '-', 'a', '1e7', '-', 'cc9de9ec2761'], I1)",
+      "answers": [
+        "srl_atoms_concat(['d210', '-4', 'a7a', '-', 'a', '1e7', '-', 'cc9de9ec2761'], 'd210-4a7a-a1e7-cc9de9ec2761')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-4', 'a7a', '-', 'a', '1e7', '-', 'cc9de9ec2761'], J1)",
+      "answers": [
+        "srl_atoms_concat(['-4', 'a7a', '-', 'a', '1e7', '-', 'cc9de9ec2761'], '-4a7a-a1e7-cc9de9ec2761')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['a7a', '-', 'a', '1e7', '-', 'cc9de9ec2761'], K1)",
+      "answers": [
+        "srl_atoms_concat(['a7a', '-', 'a', '1e7', '-', 'cc9de9ec2761'], 'a7a-a1e7-cc9de9ec2761')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-', 'a', '1e7', '-', 'cc9de9ec2761'], L1)",
+      "answers": [
+        "srl_atoms_concat(['-', 'a', '1e7', '-', 'cc9de9ec2761'], '-a1e7-cc9de9ec2761')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['a', '1e7', '-', 'cc9de9ec2761'], M1)",
+      "answers": [
+        "srl_atoms_concat(['a', '1e7', '-', 'cc9de9ec2761'], 'a1e7-cc9de9ec2761')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['1e7', '-', 'cc9de9ec2761'], N1)",
+      "answers": [
+        "srl_atoms_concat(['1e7', '-', 'cc9de9ec2761'], '1e7-cc9de9ec2761')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-', 'cc9de9ec2761'], O1)",
+      "answers": [
+        "srl_atoms_concat(['-', 'cc9de9ec2761'], '-cc9de9ec2761')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['cc9de9ec2761'], P1)",
+      "answers": [
+        "srl_atoms_concat(['cc9de9ec2761'], 'cc9de9ec2761')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_uuid(1, 2, [iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], V)",
+      "answers": [
+        "srl_uuid(1, 2, [iri('urn:uuid:7fdb5e72-d210-4a7a-a1e7-cc9de9ec2761'), iri('https://example.org/orders/second'), literal('2026-11-12T00:00:00.000Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))], 'a7fe6c89-42f0-465d-acf3-1e613fa697e1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['a7fe6c89', '-', '42f0', '-4', '65d', '-', 'a', 'cf3', '-', '1e613fa697e1'], Q1)",
+      "answers": [
+        "srl_atoms_concat(['a7fe6c89', '-', '42f0', '-4', '65d', '-', 'a', 'cf3', '-', '1e613fa697e1'], 'a7fe6c89-42f0-465d-acf3-1e613fa697e1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-', '42f0', '-4', '65d', '-', 'a', 'cf3', '-', '1e613fa697e1'], R1)",
+      "answers": [
+        "srl_atoms_concat(['-', '42f0', '-4', '65d', '-', 'a', 'cf3', '-', '1e613fa697e1'], '-42f0-465d-acf3-1e613fa697e1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['42f0', '-4', '65d', '-', 'a', 'cf3', '-', '1e613fa697e1'], S1)",
+      "answers": [
+        "srl_atoms_concat(['42f0', '-4', '65d', '-', 'a', 'cf3', '-', '1e613fa697e1'], '42f0-465d-acf3-1e613fa697e1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-4', '65d', '-', 'a', 'cf3', '-', '1e613fa697e1'], T1)",
+      "answers": [
+        "srl_atoms_concat(['-4', '65d', '-', 'a', 'cf3', '-', '1e613fa697e1'], '-465d-acf3-1e613fa697e1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['65d', '-', 'a', 'cf3', '-', '1e613fa697e1'], U1)",
+      "answers": [
+        "srl_atoms_concat(['65d', '-', 'a', 'cf3', '-', '1e613fa697e1'], '65d-acf3-1e613fa697e1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-', 'a', 'cf3', '-', '1e613fa697e1'], V1)",
+      "answers": [
+        "srl_atoms_concat(['-', 'a', 'cf3', '-', '1e613fa697e1'], '-acf3-1e613fa697e1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['a', 'cf3', '-', '1e613fa697e1'], W1)",
+      "answers": [
+        "srl_atoms_concat(['a', 'cf3', '-', '1e613fa697e1'], 'acf3-1e613fa697e1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['cf3', '-', '1e613fa697e1'], X1)",
+      "answers": [
+        "srl_atoms_concat(['cf3', '-', '1e613fa697e1'], 'cf3-1e613fa697e1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['-', '1e613fa697e1'], Y1)",
+      "answers": [
+        "srl_atoms_concat(['-', '1e613fa697e1'], '-1e613fa697e1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_atoms_concat(['1e613fa697e1'], Z1)",
+      "answers": [
+        "srl_atoms_concat(['1e613fa697e1'], '1e613fa697e1')"
+      ]
+    }
+  ]
+}

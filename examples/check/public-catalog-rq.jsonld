@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 7,
+  "answers": [
+    "sparql_triple(iri('https://example.org/catalog#harborMap'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://schema.org/CreativeWork'))",
+    "sparql_triple(iri('https://example.org/catalog#dockInterview'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://schema.org/CreativeWork'))",
+    "sparql_triple(iri('https://example.org/catalog#harborMap'), iri('https://schema.org/name'), literal('Harbor map', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+    "sparql_triple(iri('https://example.org/catalog#dockInterview'), iri('https://schema.org/name'), literal('Dockside interview', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+    "sparql_triple(iri('https://example.org/catalog#harborMap'), iri('https://schema.org/url'), iri('https://example.org/library/harbor-map'))"
+  ],
+  "halted": false,
+  "failures": []
+}

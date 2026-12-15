@@ -1,0 +1,4985 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['sensor', struct('$string', 'café 😀')])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, [[99, 97, 102, 233, 32, 128512]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 12)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 13)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['sensor_0042', 42])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 11)"
+    },
+    {
+      "@type": "Step",
+      "fact": "sensor_record('sensor_0042', 42)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '0042')"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        },
+        {
+          "variable": "Prefix",
+          "value": "[115, 101, 110, 115, 111, 114, 95]"
+        },
+        {
+          "variable": "Digits",
+          "value": "[48, 48, 52, 50]"
+        },
+        {
+          "variable": "Codes",
+          "value": "[115, 101, 110, 115, 111, 114, 95, 48, 48, 52, 50]"
+        },
+        {
+          "variable": "Name",
+          "value": "'sensor_0042'"
+        }
+      ],
+      "uses": [
+        "reading(struct('$string', '0042'))",
+        "unsigned_decimal(struct('$string', '0042'), 42)",
+        "atom_codes('sensor_', [115, 101, 110, 115, 111, 114, 95])",
+        "struct('$pl:string_codes', struct('$string', '0042'), [48, 48, 52, 50])",
+        "append([115, 101, 110, 115, 111, 114, 95], [48, 48, 52, 50], [115, 101, 110, 115, 111, 114, 95, 48, 48, 52, 50])",
+        "atom_codes('sensor_0042', [115, 101, 110, 115, 111, 114, 95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "unsigned_decimal(struct('$string', '0042'), 42)",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '0042')"
+        },
+        {
+          "variable": "First",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 52, 50]"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', struct('$string', '0042'), 48, [48, 52, 50])",
+        "decimal_digits([48, 48, 52, 50], 0, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', struct('$string', '0042'), 48, [48, 52, 50])",
+      "by": "clause(38)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '0042')"
+        },
+        {
+          "variable": "First",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:unsigned_decimal/2:bf', struct('$string', '0042'))",
+        "struct('$pl:string_codes', struct('$string', '0042'), [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:unsigned_decimal/2:bf', struct('$string', '0042'))",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '0042')"
+        }
+      ],
+      "uses": [
+        "reading(struct('$string', '0042'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([48, 48, 52, 50], 0, 42)",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 52, 50]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Next",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 48, [48, 52, 50], 0, 0)",
+        "decimal_digits([48, 52, 50], 0, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 48, [48, 52, 50], 0, 0)",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 52, 50]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "_0",
+          "value": "48"
+        },
+        {
+          "variable": "_1",
+          "value": "48"
+        },
+        {
+          "variable": "_2",
+          "value": "0"
+        },
+        {
+          "variable": "_3",
+          "value": "48"
+        },
+        {
+          "variable": "Next",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbf', [48, 48, 52, 50], 0)",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "ge(48, 48)",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "le(48, 57)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "is(0, sub(add(mul(0, 10), 48), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbf', [48, 48, 52, 50], 0)",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '0042')"
+        },
+        {
+          "variable": "First",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', struct('$string', '0042'), 48, [48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([48, 52, 50], 0, 42)",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 50]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Next",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 48, [52, 50], 0, 0)",
+        "decimal_digits([52, 50], 0, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 48, [52, 50], 0, 0)",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 50]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "_0",
+          "value": "48"
+        },
+        {
+          "variable": "_1",
+          "value": "48"
+        },
+        {
+          "variable": "_2",
+          "value": "0"
+        },
+        {
+          "variable": "_3",
+          "value": "48"
+        },
+        {
+          "variable": "Next",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbf', [48, 52, 50], 0)",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "ge(48, 48)",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "le(48, 57)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "is(0, sub(add(mul(0, 10), 48), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbf', [48, 52, 50], 0)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 52, 50]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Next",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 48, [48, 52, 50], 0, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([52, 50], 0, 42)",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[50]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 52, [50], 0, 4)",
+        "decimal_digits([50], 4, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 52, [50], 0, 4)",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[50]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "_0",
+          "value": "52"
+        },
+        {
+          "variable": "_1",
+          "value": "52"
+        },
+        {
+          "variable": "_2",
+          "value": "0"
+        },
+        {
+          "variable": "_3",
+          "value": "52"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbf', [52, 50], 0)",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "ge(52, 48)",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "le(52, 57)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "is(4, sub(add(mul(0, 10), 52), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbf', [52, 50], 0)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 50]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Next",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 48, [52, 50], 0, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([50], 4, 42)",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "50"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "4"
+        },
+        {
+          "variable": "Next",
+          "value": "42"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 50, [], 4, 42)",
+        "decimal_digits([], 42, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 50, [], 4, 42)",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "50"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "4"
+        },
+        {
+          "variable": "_0",
+          "value": "50"
+        },
+        {
+          "variable": "_1",
+          "value": "50"
+        },
+        {
+          "variable": "_2",
+          "value": "4"
+        },
+        {
+          "variable": "_3",
+          "value": "50"
+        },
+        {
+          "variable": "Next",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbf', [50], 4)",
+        "once(or(and(is_number(50), unify(50, 50)), struct('$pl:eval', 50, 50)))",
+        "ge(50, 48)",
+        "once(or(and(is_number(50), unify(50, 50)), struct('$pl:eval', 50, 50)))",
+        "le(50, 57)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(50), unify(50, 50)), struct('$pl:eval', 50, 50)))",
+        "is(42, sub(add(mul(4, 10), 50), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbf', [50], 4)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[50]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 52, [50], 0, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([], 42, 42)",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Value",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbf', [], 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbf', [], 42)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "50"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "4"
+        },
+        {
+          "variable": "Next",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 50, [], 4, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([115, 101, 110, 115, 111, 114, 95], [48, 48, 52, 50], [115, 101, 110, 115, 111, 114, 95, 48, 48, 52, 50])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "115"
+        },
+        {
+          "variable": "Tail",
+          "value": "[101, 110, 115, 111, 114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        },
+        {
+          "variable": "Joined",
+          "value": "[101, 110, 115, 111, 114, 95, 48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 115, [101, 110, 115, 111, 114, 95], [48, 48, 52, 50])",
+        "append([101, 110, 115, 111, 114, 95], [48, 48, 52, 50], [101, 110, 115, 111, 114, 95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 115, [101, 110, 115, 111, 114, 95], [48, 48, 52, 50])",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "115"
+        },
+        {
+          "variable": "Tail",
+          "value": "[101, 110, 115, 111, 114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [115, 101, 110, 115, 111, 114, 95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [115, 101, 110, 115, 111, 114, 95], [48, 48, 52, 50])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '0042')"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        },
+        {
+          "variable": "Prefix",
+          "value": "[115, 101, 110, 115, 111, 114, 95]"
+        },
+        {
+          "variable": "Digits",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "reading(struct('$string', '0042'))",
+        "unsigned_decimal(struct('$string', '0042'), 42)",
+        "atom_codes('sensor_', [115, 101, 110, 115, 111, 114, 95])",
+        "struct('$pl:string_codes', struct('$string', '0042'), [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([101, 110, 115, 111, 114, 95], [48, 48, 52, 50], [101, 110, 115, 111, 114, 95, 48, 48, 52, 50])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "101"
+        },
+        {
+          "variable": "Tail",
+          "value": "[110, 115, 111, 114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        },
+        {
+          "variable": "Joined",
+          "value": "[110, 115, 111, 114, 95, 48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 101, [110, 115, 111, 114, 95], [48, 48, 52, 50])",
+        "append([110, 115, 111, 114, 95], [48, 48, 52, 50], [110, 115, 111, 114, 95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 101, [110, 115, 111, 114, 95], [48, 48, 52, 50])",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "101"
+        },
+        {
+          "variable": "Tail",
+          "value": "[110, 115, 111, 114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [101, 110, 115, 111, 114, 95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [101, 110, 115, 111, 114, 95], [48, 48, 52, 50])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "115"
+        },
+        {
+          "variable": "Tail",
+          "value": "[101, 110, 115, 111, 114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 115, [101, 110, 115, 111, 114, 95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([110, 115, 111, 114, 95], [48, 48, 52, 50], [110, 115, 111, 114, 95, 48, 48, 52, 50])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "110"
+        },
+        {
+          "variable": "Tail",
+          "value": "[115, 111, 114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        },
+        {
+          "variable": "Joined",
+          "value": "[115, 111, 114, 95, 48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 110, [115, 111, 114, 95], [48, 48, 52, 50])",
+        "append([115, 111, 114, 95], [48, 48, 52, 50], [115, 111, 114, 95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 110, [115, 111, 114, 95], [48, 48, 52, 50])",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "110"
+        },
+        {
+          "variable": "Tail",
+          "value": "[115, 111, 114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [110, 115, 111, 114, 95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [110, 115, 111, 114, 95], [48, 48, 52, 50])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "101"
+        },
+        {
+          "variable": "Tail",
+          "value": "[110, 115, 111, 114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 101, [110, 115, 111, 114, 95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([115, 111, 114, 95], [48, 48, 52, 50], [115, 111, 114, 95, 48, 48, 52, 50])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "115"
+        },
+        {
+          "variable": "Tail",
+          "value": "[111, 114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        },
+        {
+          "variable": "Joined",
+          "value": "[111, 114, 95, 48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 115, [111, 114, 95], [48, 48, 52, 50])",
+        "append([111, 114, 95], [48, 48, 52, 50], [111, 114, 95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 115, [111, 114, 95], [48, 48, 52, 50])",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "115"
+        },
+        {
+          "variable": "Tail",
+          "value": "[111, 114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [115, 111, 114, 95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [115, 111, 114, 95], [48, 48, 52, 50])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "110"
+        },
+        {
+          "variable": "Tail",
+          "value": "[115, 111, 114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 110, [115, 111, 114, 95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([111, 114, 95], [48, 48, 52, 50], [111, 114, 95, 48, 48, 52, 50])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "111"
+        },
+        {
+          "variable": "Tail",
+          "value": "[114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        },
+        {
+          "variable": "Joined",
+          "value": "[114, 95, 48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 111, [114, 95], [48, 48, 52, 50])",
+        "append([114, 95], [48, 48, 52, 50], [114, 95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 111, [114, 95], [48, 48, 52, 50])",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "111"
+        },
+        {
+          "variable": "Tail",
+          "value": "[114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [111, 114, 95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [111, 114, 95], [48, 48, 52, 50])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "115"
+        },
+        {
+          "variable": "Tail",
+          "value": "[111, 114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 115, [111, 114, 95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([114, 95], [48, 48, 52, 50], [114, 95, 48, 48, 52, 50])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "114"
+        },
+        {
+          "variable": "Tail",
+          "value": "[95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        },
+        {
+          "variable": "Joined",
+          "value": "[95, 48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 114, [95], [48, 48, 52, 50])",
+        "append([95], [48, 48, 52, 50], [95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 114, [95], [48, 48, 52, 50])",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "114"
+        },
+        {
+          "variable": "Tail",
+          "value": "[95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [114, 95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [114, 95], [48, 48, 52, 50])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "111"
+        },
+        {
+          "variable": "Tail",
+          "value": "[114, 95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 111, [114, 95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([95], [48, 48, 52, 50], [95, 48, 48, 52, 50])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "95"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        },
+        {
+          "variable": "Joined",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 95, [], [48, 48, 52, 50])",
+        "append([], [48, 48, 52, 50], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 95, [], [48, 48, 52, 50])",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "95"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [95], [48, 48, 52, 50])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "114"
+        },
+        {
+          "variable": "Tail",
+          "value": "[95]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 114, [95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([], [48, 48, 52, 50], [48, 48, 52, 50])",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [], [48, 48, 52, 50])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Head",
+          "value": "95"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Right",
+          "value": "[48, 48, 52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 95, [], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "unsigned_decimal(struct('$string', '0'), 0)",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '0')"
+        },
+        {
+          "variable": "Value",
+          "value": "0"
+        },
+        {
+          "variable": "First",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', struct('$string', '0'), 0, 48, [])",
+        "decimal_digits([48], 0, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', struct('$string', '0'), 0, 48, [])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '0')"
+        },
+        {
+          "variable": "Value",
+          "value": "0"
+        },
+        {
+          "variable": "First",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:unsigned_decimal/2:bb', struct('$string', '0'), 0)",
+        "struct('$pl:string_codes', struct('$string', '0'), [48])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([48], 0, 0)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "0"
+        },
+        {
+          "variable": "Next",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 48, [], 0, 0, 0)",
+        "decimal_digits([], 0, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 48, [], 0, 0, 0)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "0"
+        },
+        {
+          "variable": "_4",
+          "value": "48"
+        },
+        {
+          "variable": "_5",
+          "value": "48"
+        },
+        {
+          "variable": "_6",
+          "value": "0"
+        },
+        {
+          "variable": "_7",
+          "value": "48"
+        },
+        {
+          "variable": "Next",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [48], 0, 0)",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "ge(48, 48)",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "le(48, 57)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "is(0, sub(add(mul(0, 10), 48), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [48], 0, 0)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '0')"
+        },
+        {
+          "variable": "Value",
+          "value": "0"
+        },
+        {
+          "variable": "First",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', struct('$string', '0'), 0, 48, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([], 0, 0)",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "Value",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [], 0, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [], 0, 0)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "0"
+        },
+        {
+          "variable": "Next",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 48, [], 0, 0, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "unsigned_decimal(struct('$string', '900719925474099312345'), 900719925474099312345)",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '900719925474099312345')"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "First",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', struct('$string', '900719925474099312345'), 900719925474099312345, 57, [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53])",
+        "decimal_digits([57, 48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', struct('$string', '900719925474099312345'), 900719925474099312345, 57, [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '900719925474099312345')"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "First",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:unsigned_decimal/2:bb', struct('$string', '900719925474099312345'), 900719925474099312345)",
+        "struct('$pl:string_codes', struct('$string', '900719925474099312345'), [57, 48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([57, 48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 57, [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345, 9)",
+        "decimal_digits([48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 57, [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345, 9)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "57"
+        },
+        {
+          "variable": "_5",
+          "value": "57"
+        },
+        {
+          "variable": "_6",
+          "value": "0"
+        },
+        {
+          "variable": "_7",
+          "value": "57"
+        },
+        {
+          "variable": "Next",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345)",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "ge(57, 48)",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "le(57, 57)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "is(9, sub(add(mul(0, 10), 57), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [57, 48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '900719925474099312345')"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "First",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', struct('$string', '900719925474099312345'), 900719925474099312345, 57, [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 48, [48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345, 90)",
+        "decimal_digits([48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 48, [48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345, 90)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "48"
+        },
+        {
+          "variable": "_5",
+          "value": "48"
+        },
+        {
+          "variable": "_6",
+          "value": "9"
+        },
+        {
+          "variable": "_7",
+          "value": "48"
+        },
+        {
+          "variable": "Next",
+          "value": "90"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345)",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "ge(48, 48)",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "le(48, 57)",
+        "once(or(and(is_number(9), unify(9, 9)), struct('$pl:eval', 9, 9)))",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "is(90, sub(add(mul(9, 10), 48), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 57, [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345, 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 48, [55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345, 900)",
+        "decimal_digits([55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 48, [55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345, 900)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "48"
+        },
+        {
+          "variable": "_5",
+          "value": "48"
+        },
+        {
+          "variable": "_6",
+          "value": "90"
+        },
+        {
+          "variable": "_7",
+          "value": "48"
+        },
+        {
+          "variable": "Next",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345)",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "ge(48, 48)",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "le(48, 57)",
+        "once(or(and(is_number(90), unify(90, 90)), struct('$pl:eval', 90, 90)))",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "is(900, sub(add(mul(90, 10), 48), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 48, [48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345, 90)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "55"
+        },
+        {
+          "variable": "Rest",
+          "value": "[49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9007"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 55, [49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345, 9007)",
+        "decimal_digits([49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 55, [49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345, 9007)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "55"
+        },
+        {
+          "variable": "Rest",
+          "value": "[49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "55"
+        },
+        {
+          "variable": "_5",
+          "value": "55"
+        },
+        {
+          "variable": "_6",
+          "value": "900"
+        },
+        {
+          "variable": "_7",
+          "value": "55"
+        },
+        {
+          "variable": "Next",
+          "value": "9007"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345)",
+        "once(or(and(is_number(55), unify(55, 55)), struct('$pl:eval', 55, 55)))",
+        "ge(55, 48)",
+        "once(or(and(is_number(55), unify(55, 55)), struct('$pl:eval', 55, 55)))",
+        "le(55, 57)",
+        "once(or(and(is_number(900), unify(900, 900)), struct('$pl:eval', 900, 900)))",
+        "once(or(and(is_number(55), unify(55, 55)), struct('$pl:eval', 55, 55)))",
+        "is(9007, sub(add(mul(900, 10), 55), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 48, [55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "49"
+        },
+        {
+          "variable": "Rest",
+          "value": "[57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90071"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 49, [57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345, 90071)",
+        "decimal_digits([57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 49, [57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345, 90071)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "49"
+        },
+        {
+          "variable": "Rest",
+          "value": "[57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "49"
+        },
+        {
+          "variable": "_5",
+          "value": "49"
+        },
+        {
+          "variable": "_6",
+          "value": "9007"
+        },
+        {
+          "variable": "_7",
+          "value": "49"
+        },
+        {
+          "variable": "Next",
+          "value": "90071"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345)",
+        "once(or(and(is_number(49), unify(49, 49)), struct('$pl:eval', 49, 49)))",
+        "ge(49, 48)",
+        "once(or(and(is_number(49), unify(49, 49)), struct('$pl:eval', 49, 49)))",
+        "le(49, 57)",
+        "once(or(and(is_number(9007), unify(9007, 9007)), struct('$pl:eval', 9007, 9007)))",
+        "once(or(and(is_number(49), unify(49, 49)), struct('$pl:eval', 49, 49)))",
+        "is(90071, sub(add(mul(9007, 10), 49), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "55"
+        },
+        {
+          "variable": "Rest",
+          "value": "[49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9007"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 55, [49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345, 9007)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900719"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 57, [57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345, 900719)",
+        "decimal_digits([57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 57, [57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345, 900719)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "57"
+        },
+        {
+          "variable": "_5",
+          "value": "57"
+        },
+        {
+          "variable": "_6",
+          "value": "90071"
+        },
+        {
+          "variable": "_7",
+          "value": "57"
+        },
+        {
+          "variable": "Next",
+          "value": "900719"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345)",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "ge(57, 48)",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "le(57, 57)",
+        "once(or(and(is_number(90071), unify(90071, 90071)), struct('$pl:eval', 90071, 90071)))",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "is(900719, sub(add(mul(90071, 10), 57), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "49"
+        },
+        {
+          "variable": "Rest",
+          "value": "[57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90071"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 49, [57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345, 90071)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 57, [50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345, 9007199)",
+        "decimal_digits([50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 57, [50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345, 9007199)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "57"
+        },
+        {
+          "variable": "_5",
+          "value": "57"
+        },
+        {
+          "variable": "_6",
+          "value": "900719"
+        },
+        {
+          "variable": "_7",
+          "value": "57"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345)",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "ge(57, 48)",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "le(57, 57)",
+        "once(or(and(is_number(900719), unify(900719, 900719)), struct('$pl:eval', 900719, 900719)))",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "is(9007199, sub(add(mul(900719, 10), 57), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900719"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 57, [57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345, 900719)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "50"
+        },
+        {
+          "variable": "Rest",
+          "value": "[53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 50, [53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345, 90071992)",
+        "decimal_digits([53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 50, [53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345, 90071992)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "50"
+        },
+        {
+          "variable": "Rest",
+          "value": "[53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "50"
+        },
+        {
+          "variable": "_5",
+          "value": "50"
+        },
+        {
+          "variable": "_6",
+          "value": "9007199"
+        },
+        {
+          "variable": "_7",
+          "value": "50"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345)",
+        "once(or(and(is_number(50), unify(50, 50)), struct('$pl:eval', 50, 50)))",
+        "ge(50, 48)",
+        "once(or(and(is_number(50), unify(50, 50)), struct('$pl:eval', 50, 50)))",
+        "le(50, 57)",
+        "once(or(and(is_number(9007199), unify(9007199, 9007199)), struct('$pl:eval', 9007199, 9007199)))",
+        "once(or(and(is_number(50), unify(50, 50)), struct('$pl:eval', 50, 50)))",
+        "is(90071992, sub(add(mul(9007199, 10), 50), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 57, [50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345, 9007199)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "53"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 53, [52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345, 900719925)",
+        "decimal_digits([52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 53, [52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345, 900719925)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "53"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "53"
+        },
+        {
+          "variable": "_5",
+          "value": "53"
+        },
+        {
+          "variable": "_6",
+          "value": "90071992"
+        },
+        {
+          "variable": "_7",
+          "value": "53"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345)",
+        "once(or(and(is_number(53), unify(53, 53)), struct('$pl:eval', 53, 53)))",
+        "ge(53, 48)",
+        "once(or(and(is_number(53), unify(53, 53)), struct('$pl:eval', 53, 53)))",
+        "le(53, 57)",
+        "once(or(and(is_number(90071992), unify(90071992, 90071992)), struct('$pl:eval', 90071992, 90071992)))",
+        "once(or(and(is_number(53), unify(53, 53)), struct('$pl:eval', 53, 53)))",
+        "is(900719925, sub(add(mul(90071992, 10), 53), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "50"
+        },
+        {
+          "variable": "Rest",
+          "value": "[53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 50, [53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345, 90071992)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719925"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199254"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 52, [55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345, 9007199254)",
+        "decimal_digits([55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 52, [55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345, 9007199254)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719925"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "52"
+        },
+        {
+          "variable": "_5",
+          "value": "52"
+        },
+        {
+          "variable": "_6",
+          "value": "900719925"
+        },
+        {
+          "variable": "_7",
+          "value": "52"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199254"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345)",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "ge(52, 48)",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "le(52, 57)",
+        "once(or(and(is_number(900719925), unify(900719925, 900719925)), struct('$pl:eval', 900719925, 900719925)))",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "is(9007199254, sub(add(mul(900719925, 10), 52), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "53"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 53, [52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345, 900719925)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "55"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199254"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992547"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 55, [52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345, 90071992547)",
+        "decimal_digits([52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 55, [52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345, 90071992547)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "55"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199254"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "55"
+        },
+        {
+          "variable": "_5",
+          "value": "55"
+        },
+        {
+          "variable": "_6",
+          "value": "9007199254"
+        },
+        {
+          "variable": "_7",
+          "value": "55"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992547"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345)",
+        "once(or(and(is_number(55), unify(55, 55)), struct('$pl:eval', 55, 55)))",
+        "ge(55, 48)",
+        "once(or(and(is_number(55), unify(55, 55)), struct('$pl:eval', 55, 55)))",
+        "le(55, 57)",
+        "once(or(and(is_number(9007199254), unify(9007199254, 9007199254)), struct('$pl:eval', 9007199254, 9007199254)))",
+        "once(or(and(is_number(55), unify(55, 55)), struct('$pl:eval', 55, 55)))",
+        "is(90071992547, sub(add(mul(9007199254, 10), 55), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719925"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199254"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 52, [55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345, 9007199254)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992547"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925474"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 52, [48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345, 900719925474)",
+        "decimal_digits([48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 52, [48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345, 900719925474)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992547"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "52"
+        },
+        {
+          "variable": "_5",
+          "value": "52"
+        },
+        {
+          "variable": "_6",
+          "value": "90071992547"
+        },
+        {
+          "variable": "_7",
+          "value": "52"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925474"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345)",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "ge(52, 48)",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "le(52, 57)",
+        "once(or(and(is_number(90071992547), unify(90071992547, 90071992547)), struct('$pl:eval', 90071992547, 90071992547)))",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "is(900719925474, sub(add(mul(90071992547, 10), 52), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "55"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199254"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992547"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 55, [52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345, 90071992547)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719925474"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199254740"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 48, [57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345, 9007199254740)",
+        "decimal_digits([57, 57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 48, [57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345, 9007199254740)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719925474"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "48"
+        },
+        {
+          "variable": "_5",
+          "value": "48"
+        },
+        {
+          "variable": "_6",
+          "value": "900719925474"
+        },
+        {
+          "variable": "_7",
+          "value": "48"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199254740"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345)",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "ge(48, 48)",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "le(48, 57)",
+        "once(or(and(is_number(900719925474), unify(900719925474, 900719925474)), struct('$pl:eval', 900719925474, 900719925474)))",
+        "once(or(and(is_number(48), unify(48, 48)), struct('$pl:eval', 48, 48)))",
+        "is(9007199254740, sub(add(mul(900719925474, 10), 48), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[48, 57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992547"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925474"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 52, [48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345, 900719925474)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([57, 57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199254740"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992547409"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 57, [57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345, 90071992547409)",
+        "decimal_digits([57, 51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 57, [57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345, 90071992547409)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199254740"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "57"
+        },
+        {
+          "variable": "_5",
+          "value": "57"
+        },
+        {
+          "variable": "_6",
+          "value": "9007199254740"
+        },
+        {
+          "variable": "_7",
+          "value": "57"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992547409"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345)",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "ge(57, 48)",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "le(57, 57)",
+        "once(or(and(is_number(9007199254740), unify(9007199254740, 9007199254740)), struct('$pl:eval', 9007199254740, 9007199254740)))",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "is(90071992547409, sub(add(mul(9007199254740, 10), 57), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [57, 57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "48"
+        },
+        {
+          "variable": "Rest",
+          "value": "[57, 57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719925474"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199254740"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 48, [57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345, 9007199254740)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([57, 51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992547409"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925474099"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 57, [51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345, 900719925474099)",
+        "decimal_digits([51, 49, 50, 51, 52, 53], 900719925474099, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 57, [51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345, 900719925474099)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992547409"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "57"
+        },
+        {
+          "variable": "_5",
+          "value": "57"
+        },
+        {
+          "variable": "_6",
+          "value": "90071992547409"
+        },
+        {
+          "variable": "_7",
+          "value": "57"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925474099"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345)",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "ge(57, 48)",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "le(57, 57)",
+        "once(or(and(is_number(90071992547409), unify(90071992547409, 90071992547409)), struct('$pl:eval', 90071992547409, 90071992547409)))",
+        "once(or(and(is_number(57), unify(57, 57)), struct('$pl:eval', 57, 57)))",
+        "is(900719925474099, sub(add(mul(90071992547409, 10), 57), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [57, 51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[57, 51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199254740"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992547409"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 57, [57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345, 90071992547409)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([51, 49, 50, 51, 52, 53], 900719925474099, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "51"
+        },
+        {
+          "variable": "Rest",
+          "value": "[49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719925474099"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199254740993"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 51, [49, 50, 51, 52, 53], 900719925474099, 900719925474099312345, 9007199254740993)",
+        "decimal_digits([49, 50, 51, 52, 53], 9007199254740993, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 51, [49, 50, 51, 52, 53], 900719925474099, 900719925474099312345, 9007199254740993)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "51"
+        },
+        {
+          "variable": "Rest",
+          "value": "[49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719925474099"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "51"
+        },
+        {
+          "variable": "_5",
+          "value": "51"
+        },
+        {
+          "variable": "_6",
+          "value": "900719925474099"
+        },
+        {
+          "variable": "_7",
+          "value": "51"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199254740993"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [51, 49, 50, 51, 52, 53], 900719925474099, 900719925474099312345)",
+        "once(or(and(is_number(51), unify(51, 51)), struct('$pl:eval', 51, 51)))",
+        "ge(51, 48)",
+        "once(or(and(is_number(51), unify(51, 51)), struct('$pl:eval', 51, 51)))",
+        "le(51, 57)",
+        "once(or(and(is_number(900719925474099), unify(900719925474099, 900719925474099)), struct('$pl:eval', 900719925474099, 900719925474099)))",
+        "once(or(and(is_number(51), unify(51, 51)), struct('$pl:eval', 51, 51)))",
+        "is(9007199254740993, sub(add(mul(900719925474099, 10), 51), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [51, 49, 50, 51, 52, 53], 900719925474099, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "57"
+        },
+        {
+          "variable": "Rest",
+          "value": "[51, 49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992547409"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925474099"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 57, [51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345, 900719925474099)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([49, 50, 51, 52, 53], 9007199254740993, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "49"
+        },
+        {
+          "variable": "Rest",
+          "value": "[50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199254740993"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992547409931"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 49, [50, 51, 52, 53], 9007199254740993, 900719925474099312345, 90071992547409931)",
+        "decimal_digits([50, 51, 52, 53], 90071992547409931, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 49, [50, 51, 52, 53], 9007199254740993, 900719925474099312345, 90071992547409931)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "49"
+        },
+        {
+          "variable": "Rest",
+          "value": "[50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199254740993"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "49"
+        },
+        {
+          "variable": "_5",
+          "value": "49"
+        },
+        {
+          "variable": "_6",
+          "value": "9007199254740993"
+        },
+        {
+          "variable": "_7",
+          "value": "49"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992547409931"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [49, 50, 51, 52, 53], 9007199254740993, 900719925474099312345)",
+        "once(or(and(is_number(49), unify(49, 49)), struct('$pl:eval', 49, 49)))",
+        "ge(49, 48)",
+        "once(or(and(is_number(49), unify(49, 49)), struct('$pl:eval', 49, 49)))",
+        "le(49, 57)",
+        "once(or(and(is_number(9007199254740993), unify(9007199254740993, 9007199254740993)), struct('$pl:eval', 9007199254740993, 9007199254740993)))",
+        "once(or(and(is_number(49), unify(49, 49)), struct('$pl:eval', 49, 49)))",
+        "is(90071992547409931, sub(add(mul(9007199254740993, 10), 49), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [49, 50, 51, 52, 53], 9007199254740993, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "51"
+        },
+        {
+          "variable": "Rest",
+          "value": "[49, 50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719925474099"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199254740993"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 51, [49, 50, 51, 52, 53], 900719925474099, 900719925474099312345, 9007199254740993)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([50, 51, 52, 53], 90071992547409931, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "50"
+        },
+        {
+          "variable": "Rest",
+          "value": "[51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992547409931"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925474099312"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 50, [51, 52, 53], 90071992547409931, 900719925474099312345, 900719925474099312)",
+        "decimal_digits([51, 52, 53], 900719925474099312, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 50, [51, 52, 53], 90071992547409931, 900719925474099312345, 900719925474099312)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "50"
+        },
+        {
+          "variable": "Rest",
+          "value": "[51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992547409931"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "50"
+        },
+        {
+          "variable": "_5",
+          "value": "50"
+        },
+        {
+          "variable": "_6",
+          "value": "90071992547409931"
+        },
+        {
+          "variable": "_7",
+          "value": "50"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925474099312"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [50, 51, 52, 53], 90071992547409931, 900719925474099312345)",
+        "once(or(and(is_number(50), unify(50, 50)), struct('$pl:eval', 50, 50)))",
+        "ge(50, 48)",
+        "once(or(and(is_number(50), unify(50, 50)), struct('$pl:eval', 50, 50)))",
+        "le(50, 57)",
+        "once(or(and(is_number(90071992547409931), unify(90071992547409931, 90071992547409931)), struct('$pl:eval', 90071992547409931, 90071992547409931)))",
+        "once(or(and(is_number(50), unify(50, 50)), struct('$pl:eval', 50, 50)))",
+        "is(900719925474099312, sub(add(mul(90071992547409931, 10), 50), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [50, 51, 52, 53], 90071992547409931, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "49"
+        },
+        {
+          "variable": "Rest",
+          "value": "[50, 51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199254740993"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992547409931"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 49, [50, 51, 52, 53], 9007199254740993, 900719925474099312345, 90071992547409931)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([51, 52, 53], 900719925474099312, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "51"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719925474099312"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199254740993123"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 51, [52, 53], 900719925474099312, 900719925474099312345, 9007199254740993123)",
+        "decimal_digits([52, 53], 9007199254740993123, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 51, [52, 53], 900719925474099312, 900719925474099312345, 9007199254740993123)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "51"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719925474099312"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "51"
+        },
+        {
+          "variable": "_5",
+          "value": "51"
+        },
+        {
+          "variable": "_6",
+          "value": "900719925474099312"
+        },
+        {
+          "variable": "_7",
+          "value": "51"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199254740993123"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [51, 52, 53], 900719925474099312, 900719925474099312345)",
+        "once(or(and(is_number(51), unify(51, 51)), struct('$pl:eval', 51, 51)))",
+        "ge(51, 48)",
+        "once(or(and(is_number(51), unify(51, 51)), struct('$pl:eval', 51, 51)))",
+        "le(51, 57)",
+        "once(or(and(is_number(900719925474099312), unify(900719925474099312, 900719925474099312)), struct('$pl:eval', 900719925474099312, 900719925474099312)))",
+        "once(or(and(is_number(51), unify(51, 51)), struct('$pl:eval', 51, 51)))",
+        "is(9007199254740993123, sub(add(mul(900719925474099312, 10), 51), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [51, 52, 53], 900719925474099312, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "50"
+        },
+        {
+          "variable": "Rest",
+          "value": "[51, 52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992547409931"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925474099312"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 50, [51, 52, 53], 90071992547409931, 900719925474099312345, 900719925474099312)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([52, 53], 9007199254740993123, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199254740993123"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992547409931234"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 52, [53], 9007199254740993123, 900719925474099312345, 90071992547409931234)",
+        "decimal_digits([53], 90071992547409931234, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 52, [53], 9007199254740993123, 900719925474099312345, 90071992547409931234)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199254740993123"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "52"
+        },
+        {
+          "variable": "_5",
+          "value": "52"
+        },
+        {
+          "variable": "_6",
+          "value": "9007199254740993123"
+        },
+        {
+          "variable": "_7",
+          "value": "52"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992547409931234"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [52, 53], 9007199254740993123, 900719925474099312345)",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "ge(52, 48)",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "le(52, 57)",
+        "once(or(and(is_number(9007199254740993123), unify(9007199254740993123, 9007199254740993123)), struct('$pl:eval', 9007199254740993123, 9007199254740993123)))",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "is(90071992547409931234, sub(add(mul(9007199254740993123, 10), 52), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [52, 53], 9007199254740993123, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "51"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "900719925474099312"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "9007199254740993123"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 51, [52, 53], 900719925474099312, 900719925474099312345, 9007199254740993123)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([53], 90071992547409931234, 900719925474099312345)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "53"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992547409931234"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925474099312345"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 53, [], 90071992547409931234, 900719925474099312345, 900719925474099312345)",
+        "decimal_digits([], 900719925474099312345, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 53, [], 90071992547409931234, 900719925474099312345, 900719925474099312345)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "53"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992547409931234"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "_4",
+          "value": "53"
+        },
+        {
+          "variable": "_5",
+          "value": "53"
+        },
+        {
+          "variable": "_6",
+          "value": "90071992547409931234"
+        },
+        {
+          "variable": "_7",
+          "value": "53"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925474099312345"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [53], 90071992547409931234, 900719925474099312345)",
+        "once(or(and(is_number(53), unify(53, 53)), struct('$pl:eval', 53, 53)))",
+        "ge(53, 48)",
+        "once(or(and(is_number(53), unify(53, 53)), struct('$pl:eval', 53, 53)))",
+        "le(53, 57)",
+        "once(or(and(is_number(90071992547409931234), unify(90071992547409931234, 90071992547409931234)), struct('$pl:eval', 90071992547409931234, 90071992547409931234)))",
+        "once(or(and(is_number(53), unify(53, 53)), struct('$pl:eval', 53, 53)))",
+        "is(900719925474099312345, sub(add(mul(90071992547409931234, 10), 53), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [53], 90071992547409931234, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[53]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "9007199254740993123"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "90071992547409931234"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 52, [53], 9007199254740993123, 900719925474099312345, 90071992547409931234)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decimal_digits([], 900719925474099312345, 900719925474099312345)",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [], 900719925474099312345, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [], 900719925474099312345, 900719925474099312345)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "53"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "90071992547409931234"
+        },
+        {
+          "variable": "Value",
+          "value": "900719925474099312345"
+        },
+        {
+          "variable": "Next",
+          "value": "900719925474099312345"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 53, [], 90071992547409931234, 900719925474099312345, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', struct('$string', '4x'), 4, 52, [120])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '4x')"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "First",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[120]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:unsigned_decimal/2:bb', struct('$string', '4x'), 4)",
+        "struct('$pl:string_codes', struct('$string', '4x'), [52, 120])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', struct('$string', '-42'), -42, 45, [52, 50])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '-42')"
+        },
+        {
+          "variable": "Value",
+          "value": "-42"
+        },
+        {
+          "variable": "First",
+          "value": "45"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:unsigned_decimal/2:bb', struct('$string', '-42'), -42)",
+        "struct('$pl:string_codes', struct('$string', '-42'), [45, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [52, 120], 0, 4)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '4x')"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "First",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[120]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', struct('$string', '4x'), 4, 52, [120])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [45, 52, 50], 0, -42)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Text",
+          "value": "struct('$string', '-42')"
+        },
+        {
+          "variable": "Value",
+          "value": "-42"
+        },
+        {
+          "variable": "First",
+          "value": "45"
+        },
+        {
+          "variable": "Rest",
+          "value": "[52, 50]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', struct('$string', '-42'), -42, 45, [52, 50])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:decimal_digits/3:bbb', [120], 4, 4)",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[120]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 52, [120], 0, 4, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 52, [120], 0, 4, 4)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "Code",
+          "value": "52"
+        },
+        {
+          "variable": "Rest",
+          "value": "[120]"
+        },
+        {
+          "variable": "Accumulator",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "4"
+        },
+        {
+          "variable": "_4",
+          "value": "52"
+        },
+        {
+          "variable": "_5",
+          "value": "52"
+        },
+        {
+          "variable": "_6",
+          "value": "0"
+        },
+        {
+          "variable": "_7",
+          "value": "52"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:decimal_digits/3:bbb', [52, 120], 0, 4)",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "ge(52, 48)",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "le(52, 57)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "once(or(and(is_number(52), unify(52, 52)), struct('$pl:eval', 52, 52)))",
+        "is(4, sub(add(mul(0, 10), 52), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "label_text('sensor', struct('$string', 'café 😀'))",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'sensor'"
+        },
+        {
+          "variable": "Atom",
+          "value": "'café 😀'"
+        },
+        {
+          "variable": "Codes",
+          "value": "[99, 97, 102, 233, 32, 128512]"
+        },
+        {
+          "variable": "Text",
+          "value": "struct('$string', 'café 😀')"
+        }
+      ],
+      "uses": [
+        "label('sensor', 'café 😀')",
+        "atom_codes('café 😀', [99, 97, 102, 233, 32, 128512])",
+        "struct('$pl:string_codes', struct('$string', 'café 😀'), [99, 97, 102, 233, 32, 128512])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sensor_record(A, B)",
+      "facts": [
+        "sensor_record('sensor_0042', 42)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "unsigned_decimal(A, B)",
+      "facts": [
+        "unsigned_decimal(struct('$string', '0'), 0)",
+        "unsigned_decimal(struct('$string', '0042'), 42)",
+        "unsigned_decimal(struct('$string', '900719925474099312345'), 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "append(A, B, C)",
+      "facts": [
+        "append([], [48, 48, 52, 50], [48, 48, 52, 50])",
+        "append([95], [48, 48, 52, 50], [95, 48, 48, 52, 50])",
+        "append([114, 95], [48, 48, 52, 50], [114, 95, 48, 48, 52, 50])",
+        "append([111, 114, 95], [48, 48, 52, 50], [111, 114, 95, 48, 48, 52, 50])",
+        "append([115, 111, 114, 95], [48, 48, 52, 50], [115, 111, 114, 95, 48, 48, 52, 50])",
+        "append([110, 115, 111, 114, 95], [48, 48, 52, 50], [110, 115, 111, 114, 95, 48, 48, 52, 50])",
+        "append([101, 110, 115, 111, 114, 95], [48, 48, 52, 50], [101, 110, 115, 111, 114, 95, 48, 48, 52, 50])",
+        "append([115, 101, 110, 115, 111, 114, 95], [48, 48, 52, 50], [115, 101, 110, 115, 111, 114, 95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:1', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:1:1', struct('$string', '0042'), 48, [48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "decimal_digits(A, B, C)",
+      "facts": [
+        "decimal_digits([], 0, 0)",
+        "decimal_digits([48], 0, 0)",
+        "decimal_digits([], 42, 42)",
+        "decimal_digits([50], 4, 42)",
+        "decimal_digits([52, 50], 0, 42)",
+        "decimal_digits([48, 52, 50], 0, 42)",
+        "decimal_digits([48, 48, 52, 50], 0, 42)",
+        "decimal_digits([], 900719925474099312345, 900719925474099312345)",
+        "decimal_digits([53], 90071992547409931234, 900719925474099312345)",
+        "decimal_digits([52, 53], 9007199254740993123, 900719925474099312345)",
+        "decimal_digits([51, 52, 53], 900719925474099312, 900719925474099312345)",
+        "decimal_digits([50, 51, 52, 53], 90071992547409931, 900719925474099312345)",
+        "decimal_digits([49, 50, 51, 52, 53], 9007199254740993, 900719925474099312345)",
+        "decimal_digits([51, 49, 50, 51, 52, 53], 900719925474099, 900719925474099312345)",
+        "decimal_digits([57, 51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345)",
+        "decimal_digits([57, 57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345)",
+        "decimal_digits([48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345)",
+        "decimal_digits([52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345)",
+        "decimal_digits([55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345)",
+        "decimal_digits([52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345)",
+        "decimal_digits([53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345)",
+        "decimal_digits([50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345)",
+        "decimal_digits([57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345)",
+        "decimal_digits([57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345)",
+        "decimal_digits([49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345)",
+        "decimal_digits([55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345)",
+        "decimal_digits([48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345)",
+        "decimal_digits([48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345)",
+        "decimal_digits([57, 48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:4:1', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:4:1', struct('$string', '900719925474099312345'), 900719925474099312345, 57, [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53])",
+        "struct('$pl:sup:4:1', struct('$string', '0'), 0, 48, [])",
+        "struct('$pl:sup:4:1', struct('$string', '4x'), 4, 52, [120])",
+        "struct('$pl:sup:4:1', struct('$string', '-42'), -42, 45, [52, 50])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:unsigned_decimal/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:unsigned_decimal/2:bf', struct('$string', '0042'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:decimal_digits/3:bbf', A, B)",
+      "facts": [
+        "struct('$pl:call:decimal_digits/3:bbf', [48, 48, 52, 50], 0)",
+        "struct('$pl:call:decimal_digits/3:bbf', [48, 52, 50], 0)",
+        "struct('$pl:call:decimal_digits/3:bbf', [52, 50], 0)",
+        "struct('$pl:call:decimal_digits/3:bbf', [50], 4)",
+        "struct('$pl:call:decimal_digits/3:bbf', [], 42)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:6:1', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:6:1', 48, [48, 52, 50], 0, 0)",
+        "struct('$pl:sup:6:1', 48, [52, 50], 0, 0)",
+        "struct('$pl:sup:6:1', 52, [50], 0, 4)",
+        "struct('$pl:sup:6:1', 50, [], 4, 42)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:decimal_digits/3:bbb', A, B, C)",
+      "facts": [
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [48], 0, 0)",
+        "struct('$pl:call:decimal_digits/3:bbb', [52, 120], 0, 4)",
+        "struct('$pl:call:decimal_digits/3:bbb', [45, 52, 50], 0, -42)",
+        "struct('$pl:call:decimal_digits/3:bbb', [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [], 0, 0)",
+        "struct('$pl:call:decimal_digits/3:bbb', [120], 4, 4)",
+        "struct('$pl:call:decimal_digits/3:bbb', [48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [51, 49, 50, 51, 52, 53], 900719925474099, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [49, 50, 51, 52, 53], 9007199254740993, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [50, 51, 52, 53], 90071992547409931, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [51, 52, 53], 900719925474099312, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [52, 53], 9007199254740993123, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [53], 90071992547409931234, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [], 900719925474099312345, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:8:1', A, B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:8:1', 57, [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345, 9)",
+        "struct('$pl:sup:8:1', 48, [], 0, 0, 0)",
+        "struct('$pl:sup:8:1', 52, [120], 0, 4, 4)",
+        "struct('$pl:sup:8:1', 48, [48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345, 90)",
+        "struct('$pl:sup:8:1', 48, [55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345, 900)",
+        "struct('$pl:sup:8:1', 55, [49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345, 9007)",
+        "struct('$pl:sup:8:1', 49, [57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345, 90071)",
+        "struct('$pl:sup:8:1', 57, [57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345, 900719)",
+        "struct('$pl:sup:8:1', 57, [50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345, 9007199)",
+        "struct('$pl:sup:8:1', 50, [53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345, 90071992)",
+        "struct('$pl:sup:8:1', 53, [52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345, 900719925)",
+        "struct('$pl:sup:8:1', 52, [55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345, 9007199254)",
+        "struct('$pl:sup:8:1', 55, [52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345, 90071992547)",
+        "struct('$pl:sup:8:1', 52, [48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345, 900719925474)",
+        "struct('$pl:sup:8:1', 48, [57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345, 9007199254740)",
+        "struct('$pl:sup:8:1', 57, [57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345, 90071992547409)",
+        "struct('$pl:sup:8:1', 57, [51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345, 900719925474099)",
+        "struct('$pl:sup:8:1', 51, [49, 50, 51, 52, 53], 900719925474099, 900719925474099312345, 9007199254740993)",
+        "struct('$pl:sup:8:1', 49, [50, 51, 52, 53], 9007199254740993, 900719925474099312345, 90071992547409931)",
+        "struct('$pl:sup:8:1', 50, [51, 52, 53], 90071992547409931, 900719925474099312345, 900719925474099312)",
+        "struct('$pl:sup:8:1', 51, [52, 53], 900719925474099312, 900719925474099312345, 9007199254740993123)",
+        "struct('$pl:sup:8:1', 52, [53], 9007199254740993123, 900719925474099312345, 90071992547409931234)",
+        "struct('$pl:sup:8:1', 53, [], 90071992547409931234, 900719925474099312345, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:append/3:bbf', A, B)",
+      "facts": [
+        "struct('$pl:call:append/3:bbf', [115, 101, 110, 115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:call:append/3:bbf', [101, 110, 115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:call:append/3:bbf', [110, 115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:call:append/3:bbf', [115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:call:append/3:bbf', [111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:call:append/3:bbf', [114, 95], [48, 48, 52, 50])",
+        "struct('$pl:call:append/3:bbf', [95], [48, 48, 52, 50])",
+        "struct('$pl:call:append/3:bbf', [], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:3:1', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:3:1', 115, [101, 110, 115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:sup:3:1', 101, [110, 115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:sup:3:1', 110, [115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:sup:3:1', 115, [111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:sup:3:1', 111, [114, 95], [48, 48, 52, 50])",
+        "struct('$pl:sup:3:1', 114, [95], [48, 48, 52, 50])",
+        "struct('$pl:sup:3:1', 95, [], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "label_text(A, B)",
+      "facts": [
+        "label_text('sensor', struct('$string', 'café 😀'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['sensor_0042', 42])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sensor_record(C, D)",
+      "answers": [
+        "sensor_record('sensor_0042', 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unsigned_decimal(struct('$string', '0042'), E)",
+      "answers": [
+        "unsigned_decimal(struct('$string', '0042'), 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:string_codes', struct('$string', '0042'), F)",
+      "answers": [
+        "struct('$pl:string_codes', struct('$string', '0042'), [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:text', struct('$string', '0042'), G)",
+      "answers": [
+        "struct('$pl:text', struct('$string', '0042'), '0042')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([115, 101, 110, 115, 111, 114, 95], [48, 48, 52, 50], H)",
+      "answers": [
+        "append([115, 101, 110, 115, 111, 114, 95], [48, 48, 52, 50], [115, 101, 110, 115, 111, 114, 95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:1', I, J, K)",
+      "answers": [
+        "struct('$pl:sup:1:1', struct('$string', '0042'), 48, [48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([48, 48, 52, 50], 0, L)",
+      "answers": [
+        "decimal_digits([48, 48, 52, 50], 0, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:4:1', M, N, O, P)",
+      "answers": [
+        "struct('$pl:sup:4:1', struct('$string', '900719925474099312345'), 900719925474099312345, 57, [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53])",
+        "struct('$pl:sup:4:1', struct('$string', '0'), 0, 48, [])",
+        "struct('$pl:sup:4:1', struct('$string', '4x'), 4, 52, [120])",
+        "struct('$pl:sup:4:1', struct('$string', '-42'), -42, 45, [52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([57, 48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([57, 48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([48], 0, 0)",
+      "answers": [
+        "decimal_digits([48], 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([52, 120], 0, 4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([45, 52, 50], 0, -42)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:unsigned_decimal/2:bf', Q)",
+      "answers": [
+        "struct('$pl:call:unsigned_decimal/2:bf', struct('$string', '0042'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:string_codes', struct('$string', '0042'), [R, ...S])",
+      "answers": [
+        "struct('$pl:string_codes', struct('$string', '0042'), [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:decimal_digits/3:bbf', [], T)",
+      "answers": [
+        "struct('$pl:call:decimal_digits/3:bbf', [], 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:6:1', U, V, W, X)",
+      "answers": [
+        "struct('$pl:sup:6:1', 48, [48, 52, 50], 0, 0)",
+        "struct('$pl:sup:6:1', 48, [52, 50], 0, 0)",
+        "struct('$pl:sup:6:1', 52, [50], 0, 4)",
+        "struct('$pl:sup:6:1', 50, [], 4, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([48, 52, 50], 0, Y)",
+      "answers": [
+        "decimal_digits([48, 52, 50], 0, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([52, 50], 0, Y)",
+      "answers": [
+        "decimal_digits([52, 50], 0, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([50], 4, Y)",
+      "answers": [
+        "decimal_digits([50], 4, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([], 42, Y)",
+      "answers": [
+        "decimal_digits([], 42, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:decimal_digits/3:bbb', [], Z, Z)",
+      "answers": [
+        "struct('$pl:call:decimal_digits/3:bbb', [], 0, 0)",
+        "struct('$pl:call:decimal_digits/3:bbb', [], 900719925474099312345, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:8:1', A1, B1, C1, D1, E1)",
+      "answers": [
+        "struct('$pl:sup:8:1', 57, [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345, 9)",
+        "struct('$pl:sup:8:1', 48, [], 0, 0, 0)",
+        "struct('$pl:sup:8:1', 52, [120], 0, 4, 4)",
+        "struct('$pl:sup:8:1', 48, [48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345, 90)",
+        "struct('$pl:sup:8:1', 48, [55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345, 900)",
+        "struct('$pl:sup:8:1', 55, [49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345, 9007)",
+        "struct('$pl:sup:8:1', 49, [57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345, 90071)",
+        "struct('$pl:sup:8:1', 57, [57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345, 900719)",
+        "struct('$pl:sup:8:1', 57, [50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345, 9007199)",
+        "struct('$pl:sup:8:1', 50, [53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345, 90071992)",
+        "struct('$pl:sup:8:1', 53, [52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345, 900719925)",
+        "struct('$pl:sup:8:1', 52, [55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345, 9007199254)",
+        "struct('$pl:sup:8:1', 55, [52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345, 90071992547)",
+        "struct('$pl:sup:8:1', 52, [48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345, 900719925474)",
+        "struct('$pl:sup:8:1', 48, [57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345, 9007199254740)",
+        "struct('$pl:sup:8:1', 57, [57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345, 90071992547409)",
+        "struct('$pl:sup:8:1', 57, [51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345, 900719925474099)",
+        "struct('$pl:sup:8:1', 51, [49, 50, 51, 52, 53], 900719925474099, 900719925474099312345, 9007199254740993)",
+        "struct('$pl:sup:8:1', 49, [50, 51, 52, 53], 9007199254740993, 900719925474099312345, 90071992547409931)",
+        "struct('$pl:sup:8:1', 50, [51, 52, 53], 90071992547409931, 900719925474099312345, 900719925474099312)",
+        "struct('$pl:sup:8:1', 51, [52, 53], 900719925474099312, 900719925474099312345, 9007199254740993123)",
+        "struct('$pl:sup:8:1', 52, [53], 9007199254740993123, 900719925474099312345, 90071992547409931234)",
+        "struct('$pl:sup:8:1', 53, [], 90071992547409931234, 900719925474099312345, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([], 0, 0)",
+      "answers": [
+        "decimal_digits([], 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([120], 4, 4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([57, 57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([57, 57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([57, 51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([57, 51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([51, 49, 50, 51, 52, 53], 900719925474099, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([51, 49, 50, 51, 52, 53], 900719925474099, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([49, 50, 51, 52, 53], 9007199254740993, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([49, 50, 51, 52, 53], 9007199254740993, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([50, 51, 52, 53], 90071992547409931, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([50, 51, 52, 53], 90071992547409931, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([51, 52, 53], 900719925474099312, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([51, 52, 53], 900719925474099312, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([52, 53], 9007199254740993123, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([52, 53], 9007199254740993123, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([53], 90071992547409931234, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([53], 90071992547409931234, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decimal_digits([], 900719925474099312345, 900719925474099312345)",
+      "answers": [
+        "decimal_digits([], 900719925474099312345, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:decimal_digits/3:bbf', [F1, ...G1], H1)",
+      "answers": [
+        "struct('$pl:call:decimal_digits/3:bbf', [48, 48, 52, 50], 0)",
+        "struct('$pl:call:decimal_digits/3:bbf', [48, 52, 50], 0)",
+        "struct('$pl:call:decimal_digits/3:bbf', [52, 50], 0)",
+        "struct('$pl:call:decimal_digits/3:bbf', [50], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:decimal_digits/3:bbb', [I1, ...J1], K1, L1)",
+      "answers": [
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 0, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [48], 0, 0)",
+        "struct('$pl:call:decimal_digits/3:bbb', [52, 120], 0, 4)",
+        "struct('$pl:call:decimal_digits/3:bbb', [45, 52, 50], 0, -42)",
+        "struct('$pl:call:decimal_digits/3:bbb', [48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [120], 4, 4)",
+        "struct('$pl:call:decimal_digits/3:bbb', [48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 9007199254, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [52, 48, 57, 57, 51, 49, 50, 51, 52, 53], 90071992547, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [48, 57, 57, 51, 49, 50, 51, 52, 53], 900719925474, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 57, 51, 49, 50, 51, 52, 53], 9007199254740, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [57, 51, 49, 50, 51, 52, 53], 90071992547409, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [51, 49, 50, 51, 52, 53], 900719925474099, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [49, 50, 51, 52, 53], 9007199254740993, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [50, 51, 52, 53], 90071992547409931, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [51, 52, 53], 900719925474099312, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [52, 53], 9007199254740993123, 900719925474099312345)",
+        "struct('$pl:call:decimal_digits/3:bbb', [53], 90071992547409931234, 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:string_codes', struct('$string', '900719925474099312345'), [M1, ...N1])",
+      "answers": [
+        "struct('$pl:string_codes', struct('$string', '900719925474099312345'), [57, 48, 48, 55, 49, 57, 57, 50, 53, 52, 55, 52, 48, 57, 57, 51, 49, 50, 51, 52, 53])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:text', struct('$string', '900719925474099312345'), O1)",
+      "answers": [
+        "struct('$pl:text', struct('$string', '900719925474099312345'), '900719925474099312345')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:string_codes', struct('$string', '0'), [M1, ...N1])",
+      "answers": [
+        "struct('$pl:string_codes', struct('$string', '0'), [48])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:text', struct('$string', '0'), P1)",
+      "answers": [
+        "struct('$pl:text', struct('$string', '0'), '0')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:string_codes', struct('$string', ''), [M1, ...N1])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:text', struct('$string', ''), Q1)",
+      "answers": [
+        "struct('$pl:text', struct('$string', ''), '')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:string_codes', struct('$string', '4x'), [M1, ...N1])",
+      "answers": [
+        "struct('$pl:string_codes', struct('$string', '4x'), [52, 120])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:text', struct('$string', '4x'), R1)",
+      "answers": [
+        "struct('$pl:text', struct('$string', '4x'), '4x')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:string_codes', struct('$string', '-42'), [M1, ...N1])",
+      "answers": [
+        "struct('$pl:string_codes', struct('$string', '-42'), [45, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:text', struct('$string', '-42'), S1)",
+      "answers": [
+        "struct('$pl:text', struct('$string', '-42'), '-42')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:append/3:bbf', [], T1)",
+      "answers": [
+        "struct('$pl:call:append/3:bbf', [], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:3:1', U1, V1, W1)",
+      "answers": [
+        "struct('$pl:sup:3:1', 115, [101, 110, 115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:sup:3:1', 101, [110, 115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:sup:3:1', 110, [115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:sup:3:1', 115, [111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:sup:3:1', 111, [114, 95], [48, 48, 52, 50])",
+        "struct('$pl:sup:3:1', 114, [95], [48, 48, 52, 50])",
+        "struct('$pl:sup:3:1', 95, [], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([101, 110, 115, 111, 114, 95], [48, 48, 52, 50], X1)",
+      "answers": [
+        "append([101, 110, 115, 111, 114, 95], [48, 48, 52, 50], [101, 110, 115, 111, 114, 95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([110, 115, 111, 114, 95], [48, 48, 52, 50], X1)",
+      "answers": [
+        "append([110, 115, 111, 114, 95], [48, 48, 52, 50], [110, 115, 111, 114, 95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([115, 111, 114, 95], [48, 48, 52, 50], X1)",
+      "answers": [
+        "append([115, 111, 114, 95], [48, 48, 52, 50], [115, 111, 114, 95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([111, 114, 95], [48, 48, 52, 50], X1)",
+      "answers": [
+        "append([111, 114, 95], [48, 48, 52, 50], [111, 114, 95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([114, 95], [48, 48, 52, 50], X1)",
+      "answers": [
+        "append([114, 95], [48, 48, 52, 50], [114, 95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([95], [48, 48, 52, 50], X1)",
+      "answers": [
+        "append([95], [48, 48, 52, 50], [95, 48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], [48, 48, 52, 50], X1)",
+      "answers": [
+        "append([], [48, 48, 52, 50], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:append/3:bbf', [Y1, ...Z1], A2)",
+      "answers": [
+        "struct('$pl:call:append/3:bbf', [115, 101, 110, 115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:call:append/3:bbf', [101, 110, 115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:call:append/3:bbf', [110, 115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:call:append/3:bbf', [115, 111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:call:append/3:bbf', [111, 114, 95], [48, 48, 52, 50])",
+        "struct('$pl:call:append/3:bbf', [114, 95], [48, 48, 52, 50])",
+        "struct('$pl:call:append/3:bbf', [95], [48, 48, 52, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [B2, C2])",
+      "answers": [
+        "struct('$pl:answer', 2, ['sensor', struct('$string', 'café 😀')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label_text(D2, E2)",
+      "answers": [
+        "label_text('sensor', struct('$string', 'café 😀'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:string_codes', F2, [99, 97, 102, 233, 32, 128512])",
+      "answers": [
+        "struct('$pl:string_codes', struct('$string', 'café 😀'), [99, 97, 102, 233, 32, 128512])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [G2])",
+      "answers": [
+        "struct('$pl:answer', 3, [[99, 97, 102, 233, 32, 128512]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:string_codes', struct('$string', 'café 😀'), H2)",
+      "answers": [
+        "struct('$pl:string_codes', struct('$string', 'café 😀'), [99, 97, 102, 233, 32, 128512])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:text', struct('$string', 'café 😀'), I2)",
+      "answers": [
+        "struct('$pl:text', struct('$string', 'café 😀'), 'café 😀')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sensor_record('sensor_0042', 42)",
+      "answers": [
+        "sensor_record('sensor_0042', 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label_text('sensor', struct('$string', 'café 😀'))",
+      "answers": [
+        "label_text('sensor', struct('$string', 'café 😀'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:string_codes', struct('$string', 'café 😀'), [99, 97, 102, 233, 32, 128512])",
+      "answers": [
+        "struct('$pl:string_codes', struct('$string', 'café 😀'), [99, 97, 102, 233, 32, 128512])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unsigned_decimal(struct('$string', '900719925474099312345'), 900719925474099312345)",
+      "answers": [
+        "unsigned_decimal(struct('$string', '900719925474099312345'), 900719925474099312345)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unsigned_decimal(struct('$string', '0'), 0)",
+      "answers": [
+        "unsigned_decimal(struct('$string', '0'), 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unsigned_decimal(struct('$string', ''), 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 10)",
+      "answers": [
+        "struct('$pl:check', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unsigned_decimal(struct('$string', '4x'), 4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 11)",
+      "answers": [
+        "struct('$pl:check', 11)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unsigned_decimal(struct('$string', '-42'), -42)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 12)",
+      "answers": [
+        "struct('$pl:check', 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 13)",
+      "answers": [
+        "struct('$pl:check', 13)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:string_codes', struct('$string', ''), [])",
+      "answers": [
+        "struct('$pl:string_codes', struct('$string', ''), [])"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Drie van de vijf
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/three-out-of-five-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/three-out-of-five-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/three-out-of-five-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/three-out-of-five-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=three-out-of-five-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/three-out-of-five-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/three-out-of-five-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/three-out-of-five-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/three-out-of-five-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=three-out-of-five-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-en-le)
 
@@ -35,5 +35,5 @@ Het oordeel **checked** bevestigt de vier scores en de twee inzendingen die de d
 
 ```sh
 node bin/eyemind.js examples/three-out-of-five-nl.le
-node bin/eyemind.js --check-proof examples/proof/three-out-of-five-nl-le.js examples/three-out-of-five-nl.le
+node bin/eyemind.js --check-proof examples/proof/three-out-of-five-nl-le.jsonld examples/three-out-of-five-nl.le
 ```

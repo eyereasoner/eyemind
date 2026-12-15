@@ -1,6 +1,6 @@
 # De Kever
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=beetle-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=beetle-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
 
@@ -30,5 +30,5 @@ Het oordeel **checked** bevestigt dezelfde conclusie voor beide kleuren.
 
 ```sh
 node bin/eyemind.js examples/beetle-nl.le
-node bin/eyemind.js --check-proof examples/proof/beetle-nl-le.js examples/beetle-nl.le
+node bin/eyemind.js --check-proof examples/proof/beetle-nl-le.jsonld examples/beetle-nl.le
 ```

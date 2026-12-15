@@ -2,7 +2,7 @@
 
 *An open box and a confirmed absence each have their own meaning.*
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-en-le.js) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-en-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-en-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-en-le.jsonld) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-en-le.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-en-le)
 
 [All language versions](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-nl-le)
 
@@ -66,7 +66,7 @@ still open.
 
 ```sh
 node bin/eyemind.js examples/unknown-facts-en.le
-node bin/eyemind.js --check-proof examples/proof/unknown-facts-en-le.js examples/unknown-facts-en.le
+node bin/eyemind.js --check-proof examples/proof/unknown-facts-en-le.jsonld examples/unknown-facts-en.le
 ```
 
 Give the open file a rent amount. Then the rent class and the increase,

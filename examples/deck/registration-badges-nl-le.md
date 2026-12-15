@@ -1,6 +1,6 @@
 # Bezoekersbadges
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-en-le)
 
@@ -32,5 +32,5 @@ Het oordeel **checked** bevestigt beide badges en vindt Bob bij zijn badge. Alic
 
 ```sh
 node bin/eyemind.js examples/registration-badges-nl.le
-node bin/eyemind.js --check-proof examples/proof/registration-badges-nl-le.js examples/registration-badges-nl.le
+node bin/eyemind.js --check-proof examples/proof/registration-badges-nl-le.jsonld examples/registration-badges-nl.le
 ```

@@ -2,7 +2,7 @@
 
 *RDF list patterns extract a trade from a structured description.*
 
-[good-cobbler-srl.srl](https://github.com/eyereasoner/eyemind/blob/main/examples/good-cobbler-srl.srl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/good-cobbler-srl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/good-cobbler-srl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/good-cobbler-srl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=good-cobbler-srl)
+[good-cobbler-srl.srl](https://github.com/eyereasoner/eyemind/blob/main/examples/good-cobbler-srl.srl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/good-cobbler-srl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/good-cobbler-srl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/good-cobbler-srl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=good-cobbler-srl)
 
 ---
 
@@ -98,5 +98,5 @@ From the repository root:
 ```sh
 node bin/eyemind.js examples/good-cobbler-srl.srl
 node bin/eyemind.js --proof examples/good-cobbler-srl.srl
-node bin/eyemind.js --check-proof examples/proof/good-cobbler-srl.js examples/good-cobbler-srl.srl
+node bin/eyemind.js --check-proof examples/proof/good-cobbler-srl.jsonld examples/good-cobbler-srl.srl
 ```

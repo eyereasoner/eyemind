@@ -2,7 +2,7 @@
 
 *Disjunction, a negated conjunction, forall, findall, bagof and setof, lowered to the pure subset.*
 
-[family-tree-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/family-tree-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-tree-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-tree-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-tree-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=family-tree-pl)
+[family-tree-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/family-tree-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-tree-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-tree-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-tree-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=family-tree-pl)
 
 ## The question
 

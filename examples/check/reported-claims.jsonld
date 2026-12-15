@@ -1,0 +1,16 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 4,
+  "steps": 8,
+  "answers": [
+    "rdf(iri('http://example.org/news#wire'), iri('http://example.org/news#corroboratedBy'), iri('http://example.org/news#blog'), 'default_graph')",
+    "rdf(iri('http://example.org/news#blog'), iri('http://example.org/news#corroboratedBy'), iri('http://example.org/news#wire'), 'default_graph')",
+    "rdf(iri('http://example.org/news#acme'), iri('http://example.org/news#acquired'), iri('http://example.org/news#widgetCo'), 'default_graph')",
+    "rdf(iri('http://example.org/news#tabloid'), iri('http://example.org/news#reportsLeakOf'), iri('http://example.org/news#memo'), 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

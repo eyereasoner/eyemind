@@ -1,6 +1,6 @@
 # Snabbaste vägarna
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/shortest-path-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shortest-path-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shortest-path-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shortest-path-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=shortest-path-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/shortest-path-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shortest-path-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shortest-path-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shortest-path-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=shortest-path-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-en-le)
 
@@ -31,5 +31,5 @@ Utlåtandet **checked** bekräftar två vägar på tio minuter, via biblioteket 
 
 ```sh
 node bin/eyemind.js examples/shortest-path-sv.le
-node bin/eyemind.js --check-proof examples/proof/shortest-path-sv-le.js examples/shortest-path-sv.le
+node bin/eyemind.js --check-proof examples/proof/shortest-path-sv-le.jsonld examples/shortest-path-sv.le
 ```

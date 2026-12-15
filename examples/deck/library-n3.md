@@ -2,7 +2,7 @@
 
 *A catalog in RDF/XML and loans in JSON-LD joined by N3 rules into who borrowed which title and which loans are overdue.*
 
-[data/library-n3.rdf](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-n3.rdf) · [data/library-n3.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-n3.jsonld) · [library-n3.n3](https://github.com/eyereasoner/eyemind/blob/main/examples/library-n3.n3) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-n3.n3) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-n3.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-n3.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=library-n3)
+[data/library-n3.rdf](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-n3.rdf) · [data/library-n3.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-n3.jsonld) · [library-n3.n3](https://github.com/eyereasoner/eyemind/blob/main/examples/library-n3.n3) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-n3.n3) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-n3.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-n3.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=library-n3)
 
 ---
 
@@ -159,7 +159,7 @@ From the repository root:
 ```sh
 node bin/eyemind.js examples/data/library-n3.rdf examples/data/library-n3.jsonld examples/library-n3.n3
 node bin/eyemind.js --proof examples/data/library-n3.rdf examples/data/library-n3.jsonld examples/library-n3.n3
-node bin/eyemind.js --check-proof examples/proof/library-n3.js examples/data/library-n3.rdf examples/data/library-n3.jsonld examples/library-n3.n3
+node bin/eyemind.js --check-proof examples/proof/library-n3.jsonld examples/data/library-n3.rdf examples/data/library-n3.jsonld examples/library-n3.n3
 ```
 
 Change the day in `library-n3.n3` to `"2026-12-10"^^xsd:date`, and the loan

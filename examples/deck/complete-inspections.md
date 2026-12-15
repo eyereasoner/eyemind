@@ -1,6 +1,6 @@
 # Incomplete inspection records
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/complete-inspections.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/complete-inspections.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/complete-inspections.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/complete-inspections.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/complete-inspections.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=complete-inspections)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/complete-inspections.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/complete-inspections.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/complete-inspections.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/complete-inspections.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/complete-inspections.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=complete-inspections)
 
 ## The question
 
@@ -51,5 +51,5 @@ both negations again against the inspection records. The report ends with
 ```sh
 node bin/eyemind.js examples/complete-inspections.jsonld examples/data/complete-inspections.jsonld
 node bin/eyemind.js --proof examples/complete-inspections.jsonld examples/data/complete-inspections.jsonld
-node bin/eyemind.js --check-proof examples/proof/complete-inspections.js examples/complete-inspections.jsonld examples/data/complete-inspections.jsonld
+node bin/eyemind.js --check-proof examples/proof/complete-inspections.jsonld examples/complete-inspections.jsonld examples/data/complete-inspections.jsonld
 ```

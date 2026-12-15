@@ -1,0 +1,21 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 9,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'Konflikte', 'Türprotokoll', 4)",
+    "struct('le:answer', 'Konflikte', 'Türprotokoll', 5)",
+    "struct('le:answer', 'Änderungen', 'Türprotokoll', 5, 5, 'eingetreten')",
+    "struct('le:answer', 'Änderungen', 'Türprotokoll', 6, 6, 'eingetreten')",
+    "struct('le:answer', 'Änderungen', 'Türprotokoll', 5, 2, 'verfallen')",
+    "struct('le:answer', 'Änderungen', 'Türprotokoll', 6, 3, 'verfallen')",
+    "struct('le:answer', 'Urteile', 'Türprotokoll', 5, 'geschlossen')",
+    "struct('le:answer', 'Urteile', 'Türprotokoll', 6, 'geschlossen')",
+    "struct('le:answer', 'Urteile', 'Türprotokoll', 4, 'unentschieden')"
+  ],
+  "halted": false,
+  "failures": []
+}

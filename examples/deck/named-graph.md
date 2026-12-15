@@ -1,6 +1,6 @@
 # Ancestry inside a named graph
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/named-graph.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/named-graph.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/named-graph.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/named-graph.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/named-graph.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=named-graph)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/named-graph.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/named-graph.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/named-graph.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/named-graph.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/named-graph.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=named-graph)
 
 ## The question
 
@@ -47,5 +47,5 @@ check that the graph variable names a named graph. The report ends with
 ```sh
 node bin/eyemind.js examples/named-graph.jsonld examples/data/named-graph.jsonld
 node bin/eyemind.js --proof examples/named-graph.jsonld examples/data/named-graph.jsonld
-node bin/eyemind.js --check-proof examples/proof/named-graph.js examples/named-graph.jsonld examples/data/named-graph.jsonld
+node bin/eyemind.js --check-proof examples/proof/named-graph.jsonld examples/named-graph.jsonld examples/data/named-graph.jsonld
 ```

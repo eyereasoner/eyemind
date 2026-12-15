@@ -1,0 +1,1031 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "certificate('common_factor', 6, -1, 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "certificate('coprime', 1, 215, -47)"
+    },
+    {
+      "@type": "Claim",
+      "term": "certificate('zero_left', 5, 0, 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "certificate('zero_right', 5, 1, 0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "certificate('larger', 6, 5, -7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "certificate('negative', 9, 1, 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "certificate('large', 6, -649, 10155)"
+    },
+    {
+      "@type": "Claim",
+      "term": "identity_holds('common_factor')"
+    },
+    {
+      "@type": "Claim",
+      "term": "identity_holds('coprime')"
+    },
+    {
+      "@type": "Claim",
+      "term": "identity_holds('zero_left')"
+    },
+    {
+      "@type": "Claim",
+      "term": "identity_holds('zero_right')"
+    },
+    {
+      "@type": "Claim",
+      "term": "identity_holds('larger')"
+    },
+    {
+      "@type": "Claim",
+      "term": "identity_holds('negative')"
+    },
+    {
+      "@type": "Claim",
+      "term": "identity_holds('large')"
+    },
+    {
+      "@type": "Step",
+      "fact": "certificate('common_factor', 6, -1, 3)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'common_factor'"
+        },
+        {
+          "variable": "A",
+          "value": "48"
+        },
+        {
+          "variable": "B",
+          "value": "18"
+        },
+        {
+          "variable": "G",
+          "value": "6"
+        },
+        {
+          "variable": "S",
+          "value": "-1"
+        },
+        {
+          "variable": "T",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "pair('common_factor', 48, 18)",
+        "bezout(48, 18, 6, -1, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "certificate('coprime', 1, 215, -47)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'coprime'"
+        },
+        {
+          "variable": "A",
+          "value": "101"
+        },
+        {
+          "variable": "B",
+          "value": "462"
+        },
+        {
+          "variable": "G",
+          "value": "1"
+        },
+        {
+          "variable": "S",
+          "value": "215"
+        },
+        {
+          "variable": "T",
+          "value": "-47"
+        }
+      ],
+      "uses": [
+        "pair('coprime', 101, 462)",
+        "bezout(101, 462, 1, 215, -47)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "certificate('zero_left', 5, 0, 1)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'zero_left'"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "5"
+        },
+        {
+          "variable": "G",
+          "value": "5"
+        },
+        {
+          "variable": "S",
+          "value": "0"
+        },
+        {
+          "variable": "T",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "pair('zero_left', 0, 5)",
+        "bezout(0, 5, 5, 0, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "certificate('zero_right', 5, 1, 0)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'zero_right'"
+        },
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        },
+        {
+          "variable": "G",
+          "value": "5"
+        },
+        {
+          "variable": "S",
+          "value": "1"
+        },
+        {
+          "variable": "T",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "pair('zero_right', 5, 0)",
+        "bezout(5, 0, 5, 1, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "certificate('larger', 6, 5, -7)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'larger'"
+        },
+        {
+          "variable": "A",
+          "value": "270"
+        },
+        {
+          "variable": "B",
+          "value": "192"
+        },
+        {
+          "variable": "G",
+          "value": "6"
+        },
+        {
+          "variable": "S",
+          "value": "5"
+        },
+        {
+          "variable": "T",
+          "value": "-7"
+        }
+      ],
+      "uses": [
+        "pair('larger', 270, 192)",
+        "bezout(270, 192, 6, 5, -7)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "certificate('negative', 9, 1, 1)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'negative'"
+        },
+        {
+          "variable": "A",
+          "value": "-27"
+        },
+        {
+          "variable": "B",
+          "value": "36"
+        },
+        {
+          "variable": "G",
+          "value": "9"
+        },
+        {
+          "variable": "S",
+          "value": "1"
+        },
+        {
+          "variable": "T",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "pair('negative', -27, 36)",
+        "bezout(-27, 36, 9, 1, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "certificate('large', 6, -649, 10155)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'large'"
+        },
+        {
+          "variable": "A",
+          "value": "123456"
+        },
+        {
+          "variable": "B",
+          "value": "7890"
+        },
+        {
+          "variable": "G",
+          "value": "6"
+        },
+        {
+          "variable": "S",
+          "value": "-649"
+        },
+        {
+          "variable": "T",
+          "value": "10155"
+        }
+      ],
+      "uses": [
+        "pair('large', 123456, 7890)",
+        "bezout(123456, 7890, 6, -649, 10155)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "identity_holds('common_factor')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'common_factor'"
+        },
+        {
+          "variable": "A",
+          "value": "48"
+        },
+        {
+          "variable": "B",
+          "value": "18"
+        },
+        {
+          "variable": "G",
+          "value": "6"
+        },
+        {
+          "variable": "S",
+          "value": "-1"
+        },
+        {
+          "variable": "T",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "pair('common_factor', 48, 18)",
+        "certificate('common_factor', 6, -1, 3)",
+        "is(6, add(mul(48, -1), mul(18, 3)))",
+        "is(6, gcd(48, 18))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "identity_holds('coprime')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'coprime'"
+        },
+        {
+          "variable": "A",
+          "value": "101"
+        },
+        {
+          "variable": "B",
+          "value": "462"
+        },
+        {
+          "variable": "G",
+          "value": "1"
+        },
+        {
+          "variable": "S",
+          "value": "215"
+        },
+        {
+          "variable": "T",
+          "value": "-47"
+        }
+      ],
+      "uses": [
+        "pair('coprime', 101, 462)",
+        "certificate('coprime', 1, 215, -47)",
+        "is(1, add(mul(101, 215), mul(462, -47)))",
+        "is(1, gcd(101, 462))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "identity_holds('zero_left')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'zero_left'"
+        },
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "5"
+        },
+        {
+          "variable": "G",
+          "value": "5"
+        },
+        {
+          "variable": "S",
+          "value": "0"
+        },
+        {
+          "variable": "T",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "pair('zero_left', 0, 5)",
+        "certificate('zero_left', 5, 0, 1)",
+        "is(5, add(mul(0, 0), mul(5, 1)))",
+        "is(5, gcd(0, 5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "identity_holds('zero_right')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'zero_right'"
+        },
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        },
+        {
+          "variable": "G",
+          "value": "5"
+        },
+        {
+          "variable": "S",
+          "value": "1"
+        },
+        {
+          "variable": "T",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "pair('zero_right', 5, 0)",
+        "certificate('zero_right', 5, 1, 0)",
+        "is(5, add(mul(5, 1), mul(0, 0)))",
+        "is(5, gcd(5, 0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "identity_holds('larger')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'larger'"
+        },
+        {
+          "variable": "A",
+          "value": "270"
+        },
+        {
+          "variable": "B",
+          "value": "192"
+        },
+        {
+          "variable": "G",
+          "value": "6"
+        },
+        {
+          "variable": "S",
+          "value": "5"
+        },
+        {
+          "variable": "T",
+          "value": "-7"
+        }
+      ],
+      "uses": [
+        "pair('larger', 270, 192)",
+        "certificate('larger', 6, 5, -7)",
+        "is(6, add(mul(270, 5), mul(192, -7)))",
+        "is(6, gcd(270, 192))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "identity_holds('negative')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'negative'"
+        },
+        {
+          "variable": "A",
+          "value": "-27"
+        },
+        {
+          "variable": "B",
+          "value": "36"
+        },
+        {
+          "variable": "G",
+          "value": "9"
+        },
+        {
+          "variable": "S",
+          "value": "1"
+        },
+        {
+          "variable": "T",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "pair('negative', -27, 36)",
+        "certificate('negative', 9, 1, 1)",
+        "is(9, add(mul(-27, 1), mul(36, 1)))",
+        "is(9, gcd(-27, 36))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "identity_holds('large')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'large'"
+        },
+        {
+          "variable": "A",
+          "value": "123456"
+        },
+        {
+          "variable": "B",
+          "value": "7890"
+        },
+        {
+          "variable": "G",
+          "value": "6"
+        },
+        {
+          "variable": "S",
+          "value": "-649"
+        },
+        {
+          "variable": "T",
+          "value": "10155"
+        }
+      ],
+      "uses": [
+        "pair('large', 123456, 7890)",
+        "certificate('large', 6, -649, 10155)",
+        "is(6, add(mul(123456, -649), mul(7890, 10155)))",
+        "is(6, gcd(123456, 7890))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "certificate(A, B, C, D)",
+      "facts": [
+        "certificate('common_factor', 6, -1, 3)",
+        "certificate('coprime', 1, 215, -47)",
+        "certificate('zero_left', 5, 0, 1)",
+        "certificate('zero_right', 5, 1, 0)",
+        "certificate('larger', 6, 5, -7)",
+        "certificate('negative', 9, 1, 1)",
+        "certificate('large', 6, -649, 10155)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "identity_holds(A)",
+      "facts": [
+        "identity_holds('common_factor')",
+        "identity_holds('coprime')",
+        "identity_holds('zero_left')",
+        "identity_holds('zero_right')",
+        "identity_holds('larger')",
+        "identity_holds('negative')",
+        "identity_holds('large')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "certificate(A, B, C, D)",
+      "answers": [
+        "certificate('common_factor', 6, -1, 3)",
+        "certificate('coprime', 1, 215, -47)",
+        "certificate('zero_left', 5, 0, 1)",
+        "certificate('zero_right', 5, 1, 0)",
+        "certificate('larger', 6, 5, -7)",
+        "certificate('negative', 9, 1, 1)",
+        "certificate('large', 6, -649, 10155)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bezout(48, 18, E, F, G)",
+      "answers": [
+        "bezout(48, 18, 6, -1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(48, 18, 1, 0, 0, 1, H, I, J)",
+      "answers": [
+        "euclid(48, 18, 1, 0, 0, 1, 6, -1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(18, 12, 0, 1, 1, -2, K, L, M)",
+      "answers": [
+        "euclid(18, 12, 0, 1, 1, -2, 6, -1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(12, 6, 1, -1, -2, 3, N, O, P)",
+      "answers": [
+        "euclid(12, 6, 1, -1, -2, 3, 6, -1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(6, 0, -1, 3, 3, -8, Q, R, S)",
+      "answers": [
+        "euclid(6, 0, -1, 3, 3, -8, 6, -1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sign(48, T)",
+      "answers": [
+        "sign(48, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sign(18, U)",
+      "answers": [
+        "sign(18, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bezout(101, 462, E, F, G)",
+      "answers": [
+        "bezout(101, 462, 1, 215, -47)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(101, 462, 1, 0, 0, 1, V, W, X)",
+      "answers": [
+        "euclid(101, 462, 1, 0, 0, 1, 1, 215, -47)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(462, 101, 0, 1, 1, 0, Y, Z, A1)",
+      "answers": [
+        "euclid(462, 101, 0, 1, 1, 0, 1, 215, -47)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(101, 58, 1, -4, 0, 1, B1, C1, D1)",
+      "answers": [
+        "euclid(101, 58, 1, -4, 0, 1, 1, 215, -47)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(58, 43, -4, 5, 1, -1, E1, F1, G1)",
+      "answers": [
+        "euclid(58, 43, -4, 5, 1, -1, 1, 215, -47)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(43, 15, 5, -9, -1, 2, H1, I1, J1)",
+      "answers": [
+        "euclid(43, 15, 5, -9, -1, 2, 1, 215, -47)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(15, 13, -9, 23, 2, -5, K1, L1, M1)",
+      "answers": [
+        "euclid(15, 13, -9, 23, 2, -5, 1, 215, -47)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(13, 2, 23, -32, -5, 7, N1, O1, P1)",
+      "answers": [
+        "euclid(13, 2, 23, -32, -5, 7, 1, 215, -47)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(2, 1, -32, 215, 7, -47, Q1, R1, S1)",
+      "answers": [
+        "euclid(2, 1, -32, 215, 7, -47, 1, 215, -47)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(1, 0, 215, -462, -47, 101, T1, U1, V1)",
+      "answers": [
+        "euclid(1, 0, 215, -462, -47, 101, 1, 215, -47)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sign(101, W1)",
+      "answers": [
+        "sign(101, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sign(462, X1)",
+      "answers": [
+        "sign(462, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bezout(0, 5, E, F, G)",
+      "answers": [
+        "bezout(0, 5, 5, 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(0, 5, 1, 0, 0, 1, Y1, Z1, A2)",
+      "answers": [
+        "euclid(0, 5, 1, 0, 0, 1, 5, 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(5, 0, 0, 1, 1, 0, B2, C2, D2)",
+      "answers": [
+        "euclid(5, 0, 0, 1, 1, 0, 5, 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sign(0, E2)",
+      "answers": [
+        "sign(0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sign(5, F2)",
+      "answers": [
+        "sign(5, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bezout(5, 0, E, F, G)",
+      "answers": [
+        "bezout(5, 0, 5, 1, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(5, 0, 1, 0, 0, 1, G2, H2, I2)",
+      "answers": [
+        "euclid(5, 0, 1, 0, 0, 1, 5, 1, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bezout(270, 192, E, F, G)",
+      "answers": [
+        "bezout(270, 192, 6, 5, -7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(270, 192, 1, 0, 0, 1, J2, K2, L2)",
+      "answers": [
+        "euclid(270, 192, 1, 0, 0, 1, 6, 5, -7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(192, 78, 0, 1, 1, -1, M2, N2, O2)",
+      "answers": [
+        "euclid(192, 78, 0, 1, 1, -1, 6, 5, -7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(78, 36, 1, -2, -1, 3, P2, Q2, R2)",
+      "answers": [
+        "euclid(78, 36, 1, -2, -1, 3, 6, 5, -7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(36, 6, -2, 5, 3, -7, S2, T2, U2)",
+      "answers": [
+        "euclid(36, 6, -2, 5, 3, -7, 6, 5, -7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(6, 0, 5, -32, -7, 45, V2, W2, X2)",
+      "answers": [
+        "euclid(6, 0, 5, -32, -7, 45, 6, 5, -7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sign(270, Y2)",
+      "answers": [
+        "sign(270, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sign(192, Z2)",
+      "answers": [
+        "sign(192, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bezout(-27, 36, E, F, G)",
+      "answers": [
+        "bezout(-27, 36, 9, 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(27, 36, 1, 0, 0, 1, A3, B3, C3)",
+      "answers": [
+        "euclid(27, 36, 1, 0, 0, 1, 9, -1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(36, 27, 0, 1, 1, 0, D3, E3, F3)",
+      "answers": [
+        "euclid(36, 27, 0, 1, 1, 0, 9, -1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(27, 9, 1, -1, 0, 1, G3, H3, I3)",
+      "answers": [
+        "euclid(27, 9, 1, -1, 0, 1, 9, -1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(9, 0, -1, 4, 1, -3, J3, K3, L3)",
+      "answers": [
+        "euclid(9, 0, -1, 4, 1, -3, 9, -1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sign(-27, M3)",
+      "answers": [
+        "sign(-27, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sign(36, N3)",
+      "answers": [
+        "sign(36, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bezout(123456, 7890, E, F, G)",
+      "answers": [
+        "bezout(123456, 7890, 6, -649, 10155)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(123456, 7890, 1, 0, 0, 1, O3, P3, Q3)",
+      "answers": [
+        "euclid(123456, 7890, 1, 0, 0, 1, 6, -649, 10155)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(7890, 5106, 0, 1, 1, -15, R3, S3, T3)",
+      "answers": [
+        "euclid(7890, 5106, 0, 1, 1, -15, 6, -649, 10155)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(5106, 2784, 1, -1, -15, 16, U3, V3, W3)",
+      "answers": [
+        "euclid(5106, 2784, 1, -1, -15, 16, 6, -649, 10155)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(2784, 2322, -1, 2, 16, -31, X3, Y3, Z3)",
+      "answers": [
+        "euclid(2784, 2322, -1, 2, 16, -31, 6, -649, 10155)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(2322, 462, 2, -3, -31, 47, A4, B4, C4)",
+      "answers": [
+        "euclid(2322, 462, 2, -3, -31, 47, 6, -649, 10155)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(462, 12, -3, 17, 47, -266, D4, E4, F4)",
+      "answers": [
+        "euclid(462, 12, -3, 17, 47, -266, 6, -649, 10155)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(12, 6, 17, -649, -266, 10155, G4, H4, I4)",
+      "answers": [
+        "euclid(12, 6, 17, -649, -266, 10155, 6, -649, 10155)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "euclid(6, 0, -649, 1315, 10155, -20576, J4, K4, L4)",
+      "answers": [
+        "euclid(6, 0, -649, 1315, 10155, -20576, 6, -649, 10155)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sign(123456, M4)",
+      "answers": [
+        "sign(123456, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sign(7890, N4)",
+      "answers": [
+        "sign(7890, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "identity_holds(O4)",
+      "answers": [
+        "identity_holds('common_factor')",
+        "identity_holds('coprime')",
+        "identity_holds('zero_left')",
+        "identity_holds('zero_right')",
+        "identity_holds('larger')",
+        "identity_holds('negative')",
+        "identity_holds('large')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "certificate('common_factor', P4, Q4, R4)",
+      "answers": [
+        "certificate('common_factor', 6, -1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "certificate('coprime', P4, Q4, R4)",
+      "answers": [
+        "certificate('coprime', 1, 215, -47)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "certificate('zero_left', P4, Q4, R4)",
+      "answers": [
+        "certificate('zero_left', 5, 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "certificate('zero_right', P4, Q4, R4)",
+      "answers": [
+        "certificate('zero_right', 5, 1, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "certificate('larger', P4, Q4, R4)",
+      "answers": [
+        "certificate('larger', 6, 5, -7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "certificate('negative', P4, Q4, R4)",
+      "answers": [
+        "certificate('negative', 9, 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "certificate('large', P4, Q4, R4)",
+      "answers": [
+        "certificate('large', 6, -649, 10155)"
+      ]
+    }
+  ]
+}

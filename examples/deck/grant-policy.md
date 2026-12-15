@@ -1,6 +1,6 @@
 # Grant policy
 
-[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/grant-policy.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/grant-policy.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/grant-policy.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/grant-policy.js) · [Try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=grant-policy)
+[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/grant-policy.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/grant-policy.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/grant-policy.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/grant-policy.jsonld) · [Try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=grant-policy)
 
 ## The question
 
@@ -43,5 +43,5 @@ The proof records which applications satisfied each rule, including the absence 
 
 ```sh
 eyemind examples/grant-policy.jsonld
-eyemind --check-proof examples/proof/grant-policy.js examples/grant-policy.jsonld
+eyemind --check-proof examples/proof/grant-policy.jsonld examples/grant-policy.jsonld
 ```

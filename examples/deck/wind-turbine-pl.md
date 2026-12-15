@@ -2,7 +2,7 @@
 
 *Four rules give each turbine its reasons for maintenance; one turbine gets all four and one gets none.*
 
-[wind-turbine-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/wind-turbine-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/wind-turbine-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/wind-turbine-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/wind-turbine-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=wind-turbine-pl)
+[wind-turbine-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/wind-turbine-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/wind-turbine-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/wind-turbine-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/wind-turbine-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=wind-turbine-pl)
 
 ## The question
 
@@ -68,5 +68,5 @@ reason for `t101`.
 ```sh
 node bin/eyemind.js examples/wind-turbine-pl.pl
 node bin/eyemind.js --proof examples/wind-turbine-pl.pl
-node bin/eyemind.js --check-proof examples/proof/wind-turbine-pl.js examples/wind-turbine-pl.pl
+node bin/eyemind.js --check-proof examples/proof/wind-turbine-pl.jsonld examples/wind-turbine-pl.pl
 ```

@@ -1,6 +1,6 @@
 # Boblen med umulige alternativer
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
 
@@ -32,5 +32,5 @@ Resultatet **checked** bekræfter, at først blå og dernæst nydelig udelukkes.
 
 ```sh
 node bin/eyemind.js examples/beetle6-da.le
-node bin/eyemind.js --check-proof examples/proof/beetle6-da-le.js examples/beetle6-da.le
+node bin/eyemind.js --check-proof examples/proof/beetle6-da-le.jsonld examples/beetle6-da.le
 ```

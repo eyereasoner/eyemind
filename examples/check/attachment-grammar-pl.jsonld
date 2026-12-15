@@ -1,0 +1,18 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 6,
+  "steps": 3,
+  "answers": [
+    "struct('$pl:answer', 1, [scene('ranger', spots(struct('with', 'child', 'binoculars')))])",
+    "struct('$pl:answer', 1, [scene('ranger', using(spots('child'), 'binoculars'))])",
+    "struct('$pl:answer', 2, [scene('ranger', spots('child'))])",
+    "struct('$pl:check', 4)",
+    "struct('$pl:check', 5)",
+    "struct('$pl:check', 6)"
+  ],
+  "halted": false,
+  "failures": []
+}

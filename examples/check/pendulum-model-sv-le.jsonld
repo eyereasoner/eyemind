@@ -1,0 +1,15 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 3,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'värde T', 'provbank', 2.0060666807106475)",
+    "struct('le:answer', 'tester', 'provbank', 1, 'godkänt')",
+    "struct('le:answer', 'tester', 'provbank', 2, 'underkänt')"
+  ],
+  "halted": false,
+  "failures": []
+}

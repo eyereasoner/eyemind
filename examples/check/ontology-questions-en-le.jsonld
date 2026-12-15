@@ -1,0 +1,18 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 6,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'questions', 'research catalog', ['instances of', iri('https://example.org/research-catalog#Study')], 'individuals')",
+    "struct('le:answer', 'questions', 'research catalog', ['instances of', iri('https://example.org/research-catalog#Replication')], 'individuals')",
+    "struct('le:answer', 'questions', 'research catalog', ['instances of', iri('https://example.org/research-catalog#Dataset')], 'individuals')",
+    "struct('le:answer', 'questions', 'research catalog', ['distinguish', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definition')",
+    "struct('le:answer', 'questions', 'research catalog', ['linked pairs', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'pairs')",
+    "struct('le:answer', 'questions', 'research catalog', ['reverse links', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'matching pairs')"
+  ],
+  "halted": false,
+  "failures": []
+}

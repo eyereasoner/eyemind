@@ -1,6 +1,6 @@
 # Propiedad del diamante
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-en-le)
 
@@ -36,5 +36,5 @@ El veredicto **checked** confirma que el cierre repara una arista aislada, conse
 
 ```sh
 node bin/eyemind.js examples/diamond-property-es.le
-node bin/eyemind.js --check-proof examples/proof/diamond-property-es-le.js examples/diamond-property-es.le
+node bin/eyemind.js --check-proof examples/proof/diamond-property-es-le.jsonld examples/diamond-property-es.le
 ```

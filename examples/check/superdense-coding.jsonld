@@ -1,0 +1,16 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 4,
+  "steps": 4,
+  "answers": [
+    "sdcoding(0, 0)",
+    "sdcoding(1, 1)",
+    "sdcoding(2, 2)",
+    "sdcoding(3, 3)"
+  ],
+  "halted": false,
+  "failures": []
+}

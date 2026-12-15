@@ -1,6 +1,6 @@
 # Lindero de finca en Ámsterdam en Español Lógico
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le)
 
@@ -41,7 +41,7 @@ El veredicto **checked** confirma que la regla ficticia corresponde al municipio
 
 ```sh
 node bin/eyemind.js examples/amsterdam-property-boundary-es.le
-node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-es-le.js examples/amsterdam-property-boundary-es.le
+node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-es-le.jsonld examples/amsterdam-property-boundary-es.le
 ```
 
 Cambia el código postal de `árbol-exterior` de 1019 a 1018. La distancia local de un metro rige entonces en los dos expedientes.

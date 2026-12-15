@@ -1,6 +1,6 @@
 # Flessione delle travi
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-en-le)
 
@@ -37,5 +37,5 @@ Il verdetto **checked** conferma che soltanto il carico di 10 000 N porta la te
 
 ```sh
 node bin/eyemind.js examples/beam-bending-it.le
-node bin/eyemind.js --check-proof examples/proof/beam-bending-it-le.js examples/beam-bending-it.le
+node bin/eyemind.js --check-proof examples/proof/beam-bending-it-le.jsonld examples/beam-bending-it.le
 ```

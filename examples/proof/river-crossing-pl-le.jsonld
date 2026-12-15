@@ -1,0 +1,368 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'plany', ['koza', 'nic', 'wilk', 'koza', 'kapusta', 'nic', 'koza'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'plany', ['koza', 'nic', 'kapusta', 'koza', 'wilk', 'nic', 'koza'])"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'plany', A)",
+      "answers": [
+        "struct('le:answer', 'plany', ['koza', 'nic', 'wilk', 'koza', 'kapusta', 'nic', 'koza'])",
+        "struct('le:answer', 'plany', ['koza', 'nic', 'wilk', 'koza', 'kapusta', 'nic', 'koza'])",
+        "struct('le:answer', 'plany', ['koza', 'nic', 'kapusta', 'koza', 'wilk', 'nic', 'koza'])",
+        "struct('le:answer', 'plany', ['koza', 'nic', 'kapusta', 'koza', 'wilk', 'nic', 'koza'])",
+        "struct('le:answer', 'plany', ['koza', 'nic', 'wilk', 'koza', 'kapusta', 'nic', 'koza'])",
+        "struct('le:answer', 'plany', ['koza', 'nic', 'wilk', 'koza', 'kapusta', 'nic', 'koza'])",
+        "struct('le:answer', 'plany', ['koza', 'nic', 'kapusta', 'koza', 'wilk', 'nic', 'koza'])",
+        "struct('le:answer', 'plany', ['koza', 'nic', 'kapusta', 'koza', 'wilk', 'nic', 'koza'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', B, ['prawy', 'prawy', 'prawy', 'prawy'], 7)",
+      "answers": [
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['koza', 'nic', 'wilk', 'koza', 'kapusta', 'nic', 'koza'], ['prawy', 'prawy', 'prawy', 'prawy'], 7)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['koza', 'nic', 'wilk', 'koza', 'kapusta', 'nic', 'koza'], ['prawy', 'prawy', 'prawy', 'prawy'], 7)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['koza', 'nic', 'kapusta', 'koza', 'wilk', 'nic', 'koza'], ['prawy', 'prawy', 'prawy', 'prawy'], 7)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['koza', 'nic', 'kapusta', 'koza', 'wilk', 'nic', 'koza'], ['prawy', 'prawy', 'prawy', 'prawy'], 7)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['koza', 'nic', 'wilk', 'koza', 'kapusta', 'nic', 'koza'], ['prawy', 'prawy', 'prawy', 'prawy'], 7)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['koza', 'nic', 'wilk', 'koza', 'kapusta', 'nic', 'koza'], ['prawy', 'prawy', 'prawy', 'prawy'], 7)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['koza', 'nic', 'kapusta', 'koza', 'wilk', 'nic', 'koza'], ['prawy', 'prawy', 'prawy', 'prawy'], 7)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['koza', 'nic', 'kapusta', 'koza', 'wilk', 'nic', 'koza'], ['prawy', 'prawy', 'prawy', 'prawy'], 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przechodzi_w_z_ładunkiem', ['prawy', 'prawy', 'prawy', 'prawy'], C, D)",
+      "answers": [
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'prawy', 'prawy', 'prawy'], ['lewy', 'prawy', 'prawy', 'prawy'], 'nic')",
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'prawy', 'prawy', 'prawy'], ['lewy', 'lewy', 'prawy', 'prawy'], 'wilk')",
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'prawy', 'prawy', 'prawy'], ['lewy', 'prawy', 'lewy', 'prawy'], 'koza')",
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'prawy', 'prawy', 'prawy'], ['lewy', 'prawy', 'prawy', 'lewy'], 'kapusta')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['lewy', 'prawy', 'prawy', 'prawy'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['lewy', 'lewy', 'prawy', 'prawy'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['lewy', 'prawy', 'lewy', 'prawy'])",
+      "answers": [
+        "jest_bezpieczny(['lewy', 'prawy', 'lewy', 'prawy'])",
+        "jest_bezpieczny(['lewy', 'prawy', 'lewy', 'prawy'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', E, ['lewy', 'prawy', 'lewy', 'prawy'], 6)",
+      "answers": [
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['nic', 'wilk', 'koza', 'kapusta', 'nic', 'koza'], ['lewy', 'prawy', 'lewy', 'prawy'], 6)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['nic', 'wilk', 'koza', 'kapusta', 'nic', 'koza'], ['lewy', 'prawy', 'lewy', 'prawy'], 6)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['nic', 'kapusta', 'koza', 'wilk', 'nic', 'koza'], ['lewy', 'prawy', 'lewy', 'prawy'], 6)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['nic', 'kapusta', 'koza', 'wilk', 'nic', 'koza'], ['lewy', 'prawy', 'lewy', 'prawy'], 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przechodzi_w_z_ładunkiem', ['lewy', 'prawy', 'lewy', 'prawy'], F, G)",
+      "answers": [
+        "struct('przechodzi_w_z_ładunkiem', ['lewy', 'prawy', 'lewy', 'prawy'], ['prawy', 'prawy', 'lewy', 'prawy'], 'nic')",
+        "struct('przechodzi_w_z_ładunkiem', ['lewy', 'prawy', 'lewy', 'prawy'], ['prawy', 'prawy', 'prawy', 'prawy'], 'koza')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['prawy', 'prawy', 'lewy', 'prawy'])",
+      "answers": [
+        "jest_bezpieczny(['prawy', 'prawy', 'lewy', 'prawy'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', H, ['prawy', 'prawy', 'lewy', 'prawy'], 5)",
+      "answers": [
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['wilk', 'koza', 'kapusta', 'nic', 'koza'], ['prawy', 'prawy', 'lewy', 'prawy'], 5)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['wilk', 'koza', 'kapusta', 'nic', 'koza'], ['prawy', 'prawy', 'lewy', 'prawy'], 5)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['kapusta', 'koza', 'wilk', 'nic', 'koza'], ['prawy', 'prawy', 'lewy', 'prawy'], 5)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['kapusta', 'koza', 'wilk', 'nic', 'koza'], ['prawy', 'prawy', 'lewy', 'prawy'], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przechodzi_w_z_ładunkiem', ['prawy', 'prawy', 'lewy', 'prawy'], I, J)",
+      "answers": [
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'prawy', 'lewy', 'prawy'], ['lewy', 'prawy', 'lewy', 'prawy'], 'nic')",
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'prawy', 'lewy', 'prawy'], ['lewy', 'lewy', 'lewy', 'prawy'], 'wilk')",
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'prawy', 'lewy', 'prawy'], ['lewy', 'prawy', 'lewy', 'lewy'], 'kapusta')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', K, ['lewy', 'prawy', 'lewy', 'prawy'], 4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', L, ['prawy', 'prawy', 'lewy', 'prawy'], 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', M, ['lewy', 'prawy', 'lewy', 'prawy'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', N, ['prawy', 'prawy', 'lewy', 'prawy'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', O, ['lewy', 'prawy', 'lewy', 'prawy'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['lewy', 'lewy', 'lewy', 'prawy'])",
+      "answers": [
+        "jest_bezpieczny(['lewy', 'lewy', 'lewy', 'prawy'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', O, ['lewy', 'lewy', 'lewy', 'prawy'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['lewy', 'prawy', 'lewy', 'lewy'])",
+      "answers": [
+        "jest_bezpieczny(['lewy', 'prawy', 'lewy', 'lewy'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', O, ['lewy', 'prawy', 'lewy', 'lewy'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['prawy', 'prawy', 'prawy', 'prawy'])",
+      "answers": [
+        "jest_bezpieczny(['prawy', 'prawy', 'prawy', 'prawy'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', N, ['prawy', 'prawy', 'prawy', 'prawy'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['lewy', 'prawy', 'prawy', 'lewy'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', M, ['lewy', 'lewy', 'lewy', 'prawy'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przechodzi_w_z_ładunkiem', ['lewy', 'lewy', 'lewy', 'prawy'], P, Q)",
+      "answers": [
+        "struct('przechodzi_w_z_ładunkiem', ['lewy', 'lewy', 'lewy', 'prawy'], ['prawy', 'lewy', 'lewy', 'prawy'], 'nic')",
+        "struct('przechodzi_w_z_ładunkiem', ['lewy', 'lewy', 'lewy', 'prawy'], ['prawy', 'prawy', 'lewy', 'prawy'], 'wilk')",
+        "struct('przechodzi_w_z_ładunkiem', ['lewy', 'lewy', 'lewy', 'prawy'], ['prawy', 'lewy', 'prawy', 'prawy'], 'koza')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['prawy', 'lewy', 'lewy', 'prawy'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['prawy', 'lewy', 'prawy', 'prawy'])",
+      "answers": [
+        "jest_bezpieczny(['prawy', 'lewy', 'prawy', 'prawy'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', R, ['prawy', 'lewy', 'prawy', 'prawy'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przechodzi_w_z_ładunkiem', ['prawy', 'lewy', 'prawy', 'prawy'], S, T)",
+      "answers": [
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'lewy', 'prawy', 'prawy'], ['lewy', 'lewy', 'prawy', 'prawy'], 'nic')",
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'lewy', 'prawy', 'prawy'], ['lewy', 'lewy', 'lewy', 'prawy'], 'koza')",
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'lewy', 'prawy', 'prawy'], ['lewy', 'lewy', 'prawy', 'lewy'], 'kapusta')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['lewy', 'lewy', 'prawy', 'lewy'])",
+      "answers": [
+        "jest_bezpieczny(['lewy', 'lewy', 'prawy', 'lewy'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', U, ['lewy', 'lewy', 'prawy', 'lewy'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', M, ['lewy', 'prawy', 'lewy', 'lewy'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przechodzi_w_z_ładunkiem', ['lewy', 'prawy', 'lewy', 'lewy'], V, W)",
+      "answers": [
+        "struct('przechodzi_w_z_ładunkiem', ['lewy', 'prawy', 'lewy', 'lewy'], ['prawy', 'prawy', 'lewy', 'lewy'], 'nic')",
+        "struct('przechodzi_w_z_ładunkiem', ['lewy', 'prawy', 'lewy', 'lewy'], ['prawy', 'prawy', 'prawy', 'lewy'], 'koza')",
+        "struct('przechodzi_w_z_ładunkiem', ['lewy', 'prawy', 'lewy', 'lewy'], ['prawy', 'prawy', 'lewy', 'prawy'], 'kapusta')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['prawy', 'prawy', 'lewy', 'lewy'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['prawy', 'prawy', 'prawy', 'lewy'])",
+      "answers": [
+        "jest_bezpieczny(['prawy', 'prawy', 'prawy', 'lewy'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', X, ['prawy', 'prawy', 'prawy', 'lewy'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przechodzi_w_z_ładunkiem', ['prawy', 'prawy', 'prawy', 'lewy'], Y, Z)",
+      "answers": [
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'prawy', 'prawy', 'lewy'], ['lewy', 'prawy', 'prawy', 'lewy'], 'nic')",
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'prawy', 'prawy', 'lewy'], ['lewy', 'lewy', 'prawy', 'lewy'], 'wilk')",
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'prawy', 'prawy', 'lewy'], ['lewy', 'prawy', 'lewy', 'lewy'], 'koza')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', L, ['prawy', 'prawy', 'prawy', 'prawy'], 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', K, ['lewy', 'lewy', 'lewy', 'prawy'], 4)",
+      "answers": [
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['koza', 'kapusta', 'nic', 'koza'], ['lewy', 'lewy', 'lewy', 'prawy'], 4)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['koza', 'kapusta', 'nic', 'koza'], ['lewy', 'lewy', 'lewy', 'prawy'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', A1, ['prawy', 'lewy', 'prawy', 'prawy'], 3)",
+      "answers": [
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['kapusta', 'nic', 'koza'], ['prawy', 'lewy', 'prawy', 'prawy'], 3)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['kapusta', 'nic', 'koza'], ['prawy', 'lewy', 'prawy', 'prawy'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', B1, ['lewy', 'lewy', 'prawy', 'lewy'], 2)",
+      "answers": [
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['nic', 'koza'], ['lewy', 'lewy', 'prawy', 'lewy'], 2)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['nic', 'koza'], ['lewy', 'lewy', 'prawy', 'lewy'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przechodzi_w_z_ładunkiem', ['lewy', 'lewy', 'prawy', 'lewy'], C1, D1)",
+      "answers": [
+        "struct('przechodzi_w_z_ładunkiem', ['lewy', 'lewy', 'prawy', 'lewy'], ['prawy', 'lewy', 'prawy', 'lewy'], 'nic')",
+        "struct('przechodzi_w_z_ładunkiem', ['lewy', 'lewy', 'prawy', 'lewy'], ['prawy', 'prawy', 'prawy', 'lewy'], 'wilk')",
+        "struct('przechodzi_w_z_ładunkiem', ['lewy', 'lewy', 'prawy', 'lewy'], ['prawy', 'lewy', 'prawy', 'prawy'], 'kapusta')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['prawy', 'lewy', 'prawy', 'lewy'])",
+      "answers": [
+        "jest_bezpieczny(['prawy', 'lewy', 'prawy', 'lewy'])",
+        "jest_bezpieczny(['prawy', 'lewy', 'prawy', 'lewy'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', E1, ['prawy', 'lewy', 'prawy', 'lewy'], 1)",
+      "answers": [
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['koza'], ['prawy', 'lewy', 'prawy', 'lewy'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przechodzi_w_z_ładunkiem', ['prawy', 'lewy', 'prawy', 'lewy'], F1, G1)",
+      "answers": [
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'lewy', 'prawy', 'lewy'], ['lewy', 'lewy', 'prawy', 'lewy'], 'nic')",
+        "struct('przechodzi_w_z_ładunkiem', ['prawy', 'lewy', 'prawy', 'lewy'], ['lewy', 'lewy', 'lewy', 'lewy'], 'koza')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_bezpieczny(['lewy', 'lewy', 'lewy', 'lewy'])",
+      "answers": [
+        "jest_bezpieczny(['lewy', 'lewy', 'lewy', 'lewy'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', H1, ['lewy', 'lewy', 'lewy', 'lewy'], 0)",
+      "answers": [
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', [], ['lewy', 'lewy', 'lewy', 'lewy'], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', K, ['lewy', 'prawy', 'lewy', 'lewy'], 4)",
+      "answers": [
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['koza', 'wilk', 'nic', 'koza'], ['lewy', 'prawy', 'lewy', 'lewy'], 4)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['koza', 'wilk', 'nic', 'koza'], ['lewy', 'prawy', 'lewy', 'lewy'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', I1, ['prawy', 'prawy', 'prawy', 'lewy'], 3)",
+      "answers": [
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['wilk', 'nic', 'koza'], ['prawy', 'prawy', 'prawy', 'lewy'], 3)",
+        "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', ['wilk', 'nic', 'koza'], ['prawy', 'prawy', 'prawy', 'lewy'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('przewozi_wszystkich_ze_stanu_na_lewy_brzeg_w_najwyżej_przeprawach', H, ['prawy', 'prawy', 'prawy', 'prawy'], 5)",
+      "answers": []
+    }
+  ]
+}

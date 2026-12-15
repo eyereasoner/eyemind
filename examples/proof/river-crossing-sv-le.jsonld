@@ -1,0 +1,368 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'planer', ['get', 'inget', 'varg', 'get', 'kål', 'inget', 'get'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'planer', ['get', 'inget', 'kål', 'get', 'varg', 'inget', 'get'])"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'planer', A)",
+      "answers": [
+        "struct('le:answer', 'planer', ['get', 'inget', 'varg', 'get', 'kål', 'inget', 'get'])",
+        "struct('le:answer', 'planer', ['get', 'inget', 'varg', 'get', 'kål', 'inget', 'get'])",
+        "struct('le:answer', 'planer', ['get', 'inget', 'kål', 'get', 'varg', 'inget', 'get'])",
+        "struct('le:answer', 'planer', ['get', 'inget', 'kål', 'get', 'varg', 'inget', 'get'])",
+        "struct('le:answer', 'planer', ['get', 'inget', 'varg', 'get', 'kål', 'inget', 'get'])",
+        "struct('le:answer', 'planer', ['get', 'inget', 'varg', 'get', 'kål', 'inget', 'get'])",
+        "struct('le:answer', 'planer', ['get', 'inget', 'kål', 'get', 'varg', 'inget', 'get'])",
+        "struct('le:answer', 'planer', ['get', 'inget', 'kål', 'get', 'varg', 'inget', 'get'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', B, ['höger', 'höger', 'höger', 'höger'], 7)",
+      "answers": [
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['get', 'inget', 'varg', 'get', 'kål', 'inget', 'get'], ['höger', 'höger', 'höger', 'höger'], 7)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['get', 'inget', 'varg', 'get', 'kål', 'inget', 'get'], ['höger', 'höger', 'höger', 'höger'], 7)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['get', 'inget', 'kål', 'get', 'varg', 'inget', 'get'], ['höger', 'höger', 'höger', 'höger'], 7)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['get', 'inget', 'kål', 'get', 'varg', 'inget', 'get'], ['höger', 'höger', 'höger', 'höger'], 7)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['get', 'inget', 'varg', 'get', 'kål', 'inget', 'get'], ['höger', 'höger', 'höger', 'höger'], 7)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['get', 'inget', 'varg', 'get', 'kål', 'inget', 'get'], ['höger', 'höger', 'höger', 'höger'], 7)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['get', 'inget', 'kål', 'get', 'varg', 'inget', 'get'], ['höger', 'höger', 'höger', 'höger'], 7)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['get', 'inget', 'kål', 'get', 'varg', 'inget', 'get'], ['höger', 'höger', 'höger', 'höger'], 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('övergår_till_med_lasten', ['höger', 'höger', 'höger', 'höger'], C, D)",
+      "answers": [
+        "struct('övergår_till_med_lasten', ['höger', 'höger', 'höger', 'höger'], ['vänster', 'höger', 'höger', 'höger'], 'inget')",
+        "struct('övergår_till_med_lasten', ['höger', 'höger', 'höger', 'höger'], ['vänster', 'vänster', 'höger', 'höger'], 'varg')",
+        "struct('övergår_till_med_lasten', ['höger', 'höger', 'höger', 'höger'], ['vänster', 'höger', 'vänster', 'höger'], 'get')",
+        "struct('övergår_till_med_lasten', ['höger', 'höger', 'höger', 'höger'], ['vänster', 'höger', 'höger', 'vänster'], 'kål')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['vänster', 'höger', 'höger', 'höger'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['vänster', 'vänster', 'höger', 'höger'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['vänster', 'höger', 'vänster', 'höger'])",
+      "answers": [
+        "struct('är_säkert', ['vänster', 'höger', 'vänster', 'höger'])",
+        "struct('är_säkert', ['vänster', 'höger', 'vänster', 'höger'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', E, ['vänster', 'höger', 'vänster', 'höger'], 6)",
+      "answers": [
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['inget', 'varg', 'get', 'kål', 'inget', 'get'], ['vänster', 'höger', 'vänster', 'höger'], 6)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['inget', 'varg', 'get', 'kål', 'inget', 'get'], ['vänster', 'höger', 'vänster', 'höger'], 6)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['inget', 'kål', 'get', 'varg', 'inget', 'get'], ['vänster', 'höger', 'vänster', 'höger'], 6)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['inget', 'kål', 'get', 'varg', 'inget', 'get'], ['vänster', 'höger', 'vänster', 'höger'], 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('övergår_till_med_lasten', ['vänster', 'höger', 'vänster', 'höger'], F, G)",
+      "answers": [
+        "struct('övergår_till_med_lasten', ['vänster', 'höger', 'vänster', 'höger'], ['höger', 'höger', 'vänster', 'höger'], 'inget')",
+        "struct('övergår_till_med_lasten', ['vänster', 'höger', 'vänster', 'höger'], ['höger', 'höger', 'höger', 'höger'], 'get')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['höger', 'höger', 'vänster', 'höger'])",
+      "answers": [
+        "struct('är_säkert', ['höger', 'höger', 'vänster', 'höger'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', H, ['höger', 'höger', 'vänster', 'höger'], 5)",
+      "answers": [
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['varg', 'get', 'kål', 'inget', 'get'], ['höger', 'höger', 'vänster', 'höger'], 5)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['varg', 'get', 'kål', 'inget', 'get'], ['höger', 'höger', 'vänster', 'höger'], 5)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['kål', 'get', 'varg', 'inget', 'get'], ['höger', 'höger', 'vänster', 'höger'], 5)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['kål', 'get', 'varg', 'inget', 'get'], ['höger', 'höger', 'vänster', 'höger'], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('övergår_till_med_lasten', ['höger', 'höger', 'vänster', 'höger'], I, J)",
+      "answers": [
+        "struct('övergår_till_med_lasten', ['höger', 'höger', 'vänster', 'höger'], ['vänster', 'höger', 'vänster', 'höger'], 'inget')",
+        "struct('övergår_till_med_lasten', ['höger', 'höger', 'vänster', 'höger'], ['vänster', 'vänster', 'vänster', 'höger'], 'varg')",
+        "struct('övergår_till_med_lasten', ['höger', 'höger', 'vänster', 'höger'], ['vänster', 'höger', 'vänster', 'vänster'], 'kål')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', K, ['vänster', 'höger', 'vänster', 'höger'], 4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', L, ['höger', 'höger', 'vänster', 'höger'], 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', M, ['vänster', 'höger', 'vänster', 'höger'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', N, ['höger', 'höger', 'vänster', 'höger'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', O, ['vänster', 'höger', 'vänster', 'höger'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['vänster', 'vänster', 'vänster', 'höger'])",
+      "answers": [
+        "struct('är_säkert', ['vänster', 'vänster', 'vänster', 'höger'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', O, ['vänster', 'vänster', 'vänster', 'höger'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['vänster', 'höger', 'vänster', 'vänster'])",
+      "answers": [
+        "struct('är_säkert', ['vänster', 'höger', 'vänster', 'vänster'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', O, ['vänster', 'höger', 'vänster', 'vänster'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['höger', 'höger', 'höger', 'höger'])",
+      "answers": [
+        "struct('är_säkert', ['höger', 'höger', 'höger', 'höger'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', N, ['höger', 'höger', 'höger', 'höger'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['vänster', 'höger', 'höger', 'vänster'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', M, ['vänster', 'vänster', 'vänster', 'höger'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('övergår_till_med_lasten', ['vänster', 'vänster', 'vänster', 'höger'], P, Q)",
+      "answers": [
+        "struct('övergår_till_med_lasten', ['vänster', 'vänster', 'vänster', 'höger'], ['höger', 'vänster', 'vänster', 'höger'], 'inget')",
+        "struct('övergår_till_med_lasten', ['vänster', 'vänster', 'vänster', 'höger'], ['höger', 'höger', 'vänster', 'höger'], 'varg')",
+        "struct('övergår_till_med_lasten', ['vänster', 'vänster', 'vänster', 'höger'], ['höger', 'vänster', 'höger', 'höger'], 'get')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['höger', 'vänster', 'vänster', 'höger'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['höger', 'vänster', 'höger', 'höger'])",
+      "answers": [
+        "struct('är_säkert', ['höger', 'vänster', 'höger', 'höger'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', R, ['höger', 'vänster', 'höger', 'höger'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('övergår_till_med_lasten', ['höger', 'vänster', 'höger', 'höger'], S, T)",
+      "answers": [
+        "struct('övergår_till_med_lasten', ['höger', 'vänster', 'höger', 'höger'], ['vänster', 'vänster', 'höger', 'höger'], 'inget')",
+        "struct('övergår_till_med_lasten', ['höger', 'vänster', 'höger', 'höger'], ['vänster', 'vänster', 'vänster', 'höger'], 'get')",
+        "struct('övergår_till_med_lasten', ['höger', 'vänster', 'höger', 'höger'], ['vänster', 'vänster', 'höger', 'vänster'], 'kål')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['vänster', 'vänster', 'höger', 'vänster'])",
+      "answers": [
+        "struct('är_säkert', ['vänster', 'vänster', 'höger', 'vänster'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', U, ['vänster', 'vänster', 'höger', 'vänster'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', M, ['vänster', 'höger', 'vänster', 'vänster'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('övergår_till_med_lasten', ['vänster', 'höger', 'vänster', 'vänster'], V, W)",
+      "answers": [
+        "struct('övergår_till_med_lasten', ['vänster', 'höger', 'vänster', 'vänster'], ['höger', 'höger', 'vänster', 'vänster'], 'inget')",
+        "struct('övergår_till_med_lasten', ['vänster', 'höger', 'vänster', 'vänster'], ['höger', 'höger', 'höger', 'vänster'], 'get')",
+        "struct('övergår_till_med_lasten', ['vänster', 'höger', 'vänster', 'vänster'], ['höger', 'höger', 'vänster', 'höger'], 'kål')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['höger', 'höger', 'vänster', 'vänster'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['höger', 'höger', 'höger', 'vänster'])",
+      "answers": [
+        "struct('är_säkert', ['höger', 'höger', 'höger', 'vänster'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', X, ['höger', 'höger', 'höger', 'vänster'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('övergår_till_med_lasten', ['höger', 'höger', 'höger', 'vänster'], Y, Z)",
+      "answers": [
+        "struct('övergår_till_med_lasten', ['höger', 'höger', 'höger', 'vänster'], ['vänster', 'höger', 'höger', 'vänster'], 'inget')",
+        "struct('övergår_till_med_lasten', ['höger', 'höger', 'höger', 'vänster'], ['vänster', 'vänster', 'höger', 'vänster'], 'varg')",
+        "struct('övergår_till_med_lasten', ['höger', 'höger', 'höger', 'vänster'], ['vänster', 'höger', 'vänster', 'vänster'], 'get')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', L, ['höger', 'höger', 'höger', 'höger'], 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', K, ['vänster', 'vänster', 'vänster', 'höger'], 4)",
+      "answers": [
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['get', 'kål', 'inget', 'get'], ['vänster', 'vänster', 'vänster', 'höger'], 4)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['get', 'kål', 'inget', 'get'], ['vänster', 'vänster', 'vänster', 'höger'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', A1, ['höger', 'vänster', 'höger', 'höger'], 3)",
+      "answers": [
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['kål', 'inget', 'get'], ['höger', 'vänster', 'höger', 'höger'], 3)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['kål', 'inget', 'get'], ['höger', 'vänster', 'höger', 'höger'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', B1, ['vänster', 'vänster', 'höger', 'vänster'], 2)",
+      "answers": [
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['inget', 'get'], ['vänster', 'vänster', 'höger', 'vänster'], 2)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['inget', 'get'], ['vänster', 'vänster', 'höger', 'vänster'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('övergår_till_med_lasten', ['vänster', 'vänster', 'höger', 'vänster'], C1, D1)",
+      "answers": [
+        "struct('övergår_till_med_lasten', ['vänster', 'vänster', 'höger', 'vänster'], ['höger', 'vänster', 'höger', 'vänster'], 'inget')",
+        "struct('övergår_till_med_lasten', ['vänster', 'vänster', 'höger', 'vänster'], ['höger', 'höger', 'höger', 'vänster'], 'varg')",
+        "struct('övergår_till_med_lasten', ['vänster', 'vänster', 'höger', 'vänster'], ['höger', 'vänster', 'höger', 'höger'], 'kål')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['höger', 'vänster', 'höger', 'vänster'])",
+      "answers": [
+        "struct('är_säkert', ['höger', 'vänster', 'höger', 'vänster'])",
+        "struct('är_säkert', ['höger', 'vänster', 'höger', 'vänster'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', E1, ['höger', 'vänster', 'höger', 'vänster'], 1)",
+      "answers": [
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['get'], ['höger', 'vänster', 'höger', 'vänster'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('övergår_till_med_lasten', ['höger', 'vänster', 'höger', 'vänster'], F1, G1)",
+      "answers": [
+        "struct('övergår_till_med_lasten', ['höger', 'vänster', 'höger', 'vänster'], ['vänster', 'vänster', 'höger', 'vänster'], 'inget')",
+        "struct('övergår_till_med_lasten', ['höger', 'vänster', 'höger', 'vänster'], ['vänster', 'vänster', 'vänster', 'vänster'], 'get')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_säkert', ['vänster', 'vänster', 'vänster', 'vänster'])",
+      "answers": [
+        "struct('är_säkert', ['vänster', 'vänster', 'vänster', 'vänster'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', H1, ['vänster', 'vänster', 'vänster', 'vänster'], 0)",
+      "answers": [
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', [], ['vänster', 'vänster', 'vänster', 'vänster'], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', K, ['vänster', 'höger', 'vänster', 'vänster'], 4)",
+      "answers": [
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['get', 'varg', 'inget', 'get'], ['vänster', 'höger', 'vänster', 'vänster'], 4)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['get', 'varg', 'inget', 'get'], ['vänster', 'höger', 'vänster', 'vänster'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', I1, ['höger', 'höger', 'höger', 'vänster'], 3)",
+      "answers": [
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['varg', 'inget', 'get'], ['höger', 'höger', 'höger', 'vänster'], 3)",
+        "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', ['varg', 'inget', 'get'], ['höger', 'höger', 'höger', 'vänster'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tar_alla_från_till_vänstra_stranden_på_högst_överfarter', H, ['höger', 'höger', 'höger', 'höger'], 5)",
+      "answers": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Besøgskort
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-en-le)
 
@@ -32,5 +32,5 @@ Resultatet **checked** bekræfter begge kort og finder Bob ud fra hans kort. Ali
 
 ```sh
 node bin/eyemind.js examples/registration-badges-da.le
-node bin/eyemind.js --check-proof examples/proof/registration-badges-da-le.js examples/registration-badges-da.le
+node bin/eyemind.js --check-proof examples/proof/registration-badges-da-le.jsonld examples/registration-badges-da.le
 ```

@@ -1,3 +1,4 @@
+import { documentTerms } from '../src/jrl-proofs.js';
 import { readFileSync } from 'node:fs';
 import { assert } from './helpers.js';
 import { compileLe, readTerms, run, write, writeLe } from '../src/index.js';
@@ -23,7 +24,7 @@ function reportAnswers(entry) {
   // The number of answers, numeric values and RDF identifiers stay the same.
   const shape = (term) => typeof term === 'string' ? 'text'
     : term instanceof Struct && term.name !== 'iri' ? [term.name, ...term.args.map(shape)] : write(term);
-  for (const [term] of readTerms(readFileSync(artifactPath('check', entry), 'utf8'))) {
+  for (const [term] of readTerms(documentTerms(readFileSync(artifactPath('check', entry), 'utf8')))) {
     if (term.name !== 'le:answer') continue;
     const [query, ...values] = term.args;
     if (!queries.has(query)) queries.set(query, []);

@@ -1,6 +1,6 @@
 # A voucher of one's own
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/customer-vouchers.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/customer-vouchers.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/customer-vouchers.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/customer-vouchers.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/customer-vouchers.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=customer-vouchers)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/customer-vouchers.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/customer-vouchers.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/customer-vouchers.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/customer-vouchers.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/customer-vouchers.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=customer-vouchers)
 
 ## The question
 
@@ -50,5 +50,5 @@ bindings. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/customer-vouchers.jsonld examples/data/customer-vouchers.jsonld
 node bin/eyemind.js --proof examples/customer-vouchers.jsonld examples/data/customer-vouchers.jsonld
-node bin/eyemind.js --check-proof examples/proof/customer-vouchers.js examples/customer-vouchers.jsonld examples/data/customer-vouchers.jsonld
+node bin/eyemind.js --check-proof examples/proof/customer-vouchers.jsonld examples/customer-vouchers.jsonld examples/data/customer-vouchers.jsonld
 ```

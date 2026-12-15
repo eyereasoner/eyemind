@@ -1,0 +1,21 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 9,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'raporty', 'historia-publikacji', 'raport-pilotażowy', 'chłodzenie', 'pilotaż-dachu', date(2026, 2, 10))",
+    "struct('le:answer', 'raporty', 'historia-publikacji', 'raport-pilotażowy', 'chłodzenie', 'pilotaż-dachu', date(2026, 3, 10))",
+    "struct('le:answer', 'raporty', 'historia-publikacji', 'raport-replikacji', 'niejasny-efekt', 'replikacja-dachu', date(2026, 3, 10))",
+    "struct('le:answer', 'raporty', 'historia-publikacji', 'raport-pilotażowy', 'chłodzenie', 'pilotaż-dachu', date(2026, 4, 10))",
+    "struct('le:answer', 'raporty', 'historia-publikacji', 'raport-skorygowany', 'chłodzenie', 'replikacja-dachu', date(2026, 4, 10))",
+    "struct('le:answer', 'oceny', 'historia-publikacji', date(2026, 1, 31), 'brak-wyników')",
+    "struct('le:answer', 'oceny', 'historia-publikacji', date(2026, 2, 10), 'wstępne-poparcie')",
+    "struct('le:answer', 'oceny', 'historia-publikacji', date(2026, 3, 10), 'mieszane-wyniki')",
+    "struct('le:answer', 'oceny', 'historia-publikacji', date(2026, 4, 10), 'powtórzone-poparcie')"
+  ],
+  "halted": false,
+  "failures": []
+}

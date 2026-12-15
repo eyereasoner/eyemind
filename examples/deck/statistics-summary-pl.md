@@ -2,7 +2,7 @@
 
 *Tabled folds over a list give the count, mean, population variance and standard deviation of eight observations.*
 
-[statistics-summary-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/statistics-summary-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/statistics-summary-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/statistics-summary-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/statistics-summary-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=statistics-summary-pl)
+[statistics-summary-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/statistics-summary-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/statistics-summary-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/statistics-summary-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/statistics-summary-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=statistics-summary-pl)
 
 ## The question
 
@@ -71,5 +71,5 @@ arithmetic over the folded values.
 ```sh
 node bin/eyemind.js examples/statistics-summary-pl.pl
 node bin/eyemind.js --proof examples/statistics-summary-pl.pl
-node bin/eyemind.js --check-proof examples/proof/statistics-summary-pl.js examples/statistics-summary-pl.pl
+node bin/eyemind.js --check-proof examples/proof/statistics-summary-pl.jsonld examples/statistics-summary-pl.pl
 ```

@@ -1,6 +1,6 @@
 # Schema inference
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/schema-inference.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/schema-inference.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/schema-inference.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/schema-inference.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/schema-inference.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=schema-inference)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/schema-inference.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/schema-inference.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/schema-inference.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/schema-inference.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/schema-inference.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=schema-inference)
 
 ## The question
 
@@ -51,5 +51,5 @@ with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/schema-inference.jsonld examples/data/schema-inference.jsonld
 node bin/eyemind.js --proof examples/schema-inference.jsonld examples/data/schema-inference.jsonld
-node bin/eyemind.js --check-proof examples/proof/schema-inference.js examples/schema-inference.jsonld examples/data/schema-inference.jsonld
+node bin/eyemind.js --check-proof examples/proof/schema-inference.jsonld examples/schema-inference.jsonld examples/data/schema-inference.jsonld
 ```

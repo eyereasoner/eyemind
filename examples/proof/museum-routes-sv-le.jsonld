@@ -1,0 +1,390 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vägar', 'öppna dörrar', 'entrén', 'gården', 'galleriet')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vägar', 'öppna dörrar', 'gården', 'östra salen', 'västra salen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vägar', 'öppna dörrar', 'galleriet', 'västra salen', 'atriet')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vägar', 'stängt atrium', 'entrén', 'gården', 'galleriet')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vägar', 'stängt atrium', 'gården', 'östra salen', 'västra salen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vägar', 'stängt atrium', 'galleriet', 'västra salen', 'atriet')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'tillgång', 'öppna dörrar')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'östra salen')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'öppna dörrar'"
+        },
+        {
+          "variable": "X",
+          "value": "'östra salen'"
+        }
+      ],
+      "uses": [
+        "struct('har_en_öppen_dörr_till_utställningen', 'öppna dörrar', 'östra salen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'östra salen')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'stängt atrium'"
+        },
+        {
+          "variable": "X",
+          "value": "'östra salen'"
+        }
+      ],
+      "uses": [
+        "struct('har_en_öppen_dörr_till_utställningen', 'stängt atrium', 'östra salen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'västra salen')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'öppna dörrar'"
+        },
+        {
+          "variable": "X",
+          "value": "'västra salen'"
+        }
+      ],
+      "uses": [
+        "struct('har_en_öppen_dörr_till_utställningen', 'öppna dörrar', 'västra salen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'västra salen')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'stängt atrium'"
+        },
+        {
+          "variable": "X",
+          "value": "'västra salen'"
+        }
+      ],
+      "uses": [
+        "struct('har_en_öppen_dörr_till_utställningen', 'stängt atrium', 'västra salen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'atriet')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'öppna dörrar'"
+        },
+        {
+          "variable": "X",
+          "value": "'atriet'"
+        }
+      ],
+      "uses": [
+        "struct('har_en_öppen_dörr_till_utställningen', 'öppna dörrar', 'atriet')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'gården')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'öppna dörrar'"
+        },
+        {
+          "variable": "X",
+          "value": "'gården'"
+        },
+        {
+          "variable": "Y",
+          "value": "'östra salen'"
+        },
+        {
+          "variable": "Z",
+          "value": "'västra salen'"
+        }
+      ],
+      "uses": [
+        "leder_till_eller_till('öppna dörrar', 'gården', 'östra salen', 'västra salen')",
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'östra salen')",
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'västra salen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'gården')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'stängt atrium'"
+        },
+        {
+          "variable": "X",
+          "value": "'gården'"
+        },
+        {
+          "variable": "Y",
+          "value": "'östra salen'"
+        },
+        {
+          "variable": "Z",
+          "value": "'västra salen'"
+        }
+      ],
+      "uses": [
+        "leder_till_eller_till('stängt atrium', 'gården', 'östra salen', 'västra salen')",
+        "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'östra salen')",
+        "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'västra salen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'galleriet')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'öppna dörrar'"
+        },
+        {
+          "variable": "X",
+          "value": "'galleriet'"
+        },
+        {
+          "variable": "Y",
+          "value": "'västra salen'"
+        },
+        {
+          "variable": "Z",
+          "value": "'atriet'"
+        }
+      ],
+      "uses": [
+        "leder_till_eller_till('öppna dörrar', 'galleriet', 'västra salen', 'atriet')",
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'västra salen')",
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'atriet')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'entrén')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'öppna dörrar'"
+        },
+        {
+          "variable": "X",
+          "value": "'entrén'"
+        },
+        {
+          "variable": "Y",
+          "value": "'gården'"
+        },
+        {
+          "variable": "Z",
+          "value": "'galleriet'"
+        }
+      ],
+      "uses": [
+        "leder_till_eller_till('öppna dörrar', 'entrén', 'gården', 'galleriet')",
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'gården')",
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'galleriet')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('ger_tillgång_till_utställningen', A, B)",
+      "facts": [
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'östra salen')",
+        "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'östra salen')",
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'västra salen')",
+        "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'västra salen')",
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'atriet')",
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'gården')",
+        "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'gården')",
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'galleriet')",
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'entrén')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'vägar', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'vägar', 'öppna dörrar', 'entrén', 'gården', 'galleriet')",
+        "struct('le:answer', 'vägar', 'öppna dörrar', 'gården', 'östra salen', 'västra salen')",
+        "struct('le:answer', 'vägar', 'öppna dörrar', 'galleriet', 'västra salen', 'atriet')",
+        "struct('le:answer', 'vägar', 'stängt atrium', 'entrén', 'gården', 'galleriet')",
+        "struct('le:answer', 'vägar', 'stängt atrium', 'gården', 'östra salen', 'västra salen')",
+        "struct('le:answer', 'vägar', 'stängt atrium', 'galleriet', 'västra salen', 'atriet')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leder_till_eller_till('öppna dörrar', E, F, G)",
+      "answers": [
+        "leder_till_eller_till('öppna dörrar', 'entrén', 'gården', 'galleriet')",
+        "leder_till_eller_till('öppna dörrar', 'gården', 'östra salen', 'västra salen')",
+        "leder_till_eller_till('öppna dörrar', 'galleriet', 'västra salen', 'atriet')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leder_till_eller_till('stängt atrium', E, F, G)",
+      "answers": [
+        "leder_till_eller_till('stängt atrium', 'entrén', 'gården', 'galleriet')",
+        "leder_till_eller_till('stängt atrium', 'gården', 'östra salen', 'västra salen')",
+        "leder_till_eller_till('stängt atrium', 'galleriet', 'västra salen', 'atriet')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'tillgång', H)",
+      "answers": [
+        "struct('le:answer', 'tillgång', 'öppna dörrar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('når_utställningen_på_alla_vägar', 'öppna dörrar', 'alex')",
+      "answers": [
+        "struct('når_utställningen_på_alla_vägar', 'öppna dörrar', 'alex')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'entrén')",
+      "answers": [
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'entrén')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('når_utställningen_på_alla_vägar', 'stängt atrium', 'alex')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'entrén')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leder_till_eller_till(I, J, K, L)",
+      "answers": [
+        "leder_till_eller_till('öppna dörrar', 'entrén', 'gården', 'galleriet')",
+        "leder_till_eller_till('stängt atrium', 'entrén', 'gården', 'galleriet')",
+        "leder_till_eller_till('öppna dörrar', 'gården', 'östra salen', 'västra salen')",
+        "leder_till_eller_till('stängt atrium', 'gården', 'östra salen', 'västra salen')",
+        "leder_till_eller_till('öppna dörrar', 'galleriet', 'västra salen', 'atriet')",
+        "leder_till_eller_till('stängt atrium', 'galleriet', 'västra salen', 'atriet')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'gården')",
+      "answers": [
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'gården')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'galleriet')",
+      "answers": [
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'galleriet')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'gården')",
+      "answers": [
+        "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'gården')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'galleriet')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'östra salen')",
+      "answers": [
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'östra salen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'västra salen')",
+      "answers": [
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'västra salen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'östra salen')",
+      "answers": [
+        "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'östra salen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'västra salen')",
+      "answers": [
+        "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'västra salen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'atriet')",
+      "answers": [
+        "struct('ger_tillgång_till_utställningen', 'öppna dörrar', 'atriet')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ger_tillgång_till_utställningen', 'stängt atrium', 'atriet')",
+      "answers": []
+    }
+  ]
+}

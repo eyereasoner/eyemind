@@ -1,6 +1,6 @@
 # Il Maggiolino con alternative impossibili
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
 
@@ -32,5 +32,5 @@ Il verdetto **checked** conferma che si escludono prima blu e poi carino. Restan
 
 ```sh
 node bin/eyemind.js examples/beetle6-it.le
-node bin/eyemind.js --check-proof examples/proof/beetle6-it-le.js examples/beetle6-it.le
+node bin/eyemind.js --check-proof examples/proof/beetle6-it-le.jsonld examples/beetle6-it.le
 ```

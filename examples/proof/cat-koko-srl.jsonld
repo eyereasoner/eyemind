@@ -1,0 +1,295 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "inf(skolem(3, 'Bcat', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Cat'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(skolem(4, 'Bbsh', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#BritishShortHair'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://eyereasoner.github.io/ns#test'), iri('https://eyereasoner.github.io/ns#is'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://eyereasoner.github.io/ns#Koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Animal'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(skolem(3, 'Bcat', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Cat'))",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Bcat",
+          "value": "skolem(3, 'Bcat', [])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://eyereasoner.github.io/ns#Koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Animal'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://eyereasoner.github.io/ns#Koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Animal'))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(skolem(4, 'Bbsh', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#BritishShortHair'))",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Bbsh",
+          "value": "skolem(4, 'Bbsh', [])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://eyereasoner.github.io/ns#Koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Animal'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://eyereasoner.github.io/ns#test'), iri('https://eyereasoner.github.io/ns#is'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "skolem(3, 'Bcat', [])"
+        },
+        {
+          "variable": "Y",
+          "value": "skolem(4, 'Bbsh', [])"
+        },
+        {
+          "variable": "R",
+          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        }
+      ],
+      "uses": [
+        "rdf(skolem(3, 'Bcat', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Cat'))",
+        "rdf(skolem(4, 'Bbsh', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#BritishShortHair'))",
+        "srl_ne(skolem(3, 'Bcat', []), skolem(4, 'Bbsh', []), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(3, 'Bcat', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Cat'))",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Bcat",
+          "value": "skolem(3, 'Bcat', [])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://eyereasoner.github.io/ns#Koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Animal'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(4, 'Bbsh', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#BritishShortHair'))",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Bbsh",
+          "value": "skolem(4, 'Bbsh', [])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://eyereasoner.github.io/ns#Koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Animal'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://eyereasoner.github.io/ns#test'), iri('https://eyereasoner.github.io/ns#is'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "skolem(3, 'Bcat', [])"
+        },
+        {
+          "variable": "Y",
+          "value": "skolem(4, 'Bbsh', [])"
+        },
+        {
+          "variable": "R",
+          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        }
+      ],
+      "uses": [
+        "rdf(skolem(3, 'Bcat', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Cat'))",
+        "rdf(skolem(4, 'Bbsh', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#BritishShortHair'))",
+        "srl_ne(skolem(3, 'Bcat', []), skolem(4, 'Bbsh', []), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inf(A, B, C)",
+      "facts": [
+        "inf(skolem(3, 'Bcat', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Cat'))",
+        "inf(skolem(4, 'Bbsh', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#BritishShortHair'))",
+        "inf(iri('https://eyereasoner.github.io/ns#test'), iri('https://eyereasoner.github.io/ns#is'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(skolem(3, 'Bcat', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Cat'))",
+        "rdf(skolem(4, 'Bbsh', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#BritishShortHair'))",
+        "rdf(iri('https://eyereasoner.github.io/ns#test'), iri('https://eyereasoner.github.io/ns#is'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inf(A, B, C)",
+      "answers": [
+        "inf(skolem(3, 'Bcat', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Cat'))",
+        "inf(skolem(4, 'Bbsh', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#BritishShortHair'))",
+        "inf(iri('https://eyereasoner.github.io/ns#test'), iri('https://eyereasoner.github.io/ns#is'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "inf(iri('https://eyereasoner.github.io/ns#Koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Animal'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://eyereasoner.github.io/ns#Koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Animal'))",
+      "answers": [
+        "rdf(iri('https://eyereasoner.github.io/ns#Koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Animal'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Cat'))",
+      "answers": [
+        "rdf(skolem(3, 'Bcat', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#Cat'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(E, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#BritishShortHair'))",
+      "answers": [
+        "rdf(skolem(4, 'Bbsh', []), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/ns#BritishShortHair'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ne(skolem(3, 'Bcat', []), skolem(4, 'Bbsh', []), F)",
+      "answers": [
+        "srl_ne(skolem(3, 'Bcat', []), skolem(4, 'Bbsh', []), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_equal(skolem(3, 'Bcat', []), skolem(4, 'Bbsh', []), G)",
+      "answers": [
+        "srl_equal(skolem(3, 'Bcat', []), skolem(4, 'Bbsh', []), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_equal_(skolem(3, 'Bcat', []), skolem(4, 'Bbsh', []), H)",
+      "answers": [
+        "srl_equal_(skolem(3, 'Bcat', []), skolem(4, 'Bbsh', []), 'false')",
+        "srl_equal_(skolem(3, 'Bcat', []), skolem(4, 'Bbsh', []), 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(skolem(3, 'Bcat', []), skolem(4, 'Bbsh', []), _8, J, K)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(skolem(3, 'Bcat', []), L, M)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_boolean(skolem(3, 'Bcat', []), N)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_text_kind(skolem(3, 'Bcat', []), _14)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_text_kind(skolem(3, 'Bcat', []), lang(_15))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_text_kind(skolem(3, 'Bcat', []), lang(_16, _17))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_typed(skolem(3, 'Bcat', []))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_node(skolem(3, 'Bcat', []))",
+      "answers": [
+        "srl_node(skolem(3, 'Bcat', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_term(skolem(4, 'Bbsh', []))",
+      "answers": [
+        "srl_term(skolem(4, 'Bbsh', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_node(skolem(4, 'Bbsh', []))",
+      "answers": [
+        "srl_node(skolem(4, 'Bbsh', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_term(skolem(3, 'Bcat', []))",
+      "answers": [
+        "srl_term(skolem(3, 'Bcat', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": [
+        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "answers": [
+        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "answers": [
+        "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _18, T)",
+      "answers": []
+    }
+  ]
+}

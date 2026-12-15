@@ -1,0 +1,475 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'accessibles', 'Bruxelles')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'accessibles', 'Amsterdam')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'accessibles', 'Paris')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'accessibles', 'Lyon')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'inaccessibles', 'Londres')"
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Amsterdam', 'Bruxelles')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        }
+      ],
+      "uses": [
+        "a_un_train_vers('Amsterdam', 'Bruxelles')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Bruxelles', 'Amsterdam')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "B",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "a_un_train_vers('Bruxelles', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Bruxelles', 'Paris')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "a_un_train_vers('Bruxelles', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Paris', 'Bruxelles')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        }
+      ],
+      "uses": [
+        "a_un_train_vers('Paris', 'Bruxelles')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Paris', 'Lyon')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "a_un_train_vers('Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Londres', 'Paris')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londres'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "a_un_train_vers('Londres', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Amsterdam', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "permet_de_rejoindre('Amsterdam', 'Bruxelles')",
+        "a_un_train_vers('Bruxelles', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Amsterdam', 'Paris')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "C",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "permet_de_rejoindre('Amsterdam', 'Bruxelles')",
+        "a_un_train_vers('Bruxelles', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Bruxelles', 'Bruxelles')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "B",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "C",
+          "value": "'Bruxelles'"
+        }
+      ],
+      "uses": [
+        "permet_de_rejoindre('Bruxelles', 'Amsterdam')",
+        "a_un_train_vers('Amsterdam', 'Bruxelles')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Bruxelles', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "permet_de_rejoindre('Bruxelles', 'Paris')",
+        "a_un_train_vers('Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Paris', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "permet_de_rejoindre('Paris', 'Bruxelles')",
+        "a_un_train_vers('Bruxelles', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Paris', 'Paris')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "C",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "permet_de_rejoindre('Paris', 'Bruxelles')",
+        "a_un_train_vers('Bruxelles', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Londres', 'Bruxelles')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londres'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Bruxelles'"
+        }
+      ],
+      "uses": [
+        "permet_de_rejoindre('Londres', 'Paris')",
+        "a_un_train_vers('Paris', 'Bruxelles')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Londres', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londres'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "permet_de_rejoindre('Londres', 'Paris')",
+        "a_un_train_vers('Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Amsterdam', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "permet_de_rejoindre('Amsterdam', 'Paris')",
+        "a_un_train_vers('Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "permet_de_rejoindre('Londres', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londres'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "permet_de_rejoindre('Londres', 'Bruxelles')",
+        "a_un_train_vers('Bruxelles', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "permet_de_rejoindre(A, B)",
+      "facts": [
+        "permet_de_rejoindre('Amsterdam', 'Bruxelles')",
+        "permet_de_rejoindre('Bruxelles', 'Amsterdam')",
+        "permet_de_rejoindre('Bruxelles', 'Paris')",
+        "permet_de_rejoindre('Paris', 'Bruxelles')",
+        "permet_de_rejoindre('Paris', 'Lyon')",
+        "permet_de_rejoindre('Londres', 'Paris')",
+        "permet_de_rejoindre('Amsterdam', 'Amsterdam')",
+        "permet_de_rejoindre('Amsterdam', 'Paris')",
+        "permet_de_rejoindre('Bruxelles', 'Bruxelles')",
+        "permet_de_rejoindre('Bruxelles', 'Lyon')",
+        "permet_de_rejoindre('Paris', 'Amsterdam')",
+        "permet_de_rejoindre('Paris', 'Paris')",
+        "permet_de_rejoindre('Londres', 'Bruxelles')",
+        "permet_de_rejoindre('Londres', 'Lyon')",
+        "permet_de_rejoindre('Amsterdam', 'Lyon')",
+        "permet_de_rejoindre('Londres', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'accessibles', A)",
+      "answers": [
+        "struct('le:answer', 'accessibles', 'Bruxelles')",
+        "struct('le:answer', 'accessibles', 'Amsterdam')",
+        "struct('le:answer', 'accessibles', 'Paris')",
+        "struct('le:answer', 'accessibles', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permet_de_rejoindre('Amsterdam', B)",
+      "answers": [
+        "permet_de_rejoindre('Amsterdam', 'Bruxelles')",
+        "permet_de_rejoindre('Amsterdam', 'Amsterdam')",
+        "permet_de_rejoindre('Amsterdam', 'Paris')",
+        "permet_de_rejoindre('Amsterdam', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permet_de_rejoindre(C, D)",
+      "answers": [
+        "permet_de_rejoindre('Amsterdam', 'Bruxelles')",
+        "permet_de_rejoindre('Bruxelles', 'Amsterdam')",
+        "permet_de_rejoindre('Bruxelles', 'Paris')",
+        "permet_de_rejoindre('Paris', 'Bruxelles')",
+        "permet_de_rejoindre('Paris', 'Lyon')",
+        "permet_de_rejoindre('Londres', 'Paris')",
+        "permet_de_rejoindre('Amsterdam', 'Amsterdam')",
+        "permet_de_rejoindre('Amsterdam', 'Paris')",
+        "permet_de_rejoindre('Bruxelles', 'Bruxelles')",
+        "permet_de_rejoindre('Bruxelles', 'Lyon')",
+        "permet_de_rejoindre('Paris', 'Amsterdam')",
+        "permet_de_rejoindre('Paris', 'Paris')",
+        "permet_de_rejoindre('Londres', 'Bruxelles')",
+        "permet_de_rejoindre('Londres', 'Lyon')",
+        "permet_de_rejoindre('Amsterdam', 'Lyon')",
+        "permet_de_rejoindre('Londres', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'inaccessibles', E)",
+      "answers": [
+        "struct('le:answer', 'inaccessibles', 'Londres')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_inaccessible_depuis_Amsterdam(F)",
+      "answers": [
+        "est_inaccessible_depuis_Amsterdam('Londres')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permet_de_rejoindre('Amsterdam', 'Amsterdam')",
+      "answers": [
+        "permet_de_rejoindre('Amsterdam', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permet_de_rejoindre('Amsterdam', 'Bruxelles')",
+      "answers": [
+        "permet_de_rejoindre('Amsterdam', 'Bruxelles')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permet_de_rejoindre('Amsterdam', 'Paris')",
+      "answers": [
+        "permet_de_rejoindre('Amsterdam', 'Paris')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permet_de_rejoindre('Amsterdam', 'Lyon')",
+      "answers": [
+        "permet_de_rejoindre('Amsterdam', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permet_de_rejoindre('Amsterdam', 'Londres')",
+      "answers": []
+    }
+  ]
+}

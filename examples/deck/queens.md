@@ -2,7 +2,7 @@
 
 *Place eight queens on a chessboard so that none can attack another.*
 
-[queens.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/queens.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/queens.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/queens.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/queens.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=queens)
+[queens.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/queens.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/queens.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/queens.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/queens.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=queens)
 
 ---
 
@@ -193,7 +193,7 @@ two share a row, a column or a diagonal.
 
 `eyemind --proof` writes down how it reached the answer. The proof records
 the search of the question one call at a time: it holds the claim and 13,886
-call tables; see the [full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/queens.js).
+call tables; see the [full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/queens.jsonld).
 Here are its claim and a few of its tables:
 
 ```js

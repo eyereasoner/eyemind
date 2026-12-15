@@ -2,7 +2,7 @@
 
 *Grammar rules read arithmetic written as text and compute its value.*
 
-[expression-grammar-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/expression-grammar-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/expression-grammar-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/expression-grammar-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/expression-grammar-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=expression-grammar-pl)
+[expression-grammar-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/expression-grammar-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/expression-grammar-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/expression-grammar-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/expression-grammar-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=expression-grammar-pl)
 
 ## The question
 

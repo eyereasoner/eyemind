@@ -1,6 +1,6 @@
 # De Kever met geneste alternatieven
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-en-le)
 
@@ -30,5 +30,5 @@ Het oordeel **checked** bevestigt dat elke tak, ook blauw, de conclusie draagt.
 
 ```sh
 node bin/eyemind.js examples/beetle12-nl.le
-node bin/eyemind.js --check-proof examples/proof/beetle12-nl-le.js examples/beetle12-nl.le
+node bin/eyemind.js --check-proof examples/proof/beetle12-nl-le.jsonld examples/beetle12-nl.le
 ```

@@ -2,7 +2,7 @@
 
 *Thirty years of Easter Sundays, worked out by pure arithmetic.*
 
-[easter.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/easter.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/easter.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/easter.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/easter.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=easter)
+[easter.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/easter.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/easter.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/easter.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/easter.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=easter)
 
 ---
 
@@ -178,7 +178,7 @@ latest April 25 (2038).
 `eyemind --proof` writes down how it reached each conclusion. The full proof
 has 128 lines: the 30 claims, 30 steps and a certificate of one listing and
 61 call tables
-([proof/easter.js](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/easter.js)).
+([proof/easter.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/easter.jsonld)).
 Here are its first and last claims, the steps for 2021 and 2022, and some of
 the call tables:
 
@@ -295,7 +295,7 @@ the church calendar: it says the dates follow from *this* recipe.
 eyemind examples/easter.jsonld            # the 30 dates
 eyemind --proof examples/easter.jsonld    # with the proof
 eyemind -c examples/easter.jsonld
-eyemind --check-proof examples/proof/easter.js examples/easter.jsonld
+eyemind --check-proof examples/proof/easter.jsonld examples/easter.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=easter).

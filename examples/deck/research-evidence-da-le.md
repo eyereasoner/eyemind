@@ -1,6 +1,6 @@
 # Forskningsbelæg i udvikling
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le)
 
@@ -38,7 +38,7 @@ Resultatet **checked** bekræfter, at hver vurdering valgte de rigtige rapporter
 
 ```sh
 node bin/eyemind.js examples/research-evidence-da.le
-node bin/eyemind.js --check-proof examples/proof/research-evidence-da-le.js examples/research-evidence-da.le
+node bin/eyemind.js --check-proof examples/proof/research-evidence-da-le.jsonld examples/research-evidence-da.le
 ```
 
 Flyt rettelsen til `2026-04-11`: vurderingen den 10. april forbliver så blandede-fund, og outputtet viser afvigelserne.

@@ -1,6 +1,6 @@
 # Il lupo, la capra e il cavolo
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le)
 
@@ -31,5 +31,5 @@ Il verdetto **checked** conferma due piani di sette traversate. In entrambi la c
 
 ```sh
 node bin/eyemind.js examples/river-crossing-it.le
-node bin/eyemind.js --check-proof examples/proof/river-crossing-it-le.js examples/river-crossing-it.le
+node bin/eyemind.js --check-proof examples/proof/river-crossing-it-le.jsonld examples/river-crossing-it.le
 ```

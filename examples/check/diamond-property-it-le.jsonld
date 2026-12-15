@@ -1,0 +1,19 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 7,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'confluenze', 'biforcazione unita', 'punta')",
+    "struct('le:answer', 'diamanti', 'biforcazione unita', 'originale', 'verificata')",
+    "struct('le:answer', 'diamanti', 'biforcazione unita', 'chiusura riflessiva', 'verificata')",
+    "struct('le:answer', 'diamanti', 'arco isolato', 'chiusura riflessiva', 'verificata')",
+    "struct('le:answer', 'diamanti', 'arco isolato', 'originale', 'violata')",
+    "struct('le:answer', 'diamanti', 'biforcazione aperta', 'originale', 'violata')",
+    "struct('le:answer', 'diamanti', 'biforcazione aperta', 'chiusura riflessiva', 'violata')"
+  ],
+  "halted": false,
+  "failures": []
+}

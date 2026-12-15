@@ -1,6 +1,6 @@
 # Existential rules
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/existential-rules.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/existential-rules.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/existential-rules.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/existential-rules.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/existential-rules.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=existential-rules)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/existential-rules.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/existential-rules.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/existential-rules.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/existential-rules.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/existential-rules.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=existential-rules)
 
 ## The question
 
@@ -54,5 +54,5 @@ invented node is the one its firing names. The report ends with
 ```sh
 node bin/eyemind.js examples/existential-rules.jsonld examples/data/existential-rules.jsonld
 node bin/eyemind.js --proof examples/existential-rules.jsonld examples/data/existential-rules.jsonld
-node bin/eyemind.js --check-proof examples/proof/existential-rules.js examples/existential-rules.jsonld examples/data/existential-rules.jsonld
+node bin/eyemind.js --check-proof examples/proof/existential-rules.jsonld examples/existential-rules.jsonld examples/data/existential-rules.jsonld
 ```

@@ -2,7 +2,7 @@
 
 *Quelles heures étaient au-dessus de la valeur limite horaire, et pourquoi une mesure manque-t-elle ?*
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/nitrogen-dioxide-fr.le) · [Données Turtle](https://github.com/eyereasoner/eyemind/blob/main/examples/data/nitrogen-dioxide-fr.ttl) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/nitrogen-dioxide-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/nitrogen-dioxide-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/nitrogen-dioxide-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=nitrogen-dioxide-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/nitrogen-dioxide-fr.le) · [Données Turtle](https://github.com/eyereasoner/eyemind/blob/main/examples/data/nitrogen-dioxide-fr.ttl) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/nitrogen-dioxide-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/nitrogen-dioxide-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/nitrogen-dioxide-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=nitrogen-dioxide-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-nl-le)
 
@@ -92,7 +92,7 @@ rassemblent toutes les heures de tableaux complets.
 
 ```sh
 node bin/eyemind.js examples/nitrogen-dioxide-fr.le examples/data/nitrogen-dioxide-fr.ttl
-node bin/eyemind.js --check-proof examples/proof/nitrogen-dioxide-fr-le.js examples/nitrogen-dioxide-fr.le examples/data/nitrogen-dioxide-fr.ttl
+node bin/eyemind.js --check-proof examples/proof/nitrogen-dioxide-fr-le.jsonld examples/nitrogen-dioxide-fr.le examples/data/nitrogen-dioxide-fr.ttl
 node bin/eyemind.js --explain examples/nitrogen-dioxide-fr.le examples/data/nitrogen-dioxide-fr.ttl
 ```
 

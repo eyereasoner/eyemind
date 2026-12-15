@@ -1,6 +1,6 @@
 # Euklides algoritm
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=euclid-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=euclid-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/euclid-en-le)
 
@@ -37,5 +37,5 @@ Utlåtandet **checked** bekräftar delarna, multiplarna och de förkortade bråk
 
 ```sh
 node bin/eyemind.js examples/euclid-sv.le
-node bin/eyemind.js --check-proof examples/proof/euclid-sv-le.js examples/euclid-sv.le
+node bin/eyemind.js --check-proof examples/proof/euclid-sv-le.jsonld examples/euclid-sv.le
 ```

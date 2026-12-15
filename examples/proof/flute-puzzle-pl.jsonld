@@ -1,0 +1,455 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['sandy'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Step",
+      "fact": "solution('sandy')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Doctor",
+          "value": "'pat'"
+        },
+        {
+          "variable": "Lawyer",
+          "value": "'chris'"
+        },
+        {
+          "variable": "Engineer",
+          "value": "'sandy'"
+        },
+        {
+          "variable": "Piano",
+          "value": "'chris'"
+        },
+        {
+          "variable": "Violin",
+          "value": "'pat'"
+        },
+        {
+          "variable": "Flute",
+          "value": "'sandy'"
+        }
+      ],
+      "uses": [
+        "uniq_people('pat', 'chris', 'sandy')",
+        "uniq_people('chris', 'pat', 'sandy')",
+        "not_unify('chris', 'pat')",
+        "unify('chris', 'chris')",
+        "not_unify('sandy', 'chris')",
+        "unify('pat', 'pat')",
+        "not_unify('sandy', 'pat')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "uniq_people('pat', 'chris', 'sandy')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'pat'"
+        },
+        {
+          "variable": "B",
+          "value": "'chris'"
+        },
+        {
+          "variable": "C",
+          "value": "'sandy'"
+        }
+      ],
+      "uses": [
+        "person('pat')",
+        "person('chris')",
+        "person('sandy')",
+        "not_unify('pat', 'chris')",
+        "not_unify('pat', 'sandy')",
+        "not_unify('chris', 'sandy')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "uniq_people('chris', 'pat', 'sandy')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'chris'"
+        },
+        {
+          "variable": "B",
+          "value": "'pat'"
+        },
+        {
+          "variable": "C",
+          "value": "'sandy'"
+        }
+      ],
+      "uses": [
+        "person('chris')",
+        "person('pat')",
+        "person('sandy')",
+        "not_unify('chris', 'pat')",
+        "not_unify('chris', 'sandy')",
+        "not_unify('pat', 'sandy')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "uniq_people('chris', 'sandy', 'pat')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'chris'"
+        },
+        {
+          "variable": "B",
+          "value": "'sandy'"
+        },
+        {
+          "variable": "C",
+          "value": "'pat'"
+        }
+      ],
+      "uses": [
+        "person('chris')",
+        "person('sandy')",
+        "person('pat')",
+        "not_unify('chris', 'sandy')",
+        "not_unify('chris', 'pat')",
+        "not_unify('sandy', 'pat')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "uniq_people('sandy', 'chris', 'pat')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'sandy'"
+        },
+        {
+          "variable": "B",
+          "value": "'chris'"
+        },
+        {
+          "variable": "C",
+          "value": "'pat'"
+        }
+      ],
+      "uses": [
+        "person('sandy')",
+        "person('chris')",
+        "person('pat')",
+        "not_unify('sandy', 'chris')",
+        "not_unify('sandy', 'pat')",
+        "not_unify('chris', 'pat')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "uniq_people('sandy', 'pat', 'chris')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'sandy'"
+        },
+        {
+          "variable": "B",
+          "value": "'pat'"
+        },
+        {
+          "variable": "C",
+          "value": "'chris'"
+        }
+      ],
+      "uses": [
+        "person('sandy')",
+        "person('pat')",
+        "person('chris')",
+        "not_unify('sandy', 'pat')",
+        "not_unify('sandy', 'chris')",
+        "not_unify('pat', 'chris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "uniq_people('pat', 'sandy', 'chris')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'pat'"
+        },
+        {
+          "variable": "B",
+          "value": "'sandy'"
+        },
+        {
+          "variable": "C",
+          "value": "'chris'"
+        }
+      ],
+      "uses": [
+        "person('pat')",
+        "person('sandy')",
+        "person('chris')",
+        "not_unify('pat', 'sandy')",
+        "not_unify('pat', 'chris')",
+        "not_unify('sandy', 'chris')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "solution(A)",
+      "facts": [
+        "solution('sandy')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "uniq_people(A, B, C)",
+      "facts": [
+        "uniq_people('chris', 'sandy', 'pat')",
+        "uniq_people('chris', 'pat', 'sandy')",
+        "uniq_people('sandy', 'chris', 'pat')",
+        "uniq_people('sandy', 'pat', 'chris')",
+        "uniq_people('pat', 'chris', 'sandy')",
+        "uniq_people('pat', 'sandy', 'chris')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, ['sandy'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "solution(B)",
+      "answers": [
+        "solution('sandy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "uniq_people(C, D, E)",
+      "answers": [
+        "uniq_people('chris', 'sandy', 'pat')",
+        "uniq_people('chris', 'pat', 'sandy')",
+        "uniq_people('sandy', 'chris', 'pat')",
+        "uniq_people('sandy', 'pat', 'chris')",
+        "uniq_people('pat', 'chris', 'sandy')",
+        "uniq_people('pat', 'sandy', 'chris')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 2)",
+      "answers": [
+        "struct('$pl:check', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "solution('sandy')",
+      "answers": [
+        "solution('sandy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "solution('chris')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "solution('pat')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['sandy']], _5)",
+      "answers": [
+        "struct('$pl:distinct', [['sandy']], [['sandy']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['sandy']], _6)",
+      "answers": [
+        "struct('$pl:count', [['sandy']], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['sandy']], 0, H)",
+      "answers": [
+        "struct('$pl:count', [['sandy']], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 1, I)",
+      "answers": [
+        "struct('$pl:count', [], 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['chris', 'pat', 'sandy'], ['chris', 'sandy', 'pat'], ['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], _9)",
+      "answers": [
+        "struct('$pl:distinct', [['chris', 'pat', 'sandy'], ['chris', 'sandy', 'pat'], ['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], [['chris', 'pat', 'sandy'], ['chris', 'sandy', 'pat'], ['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['chris', 'sandy', 'pat'], ['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], K)",
+      "answers": [
+        "struct('$pl:distinct', [['chris', 'sandy', 'pat'], ['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], [['chris', 'sandy', 'pat'], ['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], L)",
+      "answers": [
+        "struct('$pl:distinct', [['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], [['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], M)",
+      "answers": [
+        "struct('$pl:distinct', [['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], [['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], N)",
+      "answers": [
+        "struct('$pl:distinct', [['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], [['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['sandy', 'pat', 'chris']], O)",
+      "answers": [
+        "struct('$pl:distinct', [['sandy', 'pat', 'chris']], [['sandy', 'pat', 'chris']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['chris', 'pat', 'sandy'], ['chris', 'sandy', 'pat'], ['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], _15)",
+      "answers": [
+        "struct('$pl:count', [['chris', 'pat', 'sandy'], ['chris', 'sandy', 'pat'], ['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['chris', 'pat', 'sandy'], ['chris', 'sandy', 'pat'], ['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], 0, Q)",
+      "answers": [
+        "struct('$pl:count', [['chris', 'pat', 'sandy'], ['chris', 'sandy', 'pat'], ['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], 0, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['chris', 'sandy', 'pat'], ['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], 1, R)",
+      "answers": [
+        "struct('$pl:count', [['chris', 'sandy', 'pat'], ['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], 1, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], 2, S)",
+      "answers": [
+        "struct('$pl:count', [['pat', 'chris', 'sandy'], ['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], 2, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], 3, T)",
+      "answers": [
+        "struct('$pl:count', [['pat', 'sandy', 'chris'], ['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], 3, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], 4, U)",
+      "answers": [
+        "struct('$pl:count', [['sandy', 'chris', 'pat'], ['sandy', 'pat', 'chris']], 4, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['sandy', 'pat', 'chris']], 5, V)",
+      "answers": [
+        "struct('$pl:count', [['sandy', 'pat', 'chris']], 5, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 6, W)",
+      "answers": [
+        "struct('$pl:count', [], 6, 6)"
+      ]
+    }
+  ]
+}

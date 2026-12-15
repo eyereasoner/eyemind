@@ -1,6 +1,6 @@
 # Collatz sequences
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/collatz.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/collatz.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/collatz.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/collatz.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=collatz)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/collatz.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/collatz.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/collatz.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/collatz.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=collatz)
 
 ## The question
 
@@ -55,5 +55,5 @@ these twenty starting values; it says nothing about others.
 ```sh
 node bin/eyemind.js examples/collatz.jsonld
 node bin/eyemind.js --proof examples/collatz.jsonld
-node bin/eyemind.js --check-proof examples/proof/collatz.js examples/collatz.jsonld
+node bin/eyemind.js --check-proof examples/proof/collatz.jsonld examples/collatz.jsonld
 ```

@@ -1,0 +1,209 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['milo'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['luna'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, [])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a('milo', 'animal')",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Animal",
+          "value": "'milo'"
+        }
+      ],
+      "uses": [
+        "is_a('milo', 'cat')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a('milo', 'cat')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a('luna', 'animal')",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Animal",
+          "value": "'luna'"
+        }
+      ],
+      "uses": [
+        "is_a('luna', 'cat')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a('luna', 'cat')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_a(A, B)",
+      "facts": [
+        "is_a('milo', 'animal')",
+        "is_a('luna', 'animal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, ['milo'])",
+        "struct('$pl:answer', 1, ['luna'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a(B, 'animal')",
+      "answers": [
+        "is_a('milo', 'animal')",
+        "is_a('luna', 'animal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a(C, 'cat')",
+      "answers": [
+        "is_a('milo', 'cat')",
+        "is_a('luna', 'cat')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [])",
+      "answers": [
+        "struct('$pl:answer', 2, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a('milo', 'animal')",
+      "answers": [
+        "is_a('milo', 'animal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a('milo', 'dog')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a('luna', 'animal')",
+      "answers": [
+        "is_a('luna', 'animal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['luna'], ['milo']], _3)",
+      "answers": [
+        "struct('$pl:distinct', [['luna'], ['milo']], [['luna'], ['milo']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['milo']], E)",
+      "answers": [
+        "struct('$pl:distinct', [['milo']], [['milo']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['luna'], ['milo']], _5)",
+      "answers": [
+        "struct('$pl:count', [['luna'], ['milo']], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['luna'], ['milo']], 0, G)",
+      "answers": [
+        "struct('$pl:count', [['luna'], ['milo']], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['milo']], 1, H)",
+      "answers": [
+        "struct('$pl:count', [['milo']], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 2, I)",
+      "answers": [
+        "struct('$pl:count', [], 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    }
+  ]
+}

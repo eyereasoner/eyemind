@@ -1,6 +1,6 @@
 # Ein Bahnnetz mit Zyklen
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=train-network-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=train-network-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/train-network-nl-le)
 
@@ -34,5 +34,5 @@ Das Urteil **checked** bestätigt die Hülle der Verbindungen einschließlich de
 
 ```sh
 node bin/eyemind.js examples/train-network-de.le
-node bin/eyemind.js --check-proof examples/proof/train-network-de-le.js examples/train-network-de.le
+node bin/eyemind.js --check-proof examples/proof/train-network-de-le.jsonld examples/train-network-de.le
 ```

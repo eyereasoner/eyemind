@@ -1,0 +1,22 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 10,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'braki', 'drzewa', 'drzewo-centrum', 'dopuszczalność', 'zgoda-sąsiada')",
+    "struct('le:answer', 'braki', 'drzewa', 'drzewo-centrum', 'prawo-sprzeciwu', 'wyższe-niż-mur-graniczny')",
+    "struct('le:answer', 'braki', 'drzewa', 'drzewo-centrum', 'odszkodowanie', 'data-wezwania')",
+    "struct('le:answer', 'braki', 'drzewa', 'drzewo-zewnętrzne', 'dopuszczalność', 'zgoda-sąsiada')",
+    "struct('le:answer', 'braki', 'drzewa', 'drzewo-zewnętrzne', 'prawo-sprzeciwu', 'wyższe-niż-mur-graniczny')",
+    "struct('le:answer', 'braki', 'drzewa', 'drzewo-zewnętrzne', 'odszkodowanie', 'data-wezwania')",
+    "struct('le:answer', 'centymetry', 'drzewa', 'drzewo-centrum', 100, 'fictieve APV 2.75')",
+    "struct('le:answer', 'centymetry', 'drzewa', 'drzewo-zewnętrzne', 200, 'BW 5:42 lid 2')",
+    "struct('le:answer', 'metry', 'drzewa', 'drzewo-centrum', 1)",
+    "struct('le:answer', 'metry', 'drzewa', 'drzewo-zewnętrzne', 2)"
+  ],
+  "halted": false,
+  "failures": []
+}

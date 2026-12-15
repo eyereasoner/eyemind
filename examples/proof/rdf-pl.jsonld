@@ -1,0 +1,88 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['https://example.org/Socrates'])"
+    },
+    {
+      "@type": "Step",
+      "fact": "triple('https://example.org/Socrates', 'type', 'https://example.org/Mortal')",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Thing",
+          "value": "'https://example.org/Socrates'"
+        },
+        {
+          "variable": "Class",
+          "value": "'https://example.org/Human'"
+        },
+        {
+          "variable": "Superclass",
+          "value": "'https://example.org/Mortal'"
+        }
+      ],
+      "uses": [
+        "triple('https://example.org/Socrates', 'type', 'https://example.org/Human')",
+        "triple('https://example.org/Human', 'subclass', 'https://example.org/Mortal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "triple('https://example.org/Socrates', 'type', 'https://example.org/Human')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "triple('https://example.org/Human', 'subclass', 'https://example.org/Mortal')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "triple(A, B, C)",
+      "facts": [
+        "triple('https://example.org/Socrates', 'type', 'https://example.org/Mortal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, ['https://example.org/Socrates'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "triple(B, 'type', 'https://example.org/Mortal')",
+      "answers": [
+        "triple('https://example.org/Socrates', 'type', 'https://example.org/Mortal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "triple(C, 'type', D)",
+      "answers": [
+        "triple('https://example.org/Socrates', 'type', 'https://example.org/Mortal')",
+        "triple('https://example.org/Socrates', 'type', 'https://example.org/Human')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "triple('https://example.org/Mortal', 'subclass', E)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "triple('https://example.org/Human', 'subclass', E)",
+      "answers": [
+        "triple('https://example.org/Human', 'subclass', 'https://example.org/Mortal')"
+      ]
+    }
+  ]
+}

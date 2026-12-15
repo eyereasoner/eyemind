@@ -1,0 +1,201 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mais-rápidos', 'cidade', ['átrio', 'biblioteca', 'porto'], 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mais-rápidos', 'cidade', ['átrio', 'jardim', 'porto'], 10)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'mais-rápidos', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'mais-rápidos', 'cidade', ['átrio', 'biblioteca', 'porto'], 10)",
+        "struct('le:answer', 'mais-rápidos', 'cidade', ['átrio', 'jardim', 'porto'], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_um_de_os_percursos_mais_rápidos_de_a_em_minutos', 'cidade', D, 'átrio', 'porto', E)",
+      "answers": [
+        "struct('é_um_de_os_percursos_mais_rápidos_de_a_em_minutos', 'cidade', ['átrio', 'biblioteca', 'porto'], 'átrio', 'porto', 10)",
+        "struct('é_um_de_os_percursos_mais_rápidos_de_a_em_minutos', 'cidade', ['átrio', 'jardim', 'porto'], 'átrio', 'porto', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', F, 'átrio', 'porto', G, 4)",
+      "answers": [
+        "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', ['átrio', 'porto'], 'átrio', 'porto', 15, 4)",
+        "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', ['átrio', 'biblioteca', 'porto'], 'átrio', 'porto', 10, 4)",
+        "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', ['átrio', 'jardim', 'porto'], 'átrio', 'porto', 10, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', H, 'biblioteca', 'porto', I, 3)",
+      "answers": [
+        "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', ['biblioteca', 'porto'], 'biblioteca', 'porto', 6, 3)",
+        "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', ['biblioteca', 'átrio', 'porto'], 'biblioteca', 'porto', 17, 3)",
+        "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', ['biblioteca', 'átrio', 'jardim', 'porto'], 'biblioteca', 'porto', 12, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', J, 'porto', 'porto', K, 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', J, 'átrio', 'porto', K, 2)",
+      "answers": [
+        "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', ['átrio', 'porto'], 'átrio', 'porto', 15, 2)",
+        "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', ['átrio', 'biblioteca', 'porto'], 'átrio', 'porto', 10, 2)",
+        "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', ['átrio', 'jardim', 'porto'], 'átrio', 'porto', 10, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', L, 'biblioteca', 'porto', M, 1)",
+      "answers": [
+        "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', ['biblioteca', 'porto'], 'biblioteca', 'porto', 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'átrio', ['biblioteca', 'porto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'átrio', ['porto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'átrio', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', L, 'jardim', 'porto', M, 1)",
+      "answers": [
+        "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', ['jardim', 'porto'], 'jardim', 'porto', 7, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'átrio', ['jardim', 'porto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', L, 'porto', 'porto', M, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', ['átrio', 'porto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', ['porto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', ['átrio', 'biblioteca', 'porto'])",
+      "answers": [
+        "struct('le:member', 'biblioteca', ['átrio', 'biblioteca', 'porto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', ['biblioteca', 'porto'])",
+      "answers": [
+        "struct('le:member', 'biblioteca', ['biblioteca', 'porto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', ['átrio', 'jardim', 'porto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', ['jardim', 'porto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'átrio', ['biblioteca', 'átrio', 'porto'])",
+      "answers": [
+        "struct('le:member', 'átrio', ['biblioteca', 'átrio', 'porto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'átrio', ['átrio', 'porto'])",
+      "answers": [
+        "struct('le:member', 'átrio', ['átrio', 'porto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'átrio', ['biblioteca', 'átrio', 'jardim', 'porto'])",
+      "answers": [
+        "struct('le:member', 'átrio', ['biblioteca', 'átrio', 'jardim', 'porto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'átrio', ['átrio', 'jardim', 'porto'])",
+      "answers": [
+        "struct('le:member', 'átrio', ['átrio', 'jardim', 'porto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', H, 'jardim', 'porto', I, 3)",
+      "answers": [
+        "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', ['jardim', 'porto'], 'jardim', 'porto', 7, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('leva_de_a_em_minutos_com_até_caminhos', 'cidade', H, 'porto', 'porto', I, 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 10, 15], N)",
+      "answers": [
+        "struct('le:min', [10, 10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 15], O)",
+      "answers": [
+        "struct('le:min', [10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [15], P)",
+      "answers": [
+        "struct('le:min', [15], 15)"
+      ]
+    }
+  ]
+}

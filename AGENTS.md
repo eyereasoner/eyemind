@@ -85,7 +85,7 @@ goals, and keep error messages specific and user-facing text direct.
     of `parseXml` in `xml.js`, and writes RDF/XML; `jsonld.js` deserializes
     JSON-LD 1.2 to RDF and serializes RDF as JSON-LD; `jsonld-rules.js`
     compiles `.jrl` facts, rules and queries, whose patterns are JSON-LD graphs and whose ordered goals
-    call logical relations, to LS, with `quote` graph terms matched up to isomorphism as Notation3 defines them, as described in `JRL-SPEC.md`; it holds the published context that
+    call logical relations, to LS, with `quote` graph terms matched up to isomorphism as Notation3 defines them, as described in `LS-SPEC.md`; it holds the published context that
     `logic-script.jsonld` repeats for Pages, and `logic-script.html` sends the `ls:` namespace to the
     specification; `jrl-proofs.js` writes proofs and check reports as JSON-LD Rules and reads a JRL proof back as the LS proof it holds, term by term, for the LS checker; `jelly.js` reads and
     writes Jelly, with its own Protocol Buffers wire format, and reads its
@@ -143,17 +143,17 @@ goals, and keep error messages specific and user-facing text direct.
   `examples/proof/` and `examples/check/` hold each one's saved conclusions,
   proof and check report; `examples/deck/` a card deck per example. Outputs
   use the input format’s default (`.jsonld` for a Logic Script program, `.n3`, `.le`, `.ttl`, or `.srj` for a SPARQL query; `.txt` for the text
-  report); proofs and check reports are `.js` for every example. Every file of an example is named after the example, and the
+  report); proofs and check reports are `.jsonld` for every example. Every file of an example is named after the example, and the
   name of an N3, SRL or SPARQL query example ends in `-n3`, `-srl` or `-rq`: `socrates.jsonld`,
   `socrates-n3.n3` and `socrates-srl.srl` with
   `data/annotation-n3.ttl`, `output/socrates-srl.ttl`,
-  `proof/socrates-n3.js`, `check/socrates-n3.js` and
+  `proof/socrates-n3.jsonld`, `check/socrates-n3.jsonld` and
   `deck/socrates-n3.md`. TriG joins N3 as quoted `graph:content` formulas.
   Logical English examples use one English stem across translations, with
   `name-en.le`, `name-nl.le`, `name-es.le` and so on for sources and conclusions.
   The catalog, decks, proofs and check reports use `name-en-le`, `name-nl-le`
   and `name-es-le` as stems. This gives Polish LE and Prolog distinct names
-  for their decks and proofs. Prolog uses `name-pl.pl` and `name-pl.js`.
+  for their decks and proofs. Prolog uses `name-pl.pl` and `name-pl.jsonld` for its proof.
   SPARQL query examples use `name-rq.rq` with data in
   `examples/data/name-rq.ttl`. SELECT and ASK save SPARQL JSON results in
   `output/name-rq.srj`. CONSTRUCT and DESCRIBE save Turtle in
@@ -161,7 +161,7 @@ goals, and keep error messages specific and user-facing text direct.
   flag such as `owl2rl` runs the query on that profile's entailments.
   A Logic Script program states logical facts itself, or matches JSON-LD graph patterns against
   RDF data in `examples/data/NAME.jsonld`; the pattern examples, most of them ports of an example
-  of another input language, together cover the kinds of rule pattern of `JRL-SPEC.md`. A deck
+  of another input language, together cover the kinds of rule pattern of `LS-SPEC.md`. A deck
   quotes its program in ```json blocks, verbatim (`test/decks.test.js` checks it), and shows
   answers as terms. Programs are laid out one statement per line when short, or over several
   lines; programs over 1 MB keep one statement a line. `test/programs/` holds small programs
@@ -188,7 +188,7 @@ goals, and keep error messages specific and user-facing text direct.
   them at the end of each chapter's file, after the hand-written cases.
 - `pl-conformance/`: black-box cases from PL-SPEC.md and ISO/IEC 13211-1 queries, in the same
   format, with a separate runner and manifest; the browser runner takes `?suite=pl`.
-- `jrl-conformance/`: black-box cases from JRL-SPEC.md in the same format, with a separate runner and manifest;
+- `jrl-conformance/`: black-box cases from the JSON-LD sections of LS-SPEC.md, with a separate runner and manifest;
   the browser runner takes `?suite=jrl`.
 - `test/`: `run.js` runs every `*.test.js` module, all four conformance suites and
   the playground tests of `playground.js` in a headless Chrome that

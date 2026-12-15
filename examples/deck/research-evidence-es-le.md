@@ -1,6 +1,6 @@
 # Evidencia de investigación en evolución
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le)
 
@@ -38,7 +38,7 @@ El veredicto **checked** confirma que cada revisión eligió los informes correc
 
 ```sh
 node bin/eyemind.js examples/research-evidence-es.le
-node bin/eyemind.js --check-proof examples/proof/research-evidence-es-le.js examples/research-evidence-es.le
+node bin/eyemind.js --check-proof examples/proof/research-evidence-es-le.jsonld examples/research-evidence-es.le
 ```
 
 Mueva la corrección a `2026-04-11`: la revisión del 10 de abril sigue en hallazgos-mixtos, y la salida señala las diferencias.

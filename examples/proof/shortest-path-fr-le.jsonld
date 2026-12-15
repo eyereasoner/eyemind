@@ -1,0 +1,201 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'optimaux', 'ville', ['atrium', 'bibliothèque', 'port'], 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'optimaux', 'ville', ['atrium', 'jardin', 'port'], 10)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'optimaux', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'optimaux', 'ville', ['atrium', 'bibliothèque', 'port'], 10)",
+        "struct('le:answer', 'optimaux', 'ville', ['atrium', 'jardin', 'port'], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_un_itinéraire_optimal_de_à_en_minutes', 'ville', D, 'atrium', 'port', E)",
+      "answers": [
+        "struct('est_un_itinéraire_optimal_de_à_en_minutes', 'ville', ['atrium', 'bibliothèque', 'port'], 'atrium', 'port', 10)",
+        "struct('est_un_itinéraire_optimal_de_à_en_minutes', 'ville', ['atrium', 'jardin', 'port'], 'atrium', 'port', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', F, 'atrium', 'port', G, 4)",
+      "answers": [
+        "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', ['atrium', 'port'], 'atrium', 'port', 15, 4)",
+        "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', ['atrium', 'bibliothèque', 'port'], 'atrium', 'port', 10, 4)",
+        "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', ['atrium', 'jardin', 'port'], 'atrium', 'port', 10, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', H, 'bibliothèque', 'port', I, 3)",
+      "answers": [
+        "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', ['bibliothèque', 'port'], 'bibliothèque', 'port', 6, 3)",
+        "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', ['bibliothèque', 'atrium', 'port'], 'bibliothèque', 'port', 17, 3)",
+        "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', ['bibliothèque', 'atrium', 'jardin', 'port'], 'bibliothèque', 'port', 12, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', J, 'port', 'port', K, 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', J, 'atrium', 'port', K, 2)",
+      "answers": [
+        "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', ['atrium', 'port'], 'atrium', 'port', 15, 2)",
+        "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', ['atrium', 'bibliothèque', 'port'], 'atrium', 'port', 10, 2)",
+        "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', ['atrium', 'jardin', 'port'], 'atrium', 'port', 10, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', L, 'bibliothèque', 'port', M, 1)",
+      "answers": [
+        "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', ['bibliothèque', 'port'], 'bibliothèque', 'port', 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['bibliothèque', 'port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', L, 'jardin', 'port', M, 1)",
+      "answers": [
+        "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', ['jardin', 'port'], 'jardin', 'port', 7, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['jardin', 'port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', L, 'port', 'port', M, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliothèque', ['atrium', 'port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliothèque', ['port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliothèque', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliothèque', ['atrium', 'bibliothèque', 'port'])",
+      "answers": [
+        "struct('le:member', 'bibliothèque', ['atrium', 'bibliothèque', 'port'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliothèque', ['bibliothèque', 'port'])",
+      "answers": [
+        "struct('le:member', 'bibliothèque', ['bibliothèque', 'port'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliothèque', ['atrium', 'jardin', 'port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'bibliothèque', ['jardin', 'port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['bibliothèque', 'atrium', 'port'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['bibliothèque', 'atrium', 'port'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['atrium', 'port'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['atrium', 'port'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['bibliothèque', 'atrium', 'jardin', 'port'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['bibliothèque', 'atrium', 'jardin', 'port'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['atrium', 'jardin', 'port'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['atrium', 'jardin', 'port'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', H, 'jardin', 'port', I, 3)",
+      "answers": [
+        "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', ['jardin', 'port'], 'jardin', 'port', 7, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('mène_de_à_en_minutes_par_à_le_plus_chemins', 'ville', H, 'port', 'port', I, 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 10, 15], N)",
+      "answers": [
+        "struct('le:min', [10, 10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 15], O)",
+      "answers": [
+        "struct('le:min', [10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [15], P)",
+      "answers": [
+        "struct('le:min', [15], 15)"
+      ]
+    }
+  ]
+}

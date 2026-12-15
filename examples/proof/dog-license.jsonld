@@ -1,0 +1,179 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "dog_count('alice', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "dog_count('bob', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "requires('alice', 'dog_license')"
+    },
+    {
+      "@type": "Step",
+      "fact": "dog_count('alice', 5)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Owner",
+          "value": "'alice'"
+        },
+        {
+          "variable": "Dog",
+          "value": "A"
+        },
+        {
+          "variable": "Dogs",
+          "value": "['dog1', 'dog2', 'dog3', 'dog4', 'dog5']"
+        },
+        {
+          "variable": "N",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "owner('alice')",
+        "findall(A, owns('alice', A), ['dog1', 'dog2', 'dog3', 'dog4', 'dog5'])",
+        "length(['dog1', 'dog2', 'dog3', 'dog4', 'dog5'], 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "dog_count('bob', 2)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Owner",
+          "value": "'bob'"
+        },
+        {
+          "variable": "Dog",
+          "value": "A"
+        },
+        {
+          "variable": "Dogs",
+          "value": "['dog6', 'dog7']"
+        },
+        {
+          "variable": "N",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "owner('bob')",
+        "findall(A, owns('bob', A), ['dog6', 'dog7'])",
+        "length(['dog6', 'dog7'], 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "requires('alice', 'dog_license')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Owner",
+          "value": "'alice'"
+        },
+        {
+          "variable": "N",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "dog_count('alice', 5)",
+        "gt(5, 4)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "dog_count(B, C)",
+      "facts": [
+        "dog_count('alice', 5)",
+        "dog_count('bob', 2)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "requires(B, C)",
+      "facts": [
+        "requires('alice', 'dog_license')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "dog_count(A, B)",
+      "answers": [
+        "dog_count('alice', 5)",
+        "dog_count('bob', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['dog1', 'dog2', 'dog3', 'dog4', 'dog5'], C)",
+      "answers": [
+        "length(['dog1', 'dog2', 'dog3', 'dog4', 'dog5'], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['dog2', 'dog3', 'dog4', 'dog5'], D)",
+      "answers": [
+        "length(['dog2', 'dog3', 'dog4', 'dog5'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['dog3', 'dog4', 'dog5'], E)",
+      "answers": [
+        "length(['dog3', 'dog4', 'dog5'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['dog4', 'dog5'], F)",
+      "answers": [
+        "length(['dog4', 'dog5'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['dog5'], G)",
+      "answers": [
+        "length(['dog5'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([], H)",
+      "answers": [
+        "length([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['dog6', 'dog7'], C)",
+      "answers": [
+        "length(['dog6', 'dog7'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['dog7'], I)",
+      "answers": [
+        "length(['dog7'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "requires(J, 'dog_license')",
+      "answers": [
+        "requires('alice', 'dog_license')"
+      ]
+    }
+  ]
+}

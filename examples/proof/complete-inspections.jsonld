@@ -1,0 +1,66 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/workshop#lift'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/workshop#WithoutPass'), 'default_graph')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('https://example.org/workshop#lift'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/workshop#WithoutPass'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "'ls_pattern1'",
+      "answers": [
+        "'ls_pattern1'",
+        "'ls_pattern1'",
+        "'ls_pattern1'"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(_4)",
+      "answers": [
+        "ls_pattern2(iri('https://example.org/workshop#drill'))",
+        "ls_pattern2(iri('https://example.org/workshop#lift'))",
+        "ls_pattern2(iri('https://example.org/workshop#saw'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern3(iri('https://example.org/workshop#drill'))",
+      "answers": [
+        "ls_pattern3(iri('https://example.org/workshop#drill'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern3(iri('https://example.org/workshop#lift'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern4(iri('https://example.org/workshop#drill'))",
+      "answers": [
+        "ls_pattern4(iri('https://example.org/workshop#drill'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern4(iri('https://example.org/workshop#lift'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern4(iri('https://example.org/workshop#saw'))",
+      "answers": [
+        "ls_pattern4(iri('https://example.org/workshop#saw'))"
+      ]
+    }
+  ]
+}

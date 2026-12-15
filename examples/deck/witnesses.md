@@ -1,6 +1,6 @@
 # Minted record IRIs
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/witnesses.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/witnesses.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/witnesses.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/witnesses.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/witnesses.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=witnesses)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/witnesses.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/witnesses.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/witnesses.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/witnesses.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/witnesses.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=witnesses)
 
 ## The question
 
@@ -49,5 +49,5 @@ that it is an IRI an RDF head may hold. The report ends with
 ```sh
 node bin/eyemind.js examples/witnesses.jsonld examples/data/witnesses.jsonld
 node bin/eyemind.js --proof examples/witnesses.jsonld examples/data/witnesses.jsonld
-node bin/eyemind.js --check-proof examples/proof/witnesses.js examples/witnesses.jsonld examples/data/witnesses.jsonld
+node bin/eyemind.js --check-proof examples/proof/witnesses.jsonld examples/witnesses.jsonld examples/data/witnesses.jsonld
 ```

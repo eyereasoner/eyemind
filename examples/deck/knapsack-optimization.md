@@ -2,7 +2,7 @@
 
 *Packing for an expedition: the most value that fits in 15, and how sure we are.*
 
-[knapsack-optimization.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/knapsack-optimization.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/knapsack-optimization.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/knapsack-optimization.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/knapsack-optimization.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=knapsack-optimization)
+[knapsack-optimization.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/knapsack-optimization.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/knapsack-optimization.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/knapsack-optimization.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/knapsack-optimization.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=knapsack-optimization)
 
 ---
 
@@ -281,7 +281,7 @@ but weighs 16, so it never becomes a feasible pack.
 `eyemind --proof` writes down how it reached each answer. The full proof has
 115 steps, 3 listings and 501 call tables, and is about 300 KB, because many
 lines carry the whole list of 113 values or all 113 feasible packs
-([read it all](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/knapsack-optimization.js)).
+([read it all](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/knapsack-optimization.jsonld)).
 Below are its claims, the steps for the best pack, and the certificate lines
 behind the four answers, verbatim, leaving out the other feasible packs, the
 two lines that list all of them, and the tables of the counting, maximum,

@@ -2,7 +2,7 @@
 
 *One rule that creates two others, and a proof that shows all three at work.*
 
-[derived-backward-rule-2.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/derived-backward-rule-2.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/derived-backward-rule-2.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/derived-backward-rule-2.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/derived-backward-rule-2.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=derived-backward-rule-2)
+[derived-backward-rule-2.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/derived-backward-rule-2.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/derived-backward-rule-2.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/derived-backward-rule-2.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/derived-backward-rule-2.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=derived-backward-rule-2)
 
 ---
 
@@ -210,7 +210,7 @@ generating premise.
 eyemind examples/derived-backward-rule-2.jsonld
 eyemind --proof examples/derived-backward-rule-2.jsonld
 eyemind -c examples/derived-backward-rule-2.jsonld
-eyemind --check-proof examples/proof/derived-backward-rule-2.js examples/derived-backward-rule-2.jsonld
+eyemind --check-proof examples/proof/derived-backward-rule-2.jsonld examples/derived-backward-rule-2.jsonld
 ```
 
 Remove either of the two `implied_by` calls from the first rule's `then`,

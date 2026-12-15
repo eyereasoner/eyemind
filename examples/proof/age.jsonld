@@ -1,0 +1,130 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "age_above('pat_h', years(80))"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "age_above(A, years(80))",
+      "answers": [
+        "age_above('pat_h', years(80))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "age_above(B, years(80), date(2026, 10, 1))",
+      "answers": [
+        "age_above('pat_h', years(80), date(2026, 10, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "date_day(date(1944, 8, 21), C)",
+      "answers": [
+        "date_day(date(1944, 8, 21), 709899)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "month_days(1944, 8, D)",
+      "answers": [
+        "month_days(1944, 8, 31)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leap_extra(1944, 8, E)",
+      "answers": [
+        "leap_extra(1944, 8, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leap_year(1944)",
+      "answers": [
+        "leap_year(1944)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "common_year(1944)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "date_day(date(2026, 10, 1), F)",
+      "answers": [
+        "date_day(date(2026, 10, 1), 739890)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "month_days(2026, 10, G)",
+      "answers": [
+        "month_days(2026, 10, 31)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leap_extra(2026, 10, H)",
+      "answers": [
+        "leap_extra(2026, 10, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leap_year(2026)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "common_year(2026)",
+      "answers": [
+        "common_year(2026)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "anniversary(date(1944, 8, 21), 80, I)",
+      "answers": [
+        "anniversary(date(1944, 8, 21), 80, date(2024, 8, 21))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "month_days(2024, 8, J)",
+      "answers": [
+        "month_days(2024, 8, 31)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "date_day(date(2024, 8, 21), K)",
+      "answers": [
+        "date_day(date(2024, 8, 21), 739119)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leap_extra(2024, 8, L)",
+      "answers": [
+        "leap_extra(2024, 8, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leap_year(2024)",
+      "answers": [
+        "leap_year(2024)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "common_year(2024)",
+      "answers": []
+    }
+  ]
+}

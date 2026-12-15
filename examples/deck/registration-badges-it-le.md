@@ -1,6 +1,6 @@
 # Tesserini per visitatori
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-en-le)
 
@@ -32,5 +32,5 @@ Il verdetto **checked** conferma entrambi i tesserini e risale a Bob a partire d
 
 ```sh
 node bin/eyemind.js examples/registration-badges-it.le
-node bin/eyemind.js --check-proof examples/proof/registration-badges-it-le.js examples/registration-badges-it.le
+node bin/eyemind.js --check-proof examples/proof/registration-badges-it-le.jsonld examples/registration-badges-it.le
 ```

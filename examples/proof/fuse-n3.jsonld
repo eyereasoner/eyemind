@@ -1,0 +1,25 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "'false'"
+    },
+    {
+      "@type": "Step",
+      "fact": "'false'",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "iri('http://example.org/door#door')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/door#door'), iri('http://example.org/door#state'), iri('http://example.org/door#locked'))",
+        "rdf(iri('http://example.org/door#door'), iri('http://example.org/door#state'), iri('http://example.org/door#open'))"
+      ]
+    }
+  ]
+}

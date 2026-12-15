@@ -1,0 +1,67 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Sterblich', 'Sokrates', 'Sterblich')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Sterblich', 'Sokrates', 'Mensch')"
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_eine_Instanz_von('Sokrates', 'Sterblich')",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "Ding",
+          "value": "'Sokrates'"
+        },
+        {
+          "variable": "Klasse",
+          "value": "'Mensch'"
+        },
+        {
+          "variable": "Oberklasse",
+          "value": "'Sterblich'"
+        }
+      ],
+      "uses": [
+        "ist_eine_Instanz_von('Sokrates', 'Mensch')",
+        "ist_eine_Unterklasse_von('Mensch', 'Sterblich')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ist_eine_Instanz_von('Sokrates', 'Mensch')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "ist_eine_Instanz_von(A, B)",
+      "facts": [
+        "ist_eine_Instanz_von('Sokrates', 'Sterblich')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Sterblich', A, B)",
+      "answers": [
+        "struct('le:answer', 'Sterblich', 'Sokrates', 'Sterblich')",
+        "struct('le:answer', 'Sterblich', 'Sokrates', 'Mensch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_eine_Instanz_von(C, D)",
+      "answers": [
+        "ist_eine_Instanz_von('Sokrates', 'Sterblich')",
+        "ist_eine_Instanz_von('Sokrates', 'Mensch')"
+      ]
+    }
+  ]
+}

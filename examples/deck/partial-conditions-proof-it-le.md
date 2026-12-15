@@ -1,6 +1,6 @@
 # Condizioni parziali con prova in Italiano Logico
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-nl-le)
 
@@ -51,7 +51,7 @@ verifica crittografica spetta al verificatore esterno.
 
 ```sh
 node bin/eyemind.js examples/partial-conditions-proof-it.le
-node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-it-le.js examples/partial-conditions-proof-it.le
+node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-it-le.jsonld examples/partial-conditions-proof-it.le
 ```
 
 Rimuovi la conferma del reddito di Bo. Allora solo Ada soddisfa ancora le

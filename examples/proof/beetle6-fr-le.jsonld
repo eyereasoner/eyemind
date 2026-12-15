@@ -1,0 +1,274 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'propriété', 'verte')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'sympathique')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'propriété', 'sympathique')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('possède_la_propriété', 'la Coccinelle', 'verte')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        },
+        {
+          "variable": "Y",
+          "value": "'verte'"
+        },
+        {
+          "variable": "Z",
+          "value": "'bleue'"
+        }
+      ],
+      "uses": [
+        "struct('possède_la_propriété_ou', 'la Coccinelle', 'verte', 'bleue')",
+        "struct('exclut_la_propriété', 'la Coccinelle', 'bleue')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('possède_la_propriété_ou', 'la Coccinelle', 'verte', 'bleue')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        }
+      ],
+      "uses": [
+        "est_une_voiture('la Coccinelle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('exclut_la_propriété', 'la Coccinelle', 'bleue')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'bleue'"
+        },
+        {
+          "variable": "Z",
+          "value": "'belle'"
+        },
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        }
+      ],
+      "uses": [
+        "implique('bleue', 'belle')",
+        "struct('exclut_la_propriété', 'la Coccinelle', 'belle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('exclut_la_propriété', 'la Coccinelle', 'belle')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        }
+      ],
+      "uses": [
+        "est_une_voiture('la Coccinelle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('possède_la_propriété', 'la Coccinelle', 'sympathique')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        },
+        {
+          "variable": "Y",
+          "value": "'sympathique'"
+        },
+        {
+          "variable": "Z",
+          "value": "'jolie'"
+        }
+      ],
+      "uses": [
+        "struct('possède_la_propriété_ou', 'la Coccinelle', 'sympathique', 'jolie')",
+        "struct('exclut_la_propriété', 'la Coccinelle', 'jolie')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('possède_la_propriété_ou', 'la Coccinelle', 'sympathique', 'jolie')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        },
+        {
+          "variable": "W",
+          "value": "'verte'"
+        },
+        {
+          "variable": "Y",
+          "value": "'sympathique'"
+        },
+        {
+          "variable": "Z",
+          "value": "'jolie'"
+        }
+      ],
+      "uses": [
+        "struct('possède_la_propriété', 'la Coccinelle', 'verte')",
+        "implique_ou('verte', 'sympathique', 'jolie')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('exclut_la_propriété', 'la Coccinelle', 'jolie')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'jolie'"
+        },
+        {
+          "variable": "Z",
+          "value": "'belle'"
+        },
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        }
+      ],
+      "uses": [
+        "implique('jolie', 'belle')",
+        "struct('exclut_la_propriété', 'la Coccinelle', 'belle')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('possède_la_propriété', A, B)",
+      "facts": [
+        "struct('possède_la_propriété', 'la Coccinelle', 'verte')",
+        "struct('possède_la_propriété', 'la Coccinelle', 'sympathique')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('possède_la_propriété_ou', A, B, C)",
+      "facts": [
+        "struct('possède_la_propriété_ou', 'la Coccinelle', 'verte', 'bleue')",
+        "struct('possède_la_propriété_ou', 'la Coccinelle', 'sympathique', 'jolie')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('exclut_la_propriété', A, B)",
+      "facts": [
+        "struct('exclut_la_propriété', 'la Coccinelle', 'belle')",
+        "struct('exclut_la_propriété', 'la Coccinelle', 'jolie')",
+        "struct('exclut_la_propriété', 'la Coccinelle', 'bleue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'sympathique')",
+      "answers": [
+        "struct('le:answer', 'sympathique')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_sympathique('la Coccinelle')",
+      "answers": [
+        "est_sympathique('la Coccinelle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('possède_la_propriété', 'la Coccinelle', 'sympathique')",
+      "answers": [
+        "struct('possède_la_propriété', 'la Coccinelle', 'sympathique')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('possède_la_propriété_ou', A, B, C)",
+      "answers": [
+        "struct('possède_la_propriété_ou', 'la Coccinelle', 'verte', 'bleue')",
+        "struct('possède_la_propriété_ou', 'la Coccinelle', 'sympathique', 'jolie')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('exclut_la_propriété', 'la Coccinelle', 'bleue')",
+      "answers": [
+        "struct('exclut_la_propriété', 'la Coccinelle', 'bleue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('exclut_la_propriété', 'la Coccinelle', 'jolie')",
+      "answers": [
+        "struct('exclut_la_propriété', 'la Coccinelle', 'jolie')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('exclut_la_propriété', 'la Coccinelle', 'verte')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('exclut_la_propriété', 'la Coccinelle', 'sympathique')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('possède_la_propriété', D, E)",
+      "answers": [
+        "struct('possède_la_propriété', 'la Coccinelle', 'verte')",
+        "struct('possède_la_propriété', 'la Coccinelle', 'sympathique')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('exclut_la_propriété', F, 'belle')",
+      "answers": [
+        "struct('exclut_la_propriété', 'la Coccinelle', 'belle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'propriété', G)",
+      "answers": [
+        "struct('le:answer', 'propriété', 'verte')",
+        "struct('le:answer', 'propriété', 'sympathique')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('possède_la_propriété', 'la Coccinelle', H)",
+      "answers": [
+        "struct('possède_la_propriété', 'la Coccinelle', 'verte')",
+        "struct('possède_la_propriété', 'la Coccinelle', 'sympathique')"
+      ]
+    }
+  ]
+}

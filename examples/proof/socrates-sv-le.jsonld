@@ -1,0 +1,67 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Dödlig', 'Sokrates', 'Dödlig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Dödlig', 'Sokrates', 'Människa')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('är_en_instans_av', 'Sokrates', 'Dödlig')",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "Sak",
+          "value": "'Sokrates'"
+        },
+        {
+          "variable": "Klass",
+          "value": "'Människa'"
+        },
+        {
+          "variable": "Överklass",
+          "value": "'Dödlig'"
+        }
+      ],
+      "uses": [
+        "struct('är_en_instans_av', 'Sokrates', 'Människa')",
+        "struct('är_en_underklass_till', 'Människa', 'Dödlig')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('är_en_instans_av', 'Sokrates', 'Människa')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('är_en_instans_av', A, B)",
+      "facts": [
+        "struct('är_en_instans_av', 'Sokrates', 'Dödlig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Dödlig', A, B)",
+      "answers": [
+        "struct('le:answer', 'Dödlig', 'Sokrates', 'Dödlig')",
+        "struct('le:answer', 'Dödlig', 'Sokrates', 'Människa')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_en_instans_av', C, D)",
+      "answers": [
+        "struct('är_en_instans_av', 'Sokrates', 'Dödlig')",
+        "struct('är_en_instans_av', 'Sokrates', 'Människa')"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Who killed Aunt Agatha
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/aunt-agatha.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/aunt-agatha.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/aunt-agatha.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/aunt-agatha.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/aunt-agatha.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=aunt-agatha)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/aunt-agatha.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/aunt-agatha.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/aunt-agatha.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/aunt-agatha.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/aunt-agatha.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=aunt-agatha)
 
 ## The question
 
@@ -64,5 +64,5 @@ report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/aunt-agatha.jsonld examples/data/aunt-agatha.jsonld
 node bin/eyemind.js --proof examples/aunt-agatha.jsonld examples/data/aunt-agatha.jsonld
-node bin/eyemind.js --check-proof examples/proof/aunt-agatha.js examples/aunt-agatha.jsonld examples/data/aunt-agatha.jsonld
+node bin/eyemind.js --check-proof examples/proof/aunt-agatha.jsonld examples/aunt-agatha.jsonld examples/data/aunt-agatha.jsonld
 ```

@@ -1,6 +1,6 @@
 # Ångra ett köp på nätet
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le)
 
@@ -44,7 +44,7 @@ Utlåtandet **checked** bekräftar varje frist, varje undantag och varje återbe
 
 ```sh
 node bin/eyemind.js examples/consumer-withdrawal-sv.le
-node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-sv-le.js examples/consumer-withdrawal-sv.le
+node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-sv-le.jsonld examples/consumer-withdrawal-sv.le
 ```
 
 Lägg till att varorna i `kaffebryggarbeställning` skickades tillbaka den `2026-04-25`: butiken får då inte längre hålla inne återbetalningen.

@@ -2,7 +2,7 @@
 
 *Reviewing a contract's clauses: what is risky, how risky, and what to fix.*
 
-[policy-risk.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/policy-risk.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/policy-risk.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/policy-risk.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/policy-risk.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=policy-risk)
+[policy-risk.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/policy-risk.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/policy-risk.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/policy-risk.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/policy-risk.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=policy-risk)
 
 ---
 
@@ -331,8 +331,8 @@ they are every answer of its question.
 ## Try it
 
 ```sh
-eyemind examples/policy-risk.jsonld                                              # the report
-eyemind --check-proof examples/proof/policy-risk.js examples/policy-risk.jsonld  # the check
+eyemind examples/policy-risk.jsonld                                                  # the report
+eyemind --check-proof examples/proof/policy-risk.jsonld examples/policy-risk.jsonld  # the check
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=policy-risk).

@@ -1,0 +1,18 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 6,
+  "steps": 13,
+  "answers": [
+    "rdf(iri('http://example.org/schema#Cat'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/schema#Animal'), 'default_graph')",
+    "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Animal'), 'default_graph')",
+    "rdf(iri('http://example.org/schema#koko'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Mammal'), 'default_graph')",
+    "rdf(iri('http://example.org/schema#alice'), iri('http://example.org/schema#relatedTo'), iri('http://example.org/schema#bob'), 'default_graph')",
+    "rdf(iri('http://example.org/schema#alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')",
+    "rdf(iri('http://example.org/schema#bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/schema#Person'), 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

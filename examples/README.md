@@ -6,6 +6,7 @@ namely Logical English in ten languages, Prolog, Notation3, SPARQL queries,
 SPARQL RL and SPARQL Update, or as RDF data with the RDF profiles.
 Browse them below, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-en-le).
 Each deck explains the result and links to the source and Playground.
+Examples with saved proofs and check reports link to their JSON-LD documents.
 
 Logical English source files and saved answers share an English stem with
 a language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`.

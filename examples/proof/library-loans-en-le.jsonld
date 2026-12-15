@@ -1,0 +1,42 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'overdue', iri('https://example.org/library#loan1'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'reminders', 'Ann')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'overdue', A)",
+      "answers": [
+        "struct('le:answer', 'overdue', iri('https://example.org/library#loan1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_overdue_on(B, date(2026, 11, 28))",
+      "answers": [
+        "is_overdue_on(iri('https://example.org/library#loan1'), date(2026, 11, 28))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'reminders', C)",
+      "answers": [
+        "struct('le:answer', 'reminders', 'Ann')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gets_a_reminder_on(D, date(2026, 11, 28))",
+      "answers": [
+        "gets_a_reminder_on('Ann', date(2026, 11, 28))"
+      ]
+    }
+  ]
+}

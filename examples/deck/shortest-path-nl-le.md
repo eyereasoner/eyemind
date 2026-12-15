@@ -1,6 +1,6 @@
 # Kortste routes
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/shortest-path-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shortest-path-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shortest-path-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shortest-path-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=shortest-path-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/shortest-path-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shortest-path-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shortest-path-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shortest-path-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=shortest-path-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-en-le)
 
@@ -31,5 +31,5 @@ Het oordeel **checked** bevestigt twee snelste routes van tien minuten, via de b
 
 ```sh
 node bin/eyemind.js examples/shortest-path-nl.le
-node bin/eyemind.js --check-proof examples/proof/shortest-path-nl-le.js examples/shortest-path-nl.le
+node bin/eyemind.js --check-proof examples/proof/shortest-path-nl-le.jsonld examples/shortest-path-nl.le
 ```

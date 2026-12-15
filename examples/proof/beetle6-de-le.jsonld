@@ -1,0 +1,274 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Eigenschaft', 'grün')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'nett')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Eigenschaft', 'nett')"
+    },
+    {
+      "@type": "Step",
+      "fact": "hat_die_Eigenschaft('der Käfer', 'grün')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'der Käfer'"
+        },
+        {
+          "variable": "Y",
+          "value": "'grün'"
+        },
+        {
+          "variable": "Z",
+          "value": "'blau'"
+        }
+      ],
+      "uses": [
+        "hat_die_Eigenschaft_oder('der Käfer', 'grün', 'blau')",
+        "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'blau')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "hat_die_Eigenschaft_oder('der Käfer', 'grün', 'blau')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'der Käfer'"
+        }
+      ],
+      "uses": [
+        "ist_ein_Auto('der Käfer')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'blau')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'blau'"
+        },
+        {
+          "variable": "Z",
+          "value": "'schön'"
+        },
+        {
+          "variable": "X",
+          "value": "'der Käfer'"
+        }
+      ],
+      "uses": [
+        "impliziert('blau', 'schön')",
+        "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'schön')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'schön')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'der Käfer'"
+        }
+      ],
+      "uses": [
+        "ist_ein_Auto('der Käfer')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "hat_die_Eigenschaft('der Käfer', 'nett')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'der Käfer'"
+        },
+        {
+          "variable": "Y",
+          "value": "'nett'"
+        },
+        {
+          "variable": "Z",
+          "value": "'hübsch'"
+        }
+      ],
+      "uses": [
+        "hat_die_Eigenschaft_oder('der Käfer', 'nett', 'hübsch')",
+        "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'hübsch')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "hat_die_Eigenschaft_oder('der Käfer', 'nett', 'hübsch')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'der Käfer'"
+        },
+        {
+          "variable": "W",
+          "value": "'grün'"
+        },
+        {
+          "variable": "Y",
+          "value": "'nett'"
+        },
+        {
+          "variable": "Z",
+          "value": "'hübsch'"
+        }
+      ],
+      "uses": [
+        "hat_die_Eigenschaft('der Käfer', 'grün')",
+        "impliziert_oder('grün', 'nett', 'hübsch')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'hübsch')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'hübsch'"
+        },
+        {
+          "variable": "Z",
+          "value": "'schön'"
+        },
+        {
+          "variable": "X",
+          "value": "'der Käfer'"
+        }
+      ],
+      "uses": [
+        "impliziert('hübsch', 'schön')",
+        "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'schön')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "hat_die_Eigenschaft(A, B)",
+      "facts": [
+        "hat_die_Eigenschaft('der Käfer', 'grün')",
+        "hat_die_Eigenschaft('der Käfer', 'nett')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "hat_die_Eigenschaft_oder(A, B, C)",
+      "facts": [
+        "hat_die_Eigenschaft_oder('der Käfer', 'grün', 'blau')",
+        "hat_die_Eigenschaft_oder('der Käfer', 'nett', 'hübsch')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('schließt_die_Eigenschaft_aus', A, B)",
+      "facts": [
+        "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'schön')",
+        "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'hübsch')",
+        "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'blau')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'nett')",
+      "answers": [
+        "struct('le:answer', 'nett')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_nett('der Käfer')",
+      "answers": [
+        "ist_nett('der Käfer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_die_Eigenschaft('der Käfer', 'nett')",
+      "answers": [
+        "hat_die_Eigenschaft('der Käfer', 'nett')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_die_Eigenschaft_oder(A, B, C)",
+      "answers": [
+        "hat_die_Eigenschaft_oder('der Käfer', 'grün', 'blau')",
+        "hat_die_Eigenschaft_oder('der Käfer', 'nett', 'hübsch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'blau')",
+      "answers": [
+        "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'blau')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'hübsch')",
+      "answers": [
+        "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'hübsch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'grün')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'nett')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_die_Eigenschaft(D, E)",
+      "answers": [
+        "hat_die_Eigenschaft('der Käfer', 'grün')",
+        "hat_die_Eigenschaft('der Käfer', 'nett')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('schließt_die_Eigenschaft_aus', F, 'schön')",
+      "answers": [
+        "struct('schließt_die_Eigenschaft_aus', 'der Käfer', 'schön')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Eigenschaft', G)",
+      "answers": [
+        "struct('le:answer', 'Eigenschaft', 'grün')",
+        "struct('le:answer', 'Eigenschaft', 'nett')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_die_Eigenschaft('der Käfer', H)",
+      "answers": [
+        "hat_die_Eigenschaft('der Käfer', 'grün')",
+        "hat_die_Eigenschaft('der Käfer', 'nett')"
+      ]
+    }
+  ]
+}

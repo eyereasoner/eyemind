@@ -1,6 +1,6 @@
 # A bicycle's bill of materials
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/bill-of-materials.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/bill-of-materials.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/bill-of-materials.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/bill-of-materials.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/bill-of-materials.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=bill-of-materials)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/bill-of-materials.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/bill-of-materials.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/bill-of-materials.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/bill-of-materials.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/bill-of-materials.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=bill-of-materials)
 
 ## The question
 
@@ -65,5 +65,5 @@ digit by digit, so every cost is exact. The report ends with
 ```sh
 node bin/eyemind.js examples/bill-of-materials.jsonld examples/data/bill-of-materials.jsonld
 node bin/eyemind.js --proof examples/bill-of-materials.jsonld examples/data/bill-of-materials.jsonld
-node bin/eyemind.js --check-proof examples/proof/bill-of-materials.js examples/bill-of-materials.jsonld examples/data/bill-of-materials.jsonld
+node bin/eyemind.js --check-proof examples/proof/bill-of-materials.jsonld examples/bill-of-materials.jsonld examples/data/bill-of-materials.jsonld
 ```

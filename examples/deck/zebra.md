@@ -2,7 +2,7 @@
 
 *Einstein's riddle: fifteen clues, five houses, one answer you can check.*
 
-[zebra.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/zebra.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/zebra.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/zebra.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/zebra.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=zebra)
+[zebra.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/zebra.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/zebra.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/zebra.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/zebra.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=zebra)
 
 ---
 

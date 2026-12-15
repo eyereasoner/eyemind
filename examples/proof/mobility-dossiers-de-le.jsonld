@@ -1,0 +1,256 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Punktzahlen', 'dossier-Zoë', 'dossier-Zoë', 'Gehstrecke', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Punktzahlen', 'dossier-Zoë', 'dossier-Zoë', 'selbständige Fortbewegung', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Punktzahlen', 'dossier-Zoë', 'dossier-Zoë', 'Nutzung von Verkehrsmitteln', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Punktzahlen', 'dossier-Milan', 'dossier-Milan', 'Gehstrecke', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Punktzahlen', 'dossier-Milan', 'dossier-Milan', 'selbständige Fortbewegung', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Punktzahlen', 'dossier-Samira', 'dossier-Samira', 'Gehstrecke', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Punktzahlen', 'dossier-Samira', 'dossier-Samira', 'selbständige Fortbewegung', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Punktzahlen', 'dossier-Samira', 'dossier-Samira', 'Nutzung von Verkehrsmitteln', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fehlende-Punktzahlen', 'dossier-Milan', 'dossier-Milan', 'EU-Behindertenausweis', 'Nutzung von Verkehrsmitteln')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Beurteilung', 'dossier-Zoë', 'dossier-Zoë', 'EU-Behindertenausweis', 'nicht berechtigt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Beurteilung', 'dossier-Zoë', 'dossier-Zoë', 'Behindertenparkplatz', 'berechtigt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Beurteilung', 'dossier-Milan', 'dossier-Milan', 'EU-Behindertenausweis', 'unvollständig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Beurteilung', 'dossier-Milan', 'dossier-Milan', 'Behindertenparkplatz', 'berechtigt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Beurteilung', 'dossier-Samira', 'dossier-Samira', 'Behindertenparkplatz', 'nicht berechtigt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Beurteilung', 'dossier-Samira', 'dossier-Samira', 'EU-Behindertenausweis', 'berechtigt')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Punktzahlen', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'Punktzahlen', 'dossier-Zoë', 'dossier-Zoë', 'Gehstrecke', 3)",
+        "struct('le:answer', 'Punktzahlen', 'dossier-Zoë', 'dossier-Zoë', 'selbständige Fortbewegung', 2)",
+        "struct('le:answer', 'Punktzahlen', 'dossier-Zoë', 'dossier-Zoë', 'Nutzung von Verkehrsmitteln', 1)",
+        "struct('le:answer', 'Punktzahlen', 'dossier-Milan', 'dossier-Milan', 'Gehstrecke', 4)",
+        "struct('le:answer', 'Punktzahlen', 'dossier-Milan', 'dossier-Milan', 'selbständige Fortbewegung', 3)",
+        "struct('le:answer', 'Punktzahlen', 'dossier-Samira', 'dossier-Samira', 'Gehstrecke', 1)",
+        "struct('le:answer', 'Punktzahlen', 'dossier-Samira', 'dossier-Samira', 'selbständige Fortbewegung', 2)",
+        "struct('le:answer', 'Punktzahlen', 'dossier-Samira', 'dossier-Samira', 'Nutzung von Verkehrsmitteln', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Beurteilung', E, F, G, H)",
+      "answers": [
+        "struct('le:answer', 'Beurteilung', 'dossier-Zoë', 'dossier-Zoë', 'EU-Behindertenausweis', 'nicht berechtigt')",
+        "struct('le:answer', 'Beurteilung', 'dossier-Zoë', 'dossier-Zoë', 'Behindertenparkplatz', 'berechtigt')",
+        "struct('le:answer', 'Beurteilung', 'dossier-Zoë', 'dossier-Zoë', 'Behindertenparkplatz', 'berechtigt')",
+        "struct('le:answer', 'Beurteilung', 'dossier-Milan', 'dossier-Milan', 'EU-Behindertenausweis', 'unvollständig')",
+        "struct('le:answer', 'Beurteilung', 'dossier-Milan', 'dossier-Milan', 'Behindertenparkplatz', 'berechtigt')",
+        "struct('le:answer', 'Beurteilung', 'dossier-Milan', 'dossier-Milan', 'Behindertenparkplatz', 'berechtigt')",
+        "struct('le:answer', 'Beurteilung', 'dossier-Samira', 'dossier-Samira', 'Behindertenparkplatz', 'nicht berechtigt')",
+        "struct('le:answer', 'Beurteilung', 'dossier-Samira', 'dossier-Samira', 'EU-Behindertenausweis', 'berechtigt')",
+        "struct('le:answer', 'Beurteilung', 'dossier-Samira', 'dossier-Samira', 'EU-Behindertenausweis', 'berechtigt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_für_das_Urteil', 'dossier-Zoë', I, J, K)",
+      "answers": [
+        "struct('erhält_für_das_Urteil', 'dossier-Zoë', 'dossier-Zoë', 'EU-Behindertenausweis', 'nicht berechtigt')",
+        "struct('erhält_für_das_Urteil', 'dossier-Zoë', 'dossier-Zoë', 'Behindertenparkplatz', 'berechtigt')",
+        "struct('erhält_für_das_Urteil', 'dossier-Zoë', 'dossier-Zoë', 'Behindertenparkplatz', 'berechtigt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_keine_Punktzahl_für', 'dossier-Zoë', L, M, N)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verfehlt_für_eine_erforderliche_Punktzahl', 'dossier-Zoë', O, P)",
+      "answers": [
+        "struct('verfehlt_für_eine_erforderliche_Punktzahl', 'dossier-Zoë', 'dossier-Zoë', 'EU-Behindertenausweis')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_keine_Punktzahl_für', 'dossier-Zoë', 'dossier-Zoë', 'EU-Behindertenausweis', _16)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_Demokriterien('dossier-Zoë', R)",
+      "answers": [
+        "hat_Demokriterien('dossier-Zoë', 'Behindertenparkplatz')",
+        "hat_Demokriterien('dossier-Zoë', 'Behindertenparkplatz')",
+        "hat_Demokriterien('dossier-Zoë', 'EU-Behindertenausweis')",
+        "hat_Demokriterien('dossier-Zoë', 'EU-Behindertenausweis')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_keine_Punktzahl_für', 'dossier-Zoë', 'dossier-Zoë', 'Behindertenparkplatz', _18)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verfehlt_für_eine_erforderliche_Punktzahl', 'dossier-Zoë', 'dossier-Zoë', 'Behindertenparkplatz')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verfehlt_für_eine_erforderliche_Punktzahl', 'dossier-Zoë', 'dossier-Zoë', 'EU-Behindertenausweis')",
+      "answers": [
+        "struct('verfehlt_für_eine_erforderliche_Punktzahl', 'dossier-Zoë', 'dossier-Zoë', 'EU-Behindertenausweis')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_für_das_Urteil', 'dossier-Milan', I, J, K)",
+      "answers": [
+        "struct('erhält_für_das_Urteil', 'dossier-Milan', 'dossier-Milan', 'EU-Behindertenausweis', 'unvollständig')",
+        "struct('erhält_für_das_Urteil', 'dossier-Milan', 'dossier-Milan', 'Behindertenparkplatz', 'berechtigt')",
+        "struct('erhält_für_das_Urteil', 'dossier-Milan', 'dossier-Milan', 'Behindertenparkplatz', 'berechtigt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_keine_Punktzahl_für', 'dossier-Milan', T, U, V)",
+      "answers": [
+        "struct('hat_für_keine_Punktzahl_für', 'dossier-Milan', 'dossier-Milan', 'EU-Behindertenausweis', 'Nutzung von Verkehrsmitteln')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verfehlt_für_eine_erforderliche_Punktzahl', 'dossier-Milan', W, X)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_Demokriterien('dossier-Milan', Y)",
+      "answers": [
+        "hat_Demokriterien('dossier-Milan', 'Behindertenparkplatz')",
+        "hat_Demokriterien('dossier-Milan', 'Behindertenparkplatz')",
+        "hat_Demokriterien('dossier-Milan', 'EU-Behindertenausweis')",
+        "hat_Demokriterien('dossier-Milan', 'EU-Behindertenausweis')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_keine_Punktzahl_für', 'dossier-Milan', 'dossier-Milan', 'Behindertenparkplatz', _25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verfehlt_für_eine_erforderliche_Punktzahl', 'dossier-Milan', 'dossier-Milan', 'Behindertenparkplatz')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_keine_Punktzahl_für', 'dossier-Milan', 'dossier-Milan', 'EU-Behindertenausweis', _25)",
+      "answers": [
+        "struct('hat_für_keine_Punktzahl_für', 'dossier-Milan', 'dossier-Milan', 'EU-Behindertenausweis', 'Nutzung von Verkehrsmitteln')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_für_das_Urteil', 'dossier-Samira', I, J, K)",
+      "answers": [
+        "struct('erhält_für_das_Urteil', 'dossier-Samira', 'dossier-Samira', 'Behindertenparkplatz', 'nicht berechtigt')",
+        "struct('erhält_für_das_Urteil', 'dossier-Samira', 'dossier-Samira', 'EU-Behindertenausweis', 'berechtigt')",
+        "struct('erhält_für_das_Urteil', 'dossier-Samira', 'dossier-Samira', 'EU-Behindertenausweis', 'berechtigt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_keine_Punktzahl_für', 'dossier-Samira', A1, B1, C1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verfehlt_für_eine_erforderliche_Punktzahl', 'dossier-Samira', D1, E1)",
+      "answers": [
+        "struct('verfehlt_für_eine_erforderliche_Punktzahl', 'dossier-Samira', 'dossier-Samira', 'Behindertenparkplatz')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_keine_Punktzahl_für', 'dossier-Samira', 'dossier-Samira', 'Behindertenparkplatz', _31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_Demokriterien('dossier-Samira', G1)",
+      "answers": [
+        "hat_Demokriterien('dossier-Samira', 'Behindertenparkplatz')",
+        "hat_Demokriterien('dossier-Samira', 'Behindertenparkplatz')",
+        "hat_Demokriterien('dossier-Samira', 'EU-Behindertenausweis')",
+        "hat_Demokriterien('dossier-Samira', 'EU-Behindertenausweis')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verfehlt_für_eine_erforderliche_Punktzahl', 'dossier-Samira', 'dossier-Samira', 'Behindertenparkplatz')",
+      "answers": [
+        "struct('verfehlt_für_eine_erforderliche_Punktzahl', 'dossier-Samira', 'dossier-Samira', 'Behindertenparkplatz')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_für_keine_Punktzahl_für', 'dossier-Samira', 'dossier-Samira', 'EU-Behindertenausweis', _33)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('verfehlt_für_eine_erforderliche_Punktzahl', 'dossier-Samira', 'dossier-Samira', 'EU-Behindertenausweis')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'fehlende-Punktzahlen', I1, J1, K1, L1)",
+      "answers": [
+        "struct('le:answer', 'fehlende-Punktzahlen', 'dossier-Milan', 'dossier-Milan', 'EU-Behindertenausweis', 'Nutzung von Verkehrsmitteln')"
+      ]
+    }
+  ]
+}

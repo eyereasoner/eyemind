@@ -1,6 +1,6 @@
 # Brittiskt medborgarskap
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/british-citizenship-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/british-citizenship-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/british-citizenship-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/british-citizenship-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/british-citizenship-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/british-citizenship-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/british-citizenship-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/british-citizenship-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-en-le)
 
@@ -37,7 +37,7 @@ Utlåtandet **checked** bekräftar att varje medborgarskap följer av en av de t
 
 ```sh
 node bin/eyemind.js examples/british-citizenship-sv.le
-node bin/eyemind.js --check-proof examples/proof/british-citizenship-sv-le.js examples/british-citizenship-sv.le
+node bin/eyemind.js --check-proof examples/proof/british-citizenship-sv-le.jsonld examples/british-citizenship-sv.le
 ```
 
 Ändra Ivans bosättningsdatum till `1999-01-01`: Dara blir då medborgare, och utdata visar en avvikelse från de förväntade svaren.

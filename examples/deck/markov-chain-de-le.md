@@ -1,6 +1,6 @@
 # Schritte einer Markow-Kette
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/markov-chain-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/markov-chain-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/markov-chain-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/markov-chain-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=markov-chain-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/markov-chain-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/markov-chain-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/markov-chain-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/markov-chain-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=markov-chain-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-en-le)
 
@@ -39,5 +39,5 @@ Das Urteil **checked** bestätigt die drei Aktualisierungen für die gültige Ma
 
 ```sh
 node bin/eyemind.js examples/markov-chain-de.le
-node bin/eyemind.js --check-proof examples/proof/markov-chain-de-le.js examples/markov-chain-de.le
+node bin/eyemind.js --check-proof examples/proof/markov-chain-de-le.jsonld examples/markov-chain-de.le
 ```

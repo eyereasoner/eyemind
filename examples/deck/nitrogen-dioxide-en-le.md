@@ -2,7 +2,7 @@
 
 *Which hours were above the hourly limit value, and why is a measurement missing?*
 
-[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/nitrogen-dioxide-en.le) · [Turtle data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/nitrogen-dioxide-en.ttl) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/nitrogen-dioxide-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/nitrogen-dioxide-en-le.js) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/nitrogen-dioxide-en-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=nitrogen-dioxide-en-le)
+[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/nitrogen-dioxide-en.le) · [Turtle data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/nitrogen-dioxide-en.ttl) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/nitrogen-dioxide-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/nitrogen-dioxide-en-le.jsonld) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/nitrogen-dioxide-en-le.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=nitrogen-dioxide-en-le)
 
 [All language versions](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-nl-le)
 
@@ -90,7 +90,7 @@ hours from complete tables.
 
 ```sh
 node bin/eyemind.js examples/nitrogen-dioxide-en.le examples/data/nitrogen-dioxide-en.ttl
-node bin/eyemind.js --check-proof examples/proof/nitrogen-dioxide-en-le.js examples/nitrogen-dioxide-en.le examples/data/nitrogen-dioxide-en.ttl
+node bin/eyemind.js --check-proof examples/proof/nitrogen-dioxide-en-le.jsonld examples/nitrogen-dioxide-en.le examples/data/nitrogen-dioxide-en.ttl
 node bin/eyemind.js --explain examples/nitrogen-dioxide-en.le examples/data/nitrogen-dioxide-en.ttl
 ```
 

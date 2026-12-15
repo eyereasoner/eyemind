@@ -1,0 +1,15 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 3,
+  "steps": 7,
+  "answers": [
+    "posterior('paper_jam', 18000, 37200, 0.4838709677419355)",
+    "posterior('network_loss', 14250, 37200, 0.38306451612903225)",
+    "posterior('power_loss', 4950, 37200, 0.13306451612903225)"
+  ],
+  "halted": false,
+  "failures": []
+}

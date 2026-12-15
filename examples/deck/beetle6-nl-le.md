@@ -1,6 +1,6 @@
 # De Kever met onmogelijke alternatieven
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
 
@@ -32,5 +32,5 @@ Het oordeel **checked** bevestigt dat eerst blauw en vervolgens aardig afvalt. G
 
 ```sh
 node bin/eyemind.js examples/beetle6-nl.le
-node bin/eyemind.js --check-proof examples/proof/beetle6-nl-le.js examples/beetle6-nl.le
+node bin/eyemind.js --check-proof examples/proof/beetle6-nl-le.jsonld examples/beetle6-nl.le
 ```

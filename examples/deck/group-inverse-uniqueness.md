@@ -2,7 +2,7 @@
 
 *A first theorem of algebra, proved from the axioms and checked step by step.*
 
-[group-inverse-uniqueness.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/group-inverse-uniqueness.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/group-inverse-uniqueness.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/group-inverse-uniqueness.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/group-inverse-uniqueness.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=group-inverse-uniqueness)
+[group-inverse-uniqueness.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/group-inverse-uniqueness.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/group-inverse-uniqueness.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/group-inverse-uniqueness.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/group-inverse-uniqueness.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=group-inverse-uniqueness)
 
 ---
 
@@ -317,7 +317,7 @@ or claimed `same_inverse('x', 'i', 'i')`, would fail.
 eyemind examples/group-inverse-uniqueness.jsonld
 eyemind --proof examples/group-inverse-uniqueness.jsonld
 eyemind -c examples/group-inverse-uniqueness.jsonld
-eyemind --check-proof examples/proof/group-inverse-uniqueness.js examples/group-inverse-uniqueness.jsonld
+eyemind --check-proof examples/proof/group-inverse-uniqueness.jsonld examples/group-inverse-uniqueness.jsonld
 eyemind --goal 'equal(A, B)' examples/group-inverse-uniqueness.jsonld
 ```
 

@@ -1,6 +1,6 @@
 # Et jernbanenet med kredsløb
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=train-network-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=train-network-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/train-network-nl-le)
 
@@ -34,5 +34,5 @@ Resultatet **checked** bekræfter lukningen af forbindelserne, inklusive turen t
 
 ```sh
 node bin/eyemind.js examples/train-network-da.le
-node bin/eyemind.js --check-proof examples/proof/train-network-da-le.js examples/train-network-da.le
+node bin/eyemind.js --check-proof examples/proof/train-network-da-le.jsonld examples/train-network-da.le
 ```

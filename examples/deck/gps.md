@@ -2,7 +2,7 @@
 
 *Plan a trip from Gent to Oostende that stays within your time, budget and comfort limits.*
 
-[gps.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/gps.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gps.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gps.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gps.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=gps)
+[gps.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/gps.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gps.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gps.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gps.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=gps)
 
 ---
 
@@ -227,7 +227,7 @@ the criteria against each other to pick a winner.
 
 `eyemind --proof` writes down how it reached each answer. The proof has 53
 lines and is about 12 KB; the
-[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gps.js)
+[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gps.jsonld)
 is linked above. Here are its claims and the call tables for the Brugge
 route, the first 27 of its 48 tables:
 

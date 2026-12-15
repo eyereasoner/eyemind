@@ -1,0 +1,67 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'sterfelijk', 'Socrates', 'Sterfelijk')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'sterfelijk', 'Socrates', 'Mens')"
+    },
+    {
+      "@type": "Step",
+      "fact": "is_een_type_van('Socrates', 'Sterfelijk')",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "Ding",
+          "value": "'Socrates'"
+        },
+        {
+          "variable": "Klasse",
+          "value": "'Mens'"
+        },
+        {
+          "variable": "AndereKlasse",
+          "value": "'Sterfelijk'"
+        }
+      ],
+      "uses": [
+        "is_een_type_van('Socrates', 'Mens')",
+        "is_een_deelklasse_van('Mens', 'Sterfelijk')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_een_type_van('Socrates', 'Mens')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_een_type_van(A, B)",
+      "facts": [
+        "is_een_type_van('Socrates', 'Sterfelijk')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'sterfelijk', A, B)",
+      "answers": [
+        "struct('le:answer', 'sterfelijk', 'Socrates', 'Sterfelijk')",
+        "struct('le:answer', 'sterfelijk', 'Socrates', 'Mens')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_een_type_van(C, D)",
+      "answers": [
+        "is_een_type_van('Socrates', 'Sterfelijk')",
+        "is_een_type_van('Socrates', 'Mens')"
+      ]
+    }
+  ]
+}

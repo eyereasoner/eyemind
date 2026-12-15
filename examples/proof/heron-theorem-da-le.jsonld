@@ -1,0 +1,374 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'arealer', 'sider', 'retvinklet', 6.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'arealer', 'sider', 'ligesidet', 0.4330127018922193)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'arealer', 'sider', 'ligebenet', 12.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'arealer', 'sider', 'uligesidet', 26.832815729997478)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'arealer', 'sider', 'kollineær', 0.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'arealer', 'sider', 'brøksider', 5.84605155211618)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kontroller', 'sider', 'retvinklet')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kontroller', 'sider', 'ligesidet')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kontroller', 'sider', 'ligebenet')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kontroller', 'sider', 'uligesidet')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kontroller', 'sider', 'kollineær')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kontroller', 'sider', 'brøksider')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statusser', 'sider', 'retvinklet', 'gyldig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statusser', 'sider', 'ligesidet', 'gyldig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statusser', 'sider', 'ligebenet', 'gyldig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statusser', 'sider', 'uligesidet', 'gyldig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statusser', 'sider', 'brøksider', 'gyldig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statusser', 'sider', 'kollineær', 'degenereret')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statusser', 'sider', 'for lang', 'ugyldig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statusser', 'sider', 'nulside', 'ugyldig')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'statusser', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'statusser', 'sider', 'retvinklet', 'gyldig')",
+        "struct('le:answer', 'statusser', 'sider', 'ligesidet', 'gyldig')",
+        "struct('le:answer', 'statusser', 'sider', 'ligebenet', 'gyldig')",
+        "struct('le:answer', 'statusser', 'sider', 'uligesidet', 'gyldig')",
+        "struct('le:answer', 'statusser', 'sider', 'brøksider', 'gyldig')",
+        "struct('le:answer', 'statusser', 'sider', 'kollineær', 'degenereret')",
+        "struct('le:answer', 'statusser', 'sider', 'for lang', 'ugyldig')",
+        "struct('le:answer', 'statusser', 'sider', 'nulside', 'ugyldig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_status('sider', D, E)",
+      "answers": [
+        "har_status('sider', 'retvinklet', 'gyldig')",
+        "har_status('sider', 'ligesidet', 'gyldig')",
+        "har_status('sider', 'ligebenet', 'gyldig')",
+        "har_status('sider', 'uligesidet', 'gyldig')",
+        "har_status('sider', 'brøksider', 'gyldig')",
+        "har_status('sider', 'kollineær', 'degenereret')",
+        "har_status('sider', 'for lang', 'ugyldig')",
+        "har_status('sider', 'nulside', 'ugyldig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', F, G)",
+      "answers": [
+        "har_arealproduktet('sider', 'retvinklet', 5760000)",
+        "har_arealproduktet('sider', 'ligesidet', 30000)",
+        "har_arealproduktet('sider', 'ligebenet', 23040000)",
+        "har_arealproduktet('sider', 'uligesidet', 115200000)",
+        "har_arealproduktet('sider', 'kollineær', 0)",
+        "har_arealproduktet('sider', 'brøksider', 5468211)",
+        "har_arealproduktet('sider', 'for lang', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', H, 0)",
+      "answers": [
+        "har_arealproduktet('sider', 'kollineær', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'retvinklet', _8)",
+      "answers": [
+        "har_arealproduktet('sider', 'retvinklet', 5760000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'ligesidet', _8)",
+      "answers": [
+        "har_arealproduktet('sider', 'ligesidet', 30000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'ligebenet', _8)",
+      "answers": [
+        "har_arealproduktet('sider', 'ligebenet', 23040000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'uligesidet', _8)",
+      "answers": [
+        "har_arealproduktet('sider', 'uligesidet', 115200000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'kollineær', _8)",
+      "answers": [
+        "har_arealproduktet('sider', 'kollineær', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'brøksider', _8)",
+      "answers": [
+        "har_arealproduktet('sider', 'brøksider', 5468211)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'for lang', _8)",
+      "answers": [
+        "har_arealproduktet('sider', 'for lang', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'nulside', _8)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'arealer', J, K, L)",
+      "answers": [
+        "struct('le:answer', 'arealer', 'sider', 'retvinklet', 6.0)",
+        "struct('le:answer', 'arealer', 'sider', 'ligesidet', 0.4330127018922193)",
+        "struct('le:answer', 'arealer', 'sider', 'ligebenet', 12.0)",
+        "struct('le:answer', 'arealer', 'sider', 'uligesidet', 26.832815729997478)",
+        "struct('le:answer', 'arealer', 'sider', 'kollineær', 0.0)",
+        "struct('le:answer', 'arealer', 'sider', 'brøksider', 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealet_kvadratenheder('sider', M, N)",
+      "answers": [
+        "har_arealet_kvadratenheder('sider', 'retvinklet', 6.0)",
+        "har_arealet_kvadratenheder('sider', 'ligesidet', 0.4330127018922193)",
+        "har_arealet_kvadratenheder('sider', 'ligebenet', 12.0)",
+        "har_arealet_kvadratenheder('sider', 'uligesidet', 26.832815729997478)",
+        "har_arealet_kvadratenheder('sider', 'kollineær', 0.0)",
+        "har_arealet_kvadratenheder('sider', 'brøksider', 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(5760000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(5760000), 400, 6.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 2400.0, 400, P)",
+      "answers": [
+        "struct('le:quotient', 2400.0, 400, 6.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(30000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(30000), 400, 0.4330127018922193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 173.20508075688772, 400, Q)",
+      "answers": [
+        "struct('le:quotient', 173.20508075688772, 400, 0.4330127018922193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(23040000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(23040000), 400, 12.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 4800.0, 400, R)",
+      "answers": [
+        "struct('le:quotient', 4800.0, 400, 12.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(115200000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(115200000), 400, 26.832815729997478)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 10733.126291998991, 400, S)",
+      "answers": [
+        "struct('le:quotient', 10733.126291998991, 400, 26.832815729997478)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(0), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(0), 400, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 0.0, 400, T)",
+      "answers": [
+        "struct('le:quotient', 0.0, 400, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(5468211), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(5468211), 400, 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 2338.420620846472, 400, U)",
+      "answers": [
+        "struct('le:quotient', 2338.420620846472, 400, 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'kontroller', V, W)",
+      "answers": [
+        "struct('le:answer', 'kontroller', 'sider', 'retvinklet')",
+        "struct('le:answer', 'kontroller', 'sider', 'ligesidet')",
+        "struct('le:answer', 'kontroller', 'sider', 'ligebenet')",
+        "struct('le:answer', 'kontroller', 'sider', 'uligesidet')",
+        "struct('le:answer', 'kontroller', 'sider', 'kollineær')",
+        "struct('le:answer', 'kontroller', 'sider', 'brøksider')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "opfylder_identiteten_for_arealets_kvadrat('sider', X)",
+      "answers": [
+        "opfylder_identiteten_for_arealets_kvadrat('sider', 'retvinklet')",
+        "opfylder_identiteten_for_arealets_kvadrat('sider', 'ligesidet')",
+        "opfylder_identiteten_for_arealets_kvadrat('sider', 'ligebenet')",
+        "opfylder_identiteten_for_arealets_kvadrat('sider', 'uligesidet')",
+        "opfylder_identiteten_for_arealets_kvadrat('sider', 'kollineær')",
+        "opfylder_identiteten_for_arealets_kvadrat('sider', 'brøksider')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'retvinklet', Y)",
+      "answers": [
+        "har_arealproduktet('sider', 'retvinklet', 5760000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'ligesidet', Y)",
+      "answers": [
+        "har_arealproduktet('sider', 'ligesidet', 30000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'ligebenet', Y)",
+      "answers": [
+        "har_arealproduktet('sider', 'ligebenet', 23040000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'uligesidet', Y)",
+      "answers": [
+        "har_arealproduktet('sider', 'uligesidet', 115200000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'kollineær', Y)",
+      "answers": [
+        "har_arealproduktet('sider', 'kollineær', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'brøksider', Y)",
+      "answers": [
+        "har_arealproduktet('sider', 'brøksider', 5468211)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'for lang', Y)",
+      "answers": [
+        "har_arealproduktet('sider', 'for lang', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_arealproduktet('sider', 'nulside', Y)",
+      "answers": []
+    }
+  ]
+}

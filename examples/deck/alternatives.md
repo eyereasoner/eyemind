@@ -2,7 +2,7 @@
 
 *Two ways out of Paris, and three ways of asking about them.*
 
-[alternatives.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/alternatives.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/alternatives.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/alternatives.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/alternatives.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=alternatives)
+[alternatives.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/alternatives.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/alternatives.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/alternatives.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/alternatives.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=alternatives)
 
 ---
 
@@ -213,7 +213,7 @@ check.
 eyemind examples/alternatives.jsonld            # the answers
 eyemind --proof examples/alternatives.jsonld    # answers with their proof
 eyemind -c examples/alternatives.jsonld
-eyemind --check-proof examples/proof/alternatives.js examples/alternatives.jsonld
+eyemind --check-proof examples/proof/alternatives.jsonld examples/alternatives.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=alternatives).

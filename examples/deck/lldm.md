@@ -2,7 +2,7 @@
 
 *From four dots on an X-ray to an alarm, with the reason it fired, and every calculation rechecked.*
 
-[lldm.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/lldm.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/lldm.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/lldm.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/lldm.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=lldm)
+[lldm.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/lldm.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/lldm.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/lldm.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/lldm.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=lldm)
 
 ---
 

@@ -2,7 +2,7 @@
 
 *Blijft een vloerbalk onder zijn spanningsgrens als de last verdubbelt?*
 
-[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-nl-le)
+[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-nl-le.jsonld) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-nl-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-en-le)
 
@@ -70,7 +70,7 @@ teller en noemer en op één exacte vergelijking met de grens.
 
 ```sh
 node bin/eyemind.js examples/beam-bending-nl.le
-node bin/eyemind.js --check-proof examples/proof/beam-bending-nl-le.js examples/beam-bending-nl.le
+node bin/eyemind.js --check-proof examples/proof/beam-bending-nl-le.jsonld examples/beam-bending-nl.le
 ```
 
 Maak de overbelaste vloerbalk 300 mm hoog. Zijn spanning daalt dan naar

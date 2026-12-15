@@ -1,0 +1,21 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 9,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'rapporter', 'udgivelsesforløb', 'pilotrapport', 'afkøling', 'tagpilot', date(2026, 2, 10))",
+    "struct('le:answer', 'rapporter', 'udgivelsesforløb', 'pilotrapport', 'afkøling', 'tagpilot', date(2026, 3, 10))",
+    "struct('le:answer', 'rapporter', 'udgivelsesforløb', 'replikationsrapport', 'uklar-effekt', 'tagreplikation', date(2026, 3, 10))",
+    "struct('le:answer', 'rapporter', 'udgivelsesforløb', 'pilotrapport', 'afkøling', 'tagpilot', date(2026, 4, 10))",
+    "struct('le:answer', 'rapporter', 'udgivelsesforløb', 'rettelsesrapport', 'afkøling', 'tagreplikation', date(2026, 4, 10))",
+    "struct('le:answer', 'vurderinger', 'udgivelsesforløb', date(2026, 1, 31), 'ingen-fund')",
+    "struct('le:answer', 'vurderinger', 'udgivelsesforløb', date(2026, 2, 10), 'foreløbig-støtte')",
+    "struct('le:answer', 'vurderinger', 'udgivelsesforløb', date(2026, 3, 10), 'blandede-fund')",
+    "struct('le:answer', 'vurderinger', 'udgivelsesforløb', date(2026, 4, 10), 'replikeret-støtte')"
+  ],
+  "halted": false,
+  "failures": []
+}

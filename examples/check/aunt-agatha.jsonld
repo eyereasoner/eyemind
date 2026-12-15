@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 5,
+  "answers": [
+    "witness(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')))",
+    "result_rdf(iri('http://example.org/dreadbury#agatha'), iri('http://example.org/dreadbury#models'), 4, 'default_graph')",
+    "result_rdf(iri('http://example.org/dreadbury#butler'), iri('http://example.org/dreadbury#models'), 0, 'default_graph')",
+    "result_rdf(iri('http://example.org/dreadbury#charles'), iri('http://example.org/dreadbury#models'), 0, 'default_graph')",
+    "result_rdf(iri('http://example.org/dreadbury#agatha'), iri('http://example.org/dreadbury#killed'), iri('http://example.org/dreadbury#agatha'), 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

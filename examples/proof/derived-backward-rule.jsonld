@@ -1,0 +1,90 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "t('bob', 'hasParent', 'alice')"
+    },
+    {
+      "@type": "Step",
+      "fact": "t('bob', 'hasParent', 'alice')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'bob'"
+        },
+        {
+          "variable": "Y",
+          "value": "'alice'"
+        }
+      ],
+      "uses": [
+        "t('bob', 'childOf', 'alice')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "t('bob', 'childOf', 'alice')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'bob'"
+        },
+        {
+          "variable": "Q",
+          "value": "'childOf'"
+        },
+        {
+          "variable": "Y",
+          "value": "'alice'"
+        },
+        {
+          "variable": "P",
+          "value": "'parentOf'"
+        }
+      ],
+      "uses": [
+        "inv_of('parentOf', 'childOf')",
+        "t('alice', 'parentOf', 'bob')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "t('alice', 'parentOf', 'bob')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "t(A, B, C)",
+      "facts": [
+        "t('bob', 'hasParent', 'alice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t(A, 'hasParent', B)",
+      "answers": [
+        "t('bob', 'hasParent', 'alice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t(C, 'childOf', D)",
+      "answers": [
+        "t('bob', 'childOf', 'alice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t(E, 'parentOf', F)",
+      "answers": [
+        "t('alice', 'parentOf', 'bob')"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 *Two bits through one qubit — a quantum protocol, reasoned out by counting paths.*
 
-[superdense-coding.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/superdense-coding.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/superdense-coding.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/superdense-coding.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/superdense-coding.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=superdense-coding)
+[superdense-coding.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/superdense-coding.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/superdense-coding.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/superdense-coding.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/superdense-coding.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=superdense-coding)
 
 ---
 

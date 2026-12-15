@@ -1,0 +1,252 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#hasStatement'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#hasNamedStatement'), iri('http://example.org/annotation-evidence#t'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#statementAuthor'), iri('http://example.org/annotation-evidence#bob'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#statementDate'), literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/annotation-evidence#t'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#statedBy'), iri('http://example.org/annotation-evidence#bob'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#recorded'), literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#hasStatement'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "by": "clause(11)",
+      "bindings": [],
+      "uses": [
+        "rdf(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#hasNamedStatement'), iri('http://example.org/annotation-evidence#t'))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Statement",
+          "value": "iri('http://example.org/annotation-evidence#t')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#statementAuthor'), iri('http://example.org/annotation-evidence#bob'))",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Statement",
+          "value": "iri('http://example.org/annotation-evidence#t')"
+        },
+        {
+          "variable": "Who",
+          "value": "iri('http://example.org/annotation-evidence#bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#statedBy'), iri('http://example.org/annotation-evidence#bob'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#statedBy'), iri('http://example.org/annotation-evidence#bob'))",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#statementDate'), literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Statement",
+          "value": "iri('http://example.org/annotation-evidence#t')"
+        },
+        {
+          "variable": "VDate",
+          "value": "literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#recorded'), literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#recorded'), literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "by": "clause(9)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#hasStatement'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "by": "clause(11)",
+      "bindings": [],
+      "uses": [
+        "rdf(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#hasNamedStatement'), iri('http://example.org/annotation-evidence#t'))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Statement",
+          "value": "iri('http://example.org/annotation-evidence#t')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#statementAuthor'), iri('http://example.org/annotation-evidence#bob'))",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Statement",
+          "value": "iri('http://example.org/annotation-evidence#t')"
+        },
+        {
+          "variable": "Who",
+          "value": "iri('http://example.org/annotation-evidence#bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#statedBy'), iri('http://example.org/annotation-evidence#bob'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#statementDate'), literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Statement",
+          "value": "iri('http://example.org/annotation-evidence#t')"
+        },
+        {
+          "variable": "VDate",
+          "value": "literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#recorded'), literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inf(A, B, C)",
+      "facts": [
+        "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#hasStatement'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#hasNamedStatement'), iri('http://example.org/annotation-evidence#t'))",
+        "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#statementAuthor'), iri('http://example.org/annotation-evidence#bob'))",
+        "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#statementDate'), literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#hasStatement'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "rdf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#hasNamedStatement'), iri('http://example.org/annotation-evidence#t'))",
+        "rdf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#statementAuthor'), iri('http://example.org/annotation-evidence#bob'))",
+        "rdf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#statementDate'), literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inf(A, B, C)",
+      "answers": [
+        "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#hasStatement'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#hasNamedStatement'), iri('http://example.org/annotation-evidence#t'))",
+        "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#statementAuthor'), iri('http://example.org/annotation-evidence#bob'))",
+        "inf(iri('http://example.org/annotation-evidence#test'), iri('http://example.org/annotation-evidence#statementDate'), literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+        "inf(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "inf(iri('http://example.org/annotation-evidence#t'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
+        "inf(iri('http://example.org/annotation-evidence#t'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
+        "inf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#statedBy'), iri('http://example.org/annotation-evidence#bob'))",
+        "inf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#recorded'), literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": [
+        "rdf(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
+      "answers": [
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/annotation-evidence#a'), iri('http://example.org/annotation-evidence#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#statedBy'), E)",
+      "answers": [
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#statedBy'), iri('http://example.org/annotation-evidence#bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#recorded'), F)",
+      "answers": [
+        "rdf(iri('http://example.org/annotation-evidence#t'), iri('http://example.org/annotation-evidence#recorded'), literal('2021-07-07', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      ]
+    }
+  ]
+}

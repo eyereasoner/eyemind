@@ -2,7 +2,7 @@
 
 *Greatest common divisors by recursion, least common multiples, coprime pairs and fractions in lowest terms.*
 
-[euclid-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=euclid-en-le)
+[euclid-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=euclid-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/euclid-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/euclid-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/euclid-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/euclid-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/euclid-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/euclid-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/euclid-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/euclid-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/euclid-pl-le)
 
@@ -93,7 +93,7 @@ the algorithm:
 node bin/eyemind.js examples/euclid-en.le
 node bin/eyemind.js --program examples/euclid-en.le > /tmp/euclid-en-le.js
 node bin/eyemind.js --proof examples/euclid-en.le
-node bin/eyemind.js --check-proof examples/proof/euclid-en-le.js examples/euclid-en.le
+node bin/eyemind.js --check-proof examples/proof/euclid-en-le.jsonld examples/euclid-en.le
 node bin/eyemind.js --explain examples/euclid-en.le
 ```
 

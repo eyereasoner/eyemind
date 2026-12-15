@@ -2,7 +2,7 @@
 
 *Rules evaluate possibility and necessity over four worlds and their accessibility links.*
 
-[modal-logic-kripke-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/modal-logic-kripke-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/modal-logic-kripke-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/modal-logic-kripke-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/modal-logic-kripke-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=modal-logic-kripke-pl)
+[modal-logic-kripke-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/modal-logic-kripke-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/modal-logic-kripke-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/modal-logic-kripke-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/modal-logic-kripke-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=modal-logic-kripke-pl)
 
 ## The question
 
@@ -68,5 +68,5 @@ listing of accessibility links, each false atom on there being no
 ```sh
 node bin/eyemind.js examples/modal-logic-kripke-pl.pl
 node bin/eyemind.js --proof examples/modal-logic-kripke-pl.pl
-node bin/eyemind.js --check-proof examples/proof/modal-logic-kripke-pl.js examples/modal-logic-kripke-pl.pl
+node bin/eyemind.js --check-proof examples/proof/modal-logic-kripke-pl.jsonld examples/modal-logic-kripke-pl.pl
 ```

@@ -2,7 +2,7 @@
 
 *A finite planning problem with states as lists and guarded moves.*
 
-[river-crossing-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-en-le)
+[river-crossing-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-pl-le)
 
@@ -60,7 +60,7 @@ times or other cargo.
 node bin/eyemind.js examples/river-crossing-en.le
 node bin/eyemind.js --program examples/river-crossing-en.le > /tmp/river-crossing-en-le.js
 node bin/eyemind.js --proof examples/river-crossing-en.le
-node bin/eyemind.js --check-proof examples/proof/river-crossing-en-le.js examples/river-crossing-en.le
+node bin/eyemind.js --check-proof examples/proof/river-crossing-en-le.jsonld examples/river-crossing-en.le
 node bin/eyemind.js --explain examples/river-crossing-en.le
 ```
 

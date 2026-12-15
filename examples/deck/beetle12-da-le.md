@@ -1,6 +1,6 @@
 # Boblen med indlejrede alternativer
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-en-le)
 
@@ -30,5 +30,5 @@ Resultatet **checked** bekræfter, at hver gren, også blå, fører til konklusi
 
 ```sh
 node bin/eyemind.js examples/beetle12-da.le
-node bin/eyemind.js --check-proof examples/proof/beetle12-da-le.js examples/beetle12-da.le
+node bin/eyemind.js --check-proof examples/proof/beetle12-da-le.jsonld examples/beetle12-da.le
 ```

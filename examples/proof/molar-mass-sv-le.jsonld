@@ -1,0 +1,426 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'massor', 'laboratorium', 'vatten', 18015)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'massor', 'laboratorium', 'koldioxid', 44009)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'massor', 'laboratorium', 'metan', 16043)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'massor', 'laboratorium', 'ammoniak', 17031)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'massor', 'laboratorium', 'natriumklorid', 58443)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'massor', 'laboratorium', 'glukos', 180156)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'syre', 'laboratorium', 888, 'vatten')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'syre', 'laboratorium', 727, 'koldioxid')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'syre', 'laboratorium', 532, 'glukos')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'lättare', 'laboratorium', 'metan')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'lättare', 'laboratorium', 'ammoniak')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'tyngst', 'laboratorium', 'glukos')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'massor', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'massor', 'laboratorium', 'vatten', 18015)",
+        "struct('le:answer', 'massor', 'laboratorium', 'vatten', 18015)",
+        "struct('le:answer', 'massor', 'laboratorium', 'koldioxid', 44009)",
+        "struct('le:answer', 'massor', 'laboratorium', 'koldioxid', 44009)",
+        "struct('le:answer', 'massor', 'laboratorium', 'metan', 16043)",
+        "struct('le:answer', 'massor', 'laboratorium', 'metan', 16043)",
+        "struct('le:answer', 'massor', 'laboratorium', 'ammoniak', 17031)",
+        "struct('le:answer', 'massor', 'laboratorium', 'ammoniak', 17031)",
+        "struct('le:answer', 'massor', 'laboratorium', 'natriumklorid', 58443)",
+        "struct('le:answer', 'massor', 'laboratorium', 'natriumklorid', 58443)",
+        "struct('le:answer', 'massor', 'laboratorium', 'glukos', 180156)",
+        "struct('le:answer', 'massor', 'laboratorium', 'glukos', 180156)",
+        "struct('le:answer', 'massor', 'laboratorium', 'glukos', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('molmassan_för_är_mg_per_mol', 'laboratorium', D, E)",
+      "answers": [
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'vatten', 18015)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'vatten', 18015)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'koldioxid', 44009)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'koldioxid', 44009)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'metan', 16043)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'metan', 16043)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'ammoniak', 17031)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'ammoniak', 17031)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'natriumklorid', 58443)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'natriumklorid', 58443)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'glukos', 180156)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'glukos', 180156)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'glukos', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [2016, 15999], F)",
+      "answers": [
+        "struct('le:sum', [2016, 15999], 18015)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [15999], G)",
+      "answers": [
+        "struct('le:sum', [15999], 15999)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [], H)",
+      "answers": [
+        "struct('le:sum', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12011, 31998], F)",
+      "answers": [
+        "struct('le:sum', [12011, 31998], 44009)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [31998], I)",
+      "answers": [
+        "struct('le:sum', [31998], 31998)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [4032, 12011], F)",
+      "answers": [
+        "struct('le:sum', [4032, 12011], 16043)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12011], J)",
+      "answers": [
+        "struct('le:sum', [12011], 12011)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [3024, 14007], F)",
+      "answers": [
+        "struct('le:sum', [3024, 14007], 17031)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [14007], K)",
+      "answers": [
+        "struct('le:sum', [14007], 14007)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [22990, 35453], F)",
+      "answers": [
+        "struct('le:sum', [22990, 35453], 58443)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [35453], L)",
+      "answers": [
+        "struct('le:sum', [35453], 35453)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12096, 72066, 95994], F)",
+      "answers": [
+        "struct('le:sum', [12096, 72066, 95994], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [72066, 95994], M)",
+      "answers": [
+        "struct('le:sum', [72066, 95994], 168060)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [95994], N)",
+      "answers": [
+        "struct('le:sum', [95994], 95994)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'syre', O, P, Q)",
+      "answers": [
+        "struct('le:answer', 'syre', 'laboratorium', 888, 'vatten')",
+        "struct('le:answer', 'syre', 'laboratorium', 888, 'vatten')",
+        "struct('le:answer', 'syre', 'laboratorium', 727, 'koldioxid')",
+        "struct('le:answer', 'syre', 'laboratorium', 727, 'koldioxid')",
+        "struct('le:answer', 'syre', 'laboratorium', 532, 'glukos')",
+        "struct('le:answer', 'syre', 'laboratorium', 532, 'glukos')",
+        "struct('le:answer', 'syre', 'laboratorium', 532, 'glukos')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('utgör_promille_av_massan_för', 'laboratorium', 'syre', R, S)",
+      "answers": [
+        "struct('utgör_promille_av_massan_för', 'laboratorium', 'syre', 888, 'vatten')",
+        "struct('utgör_promille_av_massan_för', 'laboratorium', 'syre', 888, 'vatten')",
+        "struct('utgör_promille_av_massan_för', 'laboratorium', 'syre', 727, 'koldioxid')",
+        "struct('utgör_promille_av_massan_för', 'laboratorium', 'syre', 727, 'koldioxid')",
+        "struct('utgör_promille_av_massan_för', 'laboratorium', 'syre', 532, 'glukos')",
+        "struct('utgör_promille_av_massan_för', 'laboratorium', 'syre', 532, 'glukos')",
+        "struct('utgör_promille_av_massan_för', 'laboratorium', 'syre', 532, 'glukos')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'vatten', T)",
+      "answers": [
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'vatten', 18015)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'vatten', 18015)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'koldioxid', T)",
+      "answers": [
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'koldioxid', 44009)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'koldioxid', 44009)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'glukos', T)",
+      "answers": [
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'glukos', 180156)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'glukos', 180156)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'glukos', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'tyngst', U, V)",
+      "answers": [
+        "struct('le:answer', 'tyngst', 'laboratorium', 'glukos')",
+        "struct('le:answer', 'tyngst', 'laboratorium', 'glukos')",
+        "struct('le:answer', 'tyngst', 'laboratorium', 'glukos')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_den_tyngsta_föreningen', 'laboratorium', W)",
+      "answers": [
+        "struct('är_den_tyngsta_föreningen', 'laboratorium', 'glukos')",
+        "struct('är_den_tyngsta_föreningen', 'laboratorium', 'glukos')",
+        "struct('är_den_tyngsta_föreningen', 'laboratorium', 'glukos')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('den_tyngsta_föreningen_har_molmassan_mg_per_mol', 'laboratorium', X)",
+      "answers": [
+        "struct('den_tyngsta_föreningen_har_molmassan_mg_per_mol', 'laboratorium', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [16043, 16043, 17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], Y)",
+      "answers": [
+        "struct('le:max', [16043, 16043, 17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [16043, 17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], Z)",
+      "answers": [
+        "struct('le:max', [16043, 17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], A1)",
+      "answers": [
+        "struct('le:max', [17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], B1)",
+      "answers": [
+        "struct('le:max', [17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], C1)",
+      "answers": [
+        "struct('le:max', [18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], D1)",
+      "answers": [
+        "struct('le:max', [18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [44009, 44009, 58443, 58443, 180156, 180156, 180156], E1)",
+      "answers": [
+        "struct('le:max', [44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [44009, 58443, 58443, 180156, 180156, 180156], F1)",
+      "answers": [
+        "struct('le:max', [44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [58443, 58443, 180156, 180156, 180156], G1)",
+      "answers": [
+        "struct('le:max', [58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [58443, 180156, 180156, 180156], H1)",
+      "answers": [
+        "struct('le:max', [58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [180156, 180156, 180156], I1)",
+      "answers": [
+        "struct('le:max', [180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [180156, 180156], J1)",
+      "answers": [
+        "struct('le:max', [180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [180156], K1)",
+      "answers": [
+        "struct('le:max', [180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('molmassan_för_är_mg_per_mol', 'laboratorium', L1, 180156)",
+      "answers": [
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'glukos', 180156)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'glukos', 180156)",
+        "struct('molmassan_för_är_mg_per_mol', 'laboratorium', 'glukos', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [2016, 15999], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12011, 31998], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [4032, 12011], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [3024, 14007], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [22990, 35453], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12096, 72066, 95994], 180156)",
+      "answers": [
+        "struct('le:sum', [12096, 72066, 95994], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'lättare', M1, N1)",
+      "answers": [
+        "struct('le:answer', 'lättare', 'laboratorium', 'metan')",
+        "struct('le:answer', 'lättare', 'laboratorium', 'metan')",
+        "struct('le:answer', 'lättare', 'laboratorium', 'metan')",
+        "struct('le:answer', 'lättare', 'laboratorium', 'metan')",
+        "struct('le:answer', 'lättare', 'laboratorium', 'ammoniak')",
+        "struct('le:answer', 'lättare', 'laboratorium', 'ammoniak')",
+        "struct('le:answer', 'lättare', 'laboratorium', 'ammoniak')",
+        "struct('le:answer', 'lättare', 'laboratorium', 'ammoniak')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_lägre_molmassa_än', 'laboratorium', O1, 'vatten')",
+      "answers": [
+        "struct('har_lägre_molmassa_än', 'laboratorium', 'metan', 'vatten')",
+        "struct('har_lägre_molmassa_än', 'laboratorium', 'metan', 'vatten')",
+        "struct('har_lägre_molmassa_än', 'laboratorium', 'metan', 'vatten')",
+        "struct('har_lägre_molmassa_än', 'laboratorium', 'metan', 'vatten')",
+        "struct('har_lägre_molmassa_än', 'laboratorium', 'ammoniak', 'vatten')",
+        "struct('har_lägre_molmassa_än', 'laboratorium', 'ammoniak', 'vatten')",
+        "struct('har_lägre_molmassa_än', 'laboratorium', 'ammoniak', 'vatten')",
+        "struct('har_lägre_molmassa_än', 'laboratorium', 'ammoniak', 'vatten')"
+      ]
+    }
+  ]
+}

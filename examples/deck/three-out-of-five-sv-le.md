@@ -1,6 +1,6 @@
 # Tre av fem
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/three-out-of-five-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/three-out-of-five-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/three-out-of-five-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/three-out-of-five-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=three-out-of-five-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/three-out-of-five-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/three-out-of-five-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/three-out-of-five-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/three-out-of-five-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=three-out-of-five-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-en-le)
 
@@ -35,5 +35,5 @@ Utlåtandet **checked** bekräftar de fyra poängen och vilka två ansökningar 
 
 ```sh
 node bin/eyemind.js examples/three-out-of-five-sv.le
-node bin/eyemind.js --check-proof examples/proof/three-out-of-five-sv-le.js examples/three-out-of-five-sv.le
+node bin/eyemind.js --check-proof examples/proof/three-out-of-five-sv-le.jsonld examples/three-out-of-five-sv.le
 ```

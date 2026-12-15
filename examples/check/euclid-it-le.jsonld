@@ -1,0 +1,20 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 8,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'coppie', 'numeri', 1071, 462, 21, 23562)",
+    "struct('le:answer', 'coppie', 'numeri', 35, 64, 1, 2240)",
+    "struct('le:answer', 'coppie', 'numeri', 48, 180, 12, 720)",
+    "struct('le:answer', 'coprimi', 'numeri', 35, 64)",
+    "struct('le:answer', 'frazioni', 'numeri', 84, 126, 2, 3)",
+    "struct('le:answer', 'frazioni', 'numeri', 1071, 462, 51, 22)",
+    "struct('le:answer', 'frazioni', 'numeri', 17, 51, 1, 3)",
+    "struct('le:answer', 'frazioni', 'numeri', 10, 7, 10, 7)"
+  ],
+  "halted": false,
+  "failures": []
+}

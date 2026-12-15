@@ -1,0 +1,473 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-abertos', 'processo-aberto', 'alta-e-falsa', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-abertos', 'processo-aberto', 'alta-ou-verdadeira', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'renda-alta', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'renda-aumentada', 750)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'não-alta', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'classe-renda', 'alta')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'alta-e-falsa', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'alta-ou-verdadeira', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'alta-e-conhecida', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'alta-ou-desconhecida', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'renda-igual-parceiro', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'listas-iguais', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'lista-em-listas', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'conjuntos-iguais', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estado-registo', 'campos-abertos', 'processo-aberto', 'decisão', 'ausente')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estado-registo', 'campos-abertos', 'processo-aberto', 'código-parceiro', 'conhecido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estado-registo', 'campos-abertos', 'processo-aberto', 'renda', 'desconhecido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estado-registo', 'campos-abertos', 'processo-aberto', 'renda-parceiro', 'desconhecido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estado-registo', 'campos-preenchidos', 'processo-preenchido', 'decisão', 'ausente')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estado-registo', 'campos-preenchidos', 'processo-preenchido', 'renda', 'conhecido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estado-registo', 'campos-preenchidos', 'processo-preenchido', 'renda-parceiro', 'conhecido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estado-registo', 'campos-preenchidos', 'processo-preenchido', 'código-parceiro', 'conhecido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'listas-iguais', 'renda')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'lista-em-listas', 'renda')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'conjuntos-iguais', 'renda')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'renda-alta', 'renda')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'renda-aumentada', 'renda')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'não-alta', 'renda')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'classe-renda', 'renda')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'renda-igual-parceiro', 'renda')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'renda-igual-parceiro', 'renda-parceiro')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'alta-e-conhecida', 'renda')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'alta-ou-desconhecida', 'renda')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'estado-registo', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'estado-registo', 'campos-abertos', 'processo-aberto', 'decisão', 'ausente')",
+        "struct('le:answer', 'estado-registo', 'campos-abertos', 'processo-aberto', 'código-parceiro', 'conhecido')",
+        "struct('le:answer', 'estado-registo', 'campos-abertos', 'processo-aberto', 'renda', 'desconhecido')",
+        "struct('le:answer', 'estado-registo', 'campos-abertos', 'processo-aberto', 'renda-parceiro', 'desconhecido')",
+        "struct('le:answer', 'estado-registo', 'campos-preenchidos', 'processo-preenchido', 'decisão', 'ausente')",
+        "struct('le:answer', 'estado-registo', 'campos-preenchidos', 'processo-preenchido', 'renda', 'conhecido')",
+        "struct('le:answer', 'estado-registo', 'campos-preenchidos', 'processo-preenchido', 'renda-parceiro', 'conhecido')",
+        "struct('le:answer', 'estado-registo', 'campos-preenchidos', 'processo-preenchido', 'código-parceiro', 'conhecido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_estado_de_registo('campos-abertos', E, F, G)",
+      "answers": [
+        "tem_para_o_estado_de_registo('campos-abertos', 'processo-aberto', 'decisão', 'ausente')",
+        "tem_para_o_estado_de_registo('campos-abertos', 'processo-aberto', 'código-parceiro', 'conhecido')",
+        "tem_para_o_estado_de_registo('campos-abertos', 'processo-aberto', 'renda', 'desconhecido')",
+        "tem_para_o_estado_de_registo('campos-abertos', 'processo-aberto', 'renda-parceiro', 'desconhecido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_para_o_estado_de_registo#1', 'campos-abertos', 'processo-aberto', 'renda', 'conhecido')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_para_o_estado_de_registo#1', 'campos-abertos', 'processo-aberto', 'renda', 'ausente')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_para_o_estado_de_registo#1', 'campos-abertos', 'processo-aberto', 'renda-parceiro', 'conhecido')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_para_o_estado_de_registo#1', 'campos-abertos', 'processo-aberto', 'renda-parceiro', 'ausente')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_para_o_estado_de_registo#1', 'campos-abertos', 'processo-aberto', 'código-parceiro', 'conhecido')",
+      "answers": [
+        "struct('tem_para_o_estado_de_registo#1', 'campos-abertos', 'processo-aberto', 'código-parceiro', 'conhecido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_para_o_estado_de_registo#1', 'campos-abertos', 'processo-aberto', 'decisão', 'conhecido')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_para_o_estado_de_registo#1', 'campos-abertos', 'processo-aberto', 'decisão', 'ausente')",
+      "answers": [
+        "struct('tem_para_o_estado_de_registo#1', 'campos-abertos', 'processo-aberto', 'decisão', 'ausente')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_estado_de_registo('campos-preenchidos', E, F, G)",
+      "answers": [
+        "tem_para_o_estado_de_registo('campos-preenchidos', 'processo-preenchido', 'decisão', 'ausente')",
+        "tem_para_o_estado_de_registo('campos-preenchidos', 'processo-preenchido', 'renda', 'conhecido')",
+        "tem_para_o_estado_de_registo('campos-preenchidos', 'processo-preenchido', 'renda-parceiro', 'conhecido')",
+        "tem_para_o_estado_de_registo('campos-preenchidos', 'processo-preenchido', 'código-parceiro', 'conhecido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_para_o_estado_de_registo#1', 'campos-preenchidos', 'processo-preenchido', 'renda', 'conhecido')",
+      "answers": [
+        "struct('tem_para_o_estado_de_registo#1', 'campos-preenchidos', 'processo-preenchido', 'renda', 'conhecido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_para_o_estado_de_registo#1', 'campos-preenchidos', 'processo-preenchido', 'renda-parceiro', 'conhecido')",
+      "answers": [
+        "struct('tem_para_o_estado_de_registo#1', 'campos-preenchidos', 'processo-preenchido', 'renda-parceiro', 'conhecido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_para_o_estado_de_registo#1', 'campos-preenchidos', 'processo-preenchido', 'código-parceiro', 'conhecido')",
+      "answers": [
+        "struct('tem_para_o_estado_de_registo#1', 'campos-preenchidos', 'processo-preenchido', 'código-parceiro', 'conhecido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_para_o_estado_de_registo#1', 'campos-preenchidos', 'processo-preenchido', 'decisão', 'conhecido')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tem_para_o_estado_de_registo#1', 'campos-preenchidos', 'processo-preenchido', 'decisão', 'ausente')",
+      "answers": [
+        "struct('tem_para_o_estado_de_registo#1', 'campos-preenchidos', 'processo-preenchido', 'decisão', 'ausente')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'valores', H, I, J, K)",
+      "answers": [
+        "struct('le:answer', 'valores', 'campos-abertos', 'processo-aberto', 'alta-e-falsa', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valores', 'campos-abertos', 'processo-aberto', 'alta-ou-verdadeira', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'renda-alta', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'renda-aumentada', 750)",
+        "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'não-alta', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'classe-renda', 'alta')",
+        "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'alta-e-falsa', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'alta-ou-verdadeira', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'alta-e-conhecida', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'alta-ou-desconhecida', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'renda-igual-parceiro', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'listas-iguais', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'lista-em-listas', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valores', 'campos-preenchidos', 'processo-preenchido', 'conjuntos-iguais', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('obtém_para_o_valor', 'campos-abertos', L, M, N)",
+      "answers": [
+        "struct('obtém_para_o_valor', 'campos-abertos', 'processo-aberto', 'alta-e-falsa', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('obtém_para_o_valor', 'campos-abertos', 'processo-aberto', 'alta-ou-verdadeira', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('obtém_para_o_valor', 'campos-abertos', O, 'renda-alta', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('obtém_para_o_valor', 'campos-abertos', P, 'renda-alta', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_teste_a_verdade('campos-abertos', Q, 'auto-igual', R)",
+      "answers": [
+        "tem_para_o_teste_a_verdade('campos-abertos', 'processo-aberto', 'auto-igual', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_teste_a_verdade('campos-abertos', Q, 'auto-diferente', R)",
+      "answers": [
+        "tem_para_o_teste_a_verdade('campos-abertos', 'processo-aberto', 'auto-diferente', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('obtém_para_o_valor', 'campos-abertos', 'processo-aberto', 'renda-alta', S)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('obtém_para_o_valor', 'campos-preenchidos', L, M, N)",
+      "answers": [
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'renda-alta', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'renda-aumentada', 750)",
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'não-alta', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'classe-renda', 'alta')",
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'alta-e-falsa', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'alta-ou-verdadeira', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'alta-e-conhecida', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'alta-ou-desconhecida', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'renda-igual-parceiro', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'listas-iguais', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'lista-em-listas', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'conjuntos-iguais', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('obtém_para_o_valor', 'campos-preenchidos', T, 'renda-alta', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('obtém_para_o_valor', 'campos-preenchidos', U, 'renda-alta', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": [
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'renda-alta', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_teste_a_verdade('campos-preenchidos', V, 'auto-igual', W)",
+      "answers": [
+        "tem_para_o_teste_a_verdade('campos-preenchidos', 'processo-preenchido', 'auto-igual', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_teste_a_verdade('campos-preenchidos', V, 'auto-diferente', W)",
+      "answers": [
+        "tem_para_o_teste_a_verdade('campos-preenchidos', 'processo-preenchido', 'auto-diferente', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'renda-alta', X)",
+      "answers": [
+        "struct('obtém_para_o_valor', 'campos-preenchidos', 'processo-preenchido', 'renda-alta', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'em-falta', Y, Z, A1, B1)",
+      "answers": [
+        "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'listas-iguais', 'renda')",
+        "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'lista-em-listas', 'renda')",
+        "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'conjuntos-iguais', 'renda')",
+        "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'renda-alta', 'renda')",
+        "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'renda-aumentada', 'renda')",
+        "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'não-alta', 'renda')",
+        "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'classe-renda', 'renda')",
+        "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'renda-igual-parceiro', 'renda')",
+        "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'renda-igual-parceiro', 'renda-parceiro')",
+        "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'alta-e-conhecida', 'renda')",
+        "struct('le:answer', 'em-falta', 'campos-abertos', 'processo-aberto', 'alta-ou-desconhecida', 'renda')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "carece_para_de_o_dado('campos-abertos', C1, D1, E1)",
+      "answers": [
+        "carece_para_de_o_dado('campos-abertos', 'processo-aberto', 'listas-iguais', 'renda')",
+        "carece_para_de_o_dado('campos-abertos', 'processo-aberto', 'lista-em-listas', 'renda')",
+        "carece_para_de_o_dado('campos-abertos', 'processo-aberto', 'conjuntos-iguais', 'renda')",
+        "carece_para_de_o_dado('campos-abertos', 'processo-aberto', 'renda-alta', 'renda')",
+        "carece_para_de_o_dado('campos-abertos', 'processo-aberto', 'renda-aumentada', 'renda')",
+        "carece_para_de_o_dado('campos-abertos', 'processo-aberto', 'não-alta', 'renda')",
+        "carece_para_de_o_dado('campos-abertos', 'processo-aberto', 'classe-renda', 'renda')",
+        "carece_para_de_o_dado('campos-abertos', 'processo-aberto', 'renda-igual-parceiro', 'renda')",
+        "carece_para_de_o_dado('campos-abertos', 'processo-aberto', 'renda-igual-parceiro', 'renda-parceiro')",
+        "carece_para_de_o_dado('campos-abertos', 'processo-aberto', 'alta-e-conhecida', 'renda')",
+        "carece_para_de_o_dado('campos-abertos', 'processo-aberto', 'alta-ou-desconhecida', 'renda')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "requer('campos-abertos', F1, G1)",
+      "answers": [
+        "requer('campos-abertos', 'listas-iguais', 'renda')",
+        "requer('campos-abertos', 'lista-em-listas', 'renda')",
+        "requer('campos-abertos', 'conjuntos-iguais', 'renda')",
+        "requer('campos-abertos', 'listas-iguais', 'código-parceiro')",
+        "requer('campos-abertos', 'lista-em-listas', 'código-parceiro')",
+        "requer('campos-abertos', 'conjuntos-iguais', 'código-parceiro')",
+        "requer('campos-abertos', 'renda-alta', 'renda')",
+        "requer('campos-abertos', 'renda-aumentada', 'renda')",
+        "requer('campos-abertos', 'não-alta', 'renda')",
+        "requer('campos-abertos', 'classe-renda', 'renda')",
+        "requer('campos-abertos', 'renda-igual-parceiro', 'renda')",
+        "requer('campos-abertos', 'renda-igual-parceiro', 'renda-parceiro')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_estado_de_registo('campos-abertos', H1, 'renda', 'desconhecido')",
+      "answers": [
+        "tem_para_o_estado_de_registo('campos-abertos', 'processo-aberto', 'renda', 'desconhecido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_estado_de_registo('campos-abertos', H1, 'código-parceiro', 'desconhecido')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_estado_de_registo('campos-abertos', H1, 'renda-parceiro', 'desconhecido')",
+      "answers": [
+        "tem_para_o_estado_de_registo('campos-abertos', 'processo-aberto', 'renda-parceiro', 'desconhecido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_estado_de_registo('campos-abertos', 'processo-aberto', 'renda', 'desconhecido')",
+      "answers": [
+        "tem_para_o_estado_de_registo('campos-abertos', 'processo-aberto', 'renda', 'desconhecido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "carece_para_de_o_dado('campos-preenchidos', C1, D1, E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "requer('campos-preenchidos', I1, J1)",
+      "answers": [
+        "requer('campos-preenchidos', 'listas-iguais', 'renda')",
+        "requer('campos-preenchidos', 'lista-em-listas', 'renda')",
+        "requer('campos-preenchidos', 'conjuntos-iguais', 'renda')",
+        "requer('campos-preenchidos', 'listas-iguais', 'código-parceiro')",
+        "requer('campos-preenchidos', 'lista-em-listas', 'código-parceiro')",
+        "requer('campos-preenchidos', 'conjuntos-iguais', 'código-parceiro')",
+        "requer('campos-preenchidos', 'renda-alta', 'renda')",
+        "requer('campos-preenchidos', 'renda-aumentada', 'renda')",
+        "requer('campos-preenchidos', 'não-alta', 'renda')",
+        "requer('campos-preenchidos', 'classe-renda', 'renda')",
+        "requer('campos-preenchidos', 'renda-igual-parceiro', 'renda')",
+        "requer('campos-preenchidos', 'renda-igual-parceiro', 'renda-parceiro')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_estado_de_registo('campos-preenchidos', K1, 'renda', 'desconhecido')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_estado_de_registo('campos-preenchidos', K1, 'código-parceiro', 'desconhecido')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_estado_de_registo('campos-preenchidos', K1, 'renda-parceiro', 'desconhecido')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_para_o_estado_de_registo('campos-preenchidos', 'processo-preenchido', 'renda', 'desconhecido')",
+      "answers": []
+    }
+  ]
+}

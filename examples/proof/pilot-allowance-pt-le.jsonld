@@ -1,0 +1,54 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'veredictos', 'casos de teste', 'pedido de teste', 'concedido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'veredictos', 'casos de teste', 'caso no limite', 'recusado')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'montantes', 'casos de teste', 'pedido de teste', 1234568)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'montantes', 'casos de teste', 'caso no limite', 0)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'veredictos', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'veredictos', 'casos de teste', 'pedido de teste', 'concedido')",
+        "struct('le:answer', 'veredictos', 'casos de teste', 'caso no limite', 'recusado')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "recebe_o_veredicto('casos de teste', D, E)",
+      "answers": [
+        "recebe_o_veredicto('casos de teste', 'pedido de teste', 'concedido')",
+        "recebe_o_veredicto('casos de teste', 'caso no limite', 'recusado')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'montantes', F, G, H)",
+      "answers": [
+        "struct('le:answer', 'montantes', 'casos de teste', 'pedido de teste', 1234568)",
+        "struct('le:answer', 'montantes', 'casos de teste', 'caso no limite', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('recebe_um_complemento_de_centésimos_de_cêntimo_de_euro', 'casos de teste', I, J)",
+      "answers": [
+        "struct('recebe_um_complemento_de_centésimos_de_cêntimo_de_euro', 'casos de teste', 'pedido de teste', 1234568)",
+        "struct('recebe_um_complemento_de_centésimos_de_cêntimo_de_euro', 'casos de teste', 'caso no limite', 0)"
+      ]
+    }
+  ]
+}

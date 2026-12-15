@@ -1,0 +1,88 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grundlag', 'prøveansøgninger', 'ansøgning-Ada', 'Ada', 'ældre-end-65', 'fødselsdato')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grundlag', 'prøveansøgninger', 'ansøgning-Ada', 'Ada', 'indkomst-under-grænse', 'indkomstoplysning')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grundlag', 'prøveansøgninger', 'ansøgning-Bo', 'Bo', 'ældre-end-65', 'bevisbekræftelse')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grundlag', 'prøveansøgninger', 'ansøgning-Bo', 'Bo', 'indkomst-under-grænse', 'bevisbekræftelse')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rabatkort', 'prøveansøgninger', 'ansøgning-Ada', 'Ada')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rabatkort', 'prøveansøgninger', 'ansøgning-Bo', 'Bo')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'grundlag', A, B, C, D, E)",
+      "answers": [
+        "struct('le:answer', 'grundlag', 'prøveansøgninger', 'ansøgning-Ada', 'Ada', 'ældre-end-65', 'fødselsdato')",
+        "struct('le:answer', 'grundlag', 'prøveansøgninger', 'ansøgning-Ada', 'Ada', 'indkomst-under-grænse', 'indkomstoplysning')",
+        "struct('le:answer', 'grundlag', 'prøveansøgninger', 'ansøgning-Bo', 'Bo', 'ældre-end-65', 'bevisbekræftelse')",
+        "struct('le:answer', 'grundlag', 'prøveansøgninger', 'ansøgning-Bo', 'Bo', 'indkomst-under-grænse', 'bevisbekræftelse')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('fra_påviser_gennem', 'prøveansøgninger', F, G, H, I)",
+      "answers": [
+        "struct('fra_påviser_gennem', 'prøveansøgninger', 'ansøgning-Ada', 'Ada', 'ældre-end-65', 'fødselsdato')",
+        "struct('fra_påviser_gennem', 'prøveansøgninger', 'ansøgning-Ada', 'Ada', 'indkomst-under-grænse', 'indkomstoplysning')",
+        "struct('fra_påviser_gennem', 'prøveansøgninger', 'ansøgning-Bo', 'Bo', 'ældre-end-65', 'bevisbekræftelse')",
+        "struct('fra_påviser_gennem', 'prøveansøgninger', 'ansøgning-Bo', 'Bo', 'indkomst-under-grænse', 'bevisbekræftelse')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'rabatkort', J, K, L)",
+      "answers": [
+        "struct('le:answer', 'rabatkort', 'prøveansøgninger', 'ansøgning-Ada', 'Ada')",
+        "struct('le:answer', 'rabatkort', 'prøveansøgninger', 'ansøgning-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fra_opfylder_betingelserne_for_rabatkortet('prøveansøgninger', M, N)",
+      "answers": [
+        "fra_opfylder_betingelserne_for_rabatkortet('prøveansøgninger', 'ansøgning-Ada', 'Ada')",
+        "fra_opfylder_betingelserne_for_rabatkortet('prøveansøgninger', 'ansøgning-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('fra_påviser_gennem', 'prøveansøgninger', O, P, 'ældre-end-65', Q)",
+      "answers": [
+        "struct('fra_påviser_gennem', 'prøveansøgninger', 'ansøgning-Ada', 'Ada', 'ældre-end-65', 'fødselsdato')",
+        "struct('fra_påviser_gennem', 'prøveansøgninger', 'ansøgning-Bo', 'Bo', 'ældre-end-65', 'bevisbekræftelse')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('fra_påviser_gennem', 'prøveansøgninger', 'ansøgning-Ada', 'Ada', 'indkomst-under-grænse', R)",
+      "answers": [
+        "struct('fra_påviser_gennem', 'prøveansøgninger', 'ansøgning-Ada', 'Ada', 'indkomst-under-grænse', 'indkomstoplysning')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('fra_påviser_gennem', 'prøveansøgninger', 'ansøgning-Bo', 'Bo', 'indkomst-under-grænse', R)",
+      "answers": [
+        "struct('fra_påviser_gennem', 'prøveansøgninger', 'ansøgning-Bo', 'Bo', 'indkomst-under-grænse', 'bevisbekræftelse')"
+      ]
+    }
+  ]
+}

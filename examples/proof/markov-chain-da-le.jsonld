@@ -1,0 +1,206 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rækker', 'gyldig-matrix', 'alpha', [80, 15, 5])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rækker', 'gyldig-matrix', 'beta', [10, 70, 20])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rækker', 'gyldig-matrix', 'gamma', [25, 25, 50])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rækker', 'ufuldstændig-række', 'alpha', [80, 15, 5])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rækker', 'ufuldstændig-række', 'gamma', [25, 25, 50])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'trin', 'gyldig-matrix', 0, [60, 30, 10], 100)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'trin', 'gyldig-matrix', 1, [5350, 3250, 1400], 10000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'trin', 'gyldig-matrix', 2, [495500, 342750, 161750], 1000000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'trin', 'gyldig-matrix', 3, [47111250, 35468750, 17420000], 100000000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'trin', 'ufuldstændig-række', 0, [60, 30, 10], 100)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'rækker', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'rækker', 'gyldig-matrix', 'alpha', [80, 15, 5])",
+        "struct('le:answer', 'rækker', 'gyldig-matrix', 'beta', [10, 70, 20])",
+        "struct('le:answer', 'rækker', 'gyldig-matrix', 'gamma', [25, 25, 50])",
+        "struct('le:answer', 'rækker', 'ufuldstændig-række', 'alpha', [80, 15, 5])",
+        "struct('le:answer', 'rækker', 'ufuldstændig-række', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_den_gyldige_række', 'gyldig-matrix', D, E)",
+      "answers": [
+        "struct('har_den_gyldige_række', 'gyldig-matrix', 'alpha', [80, 15, 5])",
+        "struct('har_den_gyldige_række', 'gyldig-matrix', 'beta', [10, 70, 20])",
+        "struct('har_den_gyldige_række', 'gyldig-matrix', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_den_gyldige_række', 'ufuldstændig-række', D, E)",
+      "answers": [
+        "struct('har_den_gyldige_række', 'ufuldstændig-række', 'alpha', [80, 15, 5])",
+        "struct('har_den_gyldige_række', 'ufuldstændig-række', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'trin', F, G, H, I)",
+      "answers": [
+        "struct('le:answer', 'trin', 'gyldig-matrix', 0, [60, 30, 10], 100)",
+        "struct('le:answer', 'trin', 'gyldig-matrix', 1, [5350, 3250, 1400], 10000)",
+        "struct('le:answer', 'trin', 'gyldig-matrix', 2, [495500, 342750, 161750], 1000000)",
+        "struct('le:answer', 'trin', 'gyldig-matrix', 3, [47111250, 35468750, 17420000], 100000000)",
+        "struct('le:answer', 'trin', 'ufuldstændig-række', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ved_trin_er_vægtene_af', 'gyldig-matrix', J, K, L)",
+      "answers": [
+        "struct('ved_trin_er_vægtene_af', 'gyldig-matrix', 0, [60, 30, 10], 100)",
+        "struct('ved_trin_er_vægtene_af', 'gyldig-matrix', 1, [5350, 3250, 1400], 10000)",
+        "struct('ved_trin_er_vægtene_af', 'gyldig-matrix', 2, [495500, 342750, 161750], 1000000)",
+        "struct('ved_trin_er_vægtene_af', 'gyldig-matrix', 3, [47111250, 35468750, 17420000], 100000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fordelingen_ved_trin_er_af('gyldig-matrix', 0, M, N)",
+      "answers": [
+        "fordelingen_ved_trin_er_af('gyldig-matrix', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fordelingen_ved_trin_er_af('gyldig-matrix', 1, M, N)",
+      "answers": [
+        "fordelingen_ved_trin_er_af('gyldig-matrix', 1, [5350, 3250, 1400], 10000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_den_gyldige_række', 'gyldig-matrix', 'alpha', [O, P, Q])",
+      "answers": [
+        "struct('har_den_gyldige_række', 'gyldig-matrix', 'alpha', [80, 15, 5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_den_gyldige_række', 'gyldig-matrix', 'beta', [R, S, T])",
+      "answers": [
+        "struct('har_den_gyldige_række', 'gyldig-matrix', 'beta', [10, 70, 20])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_den_gyldige_række', 'gyldig-matrix', 'gamma', [U, V, W])",
+      "answers": [
+        "struct('har_den_gyldige_række', 'gyldig-matrix', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fordelingen_ved_trin_er_af('gyldig-matrix', 0, [X, Y, Z], A1)",
+      "answers": [
+        "fordelingen_ved_trin_er_af('gyldig-matrix', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fordelingen_ved_trin_er_af('gyldig-matrix', 2, M, N)",
+      "answers": [
+        "fordelingen_ved_trin_er_af('gyldig-matrix', 2, [495500, 342750, 161750], 1000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fordelingen_ved_trin_er_af('gyldig-matrix', 1, [B1, C1, D1], E1)",
+      "answers": [
+        "fordelingen_ved_trin_er_af('gyldig-matrix', 1, [5350, 3250, 1400], 10000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fordelingen_ved_trin_er_af('gyldig-matrix', 3, M, N)",
+      "answers": [
+        "fordelingen_ved_trin_er_af('gyldig-matrix', 3, [47111250, 35468750, 17420000], 100000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fordelingen_ved_trin_er_af('gyldig-matrix', 2, [F1, G1, H1], I1)",
+      "answers": [
+        "fordelingen_ved_trin_er_af('gyldig-matrix', 2, [495500, 342750, 161750], 1000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ved_trin_er_vægtene_af', 'ufuldstændig-række', J, K, L)",
+      "answers": [
+        "struct('ved_trin_er_vægtene_af', 'ufuldstændig-række', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fordelingen_ved_trin_er_af('ufuldstændig-række', 0, J1, K1)",
+      "answers": [
+        "fordelingen_ved_trin_er_af('ufuldstændig-række', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fordelingen_ved_trin_er_af('ufuldstændig-række', 1, J1, K1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_den_gyldige_række', 'ufuldstændig-række', 'alpha', [L1, M1, N1])",
+      "answers": [
+        "struct('har_den_gyldige_række', 'ufuldstændig-række', 'alpha', [80, 15, 5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_den_gyldige_række', 'ufuldstændig-række', 'beta', [O1, P1, Q1])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fordelingen_ved_trin_er_af('ufuldstændig-række', 2, J1, K1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fordelingen_ved_trin_er_af('ufuldstændig-række', 3, J1, K1)",
+      "answers": []
+    }
+  ]
+}

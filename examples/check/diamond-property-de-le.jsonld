@@ -1,0 +1,19 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 7,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'Treffen', 'vereinte Verzweigung', 'Spitze')",
+    "struct('le:answer', 'Diamanten', 'vereinte Verzweigung', 'ursprünglich', 'erfüllt')",
+    "struct('le:answer', 'Diamanten', 'vereinte Verzweigung', 'reflexive Hülle', 'erfüllt')",
+    "struct('le:answer', 'Diamanten', 'einzelne Kante', 'reflexive Hülle', 'erfüllt')",
+    "struct('le:answer', 'Diamanten', 'einzelne Kante', 'ursprünglich', 'verletzt')",
+    "struct('le:answer', 'Diamanten', 'offene Verzweigung', 'ursprünglich', 'verletzt')",
+    "struct('le:answer', 'Diamanten', 'offene Verzweigung', 'reflexive Hülle', 'verletzt')"
+  ],
+  "halted": false,
+  "failures": []
+}

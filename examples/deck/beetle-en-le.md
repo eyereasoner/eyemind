@@ -2,7 +2,7 @@
 
 *A car is beautiful in either of its two possible colours.*
 
-[beetle-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-en-le)
+[beetle-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/beetle-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/beetle-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/beetle-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/beetle-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/beetle-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/beetle-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/beetle-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/beetle-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/beetle-pl-le)
 
@@ -60,7 +60,7 @@ beetle is beautiful
 node bin/eyemind.js examples/beetle-en.le
 node bin/eyemind.js --program examples/beetle-en.le > /tmp/beetle-en-le.js
 node bin/eyemind.js --proof examples/beetle-en.le
-node bin/eyemind.js --check-proof examples/proof/beetle-en-le.js examples/beetle-en.le
+node bin/eyemind.js --check-proof examples/proof/beetle-en-le.jsonld examples/beetle-en.le
 node bin/eyemind.js --explain examples/beetle-en.le
 ```
 

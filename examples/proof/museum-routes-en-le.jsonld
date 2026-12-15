@@ -1,0 +1,390 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'routes', 'all doors open', 'the entrance', 'the courtyard', 'the gallery')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'routes', 'all doors open', 'the courtyard', 'the east hall', 'the west hall')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'routes', 'all doors open', 'the gallery', 'the west hall', 'the atrium')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'routes', 'atrium door closed', 'the entrance', 'the courtyard', 'the gallery')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'routes', 'atrium door closed', 'the courtyard', 'the east hall', 'the west hall')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'routes', 'atrium door closed', 'the gallery', 'the west hall', 'the atrium')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'access', 'all doors open')"
+    },
+    {
+      "@type": "Step",
+      "fact": "entails_access_to_the_exhibit('all doors open', 'the east hall')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'all doors open'"
+        },
+        {
+          "variable": "Place",
+          "value": "'the east hall'"
+        }
+      ],
+      "uses": [
+        "has_an_open_door_to_the_exhibit('all doors open', 'the east hall')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "entails_access_to_the_exhibit('atrium door closed', 'the east hall')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'atrium door closed'"
+        },
+        {
+          "variable": "Place",
+          "value": "'the east hall'"
+        }
+      ],
+      "uses": [
+        "has_an_open_door_to_the_exhibit('atrium door closed', 'the east hall')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "entails_access_to_the_exhibit('all doors open', 'the west hall')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'all doors open'"
+        },
+        {
+          "variable": "Place",
+          "value": "'the west hall'"
+        }
+      ],
+      "uses": [
+        "has_an_open_door_to_the_exhibit('all doors open', 'the west hall')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "entails_access_to_the_exhibit('atrium door closed', 'the west hall')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'atrium door closed'"
+        },
+        {
+          "variable": "Place",
+          "value": "'the west hall'"
+        }
+      ],
+      "uses": [
+        "has_an_open_door_to_the_exhibit('atrium door closed', 'the west hall')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "entails_access_to_the_exhibit('all doors open', 'the atrium')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'all doors open'"
+        },
+        {
+          "variable": "Place",
+          "value": "'the atrium'"
+        }
+      ],
+      "uses": [
+        "has_an_open_door_to_the_exhibit('all doors open', 'the atrium')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "entails_access_to_the_exhibit('all doors open', 'the courtyard')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'all doors open'"
+        },
+        {
+          "variable": "Place",
+          "value": "'the courtyard'"
+        },
+        {
+          "variable": "FirstDestination",
+          "value": "'the east hall'"
+        },
+        {
+          "variable": "SecondDestination",
+          "value": "'the west hall'"
+        }
+      ],
+      "uses": [
+        "leads_to_or_to('all doors open', 'the courtyard', 'the east hall', 'the west hall')",
+        "entails_access_to_the_exhibit('all doors open', 'the east hall')",
+        "entails_access_to_the_exhibit('all doors open', 'the west hall')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "entails_access_to_the_exhibit('atrium door closed', 'the courtyard')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'atrium door closed'"
+        },
+        {
+          "variable": "Place",
+          "value": "'the courtyard'"
+        },
+        {
+          "variable": "FirstDestination",
+          "value": "'the east hall'"
+        },
+        {
+          "variable": "SecondDestination",
+          "value": "'the west hall'"
+        }
+      ],
+      "uses": [
+        "leads_to_or_to('atrium door closed', 'the courtyard', 'the east hall', 'the west hall')",
+        "entails_access_to_the_exhibit('atrium door closed', 'the east hall')",
+        "entails_access_to_the_exhibit('atrium door closed', 'the west hall')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "entails_access_to_the_exhibit('all doors open', 'the gallery')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'all doors open'"
+        },
+        {
+          "variable": "Place",
+          "value": "'the gallery'"
+        },
+        {
+          "variable": "FirstDestination",
+          "value": "'the west hall'"
+        },
+        {
+          "variable": "SecondDestination",
+          "value": "'the atrium'"
+        }
+      ],
+      "uses": [
+        "leads_to_or_to('all doors open', 'the gallery', 'the west hall', 'the atrium')",
+        "entails_access_to_the_exhibit('all doors open', 'the west hall')",
+        "entails_access_to_the_exhibit('all doors open', 'the atrium')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "entails_access_to_the_exhibit('all doors open', 'the entrance')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'all doors open'"
+        },
+        {
+          "variable": "Place",
+          "value": "'the entrance'"
+        },
+        {
+          "variable": "FirstDestination",
+          "value": "'the courtyard'"
+        },
+        {
+          "variable": "SecondDestination",
+          "value": "'the gallery'"
+        }
+      ],
+      "uses": [
+        "leads_to_or_to('all doors open', 'the entrance', 'the courtyard', 'the gallery')",
+        "entails_access_to_the_exhibit('all doors open', 'the courtyard')",
+        "entails_access_to_the_exhibit('all doors open', 'the gallery')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "entails_access_to_the_exhibit(A, B)",
+      "facts": [
+        "entails_access_to_the_exhibit('all doors open', 'the east hall')",
+        "entails_access_to_the_exhibit('atrium door closed', 'the east hall')",
+        "entails_access_to_the_exhibit('all doors open', 'the west hall')",
+        "entails_access_to_the_exhibit('atrium door closed', 'the west hall')",
+        "entails_access_to_the_exhibit('all doors open', 'the atrium')",
+        "entails_access_to_the_exhibit('all doors open', 'the courtyard')",
+        "entails_access_to_the_exhibit('atrium door closed', 'the courtyard')",
+        "entails_access_to_the_exhibit('all doors open', 'the gallery')",
+        "entails_access_to_the_exhibit('all doors open', 'the entrance')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'routes', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'routes', 'all doors open', 'the entrance', 'the courtyard', 'the gallery')",
+        "struct('le:answer', 'routes', 'all doors open', 'the courtyard', 'the east hall', 'the west hall')",
+        "struct('le:answer', 'routes', 'all doors open', 'the gallery', 'the west hall', 'the atrium')",
+        "struct('le:answer', 'routes', 'atrium door closed', 'the entrance', 'the courtyard', 'the gallery')",
+        "struct('le:answer', 'routes', 'atrium door closed', 'the courtyard', 'the east hall', 'the west hall')",
+        "struct('le:answer', 'routes', 'atrium door closed', 'the gallery', 'the west hall', 'the atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_to_or_to('all doors open', E, F, G)",
+      "answers": [
+        "leads_to_or_to('all doors open', 'the entrance', 'the courtyard', 'the gallery')",
+        "leads_to_or_to('all doors open', 'the courtyard', 'the east hall', 'the west hall')",
+        "leads_to_or_to('all doors open', 'the gallery', 'the west hall', 'the atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_to_or_to('atrium door closed', E, F, G)",
+      "answers": [
+        "leads_to_or_to('atrium door closed', 'the entrance', 'the courtyard', 'the gallery')",
+        "leads_to_or_to('atrium door closed', 'the courtyard', 'the east hall', 'the west hall')",
+        "leads_to_or_to('atrium door closed', 'the gallery', 'the west hall', 'the atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'access', H)",
+      "answers": [
+        "struct('le:answer', 'access', 'all doors open')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_guaranteed_to_reach_the_exhibit('all doors open', 'alex')",
+      "answers": [
+        "is_guaranteed_to_reach_the_exhibit('all doors open', 'alex')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "entails_access_to_the_exhibit('all doors open', 'the entrance')",
+      "answers": [
+        "entails_access_to_the_exhibit('all doors open', 'the entrance')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_guaranteed_to_reach_the_exhibit('atrium door closed', 'alex')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "entails_access_to_the_exhibit('atrium door closed', 'the entrance')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_to_or_to(I, J, K, L)",
+      "answers": [
+        "leads_to_or_to('all doors open', 'the entrance', 'the courtyard', 'the gallery')",
+        "leads_to_or_to('atrium door closed', 'the entrance', 'the courtyard', 'the gallery')",
+        "leads_to_or_to('all doors open', 'the courtyard', 'the east hall', 'the west hall')",
+        "leads_to_or_to('atrium door closed', 'the courtyard', 'the east hall', 'the west hall')",
+        "leads_to_or_to('all doors open', 'the gallery', 'the west hall', 'the atrium')",
+        "leads_to_or_to('atrium door closed', 'the gallery', 'the west hall', 'the atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "entails_access_to_the_exhibit('all doors open', 'the courtyard')",
+      "answers": [
+        "entails_access_to_the_exhibit('all doors open', 'the courtyard')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "entails_access_to_the_exhibit('all doors open', 'the gallery')",
+      "answers": [
+        "entails_access_to_the_exhibit('all doors open', 'the gallery')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "entails_access_to_the_exhibit('atrium door closed', 'the courtyard')",
+      "answers": [
+        "entails_access_to_the_exhibit('atrium door closed', 'the courtyard')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "entails_access_to_the_exhibit('atrium door closed', 'the gallery')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "entails_access_to_the_exhibit('all doors open', 'the east hall')",
+      "answers": [
+        "entails_access_to_the_exhibit('all doors open', 'the east hall')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "entails_access_to_the_exhibit('all doors open', 'the west hall')",
+      "answers": [
+        "entails_access_to_the_exhibit('all doors open', 'the west hall')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "entails_access_to_the_exhibit('atrium door closed', 'the east hall')",
+      "answers": [
+        "entails_access_to_the_exhibit('atrium door closed', 'the east hall')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "entails_access_to_the_exhibit('atrium door closed', 'the west hall')",
+      "answers": [
+        "entails_access_to_the_exhibit('atrium door closed', 'the west hall')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "entails_access_to_the_exhibit('all doors open', 'the atrium')",
+      "answers": [
+        "entails_access_to_the_exhibit('all doors open', 'the atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "entails_access_to_the_exhibit('atrium door closed', 'the atrium')",
+      "answers": []
+    }
+  ]
+}

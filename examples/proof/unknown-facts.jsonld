@@ -1,0 +1,2469 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#raised-rent'), iri('http://example.org/register#value'), 750, iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#rent-class'), iri('http://example.org/register#value'), iri('http://example.org/register#high'), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#not-high'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#lacks'), iri('http://example.org/register#partner-rent'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#not-high'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#raised-rent'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#rent-class'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#completed-file'))",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n4')"
+        },
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#decision')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n4'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n4'), iri('http://example.org/register#field'), iri('http://example.org/register#decision'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#ConfirmedAbsent'), 'default_graph')",
+        "ls_subject(iri('http://example.org/register#decision'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n4'), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('unknown-facts.jsonld#2', 'c14n4'), iri('http://example.org/register#field'), iri('http://example.org/register#decision'), 'default_graph')",
+      "by": "clause(17)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('unknown-facts.jsonld#2', 'c14n4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#ConfirmedAbsent'), 'default_graph')",
+      "by": "clause(18)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#open-file'))",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n5')"
+        },
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#decision')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#open-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n5'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n5'), iri('http://example.org/register#field'), iri('http://example.org/register#decision'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#ConfirmedAbsent'), 'default_graph')",
+        "ls_subject(iri('http://example.org/register#decision'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#open-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n5'), 'default_graph')",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('unknown-facts.jsonld#2', 'c14n5'), iri('http://example.org/register#field'), iri('http://example.org/register#decision'), 'default_graph')",
+      "by": "clause(19)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('unknown-facts.jsonld#2', 'c14n5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#ConfirmedAbsent'), 'default_graph')",
+      "by": "clause(20)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n0')"
+        },
+        {
+          "variable": "_0",
+          "value": "650"
+        },
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#partner-rent')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n0'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-rent'), 'default_graph')",
+        "ls_subject(iri('http://example.org/register#partner-rent'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n0'), 'default_graph')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+      "by": "clause(9)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-rent'), 'default_graph')",
+      "by": "clause(10)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n1')"
+        },
+        {
+          "variable": "_0",
+          "value": "650"
+        },
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#rent')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#field'), iri('http://example.org/register#rent'), 'default_graph')",
+        "ls_subject(iri('http://example.org/register#rent'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n1'), 'default_graph')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+      "by": "clause(11)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#field'), iri('http://example.org/register#rent'), 'default_graph')",
+      "by": "clause(12)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n2')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/register#partner-A')"
+        },
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#partner-code')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n2'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#code'), iri('http://example.org/register#partner-A'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-code'), 'default_graph')",
+        "ls_subject(iri('http://example.org/register#partner-code'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n2'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#code'), iri('http://example.org/register#partner-A'), 'default_graph')",
+      "by": "clause(13)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-code'), 'default_graph')",
+      "by": "clause(14)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#open-file'))",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n3')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/register#partner-A')"
+        },
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#partner-code')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#open-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n3'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n3'), iri('http://example.org/register#code'), iri('http://example.org/register#partner-A'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n3'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-code'), 'default_graph')",
+        "ls_subject(iri('http://example.org/register#partner-code'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#open-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n3'), 'default_graph')",
+      "by": "clause(6)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('unknown-facts.jsonld#2', 'c14n3'), iri('http://example.org/register#code'), iri('http://example.org/register#partner-A'), 'default_graph')",
+      "by": "clause(15)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('unknown-facts.jsonld#2', 'c14n3'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-code'), 'default_graph')",
+      "by": "clause(16)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#requires'), iri('http://example.org/register#partner-code'), 'default_graph')",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#lists-equal')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#lists-equal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#lists-equal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')",
+      "by": "clause(27)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#requires'), iri('http://example.org/register#partner-code'), 'default_graph')",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#list-in-lists')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#list-in-lists'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#list-in-lists'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')",
+      "by": "clause(43)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#requires'), iri('http://example.org/register#partner-code'), 'default_graph')",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#sets-equal')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#sets-equal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#sets-equal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')",
+      "by": "clause(45)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#lists-equal')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#lists-equal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#list-in-lists')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#list-in-lists'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#sets-equal')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#sets-equal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n1')"
+        },
+        {
+          "variable": "V_rent",
+          "value": "650"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#field'), iri('http://example.org/register#rent'), 'default_graph')",
+        "gt(650, 500)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#raised-rent'), iri('http://example.org/register#value'), 750, iri('http://example.org/register#completed-file'))",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n1')"
+        },
+        {
+          "variable": "V_rent",
+          "value": "650"
+        },
+        {
+          "variable": "V_raised",
+          "value": "750"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#field'), iri('http://example.org/register#rent'), 'default_graph')",
+        "is(750, add(650, 100))",
+        "is_ground(750)",
+        "ls_object(750)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent-class'), iri('http://example.org/register#value'), iri('http://example.org/register#high'), iri('http://example.org/register#completed-file'))",
+      "by": "clause(60)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "not(unify(iri('http://example.org/register#completed-file'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#not-high'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "not(unify(iri('http://example.org/register#completed-file'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#RegisterFile'), 'default_graph')",
+        "identical(iri('http://example.org/register#completed-file'), iri('http://example.org/register#completed-file'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#completed-file'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#RegisterFile'), 'default_graph')",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#open-file'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#RegisterFile'), 'default_graph')",
+        "identical(iri('http://example.org/register#open-file'), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#open-file'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#RegisterFile'), 'default_graph')",
+      "by": "clause(8)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+      "by": "clause(63)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#RegisterFile'), 'default_graph')",
+        "identical(iri('http://example.org/register#completed-file'), iri('http://example.org/register#completed-file'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+      "by": "clause(63)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#open-file'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#RegisterFile'), 'default_graph')",
+        "identical(iri('http://example.org/register#open-file'), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "V_test",
+          "value": "iri('http://example.org/register#self-unequal')"
+        },
+        {
+          "variable": "V_value",
+          "value": "literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "V_op",
+          "value": "iri('http://example.org/register#conjunction')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#high-and-false')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "not(unify(iri('http://example.org/register#completed-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#conjunction'), iri('http://example.org/register#decidingValue'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#operation'), iri('http://example.org/register#conjunction'), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#test'), iri('http://example.org/register#self-unequal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#conjunction'), iri('http://example.org/register#decidingValue'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "by": "clause(38)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#operation'), iri('http://example.org/register#conjunction'), 'default_graph')",
+      "by": "clause(30)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#test'), iri('http://example.org/register#self-unequal'), 'default_graph')",
+      "by": "clause(31)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "V_test",
+          "value": "iri('http://example.org/register#self-unequal')"
+        },
+        {
+          "variable": "V_value",
+          "value": "literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "V_op",
+          "value": "iri('http://example.org/register#conjunction')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#high-and-false')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#conjunction'), iri('http://example.org/register#decidingValue'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#operation'), iri('http://example.org/register#conjunction'), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#test'), iri('http://example.org/register#self-unequal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "V_test",
+          "value": "iri('http://example.org/register#self-equal')"
+        },
+        {
+          "variable": "V_value",
+          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "V_op",
+          "value": "iri('http://example.org/register#disjunction')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#high-or-true')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "not(unify(iri('http://example.org/register#completed-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#disjunction'), iri('http://example.org/register#decidingValue'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#operation'), iri('http://example.org/register#disjunction'), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#test'), iri('http://example.org/register#self-equal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#disjunction'), iri('http://example.org/register#decidingValue'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "by": "clause(24)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#operation'), iri('http://example.org/register#disjunction'), 'default_graph')",
+      "by": "clause(28)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#test'), iri('http://example.org/register#self-equal'), 'default_graph')",
+      "by": "clause(29)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "V_test",
+          "value": "iri('http://example.org/register#self-equal')"
+        },
+        {
+          "variable": "V_value",
+          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "V_op",
+          "value": "iri('http://example.org/register#disjunction')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#high-or-true')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#disjunction'), iri('http://example.org/register#decidingValue'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#operation'), iri('http://example.org/register#disjunction'), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#test'), iri('http://example.org/register#self-equal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "V_op",
+          "value": "iri('http://example.org/register#disjunction')"
+        },
+        {
+          "variable": "V_right",
+          "value": "literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#high-or-unknown')"
+        },
+        {
+          "variable": "V_test",
+          "value": "iri('http://example.org/register#self-unequal')"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "V_value",
+          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#disjunction'), iri('http://example.org/register#passingValue'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#operation'), iri('http://example.org/register#disjunction'), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#test'), iri('http://example.org/register#self-unequal'), 'default_graph')",
+        "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "not(unify(iri('http://example.org/register#completed-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "not(unify(iri('http://example.org/register#completed-file'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#disjunction'), iri('http://example.org/register#passingValue'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "by": "clause(25)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#operation'), iri('http://example.org/register#disjunction'), 'default_graph')",
+      "by": "clause(34)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#test'), iri('http://example.org/register#self-unequal'), 'default_graph')",
+      "by": "clause(35)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "V_op",
+          "value": "iri('http://example.org/register#conjunction')"
+        },
+        {
+          "variable": "V_right",
+          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#high-and-known')"
+        },
+        {
+          "variable": "V_test",
+          "value": "iri('http://example.org/register#self-equal')"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "V_value",
+          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#conjunction'), iri('http://example.org/register#passingValue'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#operation'), iri('http://example.org/register#conjunction'), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#test'), iri('http://example.org/register#self-equal'), 'default_graph')",
+        "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "not(unify(iri('http://example.org/register#completed-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "not(unify(iri('http://example.org/register#completed-file'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#conjunction'), iri('http://example.org/register#passingValue'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "by": "clause(39)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#operation'), iri('http://example.org/register#conjunction'), 'default_graph')",
+      "by": "clause(21)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#test'), iri('http://example.org/register#self-equal'), 'default_graph')",
+      "by": "clause(22)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n1')"
+        },
+        {
+          "variable": "B_2",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n0')"
+        },
+        {
+          "variable": "V_rent",
+          "value": "650"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n0'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#field'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n1')"
+        },
+        {
+          "variable": "B_2",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n2')"
+        },
+        {
+          "variable": "V_rent",
+          "value": "650"
+        },
+        {
+          "variable": "V_code",
+          "value": "iri('http://example.org/register#partner-A')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#lists-equal')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n2'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#field'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#code'), iri('http://example.org/register#partner-A'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-code'), 'default_graph')",
+        "rdf(iri('http://example.org/register#lists-equal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')",
+        "not_identical(650, iri('http://example.org/register#partner-A'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n1')"
+        },
+        {
+          "variable": "B_2",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n2')"
+        },
+        {
+          "variable": "V_rent",
+          "value": "650"
+        },
+        {
+          "variable": "V_code",
+          "value": "iri('http://example.org/register#partner-A')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#list-in-lists')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n2'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#field'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#code'), iri('http://example.org/register#partner-A'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-code'), 'default_graph')",
+        "rdf(iri('http://example.org/register#list-in-lists'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')",
+        "not_identical(650, iri('http://example.org/register#partner-A'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#completed-file')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n1')"
+        },
+        {
+          "variable": "B_2",
+          "value": "bnode('unknown-facts.jsonld#2', 'c14n2')"
+        },
+        {
+          "variable": "V_rent",
+          "value": "650"
+        },
+        {
+          "variable": "V_code",
+          "value": "iri('http://example.org/register#partner-A')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#sets-equal')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n2'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#field'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#code'), iri('http://example.org/register#partner-A'), 'default_graph')",
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-code'), 'default_graph')",
+        "rdf(iri('http://example.org/register#sets-equal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')",
+        "not_identical(650, iri('http://example.org/register#partner-A'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#partner-rent')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#open-file'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#RegisterFile'), 'default_graph')",
+        "rdf(iri('http://example.org/register#partner-rent'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#Field'), 'default_graph')",
+        "not(ls_pattern1(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#open-file')))",
+        "not(ls_pattern2(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#open-file')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#partner-rent'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#Field'), 'default_graph')",
+      "by": "clause(23)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#rent')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#open-file'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#RegisterFile'), 'default_graph')",
+        "rdf(iri('http://example.org/register#rent'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#Field'), 'default_graph')",
+        "not(ls_pattern1(iri('http://example.org/register#rent'), iri('http://example.org/register#open-file')))",
+        "not(ls_pattern2(iri('http://example.org/register#rent'), iri('http://example.org/register#open-file')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#Field'), 'default_graph')",
+      "by": "clause(26)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#lacks'), iri('http://example.org/register#partner-rent'), iri('http://example.org/register#open-file'))",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#partner-rent')"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#rent-equals-partner')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#requires'), iri('http://example.org/register#partner-rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#requires'), iri('http://example.org/register#partner-rent'), 'default_graph')",
+      "by": "clause(40)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#rent')"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#lists-equal')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#rent')"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#list-in-lists')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#rent')"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#sets-equal')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#not-high'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#rent')"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#not-high')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#not-high'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#not-high'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+      "by": "clause(33)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#rent')"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#rent-high')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+      "by": "clause(37)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#rent')"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#rent-equals-partner')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+      "by": "clause(41)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#raised-rent'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#rent')"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#raised-rent')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#raised-rent'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#raised-rent'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+      "by": "clause(42)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent-class'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "V_field",
+          "value": "iri('http://example.org/register#rent')"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#rent-class')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#rent-class'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#rent-class'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+      "by": "clause(44)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "V_op",
+          "value": "iri('http://example.org/register#disjunction')"
+        },
+        {
+          "variable": "V_right",
+          "value": "literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#high-or-unknown')"
+        },
+        {
+          "variable": "V_test",
+          "value": "iri('http://example.org/register#self-unequal')"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#disjunction'), iri('http://example.org/register#passingValue'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#operation'), iri('http://example.org/register#disjunction'), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#test'), iri('http://example.org/register#self-unequal'), 'default_graph')",
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "V_op",
+          "value": "iri('http://example.org/register#conjunction')"
+        },
+        {
+          "variable": "V_right",
+          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        },
+        {
+          "variable": "V_outcome",
+          "value": "iri('http://example.org/register#high-and-known')"
+        },
+        {
+          "variable": "V_test",
+          "value": "iri('http://example.org/register#self-equal')"
+        },
+        {
+          "variable": "V_file",
+          "value": "iri('http://example.org/register#open-file')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/register#conjunction'), iri('http://example.org/register#passingValue'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#operation'), iri('http://example.org/register#conjunction'), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#test'), iri('http://example.org/register#self-equal'), 'default_graph')",
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))",
+        "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+        "not(unify(iri('http://example.org/register#open-file'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#requires'), iri('http://example.org/register#partner-code'), 'default_graph')",
+        "rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#requires'), iri('http://example.org/register#partner-code'), 'default_graph')",
+        "rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#requires'), iri('http://example.org/register#partner-code'), 'default_graph')",
+        "rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#raised-rent'), iri('http://example.org/register#value'), 750, iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#rent-class'), iri('http://example.org/register#value'), iri('http://example.org/register#high'), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#not-high'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#lacks'), iri('http://example.org/register#partner-rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#not-high'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#raised-rent'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#rent-class'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#raised-rent'), iri('http://example.org/register#value'), 750, iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#rent-class'), iri('http://example.org/register#value'), iri('http://example.org/register#high'), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#not-high'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "result_rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#lacks'), iri('http://example.org/register#partner-rent'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#not-high'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#raised-rent'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#rent-class'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "result_rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(E, iri('http://example.org/register#status'), F, G)",
+      "answers": [
+        "rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(H, iri('http://example.org/register#value'), I, J)",
+      "answers": [
+        "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#raised-rent'), iri('http://example.org/register#value'), 750, iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#rent-class'), iri('http://example.org/register#value'), iri('http://example.org/register#high'), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#not-high'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(K, iri('http://example.org/register#lacks'), L, M)",
+      "answers": [
+        "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#lacks'), iri('http://example.org/register#partner-rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#not-high'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#raised-rent'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#rent-class'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#lacks'), iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(N, iri('http://example.org/register#entry'), O, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n0'), 'default_graph')",
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n2'), 'default_graph')",
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n4'), 'default_graph')",
+        "rdf(iri('http://example.org/register#open-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n3'), 'default_graph')",
+        "rdf(iri('http://example.org/register#open-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n5'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#field'), P, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#ConfirmedAbsent'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#field'), P, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#field'), iri('http://example.org/register#rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#ConfirmedAbsent'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#field'), P, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-code'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#ConfirmedAbsent'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n4'), iri('http://example.org/register#field'), P, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n4'), iri('http://example.org/register#field'), iri('http://example.org/register#decision'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#ConfirmedAbsent'), 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#ConfirmedAbsent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/register#decision'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/register#decision'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/register#decision'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/register#decision'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/register#decision'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/register#decision'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/register#decision')",
+      "answers": [
+        "ls_iri_text('http://example.org/register#decision')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n3'), iri('http://example.org/register#field'), P, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n3'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-code'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#ConfirmedAbsent'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n5'), iri('http://example.org/register#field'), P, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n5'), iri('http://example.org/register#field'), iri('http://example.org/register#decision'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#ConfirmedAbsent'), 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#ConfirmedAbsent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#amount'), _16, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#amount'), 650, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/register#partner-rent'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/register#partner-rent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/register#partner-rent'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/register#partner-rent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/register#partner-rent'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/register#partner-rent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/register#partner-rent')",
+      "answers": [
+        "ls_iri_text('http://example.org/register#partner-rent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), _16, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), 650, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/register#rent'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/register#rent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/register#rent'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/register#rent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/register#rent'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/register#rent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/register#rent')",
+      "answers": [
+        "ls_iri_text('http://example.org/register#rent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#amount'), _16, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n4'), iri('http://example.org/register#amount'), _16, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n3'), iri('http://example.org/register#amount'), _16, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n5'), iri('http://example.org/register#amount'), _16, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#code'), _17, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#code'), _17, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#code'), _17, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#code'), iri('http://example.org/register#partner-A'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/register#partner-code'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/register#partner-code'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/register#partner-code'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/register#partner-code'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/register#partner-code'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/register#partner-code'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/register#partner-code')",
+      "answers": [
+        "ls_iri_text('http://example.org/register#partner-code')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n4'), iri('http://example.org/register#code'), _17, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n3'), iri('http://example.org/register#code'), _17, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n3'), iri('http://example.org/register#code'), iri('http://example.org/register#partner-A'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n5'), iri('http://example.org/register#code'), _17, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(S, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#RegisterFile'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#RegisterFile'), 'default_graph')",
+        "rdf(iri('http://example.org/register#open-file'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#RegisterFile'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(T, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#Field'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#partner-rent'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#Field'), 'default_graph')",
+        "rdf(iri('http://example.org/register#rent'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#Field'), 'default_graph')",
+        "rdf(iri('http://example.org/register#partner-code'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#Field'), 'default_graph')",
+        "rdf(iri('http://example.org/register#decision'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#Field'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#completed-file'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#completed-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+      "answers": [
+        "rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/register#rent'), iri('http://example.org/register#completed-file'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/register#rent'), iri('http://example.org/register#completed-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+      "answers": [
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/register#partner-code'), iri('http://example.org/register#completed-file'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/register#partner-code'), iri('http://example.org/register#completed-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+      "answers": [
+        "rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/register#decision'), iri('http://example.org/register#completed-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#completed-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/register#decision'), iri('http://example.org/register#completed-file'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/register#decision'), iri('http://example.org/register#completed-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#completed-file'))",
+      "answers": [
+        "rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#completed-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#open-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#open-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#open-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#open-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#open-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/register#rent'), iri('http://example.org/register#open-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#open-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/register#partner-code'), iri('http://example.org/register#open-file'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/register#partner-code'), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#open-file'))",
+      "answers": [
+        "rdf(iri('http://example.org/register#partner-code'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/register#decision'), iri('http://example.org/register#open-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#known'), iri('http://example.org/register#open-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/register#decision'), iri('http://example.org/register#open-file'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/register#decision'), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#open-file'))",
+      "answers": [
+        "rdf(iri('http://example.org/register#decision'), iri('http://example.org/register#status'), iri('http://example.org/register#absent'), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(U, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#lists-equal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')",
+        "rdf(iri('http://example.org/register#list-in-lists'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')",
+        "rdf(iri('http://example.org/register#sets-equal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/register#CodeComparison'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(V, iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), W)",
+      "answers": [
+        "rdf(iri('http://example.org/register#partner-rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(X, iri('http://example.org/register#requires'), iri('http://example.org/register#partner-rent'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#requires'), iri('http://example.org/register#partner-rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(X, iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#lists-equal'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(iri('http://example.org/register#list-in-lists'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(iri('http://example.org/register#sets-equal'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(iri('http://example.org/register#not-high'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(iri('http://example.org/register#rent-equals-partner'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(iri('http://example.org/register#raised-rent'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')",
+        "rdf(iri('http://example.org/register#rent-class'), iri('http://example.org/register#requires'), iri('http://example.org/register#rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#amount'), Y, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#amount'), 650, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#field'), iri('http://example.org/register#rent'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), Y, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), 650, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#field'), iri('http://example.org/register#rent'), 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#field'), iri('http://example.org/register#rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#amount'), Y, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n4'), iri('http://example.org/register#amount'), Y, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n3'), iri('http://example.org/register#amount'), Y, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n5'), iri('http://example.org/register#amount'), Y, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(750)",
+      "answers": [
+        "ls_object(750)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(750)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(750)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), Z)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), A1)",
+      "answers": [
+        "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(B1, iri('http://example.org/register#truth'), C1, D1)",
+      "answers": [
+        "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+        "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(E1, iri('http://example.org/register#decidingValue'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#conjunction'), iri('http://example.org/register#decidingValue'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(F1, iri('http://example.org/register#operation'), iri('http://example.org/register#conjunction'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#operation'), iri('http://example.org/register#conjunction'), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#operation'), iri('http://example.org/register#conjunction'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#test'), iri('http://example.org/register#self-unequal'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#test'), iri('http://example.org/register#self-unequal'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#test'), iri('http://example.org/register#self-unequal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(E1, iri('http://example.org/register#decidingValue'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#disjunction'), iri('http://example.org/register#decidingValue'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(F1, iri('http://example.org/register#operation'), iri('http://example.org/register#disjunction'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#operation'), iri('http://example.org/register#disjunction'), 'default_graph')",
+        "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#operation'), iri('http://example.org/register#disjunction'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#test'), iri('http://example.org/register#self-equal'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#test'), iri('http://example.org/register#self-equal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#test'), iri('http://example.org/register#self-equal'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(G1, iri('http://example.org/register#passingValue'), H1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#disjunction'), iri('http://example.org/register#passingValue'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "rdf(iri('http://example.org/register#conjunction'), iri('http://example.org/register#passingValue'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#test'), I1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#high-or-true'), iri('http://example.org/register#test'), iri('http://example.org/register#self-equal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), J1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#test'), I1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#high-or-unknown'), iri('http://example.org/register#test'), iri('http://example.org/register#self-unequal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), J1)",
+      "answers": [
+        "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), K1, iri('http://example.org/register#completed-file'))",
+      "answers": [
+        "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#rent-high'), iri('http://example.org/register#value'), K1, iri('http://example.org/register#open-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#test'), I1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#high-and-known'), iri('http://example.org/register#test'), iri('http://example.org/register#self-equal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), J1)",
+      "answers": [
+        "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#completed-file'))",
+        "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#test'), I1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#high-and-false'), iri('http://example.org/register#test'), iri('http://example.org/register#self-unequal'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), J1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), L1)",
+      "answers": [
+        "rdf(iri('http://example.org/register#rent'), iri('http://example.org/register#status'), iri('http://example.org/register#unknown'), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+      "answers": [
+        "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+      "answers": [
+        "rdf(iri('http://example.org/register#self-equal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#self-unequal'), iri('http://example.org/register#truth'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), iri('http://example.org/register#open-file'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), M1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n0'), 'default_graph')",
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n2'), 'default_graph')",
+        "rdf(iri('http://example.org/register#completed-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n4'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#amount'), 650, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-rent'), 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-rent'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#amount'), 650, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-rent'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n4'), iri('http://example.org/register#amount'), 650, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/register#open-file'), iri('http://example.org/register#entry'), M1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/register#open-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n3'), 'default_graph')",
+        "rdf(iri('http://example.org/register#open-file'), iri('http://example.org/register#entry'), bnode('unknown-facts.jsonld#2', 'c14n5'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n0'), iri('http://example.org/register#code'), N1, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n1'), iri('http://example.org/register#code'), N1, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#code'), N1, 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#code'), iri('http://example.org/register#partner-A'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-code'), 'default_graph')",
+      "answers": [
+        "rdf(bnode('unknown-facts.jsonld#2', 'c14n2'), iri('http://example.org/register#field'), iri('http://example.org/register#partner-code'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('unknown-facts.jsonld#2', 'c14n4'), iri('http://example.org/register#code'), N1, 'default_graph')",
+      "answers": []
+    }
+  ]
+}

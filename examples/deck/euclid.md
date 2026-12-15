@@ -1,6 +1,6 @@
 # Euclid's algorithm
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/euclid.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=euclid)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/euclid.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=euclid)
 
 ## The question
 
@@ -55,5 +55,5 @@ integers and reports `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/euclid.jsonld examples/data/euclid.jsonld
 node bin/eyemind.js --proof examples/euclid.jsonld examples/data/euclid.jsonld
-node bin/eyemind.js --check-proof examples/proof/euclid.js examples/euclid.jsonld examples/data/euclid.jsonld
+node bin/eyemind.js --check-proof examples/proof/euclid.jsonld examples/euclid.jsonld examples/data/euclid.jsonld
 ```

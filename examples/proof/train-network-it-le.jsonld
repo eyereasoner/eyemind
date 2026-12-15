@@ -1,0 +1,475 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'raggiungibili', 'Bruxelles')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'raggiungibili', 'Amsterdam')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'raggiungibili', 'Parigi')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'raggiungibili', 'Lione')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'irraggiungibili', 'Londra')"
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Amsterdam', 'Bruxelles')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        }
+      ],
+      "uses": [
+        "ha_un_treno_per('Amsterdam', 'Bruxelles')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Bruxelles', 'Amsterdam')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "B",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "ha_un_treno_per('Bruxelles', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Bruxelles', 'Parigi')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "B",
+          "value": "'Parigi'"
+        }
+      ],
+      "uses": [
+        "ha_un_treno_per('Bruxelles', 'Parigi')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Parigi', 'Bruxelles')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Parigi'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        }
+      ],
+      "uses": [
+        "ha_un_treno_per('Parigi', 'Bruxelles')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Parigi', 'Lione')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Parigi'"
+        },
+        {
+          "variable": "B",
+          "value": "'Lione'"
+        }
+      ],
+      "uses": [
+        "ha_un_treno_per('Parigi', 'Lione')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Londra', 'Parigi')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londra'"
+        },
+        {
+          "variable": "B",
+          "value": "'Parigi'"
+        }
+      ],
+      "uses": [
+        "ha_un_treno_per('Londra', 'Parigi')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Amsterdam', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "raggiunge('Amsterdam', 'Bruxelles')",
+        "ha_un_treno_per('Bruxelles', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Amsterdam', 'Parigi')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "C",
+          "value": "'Parigi'"
+        }
+      ],
+      "uses": [
+        "raggiunge('Amsterdam', 'Bruxelles')",
+        "ha_un_treno_per('Bruxelles', 'Parigi')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Bruxelles', 'Bruxelles')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "B",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "C",
+          "value": "'Bruxelles'"
+        }
+      ],
+      "uses": [
+        "raggiunge('Bruxelles', 'Amsterdam')",
+        "ha_un_treno_per('Amsterdam', 'Bruxelles')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Bruxelles', 'Lione')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "B",
+          "value": "'Parigi'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lione'"
+        }
+      ],
+      "uses": [
+        "raggiunge('Bruxelles', 'Parigi')",
+        "ha_un_treno_per('Parigi', 'Lione')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Parigi', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Parigi'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "raggiunge('Parigi', 'Bruxelles')",
+        "ha_un_treno_per('Bruxelles', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Parigi', 'Parigi')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Parigi'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "C",
+          "value": "'Parigi'"
+        }
+      ],
+      "uses": [
+        "raggiunge('Parigi', 'Bruxelles')",
+        "ha_un_treno_per('Bruxelles', 'Parigi')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Londra', 'Bruxelles')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londra'"
+        },
+        {
+          "variable": "B",
+          "value": "'Parigi'"
+        },
+        {
+          "variable": "C",
+          "value": "'Bruxelles'"
+        }
+      ],
+      "uses": [
+        "raggiunge('Londra', 'Parigi')",
+        "ha_un_treno_per('Parigi', 'Bruxelles')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Londra', 'Lione')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londra'"
+        },
+        {
+          "variable": "B",
+          "value": "'Parigi'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lione'"
+        }
+      ],
+      "uses": [
+        "raggiunge('Londra', 'Parigi')",
+        "ha_un_treno_per('Parigi', 'Lione')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Amsterdam', 'Lione')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Parigi'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lione'"
+        }
+      ],
+      "uses": [
+        "raggiunge('Amsterdam', 'Parigi')",
+        "ha_un_treno_per('Parigi', 'Lione')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "raggiunge('Londra', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londra'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelles'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "raggiunge('Londra', 'Bruxelles')",
+        "ha_un_treno_per('Bruxelles', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "raggiunge(A, B)",
+      "facts": [
+        "raggiunge('Amsterdam', 'Bruxelles')",
+        "raggiunge('Bruxelles', 'Amsterdam')",
+        "raggiunge('Bruxelles', 'Parigi')",
+        "raggiunge('Parigi', 'Bruxelles')",
+        "raggiunge('Parigi', 'Lione')",
+        "raggiunge('Londra', 'Parigi')",
+        "raggiunge('Amsterdam', 'Amsterdam')",
+        "raggiunge('Amsterdam', 'Parigi')",
+        "raggiunge('Bruxelles', 'Bruxelles')",
+        "raggiunge('Bruxelles', 'Lione')",
+        "raggiunge('Parigi', 'Amsterdam')",
+        "raggiunge('Parigi', 'Parigi')",
+        "raggiunge('Londra', 'Bruxelles')",
+        "raggiunge('Londra', 'Lione')",
+        "raggiunge('Amsterdam', 'Lione')",
+        "raggiunge('Londra', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'raggiungibili', A)",
+      "answers": [
+        "struct('le:answer', 'raggiungibili', 'Bruxelles')",
+        "struct('le:answer', 'raggiungibili', 'Amsterdam')",
+        "struct('le:answer', 'raggiungibili', 'Parigi')",
+        "struct('le:answer', 'raggiungibili', 'Lione')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "raggiunge('Amsterdam', B)",
+      "answers": [
+        "raggiunge('Amsterdam', 'Bruxelles')",
+        "raggiunge('Amsterdam', 'Amsterdam')",
+        "raggiunge('Amsterdam', 'Parigi')",
+        "raggiunge('Amsterdam', 'Lione')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "raggiunge(C, D)",
+      "answers": [
+        "raggiunge('Amsterdam', 'Bruxelles')",
+        "raggiunge('Bruxelles', 'Amsterdam')",
+        "raggiunge('Bruxelles', 'Parigi')",
+        "raggiunge('Parigi', 'Bruxelles')",
+        "raggiunge('Parigi', 'Lione')",
+        "raggiunge('Londra', 'Parigi')",
+        "raggiunge('Amsterdam', 'Amsterdam')",
+        "raggiunge('Amsterdam', 'Parigi')",
+        "raggiunge('Bruxelles', 'Bruxelles')",
+        "raggiunge('Bruxelles', 'Lione')",
+        "raggiunge('Parigi', 'Amsterdam')",
+        "raggiunge('Parigi', 'Parigi')",
+        "raggiunge('Londra', 'Bruxelles')",
+        "raggiunge('Londra', 'Lione')",
+        "raggiunge('Amsterdam', 'Lione')",
+        "raggiunge('Londra', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'irraggiungibili', E)",
+      "answers": [
+        "struct('le:answer', 'irraggiungibili', 'Londra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_irraggiungibile_da_Amsterdam', F)",
+      "answers": [
+        "struct('è_irraggiungibile_da_Amsterdam', 'Londra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "raggiunge('Amsterdam', 'Amsterdam')",
+      "answers": [
+        "raggiunge('Amsterdam', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "raggiunge('Amsterdam', 'Bruxelles')",
+      "answers": [
+        "raggiunge('Amsterdam', 'Bruxelles')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "raggiunge('Amsterdam', 'Parigi')",
+      "answers": [
+        "raggiunge('Amsterdam', 'Parigi')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "raggiunge('Amsterdam', 'Lione')",
+      "answers": [
+        "raggiunge('Amsterdam', 'Lione')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "raggiunge('Amsterdam', 'Londra')",
+      "answers": []
+    }
+  ]
+}

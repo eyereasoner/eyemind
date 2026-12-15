@@ -1,0 +1,149 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'saknade', 'träd', 'centrumträd', 'tillåtlighet', 'grannens-samtycke')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'saknade', 'träd', 'centrumträd', 'invändningsrätt', 'högre-än-skiljemur')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'saknade', 'träd', 'centrumträd', 'skadestånd', 'kravdatum')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'saknade', 'träd', 'ytterträd', 'tillåtlighet', 'grannens-samtycke')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'saknade', 'träd', 'ytterträd', 'invändningsrätt', 'högre-än-skiljemur')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'saknade', 'träd', 'ytterträd', 'skadestånd', 'kravdatum')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centimeter', 'träd', 'centrumträd', 100, 'fictieve APV 2.75')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centimeter', 'träd', 'ytterträd', 200, 'BW 5:42 lid 2')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'meter', 'träd', 'centrumträd', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'meter', 'träd', 'ytterträd', 2)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'centimeter', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'centimeter', 'träd', 'centrumträd', 100, 'fictieve APV 2.75')",
+        "struct('le:answer', 'centimeter', 'träd', 'ytterträd', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('får_ett_minsta_avstånd_på_centimeter_med_stöd_av', 'träd', E, F, G)",
+      "answers": [
+        "struct('får_ett_minsta_avstånd_på_centimeter_med_stöd_av', 'träd', 'centrumträd', 100, 'fictieve APV 2.75')",
+        "struct('får_ett_minsta_avstånd_på_centimeter_med_stöd_av', 'träd', 'ytterträd', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('får_lokalt_ett_avstånd_på_centimeter_med_stöd_av', 'träd', H, I, J)",
+      "answers": [
+        "struct('får_lokalt_ett_avstånd_på_centimeter_med_stöd_av', 'träd', 'centrumträd', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('får_lokalt_ett_avstånd_på_centimeter_med_stöd_av', 'träd', 'centrumträd', _10, _11)",
+      "answers": [
+        "struct('får_lokalt_ett_avstånd_på_centimeter_med_stöd_av', 'träd', 'centrumträd', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('får_lokalt_ett_avstånd_på_centimeter_med_stöd_av', 'träd', 'ytterträd', _10, _11)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'meter', M, N, O)",
+      "answers": [
+        "struct('le:answer', 'meter', 'träd', 'centrumträd', 1)",
+        "struct('le:answer', 'meter', 'träd', 'ytterträd', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('får_ett_minsta_avstånd_på_meter', 'träd', P, Q)",
+      "answers": [
+        "struct('får_ett_minsta_avstånd_på_meter', 'träd', 'centrumträd', 1)",
+        "struct('får_ett_minsta_avstånd_på_meter', 'träd', 'ytterträd', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 100, 100, R)",
+      "answers": [
+        "struct('le:divide', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 100, 100, S)",
+      "answers": [
+        "struct('le:quotient', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 200, 100, R)",
+      "answers": [
+        "struct('le:divide', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 200, 100, T)",
+      "answers": [
+        "struct('le:quotient', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'saknade', U, V, W, X)",
+      "answers": [
+        "struct('le:answer', 'saknade', 'träd', 'centrumträd', 'tillåtlighet', 'grannens-samtycke')",
+        "struct('le:answer', 'saknade', 'träd', 'centrumträd', 'invändningsrätt', 'högre-än-skiljemur')",
+        "struct('le:answer', 'saknade', 'träd', 'centrumträd', 'skadestånd', 'kravdatum')",
+        "struct('le:answer', 'saknade', 'träd', 'ytterträd', 'tillåtlighet', 'grannens-samtycke')",
+        "struct('le:answer', 'saknade', 'träd', 'ytterträd', 'invändningsrätt', 'högre-än-skiljemur')",
+        "struct('le:answer', 'saknade', 'träd', 'ytterträd', 'skadestånd', 'kravdatum')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('saknar_för_uppgiften', 'träd', Y, Z, A1)",
+      "answers": [
+        "struct('saknar_för_uppgiften', 'träd', 'centrumträd', 'tillåtlighet', 'grannens-samtycke')",
+        "struct('saknar_för_uppgiften', 'träd', 'centrumträd', 'invändningsrätt', 'högre-än-skiljemur')",
+        "struct('saknar_för_uppgiften', 'träd', 'centrumträd', 'skadestånd', 'kravdatum')",
+        "struct('saknar_för_uppgiften', 'träd', 'ytterträd', 'tillåtlighet', 'grannens-samtycke')",
+        "struct('saknar_för_uppgiften', 'träd', 'ytterträd', 'invändningsrätt', 'högre-än-skiljemur')",
+        "struct('saknar_för_uppgiften', 'träd', 'ytterträd', 'skadestånd', 'kravdatum')"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Percorsi nel museo
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-en-le)
 
@@ -36,5 +36,5 @@ Il verdetto **checked** conferma la garanzia quando tutte e tre le sale hanno un
 
 ```sh
 node bin/eyemind.js examples/museum-routes-it.le
-node bin/eyemind.js --check-proof examples/proof/museum-routes-it-le.js examples/museum-routes-it.le
+node bin/eyemind.js --check-proof examples/proof/museum-routes-it-le.jsonld examples/museum-routes-it.le
 ```

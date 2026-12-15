@@ -1,0 +1,26 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 14,
+  "steps": 12,
+  "answers": [
+    "struct('$pl:answer', 1, ['city_dry', 'sufficient_in_model'])",
+    "struct('$pl:answer', 1, ['city_wet', 'sufficient_in_model'])",
+    "struct('$pl:answer', 1, ['highway_short_gap', 'insufficient_in_model'])",
+    "struct('$pl:answer', 1, ['city_ice', 'insufficient_in_model'])",
+    "struct('$pl:answer', 2, ['city_dry', 26.222066])",
+    "struct('$pl:answer', 2, ['highway_short_gap', 77.088265])",
+    "struct('$pl:answer', 2, ['city_wet', 38.544133])",
+    "struct('$pl:answer', 2, ['city_ice', 63.188265])",
+    "struct('$pl:check', 3)",
+    "struct('$pl:check', 4)",
+    "struct('$pl:check', 5)",
+    "struct('$pl:check', 6)",
+    "struct('$pl:check', 7)",
+    "struct('$pl:check', 8)"
+  ],
+  "halted": false,
+  "failures": []
+}

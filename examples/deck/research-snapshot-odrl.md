@@ -2,7 +2,7 @@
 
 *A compound category constraint and request-local duty evidence, in one Turtle snapshot.*
 
-[research-snapshot-odrl.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/research-snapshot-odrl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-snapshot-odrl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-snapshot-odrl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-snapshot-odrl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=research-snapshot-odrl)
+[research-snapshot-odrl.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/research-snapshot-odrl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-snapshot-odrl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-snapshot-odrl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-snapshot-odrl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=research-snapshot-odrl)
 
 ---
 
@@ -79,7 +79,7 @@ the taxonomy excerpt is complete or that attribution actually happened.
 ```sh
 node bin/eyemind.js --odrl examples/research-snapshot-odrl.ttl
 node bin/eyemind.js --odrl --proof examples/research-snapshot-odrl.ttl
-node bin/eyemind.js --odrl --check-proof examples/proof/research-snapshot-odrl.js examples/research-snapshot-odrl.ttl
+node bin/eyemind.js --odrl --check-proof examples/proof/research-snapshot-odrl.jsonld examples/research-snapshot-odrl.ttl
 ```
 
 Add `eval:fulfilledDuty :credit` to `:pending`: it becomes allowed. Remove

@@ -1,6 +1,6 @@
 # Biegung von Balken
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-en-le)
 
@@ -37,5 +37,5 @@ Das Urteil **checked** bestätigt, dass nur bei 10 000 N Last die Spannung übe
 
 ```sh
 node bin/eyemind.js examples/beam-bending-de.le
-node bin/eyemind.js --check-proof examples/proof/beam-bending-de-le.js examples/beam-bending-de.le
+node bin/eyemind.js --check-proof examples/proof/beam-bending-de-le.jsonld examples/beam-bending-de.le
 ```

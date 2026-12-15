@@ -1,0 +1,22 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 10,
+  "steps": 9,
+  "answers": [
+    "struct('$pl:answer', 1, ['bp1', 'thermal_margin_c', -18.0])",
+    "struct('$pl:answer', 1, ['bp1', 'resistive_heating_w', 16.0])",
+    "struct('$pl:answer', 2, ['bp1', 'thermal_runaway_precursor'])",
+    "struct('$pl:answer', 3, ['bp1', 'isolate_and_cool'])",
+    "struct('$pl:check', 4)",
+    "struct('$pl:check', 5)",
+    "struct('$pl:check', 6)",
+    "struct('$pl:check', 7)",
+    "struct('$pl:check', 8)",
+    "struct('$pl:check', 9)"
+  ],
+  "halted": false,
+  "failures": []
+}

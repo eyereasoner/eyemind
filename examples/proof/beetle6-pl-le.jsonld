@@ -1,0 +1,274 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'cechę', 'zielony')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'sympatyczny')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'cechę', 'sympatyczny')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_cechę', 'Garbus', 'zielony')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Garbus'"
+        },
+        {
+          "variable": "Y",
+          "value": "'zielony'"
+        },
+        {
+          "variable": "Z",
+          "value": "'niebieski'"
+        }
+      ],
+      "uses": [
+        "struct('ma_cechę_lub', 'Garbus', 'zielony', 'niebieski')",
+        "struct('wyklucza_cechę', 'Garbus', 'niebieski')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_cechę_lub', 'Garbus', 'zielony', 'niebieski')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Garbus'"
+        }
+      ],
+      "uses": [
+        "jest_samochodem('Garbus')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('wyklucza_cechę', 'Garbus', 'niebieski')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'niebieski'"
+        },
+        {
+          "variable": "Z",
+          "value": "'piękny'"
+        },
+        {
+          "variable": "X",
+          "value": "'Garbus'"
+        }
+      ],
+      "uses": [
+        "implikuje('niebieski', 'piękny')",
+        "struct('wyklucza_cechę', 'Garbus', 'piękny')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('wyklucza_cechę', 'Garbus', 'piękny')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Garbus'"
+        }
+      ],
+      "uses": [
+        "jest_samochodem('Garbus')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_cechę', 'Garbus', 'sympatyczny')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Garbus'"
+        },
+        {
+          "variable": "Y",
+          "value": "'sympatyczny'"
+        },
+        {
+          "variable": "Z",
+          "value": "'ładny'"
+        }
+      ],
+      "uses": [
+        "struct('ma_cechę_lub', 'Garbus', 'sympatyczny', 'ładny')",
+        "struct('wyklucza_cechę', 'Garbus', 'ładny')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_cechę_lub', 'Garbus', 'sympatyczny', 'ładny')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Garbus'"
+        },
+        {
+          "variable": "W",
+          "value": "'zielony'"
+        },
+        {
+          "variable": "Y",
+          "value": "'sympatyczny'"
+        },
+        {
+          "variable": "Z",
+          "value": "'ładny'"
+        }
+      ],
+      "uses": [
+        "struct('ma_cechę', 'Garbus', 'zielony')",
+        "implikuje_lub('zielony', 'sympatyczny', 'ładny')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('wyklucza_cechę', 'Garbus', 'ładny')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'ładny'"
+        },
+        {
+          "variable": "Z",
+          "value": "'piękny'"
+        },
+        {
+          "variable": "X",
+          "value": "'Garbus'"
+        }
+      ],
+      "uses": [
+        "implikuje('ładny', 'piękny')",
+        "struct('wyklucza_cechę', 'Garbus', 'piękny')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('ma_cechę', A, B)",
+      "facts": [
+        "struct('ma_cechę', 'Garbus', 'zielony')",
+        "struct('ma_cechę', 'Garbus', 'sympatyczny')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('ma_cechę_lub', A, B, C)",
+      "facts": [
+        "struct('ma_cechę_lub', 'Garbus', 'zielony', 'niebieski')",
+        "struct('ma_cechę_lub', 'Garbus', 'sympatyczny', 'ładny')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('wyklucza_cechę', A, B)",
+      "facts": [
+        "struct('wyklucza_cechę', 'Garbus', 'piękny')",
+        "struct('wyklucza_cechę', 'Garbus', 'ładny')",
+        "struct('wyklucza_cechę', 'Garbus', 'niebieski')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'sympatyczny')",
+      "answers": [
+        "struct('le:answer', 'sympatyczny')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "jest_sympatyczny('Garbus')",
+      "answers": [
+        "jest_sympatyczny('Garbus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_cechę', 'Garbus', 'sympatyczny')",
+      "answers": [
+        "struct('ma_cechę', 'Garbus', 'sympatyczny')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_cechę_lub', A, B, C)",
+      "answers": [
+        "struct('ma_cechę_lub', 'Garbus', 'zielony', 'niebieski')",
+        "struct('ma_cechę_lub', 'Garbus', 'sympatyczny', 'ładny')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('wyklucza_cechę', 'Garbus', 'niebieski')",
+      "answers": [
+        "struct('wyklucza_cechę', 'Garbus', 'niebieski')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('wyklucza_cechę', 'Garbus', 'ładny')",
+      "answers": [
+        "struct('wyklucza_cechę', 'Garbus', 'ładny')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('wyklucza_cechę', 'Garbus', 'zielony')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('wyklucza_cechę', 'Garbus', 'sympatyczny')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_cechę', D, E)",
+      "answers": [
+        "struct('ma_cechę', 'Garbus', 'zielony')",
+        "struct('ma_cechę', 'Garbus', 'sympatyczny')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('wyklucza_cechę', F, 'piękny')",
+      "answers": [
+        "struct('wyklucza_cechę', 'Garbus', 'piękny')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'cechę', G)",
+      "answers": [
+        "struct('le:answer', 'cechę', 'zielony')",
+        "struct('le:answer', 'cechę', 'sympatyczny')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_cechę', 'Garbus', H)",
+      "answers": [
+        "struct('ma_cechę', 'Garbus', 'zielony')",
+        "struct('ma_cechę', 'Garbus', 'sympatyczny')"
+      ]
+    }
+  ]
+}

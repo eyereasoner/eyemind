@@ -1,6 +1,6 @@
 # Evidência de investigação em evolução
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-pt-le.js) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-pt-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-pt-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-pt-le.jsonld) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-pt-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-pt-le)
 
 [Todas as versões linguísticas](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le)
 
@@ -38,7 +38,7 @@ O veredicto **checked** confirma que cada revisão escolheu os relatórios certo
 
 ```sh
 node bin/eyemind.js examples/research-evidence-pt.le
-node bin/eyemind.js --check-proof examples/proof/research-evidence-pt-le.js examples/research-evidence-pt.le
+node bin/eyemind.js --check-proof examples/proof/research-evidence-pt-le.jsonld examples/research-evidence-pt.le
 ```
 
 Mude a correção para `2026-04-11`: a revisão de 10 de abril mantém resultados-mistos, e a saída assinala as diferenças.

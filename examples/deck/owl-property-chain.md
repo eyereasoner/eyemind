@@ -2,7 +2,7 @@
 
 *A relationship defined as a chain of others, and the links that follow from it.*
 
-[owl-property-chain.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/owl-property-chain.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/owl-property-chain.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/owl-property-chain.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/owl-property-chain.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=owl-property-chain)
+[owl-property-chain.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/owl-property-chain.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/owl-property-chain.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/owl-property-chain.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/owl-property-chain.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=owl-property-chain)
 
 ---
 

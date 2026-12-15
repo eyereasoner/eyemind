@@ -2,7 +2,7 @@
 
 *A number trick that always lands on 6174 — checked for every case, with one honest caveat.*
 
-[kaprekar.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/kaprekar.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/kaprekar.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/kaprekar.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/kaprekar.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=kaprekar)
+[kaprekar.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/kaprekar.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/kaprekar.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/kaprekar.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/kaprekar.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=kaprekar)
 
 ---
 

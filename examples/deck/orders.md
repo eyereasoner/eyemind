@@ -1,6 +1,6 @@
 # One invoice per order
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/orders.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/orders.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/orders.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/orders.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/orders.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=orders)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/orders.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/orders.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/orders.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/orders.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/orders.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=orders)
 
 ## The question
 
@@ -46,5 +46,5 @@ ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/orders.jsonld examples/data/orders.jsonld
 node bin/eyemind.js --proof examples/orders.jsonld examples/data/orders.jsonld
-node bin/eyemind.js --check-proof examples/proof/orders.js examples/orders.jsonld examples/data/orders.jsonld
+node bin/eyemind.js --check-proof examples/proof/orders.jsonld examples/orders.jsonld examples/data/orders.jsonld
 ```

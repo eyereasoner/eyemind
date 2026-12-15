@@ -1,0 +1,459 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'smuk')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'nydelig11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nydelig11'"
+        }
+      ],
+      "uses": [
+        "implicerer_smuk('nydelig11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'nydelig12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nydelig12'"
+        }
+      ],
+      "uses": [
+        "implicerer_smuk('nydelig12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'nydelig21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nydelig21'"
+        }
+      ],
+      "uses": [
+        "implicerer_smuk('nydelig21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'nydelig22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nydelig22'"
+        }
+      ],
+      "uses": [
+        "implicerer_smuk('nydelig22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'rar11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'rar11'"
+        }
+      ],
+      "uses": [
+        "implicerer_smuk('rar11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'rar12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'rar12'"
+        }
+      ],
+      "uses": [
+        "implicerer_smuk('rar12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'rar21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'rar21'"
+        }
+      ],
+      "uses": [
+        "implicerer_smuk('rar21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'rar22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'rar22'"
+        }
+      ],
+      "uses": [
+        "implicerer_smuk('rar22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'blå')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'blå'"
+        }
+      ],
+      "uses": [
+        "implicerer_smuk('blå')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'nydelig1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nydelig1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'nydelig11'"
+        },
+        {
+          "variable": "W",
+          "value": "'nydelig12'"
+        }
+      ],
+      "uses": [
+        "implicerer_eller('nydelig1', 'nydelig11', 'nydelig12')",
+        "struct('garanterer_skønhed', 'nydelig11')",
+        "struct('garanterer_skønhed', 'nydelig12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'nydelig2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nydelig2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'nydelig21'"
+        },
+        {
+          "variable": "W",
+          "value": "'nydelig22'"
+        }
+      ],
+      "uses": [
+        "implicerer_eller('nydelig2', 'nydelig21', 'nydelig22')",
+        "struct('garanterer_skønhed', 'nydelig21')",
+        "struct('garanterer_skønhed', 'nydelig22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'rar1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'rar1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'rar11'"
+        },
+        {
+          "variable": "W",
+          "value": "'rar12'"
+        }
+      ],
+      "uses": [
+        "implicerer_eller('rar1', 'rar11', 'rar12')",
+        "struct('garanterer_skønhed', 'rar11')",
+        "struct('garanterer_skønhed', 'rar12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'rar2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'rar2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'rar21'"
+        },
+        {
+          "variable": "W",
+          "value": "'rar22'"
+        }
+      ],
+      "uses": [
+        "implicerer_eller('rar2', 'rar21', 'rar22')",
+        "struct('garanterer_skønhed', 'rar21')",
+        "struct('garanterer_skønhed', 'rar22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'nydelig')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nydelig'"
+        },
+        {
+          "variable": "Z",
+          "value": "'nydelig1'"
+        },
+        {
+          "variable": "W",
+          "value": "'nydelig2'"
+        }
+      ],
+      "uses": [
+        "implicerer_eller('nydelig', 'nydelig1', 'nydelig2')",
+        "struct('garanterer_skønhed', 'nydelig1')",
+        "struct('garanterer_skønhed', 'nydelig2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'rar')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'rar'"
+        },
+        {
+          "variable": "Z",
+          "value": "'rar1'"
+        },
+        {
+          "variable": "W",
+          "value": "'rar2'"
+        }
+      ],
+      "uses": [
+        "implicerer_eller('rar', 'rar1', 'rar2')",
+        "struct('garanterer_skønhed', 'rar1')",
+        "struct('garanterer_skønhed', 'rar2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterer_skønhed', 'grøn')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'grøn'"
+        },
+        {
+          "variable": "Z",
+          "value": "'rar'"
+        },
+        {
+          "variable": "W",
+          "value": "'nydelig'"
+        }
+      ],
+      "uses": [
+        "implicerer_eller('grøn', 'rar', 'nydelig')",
+        "struct('garanterer_skønhed', 'rar')",
+        "struct('garanterer_skønhed', 'nydelig')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('garanterer_skønhed', A)",
+      "facts": [
+        "struct('garanterer_skønhed', 'nydelig11')",
+        "struct('garanterer_skønhed', 'nydelig12')",
+        "struct('garanterer_skønhed', 'nydelig21')",
+        "struct('garanterer_skønhed', 'nydelig22')",
+        "struct('garanterer_skønhed', 'rar11')",
+        "struct('garanterer_skønhed', 'rar12')",
+        "struct('garanterer_skønhed', 'rar21')",
+        "struct('garanterer_skønhed', 'rar22')",
+        "struct('garanterer_skønhed', 'blå')",
+        "struct('garanterer_skønhed', 'nydelig1')",
+        "struct('garanterer_skønhed', 'nydelig2')",
+        "struct('garanterer_skønhed', 'rar1')",
+        "struct('garanterer_skønhed', 'rar2')",
+        "struct('garanterer_skønhed', 'nydelig')",
+        "struct('garanterer_skønhed', 'rar')",
+        "struct('garanterer_skønhed', 'grøn')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'smuk')",
+      "answers": [
+        "struct('le:answer', 'smuk')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "er_smuk('Boblen')",
+      "answers": [
+        "er_smuk('Boblen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_egenskaben_eller('Boblen', A, B)",
+      "answers": [
+        "har_egenskaben_eller('Boblen', 'grøn', 'blå')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'grøn')",
+      "answers": [
+        "struct('garanterer_skønhed', 'grøn')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'blå')",
+      "answers": [
+        "struct('garanterer_skønhed', 'blå')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'rar')",
+      "answers": [
+        "struct('garanterer_skønhed', 'rar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'nydelig')",
+      "answers": [
+        "struct('garanterer_skønhed', 'nydelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'nydelig1')",
+      "answers": [
+        "struct('garanterer_skønhed', 'nydelig1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'nydelig2')",
+      "answers": [
+        "struct('garanterer_skønhed', 'nydelig2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'nydelig11')",
+      "answers": [
+        "struct('garanterer_skønhed', 'nydelig11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'nydelig12')",
+      "answers": [
+        "struct('garanterer_skønhed', 'nydelig12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'nydelig21')",
+      "answers": [
+        "struct('garanterer_skønhed', 'nydelig21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'nydelig22')",
+      "answers": [
+        "struct('garanterer_skønhed', 'nydelig22')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'rar1')",
+      "answers": [
+        "struct('garanterer_skønhed', 'rar1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'rar2')",
+      "answers": [
+        "struct('garanterer_skønhed', 'rar2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'rar11')",
+      "answers": [
+        "struct('garanterer_skønhed', 'rar11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'rar12')",
+      "answers": [
+        "struct('garanterer_skønhed', 'rar12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'rar21')",
+      "answers": [
+        "struct('garanterer_skønhed', 'rar21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterer_skønhed', 'rar22')",
+      "answers": [
+        "struct('garanterer_skønhed', 'rar22')"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#first'), 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#second'), bnode('srl', 'b3'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#secondProperty'), iri('http://example.org/collection-nesting#q'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#thirdFirst'), 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b3'), iri('http://example.org/collection-nesting#p'), iri('http://example.org/collection-nesting#q'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b3'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b4'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b5'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), bnode('srl', 'b1'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#first'), 1)",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "First",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), bnode('srl', 'b1'))",
+      "by": "clause(19)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 1)",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#second'), bnode('srl', 'b3'))",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "V__path1",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "Second",
+          "value": "bnode('srl', 'b3')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b3'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b3'))",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#secondProperty'), iri('http://example.org/collection-nesting#q'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "V__path1",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "V__path2",
+          "value": "bnode('srl', 'b3')"
+        },
+        {
+          "variable": "VObject",
+          "value": "iri('http://example.org/collection-nesting#q')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b3'))",
+        "rdf(bnode('srl', 'b3'), iri('http://example.org/collection-nesting#p'), iri('http://example.org/collection-nesting#q'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b3'), iri('http://example.org/collection-nesting#p'), iri('http://example.org/collection-nesting#q'))",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#thirdFirst'), 2)",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "V__path1",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "V__path2",
+          "value": "bnode('srl', 'b4')"
+        },
+        {
+          "variable": "V__path3",
+          "value": "bnode('srl', 'b5')"
+        },
+        {
+          "variable": "Item",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b4'))",
+        "rdf(bnode('srl', 'b4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b5'))",
+        "rdf(bnode('srl', 'b5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b4'))",
+      "by": "clause(9)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b5'))",
+      "by": "clause(15)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 2)",
+      "by": "clause(11)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#first'), 1)",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "First",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#second'), bnode('srl', 'b3'))",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "V__path1",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "Second",
+          "value": "bnode('srl', 'b3')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b3'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#secondProperty'), iri('http://example.org/collection-nesting#q'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "V__path1",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "V__path2",
+          "value": "bnode('srl', 'b3')"
+        },
+        {
+          "variable": "VObject",
+          "value": "iri('http://example.org/collection-nesting#q')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b3'))",
+        "rdf(bnode('srl', 'b3'), iri('http://example.org/collection-nesting#p'), iri('http://example.org/collection-nesting#q'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#thirdFirst'), 2)",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V__path0",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "V__path1",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "V__path2",
+          "value": "bnode('srl', 'b4')"
+        },
+        {
+          "variable": "V__path3",
+          "value": "bnode('srl', 'b5')"
+        },
+        {
+          "variable": "Item",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b4'))",
+        "rdf(bnode('srl', 'b4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b5'))",
+        "rdf(bnode('srl', 'b5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 2)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inf(A, B, C)",
+      "facts": [
+        "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#first'), 1)",
+        "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#second'), bnode('srl', 'b3'))",
+        "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#secondProperty'), iri('http://example.org/collection-nesting#q'))",
+        "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#thirdFirst'), 2)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#first'), 1)",
+        "rdf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#second'), bnode('srl', 'b3'))",
+        "rdf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#secondProperty'), iri('http://example.org/collection-nesting#q'))",
+        "rdf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#thirdFirst'), 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inf(A, B, C)",
+      "answers": [
+        "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#first'), 1)",
+        "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#second'), bnode('srl', 'b3'))",
+        "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#secondProperty'), iri('http://example.org/collection-nesting#q'))",
+        "inf(iri('http://example.org/collection-nesting#test'), iri('http://example.org/collection-nesting#thirdFirst'), 2)",
+        "inf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 1)",
+        "inf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+        "inf(bnode('srl', 'b3'), iri('http://example.org/collection-nesting#p'), iri('http://example.org/collection-nesting#q'))",
+        "inf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b3'))",
+        "inf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b4'))",
+        "inf(bnode('srl', 'b5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 2)",
+        "inf(bnode('srl', 'b5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "inf(bnode('srl', 'b4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b5'))",
+        "inf(bnode('srl', 'b4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "inf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), bnode('srl', 'b1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), D)",
+      "answers": [
+        "rdf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), bnode('srl', 'b1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), E)",
+      "answers": [
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), F)",
+      "answers": [
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), G)",
+      "answers": [
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b3'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b3'), iri('http://example.org/collection-nesting#p'), H)",
+      "answers": [
+        "rdf(bnode('srl', 'b3'), iri('http://example.org/collection-nesting#p'), iri('http://example.org/collection-nesting#q'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), I)",
+      "answers": [
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b4'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), J)",
+      "answers": [
+        "rdf(bnode('srl', 'b4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), bnode('srl', 'b5'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), K)",
+      "answers": [
+        "rdf(bnode('srl', 'b5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 2)"
+      ]
+    }
+  ]
+}

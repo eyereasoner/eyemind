@@ -2,7 +2,7 @@
 
 *Exact interval arithmetic proves that the first three zeros of zeta have real part ½.*
 
-[zeta-zeros.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/zeta-zeros.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/zeta-zeros.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/zeta-zeros.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/zeta-zeros.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=zeta-zeros)
+[zeta-zeros.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/zeta-zeros.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/zeta-zeros.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/zeta-zeros.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/zeta-zeros.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=zeta-zeros)
 
 ---
 
@@ -167,7 +167,7 @@ a height, to show none lies off the line, and that is beyond this example.
 
 ```sh
 node bin/eyemind.js examples/zeta-zeros.jsonld
-node bin/eyemind.js --check-proof examples/proof/zeta-zeros.js examples/zeta-zeros.jsonld
+node bin/eyemind.js --check-proof examples/proof/zeta-zeros.jsonld examples/zeta-zeros.jsonld
 ```
 
 Move the second height of the first bracket to 141/10, by changing the

@@ -1,0 +1,85 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['socrates', 'mortal'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['socrates', 'human'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 2)"
+    },
+    {
+      "@type": "Step",
+      "fact": "type('socrates', 'mortal')",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'socrates'"
+        },
+        {
+          "variable": "A",
+          "value": "'human'"
+        },
+        {
+          "variable": "B",
+          "value": "'mortal'"
+        }
+      ],
+      "uses": [
+        "type('socrates', 'human')",
+        "subclass_of('human', 'mortal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "type('socrates', 'human')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "type(A, B)",
+      "facts": [
+        "type('socrates', 'mortal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['socrates', 'mortal'])",
+        "struct('$pl:answer', 1, ['socrates', 'human'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(C, D)",
+      "answers": [
+        "type('socrates', 'mortal')",
+        "type('socrates', 'human')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 2)",
+      "answers": [
+        "struct('$pl:check', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type('socrates', 'mortal')",
+      "answers": [
+        "type('socrates', 'mortal')"
+      ]
+    }
+  ]
+}

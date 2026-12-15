@@ -1,6 +1,6 @@
 # A good cobbler
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/good-cobbler.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/good-cobbler.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/good-cobbler.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/good-cobbler.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/good-cobbler.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=good-cobbler)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/good-cobbler.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/good-cobbler.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/good-cobbler.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/good-cobbler.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/good-cobbler.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=good-cobbler)
 
 ## The question
 
@@ -47,5 +47,5 @@ cells bound to the list's blank nodes. The report ends with
 ```sh
 node bin/eyemind.js examples/good-cobbler.jsonld examples/data/good-cobbler.jsonld
 node bin/eyemind.js --proof examples/good-cobbler.jsonld examples/data/good-cobbler.jsonld
-node bin/eyemind.js --check-proof examples/proof/good-cobbler.js examples/good-cobbler.jsonld examples/data/good-cobbler.jsonld
+node bin/eyemind.js --check-proof examples/proof/good-cobbler.jsonld examples/good-cobbler.jsonld examples/data/good-cobbler.jsonld
 ```

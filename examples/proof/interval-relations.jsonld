@@ -1,0 +1,5931 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "relation('a', 'before', 'i')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('a', 'before', 'j')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('a', 'before', 'b')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('b', 'before', 'i')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('c', 'before', 'i')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('c', 'before', 'j')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('d', 'before', 'i')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('d', 'before', 'j')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('e', 'before', 'i')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('e', 'before', 'j')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('e', 'before', 'b')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('f', 'before', 'i')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('f', 'before', 'j')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('f', 'before', 'b')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('f', 'before', 'c')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('g', 'before', 'i')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('g', 'before', 'j')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('g', 'before', 'b')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('j', 'meets', 'i')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('a', 'meets', 'c')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('b', 'meets', 'j')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('d', 'meets', 'b')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('e', 'meets', 'c')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('f', 'meets', 'd')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('f', 'meets', 'g')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('g', 'meets', 'c')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('h', 'meets', 'i')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('a', 'overlaps', 'd')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('c', 'overlaps', 'b')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('d', 'overlaps', 'c')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('e', 'overlaps', 'd')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('f', 'starts', 'a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('f', 'starts', 'e')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('g', 'starts', 'd')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('a', 'during', 'h')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('b', 'during', 'h')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('c', 'during', 'h')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('d', 'during', 'h')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('e', 'during', 'h')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('f', 'during', 'h')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('g', 'during', 'h')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('j', 'finishes', 'h')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('g', 'finishes', 'a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('g', 'finishes', 'e')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('i', 'equals', 'i')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('j', 'equals', 'j')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('a', 'equals', 'a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('a', 'equals', 'e')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('b', 'equals', 'b')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('c', 'equals', 'c')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('d', 'equals', 'd')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('e', 'equals', 'a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('e', 'equals', 'e')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('f', 'equals', 'f')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('g', 'equals', 'g')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('h', 'equals', 'h')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('i', 'after', 'a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('j', 'after', 'a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('b', 'after', 'a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('i', 'after', 'b')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('i', 'after', 'c')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('j', 'after', 'c')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('i', 'after', 'd')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('j', 'after', 'd')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('i', 'after', 'e')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('j', 'after', 'e')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('b', 'after', 'e')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('i', 'after', 'f')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('j', 'after', 'f')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('b', 'after', 'f')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('c', 'after', 'f')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('i', 'after', 'g')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('j', 'after', 'g')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('b', 'after', 'g')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('i', 'met_by', 'j')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('c', 'met_by', 'a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('j', 'met_by', 'b')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('b', 'met_by', 'd')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('c', 'met_by', 'e')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('d', 'met_by', 'f')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('g', 'met_by', 'f')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('c', 'met_by', 'g')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('i', 'met_by', 'h')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('d', 'overlapped_by', 'a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('b', 'overlapped_by', 'c')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('c', 'overlapped_by', 'd')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('d', 'overlapped_by', 'e')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('a', 'started_by', 'f')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('e', 'started_by', 'f')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('d', 'started_by', 'g')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('h', 'contains', 'a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('h', 'contains', 'b')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('h', 'contains', 'c')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('h', 'contains', 'd')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('h', 'contains', 'e')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('h', 'contains', 'f')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('h', 'contains', 'g')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('h', 'finished_by', 'j')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('a', 'finished_by', 'g')"
+    },
+    {
+      "@type": "Claim",
+      "term": "relation('e', 'finished_by', 'g')"
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('a', 'before', 'i')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "pair('a', 'i', 600, 720, 960, 1080)",
+        "lt(720, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('a', 'i', 600, 720, 960, 1080)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "valid_interval('a', 600, 720)",
+        "valid_interval('i', 960, 1080)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "valid_interval('a', 600, 720)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "S",
+          "value": "600"
+        },
+        {
+          "variable": "E",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "interval('a', 600, 720)",
+        "lt(600, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "interval('a', 600, 720)",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "valid_interval('i', 960, 1080)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'i'"
+        },
+        {
+          "variable": "S",
+          "value": "960"
+        },
+        {
+          "variable": "E",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "interval('i', 960, 1080)",
+        "lt(960, 1080)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "interval('i', 960, 1080)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'i'"
+        },
+        {
+          "variable": "S",
+          "value": "960"
+        },
+        {
+          "variable": "D",
+          "value": "120"
+        },
+        {
+          "variable": "E",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "start_duration('i', 960, 120)",
+        "gt(120, 0)",
+        "is(1080, add(960, 120))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('a', 'before', 'j')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('a', 'j', 600, 720, 900, 960)",
+        "lt(720, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('a', 'j', 600, 720, 900, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('a', 600, 720)",
+        "valid_interval('j', 900, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "valid_interval('j', 900, 960)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'j'"
+        },
+        {
+          "variable": "S",
+          "value": "900"
+        },
+        {
+          "variable": "E",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "interval('j', 900, 960)",
+        "lt(900, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "interval('j', 900, 960)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'j'"
+        },
+        {
+          "variable": "E",
+          "value": "960"
+        },
+        {
+          "variable": "D",
+          "value": "60"
+        },
+        {
+          "variable": "S",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "end_duration('j', 960, 60)",
+        "gt(60, 0)",
+        "is(900, sub(960, 60))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('a', 'before', 'b')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "pair('a', 'b', 600, 720, 780, 900)",
+        "lt(720, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('a', 'b', 600, 720, 780, 900)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "valid_interval('a', 600, 720)",
+        "valid_interval('b', 780, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "valid_interval('b', 780, 900)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'b'"
+        },
+        {
+          "variable": "S",
+          "value": "780"
+        },
+        {
+          "variable": "E",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "interval('b', 780, 900)",
+        "lt(780, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "interval('b', 780, 900)",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('b', 'before', 'i')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'b'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "780"
+        },
+        {
+          "variable": "EI",
+          "value": "900"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "pair('b', 'i', 780, 900, 960, 1080)",
+        "lt(900, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('b', 'i', 780, 900, 960, 1080)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'b'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "780"
+        },
+        {
+          "variable": "EI",
+          "value": "900"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "valid_interval('b', 780, 900)",
+        "valid_interval('i', 960, 1080)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('c', 'before', 'i')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "720"
+        },
+        {
+          "variable": "EI",
+          "value": "840"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "pair('c', 'i', 720, 840, 960, 1080)",
+        "lt(840, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('c', 'i', 720, 840, 960, 1080)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "720"
+        },
+        {
+          "variable": "EI",
+          "value": "840"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "valid_interval('c', 720, 840)",
+        "valid_interval('i', 960, 1080)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "valid_interval('c', 720, 840)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "S",
+          "value": "720"
+        },
+        {
+          "variable": "E",
+          "value": "840"
+        }
+      ],
+      "uses": [
+        "interval('c', 720, 840)",
+        "lt(720, 840)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "interval('c', 720, 840)",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('c', 'before', 'j')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "720"
+        },
+        {
+          "variable": "EI",
+          "value": "840"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('c', 'j', 720, 840, 900, 960)",
+        "lt(840, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('c', 'j', 720, 840, 900, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "720"
+        },
+        {
+          "variable": "EI",
+          "value": "840"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('c', 720, 840)",
+        "valid_interval('j', 900, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('d', 'before', 'i')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "780"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "pair('d', 'i', 660, 780, 960, 1080)",
+        "lt(780, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('d', 'i', 660, 780, 960, 1080)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "780"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "valid_interval('d', 660, 780)",
+        "valid_interval('i', 960, 1080)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "valid_interval('d', 660, 780)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "S",
+          "value": "660"
+        },
+        {
+          "variable": "E",
+          "value": "780"
+        }
+      ],
+      "uses": [
+        "interval('d', 660, 780)",
+        "lt(660, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "interval('d', 660, 780)",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('d', 'before', 'j')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "780"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('d', 'j', 660, 780, 900, 960)",
+        "lt(780, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('d', 'j', 660, 780, 900, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "780"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('d', 660, 780)",
+        "valid_interval('j', 900, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('e', 'before', 'i')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "pair('e', 'i', 600, 720, 960, 1080)",
+        "lt(720, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('e', 'i', 600, 720, 960, 1080)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "valid_interval('e', 600, 720)",
+        "valid_interval('i', 960, 1080)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "valid_interval('e', 600, 720)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "S",
+          "value": "600"
+        },
+        {
+          "variable": "E",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "interval('e', 600, 720)",
+        "lt(600, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "interval('e', 600, 720)",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('e', 'before', 'j')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('e', 'j', 600, 720, 900, 960)",
+        "lt(720, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('e', 'j', 600, 720, 900, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('e', 600, 720)",
+        "valid_interval('j', 900, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('e', 'before', 'b')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "pair('e', 'b', 600, 720, 780, 900)",
+        "lt(720, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('e', 'b', 600, 720, 780, 900)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "valid_interval('e', 600, 720)",
+        "valid_interval('b', 780, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('f', 'before', 'i')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "pair('f', 'i', 600, 660, 960, 1080)",
+        "lt(660, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('f', 'i', 600, 660, 960, 1080)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "valid_interval('f', 600, 660)",
+        "valid_interval('i', 960, 1080)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "valid_interval('f', 600, 660)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "S",
+          "value": "600"
+        },
+        {
+          "variable": "E",
+          "value": "660"
+        }
+      ],
+      "uses": [
+        "interval('f', 600, 660)",
+        "lt(600, 660)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "interval('f', 600, 660)",
+      "by": "clause(6)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('f', 'before', 'j')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('f', 'j', 600, 660, 900, 960)",
+        "lt(660, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('f', 'j', 600, 660, 900, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('f', 600, 660)",
+        "valid_interval('j', 900, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('f', 'before', 'b')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "pair('f', 'b', 600, 660, 780, 900)",
+        "lt(660, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('f', 'b', 600, 660, 780, 900)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "valid_interval('f', 600, 660)",
+        "valid_interval('b', 780, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('f', 'before', 'c')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "720"
+        },
+        {
+          "variable": "EJ",
+          "value": "840"
+        }
+      ],
+      "uses": [
+        "pair('f', 'c', 600, 660, 720, 840)",
+        "lt(660, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('f', 'c', 600, 660, 720, 840)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "720"
+        },
+        {
+          "variable": "EJ",
+          "value": "840"
+        }
+      ],
+      "uses": [
+        "valid_interval('f', 600, 660)",
+        "valid_interval('c', 720, 840)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('g', 'before', 'i')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "pair('g', 'i', 660, 720, 960, 1080)",
+        "lt(720, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('g', 'i', 660, 720, 960, 1080)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "valid_interval('g', 660, 720)",
+        "valid_interval('i', 960, 1080)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "valid_interval('g', 660, 720)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "S",
+          "value": "660"
+        },
+        {
+          "variable": "E",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "interval('g', 660, 720)",
+        "lt(660, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "interval('g', 660, 720)",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('g', 'before', 'j')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('g', 'j', 660, 720, 900, 960)",
+        "lt(720, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('g', 'j', 660, 720, 900, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('g', 660, 720)",
+        "valid_interval('j', 900, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('g', 'before', 'b')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "pair('g', 'b', 660, 720, 780, 900)",
+        "lt(720, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('g', 'b', 660, 720, 780, 900)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "valid_interval('g', 660, 720)",
+        "valid_interval('b', 780, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('j', 'meets', 'i')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'j'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "900"
+        },
+        {
+          "variable": "EI",
+          "value": "960"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "pair('j', 'i', 900, 960, 960, 1080)",
+        "eq(960, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('j', 'i', 900, 960, 960, 1080)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'j'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "900"
+        },
+        {
+          "variable": "EI",
+          "value": "960"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "valid_interval('j', 900, 960)",
+        "valid_interval('i', 960, 1080)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('a', 'meets', 'c')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "720"
+        },
+        {
+          "variable": "EJ",
+          "value": "840"
+        }
+      ],
+      "uses": [
+        "pair('a', 'c', 600, 720, 720, 840)",
+        "eq(720, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('a', 'c', 600, 720, 720, 840)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "720"
+        },
+        {
+          "variable": "EJ",
+          "value": "840"
+        }
+      ],
+      "uses": [
+        "valid_interval('a', 600, 720)",
+        "valid_interval('c', 720, 840)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('b', 'meets', 'j')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'b'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "780"
+        },
+        {
+          "variable": "EI",
+          "value": "900"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('b', 'j', 780, 900, 900, 960)",
+        "eq(900, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('b', 'j', 780, 900, 900, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'b'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "780"
+        },
+        {
+          "variable": "EI",
+          "value": "900"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('b', 780, 900)",
+        "valid_interval('j', 900, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('d', 'meets', 'b')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "780"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "pair('d', 'b', 660, 780, 780, 900)",
+        "eq(780, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('d', 'b', 660, 780, 780, 900)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "780"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "valid_interval('d', 660, 780)",
+        "valid_interval('b', 780, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('e', 'meets', 'c')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "720"
+        },
+        {
+          "variable": "EJ",
+          "value": "840"
+        }
+      ],
+      "uses": [
+        "pair('e', 'c', 600, 720, 720, 840)",
+        "eq(720, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('e', 'c', 600, 720, 720, 840)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "720"
+        },
+        {
+          "variable": "EJ",
+          "value": "840"
+        }
+      ],
+      "uses": [
+        "valid_interval('e', 600, 720)",
+        "valid_interval('c', 720, 840)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('f', 'meets', 'd')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "780"
+        }
+      ],
+      "uses": [
+        "pair('f', 'd', 600, 660, 660, 780)",
+        "eq(660, 660)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('f', 'd', 600, 660, 660, 780)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "780"
+        }
+      ],
+      "uses": [
+        "valid_interval('f', 600, 660)",
+        "valid_interval('d', 660, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('f', 'meets', 'g')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'g'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "pair('f', 'g', 600, 660, 660, 720)",
+        "eq(660, 660)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('f', 'g', 600, 660, 660, 720)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'g'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "valid_interval('f', 600, 660)",
+        "valid_interval('g', 660, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('g', 'meets', 'c')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "720"
+        },
+        {
+          "variable": "EJ",
+          "value": "840"
+        }
+      ],
+      "uses": [
+        "pair('g', 'c', 660, 720, 720, 840)",
+        "eq(720, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('g', 'c', 660, 720, 720, 840)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "720"
+        },
+        {
+          "variable": "EJ",
+          "value": "840"
+        }
+      ],
+      "uses": [
+        "valid_interval('g', 660, 720)",
+        "valid_interval('c', 720, 840)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('h', 'meets', 'i')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'h'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "540"
+        },
+        {
+          "variable": "EI",
+          "value": "960"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "pair('h', 'i', 540, 960, 960, 1080)",
+        "eq(960, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('h', 'i', 540, 960, 960, 1080)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'h'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "540"
+        },
+        {
+          "variable": "EI",
+          "value": "960"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "valid_interval('h', 540, 960)",
+        "valid_interval('i', 960, 1080)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "valid_interval('h', 540, 960)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'h'"
+        },
+        {
+          "variable": "S",
+          "value": "540"
+        },
+        {
+          "variable": "E",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "interval('h', 540, 960)",
+        "lt(540, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "interval('h', 540, 960)",
+      "by": "clause(8)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('a', 'overlaps', 'd')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "780"
+        }
+      ],
+      "uses": [
+        "pair('a', 'd', 600, 720, 660, 780)",
+        "lt(600, 660)",
+        "lt(660, 720)",
+        "lt(720, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('a', 'd', 600, 720, 660, 780)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "780"
+        }
+      ],
+      "uses": [
+        "valid_interval('a', 600, 720)",
+        "valid_interval('d', 660, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('c', 'overlaps', 'b')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "720"
+        },
+        {
+          "variable": "EI",
+          "value": "840"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "pair('c', 'b', 720, 840, 780, 900)",
+        "lt(720, 780)",
+        "lt(780, 840)",
+        "lt(840, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('c', 'b', 720, 840, 780, 900)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "720"
+        },
+        {
+          "variable": "EI",
+          "value": "840"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "valid_interval('c', 720, 840)",
+        "valid_interval('b', 780, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('d', 'overlaps', 'c')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "780"
+        },
+        {
+          "variable": "SJ",
+          "value": "720"
+        },
+        {
+          "variable": "EJ",
+          "value": "840"
+        }
+      ],
+      "uses": [
+        "pair('d', 'c', 660, 780, 720, 840)",
+        "lt(660, 720)",
+        "lt(720, 780)",
+        "lt(780, 840)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('d', 'c', 660, 780, 720, 840)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "780"
+        },
+        {
+          "variable": "SJ",
+          "value": "720"
+        },
+        {
+          "variable": "EJ",
+          "value": "840"
+        }
+      ],
+      "uses": [
+        "valid_interval('d', 660, 780)",
+        "valid_interval('c', 720, 840)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('e', 'overlaps', 'd')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "780"
+        }
+      ],
+      "uses": [
+        "pair('e', 'd', 600, 720, 660, 780)",
+        "lt(600, 660)",
+        "lt(660, 720)",
+        "lt(720, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('e', 'd', 600, 720, 660, 780)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "780"
+        }
+      ],
+      "uses": [
+        "valid_interval('e', 600, 720)",
+        "valid_interval('d', 660, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('f', 'starts', 'a')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'a'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "pair('f', 'a', 600, 660, 600, 720)",
+        "eq(600, 600)",
+        "lt(660, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('f', 'a', 600, 660, 600, 720)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'a'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "valid_interval('f', 600, 660)",
+        "valid_interval('a', 600, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('f', 'starts', 'e')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'e'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "pair('f', 'e', 600, 660, 600, 720)",
+        "eq(600, 600)",
+        "lt(660, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('f', 'e', 600, 660, 600, 720)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'e'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "valid_interval('f', 600, 660)",
+        "valid_interval('e', 600, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('g', 'starts', 'd')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "780"
+        }
+      ],
+      "uses": [
+        "pair('g', 'd', 660, 720, 660, 780)",
+        "eq(660, 660)",
+        "lt(720, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('g', 'd', 660, 720, 660, 780)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "780"
+        }
+      ],
+      "uses": [
+        "valid_interval('g', 660, 720)",
+        "valid_interval('d', 660, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('a', 'during', 'h')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('a', 'h', 600, 720, 540, 960)",
+        "lt(540, 600)",
+        "lt(720, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('a', 'h', 600, 720, 540, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('a', 600, 720)",
+        "valid_interval('h', 540, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('b', 'during', 'h')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'b'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "780"
+        },
+        {
+          "variable": "EI",
+          "value": "900"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('b', 'h', 780, 900, 540, 960)",
+        "lt(540, 780)",
+        "lt(900, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('b', 'h', 780, 900, 540, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'b'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "780"
+        },
+        {
+          "variable": "EI",
+          "value": "900"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('b', 780, 900)",
+        "valid_interval('h', 540, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('c', 'during', 'h')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "720"
+        },
+        {
+          "variable": "EI",
+          "value": "840"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('c', 'h', 720, 840, 540, 960)",
+        "lt(540, 720)",
+        "lt(840, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('c', 'h', 720, 840, 540, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "720"
+        },
+        {
+          "variable": "EI",
+          "value": "840"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('c', 720, 840)",
+        "valid_interval('h', 540, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('d', 'during', 'h')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "780"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('d', 'h', 660, 780, 540, 960)",
+        "lt(540, 660)",
+        "lt(780, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('d', 'h', 660, 780, 540, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "780"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('d', 660, 780)",
+        "valid_interval('h', 540, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('e', 'during', 'h')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('e', 'h', 600, 720, 540, 960)",
+        "lt(540, 600)",
+        "lt(720, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('e', 'h', 600, 720, 540, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('e', 600, 720)",
+        "valid_interval('h', 540, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('f', 'during', 'h')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('f', 'h', 600, 660, 540, 960)",
+        "lt(540, 600)",
+        "lt(660, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('f', 'h', 600, 660, 540, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('f', 600, 660)",
+        "valid_interval('h', 540, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('g', 'during', 'h')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('g', 'h', 660, 720, 540, 960)",
+        "lt(540, 660)",
+        "lt(720, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('g', 'h', 660, 720, 540, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('g', 660, 720)",
+        "valid_interval('h', 540, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('j', 'finishes', 'h')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'j'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "900"
+        },
+        {
+          "variable": "EI",
+          "value": "960"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('j', 'h', 900, 960, 540, 960)",
+        "lt(540, 900)",
+        "eq(960, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('j', 'h', 900, 960, 540, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'j'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "900"
+        },
+        {
+          "variable": "EI",
+          "value": "960"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('j', 900, 960)",
+        "valid_interval('h', 540, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('g', 'finishes', 'a')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'a'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "pair('g', 'a', 660, 720, 600, 720)",
+        "lt(600, 660)",
+        "eq(720, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('g', 'a', 660, 720, 600, 720)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'a'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "valid_interval('g', 660, 720)",
+        "valid_interval('a', 600, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('g', 'finishes', 'e')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'e'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "pair('g', 'e', 660, 720, 600, 720)",
+        "lt(600, 660)",
+        "eq(720, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('g', 'e', 660, 720, 600, 720)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'e'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "valid_interval('g', 660, 720)",
+        "valid_interval('e', 600, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('i', 'equals', 'i')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'i'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "960"
+        },
+        {
+          "variable": "EI",
+          "value": "1080"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "pair('i', 'i', 960, 1080, 960, 1080)",
+        "eq(960, 960)",
+        "eq(1080, 1080)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('i', 'i', 960, 1080, 960, 1080)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'i'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        },
+        {
+          "variable": "SI",
+          "value": "960"
+        },
+        {
+          "variable": "EI",
+          "value": "1080"
+        },
+        {
+          "variable": "SJ",
+          "value": "960"
+        },
+        {
+          "variable": "EJ",
+          "value": "1080"
+        }
+      ],
+      "uses": [
+        "valid_interval('i', 960, 1080)",
+        "valid_interval('i', 960, 1080)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('j', 'equals', 'j')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'j'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "900"
+        },
+        {
+          "variable": "EI",
+          "value": "960"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('j', 'j', 900, 960, 900, 960)",
+        "eq(900, 900)",
+        "eq(960, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('j', 'j', 900, 960, 900, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'j'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        },
+        {
+          "variable": "SI",
+          "value": "900"
+        },
+        {
+          "variable": "EI",
+          "value": "960"
+        },
+        {
+          "variable": "SJ",
+          "value": "900"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('j', 900, 960)",
+        "valid_interval('j', 900, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('a', 'equals', 'a')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'a'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "pair('a', 'a', 600, 720, 600, 720)",
+        "eq(600, 600)",
+        "eq(720, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('a', 'a', 600, 720, 600, 720)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'a'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "valid_interval('a', 600, 720)",
+        "valid_interval('a', 600, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('a', 'equals', 'e')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'e'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "pair('a', 'e', 600, 720, 600, 720)",
+        "eq(600, 600)",
+        "eq(720, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('a', 'e', 600, 720, 600, 720)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'e'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "valid_interval('a', 600, 720)",
+        "valid_interval('e', 600, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('b', 'equals', 'b')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'b'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "780"
+        },
+        {
+          "variable": "EI",
+          "value": "900"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "pair('b', 'b', 780, 900, 780, 900)",
+        "eq(780, 780)",
+        "eq(900, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('b', 'b', 780, 900, 780, 900)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'b'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        },
+        {
+          "variable": "SI",
+          "value": "780"
+        },
+        {
+          "variable": "EI",
+          "value": "900"
+        },
+        {
+          "variable": "SJ",
+          "value": "780"
+        },
+        {
+          "variable": "EJ",
+          "value": "900"
+        }
+      ],
+      "uses": [
+        "valid_interval('b', 780, 900)",
+        "valid_interval('b', 780, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('c', 'equals', 'c')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        },
+        {
+          "variable": "SI",
+          "value": "720"
+        },
+        {
+          "variable": "EI",
+          "value": "840"
+        },
+        {
+          "variable": "SJ",
+          "value": "720"
+        },
+        {
+          "variable": "EJ",
+          "value": "840"
+        }
+      ],
+      "uses": [
+        "pair('c', 'c', 720, 840, 720, 840)",
+        "eq(720, 720)",
+        "eq(840, 840)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('c', 'c', 720, 840, 720, 840)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        },
+        {
+          "variable": "SI",
+          "value": "720"
+        },
+        {
+          "variable": "EI",
+          "value": "840"
+        },
+        {
+          "variable": "SJ",
+          "value": "720"
+        },
+        {
+          "variable": "EJ",
+          "value": "840"
+        }
+      ],
+      "uses": [
+        "valid_interval('c', 720, 840)",
+        "valid_interval('c', 720, 840)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('d', 'equals', 'd')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "780"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "780"
+        }
+      ],
+      "uses": [
+        "pair('d', 'd', 660, 780, 660, 780)",
+        "eq(660, 660)",
+        "eq(780, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('d', 'd', 660, 780, 660, 780)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "780"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "780"
+        }
+      ],
+      "uses": [
+        "valid_interval('d', 660, 780)",
+        "valid_interval('d', 660, 780)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('e', 'equals', 'a')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'a'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "pair('e', 'a', 600, 720, 600, 720)",
+        "eq(600, 600)",
+        "eq(720, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('e', 'a', 600, 720, 600, 720)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'a'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "valid_interval('e', 600, 720)",
+        "valid_interval('a', 600, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('e', 'equals', 'e')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'e'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "pair('e', 'e', 600, 720, 600, 720)",
+        "eq(600, 600)",
+        "eq(720, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('e', 'e', 600, 720, 600, 720)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'e'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "valid_interval('e', 600, 720)",
+        "valid_interval('e', 600, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('f', 'equals', 'f')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'f'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "660"
+        }
+      ],
+      "uses": [
+        "pair('f', 'f', 600, 660, 600, 660)",
+        "eq(600, 600)",
+        "eq(660, 660)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('f', 'f', 600, 660, 600, 660)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'f'"
+        },
+        {
+          "variable": "SI",
+          "value": "600"
+        },
+        {
+          "variable": "EI",
+          "value": "660"
+        },
+        {
+          "variable": "SJ",
+          "value": "600"
+        },
+        {
+          "variable": "EJ",
+          "value": "660"
+        }
+      ],
+      "uses": [
+        "valid_interval('f', 600, 660)",
+        "valid_interval('f', 600, 660)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('g', 'equals', 'g')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'g'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "pair('g', 'g', 660, 720, 660, 720)",
+        "eq(660, 660)",
+        "eq(720, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('g', 'g', 660, 720, 660, 720)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'g'"
+        },
+        {
+          "variable": "SI",
+          "value": "660"
+        },
+        {
+          "variable": "EI",
+          "value": "720"
+        },
+        {
+          "variable": "SJ",
+          "value": "660"
+        },
+        {
+          "variable": "EJ",
+          "value": "720"
+        }
+      ],
+      "uses": [
+        "valid_interval('g', 660, 720)",
+        "valid_interval('g', 660, 720)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('h', 'equals', 'h')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'h'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "540"
+        },
+        {
+          "variable": "EI",
+          "value": "960"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "pair('h', 'h', 540, 960, 540, 960)",
+        "eq(540, 540)",
+        "eq(960, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pair('h', 'h', 540, 960, 540, 960)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'h'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        },
+        {
+          "variable": "SI",
+          "value": "540"
+        },
+        {
+          "variable": "EI",
+          "value": "960"
+        },
+        {
+          "variable": "SJ",
+          "value": "540"
+        },
+        {
+          "variable": "EJ",
+          "value": "960"
+        }
+      ],
+      "uses": [
+        "valid_interval('h', 540, 960)",
+        "valid_interval('h', 540, 960)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('i', 'after', 'a')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "relation('a', 'before', 'i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('j', 'after', 'a')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        }
+      ],
+      "uses": [
+        "relation('a', 'before', 'j')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('b', 'after', 'a')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "relation('a', 'before', 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('i', 'after', 'b')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'b'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "relation('b', 'before', 'i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('i', 'after', 'c')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "relation('c', 'before', 'i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('j', 'after', 'c')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        }
+      ],
+      "uses": [
+        "relation('c', 'before', 'j')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('i', 'after', 'd')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "relation('d', 'before', 'i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('j', 'after', 'd')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        }
+      ],
+      "uses": [
+        "relation('d', 'before', 'j')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('i', 'after', 'e')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "relation('e', 'before', 'i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('j', 'after', 'e')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        }
+      ],
+      "uses": [
+        "relation('e', 'before', 'j')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('b', 'after', 'e')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "relation('e', 'before', 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('i', 'after', 'f')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "relation('f', 'before', 'i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('j', 'after', 'f')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        }
+      ],
+      "uses": [
+        "relation('f', 'before', 'j')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('b', 'after', 'f')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "relation('f', 'before', 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('c', 'after', 'f')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        }
+      ],
+      "uses": [
+        "relation('f', 'before', 'c')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('i', 'after', 'g')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "relation('g', 'before', 'i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('j', 'after', 'g')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        }
+      ],
+      "uses": [
+        "relation('g', 'before', 'j')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('b', 'after', 'g')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "relation('g', 'before', 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('i', 'met_by', 'j')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'j'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "relation('j', 'meets', 'i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('c', 'met_by', 'a')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        }
+      ],
+      "uses": [
+        "relation('a', 'meets', 'c')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('j', 'met_by', 'b')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'b'"
+        },
+        {
+          "variable": "J",
+          "value": "'j'"
+        }
+      ],
+      "uses": [
+        "relation('b', 'meets', 'j')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('b', 'met_by', 'd')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "relation('d', 'meets', 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('c', 'met_by', 'e')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        }
+      ],
+      "uses": [
+        "relation('e', 'meets', 'c')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('d', 'met_by', 'f')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        }
+      ],
+      "uses": [
+        "relation('f', 'meets', 'd')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('g', 'met_by', 'f')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'g'"
+        }
+      ],
+      "uses": [
+        "relation('f', 'meets', 'g')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('c', 'met_by', 'g')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        }
+      ],
+      "uses": [
+        "relation('g', 'meets', 'c')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('i', 'met_by', 'h')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'h'"
+        },
+        {
+          "variable": "J",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "relation('h', 'meets', 'i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('d', 'overlapped_by', 'a')",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        }
+      ],
+      "uses": [
+        "relation('a', 'overlaps', 'd')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('b', 'overlapped_by', 'c')",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'b'"
+        }
+      ],
+      "uses": [
+        "relation('c', 'overlaps', 'b')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('c', 'overlapped_by', 'd')",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'c'"
+        }
+      ],
+      "uses": [
+        "relation('d', 'overlaps', 'c')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('d', 'overlapped_by', 'e')",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        }
+      ],
+      "uses": [
+        "relation('e', 'overlaps', 'd')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('a', 'started_by', 'f')",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "relation('f', 'starts', 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('e', 'started_by', 'f')",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "relation('f', 'starts', 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('d', 'started_by', 'g')",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'d'"
+        }
+      ],
+      "uses": [
+        "relation('g', 'starts', 'd')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('h', 'contains', 'a')",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'a'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        }
+      ],
+      "uses": [
+        "relation('a', 'during', 'h')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('h', 'contains', 'b')",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'b'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        }
+      ],
+      "uses": [
+        "relation('b', 'during', 'h')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('h', 'contains', 'c')",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'c'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        }
+      ],
+      "uses": [
+        "relation('c', 'during', 'h')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('h', 'contains', 'd')",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'d'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        }
+      ],
+      "uses": [
+        "relation('d', 'during', 'h')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('h', 'contains', 'e')",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'e'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        }
+      ],
+      "uses": [
+        "relation('e', 'during', 'h')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('h', 'contains', 'f')",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'f'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        }
+      ],
+      "uses": [
+        "relation('f', 'during', 'h')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('h', 'contains', 'g')",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        }
+      ],
+      "uses": [
+        "relation('g', 'during', 'h')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('h', 'finished_by', 'j')",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'j'"
+        },
+        {
+          "variable": "J",
+          "value": "'h'"
+        }
+      ],
+      "uses": [
+        "relation('j', 'finishes', 'h')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('a', 'finished_by', 'g')",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'a'"
+        }
+      ],
+      "uses": [
+        "relation('g', 'finishes', 'a')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relation('e', 'finished_by', 'g')",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "I",
+          "value": "'g'"
+        },
+        {
+          "variable": "J",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "relation('g', 'finishes', 'e')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "relation(A, B, C)",
+      "facts": [
+        "relation('a', 'before', 'i')",
+        "relation('a', 'before', 'j')",
+        "relation('a', 'before', 'b')",
+        "relation('b', 'before', 'i')",
+        "relation('c', 'before', 'i')",
+        "relation('c', 'before', 'j')",
+        "relation('d', 'before', 'i')",
+        "relation('d', 'before', 'j')",
+        "relation('e', 'before', 'i')",
+        "relation('e', 'before', 'j')",
+        "relation('e', 'before', 'b')",
+        "relation('f', 'before', 'i')",
+        "relation('f', 'before', 'j')",
+        "relation('f', 'before', 'b')",
+        "relation('f', 'before', 'c')",
+        "relation('g', 'before', 'i')",
+        "relation('g', 'before', 'j')",
+        "relation('g', 'before', 'b')",
+        "relation('j', 'meets', 'i')",
+        "relation('a', 'meets', 'c')",
+        "relation('b', 'meets', 'j')",
+        "relation('d', 'meets', 'b')",
+        "relation('e', 'meets', 'c')",
+        "relation('f', 'meets', 'd')",
+        "relation('f', 'meets', 'g')",
+        "relation('g', 'meets', 'c')",
+        "relation('h', 'meets', 'i')",
+        "relation('a', 'overlaps', 'd')",
+        "relation('c', 'overlaps', 'b')",
+        "relation('d', 'overlaps', 'c')",
+        "relation('e', 'overlaps', 'd')",
+        "relation('f', 'starts', 'a')",
+        "relation('f', 'starts', 'e')",
+        "relation('g', 'starts', 'd')",
+        "relation('a', 'during', 'h')",
+        "relation('b', 'during', 'h')",
+        "relation('c', 'during', 'h')",
+        "relation('d', 'during', 'h')",
+        "relation('e', 'during', 'h')",
+        "relation('f', 'during', 'h')",
+        "relation('g', 'during', 'h')",
+        "relation('j', 'finishes', 'h')",
+        "relation('g', 'finishes', 'a')",
+        "relation('g', 'finishes', 'e')",
+        "relation('i', 'equals', 'i')",
+        "relation('j', 'equals', 'j')",
+        "relation('a', 'equals', 'a')",
+        "relation('a', 'equals', 'e')",
+        "relation('b', 'equals', 'b')",
+        "relation('c', 'equals', 'c')",
+        "relation('d', 'equals', 'd')",
+        "relation('e', 'equals', 'a')",
+        "relation('e', 'equals', 'e')",
+        "relation('f', 'equals', 'f')",
+        "relation('g', 'equals', 'g')",
+        "relation('h', 'equals', 'h')",
+        "relation('i', 'after', 'a')",
+        "relation('j', 'after', 'a')",
+        "relation('b', 'after', 'a')",
+        "relation('i', 'after', 'b')",
+        "relation('i', 'after', 'c')",
+        "relation('j', 'after', 'c')",
+        "relation('i', 'after', 'd')",
+        "relation('j', 'after', 'd')",
+        "relation('i', 'after', 'e')",
+        "relation('j', 'after', 'e')",
+        "relation('b', 'after', 'e')",
+        "relation('i', 'after', 'f')",
+        "relation('j', 'after', 'f')",
+        "relation('b', 'after', 'f')",
+        "relation('c', 'after', 'f')",
+        "relation('i', 'after', 'g')",
+        "relation('j', 'after', 'g')",
+        "relation('b', 'after', 'g')",
+        "relation('i', 'met_by', 'j')",
+        "relation('c', 'met_by', 'a')",
+        "relation('j', 'met_by', 'b')",
+        "relation('b', 'met_by', 'd')",
+        "relation('c', 'met_by', 'e')",
+        "relation('d', 'met_by', 'f')",
+        "relation('g', 'met_by', 'f')",
+        "relation('c', 'met_by', 'g')",
+        "relation('i', 'met_by', 'h')",
+        "relation('d', 'overlapped_by', 'a')",
+        "relation('b', 'overlapped_by', 'c')",
+        "relation('c', 'overlapped_by', 'd')",
+        "relation('d', 'overlapped_by', 'e')",
+        "relation('a', 'started_by', 'f')",
+        "relation('e', 'started_by', 'f')",
+        "relation('d', 'started_by', 'g')",
+        "relation('h', 'contains', 'a')",
+        "relation('h', 'contains', 'b')",
+        "relation('h', 'contains', 'c')",
+        "relation('h', 'contains', 'd')",
+        "relation('h', 'contains', 'e')",
+        "relation('h', 'contains', 'f')",
+        "relation('h', 'contains', 'g')",
+        "relation('h', 'finished_by', 'j')",
+        "relation('a', 'finished_by', 'g')",
+        "relation('e', 'finished_by', 'g')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "interval(A, B, C)",
+      "facts": [
+        "interval('i', 960, 1080)",
+        "interval('j', 900, 960)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "relation(A, B, C)",
+      "answers": [
+        "relation('a', 'before', 'i')",
+        "relation('a', 'before', 'j')",
+        "relation('a', 'before', 'b')",
+        "relation('b', 'before', 'i')",
+        "relation('c', 'before', 'i')",
+        "relation('c', 'before', 'j')",
+        "relation('d', 'before', 'i')",
+        "relation('d', 'before', 'j')",
+        "relation('e', 'before', 'i')",
+        "relation('e', 'before', 'j')",
+        "relation('e', 'before', 'b')",
+        "relation('f', 'before', 'i')",
+        "relation('f', 'before', 'j')",
+        "relation('f', 'before', 'b')",
+        "relation('f', 'before', 'c')",
+        "relation('g', 'before', 'i')",
+        "relation('g', 'before', 'j')",
+        "relation('g', 'before', 'b')",
+        "relation('j', 'meets', 'i')",
+        "relation('a', 'meets', 'c')",
+        "relation('b', 'meets', 'j')",
+        "relation('d', 'meets', 'b')",
+        "relation('e', 'meets', 'c')",
+        "relation('f', 'meets', 'd')",
+        "relation('f', 'meets', 'g')",
+        "relation('g', 'meets', 'c')",
+        "relation('h', 'meets', 'i')",
+        "relation('a', 'overlaps', 'd')",
+        "relation('c', 'overlaps', 'b')",
+        "relation('d', 'overlaps', 'c')",
+        "relation('e', 'overlaps', 'd')",
+        "relation('f', 'starts', 'a')",
+        "relation('f', 'starts', 'e')",
+        "relation('g', 'starts', 'd')",
+        "relation('a', 'during', 'h')",
+        "relation('b', 'during', 'h')",
+        "relation('c', 'during', 'h')",
+        "relation('d', 'during', 'h')",
+        "relation('e', 'during', 'h')",
+        "relation('f', 'during', 'h')",
+        "relation('g', 'during', 'h')",
+        "relation('j', 'finishes', 'h')",
+        "relation('g', 'finishes', 'a')",
+        "relation('g', 'finishes', 'e')",
+        "relation('i', 'equals', 'i')",
+        "relation('j', 'equals', 'j')",
+        "relation('a', 'equals', 'a')",
+        "relation('a', 'equals', 'e')",
+        "relation('b', 'equals', 'b')",
+        "relation('c', 'equals', 'c')",
+        "relation('d', 'equals', 'd')",
+        "relation('e', 'equals', 'a')",
+        "relation('e', 'equals', 'e')",
+        "relation('f', 'equals', 'f')",
+        "relation('g', 'equals', 'g')",
+        "relation('h', 'equals', 'h')",
+        "relation('i', 'after', 'a')",
+        "relation('j', 'after', 'a')",
+        "relation('b', 'after', 'a')",
+        "relation('i', 'after', 'b')",
+        "relation('i', 'after', 'c')",
+        "relation('j', 'after', 'c')",
+        "relation('i', 'after', 'd')",
+        "relation('j', 'after', 'd')",
+        "relation('i', 'after', 'e')",
+        "relation('j', 'after', 'e')",
+        "relation('b', 'after', 'e')",
+        "relation('i', 'after', 'f')",
+        "relation('j', 'after', 'f')",
+        "relation('b', 'after', 'f')",
+        "relation('c', 'after', 'f')",
+        "relation('i', 'after', 'g')",
+        "relation('j', 'after', 'g')",
+        "relation('b', 'after', 'g')",
+        "relation('i', 'met_by', 'j')",
+        "relation('c', 'met_by', 'a')",
+        "relation('j', 'met_by', 'b')",
+        "relation('b', 'met_by', 'd')",
+        "relation('c', 'met_by', 'e')",
+        "relation('d', 'met_by', 'f')",
+        "relation('g', 'met_by', 'f')",
+        "relation('c', 'met_by', 'g')",
+        "relation('i', 'met_by', 'h')",
+        "relation('d', 'overlapped_by', 'a')",
+        "relation('b', 'overlapped_by', 'c')",
+        "relation('c', 'overlapped_by', 'd')",
+        "relation('d', 'overlapped_by', 'e')",
+        "relation('a', 'started_by', 'f')",
+        "relation('e', 'started_by', 'f')",
+        "relation('d', 'started_by', 'g')",
+        "relation('h', 'contains', 'a')",
+        "relation('h', 'contains', 'b')",
+        "relation('h', 'contains', 'c')",
+        "relation('h', 'contains', 'd')",
+        "relation('h', 'contains', 'e')",
+        "relation('h', 'contains', 'f')",
+        "relation('h', 'contains', 'g')",
+        "relation('h', 'finished_by', 'j')",
+        "relation('a', 'finished_by', 'g')",
+        "relation('e', 'finished_by', 'g')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pair(D, E, F, G, H, I)",
+      "answers": [
+        "pair('i', 'i', 960, 1080, 960, 1080)",
+        "pair('i', 'j', 960, 1080, 900, 960)",
+        "pair('i', 'a', 960, 1080, 600, 720)",
+        "pair('i', 'b', 960, 1080, 780, 900)",
+        "pair('i', 'c', 960, 1080, 720, 840)",
+        "pair('i', 'd', 960, 1080, 660, 780)",
+        "pair('i', 'e', 960, 1080, 600, 720)",
+        "pair('i', 'f', 960, 1080, 600, 660)",
+        "pair('i', 'g', 960, 1080, 660, 720)",
+        "pair('i', 'h', 960, 1080, 540, 960)",
+        "pair('j', 'i', 900, 960, 960, 1080)",
+        "pair('j', 'j', 900, 960, 900, 960)",
+        "pair('j', 'a', 900, 960, 600, 720)",
+        "pair('j', 'b', 900, 960, 780, 900)",
+        "pair('j', 'c', 900, 960, 720, 840)",
+        "pair('j', 'd', 900, 960, 660, 780)",
+        "pair('j', 'e', 900, 960, 600, 720)",
+        "pair('j', 'f', 900, 960, 600, 660)",
+        "pair('j', 'g', 900, 960, 660, 720)",
+        "pair('j', 'h', 900, 960, 540, 960)",
+        "pair('a', 'i', 600, 720, 960, 1080)",
+        "pair('a', 'j', 600, 720, 900, 960)",
+        "pair('a', 'a', 600, 720, 600, 720)",
+        "pair('a', 'b', 600, 720, 780, 900)",
+        "pair('a', 'c', 600, 720, 720, 840)",
+        "pair('a', 'd', 600, 720, 660, 780)",
+        "pair('a', 'e', 600, 720, 600, 720)",
+        "pair('a', 'f', 600, 720, 600, 660)",
+        "pair('a', 'g', 600, 720, 660, 720)",
+        "pair('a', 'h', 600, 720, 540, 960)",
+        "pair('b', 'i', 780, 900, 960, 1080)",
+        "pair('b', 'j', 780, 900, 900, 960)",
+        "pair('b', 'a', 780, 900, 600, 720)",
+        "pair('b', 'b', 780, 900, 780, 900)",
+        "pair('b', 'c', 780, 900, 720, 840)",
+        "pair('b', 'd', 780, 900, 660, 780)",
+        "pair('b', 'e', 780, 900, 600, 720)",
+        "pair('b', 'f', 780, 900, 600, 660)",
+        "pair('b', 'g', 780, 900, 660, 720)",
+        "pair('b', 'h', 780, 900, 540, 960)",
+        "pair('c', 'i', 720, 840, 960, 1080)",
+        "pair('c', 'j', 720, 840, 900, 960)",
+        "pair('c', 'a', 720, 840, 600, 720)",
+        "pair('c', 'b', 720, 840, 780, 900)",
+        "pair('c', 'c', 720, 840, 720, 840)",
+        "pair('c', 'd', 720, 840, 660, 780)",
+        "pair('c', 'e', 720, 840, 600, 720)",
+        "pair('c', 'f', 720, 840, 600, 660)",
+        "pair('c', 'g', 720, 840, 660, 720)",
+        "pair('c', 'h', 720, 840, 540, 960)",
+        "pair('d', 'i', 660, 780, 960, 1080)",
+        "pair('d', 'j', 660, 780, 900, 960)",
+        "pair('d', 'a', 660, 780, 600, 720)",
+        "pair('d', 'b', 660, 780, 780, 900)",
+        "pair('d', 'c', 660, 780, 720, 840)",
+        "pair('d', 'd', 660, 780, 660, 780)",
+        "pair('d', 'e', 660, 780, 600, 720)",
+        "pair('d', 'f', 660, 780, 600, 660)",
+        "pair('d', 'g', 660, 780, 660, 720)",
+        "pair('d', 'h', 660, 780, 540, 960)",
+        "pair('e', 'i', 600, 720, 960, 1080)",
+        "pair('e', 'j', 600, 720, 900, 960)",
+        "pair('e', 'a', 600, 720, 600, 720)",
+        "pair('e', 'b', 600, 720, 780, 900)",
+        "pair('e', 'c', 600, 720, 720, 840)",
+        "pair('e', 'd', 600, 720, 660, 780)",
+        "pair('e', 'e', 600, 720, 600, 720)",
+        "pair('e', 'f', 600, 720, 600, 660)",
+        "pair('e', 'g', 600, 720, 660, 720)",
+        "pair('e', 'h', 600, 720, 540, 960)",
+        "pair('f', 'i', 600, 660, 960, 1080)",
+        "pair('f', 'j', 600, 660, 900, 960)",
+        "pair('f', 'a', 600, 660, 600, 720)",
+        "pair('f', 'b', 600, 660, 780, 900)",
+        "pair('f', 'c', 600, 660, 720, 840)",
+        "pair('f', 'd', 600, 660, 660, 780)",
+        "pair('f', 'e', 600, 660, 600, 720)",
+        "pair('f', 'f', 600, 660, 600, 660)",
+        "pair('f', 'g', 600, 660, 660, 720)",
+        "pair('f', 'h', 600, 660, 540, 960)",
+        "pair('g', 'i', 660, 720, 960, 1080)",
+        "pair('g', 'j', 660, 720, 900, 960)",
+        "pair('g', 'a', 660, 720, 600, 720)",
+        "pair('g', 'b', 660, 720, 780, 900)",
+        "pair('g', 'c', 660, 720, 720, 840)",
+        "pair('g', 'd', 660, 720, 660, 780)",
+        "pair('g', 'e', 660, 720, 600, 720)",
+        "pair('g', 'f', 660, 720, 600, 660)",
+        "pair('g', 'g', 660, 720, 660, 720)",
+        "pair('g', 'h', 660, 720, 540, 960)",
+        "pair('h', 'i', 540, 960, 960, 1080)",
+        "pair('h', 'j', 540, 960, 900, 960)",
+        "pair('h', 'a', 540, 960, 600, 720)",
+        "pair('h', 'b', 540, 960, 780, 900)",
+        "pair('h', 'c', 540, 960, 720, 840)",
+        "pair('h', 'd', 540, 960, 660, 780)",
+        "pair('h', 'e', 540, 960, 600, 720)",
+        "pair('h', 'f', 540, 960, 600, 660)",
+        "pair('h', 'g', 540, 960, 660, 720)",
+        "pair('h', 'h', 540, 960, 540, 960)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "valid_interval(J, K, L)",
+      "answers": [
+        "valid_interval('i', 960, 1080)",
+        "valid_interval('j', 900, 960)",
+        "valid_interval('a', 600, 720)",
+        "valid_interval('b', 780, 900)",
+        "valid_interval('c', 720, 840)",
+        "valid_interval('d', 660, 780)",
+        "valid_interval('e', 600, 720)",
+        "valid_interval('f', 600, 660)",
+        "valid_interval('g', 660, 720)",
+        "valid_interval('h', 540, 960)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "interval(M, N, O)",
+      "answers": [
+        "interval('i', 960, 1080)",
+        "interval('j', 900, 960)",
+        "interval('a', 600, 720)",
+        "interval('b', 780, 900)",
+        "interval('c', 720, 840)",
+        "interval('d', 660, 780)",
+        "interval('e', 600, 720)",
+        "interval('f', 600, 660)",
+        "interval('g', 660, 720)",
+        "interval('h', 540, 960)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "relation(P, 'before', Q)",
+      "answers": [
+        "relation('a', 'before', 'i')",
+        "relation('a', 'before', 'j')",
+        "relation('a', 'before', 'b')",
+        "relation('b', 'before', 'i')",
+        "relation('c', 'before', 'i')",
+        "relation('c', 'before', 'j')",
+        "relation('d', 'before', 'i')",
+        "relation('d', 'before', 'j')",
+        "relation('e', 'before', 'i')",
+        "relation('e', 'before', 'j')",
+        "relation('e', 'before', 'b')",
+        "relation('f', 'before', 'i')",
+        "relation('f', 'before', 'j')",
+        "relation('f', 'before', 'b')",
+        "relation('f', 'before', 'c')",
+        "relation('g', 'before', 'i')",
+        "relation('g', 'before', 'j')",
+        "relation('g', 'before', 'b')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "relation(R, 'meets', S)",
+      "answers": [
+        "relation('j', 'meets', 'i')",
+        "relation('a', 'meets', 'c')",
+        "relation('b', 'meets', 'j')",
+        "relation('d', 'meets', 'b')",
+        "relation('e', 'meets', 'c')",
+        "relation('f', 'meets', 'd')",
+        "relation('f', 'meets', 'g')",
+        "relation('g', 'meets', 'c')",
+        "relation('h', 'meets', 'i')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "relation(T, 'overlaps', U)",
+      "answers": [
+        "relation('a', 'overlaps', 'd')",
+        "relation('c', 'overlaps', 'b')",
+        "relation('d', 'overlaps', 'c')",
+        "relation('e', 'overlaps', 'd')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "relation(V, 'starts', W)",
+      "answers": [
+        "relation('f', 'starts', 'a')",
+        "relation('f', 'starts', 'e')",
+        "relation('g', 'starts', 'd')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "relation(X, 'during', Y)",
+      "answers": [
+        "relation('a', 'during', 'h')",
+        "relation('b', 'during', 'h')",
+        "relation('c', 'during', 'h')",
+        "relation('d', 'during', 'h')",
+        "relation('e', 'during', 'h')",
+        "relation('f', 'during', 'h')",
+        "relation('g', 'during', 'h')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "relation(Z, 'finishes', A1)",
+      "answers": [
+        "relation('j', 'finishes', 'h')",
+        "relation('g', 'finishes', 'a')",
+        "relation('g', 'finishes', 'e')"
+      ]
+    }
+  ]
+}

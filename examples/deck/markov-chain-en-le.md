@@ -1,6 +1,6 @@
 # Markov-chain steps in Logical English
 
-[markov-chain-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/markov-chain-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/markov-chain-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/markov-chain-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/markov-chain-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=markov-chain-en-le)
+[markov-chain-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/markov-chain-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/markov-chain-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/markov-chain-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/markov-chain-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=markov-chain-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-pl-le)
 
@@ -50,7 +50,7 @@ previous step's exact weights.
 
 ```sh
 node bin/eyemind.js examples/markov-chain-en.le
-node bin/eyemind.js --check-proof examples/proof/markov-chain-en-le.js examples/markov-chain-en.le
+node bin/eyemind.js --check-proof examples/proof/markov-chain-en-le.jsonld examples/markov-chain-en.le
 ```
 
 Change the incomplete beta row to `[10, 70, 20]`. It yields the same

@@ -1,6 +1,6 @@
 # Wilk, koza i kapusta
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le)
 
@@ -31,5 +31,5 @@ Werdykt **checked** potwierdza dwa plany siedmiu przepraw. W obu koza płynie pi
 
 ```sh
 node bin/eyemind.js examples/river-crossing-pl.le
-node bin/eyemind.js --check-proof examples/proof/river-crossing-pl-le.js examples/river-crossing-pl.le
+node bin/eyemind.js --check-proof examples/proof/river-crossing-pl-le.jsonld examples/river-crossing-pl.le
 ```

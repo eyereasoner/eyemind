@@ -1,0 +1,1059 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'joins', 'joined fork', 'tip')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamonds', 'joined fork', 'original', 'holds')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamonds', 'joined fork', 'reflexive closure', 'holds')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamonds', 'lone edge', 'reflexive closure', 'holds')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamonds', 'lone edge', 'original', 'fails')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamonds', 'open fork', 'original', 'fails')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamonds', 'open fork', 'reflexive closure', 'fails')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'diamonds', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'diamonds', 'joined fork', 'original', 'holds')",
+        "struct('le:answer', 'diamonds', 'joined fork', 'reflexive closure', 'holds')",
+        "struct('le:answer', 'diamonds', 'lone edge', 'reflexive closure', 'holds')",
+        "struct('le:answer', 'diamonds', 'lone edge', 'original', 'fails')",
+        "struct('le:answer', 'diamonds', 'open fork', 'original', 'fails')",
+        "struct('le:answer', 'diamonds', 'open fork', 'original', 'fails')",
+        "struct('le:answer', 'diamonds', 'open fork', 'original', 'fails')",
+        "struct('le:answer', 'diamonds', 'open fork', 'original', 'fails')",
+        "struct('le:answer', 'diamonds', 'open fork', 'reflexive closure', 'fails')",
+        "struct('le:answer', 'diamonds', 'open fork', 'reflexive closure', 'fails')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_diamond_verdict('joined fork', D, E)",
+      "answers": [
+        "has_diamond_verdict('joined fork', 'original', 'holds')",
+        "has_diamond_verdict('joined fork', 'reflexive closure', 'holds')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', F, ['original', 'reflexive closure'])",
+      "answers": [
+        "struct('le:member', 'original', ['original', 'reflexive closure'])",
+        "struct('le:member', 'reflexive closure', ['original', 'reflexive closure'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', G, ['reflexive closure'])",
+      "answers": [
+        "struct('le:member', 'reflexive closure', ['reflexive closure'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', H, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_an_unjoined_fork('joined fork', 'original')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', I, J, 'original')",
+      "answers": [
+        "steps_to_in('joined fork', 'root', 'left', 'original')",
+        "steps_to_in('joined fork', 'root', 'right', 'original')",
+        "steps_to_in('joined fork', 'left', 'tip', 'original')",
+        "steps_to_in('joined fork', 'right', 'tip', 'original')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'root', K, 'original')",
+      "answers": [
+        "steps_to_in('joined fork', 'root', 'left', 'original')",
+        "steps_to_in('joined fork', 'root', 'right', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'left', 'left', _11, 'original')",
+      "answers": [
+        "and_join_at_in('joined fork', 'left', 'left', 'tip', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'left', M, 'original')",
+      "answers": [
+        "steps_to_in('joined fork', 'left', 'tip', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'left', 'tip', 'original')",
+      "answers": [
+        "steps_to_in('joined fork', 'left', 'tip', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'left', 'right', _11, 'original')",
+      "answers": [
+        "and_join_at_in('joined fork', 'left', 'right', 'tip', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'right', 'tip', 'original')",
+      "answers": [
+        "steps_to_in('joined fork', 'right', 'tip', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'right', 'left', _11, 'original')",
+      "answers": [
+        "and_join_at_in('joined fork', 'right', 'left', 'tip', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'right', N, 'original')",
+      "answers": [
+        "steps_to_in('joined fork', 'right', 'tip', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'right', 'right', _11, 'original')",
+      "answers": [
+        "and_join_at_in('joined fork', 'right', 'right', 'tip', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'tip', 'tip', _11, 'original')",
+      "answers": [
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'tip', O, 'original')",
+      "answers": [
+        "steps_to_in('joined fork', 'tip', 'tip', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'tip', 'tip', 'original')",
+      "answers": [
+        "steps_to_in('joined fork', 'tip', 'tip', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_an_unjoined_fork('joined fork', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', P, Q, 'reflexive closure')",
+      "answers": [
+        "steps_to_in('joined fork', 'root', 'left', 'reflexive closure')",
+        "steps_to_in('joined fork', 'root', 'right', 'reflexive closure')",
+        "steps_to_in('joined fork', 'left', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'right', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('joined fork', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('joined fork', 'left', 'left', 'reflexive closure')",
+        "steps_to_in('joined fork', 'right', 'right', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'left', 'left', 'reflexive closure')",
+        "steps_to_in('joined fork', 'right', 'right', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_relation('joined fork', R)",
+      "answers": [
+        "belongs_to_the_relation('joined fork', 'root')",
+        "belongs_to_the_relation('joined fork', 'root')",
+        "belongs_to_the_relation('joined fork', 'left')",
+        "belongs_to_the_relation('joined fork', 'right')",
+        "belongs_to_the_relation('joined fork', 'tip')",
+        "belongs_to_the_relation('joined fork', 'left')",
+        "belongs_to_the_relation('joined fork', 'right')",
+        "belongs_to_the_relation('joined fork', 'tip')",
+        "belongs_to_the_relation('joined fork', 'tip')",
+        "belongs_to_the_relation('joined fork', 'tip')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'root', S, 'reflexive closure')",
+      "answers": [
+        "steps_to_in('joined fork', 'root', 'left', 'reflexive closure')",
+        "steps_to_in('joined fork', 'root', 'right', 'reflexive closure')",
+        "steps_to_in('joined fork', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('joined fork', 'root', 'root', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_relation('joined fork', 'root')",
+      "answers": [
+        "belongs_to_the_relation('joined fork', 'root')",
+        "belongs_to_the_relation('joined fork', 'root')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'left', 'left', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'left', 'left', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'left', 'left', 'left', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'left', 'left', 'left', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'left', 'left', 'left', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'left', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'left', U, 'reflexive closure')",
+      "answers": [
+        "steps_to_in('joined fork', 'left', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'left', 'left', 'reflexive closure')",
+        "steps_to_in('joined fork', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_relation('joined fork', 'left')",
+      "answers": [
+        "belongs_to_the_relation('joined fork', 'left')",
+        "belongs_to_the_relation('joined fork', 'left')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'left', 'tip', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('joined fork', 'left', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'left', 'left', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('joined fork', 'left', 'left', 'reflexive closure')",
+        "steps_to_in('joined fork', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'left', 'right', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'left', 'right', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'right', 'tip', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('joined fork', 'right', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'right', 'left', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'left', 'root', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'left', 'root', 'left', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'left', 'root', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'root', 'tip', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'root', 'left', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('joined fork', 'root', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'right', 'left', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'right', 'left', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'right', V, 'reflexive closure')",
+      "answers": [
+        "steps_to_in('joined fork', 'right', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'right', 'right', 'reflexive closure')",
+        "steps_to_in('joined fork', 'right', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_relation('joined fork', 'right')",
+      "answers": [
+        "belongs_to_the_relation('joined fork', 'right')",
+        "belongs_to_the_relation('joined fork', 'right')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'left', 'right', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'right', 'right', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'right', 'right', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'right', 'right', 'right', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'right', 'right', 'right', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'right', 'right', 'right', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'right', 'right', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'right', 'right', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('joined fork', 'right', 'right', 'reflexive closure')",
+        "steps_to_in('joined fork', 'right', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'right', 'root', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'right', 'root', 'right', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'right', 'root', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'root', 'right', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('joined fork', 'root', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'tip', 'tip', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'tip', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'tip', W, 'reflexive closure')",
+      "answers": [
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_relation('joined fork', 'tip')",
+      "answers": [
+        "belongs_to_the_relation('joined fork', 'tip')",
+        "belongs_to_the_relation('joined fork', 'tip')",
+        "belongs_to_the_relation('joined fork', 'tip')",
+        "belongs_to_the_relation('joined fork', 'tip')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'tip', 'left', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'tip', 'left', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'left', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'left', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'left', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'left', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'tip', 'right', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'tip', 'right', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'right', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'right', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'right', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'tip', 'right', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'root', 'left', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'root', 'left', 'left', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'root', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'left', 'root', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'root', 'right', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'root', 'right', 'right', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'root', 'right', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'right', 'root', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'root', 'root', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'root', 'root', 'left', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'root', 'root', 'right', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'root', 'root', 'root', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'root', 'root', 'root', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'root', 'root', 'root', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'root', 'root', 'root', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'root', 'root', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('joined fork', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('joined fork', 'root', 'root', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'left', 'tip', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'left', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'left', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'left', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'left', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'left', 'tip', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'tip', 'left', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'right', 'tip', _19, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'right', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'right', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'right', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'right', 'tip', 'tip', 'reflexive closure')",
+        "and_join_at_in('joined fork', 'right', 'tip', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', 'tip', 'right', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_an_unjoined_fork('joined fork', X)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('joined fork', Y, Z, A1)",
+      "answers": [
+        "steps_to_in('joined fork', 'root', 'left', 'original')",
+        "steps_to_in('joined fork', 'root', 'right', 'original')",
+        "steps_to_in('joined fork', 'left', 'tip', 'original')",
+        "steps_to_in('joined fork', 'right', 'tip', 'original')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'original')",
+        "steps_to_in('joined fork', 'root', 'left', 'reflexive closure')",
+        "steps_to_in('joined fork', 'root', 'right', 'reflexive closure')",
+        "steps_to_in('joined fork', 'left', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'right', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('joined fork', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('joined fork', 'left', 'left', 'reflexive closure')",
+        "steps_to_in('joined fork', 'right', 'right', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'left', 'left', 'reflexive closure')",
+        "steps_to_in('joined fork', 'right', 'right', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')",
+        "steps_to_in('joined fork', 'tip', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_diamond_verdict('lone edge', D, E)",
+      "answers": [
+        "has_diamond_verdict('lone edge', 'reflexive closure', 'holds')",
+        "has_diamond_verdict('lone edge', 'original', 'fails')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_an_unjoined_fork('lone edge', 'original')",
+      "answers": [
+        "has_an_unjoined_fork('lone edge', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('lone edge', B1, C1, 'original')",
+      "answers": [
+        "steps_to_in('lone edge', 'root', 'left', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('lone edge', 'root', D1, 'original')",
+      "answers": [
+        "steps_to_in('lone edge', 'root', 'left', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('lone edge', 'left', 'left', _30, 'original')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('lone edge', 'left', F1, 'original')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_an_unjoined_fork('lone edge', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('lone edge', G1, H1, 'reflexive closure')",
+      "answers": [
+        "steps_to_in('lone edge', 'root', 'left', 'reflexive closure')",
+        "steps_to_in('lone edge', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('lone edge', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_relation('lone edge', I1)",
+      "answers": [
+        "belongs_to_the_relation('lone edge', 'root')",
+        "belongs_to_the_relation('lone edge', 'left')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('lone edge', 'root', J1, 'reflexive closure')",
+      "answers": [
+        "steps_to_in('lone edge', 'root', 'left', 'reflexive closure')",
+        "steps_to_in('lone edge', 'root', 'root', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_relation('lone edge', 'root')",
+      "answers": [
+        "belongs_to_the_relation('lone edge', 'root')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('lone edge', 'left', 'left', _36, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('lone edge', 'left', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('lone edge', 'left', L1, 'reflexive closure')",
+      "answers": [
+        "steps_to_in('lone edge', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_relation('lone edge', 'left')",
+      "answers": [
+        "belongs_to_the_relation('lone edge', 'left')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('lone edge', 'left', 'left', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('lone edge', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('lone edge', 'left', 'root', _36, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('lone edge', 'left', 'root', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('lone edge', 'root', 'left', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('lone edge', 'root', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('lone edge', 'root', 'left', _36, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('lone edge', 'root', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('lone edge', 'left', 'root', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('lone edge', 'root', 'root', _36, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('lone edge', 'root', 'root', 'left', 'reflexive closure')",
+        "and_join_at_in('lone edge', 'root', 'root', 'root', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('lone edge', 'root', 'root', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('lone edge', 'root', 'root', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_an_unjoined_fork('lone edge', M1)",
+      "answers": [
+        "has_an_unjoined_fork('lone edge', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('lone edge', N1, O1, P1)",
+      "answers": [
+        "steps_to_in('lone edge', 'root', 'left', 'original')",
+        "steps_to_in('lone edge', 'root', 'left', 'reflexive closure')",
+        "steps_to_in('lone edge', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('lone edge', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_diamond_verdict('open fork', D, E)",
+      "answers": [
+        "has_diamond_verdict('open fork', 'original', 'fails')",
+        "has_diamond_verdict('open fork', 'original', 'fails')",
+        "has_diamond_verdict('open fork', 'original', 'fails')",
+        "has_diamond_verdict('open fork', 'original', 'fails')",
+        "has_diamond_verdict('open fork', 'reflexive closure', 'fails')",
+        "has_diamond_verdict('open fork', 'reflexive closure', 'fails')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_an_unjoined_fork('open fork', 'original')",
+      "answers": [
+        "has_an_unjoined_fork('open fork', 'original')",
+        "has_an_unjoined_fork('open fork', 'original')",
+        "has_an_unjoined_fork('open fork', 'original')",
+        "has_an_unjoined_fork('open fork', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', Q1, R1, 'original')",
+      "answers": [
+        "steps_to_in('open fork', 'root', 'left', 'original')",
+        "steps_to_in('open fork', 'root', 'right', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'root', S1, 'original')",
+      "answers": [
+        "steps_to_in('open fork', 'root', 'left', 'original')",
+        "steps_to_in('open fork', 'root', 'right', 'original')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'left', 'left', _45, 'original')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'left', U1, 'original')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'left', 'right', _45, 'original')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'right', 'left', _45, 'original')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'right', V1, 'original')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'right', 'right', _45, 'original')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_an_unjoined_fork('open fork', 'reflexive closure')",
+      "answers": [
+        "has_an_unjoined_fork('open fork', 'reflexive closure')",
+        "has_an_unjoined_fork('open fork', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', W1, X1, 'reflexive closure')",
+      "answers": [
+        "steps_to_in('open fork', 'root', 'left', 'reflexive closure')",
+        "steps_to_in('open fork', 'root', 'right', 'reflexive closure')",
+        "steps_to_in('open fork', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('open fork', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('open fork', 'left', 'left', 'reflexive closure')",
+        "steps_to_in('open fork', 'right', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_relation('open fork', Y1)",
+      "answers": [
+        "belongs_to_the_relation('open fork', 'root')",
+        "belongs_to_the_relation('open fork', 'root')",
+        "belongs_to_the_relation('open fork', 'left')",
+        "belongs_to_the_relation('open fork', 'right')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'root', Z1, 'reflexive closure')",
+      "answers": [
+        "steps_to_in('open fork', 'root', 'left', 'reflexive closure')",
+        "steps_to_in('open fork', 'root', 'right', 'reflexive closure')",
+        "steps_to_in('open fork', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('open fork', 'root', 'root', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_relation('open fork', 'root')",
+      "answers": [
+        "belongs_to_the_relation('open fork', 'root')",
+        "belongs_to_the_relation('open fork', 'root')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'left', 'left', _52, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('open fork', 'left', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'left', B2, 'reflexive closure')",
+      "answers": [
+        "steps_to_in('open fork', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_relation('open fork', 'left')",
+      "answers": [
+        "belongs_to_the_relation('open fork', 'left')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'left', 'left', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('open fork', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'left', 'right', _52, 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'right', 'left', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'left', 'root', _52, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('open fork', 'left', 'root', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'root', 'left', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('open fork', 'root', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'right', 'left', _52, 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'right', C2, 'reflexive closure')",
+      "answers": [
+        "steps_to_in('open fork', 'right', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "belongs_to_the_relation('open fork', 'right')",
+      "answers": [
+        "belongs_to_the_relation('open fork', 'right')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'left', 'right', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'right', 'right', _52, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('open fork', 'right', 'right', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'right', 'right', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('open fork', 'right', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'right', 'root', _52, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('open fork', 'right', 'root', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'root', 'right', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('open fork', 'root', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'root', 'left', _52, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('open fork', 'root', 'left', 'left', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'left', 'root', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'root', 'right', _52, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('open fork', 'root', 'right', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'right', 'root', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'root', 'root', _52, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('open fork', 'root', 'root', 'left', 'reflexive closure')",
+        "and_join_at_in('open fork', 'root', 'root', 'right', 'reflexive closure')",
+        "and_join_at_in('open fork', 'root', 'root', 'root', 'reflexive closure')",
+        "and_join_at_in('open fork', 'root', 'root', 'root', 'reflexive closure')",
+        "and_join_at_in('open fork', 'root', 'root', 'root', 'reflexive closure')",
+        "and_join_at_in('open fork', 'root', 'root', 'root', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', 'root', 'root', 'reflexive closure')",
+      "answers": [
+        "steps_to_in('open fork', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('open fork', 'root', 'root', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_an_unjoined_fork('open fork', D2)",
+      "answers": [
+        "has_an_unjoined_fork('open fork', 'original')",
+        "has_an_unjoined_fork('open fork', 'original')",
+        "has_an_unjoined_fork('open fork', 'original')",
+        "has_an_unjoined_fork('open fork', 'original')",
+        "has_an_unjoined_fork('open fork', 'reflexive closure')",
+        "has_an_unjoined_fork('open fork', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('open fork', E2, F2, G2)",
+      "answers": [
+        "steps_to_in('open fork', 'root', 'left', 'original')",
+        "steps_to_in('open fork', 'root', 'right', 'original')",
+        "steps_to_in('open fork', 'root', 'left', 'reflexive closure')",
+        "steps_to_in('open fork', 'root', 'right', 'reflexive closure')",
+        "steps_to_in('open fork', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('open fork', 'root', 'root', 'reflexive closure')",
+        "steps_to_in('open fork', 'left', 'left', 'reflexive closure')",
+        "steps_to_in('open fork', 'right', 'right', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'joins', H2, I2)",
+      "answers": [
+        "struct('le:answer', 'joins', 'joined fork', 'tip')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('joined fork', 'left', 'right', J2, 'reflexive closure')",
+      "answers": [
+        "and_join_at_in('joined fork', 'left', 'right', 'tip', 'reflexive closure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('lone edge', 'left', 'right', J2, 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "steps_to_in('lone edge', 'right', 'left', 'reflexive closure')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_join_at_in('open fork', 'left', 'right', J2, 'reflexive closure')",
+      "answers": []
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 *Use a formula with dimensions, a measured length in centimetres, and two tolerances.*
 
-[pendulum-model-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-en-le)
+[pendulum-model-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-pl-le)
 
@@ -64,7 +64,7 @@ and both tolerance results under the small-angle model.
 ```sh
 node bin/eyemind.js examples/pendulum-model-en.le
 node bin/eyemind.js --program examples/pendulum-model-en.le > /tmp/pendulum-model.js
-node bin/eyemind.js --check-proof examples/proof/pendulum-model-en-le.js examples/pendulum-model-en.le
+node bin/eyemind.js --check-proof examples/proof/pendulum-model-en-le.jsonld examples/pendulum-model-en.le
 ```
 
 Change the length to `1 m` to get the same period. Then change `g` to

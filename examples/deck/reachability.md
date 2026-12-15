@@ -2,7 +2,7 @@
 
 *Where can you get to from here — even when the roads go in circles?*
 
-[reachability.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/reachability.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachability.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachability.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachability.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=reachability)
+[reachability.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/reachability.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachability.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachability.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachability.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=reachability)
 
 ---
 
@@ -253,7 +253,7 @@ roads, and these are every reachable pair.
 eyemind examples/reachability.jsonld            # the answers
 eyemind --proof examples/reachability.jsonld    # with their proof
 eyemind -c examples/reachability.jsonld
-eyemind --check-proof examples/proof/reachability.js examples/reachability.jsonld
+eyemind --check-proof examples/proof/reachability.jsonld examples/reachability.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=reachability).

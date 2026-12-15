@@ -1,0 +1,58 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kort', 'Alice', ['badge', 'Alice'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kort', 'Bob', ['badge', 'Bob'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Bob', 'Bob')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'kort', A, B)",
+      "answers": [
+        "struct('le:answer', 'kort', 'Alice', ['badge', 'Alice'])",
+        "struct('le:answer', 'kort', 'Bob', ['badge', 'Bob'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_kortet(C, D)",
+      "answers": [
+        "har_kortet('Alice', ['badge', 'Alice'])",
+        "har_kortet('Bob', ['badge', 'Bob'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'blåt')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_kortet('Alice', 'blåt')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Bob', E)",
+      "answers": [
+        "struct('le:answer', 'Bob', 'Bob')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_kortet(F, ['badge', 'Bob'])",
+      "answers": [
+        "har_kortet('Bob', ['badge', 'Bob'])"
+      ]
+    }
+  ]
+}

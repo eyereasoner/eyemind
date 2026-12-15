@@ -1,6 +1,6 @@
 # Masse molari
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-en-le)
 
@@ -41,5 +41,5 @@ Il verdetto **checked** conferma che l’acqua ha una massa molare di 18 015 mg
 
 ```sh
 node bin/eyemind.js examples/molar-mass-it.le
-node bin/eyemind.js --check-proof examples/proof/molar-mass-it-le.js examples/molar-mass-it.le
+node bin/eyemind.js --check-proof examples/proof/molar-mass-it-le.jsonld examples/molar-mass-it.le
 ```

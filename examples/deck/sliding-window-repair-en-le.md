@@ -1,6 +1,6 @@
 # Sliding-window message repair in Logical English
 
-[sliding-window-repair-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/sliding-window-repair-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sliding-window-repair-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sliding-window-repair-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sliding-window-repair-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=sliding-window-repair-en-le)
+[sliding-window-repair-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/sliding-window-repair-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sliding-window-repair-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sliding-window-repair-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sliding-window-repair-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=sliding-window-repair-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-pl-le)
 
@@ -55,7 +55,7 @@ remains visible in the raw conflict until it expires.
 
 ```sh
 node bin/eyemind.js examples/sliding-window-repair-en.le
-node bin/eyemind.js --check-proof examples/proof/sliding-window-repair-en-le.js examples/sliding-window-repair-en.le
+node bin/eyemind.js --check-proof examples/proof/sliding-window-repair-en-le.jsonld examples/sliding-window-repair-en.le
 ```
 
 Lower message 5's priority to 1. Window 5 then has an unresolved verdict.

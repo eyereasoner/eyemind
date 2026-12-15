@@ -1,6 +1,6 @@
 # Negation and collection
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/graphs.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/graphs.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/graphs.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/graphs.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/graphs.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=graphs)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/graphs.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/graphs.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/graphs.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/graphs.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/graphs.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=graphs)
 
 ## The question
 
@@ -51,5 +51,5 @@ decided as the run decided them. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/graphs.jsonld examples/data/graphs.jsonld
 node bin/eyemind.js --proof examples/graphs.jsonld examples/data/graphs.jsonld
-node bin/eyemind.js --check-proof examples/proof/graphs.js examples/graphs.jsonld examples/data/graphs.jsonld
+node bin/eyemind.js --check-proof examples/proof/graphs.jsonld examples/graphs.jsonld examples/data/graphs.jsonld
 ```

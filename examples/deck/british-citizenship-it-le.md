@@ -1,6 +1,6 @@
 # Cittadinanza britannica
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/british-citizenship-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/british-citizenship-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/british-citizenship-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/british-citizenship-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/british-citizenship-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/british-citizenship-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/british-citizenship-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/british-citizenship-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-en-le)
 
@@ -37,7 +37,7 @@ Il verdetto **checked** conferma che ogni cittadinanza segue da una delle due re
 
 ```sh
 node bin/eyemind.js examples/british-citizenship-it.le
-node bin/eyemind.js --check-proof examples/proof/british-citizenship-it-le.js examples/british-citizenship-it.le
+node bin/eyemind.js --check-proof examples/proof/british-citizenship-it-le.jsonld examples/british-citizenship-it.le
 ```
 
 Cambiate la data di stabilimento di Ivan in `1999-01-01`: Dara ottiene allora la cittadinanza, e l'output segnala una differenza rispetto alle risposte attese.

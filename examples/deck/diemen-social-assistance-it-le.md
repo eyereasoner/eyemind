@@ -2,7 +2,7 @@
 
 *La norma nazionale dà l’importo di partenza. Diemen stabilisce la percentuale.*
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-nl-le)
 
@@ -65,7 +65,7 @@ interi.
 
 ```sh
 node bin/eyemind.js examples/diemen-social-assistance-it.le
-node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-it-le.js examples/diemen-social-assistance-it.le
+node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-it-le.jsonld examples/diemen-social-assistance-it.le
 ```
 
 Nello scenario `Diemen`, cambiate la categoria di condotta 2 in 1. La

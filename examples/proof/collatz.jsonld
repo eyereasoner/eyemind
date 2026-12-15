@@ -1,0 +1,1614 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 1), trajectory(1, [1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 2), trajectory(2, [2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 3), trajectory(3, [3, 10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 4), trajectory(4, [4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 5), trajectory(5, [5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 6), trajectory(6, [6, 3, 10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 7), trajectory(7, [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 8), trajectory(8, [8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 9), trajectory(9, [9, 28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 10), trajectory(10, [10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 11), trajectory(11, [11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 12), trajectory(12, [12, 6, 3, 10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 13), trajectory(13, [13, 40, 20, 10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 14), trajectory(14, [14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 15), trajectory(15, [15, 46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 16), trajectory(16, [16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 17), trajectory(17, [17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 18), trajectory(18, [18, 9, 28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 19), trajectory(19, [19, 58, 29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "and(in_range(1, 20, 20), trajectory(20, [20, 10, 5, 16, 8, 4, 2, 1]))"
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(1, [1])",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(2, [2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "2"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "gt(2, 1)",
+        "eq(0, mod(2, 2))",
+        "is(1, floordiv(2, 2))",
+        "trajectory(1, [1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(3, [3, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "3"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "10"
+        }
+      ],
+      "uses": [
+        "gt(3, 1)",
+        "eq(1, mod(3, 2))",
+        "is(10, add(mul(3, 3), 1))",
+        "trajectory(10, [10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(10, [10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "10"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "gt(10, 1)",
+        "eq(0, mod(10, 2))",
+        "is(5, floordiv(10, 2))",
+        "trajectory(5, [5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(5, [5, 16, 8, 4, 2, 1])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "5"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "16"
+        }
+      ],
+      "uses": [
+        "gt(5, 1)",
+        "eq(1, mod(5, 2))",
+        "is(16, add(mul(3, 5), 1))",
+        "trajectory(16, [16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(16, [16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "16"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "gt(16, 1)",
+        "eq(0, mod(16, 2))",
+        "is(8, floordiv(16, 2))",
+        "trajectory(8, [8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(8, [8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "8"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "gt(8, 1)",
+        "eq(0, mod(8, 2))",
+        "is(4, floordiv(8, 2))",
+        "trajectory(4, [4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(4, [4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "4"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "gt(4, 1)",
+        "eq(0, mod(4, 2))",
+        "is(2, floordiv(4, 2))",
+        "trajectory(2, [2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(6, [6, 3, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "6"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[3, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "gt(6, 1)",
+        "eq(0, mod(6, 2))",
+        "is(3, floordiv(6, 2))",
+        "trajectory(3, [3, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(7, [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "7"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "22"
+        }
+      ],
+      "uses": [
+        "gt(7, 1)",
+        "eq(1, mod(7, 2))",
+        "is(22, add(mul(3, 7), 1))",
+        "trajectory(22, [22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(22, [22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "22"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "11"
+        }
+      ],
+      "uses": [
+        "gt(22, 1)",
+        "eq(0, mod(22, 2))",
+        "is(11, floordiv(22, 2))",
+        "trajectory(11, [11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(11, [11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "11"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "34"
+        }
+      ],
+      "uses": [
+        "gt(11, 1)",
+        "eq(1, mod(11, 2))",
+        "is(34, add(mul(3, 11), 1))",
+        "trajectory(34, [34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(34, [34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "34"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "17"
+        }
+      ],
+      "uses": [
+        "gt(34, 1)",
+        "eq(0, mod(34, 2))",
+        "is(17, floordiv(34, 2))",
+        "trajectory(17, [17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(17, [17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "17"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "52"
+        }
+      ],
+      "uses": [
+        "gt(17, 1)",
+        "eq(1, mod(17, 2))",
+        "is(52, add(mul(3, 17), 1))",
+        "trajectory(52, [52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(52, [52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "52"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "26"
+        }
+      ],
+      "uses": [
+        "gt(52, 1)",
+        "eq(0, mod(52, 2))",
+        "is(26, floordiv(52, 2))",
+        "trajectory(26, [26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(26, [26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "26"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "13"
+        }
+      ],
+      "uses": [
+        "gt(26, 1)",
+        "eq(0, mod(26, 2))",
+        "is(13, floordiv(26, 2))",
+        "trajectory(13, [13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(13, [13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "13"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "40"
+        }
+      ],
+      "uses": [
+        "gt(13, 1)",
+        "eq(1, mod(13, 2))",
+        "is(40, add(mul(3, 13), 1))",
+        "trajectory(40, [40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(40, [40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "40"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "20"
+        }
+      ],
+      "uses": [
+        "gt(40, 1)",
+        "eq(0, mod(40, 2))",
+        "is(20, floordiv(40, 2))",
+        "trajectory(20, [20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(20, [20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "20"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "10"
+        }
+      ],
+      "uses": [
+        "gt(20, 1)",
+        "eq(0, mod(20, 2))",
+        "is(10, floordiv(20, 2))",
+        "trajectory(10, [10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(9, [9, 28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "9"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "28"
+        }
+      ],
+      "uses": [
+        "gt(9, 1)",
+        "eq(1, mod(9, 2))",
+        "is(28, add(mul(3, 9), 1))",
+        "trajectory(28, [28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(28, [28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "28"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "14"
+        }
+      ],
+      "uses": [
+        "gt(28, 1)",
+        "eq(0, mod(28, 2))",
+        "is(14, floordiv(28, 2))",
+        "trajectory(14, [14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(14, [14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "14"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "gt(14, 1)",
+        "eq(0, mod(14, 2))",
+        "is(7, floordiv(14, 2))",
+        "trajectory(7, [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(12, [12, 6, 3, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "12"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[6, 3, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "gt(12, 1)",
+        "eq(0, mod(12, 2))",
+        "is(6, floordiv(12, 2))",
+        "trajectory(6, [6, 3, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(15, [15, 46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "15"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "46"
+        }
+      ],
+      "uses": [
+        "gt(15, 1)",
+        "eq(1, mod(15, 2))",
+        "is(46, add(mul(3, 15), 1))",
+        "trajectory(46, [46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(46, [46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "46"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "23"
+        }
+      ],
+      "uses": [
+        "gt(46, 1)",
+        "eq(0, mod(46, 2))",
+        "is(23, floordiv(46, 2))",
+        "trajectory(23, [23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(23, [23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "23"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "70"
+        }
+      ],
+      "uses": [
+        "gt(23, 1)",
+        "eq(1, mod(23, 2))",
+        "is(70, add(mul(3, 23), 1))",
+        "trajectory(70, [70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(70, [70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "70"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "35"
+        }
+      ],
+      "uses": [
+        "gt(70, 1)",
+        "eq(0, mod(70, 2))",
+        "is(35, floordiv(70, 2))",
+        "trajectory(35, [35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(35, [35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "35"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "106"
+        }
+      ],
+      "uses": [
+        "gt(35, 1)",
+        "eq(1, mod(35, 2))",
+        "is(106, add(mul(3, 35), 1))",
+        "trajectory(106, [106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(106, [106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "106"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "53"
+        }
+      ],
+      "uses": [
+        "gt(106, 1)",
+        "eq(0, mod(106, 2))",
+        "is(53, floordiv(106, 2))",
+        "trajectory(53, [53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(53, [53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "53"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "160"
+        }
+      ],
+      "uses": [
+        "gt(53, 1)",
+        "eq(1, mod(53, 2))",
+        "is(160, add(mul(3, 53), 1))",
+        "trajectory(160, [160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(160, [160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "160"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[80, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "80"
+        }
+      ],
+      "uses": [
+        "gt(160, 1)",
+        "eq(0, mod(160, 2))",
+        "is(80, floordiv(160, 2))",
+        "trajectory(80, [80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(80, [80, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "80"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "40"
+        }
+      ],
+      "uses": [
+        "gt(80, 1)",
+        "eq(0, mod(80, 2))",
+        "is(40, floordiv(80, 2))",
+        "trajectory(40, [40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(18, [18, 9, 28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "18"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[9, 28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "gt(18, 1)",
+        "eq(0, mod(18, 2))",
+        "is(9, floordiv(18, 2))",
+        "trajectory(9, [9, 28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(19, [19, 58, 29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "19"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[58, 29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "58"
+        }
+      ],
+      "uses": [
+        "gt(19, 1)",
+        "eq(1, mod(19, 2))",
+        "is(58, add(mul(3, 19), 1))",
+        "trajectory(58, [58, 29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(58, [58, 29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "58"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "29"
+        }
+      ],
+      "uses": [
+        "gt(58, 1)",
+        "eq(0, mod(58, 2))",
+        "is(29, floordiv(58, 2))",
+        "trajectory(29, [29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(29, [29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "29"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "88"
+        }
+      ],
+      "uses": [
+        "gt(29, 1)",
+        "eq(1, mod(29, 2))",
+        "is(88, add(mul(3, 29), 1))",
+        "trajectory(88, [88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(88, [88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "88"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "44"
+        }
+      ],
+      "uses": [
+        "gt(88, 1)",
+        "eq(0, mod(88, 2))",
+        "is(44, floordiv(88, 2))",
+        "trajectory(44, [44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "trajectory(44, [44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "44"
+        },
+        {
+          "variable": "V_rest",
+          "value": "[22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]"
+        },
+        {
+          "variable": "V_next",
+          "value": "22"
+        }
+      ],
+      "uses": [
+        "gt(44, 1)",
+        "eq(0, mod(44, 2))",
+        "is(22, floordiv(44, 2))",
+        "trajectory(22, [22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(1, 20, A)",
+      "answers": [
+        "in_range(1, 20, 1)",
+        "in_range(1, 20, 2)",
+        "in_range(1, 20, 3)",
+        "in_range(1, 20, 4)",
+        "in_range(1, 20, 5)",
+        "in_range(1, 20, 6)",
+        "in_range(1, 20, 7)",
+        "in_range(1, 20, 8)",
+        "in_range(1, 20, 9)",
+        "in_range(1, 20, 10)",
+        "in_range(1, 20, 11)",
+        "in_range(1, 20, 12)",
+        "in_range(1, 20, 13)",
+        "in_range(1, 20, 14)",
+        "in_range(1, 20, 15)",
+        "in_range(1, 20, 16)",
+        "in_range(1, 20, 17)",
+        "in_range(1, 20, 18)",
+        "in_range(1, 20, 19)",
+        "in_range(1, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2, 20, B)",
+      "answers": [
+        "in_range(2, 20, 2)",
+        "in_range(2, 20, 3)",
+        "in_range(2, 20, 4)",
+        "in_range(2, 20, 5)",
+        "in_range(2, 20, 6)",
+        "in_range(2, 20, 7)",
+        "in_range(2, 20, 8)",
+        "in_range(2, 20, 9)",
+        "in_range(2, 20, 10)",
+        "in_range(2, 20, 11)",
+        "in_range(2, 20, 12)",
+        "in_range(2, 20, 13)",
+        "in_range(2, 20, 14)",
+        "in_range(2, 20, 15)",
+        "in_range(2, 20, 16)",
+        "in_range(2, 20, 17)",
+        "in_range(2, 20, 18)",
+        "in_range(2, 20, 19)",
+        "in_range(2, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(3, 20, C)",
+      "answers": [
+        "in_range(3, 20, 3)",
+        "in_range(3, 20, 4)",
+        "in_range(3, 20, 5)",
+        "in_range(3, 20, 6)",
+        "in_range(3, 20, 7)",
+        "in_range(3, 20, 8)",
+        "in_range(3, 20, 9)",
+        "in_range(3, 20, 10)",
+        "in_range(3, 20, 11)",
+        "in_range(3, 20, 12)",
+        "in_range(3, 20, 13)",
+        "in_range(3, 20, 14)",
+        "in_range(3, 20, 15)",
+        "in_range(3, 20, 16)",
+        "in_range(3, 20, 17)",
+        "in_range(3, 20, 18)",
+        "in_range(3, 20, 19)",
+        "in_range(3, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(4, 20, D)",
+      "answers": [
+        "in_range(4, 20, 4)",
+        "in_range(4, 20, 5)",
+        "in_range(4, 20, 6)",
+        "in_range(4, 20, 7)",
+        "in_range(4, 20, 8)",
+        "in_range(4, 20, 9)",
+        "in_range(4, 20, 10)",
+        "in_range(4, 20, 11)",
+        "in_range(4, 20, 12)",
+        "in_range(4, 20, 13)",
+        "in_range(4, 20, 14)",
+        "in_range(4, 20, 15)",
+        "in_range(4, 20, 16)",
+        "in_range(4, 20, 17)",
+        "in_range(4, 20, 18)",
+        "in_range(4, 20, 19)",
+        "in_range(4, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(5, 20, E)",
+      "answers": [
+        "in_range(5, 20, 5)",
+        "in_range(5, 20, 6)",
+        "in_range(5, 20, 7)",
+        "in_range(5, 20, 8)",
+        "in_range(5, 20, 9)",
+        "in_range(5, 20, 10)",
+        "in_range(5, 20, 11)",
+        "in_range(5, 20, 12)",
+        "in_range(5, 20, 13)",
+        "in_range(5, 20, 14)",
+        "in_range(5, 20, 15)",
+        "in_range(5, 20, 16)",
+        "in_range(5, 20, 17)",
+        "in_range(5, 20, 18)",
+        "in_range(5, 20, 19)",
+        "in_range(5, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(6, 20, F)",
+      "answers": [
+        "in_range(6, 20, 6)",
+        "in_range(6, 20, 7)",
+        "in_range(6, 20, 8)",
+        "in_range(6, 20, 9)",
+        "in_range(6, 20, 10)",
+        "in_range(6, 20, 11)",
+        "in_range(6, 20, 12)",
+        "in_range(6, 20, 13)",
+        "in_range(6, 20, 14)",
+        "in_range(6, 20, 15)",
+        "in_range(6, 20, 16)",
+        "in_range(6, 20, 17)",
+        "in_range(6, 20, 18)",
+        "in_range(6, 20, 19)",
+        "in_range(6, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(7, 20, G)",
+      "answers": [
+        "in_range(7, 20, 7)",
+        "in_range(7, 20, 8)",
+        "in_range(7, 20, 9)",
+        "in_range(7, 20, 10)",
+        "in_range(7, 20, 11)",
+        "in_range(7, 20, 12)",
+        "in_range(7, 20, 13)",
+        "in_range(7, 20, 14)",
+        "in_range(7, 20, 15)",
+        "in_range(7, 20, 16)",
+        "in_range(7, 20, 17)",
+        "in_range(7, 20, 18)",
+        "in_range(7, 20, 19)",
+        "in_range(7, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(8, 20, H)",
+      "answers": [
+        "in_range(8, 20, 8)",
+        "in_range(8, 20, 9)",
+        "in_range(8, 20, 10)",
+        "in_range(8, 20, 11)",
+        "in_range(8, 20, 12)",
+        "in_range(8, 20, 13)",
+        "in_range(8, 20, 14)",
+        "in_range(8, 20, 15)",
+        "in_range(8, 20, 16)",
+        "in_range(8, 20, 17)",
+        "in_range(8, 20, 18)",
+        "in_range(8, 20, 19)",
+        "in_range(8, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(9, 20, I)",
+      "answers": [
+        "in_range(9, 20, 9)",
+        "in_range(9, 20, 10)",
+        "in_range(9, 20, 11)",
+        "in_range(9, 20, 12)",
+        "in_range(9, 20, 13)",
+        "in_range(9, 20, 14)",
+        "in_range(9, 20, 15)",
+        "in_range(9, 20, 16)",
+        "in_range(9, 20, 17)",
+        "in_range(9, 20, 18)",
+        "in_range(9, 20, 19)",
+        "in_range(9, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(10, 20, J)",
+      "answers": [
+        "in_range(10, 20, 10)",
+        "in_range(10, 20, 11)",
+        "in_range(10, 20, 12)",
+        "in_range(10, 20, 13)",
+        "in_range(10, 20, 14)",
+        "in_range(10, 20, 15)",
+        "in_range(10, 20, 16)",
+        "in_range(10, 20, 17)",
+        "in_range(10, 20, 18)",
+        "in_range(10, 20, 19)",
+        "in_range(10, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(11, 20, K)",
+      "answers": [
+        "in_range(11, 20, 11)",
+        "in_range(11, 20, 12)",
+        "in_range(11, 20, 13)",
+        "in_range(11, 20, 14)",
+        "in_range(11, 20, 15)",
+        "in_range(11, 20, 16)",
+        "in_range(11, 20, 17)",
+        "in_range(11, 20, 18)",
+        "in_range(11, 20, 19)",
+        "in_range(11, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(12, 20, L)",
+      "answers": [
+        "in_range(12, 20, 12)",
+        "in_range(12, 20, 13)",
+        "in_range(12, 20, 14)",
+        "in_range(12, 20, 15)",
+        "in_range(12, 20, 16)",
+        "in_range(12, 20, 17)",
+        "in_range(12, 20, 18)",
+        "in_range(12, 20, 19)",
+        "in_range(12, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(13, 20, M)",
+      "answers": [
+        "in_range(13, 20, 13)",
+        "in_range(13, 20, 14)",
+        "in_range(13, 20, 15)",
+        "in_range(13, 20, 16)",
+        "in_range(13, 20, 17)",
+        "in_range(13, 20, 18)",
+        "in_range(13, 20, 19)",
+        "in_range(13, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(14, 20, N)",
+      "answers": [
+        "in_range(14, 20, 14)",
+        "in_range(14, 20, 15)",
+        "in_range(14, 20, 16)",
+        "in_range(14, 20, 17)",
+        "in_range(14, 20, 18)",
+        "in_range(14, 20, 19)",
+        "in_range(14, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(15, 20, O)",
+      "answers": [
+        "in_range(15, 20, 15)",
+        "in_range(15, 20, 16)",
+        "in_range(15, 20, 17)",
+        "in_range(15, 20, 18)",
+        "in_range(15, 20, 19)",
+        "in_range(15, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(16, 20, P)",
+      "answers": [
+        "in_range(16, 20, 16)",
+        "in_range(16, 20, 17)",
+        "in_range(16, 20, 18)",
+        "in_range(16, 20, 19)",
+        "in_range(16, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(17, 20, Q)",
+      "answers": [
+        "in_range(17, 20, 17)",
+        "in_range(17, 20, 18)",
+        "in_range(17, 20, 19)",
+        "in_range(17, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(18, 20, R)",
+      "answers": [
+        "in_range(18, 20, 18)",
+        "in_range(18, 20, 19)",
+        "in_range(18, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(19, 20, S)",
+      "answers": [
+        "in_range(19, 20, 19)",
+        "in_range(19, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(20, 20, T)",
+      "answers": [
+        "in_range(20, 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(1, U)",
+      "answers": [
+        "trajectory(1, [1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(2, U)",
+      "answers": [
+        "trajectory(2, [2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(3, U)",
+      "answers": [
+        "trajectory(3, [3, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(4, U)",
+      "answers": [
+        "trajectory(4, [4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(5, U)",
+      "answers": [
+        "trajectory(5, [5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(6, U)",
+      "answers": [
+        "trajectory(6, [6, 3, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(7, U)",
+      "answers": [
+        "trajectory(7, [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(8, U)",
+      "answers": [
+        "trajectory(8, [8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(9, U)",
+      "answers": [
+        "trajectory(9, [9, 28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(10, U)",
+      "answers": [
+        "trajectory(10, [10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(11, U)",
+      "answers": [
+        "trajectory(11, [11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(12, U)",
+      "answers": [
+        "trajectory(12, [12, 6, 3, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(13, U)",
+      "answers": [
+        "trajectory(13, [13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(14, U)",
+      "answers": [
+        "trajectory(14, [14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(15, U)",
+      "answers": [
+        "trajectory(15, [15, 46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(16, U)",
+      "answers": [
+        "trajectory(16, [16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(17, U)",
+      "answers": [
+        "trajectory(17, [17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(18, U)",
+      "answers": [
+        "trajectory(18, [18, 9, 28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(19, U)",
+      "answers": [
+        "trajectory(19, [19, 58, 29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(20, U)",
+      "answers": [
+        "trajectory(20, [20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(58, V)",
+      "answers": [
+        "trajectory(58, [58, 29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(29, W)",
+      "answers": [
+        "trajectory(29, [29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(88, X)",
+      "answers": [
+        "trajectory(88, [88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(44, Y)",
+      "answers": [
+        "trajectory(44, [44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(22, Z)",
+      "answers": [
+        "trajectory(22, [22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(34, A1)",
+      "answers": [
+        "trajectory(34, [34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(52, B1)",
+      "answers": [
+        "trajectory(52, [52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(26, C1)",
+      "answers": [
+        "trajectory(26, [26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(40, D1)",
+      "answers": [
+        "trajectory(40, [40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(28, E1)",
+      "answers": [
+        "trajectory(28, [28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(46, F1)",
+      "answers": [
+        "trajectory(46, [46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(23, G1)",
+      "answers": [
+        "trajectory(23, [23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(70, H1)",
+      "answers": [
+        "trajectory(70, [70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(35, I1)",
+      "answers": [
+        "trajectory(35, [35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(106, J1)",
+      "answers": [
+        "trajectory(106, [106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(53, K1)",
+      "answers": [
+        "trajectory(53, [53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(160, L1)",
+      "answers": [
+        "trajectory(160, [160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "trajectory(80, M1)",
+      "answers": [
+        "trajectory(80, [80, 40, 20, 10, 5, 16, 8, 4, 2, 1])"
+      ]
+    }
+  ]
+}

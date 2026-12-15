@@ -1,6 +1,6 @@
 # Molare Massen
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-en-le)
 
@@ -41,5 +41,5 @@ Das Urteil **checked** bestätigt für Wasser 18 015 mg pro Mol und einen Sauer
 
 ```sh
 node bin/eyemind.js examples/molar-mass-de.le
-node bin/eyemind.js --check-proof examples/proof/molar-mass-de-le.js examples/molar-mass-de.le
+node bin/eyemind.js --check-proof examples/proof/molar-mass-de-le.jsonld examples/molar-mass-de.le
 ```

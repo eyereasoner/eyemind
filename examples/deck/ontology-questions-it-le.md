@@ -1,6 +1,6 @@
 # Domande di competenza di un’ontologia
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/ontology-questions-it.le) · [Dati](https://github.com/eyereasoner/eyemind/blob/main/examples/data/ontology-questions-it.ttl) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ontology-questions-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ontology-questions-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ontology-questions-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=ontology-questions-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/ontology-questions-it.le) · [Dati](https://github.com/eyereasoner/eyemind/blob/main/examples/data/ontology-questions-it.ttl) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ontology-questions-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ontology-questions-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ontology-questions-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=ontology-questions-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-en-le)
 
@@ -35,5 +35,5 @@ Il verdetto **checked** conferma sei domande con le rispettive forme di risposta
 
 ```sh
 node bin/eyemind.js examples/ontology-questions-it.le examples/data/ontology-questions-it.ttl
-node bin/eyemind.js --check-proof examples/proof/ontology-questions-it-le.js examples/ontology-questions-it.le examples/data/ontology-questions-it.ttl
+node bin/eyemind.js --check-proof examples/proof/ontology-questions-it-le.jsonld examples/ontology-questions-it.le examples/data/ontology-questions-it.ttl
 ```

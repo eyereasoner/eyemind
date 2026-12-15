@@ -1,0 +1,256 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'punteggi', 'dossier-Zoë', 'dossier-Zoë', 'distanza di cammino', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'punteggi', 'dossier-Zoë', 'dossier-Zoë', 'spostamento autonomo', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'punteggi', 'dossier-Zoë', 'dossier-Zoë', 'uso dei trasporti', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'punteggi', 'dossier-Milan', 'dossier-Milan', 'distanza di cammino', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'punteggi', 'dossier-Milan', 'dossier-Milan', 'spostamento autonomo', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'punteggi', 'dossier-Samira', 'dossier-Samira', 'distanza di cammino', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'punteggi', 'dossier-Samira', 'dossier-Samira', 'spostamento autonomo', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'punteggi', 'dossier-Samira', 'dossier-Samira', 'uso dei trasporti', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'punteggi-mancanti', 'dossier-Milan', 'dossier-Milan', 'Carta europea della disabilità', 'uso dei trasporti')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valutazione', 'dossier-Zoë', 'dossier-Zoë', 'Carta europea della disabilità', 'non idoneo')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valutazione', 'dossier-Zoë', 'dossier-Zoë', 'posto auto riservato', 'idoneo')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valutazione', 'dossier-Milan', 'dossier-Milan', 'Carta europea della disabilità', 'incompleto')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valutazione', 'dossier-Milan', 'dossier-Milan', 'posto auto riservato', 'idoneo')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valutazione', 'dossier-Samira', 'dossier-Samira', 'posto auto riservato', 'non idoneo')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valutazione', 'dossier-Samira', 'dossier-Samira', 'Carta europea della disabilità', 'idoneo')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'punteggi', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'punteggi', 'dossier-Zoë', 'dossier-Zoë', 'distanza di cammino', 3)",
+        "struct('le:answer', 'punteggi', 'dossier-Zoë', 'dossier-Zoë', 'spostamento autonomo', 2)",
+        "struct('le:answer', 'punteggi', 'dossier-Zoë', 'dossier-Zoë', 'uso dei trasporti', 1)",
+        "struct('le:answer', 'punteggi', 'dossier-Milan', 'dossier-Milan', 'distanza di cammino', 4)",
+        "struct('le:answer', 'punteggi', 'dossier-Milan', 'dossier-Milan', 'spostamento autonomo', 3)",
+        "struct('le:answer', 'punteggi', 'dossier-Samira', 'dossier-Samira', 'distanza di cammino', 1)",
+        "struct('le:answer', 'punteggi', 'dossier-Samira', 'dossier-Samira', 'spostamento autonomo', 2)",
+        "struct('le:answer', 'punteggi', 'dossier-Samira', 'dossier-Samira', 'uso dei trasporti', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'valutazione', E, F, G, H)",
+      "answers": [
+        "struct('le:answer', 'valutazione', 'dossier-Zoë', 'dossier-Zoë', 'Carta europea della disabilità', 'non idoneo')",
+        "struct('le:answer', 'valutazione', 'dossier-Zoë', 'dossier-Zoë', 'posto auto riservato', 'idoneo')",
+        "struct('le:answer', 'valutazione', 'dossier-Zoë', 'dossier-Zoë', 'posto auto riservato', 'idoneo')",
+        "struct('le:answer', 'valutazione', 'dossier-Milan', 'dossier-Milan', 'Carta europea della disabilità', 'incompleto')",
+        "struct('le:answer', 'valutazione', 'dossier-Milan', 'dossier-Milan', 'posto auto riservato', 'idoneo')",
+        "struct('le:answer', 'valutazione', 'dossier-Milan', 'dossier-Milan', 'posto auto riservato', 'idoneo')",
+        "struct('le:answer', 'valutazione', 'dossier-Samira', 'dossier-Samira', 'posto auto riservato', 'non idoneo')",
+        "struct('le:answer', 'valutazione', 'dossier-Samira', 'dossier-Samira', 'Carta europea della disabilità', 'idoneo')",
+        "struct('le:answer', 'valutazione', 'dossier-Samira', 'dossier-Samira', 'Carta europea della disabilità', 'idoneo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "riceve_per_il_giudizio('dossier-Zoë', I, J, K)",
+      "answers": [
+        "riceve_per_il_giudizio('dossier-Zoë', 'dossier-Zoë', 'Carta europea della disabilità', 'non idoneo')",
+        "riceve_per_il_giudizio('dossier-Zoë', 'dossier-Zoë', 'posto auto riservato', 'idoneo')",
+        "riceve_per_il_giudizio('dossier-Zoë', 'dossier-Zoë', 'posto auto riservato', 'idoneo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_privo_per_del_punteggio_per', 'dossier-Zoë', L, M, N)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "resta_sotto_un_punteggio_richiesto_per('dossier-Zoë', O, P)",
+      "answers": [
+        "resta_sotto_un_punteggio_richiesto_per('dossier-Zoë', 'dossier-Zoë', 'Carta europea della disabilità')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_privo_per_del_punteggio_per', 'dossier-Zoë', 'dossier-Zoë', 'Carta europea della disabilità', _16)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_criteri_dimostrativi('dossier-Zoë', R)",
+      "answers": [
+        "ha_criteri_dimostrativi('dossier-Zoë', 'posto auto riservato')",
+        "ha_criteri_dimostrativi('dossier-Zoë', 'posto auto riservato')",
+        "ha_criteri_dimostrativi('dossier-Zoë', 'Carta europea della disabilità')",
+        "ha_criteri_dimostrativi('dossier-Zoë', 'Carta europea della disabilità')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_privo_per_del_punteggio_per', 'dossier-Zoë', 'dossier-Zoë', 'posto auto riservato', _18)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "resta_sotto_un_punteggio_richiesto_per('dossier-Zoë', 'dossier-Zoë', 'posto auto riservato')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "resta_sotto_un_punteggio_richiesto_per('dossier-Zoë', 'dossier-Zoë', 'Carta europea della disabilità')",
+      "answers": [
+        "resta_sotto_un_punteggio_richiesto_per('dossier-Zoë', 'dossier-Zoë', 'Carta europea della disabilità')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "riceve_per_il_giudizio('dossier-Milan', I, J, K)",
+      "answers": [
+        "riceve_per_il_giudizio('dossier-Milan', 'dossier-Milan', 'Carta europea della disabilità', 'incompleto')",
+        "riceve_per_il_giudizio('dossier-Milan', 'dossier-Milan', 'posto auto riservato', 'idoneo')",
+        "riceve_per_il_giudizio('dossier-Milan', 'dossier-Milan', 'posto auto riservato', 'idoneo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_privo_per_del_punteggio_per', 'dossier-Milan', T, U, V)",
+      "answers": [
+        "struct('è_privo_per_del_punteggio_per', 'dossier-Milan', 'dossier-Milan', 'Carta europea della disabilità', 'uso dei trasporti')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "resta_sotto_un_punteggio_richiesto_per('dossier-Milan', W, X)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_criteri_dimostrativi('dossier-Milan', Y)",
+      "answers": [
+        "ha_criteri_dimostrativi('dossier-Milan', 'posto auto riservato')",
+        "ha_criteri_dimostrativi('dossier-Milan', 'posto auto riservato')",
+        "ha_criteri_dimostrativi('dossier-Milan', 'Carta europea della disabilità')",
+        "ha_criteri_dimostrativi('dossier-Milan', 'Carta europea della disabilità')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_privo_per_del_punteggio_per', 'dossier-Milan', 'dossier-Milan', 'posto auto riservato', _25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "resta_sotto_un_punteggio_richiesto_per('dossier-Milan', 'dossier-Milan', 'posto auto riservato')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_privo_per_del_punteggio_per', 'dossier-Milan', 'dossier-Milan', 'Carta europea della disabilità', _25)",
+      "answers": [
+        "struct('è_privo_per_del_punteggio_per', 'dossier-Milan', 'dossier-Milan', 'Carta europea della disabilità', 'uso dei trasporti')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "riceve_per_il_giudizio('dossier-Samira', I, J, K)",
+      "answers": [
+        "riceve_per_il_giudizio('dossier-Samira', 'dossier-Samira', 'posto auto riservato', 'non idoneo')",
+        "riceve_per_il_giudizio('dossier-Samira', 'dossier-Samira', 'Carta europea della disabilità', 'idoneo')",
+        "riceve_per_il_giudizio('dossier-Samira', 'dossier-Samira', 'Carta europea della disabilità', 'idoneo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_privo_per_del_punteggio_per', 'dossier-Samira', A1, B1, C1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "resta_sotto_un_punteggio_richiesto_per('dossier-Samira', D1, E1)",
+      "answers": [
+        "resta_sotto_un_punteggio_richiesto_per('dossier-Samira', 'dossier-Samira', 'posto auto riservato')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_privo_per_del_punteggio_per', 'dossier-Samira', 'dossier-Samira', 'posto auto riservato', _31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_criteri_dimostrativi('dossier-Samira', G1)",
+      "answers": [
+        "ha_criteri_dimostrativi('dossier-Samira', 'posto auto riservato')",
+        "ha_criteri_dimostrativi('dossier-Samira', 'posto auto riservato')",
+        "ha_criteri_dimostrativi('dossier-Samira', 'Carta europea della disabilità')",
+        "ha_criteri_dimostrativi('dossier-Samira', 'Carta europea della disabilità')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "resta_sotto_un_punteggio_richiesto_per('dossier-Samira', 'dossier-Samira', 'posto auto riservato')",
+      "answers": [
+        "resta_sotto_un_punteggio_richiesto_per('dossier-Samira', 'dossier-Samira', 'posto auto riservato')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_privo_per_del_punteggio_per', 'dossier-Samira', 'dossier-Samira', 'Carta europea della disabilità', _33)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "resta_sotto_un_punteggio_richiesto_per('dossier-Samira', 'dossier-Samira', 'Carta europea della disabilità')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'punteggi-mancanti', I1, J1, K1, L1)",
+      "answers": [
+        "struct('le:answer', 'punteggi-mancanti', 'dossier-Milan', 'dossier-Milan', 'Carta europea della disabilità', 'uso dei trasporti')"
+      ]
+    }
+  ]
+}

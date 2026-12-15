@@ -1,0 +1,6266 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['kitchen', ['mill', 'mix', 'bake'], ['bread']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['double_spend_rejected', 'yes'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Step",
+      "fact": "linear_result('kitchen', ['mill', 'mix', 'bake'], ['bread'])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Plan",
+          "value": "['mill', 'mix', 'bake']"
+        },
+        {
+          "variable": "FinalState",
+          "value": "['bread']"
+        }
+      ],
+      "uses": [
+        "initial('kitchen', ['wheat', 'yeast', 'heat'])",
+        "run_linear(3, ['wheat', 'yeast', 'heat'], ['mill', 'mix', 'bake'], ['bread'])",
+        "unify(['bread'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "run_linear(3, ['wheat', 'yeast', 'heat'], ['mill', 'mix', 'bake'], ['bread'])",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "3"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mill'"
+        },
+        {
+          "variable": "State1",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Remaining",
+          "value": "2"
+        },
+        {
+          "variable": "Plan",
+          "value": "['mix', 'bake']"
+        },
+        {
+          "variable": "State2",
+          "value": "['bread']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 3, ['wheat', 'yeast', 'heat'], 'mill', ['flour', 'yeast', 'heat'], 2)",
+        "run_linear(2, ['flour', 'yeast', 'heat'], ['mix', 'bake'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 3, ['wheat', 'yeast', 'heat'], 'mill', ['flour', 'yeast', 'heat'], 2)",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "3"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mill'"
+        },
+        {
+          "variable": "State1",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        },
+        {
+          "variable": "Remaining",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 3, ['wheat', 'yeast', 'heat'])",
+        "linear_step(['wheat', 'yeast', 'heat'], 'mill', ['flour', 'yeast', 'heat'])",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(2, sub(3, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 3, ['wheat', 'yeast', 'heat'])",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "3"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:run_linear/4:bbff', 3, ['wheat', 'yeast', 'heat'])",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "gt(3, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:run_linear/4:bbff', 3, ['wheat', 'yeast', 'heat'])",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "['wheat', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "initial('kitchen', ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "linear_step(['wheat', 'yeast', 'heat'], 'mill', ['flour', 'yeast', 'heat'])",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mill'"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        },
+        {
+          "variable": "Rest",
+          "value": "['yeast', 'heat']"
+        },
+        {
+          "variable": "State2",
+          "value": "['flour', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:3', ['wheat', 'yeast', 'heat'], 'mill', ['flour'], ['yeast', 'heat'])",
+        "append(['flour'], ['yeast', 'heat'], ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:3', ['wheat', 'yeast', 'heat'], 'mill', ['flour'], ['yeast', 'heat'])",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mill'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['wheat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        },
+        {
+          "variable": "Rest",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'mill', ['wheat'], ['flour'])",
+        "consume_all(['wheat'], ['wheat', 'yeast', 'heat'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'mill', ['wheat'], ['flour'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mill'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['wheat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['wheat', 'yeast', 'heat'])",
+        "linear_rule('mill', ['wheat'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', ['wheat', 'yeast', 'heat'])",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:linear_step/3:bff', ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:linear_step/3:bff', ['wheat', 'yeast', 'heat'])",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "3"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 3, ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "consume_all(['wheat'], ['wheat', 'yeast', 'heat'], ['yeast', 'heat'])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "['yeast', 'heat']"
+        },
+        {
+          "variable": "State2",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 'wheat', [], ['wheat', 'yeast', 'heat'], ['yeast', 'heat'])",
+        "consume_all([], ['yeast', 'heat'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 'wheat', [], ['wheat', 'yeast', 'heat'], ['yeast', 'heat'])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'wheat', [], ['wheat', 'yeast', 'heat'])",
+        "select('wheat', ['wheat', 'yeast', 'heat'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'wheat', [], ['wheat', 'yeast', 'heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['wheat'], ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['wheat'], ['wheat', 'yeast', 'heat'])",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mill'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['wheat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'mill', ['wheat'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "select('wheat', ['wheat', 'yeast', 'heat'], ['yeast', 'heat'])",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'wheat', ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'wheat', ['wheat', 'yeast', 'heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'wheat', [], ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "consume_all([], ['yeast', 'heat'], ['yeast', 'heat'])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', [], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', [], ['yeast', 'heat'])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 'wheat', [], ['wheat', 'yeast', 'heat'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append(['flour'], ['yeast', 'heat'], ['flour', 'yeast', 'heat'])",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Ys",
+          "value": "['yeast', 'heat']"
+        },
+        {
+          "variable": "Rest",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:1', 'flour', [], ['yeast', 'heat'])",
+        "append([], ['yeast', 'heat'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:1', 'flour', [], ['yeast', 'heat'])",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Ys",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', ['flour'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', ['flour'], ['yeast', 'heat'])",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mill'"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        },
+        {
+          "variable": "Rest",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:3', ['wheat', 'yeast', 'heat'], 'mill', ['flour'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([], ['yeast', 'heat'], ['yeast', 'heat'])",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "Ys",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [], ['yeast', 'heat'])",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Ys",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:1', 'flour', [], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "run_linear(2, ['flour', 'yeast', 'heat'], ['mix', 'bake'], ['bread'])",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "2"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mix'"
+        },
+        {
+          "variable": "State1",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Remaining",
+          "value": "1"
+        },
+        {
+          "variable": "Plan",
+          "value": "['bake']"
+        },
+        {
+          "variable": "State2",
+          "value": "['bread']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 2, ['flour', 'yeast', 'heat'], 'mix', ['dough', 'heat'], 1)",
+        "run_linear(1, ['dough', 'heat'], ['bake'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 2, ['flour', 'yeast', 'heat'], 'mix', ['dough', 'heat'], 1)",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "2"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mix'"
+        },
+        {
+          "variable": "State1",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Remaining",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 2, ['flour', 'yeast', 'heat'])",
+        "linear_step(['flour', 'yeast', 'heat'], 'mix', ['dough', 'heat'])",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(1, sub(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 2, ['flour', 'yeast', 'heat'])",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "2"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:run_linear/4:bbff', 2, ['flour', 'yeast', 'heat'])",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "gt(2, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:run_linear/4:bbff', 2, ['flour', 'yeast', 'heat'])",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "3"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mill'"
+        },
+        {
+          "variable": "State1",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Remaining",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 3, ['wheat', 'yeast', 'heat'], 'mill', ['flour', 'yeast', 'heat'], 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "linear_step(['flour', 'yeast', 'heat'], 'mix', ['dough', 'heat'])",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mix'"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['dough']"
+        },
+        {
+          "variable": "Rest",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State2",
+          "value": "['dough', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:3', ['flour', 'yeast', 'heat'], 'mix', ['dough'], ['heat'])",
+        "append(['dough'], ['heat'], ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:3', ['flour', 'yeast', 'heat'], 'mix', ['dough'], ['heat'])",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mix'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['flour', 'yeast']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['dough']"
+        },
+        {
+          "variable": "Rest",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'mix', ['flour', 'yeast'], ['dough'])",
+        "consume_all(['flour', 'yeast'], ['flour', 'yeast', 'heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'mix', ['flour', 'yeast'], ['dough'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mix'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['flour', 'yeast']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['dough']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['flour', 'yeast', 'heat'])",
+        "linear_rule('mix', ['flour', 'yeast'], ['dough'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', ['flour', 'yeast', 'heat'])",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:linear_step/3:bff', ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:linear_step/3:bff', ['flour', 'yeast', 'heat'])",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "2"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 2, ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "consume_all(['flour', 'yeast'], ['flour', 'yeast', 'heat'], ['heat'])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['yeast']"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "['yeast', 'heat']"
+        },
+        {
+          "variable": "State2",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 'flour', ['yeast'], ['flour', 'yeast', 'heat'], ['yeast', 'heat'])",
+        "consume_all(['yeast'], ['yeast', 'heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 'flour', ['yeast'], ['flour', 'yeast', 'heat'], ['yeast', 'heat'])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['yeast']"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'flour', ['yeast'], ['flour', 'yeast', 'heat'])",
+        "select('flour', ['flour', 'yeast', 'heat'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'flour', ['yeast'], ['flour', 'yeast', 'heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['yeast']"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['flour', 'yeast'], ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['flour', 'yeast'], ['flour', 'yeast', 'heat'])",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mix'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['flour', 'yeast']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['dough']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'mix', ['flour', 'yeast'], ['dough'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "select('flour', ['flour', 'yeast', 'heat'], ['yeast', 'heat'])",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'flour', ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'flour', ['flour', 'yeast', 'heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['yeast']"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'flour', ['yeast'], ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "consume_all(['yeast'], ['yeast', 'heat'], ['heat'])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['yeast', 'heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State2",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 'yeast', [], ['yeast', 'heat'], ['heat'])",
+        "consume_all([], ['heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 'yeast', [], ['yeast', 'heat'], ['heat'])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['yeast', 'heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'yeast', [], ['yeast', 'heat'])",
+        "select('yeast', ['yeast', 'heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'yeast', [], ['yeast', 'heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['yeast'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['yeast'], ['yeast', 'heat'])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['yeast']"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 'flour', ['yeast'], ['flour', 'yeast', 'heat'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "select('yeast', ['yeast', 'heat'], ['heat'])",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'yeast', ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'yeast', ['yeast', 'heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'yeast', [], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "consume_all([], ['heat'], ['heat'])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', [], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', [], ['heat'])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['yeast', 'heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 'yeast', [], ['yeast', 'heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append(['dough'], ['heat'], ['dough', 'heat'])",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Ys",
+          "value": "['heat']"
+        },
+        {
+          "variable": "Rest",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:1', 'dough', [], ['heat'])",
+        "append([], ['heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:1', 'dough', [], ['heat'])",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Ys",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', ['dough'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', ['dough'], ['heat'])",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mix'"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['dough']"
+        },
+        {
+          "variable": "Rest",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:3', ['flour', 'yeast', 'heat'], 'mix', ['dough'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([], ['heat'], ['heat'])",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "Ys",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [], ['heat'])",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Ys",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:1', 'dough', [], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "run_linear(1, ['dough', 'heat'], ['bake'], ['bread'])",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "1"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'bake'"
+        },
+        {
+          "variable": "State1",
+          "value": "['bread']"
+        },
+        {
+          "variable": "Remaining",
+          "value": "0"
+        },
+        {
+          "variable": "Plan",
+          "value": "[]"
+        },
+        {
+          "variable": "State2",
+          "value": "['bread']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 1, ['dough', 'heat'], 'bake', ['bread'], 0)",
+        "run_linear(0, ['bread'], [], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 1, ['dough', 'heat'], 'bake', ['bread'], 0)",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "1"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'bake'"
+        },
+        {
+          "variable": "State1",
+          "value": "['bread']"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Remaining",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 1, ['dough', 'heat'])",
+        "linear_step(['dough', 'heat'], 'bake', ['bread'])",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(0, sub(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 1, ['dough', 'heat'])",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "1"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:run_linear/4:bbff', 1, ['dough', 'heat'])",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "gt(1, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:run_linear/4:bbff', 1, ['dough', 'heat'])",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "2"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mix'"
+        },
+        {
+          "variable": "State1",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Remaining",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 2, ['flour', 'yeast', 'heat'], 'mix', ['dough', 'heat'], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "linear_step(['dough', 'heat'], 'bake', ['bread'])",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'bake'"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['bread']"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "State2",
+          "value": "['bread']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:3', ['dough', 'heat'], 'bake', ['bread'], [])",
+        "append(['bread'], [], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:3', ['dough', 'heat'], 'bake', ['bread'], [])",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'bake'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['bread']"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'bake', ['dough', 'heat'], ['bread'])",
+        "consume_all(['dough', 'heat'], ['dough', 'heat'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['dough', 'heat'], 'bake', ['dough', 'heat'], ['bread'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'bake'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['bread']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['dough', 'heat'])",
+        "linear_rule('bake', ['dough', 'heat'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', ['dough', 'heat'])",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:linear_step/3:bff', ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:linear_step/3:bff', ['dough', 'heat'])",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "1"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 1, ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "consume_all(['dough', 'heat'], ['dough', 'heat'], [])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State2",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 'dough', ['heat'], ['dough', 'heat'], ['heat'])",
+        "consume_all(['heat'], ['heat'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 'dough', ['heat'], ['dough', 'heat'], ['heat'])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'dough', ['heat'], ['dough', 'heat'])",
+        "select('dough', ['dough', 'heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'dough', ['heat'], ['dough', 'heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['dough', 'heat'], ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['dough', 'heat'], ['dough', 'heat'])",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'bake'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['bread']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'bake', ['dough', 'heat'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "select('dough', ['dough', 'heat'], ['heat'])",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'dough', ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'dough', ['dough', 'heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'dough', ['heat'], ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "consume_all(['heat'], ['heat'], [])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "[]"
+        },
+        {
+          "variable": "State2",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 'heat', [], ['heat'], [])",
+        "consume_all([], [], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 'heat', [], ['heat'], [])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'heat', [], ['heat'])",
+        "select('heat', ['heat'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'heat', [], ['heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['heat'], ['heat'])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "State1",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 'dough', ['heat'], ['dough', 'heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "select('heat', ['heat'], [])",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'heat', ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'heat', ['heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'heat', [], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "consume_all([], [], [])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', [], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', [], [])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State1",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 'coin', [], ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 'coin', [], ['coin'], [])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State1",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'coin', [], ['coin'])",
+        "select('coin', ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'coin', [], ['coin'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['coin'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['coin'], ['coin'])",
+      "by": "clause(73)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:15:2', ['coin'], 'buy_flour', ['coin'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:15:2', ['coin'], 'buy_flour', ['coin'], ['flour'])",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:15:1', ['coin'], 'buy_flour')",
+        "linear_rule('buy_flour', ['coin'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:15:1', ['coin'], 'buy_flour')",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:linear_step/3:bbf', ['coin'], 'buy_flour')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:linear_step/3:bbf', ['coin'], 'buy_flour')",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "2"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Plan",
+          "value": "['buy_yeast']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:10:1', 2, ['coin'], 'buy_flour', ['buy_yeast'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:10:1', 2, ['coin'], 'buy_flour', ['buy_yeast'])",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "2"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Plan",
+          "value": "['buy_yeast']"
+        },
+        {
+          "variable": "_2",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:run_linear/4:bbbf', 2, ['coin'], ['buy_flour', 'buy_yeast'])",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "gt(2, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:run_linear/4:bbbf', 2, ['coin'], ['buy_flour', 'buy_yeast'])",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "['coin']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', ['coin'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', ['coin'])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "['coin']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:double_spend_possible/1:b', ['coin'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:double_spend_possible/1:b', ['coin'])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "['coin']"
+        }
+      ],
+      "uses": [
+        "initial('wallet', ['coin'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "select('coin', ['coin'], [])",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'coin', ['coin'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'coin', ['coin'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'coin', ['coin'], ['coin'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'coin', ['coin'], ['coin'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['coin', 'coin'], ['coin'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['coin', 'coin'], ['coin'])",
+      "by": "clause(23)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "append(['bread'], [], ['bread'])",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'bread'"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Ys",
+          "value": "[]"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:1', 'bread', [], [])",
+        "append([], [], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:1', 'bread', [], [])",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'bread'"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Ys",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', ['bread'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', ['bread'], [])",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'bake'"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['bread']"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:3', ['dough', 'heat'], 'bake', ['bread'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([], [], [])",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "Ys",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [], [])",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Ys",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:1', 'flour', [], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:14:1', 'flour', [], [])",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Ys",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', ['flour'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', ['flour'], [])",
+      "by": "clause(74)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:15:3', ['coin'], 'buy_flour', ['flour'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:15:3', ['coin'], 'buy_flour', ['flour'], [])",
+      "by": "clause(71)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:15:2', ['coin'], 'buy_flour', ['coin'], ['flour'])",
+        "consume_all(['coin'], ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "consume_all(['coin'], ['coin'], [])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State1",
+          "value": "[]"
+        },
+        {
+          "variable": "State2",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 'coin', [], ['coin'], [])",
+        "consume_all([], [], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "run_linear(0, ['bread'], [], ['bread'])",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "['bread']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:run_linear/4:bbff', 0, ['bread'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:run_linear/4:bbff', 0, ['bread'])",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "1"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'bake'"
+        },
+        {
+          "variable": "State1",
+          "value": "['bread']"
+        },
+        {
+          "variable": "Remaining",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 1, ['dough', 'heat'], 'bake', ['bread'], 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:run_linear/4:bbbf', 1, ['flour'], ['buy_yeast'])",
+      "by": "clause(60)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "2"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Plan",
+          "value": "['buy_yeast']"
+        },
+        {
+          "variable": "State1",
+          "value": "['flour']"
+        },
+        {
+          "variable": "Remaining",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:10:2', 2, ['coin'], 'buy_flour', ['buy_yeast'], ['flour'], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:10:2', 2, ['coin'], 'buy_flour', ['buy_yeast'], ['flour'], 1)",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "2"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Plan",
+          "value": "['buy_yeast']"
+        },
+        {
+          "variable": "State1",
+          "value": "['flour']"
+        },
+        {
+          "variable": "_3",
+          "value": "2"
+        },
+        {
+          "variable": "Remaining",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:10:1', 2, ['coin'], 'buy_flour', ['buy_yeast'])",
+        "linear_step(['coin'], 'buy_flour', ['flour'])",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(1, sub(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "linear_step(['coin'], 'buy_flour', ['flour'])",
+      "by": "clause(72)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "State2",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:15:3', ['coin'], 'buy_flour', ['flour'], [])",
+        "append(['flour'], [], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append(['flour'], [], ['flour'])",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Ys",
+          "value": "[]"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:14:1', 'flour', [], [])",
+        "append([], [], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'mix', ['flour', 'yeast'], ['dough'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mix'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['flour', 'yeast']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['dough']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['wheat', 'yeast', 'heat'])",
+        "linear_rule('mix', ['flour', 'yeast'], ['dough'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'bake', ['dough', 'heat'], ['bread'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'bake'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['bread']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['wheat', 'yeast', 'heat'])",
+        "linear_rule('bake', ['dough', 'heat'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'buy_flour', ['coin'], ['flour'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['wheat', 'yeast', 'heat'])",
+        "linear_rule('buy_flour', ['coin'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'buy_yeast', ['coin'], ['yeast'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_yeast'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['yeast']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['wheat', 'yeast', 'heat'])",
+        "linear_rule('buy_yeast', ['coin'], ['yeast'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'mill', ['wheat'], ['flour'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mill'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['wheat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['flour', 'yeast', 'heat'])",
+        "linear_rule('mill', ['wheat'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'bake', ['dough', 'heat'], ['bread'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'bake'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['bread']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['flour', 'yeast', 'heat'])",
+        "linear_rule('bake', ['dough', 'heat'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'buy_flour', ['coin'], ['flour'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['flour', 'yeast', 'heat'])",
+        "linear_rule('buy_flour', ['coin'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'buy_yeast', ['coin'], ['yeast'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_yeast'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['yeast']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['flour', 'yeast', 'heat'])",
+        "linear_rule('buy_yeast', ['coin'], ['yeast'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['dough', 'heat'], 'mill', ['wheat'], ['flour'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mill'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['wheat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['dough', 'heat'])",
+        "linear_rule('mill', ['wheat'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['dough', 'heat'], 'mix', ['flour', 'yeast'], ['dough'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mix'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['flour', 'yeast']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['dough']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['dough', 'heat'])",
+        "linear_rule('mix', ['flour', 'yeast'], ['dough'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['dough', 'heat'], 'buy_flour', ['coin'], ['flour'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['dough', 'heat'])",
+        "linear_rule('buy_flour', ['coin'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:2', ['dough', 'heat'], 'buy_yeast', ['coin'], ['yeast'])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_yeast'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['yeast']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', ['dough', 'heat'])",
+        "linear_rule('buy_yeast', ['coin'], ['yeast'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "consume_all(['coin', 'coin'], ['coin', 'coin'], [])",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin', 'coin']"
+        },
+        {
+          "variable": "State2",
+          "value": "[]"
+        },
+        {
+          "variable": "State1",
+          "value": "['coin']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:2', 'coin', ['coin'], ['coin', 'coin'], [], ['coin'])",
+        "consume_all(['coin'], ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:2', 'coin', ['coin'], ['coin', 'coin'], [], ['coin'])",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin', 'coin']"
+        },
+        {
+          "variable": "State2",
+          "value": "[]"
+        },
+        {
+          "variable": "State1",
+          "value": "['coin']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', 'coin', ['coin'], ['coin', 'coin'], [])",
+        "select('coin', ['coin', 'coin'], ['coin'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:1', 'coin', ['coin'], ['coin', 'coin'], [])",
+      "by": "clause(38)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin', 'coin']"
+        },
+        {
+          "variable": "State2",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbb', ['coin', 'coin'], ['coin', 'coin'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbb', ['coin', 'coin'], ['coin', 'coin'], [])",
+      "by": "clause(20)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "select('coin', ['coin', 'coin'], ['coin'])",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['coin']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'coin', ['coin', 'coin'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'coin', ['coin', 'coin'])",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin', 'coin']"
+        },
+        {
+          "variable": "State2",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', 'coin', ['coin'], ['coin', 'coin'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbb', ['coin'], ['coin'], [])",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin', 'coin']"
+        },
+        {
+          "variable": "State2",
+          "value": "[]"
+        },
+        {
+          "variable": "State1",
+          "value": "['coin']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:2', 'coin', ['coin'], ['coin', 'coin'], [], ['coin'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbb', [], [], [])",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State2",
+          "value": "[]"
+        },
+        {
+          "variable": "State1",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:2', 'coin', [], ['coin'], [], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:2', 'coin', [], ['coin'], [], [])",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State2",
+          "value": "[]"
+        },
+        {
+          "variable": "State1",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', 'coin', [], ['coin'], [])",
+        "select('coin', ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:1', 'coin', [], ['coin'], [])",
+      "by": "clause(38)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State2",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbb', ['coin'], ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['flour', 'yeast'], ['wheat', 'yeast', 'heat'])",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mix'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['flour', 'yeast']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['dough']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'mix', ['flour', 'yeast'], ['dough'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['dough', 'heat'], ['wheat', 'yeast', 'heat'])",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'bake'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['bread']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'bake', ['dough', 'heat'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['coin'], ['wheat', 'yeast', 'heat'])",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'buy_flour', ['coin'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['coin'], [])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State1",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:2', 'coin', ['coin'], ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:2', 'coin', ['coin'], ['coin'], [])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State0",
+          "value": "['coin']"
+        },
+        {
+          "variable": "State1",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'coin', ['coin'], ['coin'])",
+        "select('coin', ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['coin'], ['flour'])",
+      "by": "clause(73)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_yeast'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['yeast']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:15:2', ['flour'], 'buy_yeast', ['coin'], ['yeast'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:15:2', ['flour'], 'buy_yeast', ['coin'], ['yeast'])",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_yeast'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['yeast']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:15:1', ['flour'], 'buy_yeast')",
+        "linear_rule('buy_yeast', ['coin'], ['yeast'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:15:1', ['flour'], 'buy_yeast')",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_yeast'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:linear_step/3:bbf', ['flour'], 'buy_yeast')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:linear_step/3:bbf', ['flour'], 'buy_yeast')",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "1"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_yeast'"
+        },
+        {
+          "variable": "Plan",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:10:1', 1, ['flour'], 'buy_yeast', [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:10:1', 1, ['flour'], 'buy_yeast', [])",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "Steps",
+          "value": "1"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_yeast'"
+        },
+        {
+          "variable": "Plan",
+          "value": "[]"
+        },
+        {
+          "variable": "_2",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:run_linear/4:bbbf', 1, ['flour'], ['buy_yeast'])",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "gt(1, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['wheat'], ['flour', 'yeast', 'heat'])",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mill'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['wheat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'mill', ['wheat'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['dough', 'heat'], ['flour', 'yeast', 'heat'])",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'bake'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['bread']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'bake', ['dough', 'heat'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['coin'], ['flour', 'yeast', 'heat'])",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'buy_flour', ['coin'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['wheat'], ['dough', 'heat'])",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mill'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['wheat']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'mill', ['wheat'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['flour', 'yeast'], ['dough', 'heat'])",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'mix'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['flour', 'yeast']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['dough']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'mix', ['flour', 'yeast'], ['dough'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:consume_all/3:bbf', ['coin'], ['dough', 'heat'])",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        },
+        {
+          "variable": "Rule",
+          "value": "'buy_flour'"
+        },
+        {
+          "variable": "Inputs",
+          "value": "['coin']"
+        },
+        {
+          "variable": "Outputs",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'buy_flour', ['coin'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'coin', [])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Head",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'coin', 'coin', [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'coin', 'coin', [])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Head",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'coin', ['coin'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'flour', ['wheat', 'yeast', 'heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['yeast']"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'flour', ['yeast'], ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'flour', ['yeast'], ['wheat', 'yeast', 'heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['yeast']"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['flour', 'yeast'], ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'dough', ['wheat', 'yeast', 'heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'dough', ['heat'], ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'dough', ['heat'], ['wheat', 'yeast', 'heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['dough', 'heat'], ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'coin', ['wheat', 'yeast', 'heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'coin', [], ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'coin', [], ['wheat', 'yeast', 'heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['wheat', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'wheat', ['yeast', 'heat'])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Head",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'wheat', 'wheat', ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'wheat', 'wheat', ['yeast', 'heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Head",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'wheat', ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'flour', ['yeast', 'heat'])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Head",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'flour', 'wheat', ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'flour', 'wheat', ['yeast', 'heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Head",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'flour', ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'dough', ['yeast', 'heat'])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Head",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'dough', 'wheat', ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'dough', 'wheat', ['yeast', 'heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Head",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'dough', ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'coin', ['yeast', 'heat'])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Head",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'coin', 'wheat', ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'coin', 'wheat', ['yeast', 'heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Head",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'coin', ['wheat', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'wheat', ['heat'])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Head",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'wheat', 'yeast', ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'wheat', 'yeast', ['heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Head",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'wheat', ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'flour', ['heat'])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Head",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'flour', 'yeast', ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'flour', 'yeast', ['heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Head",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'flour', ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'dough', ['heat'])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Head",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'dough', 'yeast', ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'dough', 'yeast', ['heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Head",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'dough', ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'coin', ['heat'])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Head",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'coin', 'yeast', ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'coin', 'yeast', ['heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Head",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'coin', ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'wheat', [])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Head",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'wheat', 'heat', [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'wheat', 'heat', [])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Head",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'wheat', ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'flour', [])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Head",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'flour', 'heat', [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'flour', 'heat', [])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Head",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'flour', ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'dough', [])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Head",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'dough', 'heat', [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'dough', 'heat', [])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Head",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'dough', ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'coin', ['flour'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'coin', [], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'coin', [], ['flour'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'wheat', ['flour', 'yeast', 'heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'wheat', [], ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'wheat', [], ['flour', 'yeast', 'heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['wheat'], ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'dough', ['flour', 'yeast', 'heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'dough', ['heat'], ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'dough', ['heat'], ['flour', 'yeast', 'heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['heat']"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['dough', 'heat'], ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'coin', ['flour', 'yeast', 'heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'coin', [], ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'coin', [], ['flour', 'yeast', 'heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['flour', 'yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'yeast', ['heat'])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Head",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'yeast', 'yeast', ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'yeast', 'yeast', ['heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Head",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'yeast', ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'yeast', [])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Head",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'yeast', 'heat', [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'yeast', 'heat', [])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'yeast'"
+        },
+        {
+          "variable": "Head",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'yeast', ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'wheat', ['dough', 'heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'wheat', [], ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'wheat', [], ['dough', 'heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['wheat'], ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'flour', ['dough', 'heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['yeast']"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'flour', ['yeast'], ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'flour', ['yeast'], ['dough', 'heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Needs",
+          "value": "['yeast']"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['flour', 'yeast'], ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'coin', ['dough', 'heat'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'coin', [], ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'coin', [], ['dough', 'heat'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "['dough', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:select/3:bbf', 'heat', [])",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Head",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'heat', 'heat', [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'heat', 'heat', [])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Head",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'heat', ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'coin', 'coin', ['coin'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Head",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['coin']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'coin', ['coin', 'coin'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'coin', 'heat', [])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Head",
+          "value": "'heat'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'coin', ['heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'coin', 'flour', [])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Head",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'coin', ['flour'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'wheat', 'flour', ['yeast', 'heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Head",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'wheat', ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'flour', 'flour', ['yeast', 'heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Head",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'flour', ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'dough', 'flour', ['yeast', 'heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Head",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'dough', ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'coin', 'flour', ['yeast', 'heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Head",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['yeast', 'heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'coin', ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'wheat', 'dough', ['heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'wheat'"
+        },
+        {
+          "variable": "Head",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'wheat', ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'flour', 'dough', ['heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'flour'"
+        },
+        {
+          "variable": "Head",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'flour', ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'dough', 'dough', ['heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Head",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'dough', ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'coin', 'dough', ['heat'])",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Head",
+          "value": "'dough'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['heat']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:select/3:bbf', 'coin', ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'coin', [], [])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Need",
+          "value": "'coin'"
+        },
+        {
+          "variable": "Needs",
+          "value": "[]"
+        },
+        {
+          "variable": "State0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "linear_check('double_spend_rejected', 'yes')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "['coin']"
+        }
+      ],
+      "uses": [
+        "initial('wallet', ['coin'])",
+        "not(double_spend_possible(['coin']))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "linear_result(A, B, C)",
+      "facts": [
+        "linear_result('kitchen', ['mill', 'mix', 'bake'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "run_linear(A, B, C, D)",
+      "facts": [
+        "run_linear(0, ['bread'], [], ['bread'])",
+        "run_linear(1, ['dough', 'heat'], ['bake'], ['bread'])",
+        "run_linear(2, ['flour', 'yeast', 'heat'], ['mix', 'bake'], ['bread'])",
+        "run_linear(3, ['wheat', 'yeast', 'heat'], ['mill', 'mix', 'bake'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:run_linear/4:bbff', A, B)",
+      "facts": [
+        "struct('$pl:call:run_linear/4:bbff', 3, ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:run_linear/4:bbff', 2, ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:run_linear/4:bbff', 1, ['dough', 'heat'])",
+        "struct('$pl:call:run_linear/4:bbff', 0, ['bread'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:2', A, B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:2:2', 3, ['wheat', 'yeast', 'heat'], 'mill', ['flour', 'yeast', 'heat'], 2)",
+        "struct('$pl:sup:2:2', 2, ['flour', 'yeast', 'heat'], 'mix', ['dough', 'heat'], 1)",
+        "struct('$pl:sup:2:2', 1, ['dough', 'heat'], 'bake', ['bread'], 0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:run_linear/4:bbbf', A, B, C)",
+      "facts": [
+        "struct('$pl:call:run_linear/4:bbbf', 2, ['coin'], ['buy_flour', 'buy_yeast'])",
+        "struct('$pl:call:run_linear/4:bbbf', 1, ['flour'], ['buy_yeast'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:10:2', A, B, C, D, E, F)",
+      "facts": [
+        "struct('$pl:sup:10:2', 2, ['coin'], 'buy_flour', ['buy_yeast'], ['flour'], 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:2:1', 3, ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:sup:2:1', 2, ['flour', 'yeast', 'heat'])",
+        "struct('$pl:sup:2:1', 1, ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "linear_step(A, B, C)",
+      "facts": [
+        "linear_step(['coin'], 'buy_flour', ['flour'])",
+        "linear_step(['wheat', 'yeast', 'heat'], 'mill', ['flour', 'yeast', 'heat'])",
+        "linear_step(['flour', 'yeast', 'heat'], 'mix', ['dough', 'heat'])",
+        "linear_step(['dough', 'heat'], 'bake', ['bread'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:8:3', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:8:3', ['wheat', 'yeast', 'heat'], 'mill', ['flour'], ['yeast', 'heat'])",
+        "struct('$pl:sup:8:3', ['flour', 'yeast', 'heat'], 'mix', ['dough'], ['heat'])",
+        "struct('$pl:sup:8:3', ['dough', 'heat'], 'bake', ['bread'], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "append(A, B, C)",
+      "facts": [
+        "append([], [], [])",
+        "append([], ['yeast', 'heat'], ['yeast', 'heat'])",
+        "append(['flour'], [], ['flour'])",
+        "append(['flour'], ['yeast', 'heat'], ['flour', 'yeast', 'heat'])",
+        "append([], ['heat'], ['heat'])",
+        "append(['dough'], ['heat'], ['dough', 'heat'])",
+        "append(['bread'], [], ['bread'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:15:3', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:15:3', ['coin'], 'buy_flour', ['flour'], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:8:2', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'mill', ['wheat'], ['flour'])",
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'mix', ['flour', 'yeast'], ['dough'])",
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'bake', ['dough', 'heat'], ['bread'])",
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'buy_flour', ['coin'], ['flour'])",
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'buy_yeast', ['coin'], ['yeast'])",
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'mill', ['wheat'], ['flour'])",
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'mix', ['flour', 'yeast'], ['dough'])",
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'bake', ['dough', 'heat'], ['bread'])",
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'buy_flour', ['coin'], ['flour'])",
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'buy_yeast', ['coin'], ['yeast'])",
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'mill', ['wheat'], ['flour'])",
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'mix', ['flour', 'yeast'], ['dough'])",
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'bake', ['dough', 'heat'], ['bread'])",
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'buy_flour', ['coin'], ['flour'])",
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'buy_yeast', ['coin'], ['yeast'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "consume_all(A, B, C)",
+      "facts": [
+        "consume_all([], [], [])",
+        "consume_all(['coin'], ['coin'], [])",
+        "consume_all(['coin', 'coin'], ['coin', 'coin'], [])",
+        "consume_all([], ['yeast', 'heat'], ['yeast', 'heat'])",
+        "consume_all(['wheat'], ['wheat', 'yeast', 'heat'], ['yeast', 'heat'])",
+        "consume_all([], ['heat'], ['heat'])",
+        "consume_all(['yeast'], ['yeast', 'heat'], ['heat'])",
+        "consume_all(['flour', 'yeast'], ['flour', 'yeast', 'heat'], ['heat'])",
+        "consume_all(['heat'], ['heat'], [])",
+        "consume_all(['dough', 'heat'], ['dough', 'heat'], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:8:1', A)",
+      "facts": [
+        "struct('$pl:sup:8:1', ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:sup:8:1', ['flour', 'yeast', 'heat'])",
+        "struct('$pl:sup:8:1', ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:linear_step/3:bff', A)",
+      "facts": [
+        "struct('$pl:call:linear_step/3:bff', ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:linear_step/3:bff', ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:linear_step/3:bff', ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:consume_all/3:bbb', A, B, C)",
+      "facts": [
+        "struct('$pl:call:consume_all/3:bbb', ['coin'], ['coin'], [])",
+        "struct('$pl:call:consume_all/3:bbb', [], [], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:5:2', A, B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:5:2', 'coin', ['coin'], ['coin', 'coin'], [], ['coin'])",
+        "struct('$pl:sup:5:2', 'coin', [], ['coin'], [], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:consume_all/3:bbf', A, B)",
+      "facts": [
+        "struct('$pl:call:consume_all/3:bbf', ['wheat'], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['flour', 'yeast'], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['dough', 'heat'], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['coin'])",
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], [])",
+        "struct('$pl:call:consume_all/3:bbf', [], [])",
+        "struct('$pl:call:consume_all/3:bbf', [], ['yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['flour'])",
+        "struct('$pl:call:consume_all/3:bbf', ['wheat'], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['flour', 'yeast'], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['dough', 'heat'], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['yeast'], ['yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', [], ['heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['wheat'], ['dough', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['flour', 'yeast'], ['dough', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['dough', 'heat'], ['dough', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['dough', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:7:2', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:7:2', 'coin', ['coin'], ['coin'], [])",
+        "struct('$pl:sup:7:2', 'coin', [], ['coin'], [])",
+        "struct('$pl:sup:7:2', 'wheat', [], ['wheat', 'yeast', 'heat'], ['yeast', 'heat'])",
+        "struct('$pl:sup:7:2', 'flour', ['yeast'], ['flour', 'yeast', 'heat'], ['yeast', 'heat'])",
+        "struct('$pl:sup:7:2', 'yeast', [], ['yeast', 'heat'], ['heat'])",
+        "struct('$pl:sup:7:2', 'dough', ['heat'], ['dough', 'heat'], ['heat'])",
+        "struct('$pl:sup:7:2', 'heat', [], ['heat'], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:5:1', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:5:1', 'coin', ['coin'], ['coin', 'coin'], [])",
+        "struct('$pl:sup:5:1', 'coin', [], ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "select(A, B, C)",
+      "facts": [
+        "select('coin', ['coin', 'coin'], ['coin'])",
+        "select('coin', ['coin'], [])",
+        "select('wheat', ['wheat', 'yeast', 'heat'], ['yeast', 'heat'])",
+        "select('flour', ['flour', 'yeast', 'heat'], ['yeast', 'heat'])",
+        "select('yeast', ['yeast', 'heat'], ['heat'])",
+        "select('dough', ['dough', 'heat'], ['heat'])",
+        "select('heat', ['heat'], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:select/3:bbf', A, B)",
+      "facts": [
+        "struct('$pl:call:select/3:bbf', 'coin', ['coin', 'coin'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['coin'])",
+        "struct('$pl:call:select/3:bbf', 'coin', [])",
+        "struct('$pl:call:select/3:bbf', 'wheat', ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'flour', ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'dough', ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'wheat', ['yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'flour', ['yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'dough', ['yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'wheat', ['heat'])",
+        "struct('$pl:call:select/3:bbf', 'flour', ['heat'])",
+        "struct('$pl:call:select/3:bbf', 'dough', ['heat'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['heat'])",
+        "struct('$pl:call:select/3:bbf', 'wheat', [])",
+        "struct('$pl:call:select/3:bbf', 'flour', [])",
+        "struct('$pl:call:select/3:bbf', 'dough', [])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['flour'])",
+        "struct('$pl:call:select/3:bbf', 'wheat', ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'flour', ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'dough', ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'yeast', ['yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'yeast', ['heat'])",
+        "struct('$pl:call:select/3:bbf', 'yeast', [])",
+        "struct('$pl:call:select/3:bbf', 'wheat', ['dough', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'flour', ['dough', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'dough', ['dough', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['dough', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'heat', ['heat'])",
+        "struct('$pl:call:select/3:bbf', 'heat', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:12:1', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:12:1', 'coin', 'coin', ['coin'])",
+        "struct('$pl:sup:12:1', 'coin', 'coin', [])",
+        "struct('$pl:sup:12:1', 'wheat', 'wheat', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'flour', 'wheat', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'dough', 'wheat', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'coin', 'wheat', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'wheat', 'yeast', ['heat'])",
+        "struct('$pl:sup:12:1', 'flour', 'yeast', ['heat'])",
+        "struct('$pl:sup:12:1', 'dough', 'yeast', ['heat'])",
+        "struct('$pl:sup:12:1', 'coin', 'yeast', ['heat'])",
+        "struct('$pl:sup:12:1', 'wheat', 'heat', [])",
+        "struct('$pl:sup:12:1', 'flour', 'heat', [])",
+        "struct('$pl:sup:12:1', 'dough', 'heat', [])",
+        "struct('$pl:sup:12:1', 'coin', 'heat', [])",
+        "struct('$pl:sup:12:1', 'coin', 'flour', [])",
+        "struct('$pl:sup:12:1', 'wheat', 'flour', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'flour', 'flour', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'dough', 'flour', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'coin', 'flour', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'yeast', 'yeast', ['heat'])",
+        "struct('$pl:sup:12:1', 'yeast', 'heat', [])",
+        "struct('$pl:sup:12:1', 'wheat', 'dough', ['heat'])",
+        "struct('$pl:sup:12:1', 'flour', 'dough', ['heat'])",
+        "struct('$pl:sup:12:1', 'dough', 'dough', ['heat'])",
+        "struct('$pl:sup:12:1', 'coin', 'dough', ['heat'])",
+        "struct('$pl:sup:12:1', 'heat', 'heat', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:7:1', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:7:1', 'coin', ['coin'], ['coin'])",
+        "struct('$pl:sup:7:1', 'wheat', [], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'flour', ['yeast'], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'dough', ['heat'], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'coin', [], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'coin', [], ['coin'])",
+        "struct('$pl:sup:7:1', 'coin', [], [])",
+        "struct('$pl:sup:7:1', 'coin', [], ['flour'])",
+        "struct('$pl:sup:7:1', 'wheat', [], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'flour', ['yeast'], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'dough', ['heat'], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'coin', [], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'yeast', [], ['yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'wheat', [], ['dough', 'heat'])",
+        "struct('$pl:sup:7:1', 'flour', ['yeast'], ['dough', 'heat'])",
+        "struct('$pl:sup:7:1', 'dough', ['heat'], ['dough', 'heat'])",
+        "struct('$pl:sup:7:1', 'coin', [], ['dough', 'heat'])",
+        "struct('$pl:sup:7:1', 'heat', [], ['heat'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:15:2', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:15:2', ['coin'], 'buy_flour', ['coin'], ['flour'])",
+        "struct('$pl:sup:15:2', ['flour'], 'buy_yeast', ['coin'], ['yeast'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:15:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:15:1', ['coin'], 'buy_flour')",
+        "struct('$pl:sup:15:1', ['flour'], 'buy_yeast')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:linear_step/3:bbf', A, B)",
+      "facts": [
+        "struct('$pl:call:linear_step/3:bbf', ['coin'], 'buy_flour')",
+        "struct('$pl:call:linear_step/3:bbf', ['flour'], 'buy_yeast')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:10:1', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:10:1', 2, ['coin'], 'buy_flour', ['buy_yeast'])",
+        "struct('$pl:sup:10:1', 1, ['flour'], 'buy_yeast', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:3:1', A)",
+      "facts": [
+        "struct('$pl:sup:3:1', ['coin'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:double_spend_possible/1:b', A)",
+      "facts": [
+        "struct('$pl:call:double_spend_possible/1:b', ['coin'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:append/3:bbf', A, B)",
+      "facts": [
+        "struct('$pl:call:append/3:bbf', ['flour'], [])",
+        "struct('$pl:call:append/3:bbf', ['flour'], ['yeast', 'heat'])",
+        "struct('$pl:call:append/3:bbf', [], [])",
+        "struct('$pl:call:append/3:bbf', [], ['yeast', 'heat'])",
+        "struct('$pl:call:append/3:bbf', ['dough'], ['heat'])",
+        "struct('$pl:call:append/3:bbf', [], ['heat'])",
+        "struct('$pl:call:append/3:bbf', ['bread'], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:14:1', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:14:1', 'flour', [], [])",
+        "struct('$pl:sup:14:1', 'flour', [], ['yeast', 'heat'])",
+        "struct('$pl:sup:14:1', 'dough', [], ['heat'])",
+        "struct('$pl:sup:14:1', 'bread', [], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "linear_check(A, B)",
+      "facts": [
+        "linear_check('double_spend_rejected', 'yes')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "double_spend_possible(A)",
+      "facts": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B, C])",
+      "answers": [
+        "struct('$pl:answer', 1, ['kitchen', ['mill', 'mix', 'bake'], ['bread']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "linear_result(D, E, F)",
+      "answers": [
+        "linear_result('kitchen', ['mill', 'mix', 'bake'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "run_linear(3, ['wheat', 'yeast', 'heat'], G, H)",
+      "answers": [
+        "run_linear(3, ['wheat', 'yeast', 'heat'], ['mill', 'mix', 'bake'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:run_linear/4:bbff', 0, I)",
+      "answers": [
+        "struct('$pl:call:run_linear/4:bbff', 0, ['bread'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:2', J, K, L, M, N)",
+      "answers": [
+        "struct('$pl:sup:2:2', 3, ['wheat', 'yeast', 'heat'], 'mill', ['flour', 'yeast', 'heat'], 2)",
+        "struct('$pl:sup:2:2', 2, ['flour', 'yeast', 'heat'], 'mix', ['dough', 'heat'], 1)",
+        "struct('$pl:sup:2:2', 1, ['dough', 'heat'], 'bake', ['bread'], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "run_linear(2, ['flour', 'yeast', 'heat'], O, P)",
+      "answers": [
+        "run_linear(2, ['flour', 'yeast', 'heat'], ['mix', 'bake'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "run_linear(1, ['dough', 'heat'], O, P)",
+      "answers": [
+        "run_linear(1, ['dough', 'heat'], ['bake'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "run_linear(0, ['bread'], O, P)",
+      "answers": [
+        "run_linear(0, ['bread'], [], ['bread'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:run_linear/4:bbbf', 0, Q, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:10:2', R, S, T, U, V, W)",
+      "answers": [
+        "struct('$pl:sup:10:2', 2, ['coin'], 'buy_flour', ['buy_yeast'], ['flour'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "run_linear(1, ['flour'], ['buy_yeast'], X)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:1', Y, Z)",
+      "answers": [
+        "struct('$pl:sup:2:1', 3, ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:sup:2:1', 2, ['flour', 'yeast', 'heat'])",
+        "struct('$pl:sup:2:1', 1, ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "linear_step(['wheat', 'yeast', 'heat'], A1, B1)",
+      "answers": [
+        "linear_step(['wheat', 'yeast', 'heat'], 'mill', ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "linear_step(['flour', 'yeast', 'heat'], A1, B1)",
+      "answers": [
+        "linear_step(['flour', 'yeast', 'heat'], 'mix', ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "linear_step(['dough', 'heat'], A1, B1)",
+      "answers": [
+        "linear_step(['dough', 'heat'], 'bake', ['bread'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:run_linear/4:bbff', C1, D1)",
+      "answers": [
+        "struct('$pl:call:run_linear/4:bbff', 3, ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:run_linear/4:bbff', 2, ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:run_linear/4:bbff', 1, ['dough', 'heat'])",
+        "struct('$pl:call:run_linear/4:bbff', 0, ['bread'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:8:3', E1, F1, G1, H1)",
+      "answers": [
+        "struct('$pl:sup:8:3', ['wheat', 'yeast', 'heat'], 'mill', ['flour'], ['yeast', 'heat'])",
+        "struct('$pl:sup:8:3', ['flour', 'yeast', 'heat'], 'mix', ['dough'], ['heat'])",
+        "struct('$pl:sup:8:3', ['dough', 'heat'], 'bake', ['bread'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['flour'], ['yeast', 'heat'], I1)",
+      "answers": [
+        "append(['flour'], ['yeast', 'heat'], ['flour', 'yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['dough'], ['heat'], I1)",
+      "answers": [
+        "append(['dough'], ['heat'], ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['bread'], [], I1)",
+      "answers": [
+        "append(['bread'], [], ['bread'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:15:3', J1, K1, L1, M1)",
+      "answers": [
+        "struct('$pl:sup:15:3', ['coin'], 'buy_flour', ['flour'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['flour'], [], N1)",
+      "answers": [
+        "append(['flour'], [], ['flour'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:8:2', O1, P1, Q1, R1)",
+      "answers": [
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'mill', ['wheat'], ['flour'])",
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'mix', ['flour', 'yeast'], ['dough'])",
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'bake', ['dough', 'heat'], ['bread'])",
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'buy_flour', ['coin'], ['flour'])",
+        "struct('$pl:sup:8:2', ['wheat', 'yeast', 'heat'], 'buy_yeast', ['coin'], ['yeast'])",
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'mill', ['wheat'], ['flour'])",
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'mix', ['flour', 'yeast'], ['dough'])",
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'bake', ['dough', 'heat'], ['bread'])",
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'buy_flour', ['coin'], ['flour'])",
+        "struct('$pl:sup:8:2', ['flour', 'yeast', 'heat'], 'buy_yeast', ['coin'], ['yeast'])",
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'mill', ['wheat'], ['flour'])",
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'mix', ['flour', 'yeast'], ['dough'])",
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'bake', ['dough', 'heat'], ['bread'])",
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'buy_flour', ['coin'], ['flour'])",
+        "struct('$pl:sup:8:2', ['dough', 'heat'], 'buy_yeast', ['coin'], ['yeast'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['wheat'], ['wheat', 'yeast', 'heat'], S1)",
+      "answers": [
+        "consume_all(['wheat'], ['wheat', 'yeast', 'heat'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['flour', 'yeast'], ['wheat', 'yeast', 'heat'], S1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['dough', 'heat'], ['wheat', 'yeast', 'heat'], S1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['coin'], ['wheat', 'yeast', 'heat'], S1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['wheat'], ['flour', 'yeast', 'heat'], S1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['flour', 'yeast'], ['flour', 'yeast', 'heat'], S1)",
+      "answers": [
+        "consume_all(['flour', 'yeast'], ['flour', 'yeast', 'heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['dough', 'heat'], ['flour', 'yeast', 'heat'], S1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['coin'], ['flour', 'yeast', 'heat'], S1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['wheat'], ['dough', 'heat'], S1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['flour', 'yeast'], ['dough', 'heat'], S1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['dough', 'heat'], ['dough', 'heat'], S1)",
+      "answers": [
+        "consume_all(['dough', 'heat'], ['dough', 'heat'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['coin'], ['dough', 'heat'], S1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:8:1', T1)",
+      "answers": [
+        "struct('$pl:sup:8:1', ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:sup:8:1', ['flour', 'yeast', 'heat'])",
+        "struct('$pl:sup:8:1', ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:linear_step/3:bff', U1)",
+      "answers": [
+        "struct('$pl:call:linear_step/3:bff', ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:linear_step/3:bff', ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:linear_step/3:bff', ['dough', 'heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:consume_all/3:bbb', [], V1, V1)",
+      "answers": [
+        "struct('$pl:call:consume_all/3:bbb', [], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:5:2', W1, X1, Y1, Z1, A2)",
+      "answers": [
+        "struct('$pl:sup:5:2', 'coin', ['coin'], ['coin', 'coin'], [], ['coin'])",
+        "struct('$pl:sup:5:2', 'coin', [], ['coin'], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['coin'], ['coin'], [])",
+      "answers": [
+        "consume_all(['coin'], ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all([], [], [])",
+      "answers": [
+        "consume_all([], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:consume_all/3:bbf', [], B2)",
+      "answers": [
+        "struct('$pl:call:consume_all/3:bbf', [], [])",
+        "struct('$pl:call:consume_all/3:bbf', [], ['yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', [], ['heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:7:2', C2, D2, E2, F2)",
+      "answers": [
+        "struct('$pl:sup:7:2', 'coin', ['coin'], ['coin'], [])",
+        "struct('$pl:sup:7:2', 'coin', [], ['coin'], [])",
+        "struct('$pl:sup:7:2', 'wheat', [], ['wheat', 'yeast', 'heat'], ['yeast', 'heat'])",
+        "struct('$pl:sup:7:2', 'flour', ['yeast'], ['flour', 'yeast', 'heat'], ['yeast', 'heat'])",
+        "struct('$pl:sup:7:2', 'yeast', [], ['yeast', 'heat'], ['heat'])",
+        "struct('$pl:sup:7:2', 'dough', ['heat'], ['dough', 'heat'], ['heat'])",
+        "struct('$pl:sup:7:2', 'heat', [], ['heat'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['coin'], [], G2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all([], [], G2)",
+      "answers": [
+        "consume_all([], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all([], ['yeast', 'heat'], G2)",
+      "answers": [
+        "consume_all([], ['yeast', 'heat'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['yeast'], ['yeast', 'heat'], G2)",
+      "answers": [
+        "consume_all(['yeast'], ['yeast', 'heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all([], ['heat'], G2)",
+      "answers": [
+        "consume_all([], ['heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['heat'], ['heat'], G2)",
+      "answers": [
+        "consume_all(['heat'], ['heat'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:5:1', H2, I2, J2, K2)",
+      "answers": [
+        "struct('$pl:sup:5:1', 'coin', ['coin'], ['coin', 'coin'], [])",
+        "struct('$pl:sup:5:1', 'coin', [], ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('coin', ['coin', 'coin'], L2)",
+      "answers": [
+        "select('coin', ['coin', 'coin'], ['coin'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('coin', ['coin'], L2)",
+      "answers": [
+        "select('coin', ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:consume_all/3:bbb', [M2, ...N2], O2, P2)",
+      "answers": [
+        "struct('$pl:call:consume_all/3:bbb', ['coin'], ['coin'], [])",
+        "struct('$pl:call:consume_all/3:bbb', ['coin', 'coin'], ['coin', 'coin'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:select/3:bbf', Q2, [Q2, ...R2])",
+      "answers": [
+        "struct('$pl:call:select/3:bbf', 'coin', ['coin', 'coin'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['coin'])",
+        "struct('$pl:call:select/3:bbf', 'wheat', ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'flour', ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'yeast', ['yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'dough', ['dough', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'heat', ['heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:12:1', S2, T2, U2)",
+      "answers": [
+        "struct('$pl:sup:12:1', 'coin', 'coin', ['coin'])",
+        "struct('$pl:sup:12:1', 'coin', 'coin', [])",
+        "struct('$pl:sup:12:1', 'wheat', 'wheat', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'flour', 'wheat', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'dough', 'wheat', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'coin', 'wheat', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'wheat', 'yeast', ['heat'])",
+        "struct('$pl:sup:12:1', 'flour', 'yeast', ['heat'])",
+        "struct('$pl:sup:12:1', 'dough', 'yeast', ['heat'])",
+        "struct('$pl:sup:12:1', 'coin', 'yeast', ['heat'])",
+        "struct('$pl:sup:12:1', 'wheat', 'heat', [])",
+        "struct('$pl:sup:12:1', 'flour', 'heat', [])",
+        "struct('$pl:sup:12:1', 'dough', 'heat', [])",
+        "struct('$pl:sup:12:1', 'coin', 'heat', [])",
+        "struct('$pl:sup:12:1', 'coin', 'flour', [])",
+        "struct('$pl:sup:12:1', 'wheat', 'flour', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'flour', 'flour', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'dough', 'flour', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'coin', 'flour', ['yeast', 'heat'])",
+        "struct('$pl:sup:12:1', 'yeast', 'yeast', ['heat'])",
+        "struct('$pl:sup:12:1', 'yeast', 'heat', [])",
+        "struct('$pl:sup:12:1', 'wheat', 'dough', ['heat'])",
+        "struct('$pl:sup:12:1', 'flour', 'dough', ['heat'])",
+        "struct('$pl:sup:12:1', 'dough', 'dough', ['heat'])",
+        "struct('$pl:sup:12:1', 'coin', 'dough', ['heat'])",
+        "struct('$pl:sup:12:1', 'heat', 'heat', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('coin', [], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('wheat', ['yeast', 'heat'], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('flour', ['yeast', 'heat'], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('dough', ['yeast', 'heat'], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('coin', ['yeast', 'heat'], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('wheat', ['heat'], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('flour', ['heat'], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('dough', ['heat'], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('coin', ['heat'], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('wheat', [], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('flour', [], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('dough', [], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('yeast', ['heat'], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('yeast', [], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('heat', [], V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:7:1', W2, X2, Y2)",
+      "answers": [
+        "struct('$pl:sup:7:1', 'coin', ['coin'], ['coin'])",
+        "struct('$pl:sup:7:1', 'wheat', [], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'flour', ['yeast'], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'dough', ['heat'], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'coin', [], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'coin', [], ['coin'])",
+        "struct('$pl:sup:7:1', 'coin', [], [])",
+        "struct('$pl:sup:7:1', 'coin', [], ['flour'])",
+        "struct('$pl:sup:7:1', 'wheat', [], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'flour', ['yeast'], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'dough', ['heat'], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'coin', [], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'yeast', [], ['yeast', 'heat'])",
+        "struct('$pl:sup:7:1', 'wheat', [], ['dough', 'heat'])",
+        "struct('$pl:sup:7:1', 'flour', ['yeast'], ['dough', 'heat'])",
+        "struct('$pl:sup:7:1', 'dough', ['heat'], ['dough', 'heat'])",
+        "struct('$pl:sup:7:1', 'coin', [], ['dough', 'heat'])",
+        "struct('$pl:sup:7:1', 'heat', [], ['heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:consume_all/3:bbf', [Z2, ...A3], B3)",
+      "answers": [
+        "struct('$pl:call:consume_all/3:bbf', ['wheat'], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['flour', 'yeast'], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['dough', 'heat'], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['coin'])",
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], [])",
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['flour'])",
+        "struct('$pl:call:consume_all/3:bbf', ['wheat'], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['flour', 'yeast'], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['dough', 'heat'], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['yeast'], ['yeast', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['wheat'], ['dough', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['flour', 'yeast'], ['dough', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['dough', 'heat'], ['dough', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['coin'], ['dough', 'heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['heat'], ['heat'])",
+        "struct('$pl:call:consume_all/3:bbf', ['coin', 'coin'], ['coin'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:15:2', C3, D3, E3, F3)",
+      "answers": [
+        "struct('$pl:sup:15:2', ['coin'], 'buy_flour', ['coin'], ['flour'])",
+        "struct('$pl:sup:15:2', ['flour'], 'buy_yeast', ['coin'], ['yeast'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:15:1', G3, H3)",
+      "answers": [
+        "struct('$pl:sup:15:1', ['coin'], 'buy_flour')",
+        "struct('$pl:sup:15:1', ['flour'], 'buy_yeast')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:linear_step/3:bbf', I3, J3)",
+      "answers": [
+        "struct('$pl:call:linear_step/3:bbf', ['coin'], 'buy_flour')",
+        "struct('$pl:call:linear_step/3:bbf', ['flour'], 'buy_yeast')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:10:1', K3, L3, M3, N3)",
+      "answers": [
+        "struct('$pl:sup:10:1', 2, ['coin'], 'buy_flour', ['buy_yeast'])",
+        "struct('$pl:sup:10:1', 1, ['flour'], 'buy_yeast', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:run_linear/4:bbbf', O3, P3, [Q3, ...R3])",
+      "answers": [
+        "struct('$pl:call:run_linear/4:bbbf', 2, ['coin'], ['buy_flour', 'buy_yeast'])",
+        "struct('$pl:call:run_linear/4:bbbf', 1, ['flour'], ['buy_yeast'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:3:1', S3)",
+      "answers": [
+        "struct('$pl:sup:3:1', ['coin'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:double_spend_possible/1:b', T3)",
+      "answers": [
+        "struct('$pl:call:double_spend_possible/1:b', ['coin'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:select/3:bbf', U3, [V3, ...W3])",
+      "answers": [
+        "struct('$pl:call:select/3:bbf', 'coin', ['coin', 'coin'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['coin'])",
+        "struct('$pl:call:select/3:bbf', 'wheat', ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'flour', ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'dough', ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['wheat', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'wheat', ['yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'flour', ['yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'dough', ['yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'wheat', ['heat'])",
+        "struct('$pl:call:select/3:bbf', 'flour', ['heat'])",
+        "struct('$pl:call:select/3:bbf', 'dough', ['heat'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['heat'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['flour'])",
+        "struct('$pl:call:select/3:bbf', 'wheat', ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'flour', ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'dough', ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['flour', 'yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'yeast', ['yeast', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'yeast', ['heat'])",
+        "struct('$pl:call:select/3:bbf', 'wheat', ['dough', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'flour', ['dough', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'dough', ['dough', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'coin', ['dough', 'heat'])",
+        "struct('$pl:call:select/3:bbf', 'heat', ['heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('wheat', ['wheat', 'yeast', 'heat'], X3)",
+      "answers": [
+        "select('wheat', ['wheat', 'yeast', 'heat'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('flour', ['wheat', 'yeast', 'heat'], X3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('dough', ['wheat', 'yeast', 'heat'], X3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('coin', ['wheat', 'yeast', 'heat'], X3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('coin', ['flour'], X3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('wheat', ['flour', 'yeast', 'heat'], X3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('flour', ['flour', 'yeast', 'heat'], X3)",
+      "answers": [
+        "select('flour', ['flour', 'yeast', 'heat'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('dough', ['flour', 'yeast', 'heat'], X3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('coin', ['flour', 'yeast', 'heat'], X3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('yeast', ['yeast', 'heat'], X3)",
+      "answers": [
+        "select('yeast', ['yeast', 'heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('wheat', ['dough', 'heat'], X3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('flour', ['dough', 'heat'], X3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('dough', ['dough', 'heat'], X3)",
+      "answers": [
+        "select('dough', ['dough', 'heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('coin', ['dough', 'heat'], X3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "select('heat', ['heat'], X3)",
+      "answers": [
+        "select('heat', ['heat'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:append/3:bbf', [], Y3)",
+      "answers": [
+        "struct('$pl:call:append/3:bbf', [], [])",
+        "struct('$pl:call:append/3:bbf', [], ['yeast', 'heat'])",
+        "struct('$pl:call:append/3:bbf', [], ['heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:14:1', Z3, A4, B4)",
+      "answers": [
+        "struct('$pl:sup:14:1', 'flour', [], [])",
+        "struct('$pl:sup:14:1', 'flour', [], ['yeast', 'heat'])",
+        "struct('$pl:sup:14:1', 'dough', [], ['heat'])",
+        "struct('$pl:sup:14:1', 'bread', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], [], C4)",
+      "answers": [
+        "append([], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], ['yeast', 'heat'], C4)",
+      "answers": [
+        "append([], ['yeast', 'heat'], ['yeast', 'heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], ['heat'], C4)",
+      "answers": [
+        "append([], ['heat'], ['heat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:append/3:bbf', [D4, ...E4], F4)",
+      "answers": [
+        "struct('$pl:call:append/3:bbf', ['flour'], [])",
+        "struct('$pl:call:append/3:bbf', ['flour'], ['yeast', 'heat'])",
+        "struct('$pl:call:append/3:bbf', ['dough'], ['heat'])",
+        "struct('$pl:call:append/3:bbf', ['bread'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['coin'], ['coin'], G4)",
+      "answers": [
+        "consume_all(['coin'], ['coin'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['coin'], ['flour'], G4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "linear_step(['coin'], 'buy_flour', H4)",
+      "answers": [
+        "linear_step(['coin'], 'buy_flour', ['flour'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "linear_step(['flour'], 'buy_yeast', H4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [I4, J4])",
+      "answers": [
+        "struct('$pl:answer', 2, ['double_spend_rejected', 'yes'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "linear_check(K4, L4)",
+      "answers": [
+        "linear_check('double_spend_rejected', 'yes')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "double_spend_possible(['coin'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "run_linear(2, ['coin'], ['buy_flour', 'buy_yeast'], _116)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "linear_result('kitchen', ['mill', 'mix', 'bake'], ['bread'])",
+      "answers": [
+        "linear_result('kitchen', ['mill', 'mix', 'bake'], ['bread'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "linear_check('double_spend_rejected', 'yes')",
+      "answers": [
+        "linear_check('double_spend_rejected', 'yes')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['coin', 'coin'], ['coin', 'coin'], [])",
+      "answers": [
+        "consume_all(['coin', 'coin'], ['coin', 'coin'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "consume_all(['coin', 'coin'], ['coin'], N4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [], _118)",
+      "answers": [
+        "struct('$pl:distinct', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], _119)",
+      "answers": [
+        "struct('$pl:count', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 0, Q4)",
+      "answers": [
+        "struct('$pl:count', [], 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['kitchen', ['mill', 'mix', 'bake'], ['bread']]], _121)",
+      "answers": [
+        "struct('$pl:distinct', [['kitchen', ['mill', 'mix', 'bake'], ['bread']]], [['kitchen', ['mill', 'mix', 'bake'], ['bread']]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['kitchen', ['mill', 'mix', 'bake'], ['bread']]], _122)",
+      "answers": [
+        "struct('$pl:count', [['kitchen', ['mill', 'mix', 'bake'], ['bread']]], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['kitchen', ['mill', 'mix', 'bake'], ['bread']]], 0, T4)",
+      "answers": [
+        "struct('$pl:count', [['kitchen', ['mill', 'mix', 'bake'], ['bread']]], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 1, U4)",
+      "answers": [
+        "struct('$pl:count', [], 1, 1)"
+      ]
+    }
+  ]
+}

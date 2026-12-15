@@ -1,0 +1,201 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Schnellste', 'Stadt', ['Atrium', 'Bibliothek', 'Hafen'], 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Schnellste', 'Stadt', ['Atrium', 'Garten', 'Hafen'], 10)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Schnellste', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'Schnellste', 'Stadt', ['Atrium', 'Bibliothek', 'Hafen'], 10)",
+        "struct('le:answer', 'Schnellste', 'Stadt', ['Atrium', 'Garten', 'Hafen'], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_ein_schnellster_Weg_von_nach_in_Minuten('Stadt', D, 'Atrium', 'Hafen', E)",
+      "answers": [
+        "ist_ein_schnellster_Weg_von_nach_in_Minuten('Stadt', ['Atrium', 'Bibliothek', 'Hafen'], 'Atrium', 'Hafen', 10)",
+        "ist_ein_schnellster_Weg_von_nach_in_Minuten('Stadt', ['Atrium', 'Garten', 'Hafen'], 'Atrium', 'Hafen', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', F, 'Atrium', 'Hafen', G, 4)",
+      "answers": [
+        "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', ['Atrium', 'Hafen'], 'Atrium', 'Hafen', 15, 4)",
+        "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', ['Atrium', 'Bibliothek', 'Hafen'], 'Atrium', 'Hafen', 10, 4)",
+        "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', ['Atrium', 'Garten', 'Hafen'], 'Atrium', 'Hafen', 10, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', H, 'Bibliothek', 'Hafen', I, 3)",
+      "answers": [
+        "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', ['Bibliothek', 'Hafen'], 'Bibliothek', 'Hafen', 6, 3)",
+        "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', ['Bibliothek', 'Atrium', 'Hafen'], 'Bibliothek', 'Hafen', 17, 3)",
+        "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', ['Bibliothek', 'Atrium', 'Garten', 'Hafen'], 'Bibliothek', 'Hafen', 12, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', J, 'Hafen', 'Hafen', K, 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', J, 'Atrium', 'Hafen', K, 2)",
+      "answers": [
+        "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', ['Atrium', 'Hafen'], 'Atrium', 'Hafen', 15, 2)",
+        "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', ['Atrium', 'Bibliothek', 'Hafen'], 'Atrium', 'Hafen', 10, 2)",
+        "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', ['Atrium', 'Garten', 'Hafen'], 'Atrium', 'Hafen', 10, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', L, 'Bibliothek', 'Hafen', M, 1)",
+      "answers": [
+        "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', ['Bibliothek', 'Hafen'], 'Bibliothek', 'Hafen', 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Atrium', ['Bibliothek', 'Hafen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Atrium', ['Hafen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Atrium', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', L, 'Garten', 'Hafen', M, 1)",
+      "answers": [
+        "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', ['Garten', 'Hafen'], 'Garten', 'Hafen', 7, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Atrium', ['Garten', 'Hafen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', L, 'Hafen', 'Hafen', M, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Bibliothek', ['Atrium', 'Hafen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Bibliothek', ['Hafen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Bibliothek', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Bibliothek', ['Atrium', 'Bibliothek', 'Hafen'])",
+      "answers": [
+        "struct('le:member', 'Bibliothek', ['Atrium', 'Bibliothek', 'Hafen'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Bibliothek', ['Bibliothek', 'Hafen'])",
+      "answers": [
+        "struct('le:member', 'Bibliothek', ['Bibliothek', 'Hafen'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Bibliothek', ['Atrium', 'Garten', 'Hafen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Bibliothek', ['Garten', 'Hafen'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Atrium', ['Bibliothek', 'Atrium', 'Hafen'])",
+      "answers": [
+        "struct('le:member', 'Atrium', ['Bibliothek', 'Atrium', 'Hafen'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Atrium', ['Atrium', 'Hafen'])",
+      "answers": [
+        "struct('le:member', 'Atrium', ['Atrium', 'Hafen'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Atrium', ['Bibliothek', 'Atrium', 'Garten', 'Hafen'])",
+      "answers": [
+        "struct('le:member', 'Atrium', ['Bibliothek', 'Atrium', 'Garten', 'Hafen'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'Atrium', ['Atrium', 'Garten', 'Hafen'])",
+      "answers": [
+        "struct('le:member', 'Atrium', ['Atrium', 'Garten', 'Hafen'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', H, 'Garten', 'Hafen', I, 3)",
+      "answers": [
+        "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', ['Garten', 'Hafen'], 'Garten', 'Hafen', 7, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_von_nach_in_Minuten_über_höchstens_Straßen', 'Stadt', H, 'Hafen', 'Hafen', I, 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 10, 15], N)",
+      "answers": [
+        "struct('le:min', [10, 10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 15], O)",
+      "answers": [
+        "struct('le:min', [10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [15], P)",
+      "answers": [
+        "struct('le:min', [15], 15)"
+      ]
+    }
+  ]
+}

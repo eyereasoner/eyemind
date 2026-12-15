@@ -2,7 +2,7 @@
 
 *The rule itself can be evidence.*
 
-[rule-inspection.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/rule-inspection.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/rule-inspection.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/rule-inspection.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/rule-inspection.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=rule-inspection)
+[rule-inspection.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/rule-inspection.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/rule-inspection.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/rule-inspection.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/rule-inspection.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=rule-inspection)
 
 ---
 
@@ -186,7 +186,7 @@ answer follows from it, and it is every answer of the query.
 eyemind examples/rule-inspection.jsonld
 eyemind --proof examples/rule-inspection.jsonld
 eyemind -c examples/rule-inspection.jsonld
-eyemind --check-proof examples/proof/rule-inspection.js examples/rule-inspection.jsonld
+eyemind --check-proof examples/proof/rule-inspection.jsonld examples/rule-inspection.jsonld
 ```
 
 Change the `call` of the ordinary rule's `then` from `"c"` to `"d"`: the

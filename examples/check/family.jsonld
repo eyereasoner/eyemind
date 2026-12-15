@@ -1,0 +1,14 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 2,
+  "steps": 5,
+  "answers": [
+    "result_rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/descendant'), iri('https://example.org/family/bob'), 'default_graph')",
+    "result_rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/descendant'), iri('https://example.org/family/carol'), 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

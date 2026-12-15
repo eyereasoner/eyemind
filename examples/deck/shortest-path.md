@@ -1,6 +1,6 @@
 # The cheapest route
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shortest-path.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/shortest-path.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shortest-path.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shortest-path.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shortest-path.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=shortest-path)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shortest-path.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/shortest-path.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shortest-path.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shortest-path.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shortest-path.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=shortest-path)
 
 ## The question
 
@@ -49,5 +49,5 @@ with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/shortest-path.jsonld examples/data/shortest-path.jsonld
 node bin/eyemind.js --proof examples/shortest-path.jsonld examples/data/shortest-path.jsonld
-node bin/eyemind.js --check-proof examples/proof/shortest-path.js examples/shortest-path.jsonld examples/data/shortest-path.jsonld
+node bin/eyemind.js --check-proof examples/proof/shortest-path.jsonld examples/shortest-path.jsonld examples/data/shortest-path.jsonld
 ```

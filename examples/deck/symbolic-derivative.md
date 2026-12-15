@@ -2,7 +2,7 @@
 
 *Calculus rules applied to formulas, not numbers, with every rule shown.*
 
-[symbolic-derivative.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/symbolic-derivative.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/symbolic-derivative.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/symbolic-derivative.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/symbolic-derivative.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=symbolic-derivative)
+[symbolic-derivative.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/symbolic-derivative.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/symbolic-derivative.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/symbolic-derivative.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/symbolic-derivative.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=symbolic-derivative)
 
 ---
 

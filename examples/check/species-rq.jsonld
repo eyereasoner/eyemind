@@ -1,0 +1,13 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 1,
+  "steps": 523,
+  "answers": [
+    "sparql_select(['class', 'animals'], [[iri('https://example.org/zoo#Animal'), 5], [iri('https://example.org/zoo#Mammal'), 3], [iri('https://example.org/zoo#Dog'), 2], [iri('https://example.org/zoo#Bird'), 1], [iri('https://example.org/zoo#Cat'), 1]])"
+  ],
+  "halted": false,
+  "failures": []
+}

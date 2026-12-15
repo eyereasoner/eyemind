@@ -2,7 +2,7 @@
 
 *One hospital, one research policy, two sets of device rules: which research sessions may go ahead, and what would change?*
 
-[research-portal.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/research-portal.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-portal.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-portal.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-portal.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=research-portal)
+[research-portal.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/research-portal.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-portal.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-portal.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-portal.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=research-portal)
 
 ---
 
@@ -290,7 +290,7 @@ conclusions.
 is 542 lines, with 37 steps, 5 listings and 457 call tables, so here is its
 opening, the step behind one conclusion, *under the proposal, r1 may go
 ahead*, and some of the call tables that conclusion rests on. The
-[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-portal.js)
+[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-portal.jsonld)
 is online.
 
 ```js

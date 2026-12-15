@@ -2,7 +2,7 @@
 
 *Code lists build a sensor name and read a decimal number, with one code point per Unicode character.*
 
-[text-processing-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/text-processing-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/text-processing-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/text-processing-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/text-processing-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=text-processing-pl)
+[text-processing-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/text-processing-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/text-processing-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/text-processing-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/text-processing-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=text-processing-pl)
 
 ## The question
 
@@ -74,5 +74,5 @@ having no answer for that text.
 ```sh
 node bin/eyemind.js examples/text-processing-pl.pl
 node bin/eyemind.js --proof examples/text-processing-pl.pl
-node bin/eyemind.js --check-proof examples/proof/text-processing-pl.js examples/text-processing-pl.pl
+node bin/eyemind.js --check-proof examples/proof/text-processing-pl.jsonld examples/text-processing-pl.pl
 ```

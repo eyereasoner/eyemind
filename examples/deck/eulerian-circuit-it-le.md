@@ -1,6 +1,6 @@
 # Circuito euleriano
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le)
 
@@ -47,5 +47,5 @@ Il verdetto **checked** conferma il circuito del grafo a sei vertici. La catena 
 
 ```sh
 node bin/eyemind.js examples/eulerian-circuit-it.le
-node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-it-le.js examples/eulerian-circuit-it.le
+node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-it-le.jsonld examples/eulerian-circuit-it.le
 ```

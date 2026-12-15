@@ -1,0 +1,374 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'áreas', 'lados', 'rectángulo', 6.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'áreas', 'lados', 'equilátero', 0.4330127018922193)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'áreas', 'lados', 'isósceles', 12.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'áreas', 'lados', 'escaleno', 26.832815729997478)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'áreas', 'lados', 'colineal', 0.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'áreas', 'lados', 'lados fraccionarios', 5.84605155211618)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'comprobaciones', 'lados', 'rectángulo')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'comprobaciones', 'lados', 'equilátero')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'comprobaciones', 'lados', 'isósceles')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'comprobaciones', 'lados', 'escaleno')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'comprobaciones', 'lados', 'colineal')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'comprobaciones', 'lados', 'lados fraccionarios')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estados', 'lados', 'rectángulo', 'válido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estados', 'lados', 'equilátero', 'válido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estados', 'lados', 'isósceles', 'válido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estados', 'lados', 'escaleno', 'válido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estados', 'lados', 'lados fraccionarios', 'válido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estados', 'lados', 'colineal', 'degenerado')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estados', 'lados', 'lado demasiado largo', 'inválido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'estados', 'lados', 'lado nulo', 'inválido')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'estados', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'estados', 'lados', 'rectángulo', 'válido')",
+        "struct('le:answer', 'estados', 'lados', 'equilátero', 'válido')",
+        "struct('le:answer', 'estados', 'lados', 'isósceles', 'válido')",
+        "struct('le:answer', 'estados', 'lados', 'escaleno', 'válido')",
+        "struct('le:answer', 'estados', 'lados', 'lados fraccionarios', 'válido')",
+        "struct('le:answer', 'estados', 'lados', 'colineal', 'degenerado')",
+        "struct('le:answer', 'estados', 'lados', 'lado demasiado largo', 'inválido')",
+        "struct('le:answer', 'estados', 'lados', 'lado nulo', 'inválido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tiene_estado('lados', D, E)",
+      "answers": [
+        "tiene_estado('lados', 'rectángulo', 'válido')",
+        "tiene_estado('lados', 'equilátero', 'válido')",
+        "tiene_estado('lados', 'isósceles', 'válido')",
+        "tiene_estado('lados', 'escaleno', 'válido')",
+        "tiene_estado('lados', 'lados fraccionarios', 'válido')",
+        "tiene_estado('lados', 'colineal', 'degenerado')",
+        "tiene_estado('lados', 'lado demasiado largo', 'inválido')",
+        "tiene_estado('lados', 'lado nulo', 'inválido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', F, G)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'rectángulo', 5760000)",
+        "struct('tiene_producto_de_área', 'lados', 'equilátero', 30000)",
+        "struct('tiene_producto_de_área', 'lados', 'isósceles', 23040000)",
+        "struct('tiene_producto_de_área', 'lados', 'escaleno', 115200000)",
+        "struct('tiene_producto_de_área', 'lados', 'colineal', 0)",
+        "struct('tiene_producto_de_área', 'lados', 'lados fraccionarios', 5468211)",
+        "struct('tiene_producto_de_área', 'lados', 'lado demasiado largo', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', H, 0)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'colineal', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'rectángulo', _8)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'rectángulo', 5760000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'equilátero', _8)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'equilátero', 30000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'isósceles', _8)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'isósceles', 23040000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'escaleno', _8)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'escaleno', 115200000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'colineal', _8)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'colineal', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'lados fraccionarios', _8)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'lados fraccionarios', 5468211)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'lado demasiado largo', _8)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'lado demasiado largo', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'lado nulo', _8)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'áreas', J, K, L)",
+      "answers": [
+        "struct('le:answer', 'áreas', 'lados', 'rectángulo', 6.0)",
+        "struct('le:answer', 'áreas', 'lados', 'equilátero', 0.4330127018922193)",
+        "struct('le:answer', 'áreas', 'lados', 'isósceles', 12.0)",
+        "struct('le:answer', 'áreas', 'lados', 'escaleno', 26.832815729997478)",
+        "struct('le:answer', 'áreas', 'lados', 'colineal', 0.0)",
+        "struct('le:answer', 'áreas', 'lados', 'lados fraccionarios', 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_área_unidades_cuadradas', 'lados', M, N)",
+      "answers": [
+        "struct('tiene_área_unidades_cuadradas', 'lados', 'rectángulo', 6.0)",
+        "struct('tiene_área_unidades_cuadradas', 'lados', 'equilátero', 0.4330127018922193)",
+        "struct('tiene_área_unidades_cuadradas', 'lados', 'isósceles', 12.0)",
+        "struct('tiene_área_unidades_cuadradas', 'lados', 'escaleno', 26.832815729997478)",
+        "struct('tiene_área_unidades_cuadradas', 'lados', 'colineal', 0.0)",
+        "struct('tiene_área_unidades_cuadradas', 'lados', 'lados fraccionarios', 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(5760000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(5760000), 400, 6.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 2400.0, 400, P)",
+      "answers": [
+        "struct('le:quotient', 2400.0, 400, 6.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(30000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(30000), 400, 0.4330127018922193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 173.20508075688772, 400, Q)",
+      "answers": [
+        "struct('le:quotient', 173.20508075688772, 400, 0.4330127018922193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(23040000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(23040000), 400, 12.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 4800.0, 400, R)",
+      "answers": [
+        "struct('le:quotient', 4800.0, 400, 12.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(115200000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(115200000), 400, 26.832815729997478)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 10733.126291998991, 400, S)",
+      "answers": [
+        "struct('le:quotient', 10733.126291998991, 400, 26.832815729997478)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(0), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(0), 400, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 0.0, 400, T)",
+      "answers": [
+        "struct('le:quotient', 0.0, 400, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(5468211), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(5468211), 400, 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 2338.420620846472, 400, U)",
+      "answers": [
+        "struct('le:quotient', 2338.420620846472, 400, 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'comprobaciones', V, W)",
+      "answers": [
+        "struct('le:answer', 'comprobaciones', 'lados', 'rectángulo')",
+        "struct('le:answer', 'comprobaciones', 'lados', 'equilátero')",
+        "struct('le:answer', 'comprobaciones', 'lados', 'isósceles')",
+        "struct('le:answer', 'comprobaciones', 'lados', 'escaleno')",
+        "struct('le:answer', 'comprobaciones', 'lados', 'colineal')",
+        "struct('le:answer', 'comprobaciones', 'lados', 'lados fraccionarios')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('pasa_la_comprobación_del_cuadrado_del_área', 'lados', X)",
+      "answers": [
+        "struct('pasa_la_comprobación_del_cuadrado_del_área', 'lados', 'rectángulo')",
+        "struct('pasa_la_comprobación_del_cuadrado_del_área', 'lados', 'equilátero')",
+        "struct('pasa_la_comprobación_del_cuadrado_del_área', 'lados', 'isósceles')",
+        "struct('pasa_la_comprobación_del_cuadrado_del_área', 'lados', 'escaleno')",
+        "struct('pasa_la_comprobación_del_cuadrado_del_área', 'lados', 'colineal')",
+        "struct('pasa_la_comprobación_del_cuadrado_del_área', 'lados', 'lados fraccionarios')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'rectángulo', Y)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'rectángulo', 5760000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'equilátero', Y)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'equilátero', 30000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'isósceles', Y)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'isósceles', 23040000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'escaleno', Y)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'escaleno', 115200000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'colineal', Y)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'colineal', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'lados fraccionarios', Y)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'lados fraccionarios', 5468211)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'lado demasiado largo', Y)",
+      "answers": [
+        "struct('tiene_producto_de_área', 'lados', 'lado demasiado largo', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_producto_de_área', 'lados', 'lado nulo', Y)",
+      "answers": []
+    }
+  ]
+}

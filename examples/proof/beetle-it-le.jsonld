@@ -1,0 +1,31 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'bello')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'bello')",
+      "answers": [
+        "struct('le:answer', 'bello')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_bello', 'il Maggiolino')",
+      "answers": [
+        "struct('è_bello', 'il Maggiolino')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ha_la_proprietà_o', 'il Maggiolino', A, B)",
+      "answers": [
+        "struct('ha_la_proprietà_o', 'il Maggiolino', 'verde', 'blu')"
+      ]
+    }
+  ]
+}

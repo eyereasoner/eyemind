@@ -1,6 +1,6 @@
 # Local units with QUDT
 
-[source](https://github.com/eyereasoner/eyemind/blob/main/examples/local-units-qudt.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/local-units-qudt.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/local-units-qudt.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/local-units-qudt.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=local-units-qudt)
+[source](https://github.com/eyereasoner/eyemind/blob/main/examples/local-units-qudt.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/local-units-qudt.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/local-units-qudt.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/local-units-qudt.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=local-units-qudt)
 
 ---
 
@@ -67,7 +67,7 @@ value, consistently.
 
 ```sh
 node bin/eyemind.js --qudt examples/local-units-qudt.ttl
-node bin/eyemind.js --qudt --check-proof examples/proof/local-units-qudt.js examples/local-units-qudt.ttl
+node bin/eyemind.js --qudt --check-proof examples/proof/local-units-qudt.jsonld examples/local-units-qudt.ttl
 ```
 
 Describe the gas mark, for example as an alias of a QUDT unit, and the

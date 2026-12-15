@@ -1,6 +1,6 @@
 # Train network from Amsterdam
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=train-network)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=train-network)
 
 ## The question
 
@@ -47,5 +47,5 @@ validates both against the rules and reports `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/train-network.jsonld
 node bin/eyemind.js --proof examples/train-network.jsonld
-node bin/eyemind.js --check-proof examples/proof/train-network.js examples/train-network.jsonld
+node bin/eyemind.js --check-proof examples/proof/train-network.jsonld examples/train-network.jsonld
 ```

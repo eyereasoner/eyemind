@@ -1,0 +1,19 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 7,
+  "steps": 9,
+  "answers": [
+    "struct('le:answer', 'trasy', 'otwarte drzwi', 'wejście', 'dziedziniec', 'galeria')",
+    "struct('le:answer', 'trasy', 'otwarte drzwi', 'dziedziniec', 'sala wschodnia', 'sala zachodnia')",
+    "struct('le:answer', 'trasy', 'otwarte drzwi', 'galeria', 'sala zachodnia', 'atrium')",
+    "struct('le:answer', 'trasy', 'zamknięte atrium', 'wejście', 'dziedziniec', 'galeria')",
+    "struct('le:answer', 'trasy', 'zamknięte atrium', 'dziedziniec', 'sala wschodnia', 'sala zachodnia')",
+    "struct('le:answer', 'trasy', 'zamknięte atrium', 'galeria', 'sala zachodnia', 'atrium')",
+    "struct('le:answer', 'dostęp', 'otwarte drzwi')"
+  ],
+  "halted": false,
+  "failures": []
+}

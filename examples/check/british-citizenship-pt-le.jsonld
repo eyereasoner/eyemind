@@ -1,0 +1,20 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 8,
+  "steps": 12,
+  "answers": [
+    "struct('le:answer', 'cidadãos', 'famílias', 'Eve')",
+    "struct('le:answer', 'cidadãos', 'famílias', 'Gwen')",
+    "struct('le:answer', 'progenitores', 'famílias', 'Farid', 'Anna')",
+    "struct('le:answer', 'progenitores', 'famílias', 'Gwen', 'Hugo')",
+    "struct('le:answer', 'cidadãos', 'famílias', 'Anna')",
+    "struct('le:answer', 'progenitores', 'famílias', 'Anna', 'Ben')",
+    "struct('le:answer', 'progenitores', 'famílias', 'Anna', 'Jo')",
+    "struct('le:answer', 'cidadãos', 'famílias', 'Ben')"
+  ],
+  "halted": false,
+  "failures": []
+}

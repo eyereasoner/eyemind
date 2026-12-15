@@ -1,0 +1,19 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 7,
+  "steps": 7,
+  "answers": [
+    "struct('$pl:answer', 1, ['pendulum1', 2.0])",
+    "struct('$pl:answer', 2, ['pendulum1', 0.0])",
+    "struct('$pl:answer', 3, ['pendulum1', 'within_period_tolerance'])",
+    "struct('$pl:answer', 4, ['pendulum1', struct('$string', 'small-angle period matches the two-second target')])",
+    "struct('$pl:check', 5)",
+    "struct('$pl:check', 6)",
+    "struct('$pl:check', 7)"
+  ],
+  "halted": false,
+  "failures": []
+}

@@ -1,0 +1,368 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'piani', ['capra', 'niente', 'lupo', 'capra', 'cavolo', 'niente', 'capra'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'piani', ['capra', 'niente', 'cavolo', 'capra', 'lupo', 'niente', 'capra'])"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'piani', A)",
+      "answers": [
+        "struct('le:answer', 'piani', ['capra', 'niente', 'lupo', 'capra', 'cavolo', 'niente', 'capra'])",
+        "struct('le:answer', 'piani', ['capra', 'niente', 'lupo', 'capra', 'cavolo', 'niente', 'capra'])",
+        "struct('le:answer', 'piani', ['capra', 'niente', 'cavolo', 'capra', 'lupo', 'niente', 'capra'])",
+        "struct('le:answer', 'piani', ['capra', 'niente', 'cavolo', 'capra', 'lupo', 'niente', 'capra'])",
+        "struct('le:answer', 'piani', ['capra', 'niente', 'lupo', 'capra', 'cavolo', 'niente', 'capra'])",
+        "struct('le:answer', 'piani', ['capra', 'niente', 'lupo', 'capra', 'cavolo', 'niente', 'capra'])",
+        "struct('le:answer', 'piani', ['capra', 'niente', 'cavolo', 'capra', 'lupo', 'niente', 'capra'])",
+        "struct('le:answer', 'piani', ['capra', 'niente', 'cavolo', 'capra', 'lupo', 'niente', 'capra'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(B, ['destra', 'destra', 'destra', 'destra'], 7)",
+      "answers": [
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['capra', 'niente', 'lupo', 'capra', 'cavolo', 'niente', 'capra'], ['destra', 'destra', 'destra', 'destra'], 7)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['capra', 'niente', 'lupo', 'capra', 'cavolo', 'niente', 'capra'], ['destra', 'destra', 'destra', 'destra'], 7)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['capra', 'niente', 'cavolo', 'capra', 'lupo', 'niente', 'capra'], ['destra', 'destra', 'destra', 'destra'], 7)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['capra', 'niente', 'cavolo', 'capra', 'lupo', 'niente', 'capra'], ['destra', 'destra', 'destra', 'destra'], 7)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['capra', 'niente', 'lupo', 'capra', 'cavolo', 'niente', 'capra'], ['destra', 'destra', 'destra', 'destra'], 7)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['capra', 'niente', 'lupo', 'capra', 'cavolo', 'niente', 'capra'], ['destra', 'destra', 'destra', 'destra'], 7)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['capra', 'niente', 'cavolo', 'capra', 'lupo', 'niente', 'capra'], ['destra', 'destra', 'destra', 'destra'], 7)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['capra', 'niente', 'cavolo', 'capra', 'lupo', 'niente', 'capra'], ['destra', 'destra', 'destra', 'destra'], 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_con_il_carico(['destra', 'destra', 'destra', 'destra'], C, D)",
+      "answers": [
+        "passa_a_con_il_carico(['destra', 'destra', 'destra', 'destra'], ['sinistra', 'destra', 'destra', 'destra'], 'niente')",
+        "passa_a_con_il_carico(['destra', 'destra', 'destra', 'destra'], ['sinistra', 'sinistra', 'destra', 'destra'], 'lupo')",
+        "passa_a_con_il_carico(['destra', 'destra', 'destra', 'destra'], ['sinistra', 'destra', 'sinistra', 'destra'], 'capra')",
+        "passa_a_con_il_carico(['destra', 'destra', 'destra', 'destra'], ['sinistra', 'destra', 'destra', 'sinistra'], 'cavolo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['sinistra', 'destra', 'destra', 'destra'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['sinistra', 'sinistra', 'destra', 'destra'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['sinistra', 'destra', 'sinistra', 'destra'])",
+      "answers": [
+        "struct('è_sicuro', ['sinistra', 'destra', 'sinistra', 'destra'])",
+        "struct('è_sicuro', ['sinistra', 'destra', 'sinistra', 'destra'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(E, ['sinistra', 'destra', 'sinistra', 'destra'], 6)",
+      "answers": [
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['niente', 'lupo', 'capra', 'cavolo', 'niente', 'capra'], ['sinistra', 'destra', 'sinistra', 'destra'], 6)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['niente', 'lupo', 'capra', 'cavolo', 'niente', 'capra'], ['sinistra', 'destra', 'sinistra', 'destra'], 6)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['niente', 'cavolo', 'capra', 'lupo', 'niente', 'capra'], ['sinistra', 'destra', 'sinistra', 'destra'], 6)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['niente', 'cavolo', 'capra', 'lupo', 'niente', 'capra'], ['sinistra', 'destra', 'sinistra', 'destra'], 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_con_il_carico(['sinistra', 'destra', 'sinistra', 'destra'], F, G)",
+      "answers": [
+        "passa_a_con_il_carico(['sinistra', 'destra', 'sinistra', 'destra'], ['destra', 'destra', 'sinistra', 'destra'], 'niente')",
+        "passa_a_con_il_carico(['sinistra', 'destra', 'sinistra', 'destra'], ['destra', 'destra', 'destra', 'destra'], 'capra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['destra', 'destra', 'sinistra', 'destra'])",
+      "answers": [
+        "struct('è_sicuro', ['destra', 'destra', 'sinistra', 'destra'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(H, ['destra', 'destra', 'sinistra', 'destra'], 5)",
+      "answers": [
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['lupo', 'capra', 'cavolo', 'niente', 'capra'], ['destra', 'destra', 'sinistra', 'destra'], 5)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['lupo', 'capra', 'cavolo', 'niente', 'capra'], ['destra', 'destra', 'sinistra', 'destra'], 5)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['cavolo', 'capra', 'lupo', 'niente', 'capra'], ['destra', 'destra', 'sinistra', 'destra'], 5)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['cavolo', 'capra', 'lupo', 'niente', 'capra'], ['destra', 'destra', 'sinistra', 'destra'], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_con_il_carico(['destra', 'destra', 'sinistra', 'destra'], I, J)",
+      "answers": [
+        "passa_a_con_il_carico(['destra', 'destra', 'sinistra', 'destra'], ['sinistra', 'destra', 'sinistra', 'destra'], 'niente')",
+        "passa_a_con_il_carico(['destra', 'destra', 'sinistra', 'destra'], ['sinistra', 'sinistra', 'sinistra', 'destra'], 'lupo')",
+        "passa_a_con_il_carico(['destra', 'destra', 'sinistra', 'destra'], ['sinistra', 'destra', 'sinistra', 'sinistra'], 'cavolo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(K, ['sinistra', 'destra', 'sinistra', 'destra'], 4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(L, ['destra', 'destra', 'sinistra', 'destra'], 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(M, ['sinistra', 'destra', 'sinistra', 'destra'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(N, ['destra', 'destra', 'sinistra', 'destra'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(O, ['sinistra', 'destra', 'sinistra', 'destra'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['sinistra', 'sinistra', 'sinistra', 'destra'])",
+      "answers": [
+        "struct('è_sicuro', ['sinistra', 'sinistra', 'sinistra', 'destra'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(O, ['sinistra', 'sinistra', 'sinistra', 'destra'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['sinistra', 'destra', 'sinistra', 'sinistra'])",
+      "answers": [
+        "struct('è_sicuro', ['sinistra', 'destra', 'sinistra', 'sinistra'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(O, ['sinistra', 'destra', 'sinistra', 'sinistra'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['destra', 'destra', 'destra', 'destra'])",
+      "answers": [
+        "struct('è_sicuro', ['destra', 'destra', 'destra', 'destra'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(N, ['destra', 'destra', 'destra', 'destra'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['sinistra', 'destra', 'destra', 'sinistra'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(M, ['sinistra', 'sinistra', 'sinistra', 'destra'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_con_il_carico(['sinistra', 'sinistra', 'sinistra', 'destra'], P, Q)",
+      "answers": [
+        "passa_a_con_il_carico(['sinistra', 'sinistra', 'sinistra', 'destra'], ['destra', 'sinistra', 'sinistra', 'destra'], 'niente')",
+        "passa_a_con_il_carico(['sinistra', 'sinistra', 'sinistra', 'destra'], ['destra', 'destra', 'sinistra', 'destra'], 'lupo')",
+        "passa_a_con_il_carico(['sinistra', 'sinistra', 'sinistra', 'destra'], ['destra', 'sinistra', 'destra', 'destra'], 'capra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['destra', 'sinistra', 'sinistra', 'destra'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['destra', 'sinistra', 'destra', 'destra'])",
+      "answers": [
+        "struct('è_sicuro', ['destra', 'sinistra', 'destra', 'destra'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(R, ['destra', 'sinistra', 'destra', 'destra'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_con_il_carico(['destra', 'sinistra', 'destra', 'destra'], S, T)",
+      "answers": [
+        "passa_a_con_il_carico(['destra', 'sinistra', 'destra', 'destra'], ['sinistra', 'sinistra', 'destra', 'destra'], 'niente')",
+        "passa_a_con_il_carico(['destra', 'sinistra', 'destra', 'destra'], ['sinistra', 'sinistra', 'sinistra', 'destra'], 'capra')",
+        "passa_a_con_il_carico(['destra', 'sinistra', 'destra', 'destra'], ['sinistra', 'sinistra', 'destra', 'sinistra'], 'cavolo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['sinistra', 'sinistra', 'destra', 'sinistra'])",
+      "answers": [
+        "struct('è_sicuro', ['sinistra', 'sinistra', 'destra', 'sinistra'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(U, ['sinistra', 'sinistra', 'destra', 'sinistra'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(M, ['sinistra', 'destra', 'sinistra', 'sinistra'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_con_il_carico(['sinistra', 'destra', 'sinistra', 'sinistra'], V, W)",
+      "answers": [
+        "passa_a_con_il_carico(['sinistra', 'destra', 'sinistra', 'sinistra'], ['destra', 'destra', 'sinistra', 'sinistra'], 'niente')",
+        "passa_a_con_il_carico(['sinistra', 'destra', 'sinistra', 'sinistra'], ['destra', 'destra', 'destra', 'sinistra'], 'capra')",
+        "passa_a_con_il_carico(['sinistra', 'destra', 'sinistra', 'sinistra'], ['destra', 'destra', 'sinistra', 'destra'], 'cavolo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['destra', 'destra', 'sinistra', 'sinistra'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['destra', 'destra', 'destra', 'sinistra'])",
+      "answers": [
+        "struct('è_sicuro', ['destra', 'destra', 'destra', 'sinistra'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(X, ['destra', 'destra', 'destra', 'sinistra'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_con_il_carico(['destra', 'destra', 'destra', 'sinistra'], Y, Z)",
+      "answers": [
+        "passa_a_con_il_carico(['destra', 'destra', 'destra', 'sinistra'], ['sinistra', 'destra', 'destra', 'sinistra'], 'niente')",
+        "passa_a_con_il_carico(['destra', 'destra', 'destra', 'sinistra'], ['sinistra', 'sinistra', 'destra', 'sinistra'], 'lupo')",
+        "passa_a_con_il_carico(['destra', 'destra', 'destra', 'sinistra'], ['sinistra', 'destra', 'sinistra', 'sinistra'], 'capra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(L, ['destra', 'destra', 'destra', 'destra'], 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(K, ['sinistra', 'sinistra', 'sinistra', 'destra'], 4)",
+      "answers": [
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['capra', 'cavolo', 'niente', 'capra'], ['sinistra', 'sinistra', 'sinistra', 'destra'], 4)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['capra', 'cavolo', 'niente', 'capra'], ['sinistra', 'sinistra', 'sinistra', 'destra'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(A1, ['destra', 'sinistra', 'destra', 'destra'], 3)",
+      "answers": [
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['cavolo', 'niente', 'capra'], ['destra', 'sinistra', 'destra', 'destra'], 3)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['cavolo', 'niente', 'capra'], ['destra', 'sinistra', 'destra', 'destra'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(B1, ['sinistra', 'sinistra', 'destra', 'sinistra'], 2)",
+      "answers": [
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['niente', 'capra'], ['sinistra', 'sinistra', 'destra', 'sinistra'], 2)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['niente', 'capra'], ['sinistra', 'sinistra', 'destra', 'sinistra'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_con_il_carico(['sinistra', 'sinistra', 'destra', 'sinistra'], C1, D1)",
+      "answers": [
+        "passa_a_con_il_carico(['sinistra', 'sinistra', 'destra', 'sinistra'], ['destra', 'sinistra', 'destra', 'sinistra'], 'niente')",
+        "passa_a_con_il_carico(['sinistra', 'sinistra', 'destra', 'sinistra'], ['destra', 'destra', 'destra', 'sinistra'], 'lupo')",
+        "passa_a_con_il_carico(['sinistra', 'sinistra', 'destra', 'sinistra'], ['destra', 'sinistra', 'destra', 'destra'], 'cavolo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['destra', 'sinistra', 'destra', 'sinistra'])",
+      "answers": [
+        "struct('è_sicuro', ['destra', 'sinistra', 'destra', 'sinistra'])",
+        "struct('è_sicuro', ['destra', 'sinistra', 'destra', 'sinistra'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(E1, ['destra', 'sinistra', 'destra', 'sinistra'], 1)",
+      "answers": [
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['capra'], ['destra', 'sinistra', 'destra', 'sinistra'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_con_il_carico(['destra', 'sinistra', 'destra', 'sinistra'], F1, G1)",
+      "answers": [
+        "passa_a_con_il_carico(['destra', 'sinistra', 'destra', 'sinistra'], ['sinistra', 'sinistra', 'destra', 'sinistra'], 'niente')",
+        "passa_a_con_il_carico(['destra', 'sinistra', 'destra', 'sinistra'], ['sinistra', 'sinistra', 'sinistra', 'sinistra'], 'capra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_sicuro', ['sinistra', 'sinistra', 'sinistra', 'sinistra'])",
+      "answers": [
+        "struct('è_sicuro', ['sinistra', 'sinistra', 'sinistra', 'sinistra'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(H1, ['sinistra', 'sinistra', 'sinistra', 'sinistra'], 0)",
+      "answers": [
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate([], ['sinistra', 'sinistra', 'sinistra', 'sinistra'], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(K, ['sinistra', 'destra', 'sinistra', 'sinistra'], 4)",
+      "answers": [
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['capra', 'lupo', 'niente', 'capra'], ['sinistra', 'destra', 'sinistra', 'sinistra'], 4)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['capra', 'lupo', 'niente', 'capra'], ['sinistra', 'destra', 'sinistra', 'sinistra'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(I1, ['destra', 'destra', 'destra', 'sinistra'], 3)",
+      "answers": [
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['lupo', 'niente', 'capra'], ['destra', 'destra', 'destra', 'sinistra'], 3)",
+        "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(['lupo', 'niente', 'capra'], ['destra', 'destra', 'destra', 'sinistra'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "porta_tutti_da_alla_riva_sinistra_in_al_massimo_traversate(H, ['destra', 'destra', 'destra', 'destra'], 5)",
+      "answers": []
+    }
+  ]
+}

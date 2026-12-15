@@ -2,7 +2,7 @@
 
 *Float arithmetic estimates the speed changes and travel time of a Hohmann transfer from Earth to Mars.*
 
-[orbital-transfer-design-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/orbital-transfer-design-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/orbital-transfer-design-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/orbital-transfer-design-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/orbital-transfer-design-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=orbital-transfer-design-pl)
+[orbital-transfer-design-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/orbital-transfer-design-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/orbital-transfer-design-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/orbital-transfer-design-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/orbital-transfer-design-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=orbital-transfer-design-pl)
 
 ## The question
 
@@ -66,5 +66,5 @@ place.
 ```sh
 node bin/eyemind.js examples/orbital-transfer-design-pl.pl
 node bin/eyemind.js --proof examples/orbital-transfer-design-pl.pl
-node bin/eyemind.js --check-proof examples/proof/orbital-transfer-design-pl.js examples/orbital-transfer-design-pl.pl
+node bin/eyemind.js --check-proof examples/proof/orbital-transfer-design-pl.jsonld examples/orbital-transfer-design-pl.pl
 ```

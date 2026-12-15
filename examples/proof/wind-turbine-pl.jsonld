@@ -1,0 +1,559 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['t456', 'problem_based_maintenance'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['t789', 'problem_based_maintenance'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['t456', 'time_based_maintenance'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['t456', 'age_based_maintenance'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['t456', 'performance_based_maintenance'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['t101', 'performance_based_maintenance'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 11)"
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_maintenance('t456', 'problem_based_maintenance')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Turbine",
+          "value": "'t456'"
+        },
+        {
+          "variable": "_0",
+          "value": "12"
+        },
+        {
+          "variable": "_1",
+          "value": "15"
+        },
+        {
+          "variable": "_2",
+          "value": "'vibration'"
+        },
+        {
+          "variable": "_3",
+          "value": "[]"
+        },
+        {
+          "variable": "_4",
+          "value": "78"
+        }
+      ],
+      "uses": [
+        "turbine('t456', 12, 15, ['vibration'], 78)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_maintenance('t789', 'problem_based_maintenance')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Turbine",
+          "value": "'t789'"
+        },
+        {
+          "variable": "_0",
+          "value": "8"
+        },
+        {
+          "variable": "_1",
+          "value": "7"
+        },
+        {
+          "variable": "_2",
+          "value": "'noise'"
+        },
+        {
+          "variable": "_3",
+          "value": "[]"
+        },
+        {
+          "variable": "_4",
+          "value": "85"
+        }
+      ],
+      "uses": [
+        "turbine('t789', 8, 7, ['noise'], 85)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_maintenance('t456', 'time_based_maintenance')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Turbine",
+          "value": "'t456'"
+        },
+        {
+          "variable": "_0",
+          "value": "12"
+        },
+        {
+          "variable": "LastMaint",
+          "value": "15"
+        },
+        {
+          "variable": "_1",
+          "value": "['vibration']"
+        },
+        {
+          "variable": "_2",
+          "value": "78"
+        },
+        {
+          "variable": "_3",
+          "value": "15"
+        }
+      ],
+      "uses": [
+        "turbine('t456', 12, 15, ['vibration'], 78)",
+        "once(or(and(is_number(15), unify(15, 15)), struct('$pl:eval', 15, 15)))",
+        "ge(15, 12)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_maintenance('t456', 'age_based_maintenance')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Turbine",
+          "value": "'t456'"
+        },
+        {
+          "variable": "Age",
+          "value": "12"
+        },
+        {
+          "variable": "LastMaint",
+          "value": "15"
+        },
+        {
+          "variable": "_0",
+          "value": "['vibration']"
+        },
+        {
+          "variable": "_1",
+          "value": "78"
+        },
+        {
+          "variable": "_2",
+          "value": "12"
+        },
+        {
+          "variable": "_3",
+          "value": "15"
+        }
+      ],
+      "uses": [
+        "turbine('t456', 12, 15, ['vibration'], 78)",
+        "once(or(and(is_number(12), unify(12, 12)), struct('$pl:eval', 12, 12)))",
+        "gt(12, 10)",
+        "once(or(and(is_number(15), unify(15, 15)), struct('$pl:eval', 15, 15)))",
+        "ge(15, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_maintenance('t456', 'performance_based_maintenance')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Turbine",
+          "value": "'t456'"
+        },
+        {
+          "variable": "_0",
+          "value": "12"
+        },
+        {
+          "variable": "_1",
+          "value": "15"
+        },
+        {
+          "variable": "_2",
+          "value": "['vibration']"
+        },
+        {
+          "variable": "Efficiency",
+          "value": "78"
+        },
+        {
+          "variable": "_3",
+          "value": "78"
+        }
+      ],
+      "uses": [
+        "turbine('t456', 12, 15, ['vibration'], 78)",
+        "once(or(and(is_number(78), unify(78, 78)), struct('$pl:eval', 78, 78)))",
+        "lt(78, 80)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "needs_maintenance('t101', 'performance_based_maintenance')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Turbine",
+          "value": "'t101'"
+        },
+        {
+          "variable": "_0",
+          "value": "15"
+        },
+        {
+          "variable": "_1",
+          "value": "5"
+        },
+        {
+          "variable": "_2",
+          "value": "[]"
+        },
+        {
+          "variable": "Efficiency",
+          "value": "65"
+        },
+        {
+          "variable": "_3",
+          "value": "65"
+        }
+      ],
+      "uses": [
+        "turbine('t101', 15, 5, [], 65)",
+        "once(or(and(is_number(65), unify(65, 65)), struct('$pl:eval', 65, 65)))",
+        "lt(65, 80)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "needs_maintenance(A, B)",
+      "facts": [
+        "needs_maintenance('t456', 'problem_based_maintenance')",
+        "needs_maintenance('t789', 'problem_based_maintenance')",
+        "needs_maintenance('t456', 'time_based_maintenance')",
+        "needs_maintenance('t456', 'age_based_maintenance')",
+        "needs_maintenance('t456', 'performance_based_maintenance')",
+        "needs_maintenance('t101', 'performance_based_maintenance')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['t456', 'problem_based_maintenance'])",
+        "struct('$pl:answer', 1, ['t789', 'problem_based_maintenance'])",
+        "struct('$pl:answer', 1, ['t456', 'time_based_maintenance'])",
+        "struct('$pl:answer', 1, ['t456', 'age_based_maintenance'])",
+        "struct('$pl:answer', 1, ['t456', 'performance_based_maintenance'])",
+        "struct('$pl:answer', 1, ['t101', 'performance_based_maintenance'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_maintenance(C, D)",
+      "answers": [
+        "needs_maintenance('t456', 'problem_based_maintenance')",
+        "needs_maintenance('t789', 'problem_based_maintenance')",
+        "needs_maintenance('t456', 'time_based_maintenance')",
+        "needs_maintenance('t456', 'age_based_maintenance')",
+        "needs_maintenance('t456', 'performance_based_maintenance')",
+        "needs_maintenance('t101', 'performance_based_maintenance')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [E])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_maintenance('t123', F)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_maintenance('t456', 'time_based_maintenance')",
+      "answers": [
+        "needs_maintenance('t456', 'time_based_maintenance')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_maintenance('t456', 'age_based_maintenance')",
+      "answers": [
+        "needs_maintenance('t456', 'age_based_maintenance')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_maintenance('t456', 'problem_based_maintenance')",
+      "answers": [
+        "needs_maintenance('t456', 'problem_based_maintenance')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_maintenance('t456', 'performance_based_maintenance')",
+      "answers": [
+        "needs_maintenance('t456', 'performance_based_maintenance')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_maintenance('t789', 'problem_based_maintenance')",
+      "answers": [
+        "needs_maintenance('t789', 'problem_based_maintenance')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_maintenance('t101', 'performance_based_maintenance')",
+      "answers": [
+        "needs_maintenance('t101', 'performance_based_maintenance')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['t101', 'performance_based_maintenance'], ['t456', 'age_based_maintenance'], ['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], _6)",
+      "answers": [
+        "struct('$pl:distinct', [['t101', 'performance_based_maintenance'], ['t456', 'age_based_maintenance'], ['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], [['t101', 'performance_based_maintenance'], ['t456', 'age_based_maintenance'], ['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['t456', 'age_based_maintenance'], ['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], H)",
+      "answers": [
+        "struct('$pl:distinct', [['t456', 'age_based_maintenance'], ['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], [['t456', 'age_based_maintenance'], ['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], I)",
+      "answers": [
+        "struct('$pl:distinct', [['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], [['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], J)",
+      "answers": [
+        "struct('$pl:distinct', [['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], [['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], K)",
+      "answers": [
+        "struct('$pl:distinct', [['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], [['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['t789', 'problem_based_maintenance']], L)",
+      "answers": [
+        "struct('$pl:distinct', [['t789', 'problem_based_maintenance']], [['t789', 'problem_based_maintenance']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['t101', 'performance_based_maintenance'], ['t456', 'age_based_maintenance'], ['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], _12)",
+      "answers": [
+        "struct('$pl:count', [['t101', 'performance_based_maintenance'], ['t456', 'age_based_maintenance'], ['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['t101', 'performance_based_maintenance'], ['t456', 'age_based_maintenance'], ['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], 0, N)",
+      "answers": [
+        "struct('$pl:count', [['t101', 'performance_based_maintenance'], ['t456', 'age_based_maintenance'], ['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], 0, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['t456', 'age_based_maintenance'], ['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], 1, O)",
+      "answers": [
+        "struct('$pl:count', [['t456', 'age_based_maintenance'], ['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], 1, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], 2, P)",
+      "answers": [
+        "struct('$pl:count', [['t456', 'performance_based_maintenance'], ['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], 2, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], 3, Q)",
+      "answers": [
+        "struct('$pl:count', [['t456', 'problem_based_maintenance'], ['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], 3, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], 4, R)",
+      "answers": [
+        "struct('$pl:count', [['t456', 'time_based_maintenance'], ['t789', 'problem_based_maintenance']], 4, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['t789', 'problem_based_maintenance']], 5, S)",
+      "answers": [
+        "struct('$pl:count', [['t789', 'problem_based_maintenance']], 5, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 6, T)",
+      "answers": [
+        "struct('$pl:count', [], 6, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 10)",
+      "answers": [
+        "struct('$pl:check', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [], _20)",
+      "answers": [
+        "struct('$pl:distinct', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], _21)",
+      "answers": [
+        "struct('$pl:count', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 0, W)",
+      "answers": [
+        "struct('$pl:count', [], 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 11)",
+      "answers": [
+        "struct('$pl:check', 11)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "needs_maintenance('t101', 'age_based_maintenance')",
+      "answers": []
+    }
+  ]
+}

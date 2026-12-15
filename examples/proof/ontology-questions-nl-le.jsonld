@@ -1,0 +1,54 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['instanties van', iri('https://example.org/research-catalog#Study')], 'individuen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['instanties van', iri('https://example.org/research-catalog#Replication')], 'individuen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['instanties van', iri('https://example.org/research-catalog#Dataset')], 'individuen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['onderscheid', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definitie')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['verbonden paren', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'paren')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['omgekeerde verbanden', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'overeenkomende paren')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'vragen', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['instanties van', iri('https://example.org/research-catalog#Study')], 'individuen')",
+        "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['instanties van', iri('https://example.org/research-catalog#Replication')], 'individuen')",
+        "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['instanties van', iri('https://example.org/research-catalog#Dataset')], 'individuen')",
+        "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['onderscheid', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definitie')",
+        "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['verbonden paren', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'paren')",
+        "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['omgekeerde verbanden', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'overeenkomende paren')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "de_ontologie_stelt_vraag_voor_met_antwoordvorm('onderzoekscatalogus', D, E)",
+      "answers": [
+        "de_ontologie_stelt_vraag_voor_met_antwoordvorm('onderzoekscatalogus', ['instanties van', iri('https://example.org/research-catalog#Study')], 'individuen')",
+        "de_ontologie_stelt_vraag_voor_met_antwoordvorm('onderzoekscatalogus', ['instanties van', iri('https://example.org/research-catalog#Replication')], 'individuen')",
+        "de_ontologie_stelt_vraag_voor_met_antwoordvorm('onderzoekscatalogus', ['instanties van', iri('https://example.org/research-catalog#Dataset')], 'individuen')",
+        "de_ontologie_stelt_vraag_voor_met_antwoordvorm('onderzoekscatalogus', ['onderscheid', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definitie')",
+        "de_ontologie_stelt_vraag_voor_met_antwoordvorm('onderzoekscatalogus', ['verbonden paren', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'paren')",
+        "de_ontologie_stelt_vraag_voor_met_antwoordvorm('onderzoekscatalogus', ['omgekeerde verbanden', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'overeenkomende paren')"
+      ]
+    }
+  ]
+}

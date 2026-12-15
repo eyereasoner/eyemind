@@ -1,0 +1,18 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 6,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Ada', 'Ada', 'mayor-de-65', 'fecha-de-nacimiento')",
+    "struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Ada', 'Ada', 'ingresos-bajo-límite', 'dato-de-ingresos')",
+    "struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Bo', 'Bo', 'mayor-de-65', 'confirmación-de-prueba')",
+    "struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Bo', 'Bo', 'ingresos-bajo-límite', 'confirmación-de-prueba')",
+    "struct('le:answer', 'tarjeta de descuento', 'solicitudes ficticias', 'solicitud-Ada', 'Ada')",
+    "struct('le:answer', 'tarjeta de descuento', 'solicitudes ficticias', 'solicitud-Bo', 'Bo')"
+  ],
+  "halted": false,
+  "failures": []
+}

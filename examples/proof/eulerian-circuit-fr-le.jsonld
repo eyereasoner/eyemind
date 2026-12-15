@@ -1,0 +1,1076 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'six sommets', 'v1', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'six sommets', 'v2', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'six sommets', 'v3', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'six sommets', 'v4', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'six sommets', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'six sommets', 'v6', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'chaîne ouverte', 'v1', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'chaîne ouverte', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'chaîne ouverte', 'v3', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'deux triangles', 'v1', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'deux triangles', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'deux triangles', 'v3', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'deux triangles', 'v4', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'deux triangles', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'degrés', 'deux triangles', 'v6', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuits', 'six sommets', 'circuit présent')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuits', 'chaîne ouverte', 'degré impair')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuits', 'deux triangles', 'non connexe')"
+    },
+    {
+      "@type": "Step",
+      "fact": "est_accessible('six sommets', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'six sommets'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "est_le_sommet_initial('six sommets', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "est_accessible('chaîne ouverte', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'chaîne ouverte'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "est_le_sommet_initial('chaîne ouverte', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "est_accessible('deux triangles', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'deux triangles'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "est_le_sommet_initial('deux triangles', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "est_accessible('six sommets', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'six sommets'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "est_accessible('six sommets', 'v1')",
+        "struct('est_adjacent_à', 'six sommets', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "est_accessible('six sommets', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'six sommets'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "est_accessible('six sommets', 'v1')",
+        "struct('est_adjacent_à', 'six sommets', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "est_accessible('six sommets', 'v5')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'six sommets'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v5'"
+        }
+      ],
+      "uses": [
+        "est_accessible('six sommets', 'v1')",
+        "struct('est_adjacent_à', 'six sommets', 'v1', 'v5')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "est_accessible('six sommets', 'v6')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'six sommets'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v6'"
+        }
+      ],
+      "uses": [
+        "est_accessible('six sommets', 'v1')",
+        "struct('est_adjacent_à', 'six sommets', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "est_accessible('chaîne ouverte', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'chaîne ouverte'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "est_accessible('chaîne ouverte', 'v1')",
+        "struct('est_adjacent_à', 'chaîne ouverte', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "est_accessible('deux triangles', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'deux triangles'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "est_accessible('deux triangles', 'v1')",
+        "struct('est_adjacent_à', 'deux triangles', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "est_accessible('deux triangles', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'deux triangles'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "est_accessible('deux triangles', 'v1')",
+        "struct('est_adjacent_à', 'deux triangles', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "est_accessible('six sommets', 'v4')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'six sommets'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v4'"
+        }
+      ],
+      "uses": [
+        "est_accessible('six sommets', 'v2')",
+        "struct('est_adjacent_à', 'six sommets', 'v2', 'v4')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "est_accessible('chaîne ouverte', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'chaîne ouverte'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "est_accessible('chaîne ouverte', 'v2')",
+        "struct('est_adjacent_à', 'chaîne ouverte', 'v2', 'v3')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "est_accessible(A, B)",
+      "facts": [
+        "est_accessible('six sommets', 'v1')",
+        "est_accessible('chaîne ouverte', 'v1')",
+        "est_accessible('deux triangles', 'v1')",
+        "est_accessible('six sommets', 'v2')",
+        "est_accessible('six sommets', 'v3')",
+        "est_accessible('six sommets', 'v5')",
+        "est_accessible('six sommets', 'v6')",
+        "est_accessible('chaîne ouverte', 'v2')",
+        "est_accessible('deux triangles', 'v2')",
+        "est_accessible('deux triangles', 'v3')",
+        "est_accessible('six sommets', 'v4')",
+        "est_accessible('chaîne ouverte', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'degrés', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'degrés', 'six sommets', 'v1', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v1', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v1', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v1', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v2', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v2', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v2', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v3', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v3', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v4', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v4', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v2', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v3', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v5', 2)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v6', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v3', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v4', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v6', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v4', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v6', 4)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v5', 2)",
+        "struct('le:answer', 'degrés', 'six sommets', 'v6', 4)",
+        "struct('le:answer', 'degrés', 'chaîne ouverte', 'v1', 1)",
+        "struct('le:answer', 'degrés', 'chaîne ouverte', 'v2', 2)",
+        "struct('le:answer', 'degrés', 'chaîne ouverte', 'v2', 2)",
+        "struct('le:answer', 'degrés', 'chaîne ouverte', 'v3', 1)",
+        "struct('le:answer', 'degrés', 'deux triangles', 'v1', 2)",
+        "struct('le:answer', 'degrés', 'deux triangles', 'v2', 2)",
+        "struct('le:answer', 'degrés', 'deux triangles', 'v3', 2)",
+        "struct('le:answer', 'degrés', 'deux triangles', 'v4', 2)",
+        "struct('le:answer', 'degrés', 'deux triangles', 'v5', 2)",
+        "struct('le:answer', 'degrés', 'deux triangles', 'v6', 2)",
+        "struct('le:answer', 'degrés', 'deux triangles', 'v2', 2)",
+        "struct('le:answer', 'degrés', 'deux triangles', 'v3', 2)",
+        "struct('le:answer', 'degrés', 'deux triangles', 'v1', 2)",
+        "struct('le:answer', 'degrés', 'deux triangles', 'v5', 2)",
+        "struct('le:answer', 'degrés', 'deux triangles', 'v6', 2)",
+        "struct('le:answer', 'degrés', 'deux triangles', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_degré', 'six sommets', D, E)",
+      "answers": [
+        "struct('a_pour_degré', 'six sommets', 'v1', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v1', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v1', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v1', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v2', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v2', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v2', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v3', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v3', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v4', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v4', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v2', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v3', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v5', 2)",
+        "struct('a_pour_degré', 'six sommets', 'v6', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v3', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v4', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v6', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v4', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v6', 4)",
+        "struct('a_pour_degré', 'six sommets', 'v5', 2)",
+        "struct('a_pour_degré', 'six sommets', 'v6', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_le_graphe', 'six sommets', F)",
+      "answers": [
+        "struct('appartient_à_le_graphe', 'six sommets', 'v1')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v1')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v1')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v1')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v2')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v2')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v2')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v3')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v3')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v4')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v4')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v2')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v3')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v5')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v6')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v3')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v4')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v6')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v4')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v6')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v5')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'six sommets', G, H)",
+      "answers": [
+        "struct('est_adjacent_à', 'six sommets', 'v1', 'v2')",
+        "struct('est_adjacent_à', 'six sommets', 'v1', 'v3')",
+        "struct('est_adjacent_à', 'six sommets', 'v1', 'v5')",
+        "struct('est_adjacent_à', 'six sommets', 'v1', 'v6')",
+        "struct('est_adjacent_à', 'six sommets', 'v2', 'v3')",
+        "struct('est_adjacent_à', 'six sommets', 'v2', 'v4')",
+        "struct('est_adjacent_à', 'six sommets', 'v2', 'v6')",
+        "struct('est_adjacent_à', 'six sommets', 'v3', 'v4')",
+        "struct('est_adjacent_à', 'six sommets', 'v3', 'v6')",
+        "struct('est_adjacent_à', 'six sommets', 'v4', 'v5')",
+        "struct('est_adjacent_à', 'six sommets', 'v4', 'v6')",
+        "struct('est_adjacent_à', 'six sommets', 'v2', 'v1')",
+        "struct('est_adjacent_à', 'six sommets', 'v3', 'v1')",
+        "struct('est_adjacent_à', 'six sommets', 'v5', 'v1')",
+        "struct('est_adjacent_à', 'six sommets', 'v6', 'v1')",
+        "struct('est_adjacent_à', 'six sommets', 'v3', 'v2')",
+        "struct('est_adjacent_à', 'six sommets', 'v4', 'v2')",
+        "struct('est_adjacent_à', 'six sommets', 'v6', 'v2')",
+        "struct('est_adjacent_à', 'six sommets', 'v4', 'v3')",
+        "struct('est_adjacent_à', 'six sommets', 'v6', 'v3')",
+        "struct('est_adjacent_à', 'six sommets', 'v5', 'v4')",
+        "struct('est_adjacent_à', 'six sommets', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'six sommets', 'v1', I)",
+      "answers": [
+        "struct('est_adjacent_à', 'six sommets', 'v1', 'v2')",
+        "struct('est_adjacent_à', 'six sommets', 'v1', 'v3')",
+        "struct('est_adjacent_à', 'six sommets', 'v1', 'v5')",
+        "struct('est_adjacent_à', 'six sommets', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v5', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v5', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v5', 'v6'], K)",
+      "answers": [
+        "struct('le:count', ['v3', 'v5', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5', 'v6'], L)",
+      "answers": [
+        "struct('le:count', ['v5', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v6'], M)",
+      "answers": [
+        "struct('le:count', ['v6'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', [], N)",
+      "answers": [
+        "struct('le:count', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'six sommets', 'v2', I)",
+      "answers": [
+        "struct('est_adjacent_à', 'six sommets', 'v2', 'v3')",
+        "struct('est_adjacent_à', 'six sommets', 'v2', 'v4')",
+        "struct('est_adjacent_à', 'six sommets', 'v2', 'v6')",
+        "struct('est_adjacent_à', 'six sommets', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4', 'v6'], O)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v6'], P)",
+      "answers": [
+        "struct('le:count', ['v4', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'six sommets', 'v3', I)",
+      "answers": [
+        "struct('est_adjacent_à', 'six sommets', 'v3', 'v4')",
+        "struct('est_adjacent_à', 'six sommets', 'v3', 'v6')",
+        "struct('est_adjacent_à', 'six sommets', 'v3', 'v1')",
+        "struct('est_adjacent_à', 'six sommets', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v4', 'v6'], Q)",
+      "answers": [
+        "struct('le:count', ['v2', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'six sommets', 'v4', I)",
+      "answers": [
+        "struct('est_adjacent_à', 'six sommets', 'v4', 'v5')",
+        "struct('est_adjacent_à', 'six sommets', 'v4', 'v6')",
+        "struct('est_adjacent_à', 'six sommets', 'v4', 'v2')",
+        "struct('est_adjacent_à', 'six sommets', 'v4', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'six sommets', 'v5', I)",
+      "answers": [
+        "struct('est_adjacent_à', 'six sommets', 'v5', 'v1')",
+        "struct('est_adjacent_à', 'six sommets', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4'], R)",
+      "answers": [
+        "struct('le:count', ['v4'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'six sommets', 'v6', I)",
+      "answers": [
+        "struct('est_adjacent_à', 'six sommets', 'v6', 'v1')",
+        "struct('est_adjacent_à', 'six sommets', 'v6', 'v2')",
+        "struct('est_adjacent_à', 'six sommets', 'v6', 'v3')",
+        "struct('est_adjacent_à', 'six sommets', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v3', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v3', 'v4'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v4'], S)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v4'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4'], T)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_degré', 'chaîne ouverte', D, E)",
+      "answers": [
+        "struct('a_pour_degré', 'chaîne ouverte', 'v1', 1)",
+        "struct('a_pour_degré', 'chaîne ouverte', 'v2', 2)",
+        "struct('a_pour_degré', 'chaîne ouverte', 'v2', 2)",
+        "struct('a_pour_degré', 'chaîne ouverte', 'v3', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_le_graphe', 'chaîne ouverte', U)",
+      "answers": [
+        "struct('appartient_à_le_graphe', 'chaîne ouverte', 'v1')",
+        "struct('appartient_à_le_graphe', 'chaîne ouverte', 'v2')",
+        "struct('appartient_à_le_graphe', 'chaîne ouverte', 'v2')",
+        "struct('appartient_à_le_graphe', 'chaîne ouverte', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'chaîne ouverte', V, W)",
+      "answers": [
+        "struct('est_adjacent_à', 'chaîne ouverte', 'v1', 'v2')",
+        "struct('est_adjacent_à', 'chaîne ouverte', 'v2', 'v3')",
+        "struct('est_adjacent_à', 'chaîne ouverte', 'v2', 'v1')",
+        "struct('est_adjacent_à', 'chaîne ouverte', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'chaîne ouverte', 'v1', X)",
+      "answers": [
+        "struct('est_adjacent_à', 'chaîne ouverte', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2'], Y)",
+      "answers": [
+        "struct('le:count', ['v2'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'chaîne ouverte', 'v2', X)",
+      "answers": [
+        "struct('est_adjacent_à', 'chaîne ouverte', 'v2', 'v3')",
+        "struct('est_adjacent_à', 'chaîne ouverte', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3'], Y)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3'], Z)",
+      "answers": [
+        "struct('le:count', ['v3'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'chaîne ouverte', 'v3', X)",
+      "answers": [
+        "struct('est_adjacent_à', 'chaîne ouverte', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_degré', 'deux triangles', D, E)",
+      "answers": [
+        "struct('a_pour_degré', 'deux triangles', 'v1', 2)",
+        "struct('a_pour_degré', 'deux triangles', 'v2', 2)",
+        "struct('a_pour_degré', 'deux triangles', 'v3', 2)",
+        "struct('a_pour_degré', 'deux triangles', 'v4', 2)",
+        "struct('a_pour_degré', 'deux triangles', 'v5', 2)",
+        "struct('a_pour_degré', 'deux triangles', 'v6', 2)",
+        "struct('a_pour_degré', 'deux triangles', 'v2', 2)",
+        "struct('a_pour_degré', 'deux triangles', 'v3', 2)",
+        "struct('a_pour_degré', 'deux triangles', 'v1', 2)",
+        "struct('a_pour_degré', 'deux triangles', 'v5', 2)",
+        "struct('a_pour_degré', 'deux triangles', 'v6', 2)",
+        "struct('a_pour_degré', 'deux triangles', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_le_graphe', 'deux triangles', A1)",
+      "answers": [
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v1')",
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v2')",
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v3')",
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v4')",
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v5')",
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v6')",
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v2')",
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v3')",
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v1')",
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v5')",
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v6')",
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'deux triangles', B1, C1)",
+      "answers": [
+        "struct('est_adjacent_à', 'deux triangles', 'v1', 'v2')",
+        "struct('est_adjacent_à', 'deux triangles', 'v2', 'v3')",
+        "struct('est_adjacent_à', 'deux triangles', 'v3', 'v1')",
+        "struct('est_adjacent_à', 'deux triangles', 'v4', 'v5')",
+        "struct('est_adjacent_à', 'deux triangles', 'v5', 'v6')",
+        "struct('est_adjacent_à', 'deux triangles', 'v6', 'v4')",
+        "struct('est_adjacent_à', 'deux triangles', 'v2', 'v1')",
+        "struct('est_adjacent_à', 'deux triangles', 'v3', 'v2')",
+        "struct('est_adjacent_à', 'deux triangles', 'v1', 'v3')",
+        "struct('est_adjacent_à', 'deux triangles', 'v5', 'v4')",
+        "struct('est_adjacent_à', 'deux triangles', 'v6', 'v5')",
+        "struct('est_adjacent_à', 'deux triangles', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'deux triangles', 'v1', D1)",
+      "answers": [
+        "struct('est_adjacent_à', 'deux triangles', 'v1', 'v2')",
+        "struct('est_adjacent_à', 'deux triangles', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3'], E1)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'deux triangles', 'v2', D1)",
+      "answers": [
+        "struct('est_adjacent_à', 'deux triangles', 'v2', 'v3')",
+        "struct('est_adjacent_à', 'deux triangles', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'deux triangles', 'v3', D1)",
+      "answers": [
+        "struct('est_adjacent_à', 'deux triangles', 'v3', 'v1')",
+        "struct('est_adjacent_à', 'deux triangles', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2'], E1)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'deux triangles', 'v4', D1)",
+      "answers": [
+        "struct('est_adjacent_à', 'deux triangles', 'v4', 'v5')",
+        "struct('est_adjacent_à', 'deux triangles', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'deux triangles', 'v5', D1)",
+      "answers": [
+        "struct('est_adjacent_à', 'deux triangles', 'v5', 'v6')",
+        "struct('est_adjacent_à', 'deux triangles', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('est_adjacent_à', 'deux triangles', 'v6', D1)",
+      "answers": [
+        "struct('est_adjacent_à', 'deux triangles', 'v6', 'v4')",
+        "struct('est_adjacent_à', 'deux triangles', 'v6', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v5'], E1)",
+      "answers": [
+        "struct('le:count', ['v4', 'v5'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5'], F1)",
+      "answers": [
+        "struct('le:count', ['v5'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'circuits', G1, H1)",
+      "answers": [
+        "struct('le:answer', 'circuits', 'six sommets', 'circuit présent')",
+        "struct('le:answer', 'circuits', 'six sommets', 'circuit présent')",
+        "struct('le:answer', 'circuits', 'six sommets', 'circuit présent')",
+        "struct('le:answer', 'circuits', 'six sommets', 'circuit présent')",
+        "struct('le:answer', 'circuits', 'chaîne ouverte', 'degré impair')",
+        "struct('le:answer', 'circuits', 'chaîne ouverte', 'degré impair')",
+        "struct('le:answer', 'circuits', 'deux triangles', 'non connexe')",
+        "struct('le:answer', 'circuits', 'deux triangles', 'non connexe')",
+        "struct('le:answer', 'circuits', 'deux triangles', 'non connexe')",
+        "struct('le:answer', 'circuits', 'deux triangles', 'non connexe')",
+        "struct('le:answer', 'circuits', 'deux triangles', 'non connexe')",
+        "struct('le:answer', 'circuits', 'deux triangles', 'non connexe')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_graphe_reçoit_le_verdict', 'six sommets', I1)",
+      "answers": [
+        "struct('le_graphe_reçoit_le_verdict', 'six sommets', 'circuit présent')",
+        "struct('le_graphe_reçoit_le_verdict', 'six sommets', 'circuit présent')",
+        "struct('le_graphe_reçoit_le_verdict', 'six sommets', 'circuit présent')",
+        "struct('le_graphe_reçoit_le_verdict', 'six sommets', 'circuit présent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('six sommets', 'v1')",
+      "answers": [
+        "est_accessible('six sommets', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('six sommets', 'v2')",
+      "answers": [
+        "est_accessible('six sommets', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('six sommets', 'v3')",
+      "answers": [
+        "est_accessible('six sommets', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('six sommets', 'v4')",
+      "answers": [
+        "est_accessible('six sommets', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('six sommets', 'v5')",
+      "answers": [
+        "est_accessible('six sommets', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('six sommets', 'v6')",
+      "answers": [
+        "est_accessible('six sommets', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_le_graphe', 'six sommets', 'v1')",
+      "answers": [
+        "struct('appartient_à_le_graphe', 'six sommets', 'v1')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v1')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v1')",
+        "struct('appartient_à_le_graphe', 'six sommets', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_graphe_reçoit_le_verdict#1', 'six sommets', 'non connexe')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_graphe_reçoit_le_verdict#1', 'six sommets', 'degré impair')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_graphe_reçoit_le_verdict', 'chaîne ouverte', I1)",
+      "answers": [
+        "struct('le_graphe_reçoit_le_verdict', 'chaîne ouverte', 'degré impair')",
+        "struct('le_graphe_reçoit_le_verdict', 'chaîne ouverte', 'degré impair')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('chaîne ouverte', 'v1')",
+      "answers": [
+        "est_accessible('chaîne ouverte', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('chaîne ouverte', 'v2')",
+      "answers": [
+        "est_accessible('chaîne ouverte', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('chaîne ouverte', 'v3')",
+      "answers": [
+        "est_accessible('chaîne ouverte', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_le_graphe', 'chaîne ouverte', 'v1')",
+      "answers": [
+        "struct('appartient_à_le_graphe', 'chaîne ouverte', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_graphe_reçoit_le_verdict#1', 'chaîne ouverte', 'non connexe')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_graphe_reçoit_le_verdict#1', 'chaîne ouverte', 'degré impair')",
+      "answers": [
+        "struct('le_graphe_reçoit_le_verdict#1', 'chaîne ouverte', 'degré impair')",
+        "struct('le_graphe_reçoit_le_verdict#1', 'chaîne ouverte', 'degré impair')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_graphe_reçoit_le_verdict', 'deux triangles', I1)",
+      "answers": [
+        "struct('le_graphe_reçoit_le_verdict', 'deux triangles', 'non connexe')",
+        "struct('le_graphe_reçoit_le_verdict', 'deux triangles', 'non connexe')",
+        "struct('le_graphe_reçoit_le_verdict', 'deux triangles', 'non connexe')",
+        "struct('le_graphe_reçoit_le_verdict', 'deux triangles', 'non connexe')",
+        "struct('le_graphe_reçoit_le_verdict', 'deux triangles', 'non connexe')",
+        "struct('le_graphe_reçoit_le_verdict', 'deux triangles', 'non connexe')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('deux triangles', 'v1')",
+      "answers": [
+        "est_accessible('deux triangles', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('deux triangles', 'v2')",
+      "answers": [
+        "est_accessible('deux triangles', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('deux triangles', 'v3')",
+      "answers": [
+        "est_accessible('deux triangles', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('deux triangles', 'v4')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('deux triangles', 'v5')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible('deux triangles', 'v6')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_le_graphe', 'deux triangles', 'v1')",
+      "answers": [
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v1')",
+        "struct('appartient_à_le_graphe', 'deux triangles', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_graphe_reçoit_le_verdict#1', 'deux triangles', 'non connexe')",
+      "answers": [
+        "struct('le_graphe_reçoit_le_verdict#1', 'deux triangles', 'non connexe')",
+        "struct('le_graphe_reçoit_le_verdict#1', 'deux triangles', 'non connexe')",
+        "struct('le_graphe_reçoit_le_verdict#1', 'deux triangles', 'non connexe')",
+        "struct('le_graphe_reçoit_le_verdict#1', 'deux triangles', 'non connexe')",
+        "struct('le_graphe_reçoit_le_verdict#1', 'deux triangles', 'non connexe')",
+        "struct('le_graphe_reçoit_le_verdict#1', 'deux triangles', 'non connexe')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_accessible(J1, K1)",
+      "answers": [
+        "est_accessible('six sommets', 'v1')",
+        "est_accessible('chaîne ouverte', 'v1')",
+        "est_accessible('deux triangles', 'v1')",
+        "est_accessible('six sommets', 'v2')",
+        "est_accessible('six sommets', 'v3')",
+        "est_accessible('six sommets', 'v5')",
+        "est_accessible('six sommets', 'v6')",
+        "est_accessible('chaîne ouverte', 'v2')",
+        "est_accessible('deux triangles', 'v2')",
+        "est_accessible('deux triangles', 'v3')",
+        "est_accessible('six sommets', 'v4')",
+        "est_accessible('chaîne ouverte', 'v3')"
+      ]
+    }
+  ]
+}

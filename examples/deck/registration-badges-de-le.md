@@ -1,6 +1,6 @@
 # Besucherausweise
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-en-le)
 
@@ -32,5 +32,5 @@ Das Urteil **checked** bestätigt beide Ausweise und ordnet Bob seinen Ausweis z
 
 ```sh
 node bin/eyemind.js examples/registration-badges-de.le
-node bin/eyemind.js --check-proof examples/proof/registration-badges-de-le.js examples/registration-badges-de.le
+node bin/eyemind.js --check-proof examples/proof/registration-badges-de-le.jsonld examples/registration-badges-de.le
 ```

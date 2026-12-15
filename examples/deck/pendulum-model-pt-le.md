@@ -1,6 +1,6 @@
 # Um modelo de pêndulo com grandezas
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-pt-le.js) · [Relatório](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-pt-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-pt-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-pt-le.jsonld) · [Relatório](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-pt-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-pt-le)
 
 [Todas as versões](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-en-le)
 
@@ -39,5 +39,5 @@ O veredito **checked** confirma a conversão, o cálculo e os dois testes sob as
 
 ```sh
 node bin/eyemind.js examples/pendulum-model-pt.le
-node bin/eyemind.js --check-proof examples/proof/pendulum-model-pt-le.js examples/pendulum-model-pt.le
+node bin/eyemind.js --check-proof examples/proof/pendulum-model-pt-le.jsonld examples/pendulum-model-pt.le
 ```

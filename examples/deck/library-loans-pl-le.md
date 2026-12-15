@@ -1,6 +1,6 @@
 # Wypożyczenia biblioteczne w RDF
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-pl.le) · [Dane](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-pl.ttl) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-pl.le) · [Dane](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-pl.ttl) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-en-le)
 
@@ -31,5 +31,5 @@ Werdykt **checked** potwierdza, że tylko lib:loan1 jest po terminie, a przypomn
 
 ```sh
 node bin/eyemind.js examples/library-loans-pl.le examples/data/library-loans-pl.ttl
-node bin/eyemind.js --check-proof examples/proof/library-loans-pl-le.js examples/library-loans-pl.le examples/data/library-loans-pl.ttl
+node bin/eyemind.js --check-proof examples/proof/library-loans-pl-le.jsonld examples/library-loans-pl.le examples/data/library-loans-pl.ttl
 ```

@@ -1,0 +1,13 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 1,
+  "steps": 66,
+  "answers": [
+    "result_rdf(iri('http://example.org/network#trip'), iri('http://example.org/network#shortest'), 6, 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

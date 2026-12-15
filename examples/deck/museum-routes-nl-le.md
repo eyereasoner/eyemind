@@ -1,6 +1,6 @@
 # Routes door het museum
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-en-le)
 
@@ -36,5 +36,5 @@ Het oordeel **checked** bevestigt de toegangsgarantie als alle drie de zalen een
 
 ```sh
 node bin/eyemind.js examples/museum-routes-nl.le
-node bin/eyemind.js --check-proof examples/proof/museum-routes-nl-le.js examples/museum-routes-nl.le
+node bin/eyemind.js --check-proof examples/proof/museum-routes-nl-le.jsonld examples/museum-routes-nl.le
 ```

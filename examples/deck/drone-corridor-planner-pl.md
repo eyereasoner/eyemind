@@ -2,7 +2,7 @@
 
 *Tabled recursion over compound states lists every bounded route that meets a belief and cost threshold.*
 
-[drone-corridor-planner-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/drone-corridor-planner-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/drone-corridor-planner-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/drone-corridor-planner-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/drone-corridor-planner-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=drone-corridor-planner-pl)
+[drone-corridor-planner-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/drone-corridor-planner-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/drone-corridor-planner-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/drone-corridor-planner-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/drone-corridor-planner-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=drone-corridor-planner-pl)
 
 ## The question
 
@@ -86,5 +86,5 @@ and the negated check rests on the complete answers to its path call.
 ```sh
 node bin/eyemind.js examples/drone-corridor-planner-pl.pl
 node bin/eyemind.js --proof examples/drone-corridor-planner-pl.pl
-node bin/eyemind.js --check-proof examples/proof/drone-corridor-planner-pl.js examples/drone-corridor-planner-pl.pl
+node bin/eyemind.js --check-proof examples/proof/drone-corridor-planner-pl.jsonld examples/drone-corridor-planner-pl.pl
 ```

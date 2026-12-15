@@ -2,7 +2,7 @@
 
 *Molar masses summed exactly from atomic weights, each element's share, and the heaviest compound.*
 
-[molar-mass-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-en-le)
+[molar-mass-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-pl-le)
 
@@ -100,7 +100,7 @@ the molar mass of glucose is 180156 mg per mole
 node bin/eyemind.js examples/molar-mass-en.le
 node bin/eyemind.js --program examples/molar-mass-en.le > /tmp/molar-mass-en-le.js
 node bin/eyemind.js --proof examples/molar-mass-en.le
-node bin/eyemind.js --check-proof examples/proof/molar-mass-en-le.js examples/molar-mass-en.le
+node bin/eyemind.js --check-proof examples/proof/molar-mass-en-le.jsonld examples/molar-mass-en.le
 node bin/eyemind.js --explain examples/molar-mass-en.le
 ```
 

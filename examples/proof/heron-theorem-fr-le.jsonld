@@ -1,0 +1,374 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'aires', 'côtés', 'rectangle', 6.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'aires', 'côtés', 'équilatéral', 0.4330127018922193)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'aires', 'côtés', 'isocèle', 12.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'aires', 'côtés', 'scalène', 26.832815729997478)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'aires', 'côtés', 'aligné', 0.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'aires', 'côtés', 'côtés fractionnaires', 5.84605155211618)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vérifications', 'côtés', 'rectangle')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vérifications', 'côtés', 'équilatéral')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vérifications', 'côtés', 'isocèle')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vérifications', 'côtés', 'scalène')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vérifications', 'côtés', 'aligné')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vérifications', 'côtés', 'côtés fractionnaires')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'états', 'côtés', 'rectangle', 'valide')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'états', 'côtés', 'équilatéral', 'valide')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'états', 'côtés', 'isocèle', 'valide')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'états', 'côtés', 'scalène', 'valide')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'états', 'côtés', 'côtés fractionnaires', 'valide')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'états', 'côtés', 'aligné', 'dégénéré')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'états', 'côtés', 'côté trop long', 'invalide')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'états', 'côtés', 'côté nul', 'invalide')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'états', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'états', 'côtés', 'rectangle', 'valide')",
+        "struct('le:answer', 'états', 'côtés', 'équilatéral', 'valide')",
+        "struct('le:answer', 'états', 'côtés', 'isocèle', 'valide')",
+        "struct('le:answer', 'états', 'côtés', 'scalène', 'valide')",
+        "struct('le:answer', 'états', 'côtés', 'côtés fractionnaires', 'valide')",
+        "struct('le:answer', 'états', 'côtés', 'aligné', 'dégénéré')",
+        "struct('le:answer', 'états', 'côtés', 'côté trop long', 'invalide')",
+        "struct('le:answer', 'états', 'côtés', 'côté nul', 'invalide')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_état', 'côtés', D, E)",
+      "answers": [
+        "struct('a_pour_état', 'côtés', 'rectangle', 'valide')",
+        "struct('a_pour_état', 'côtés', 'équilatéral', 'valide')",
+        "struct('a_pour_état', 'côtés', 'isocèle', 'valide')",
+        "struct('a_pour_état', 'côtés', 'scalène', 'valide')",
+        "struct('a_pour_état', 'côtés', 'côtés fractionnaires', 'valide')",
+        "struct('a_pour_état', 'côtés', 'aligné', 'dégénéré')",
+        "struct('a_pour_état', 'côtés', 'côté trop long', 'invalide')",
+        "struct('a_pour_état', 'côtés', 'côté nul', 'invalide')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', F, G)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'rectangle', 5760000)",
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'équilatéral', 30000)",
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'isocèle', 23040000)",
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'scalène', 115200000)",
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'aligné', 0)",
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'côtés fractionnaires', 5468211)",
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'côté trop long', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', H, 0)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'aligné', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'rectangle', _8)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'rectangle', 5760000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'équilatéral', _8)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'équilatéral', 30000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'isocèle', _8)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'isocèle', 23040000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'scalène', _8)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'scalène', 115200000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'aligné', _8)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'aligné', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'côtés fractionnaires', _8)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'côtés fractionnaires', 5468211)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'côté trop long', _8)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'côté trop long', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'côté nul', _8)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'aires', J, K, L)",
+      "answers": [
+        "struct('le:answer', 'aires', 'côtés', 'rectangle', 6.0)",
+        "struct('le:answer', 'aires', 'côtés', 'équilatéral', 0.4330127018922193)",
+        "struct('le:answer', 'aires', 'côtés', 'isocèle', 12.0)",
+        "struct('le:answer', 'aires', 'côtés', 'scalène', 26.832815729997478)",
+        "struct('le:answer', 'aires', 'côtés', 'aligné', 0.0)",
+        "struct('le:answer', 'aires', 'côtés', 'côtés fractionnaires', 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_une_aire_de_unités_carrées', 'côtés', M, N)",
+      "answers": [
+        "struct('a_une_aire_de_unités_carrées', 'côtés', 'rectangle', 6.0)",
+        "struct('a_une_aire_de_unités_carrées', 'côtés', 'équilatéral', 0.4330127018922193)",
+        "struct('a_une_aire_de_unités_carrées', 'côtés', 'isocèle', 12.0)",
+        "struct('a_une_aire_de_unités_carrées', 'côtés', 'scalène', 26.832815729997478)",
+        "struct('a_une_aire_de_unités_carrées', 'côtés', 'aligné', 0.0)",
+        "struct('a_une_aire_de_unités_carrées', 'côtés', 'côtés fractionnaires', 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(5760000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(5760000), 400, 6.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 2400.0, 400, P)",
+      "answers": [
+        "struct('le:quotient', 2400.0, 400, 6.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(30000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(30000), 400, 0.4330127018922193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 173.20508075688772, 400, Q)",
+      "answers": [
+        "struct('le:quotient', 173.20508075688772, 400, 0.4330127018922193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(23040000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(23040000), 400, 12.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 4800.0, 400, R)",
+      "answers": [
+        "struct('le:quotient', 4800.0, 400, 12.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(115200000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(115200000), 400, 26.832815729997478)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 10733.126291998991, 400, S)",
+      "answers": [
+        "struct('le:quotient', 10733.126291998991, 400, 26.832815729997478)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(0), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(0), 400, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 0.0, 400, T)",
+      "answers": [
+        "struct('le:quotient', 0.0, 400, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(5468211), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(5468211), 400, 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 2338.420620846472, 400, U)",
+      "answers": [
+        "struct('le:quotient', 2338.420620846472, 400, 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'vérifications', V, W)",
+      "answers": [
+        "struct('le:answer', 'vérifications', 'côtés', 'rectangle')",
+        "struct('le:answer', 'vérifications', 'côtés', 'équilatéral')",
+        "struct('le:answer', 'vérifications', 'côtés', 'isocèle')",
+        "struct('le:answer', 'vérifications', 'côtés', 'scalène')",
+        "struct('le:answer', 'vérifications', 'côtés', 'aligné')",
+        "struct('le:answer', 'vérifications', 'côtés', 'côtés fractionnaires')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('vérifie_l’_identité_de_le_carré_de_l’_aire', 'côtés', X)",
+      "answers": [
+        "struct('vérifie_l’_identité_de_le_carré_de_l’_aire', 'côtés', 'rectangle')",
+        "struct('vérifie_l’_identité_de_le_carré_de_l’_aire', 'côtés', 'équilatéral')",
+        "struct('vérifie_l’_identité_de_le_carré_de_l’_aire', 'côtés', 'isocèle')",
+        "struct('vérifie_l’_identité_de_le_carré_de_l’_aire', 'côtés', 'scalène')",
+        "struct('vérifie_l’_identité_de_le_carré_de_l’_aire', 'côtés', 'aligné')",
+        "struct('vérifie_l’_identité_de_le_carré_de_l’_aire', 'côtés', 'côtés fractionnaires')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'rectangle', Y)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'rectangle', 5760000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'équilatéral', Y)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'équilatéral', 30000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'isocèle', Y)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'isocèle', 23040000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'scalène', Y)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'scalène', 115200000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'aligné', Y)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'aligné', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'côtés fractionnaires', Y)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'côtés fractionnaires', 5468211)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'côté trop long', Y)",
+      "answers": [
+        "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'côté trop long', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_produit_de_calcul_de_l’_aire', 'côtés', 'côté nul', Y)",
+      "answers": []
+    }
+  ]
+}

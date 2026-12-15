@@ -2,7 +2,7 @@
 
 *California airports with scheduled service are counted by size in a public OurAirports dataset of more than 100,000 triples.*
 
-[scheduled-airports-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/scheduled-airports-rq.rq) · [data/scheduled-airports-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/scheduled-airports-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/scheduled-airports-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/scheduled-airports-rq.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/scheduled-airports-rq.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=scheduled-airports-rq)
+[scheduled-airports-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/scheduled-airports-rq.rq) · [data/scheduled-airports-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/scheduled-airports-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/scheduled-airports-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/scheduled-airports-rq.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/scheduled-airports-rq.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=scheduled-airports-rq)
 
 ---
 
@@ -78,5 +78,5 @@ Run these commands from the repository root.
 ```sh
 node bin/eyemind.js examples/scheduled-airports-rq.rq examples/data/scheduled-airports-rq.ttl
 node bin/eyemind.js --proof examples/scheduled-airports-rq.rq examples/data/scheduled-airports-rq.ttl
-node bin/eyemind.js --check-proof examples/proof/scheduled-airports-rq.js examples/scheduled-airports-rq.rq examples/data/scheduled-airports-rq.ttl
+node bin/eyemind.js --check-proof examples/proof/scheduled-airports-rq.jsonld examples/scheduled-airports-rq.rq examples/data/scheduled-airports-rq.ttl
 ```

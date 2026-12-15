@@ -1,0 +1,882 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "case_name('delfour', 'delfour')"
+    },
+    {
+      "@type": "Claim",
+      "term": "derived_need('sugar_insight', 'low_sugar')"
+    },
+    {
+      "@type": "Claim",
+      "term": "decision('delfour', 'Allowed', 'sugar_insight')"
+    },
+    {
+      "@type": "Claim",
+      "term": "headline('delfour', 'Track sugar per serving while you scan')"
+    },
+    {
+      "@type": "Claim",
+      "term": "banner('delfour', 'Classic Tea Biscuits', 12.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "note('delfour', 'High sugar')"
+    },
+    {
+      "@type": "Claim",
+      "term": "metric('sugar_insight', 'sugar_g_per_serving')"
+    },
+    {
+      "@type": "Claim",
+      "term": "threshold_display('sugar_insight', '10.0')"
+    },
+    {
+      "@type": "Claim",
+      "term": "scope('sugar_insight', ['self-scanner', 'pick_up_scanner'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "retailer('sugar_insight', 'Delfour')"
+    },
+    {
+      "@type": "Claim",
+      "term": "expires('sugar_insight', '2025-10-05T22:33:48.907185+00:00')"
+    },
+    {
+      "@type": "Claim",
+      "term": "algorithm('scanner_signature', 'HMAC-SHA256')"
+    },
+    {
+      "@type": "Claim",
+      "term": "audit_entries('delfour', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "files_written('delfour', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "banner_alternative('delfour', 'Low-Sugar Tea Biscuits', 'aisle 7')"
+    },
+    {
+      "@type": "Claim",
+      "term": "passed('delfour', 'trusted_signature')"
+    },
+    {
+      "@type": "Claim",
+      "term": "passed('delfour', 'matching_hash')"
+    },
+    {
+      "@type": "Claim",
+      "term": "passed('delfour', 'complete_scope')"
+    },
+    {
+      "@type": "Claim",
+      "term": "passed('delfour', 'authorization')"
+    },
+    {
+      "@type": "Claim",
+      "term": "passed('delfour', 'high_sugar')"
+    },
+    {
+      "@type": "Claim",
+      "term": "passed('delfour', 'duty_timing')"
+    },
+    {
+      "@type": "Claim",
+      "term": "passed('delfour', 'marketing_prohibited')"
+    },
+    {
+      "@type": "Claim",
+      "term": "passed('delfour', 'expected_file_count')"
+    },
+    {
+      "@type": "Claim",
+      "term": "passed('delfour', 'minimal_payload')"
+    },
+    {
+      "@type": "Claim",
+      "term": "passed('delfour', 'lower_sugar')"
+    },
+    {
+      "@type": "Claim",
+      "term": "all_checks_pass('delfour')"
+    },
+    {
+      "@type": "Step",
+      "fact": "decision('delfour', 'Allowed', 'sugar_insight')",
+      "by": "clause(63)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Insight",
+          "value": "'sugar_insight'"
+        }
+      ],
+      "uses": [
+        "passed('delfour', 'authorization')",
+        "case_insight('delfour', 'sugar_insight')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "passed('delfour', 'authorization')",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Insight",
+          "value": "'sugar_insight'"
+        },
+        {
+          "variable": "Policy",
+          "value": "'shopping_policy'"
+        },
+        {
+          "variable": "Store",
+          "value": "'Delfour'"
+        },
+        {
+          "variable": "Device",
+          "value": "'self-scanner'"
+        },
+        {
+          "variable": "Action",
+          "value": "'use'"
+        },
+        {
+          "variable": "Purpose",
+          "value": "'shopping_assist'"
+        },
+        {
+          "variable": "Time",
+          "value": "'2025-10-05T20:35:48.907163+00:00'"
+        },
+        {
+          "variable": "Expires",
+          "value": "'2025-10-05T22:33:48.907185+00:00'"
+        }
+      ],
+      "uses": [
+        "case_insight('delfour', 'sugar_insight')",
+        "case_policy('delfour', 'shopping_policy')",
+        "store('delfour', 'Delfour')",
+        "retailer('sugar_insight', 'Delfour')",
+        "scanning_device('delfour', 'self-scanner')",
+        "device('sugar_insight', 'self-scanner')",
+        "request_action('delfour', 'use')",
+        "request_purpose('delfour', 'shopping_assist')",
+        "permission('shopping_policy', 'use', 'sugar_insight', 'shopping_assist')",
+        "authorization_time('delfour', '2025-10-05T20:35:48.907163+00:00')",
+        "expires('sugar_insight', '2025-10-05T22:33:48.907185+00:00')",
+        "not_after('2025-10-05T20:35:48.907163+00:00', '2025-10-05T22:33:48.907185+00:00')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "passed('delfour', 'trusted_signature')",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Signature",
+          "value": "'scanner_signature'"
+        }
+      ],
+      "uses": [
+        "signature('delfour', 'scanner_signature')",
+        "verification_mode('scanner_signature', 'trusted_precomputed_input')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "passed('delfour', 'matching_hash')",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Envelope",
+          "value": "'shopping_envelope'"
+        },
+        {
+          "variable": "Signature",
+          "value": "'scanner_signature'"
+        },
+        {
+          "variable": "Hash",
+          "value": "'34ad35638dfd7c67d031eeca8abb235ec24280740f863f3f31cd9d7b6517f098'"
+        }
+      ],
+      "uses": [
+        "envelope('delfour', 'shopping_envelope')",
+        "signature('delfour', 'scanner_signature')",
+        "hash('shopping_envelope', '34ad35638dfd7c67d031eeca8abb235ec24280740f863f3f31cd9d7b6517f098')",
+        "payload_hash('scanner_signature', '34ad35638dfd7c67d031eeca8abb235ec24280740f863f3f31cd9d7b6517f098')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "passed('delfour', 'complete_scope')",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Insight",
+          "value": "'sugar_insight'"
+        },
+        {
+          "variable": "_0",
+          "value": "'self-scanner'"
+        },
+        {
+          "variable": "_1",
+          "value": "'pick_up_scanner'"
+        },
+        {
+          "variable": "_2",
+          "value": "'2025-10-05T22:33:48.907185+00:00'"
+        }
+      ],
+      "uses": [
+        "case_insight('delfour', 'sugar_insight')",
+        "device('sugar_insight', 'self-scanner')",
+        "scope_event('sugar_insight', 'pick_up_scanner')",
+        "expires('sugar_insight', '2025-10-05T22:33:48.907185+00:00')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "passed('delfour', 'high_sugar')",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Sugar",
+          "value": "120"
+        },
+        {
+          "variable": "Insight",
+          "value": "'sugar_insight'"
+        },
+        {
+          "variable": "Threshold",
+          "value": "100"
+        }
+      ],
+      "uses": [
+        "passed('delfour', 'authorization')",
+        "scanned_sugar('delfour', 120)",
+        "case_insight('delfour', 'sugar_insight')",
+        "threshold('sugar_insight', 100)",
+        "ge(120, 100)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "passed('delfour', 'duty_timing')",
+      "by": "clause(72)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Policy",
+          "value": "'shopping_policy'"
+        },
+        {
+          "variable": "Time",
+          "value": "'2025-10-05T20:37:48.907163+00:00'"
+        },
+        {
+          "variable": "Deadline",
+          "value": "'2025-10-05T22:33:48.907185+00:00'"
+        }
+      ],
+      "uses": [
+        "case_policy('delfour', 'shopping_policy')",
+        "duty_time('delfour', '2025-10-05T20:37:48.907163+00:00')",
+        "deletion_deadline('shopping_policy', '2025-10-05T22:33:48.907185+00:00')",
+        "not_after('2025-10-05T20:37:48.907163+00:00', '2025-10-05T22:33:48.907185+00:00')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "passed('delfour', 'marketing_prohibited')",
+      "by": "clause(73)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Policy",
+          "value": "'shopping_policy'"
+        },
+        {
+          "variable": "Insight",
+          "value": "'sugar_insight'"
+        }
+      ],
+      "uses": [
+        "case_policy('delfour', 'shopping_policy')",
+        "case_insight('delfour', 'sugar_insight')",
+        "prohibition('shopping_policy', 'distribute', 'sugar_insight', 'marketing')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "passed('delfour', 'expected_file_count')",
+      "by": "clause(74)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        }
+      ],
+      "uses": [
+        "files_written('delfour', 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "passed('delfour', 'minimal_payload')",
+      "by": "clause(60)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Insight",
+          "value": "'sugar_insight'"
+        },
+        {
+          "variable": "Payload",
+          "value": "'createdat expiresat insight metric sugar_g_per_serving retailer delfour scopedevice self-scanner scopeevent pick_up_scanner'"
+        }
+      ],
+      "uses": [
+        "case_insight('delfour', 'sugar_insight')",
+        "payload_text('sugar_insight', 'createdat expiresat insight metric sugar_g_per_serving retailer delfour scopedevice self-scanner scopeevent pick_up_scanner')",
+        "not(contains('createdat expiresat insight metric sugar_g_per_serving retailer delfour scopedevice self-scanner scopeevent pick_up_scanner', 'diabetes'))",
+        "not(contains('createdat expiresat insight metric sugar_g_per_serving retailer delfour scopedevice self-scanner scopeevent pick_up_scanner', 'medical'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "passed('delfour', 'lower_sugar')",
+      "by": "clause(71)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Most",
+          "value": "120"
+        },
+        {
+          "variable": "Product",
+          "value": "'prod_BIS_101'"
+        },
+        {
+          "variable": "Sugar",
+          "value": "30"
+        }
+      ],
+      "uses": [
+        "scanned_sugar('delfour', 120)",
+        "alternative('delfour', 'prod_BIS_101')",
+        "sugar('prod_BIS_101', 30)",
+        "lt(30, 120)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alternative('delfour', 'prod_BIS_101')",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Product",
+          "value": "'prod_BIS_101'"
+        }
+      ],
+      "uses": [
+        "considers('delfour', 'prod_BIS_101')",
+        "not(beaten('delfour', 'prod_BIS_101'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "headline('delfour', 'Track sugar per serving while you scan')",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Product",
+          "value": "'prod_BIS_001'"
+        },
+        {
+          "variable": "Label",
+          "value": "'Classic Tea Biscuits'"
+        },
+        {
+          "variable": "Tenths",
+          "value": "120"
+        },
+        {
+          "variable": "Grams",
+          "value": "12.0"
+        }
+      ],
+      "uses": [
+        "passed('delfour', 'authorization')",
+        "scanned_product('delfour', 'prod_BIS_001')",
+        "product_name('prod_BIS_001', 'Classic Tea Biscuits')",
+        "sugar('prod_BIS_001', 120)",
+        "is(12.0, div(120, 10))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "banner('delfour', 'Classic Tea Biscuits', 12.0)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Product",
+          "value": "'prod_BIS_001'"
+        },
+        {
+          "variable": "Label",
+          "value": "'Classic Tea Biscuits'"
+        },
+        {
+          "variable": "Tenths",
+          "value": "120"
+        },
+        {
+          "variable": "Grams",
+          "value": "12.0"
+        }
+      ],
+      "uses": [
+        "passed('delfour', 'authorization')",
+        "scanned_product('delfour', 'prod_BIS_001')",
+        "product_name('prod_BIS_001', 'Classic Tea Biscuits')",
+        "sugar('prod_BIS_001', 120)",
+        "is(12.0, div(120, 10))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "note('delfour', 'High sugar')",
+      "by": "clause(66)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        }
+      ],
+      "uses": [
+        "passed('delfour', 'high_sugar')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "banner_alternative('delfour', 'Low-Sugar Tea Biscuits', 'aisle 7')",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Product",
+          "value": "'prod_BIS_101'"
+        },
+        {
+          "variable": "Label",
+          "value": "'Low-Sugar Tea Biscuits'"
+        },
+        {
+          "variable": "Shelf",
+          "value": "'biscuits'"
+        },
+        {
+          "variable": "Aisle",
+          "value": "'aisle 7'"
+        }
+      ],
+      "uses": [
+        "passed('delfour', 'high_sugar')",
+        "alternative('delfour', 'prod_BIS_101')",
+        "product_name('prod_BIS_101', 'Low-Sugar Tea Biscuits')",
+        "category('prod_BIS_101', 'biscuits')",
+        "aisle('biscuits', 'aisle 7')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "all_checks_pass('delfour')",
+      "by": "clause(75)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        }
+      ],
+      "uses": [
+        "passed('delfour', 'trusted_signature')",
+        "passed('delfour', 'matching_hash')",
+        "passed('delfour', 'minimal_payload')",
+        "passed('delfour', 'complete_scope')",
+        "passed('delfour', 'authorization')",
+        "passed('delfour', 'high_sugar')",
+        "passed('delfour', 'lower_sugar')",
+        "passed('delfour', 'duty_timing')",
+        "passed('delfour', 'marketing_prohibited')",
+        "passed('delfour', 'expected_file_count')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "decision(A, B, C)",
+      "facts": [
+        "decision('delfour', 'Allowed', 'sugar_insight')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "passed(A, B)",
+      "facts": [
+        "passed('delfour', 'trusted_signature')",
+        "passed('delfour', 'matching_hash')",
+        "passed('delfour', 'complete_scope')",
+        "passed('delfour', 'authorization')",
+        "passed('delfour', 'high_sugar')",
+        "passed('delfour', 'duty_timing')",
+        "passed('delfour', 'marketing_prohibited')",
+        "passed('delfour', 'expected_file_count')",
+        "passed('delfour', 'minimal_payload')",
+        "passed('delfour', 'lower_sugar')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "alternative(A, B)",
+      "facts": [
+        "alternative('delfour', 'prod_BIS_101')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "headline(A, B)",
+      "facts": [
+        "headline('delfour', 'Track sugar per serving while you scan')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "banner(A, B, C)",
+      "facts": [
+        "banner('delfour', 'Classic Tea Biscuits', 12.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "note(A, B)",
+      "facts": [
+        "note('delfour', 'High sugar')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "banner_alternative(A, B, C)",
+      "facts": [
+        "banner_alternative('delfour', 'Low-Sugar Tea Biscuits', 'aisle 7')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "all_checks_pass(A)",
+      "facts": [
+        "all_checks_pass('delfour')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decision('delfour', A, B)",
+      "answers": [
+        "decision('delfour', 'Allowed', 'sugar_insight')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passed(C, 'authorization')",
+      "answers": [
+        "passed('delfour', 'authorization')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "case_insight('delfour', D)",
+      "answers": [
+        "case_insight('delfour', 'sugar_insight')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "case_insight(E, F)",
+      "answers": [
+        "case_insight('delfour', 'sugar_insight')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "contains('createdat expiresat insight metric sugar_g_per_serving retailer delfour scopedevice self-scanner scopeevent pick_up_scanner', 'diabetes')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "contains('createdat expiresat insight metric sugar_g_per_serving retailer delfour scopedevice self-scanner scopeevent pick_up_scanner', 'medical')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "case_policy('delfour', G)",
+      "answers": [
+        "case_policy('delfour', 'shopping_policy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "not_after('2025-10-05T20:35:48.907163+00:00', '2025-10-05T22:33:48.907185+00:00')",
+      "answers": [
+        "not_after('2025-10-05T20:35:48.907163+00:00', '2025-10-05T22:33:48.907185+00:00')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "scanned_sugar('delfour', H)",
+      "answers": [
+        "scanned_sugar('delfour', 120)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "scanned_sugar(I, J)",
+      "answers": [
+        "scanned_sugar('delfour', 120)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alternative('delfour', K)",
+      "answers": [
+        "alternative('delfour', 'prod_BIS_101')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "case_policy(L, M)",
+      "answers": [
+        "case_policy('delfour', 'shopping_policy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "not_after('2025-10-05T20:37:48.907163+00:00', '2025-10-05T22:33:48.907185+00:00')",
+      "answers": [
+        "not_after('2025-10-05T20:37:48.907163+00:00', '2025-10-05T22:33:48.907185+00:00')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "considers(N, O)",
+      "answers": [
+        "considers('delfour', 'prod_BIS_101')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "beaten('delfour', 'prod_BIS_101')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "considers('delfour', P)",
+      "answers": [
+        "considers('delfour', 'prod_BIS_101')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "headline('delfour', Q)",
+      "answers": [
+        "headline('delfour', 'Track sugar per serving while you scan')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "banner('delfour', R, S)",
+      "answers": [
+        "banner('delfour', 'Classic Tea Biscuits', 12.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "note('delfour', T)",
+      "answers": [
+        "note('delfour', 'High sugar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passed(U, 'high_sugar')",
+      "answers": [
+        "passed('delfour', 'high_sugar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "banner_alternative('delfour', V, W)",
+      "answers": [
+        "banner_alternative('delfour', 'Low-Sugar Tea Biscuits', 'aisle 7')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "scope('sugar_insight', X)",
+      "answers": [
+        "scope('sugar_insight', ['self-scanner', 'pick_up_scanner'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passed('delfour', Y)",
+      "answers": [
+        "passed('delfour', 'trusted_signature')",
+        "passed('delfour', 'matching_hash')",
+        "passed('delfour', 'complete_scope')",
+        "passed('delfour', 'authorization')",
+        "passed('delfour', 'high_sugar')",
+        "passed('delfour', 'duty_timing')",
+        "passed('delfour', 'marketing_prohibited')",
+        "passed('delfour', 'expected_file_count')",
+        "passed('delfour', 'minimal_payload')",
+        "passed('delfour', 'lower_sugar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "all_checks_pass('delfour')",
+      "answers": [
+        "all_checks_pass('delfour')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passed(Z, 'trusted_signature')",
+      "answers": [
+        "passed('delfour', 'trusted_signature')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passed('delfour', 'matching_hash')",
+      "answers": [
+        "passed('delfour', 'matching_hash')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passed('delfour', 'minimal_payload')",
+      "answers": [
+        "passed('delfour', 'minimal_payload')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passed('delfour', 'complete_scope')",
+      "answers": [
+        "passed('delfour', 'complete_scope')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passed('delfour', 'authorization')",
+      "answers": [
+        "passed('delfour', 'authorization')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passed('delfour', 'high_sugar')",
+      "answers": [
+        "passed('delfour', 'high_sugar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passed('delfour', 'lower_sugar')",
+      "answers": [
+        "passed('delfour', 'lower_sugar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passed('delfour', 'duty_timing')",
+      "answers": [
+        "passed('delfour', 'duty_timing')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passed('delfour', 'marketing_prohibited')",
+      "answers": [
+        "passed('delfour', 'marketing_prohibited')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passed('delfour', 'expected_file_count')",
+      "answers": [
+        "passed('delfour', 'expected_file_count')"
+      ]
+    }
+  ]
+}

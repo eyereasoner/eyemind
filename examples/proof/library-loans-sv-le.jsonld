@@ -1,0 +1,42 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'försenade', iri('https://example.org/library#loan1'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'påminnelser', 'Ann')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'försenade', A)",
+      "answers": [
+        "struct('le:answer', 'försenade', iri('https://example.org/library#loan1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_försenat_den', B, date(2026, 11, 28))",
+      "answers": [
+        "struct('är_försenat_den', iri('https://example.org/library#loan1'), date(2026, 11, 28))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'påminnelser', C)",
+      "answers": [
+        "struct('le:answer', 'påminnelser', 'Ann')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('får_en_påminnelse_den', D, date(2026, 11, 28))",
+      "answers": [
+        "struct('får_en_påminnelse_den', 'Ann', date(2026, 11, 28))"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,475 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'acessíveis', 'Bruxelas')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'acessíveis', 'Amesterdão')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'acessíveis', 'Paris')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'acessíveis', 'Lyon')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'inacessíveis', 'Londres')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Amesterdão', 'Bruxelas')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amesterdão'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelas'"
+        }
+      ],
+      "uses": [
+        "tem_um_comboio_para('Amesterdão', 'Bruxelas')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Bruxelas', 'Amesterdão')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruxelas'"
+        },
+        {
+          "variable": "B",
+          "value": "'Amesterdão'"
+        }
+      ],
+      "uses": [
+        "tem_um_comboio_para('Bruxelas', 'Amesterdão')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Bruxelas', 'Paris')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruxelas'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "tem_um_comboio_para('Bruxelas', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Paris', 'Bruxelas')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelas'"
+        }
+      ],
+      "uses": [
+        "tem_um_comboio_para('Paris', 'Bruxelas')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Paris', 'Lyon')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "tem_um_comboio_para('Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Londres', 'Paris')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londres'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "tem_um_comboio_para('Londres', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Amesterdão', 'Amesterdão')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amesterdão'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelas'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amesterdão'"
+        }
+      ],
+      "uses": [
+        "struct('alcança', 'Amesterdão', 'Bruxelas')",
+        "tem_um_comboio_para('Bruxelas', 'Amesterdão')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Amesterdão', 'Paris')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amesterdão'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelas'"
+        },
+        {
+          "variable": "C",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "struct('alcança', 'Amesterdão', 'Bruxelas')",
+        "tem_um_comboio_para('Bruxelas', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Bruxelas', 'Bruxelas')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruxelas'"
+        },
+        {
+          "variable": "B",
+          "value": "'Amesterdão'"
+        },
+        {
+          "variable": "C",
+          "value": "'Bruxelas'"
+        }
+      ],
+      "uses": [
+        "struct('alcança', 'Bruxelas', 'Amesterdão')",
+        "tem_um_comboio_para('Amesterdão', 'Bruxelas')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Bruxelas', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruxelas'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "struct('alcança', 'Bruxelas', 'Paris')",
+        "tem_um_comboio_para('Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Paris', 'Amesterdão')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelas'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amesterdão'"
+        }
+      ],
+      "uses": [
+        "struct('alcança', 'Paris', 'Bruxelas')",
+        "tem_um_comboio_para('Bruxelas', 'Amesterdão')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Paris', 'Paris')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelas'"
+        },
+        {
+          "variable": "C",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "struct('alcança', 'Paris', 'Bruxelas')",
+        "tem_um_comboio_para('Bruxelas', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Londres', 'Bruxelas')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londres'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Bruxelas'"
+        }
+      ],
+      "uses": [
+        "struct('alcança', 'Londres', 'Paris')",
+        "tem_um_comboio_para('Paris', 'Bruxelas')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Londres', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londres'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "struct('alcança', 'Londres', 'Paris')",
+        "tem_um_comboio_para('Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Amesterdão', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amesterdão'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "struct('alcança', 'Amesterdão', 'Paris')",
+        "tem_um_comboio_para('Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('alcança', 'Londres', 'Amesterdão')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londres'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruxelas'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amesterdão'"
+        }
+      ],
+      "uses": [
+        "struct('alcança', 'Londres', 'Bruxelas')",
+        "tem_um_comboio_para('Bruxelas', 'Amesterdão')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('alcança', A, B)",
+      "facts": [
+        "struct('alcança', 'Amesterdão', 'Bruxelas')",
+        "struct('alcança', 'Bruxelas', 'Amesterdão')",
+        "struct('alcança', 'Bruxelas', 'Paris')",
+        "struct('alcança', 'Paris', 'Bruxelas')",
+        "struct('alcança', 'Paris', 'Lyon')",
+        "struct('alcança', 'Londres', 'Paris')",
+        "struct('alcança', 'Amesterdão', 'Amesterdão')",
+        "struct('alcança', 'Amesterdão', 'Paris')",
+        "struct('alcança', 'Bruxelas', 'Bruxelas')",
+        "struct('alcança', 'Bruxelas', 'Lyon')",
+        "struct('alcança', 'Paris', 'Amesterdão')",
+        "struct('alcança', 'Paris', 'Paris')",
+        "struct('alcança', 'Londres', 'Bruxelas')",
+        "struct('alcança', 'Londres', 'Lyon')",
+        "struct('alcança', 'Amesterdão', 'Lyon')",
+        "struct('alcança', 'Londres', 'Amesterdão')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'acessíveis', A)",
+      "answers": [
+        "struct('le:answer', 'acessíveis', 'Bruxelas')",
+        "struct('le:answer', 'acessíveis', 'Amesterdão')",
+        "struct('le:answer', 'acessíveis', 'Paris')",
+        "struct('le:answer', 'acessíveis', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('alcança', 'Amesterdão', B)",
+      "answers": [
+        "struct('alcança', 'Amesterdão', 'Bruxelas')",
+        "struct('alcança', 'Amesterdão', 'Amesterdão')",
+        "struct('alcança', 'Amesterdão', 'Paris')",
+        "struct('alcança', 'Amesterdão', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('alcança', C, D)",
+      "answers": [
+        "struct('alcança', 'Amesterdão', 'Bruxelas')",
+        "struct('alcança', 'Bruxelas', 'Amesterdão')",
+        "struct('alcança', 'Bruxelas', 'Paris')",
+        "struct('alcança', 'Paris', 'Bruxelas')",
+        "struct('alcança', 'Paris', 'Lyon')",
+        "struct('alcança', 'Londres', 'Paris')",
+        "struct('alcança', 'Amesterdão', 'Amesterdão')",
+        "struct('alcança', 'Amesterdão', 'Paris')",
+        "struct('alcança', 'Bruxelas', 'Bruxelas')",
+        "struct('alcança', 'Bruxelas', 'Lyon')",
+        "struct('alcança', 'Paris', 'Amesterdão')",
+        "struct('alcança', 'Paris', 'Paris')",
+        "struct('alcança', 'Londres', 'Bruxelas')",
+        "struct('alcança', 'Londres', 'Lyon')",
+        "struct('alcança', 'Amesterdão', 'Lyon')",
+        "struct('alcança', 'Londres', 'Amesterdão')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'inacessíveis', E)",
+      "answers": [
+        "struct('le:answer', 'inacessíveis', 'Londres')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_inacessível_a_partir_de_Amesterdão', F)",
+      "answers": [
+        "struct('é_inacessível_a_partir_de_Amesterdão', 'Londres')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('alcança', 'Amesterdão', 'Amesterdão')",
+      "answers": [
+        "struct('alcança', 'Amesterdão', 'Amesterdão')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('alcança', 'Amesterdão', 'Bruxelas')",
+      "answers": [
+        "struct('alcança', 'Amesterdão', 'Bruxelas')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('alcança', 'Amesterdão', 'Paris')",
+      "answers": [
+        "struct('alcança', 'Amesterdão', 'Paris')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('alcança', 'Amesterdão', 'Lyon')",
+      "answers": [
+        "struct('alcança', 'Amesterdão', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('alcança', 'Amesterdão', 'Londres')",
+      "answers": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Delbetingelser med bevis på logisk dansk
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-nl-le)
 
@@ -51,7 +51,7 @@ Den kryptografiske kontrol hører til den eksterne kontrollant.
 
 ```sh
 node bin/eyemind.js examples/partial-conditions-proof-da.le
-node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-da-le.js examples/partial-conditions-proof-da.le
+node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-da-le.jsonld examples/partial-conditions-proof-da.le
 ```
 
 Fjern indkomstbekræftelsen for Bo. Så opfylder kun Ada stadig betingelserne.

@@ -2,7 +2,7 @@
 
 *Negation, the standard order and a count find seven problems in a batch of records.*
 
-[data-quality-audit-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/data-quality-audit-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/data-quality-audit-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/data-quality-audit-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/data-quality-audit-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=data-quality-audit-pl)
+[data-quality-audit-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/data-quality-audit-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/data-quality-audit-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/data-quality-audit-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/data-quality-audit-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=data-quality-audit-pl)
 
 ## The question
 
@@ -77,5 +77,5 @@ shapes, and the counts on the complete listings they count.
 ```sh
 node bin/eyemind.js examples/data-quality-audit-pl.pl
 node bin/eyemind.js --proof examples/data-quality-audit-pl.pl
-node bin/eyemind.js --check-proof examples/proof/data-quality-audit-pl.js examples/data-quality-audit-pl.pl
+node bin/eyemind.js --check-proof examples/proof/data-quality-audit-pl.jsonld examples/data-quality-audit-pl.pl
 ```

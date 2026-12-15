@@ -1,6 +1,6 @@
 # Garbus z wykluczonymi alternatywami
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
 
@@ -32,5 +32,5 @@ Werdykt **checked** potwierdza odrzucenie najpierw niebieskiego, a następnie ł
 
 ```sh
 node bin/eyemind.js examples/beetle6-pl.le
-node bin/eyemind.js --check-proof examples/proof/beetle6-pl-le.js examples/beetle6-pl.le
+node bin/eyemind.js --check-proof examples/proof/beetle6-pl-le.jsonld examples/beetle6-pl.le
 ```

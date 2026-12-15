@@ -1,0 +1,1076 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'seis vértices', 'v1', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'seis vértices', 'v2', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'seis vértices', 'v3', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'seis vértices', 'v4', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'seis vértices', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'seis vértices', 'v6', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'cadeia aberta', 'v1', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'cadeia aberta', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'cadeia aberta', 'v3', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'dois triângulos', 'v1', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'dois triângulos', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'dois triângulos', 'v3', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'dois triângulos', 'v4', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'dois triângulos', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'graus', 'dois triângulos', 'v6', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuitos', 'seis vértices', 'circuito existe')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuitos', 'cadeia aberta', 'grau ímpar')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuitos', 'dois triângulos', 'desconexo')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_alcançável', 'seis vértices', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'seis vértices'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "struct('é_o_vértice_inicial', 'seis vértices', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_alcançável', 'cadeia aberta', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'cadeia aberta'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "struct('é_o_vértice_inicial', 'cadeia aberta', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_alcançável', 'dois triângulos', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'dois triângulos'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "struct('é_o_vértice_inicial', 'dois triângulos', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_alcançável', 'seis vértices', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'seis vértices'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "struct('é_alcançável', 'seis vértices', 'v1')",
+        "struct('é_adjacente_a', 'seis vértices', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_alcançável', 'seis vértices', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'seis vértices'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "struct('é_alcançável', 'seis vértices', 'v1')",
+        "struct('é_adjacente_a', 'seis vértices', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_alcançável', 'seis vértices', 'v5')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'seis vértices'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v5'"
+        }
+      ],
+      "uses": [
+        "struct('é_alcançável', 'seis vértices', 'v1')",
+        "struct('é_adjacente_a', 'seis vértices', 'v1', 'v5')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_alcançável', 'seis vértices', 'v6')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'seis vértices'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v6'"
+        }
+      ],
+      "uses": [
+        "struct('é_alcançável', 'seis vértices', 'v1')",
+        "struct('é_adjacente_a', 'seis vértices', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_alcançável', 'cadeia aberta', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'cadeia aberta'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "struct('é_alcançável', 'cadeia aberta', 'v1')",
+        "struct('é_adjacente_a', 'cadeia aberta', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_alcançável', 'dois triângulos', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'dois triângulos'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "struct('é_alcançável', 'dois triângulos', 'v1')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_alcançável', 'dois triângulos', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'dois triângulos'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "struct('é_alcançável', 'dois triângulos', 'v1')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_alcançável', 'seis vértices', 'v4')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'seis vértices'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v4'"
+        }
+      ],
+      "uses": [
+        "struct('é_alcançável', 'seis vértices', 'v2')",
+        "struct('é_adjacente_a', 'seis vértices', 'v2', 'v4')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_alcançável', 'cadeia aberta', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'cadeia aberta'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "struct('é_alcançável', 'cadeia aberta', 'v2')",
+        "struct('é_adjacente_a', 'cadeia aberta', 'v2', 'v3')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('é_alcançável', A, B)",
+      "facts": [
+        "struct('é_alcançável', 'seis vértices', 'v1')",
+        "struct('é_alcançável', 'cadeia aberta', 'v1')",
+        "struct('é_alcançável', 'dois triângulos', 'v1')",
+        "struct('é_alcançável', 'seis vértices', 'v2')",
+        "struct('é_alcançável', 'seis vértices', 'v3')",
+        "struct('é_alcançável', 'seis vértices', 'v5')",
+        "struct('é_alcançável', 'seis vértices', 'v6')",
+        "struct('é_alcançável', 'cadeia aberta', 'v2')",
+        "struct('é_alcançável', 'dois triângulos', 'v2')",
+        "struct('é_alcançável', 'dois triângulos', 'v3')",
+        "struct('é_alcançável', 'seis vértices', 'v4')",
+        "struct('é_alcançável', 'cadeia aberta', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'graus', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'graus', 'seis vértices', 'v1', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v1', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v1', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v1', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v2', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v2', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v2', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v3', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v3', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v4', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v4', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v2', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v3', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v5', 2)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v6', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v3', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v4', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v6', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v4', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v6', 4)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v5', 2)",
+        "struct('le:answer', 'graus', 'seis vértices', 'v6', 4)",
+        "struct('le:answer', 'graus', 'cadeia aberta', 'v1', 1)",
+        "struct('le:answer', 'graus', 'cadeia aberta', 'v2', 2)",
+        "struct('le:answer', 'graus', 'cadeia aberta', 'v2', 2)",
+        "struct('le:answer', 'graus', 'cadeia aberta', 'v3', 1)",
+        "struct('le:answer', 'graus', 'dois triângulos', 'v1', 2)",
+        "struct('le:answer', 'graus', 'dois triângulos', 'v2', 2)",
+        "struct('le:answer', 'graus', 'dois triângulos', 'v3', 2)",
+        "struct('le:answer', 'graus', 'dois triângulos', 'v4', 2)",
+        "struct('le:answer', 'graus', 'dois triângulos', 'v5', 2)",
+        "struct('le:answer', 'graus', 'dois triângulos', 'v6', 2)",
+        "struct('le:answer', 'graus', 'dois triângulos', 'v2', 2)",
+        "struct('le:answer', 'graus', 'dois triângulos', 'v3', 2)",
+        "struct('le:answer', 'graus', 'dois triângulos', 'v1', 2)",
+        "struct('le:answer', 'graus', 'dois triângulos', 'v5', 2)",
+        "struct('le:answer', 'graus', 'dois triângulos', 'v6', 2)",
+        "struct('le:answer', 'graus', 'dois triângulos', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_grau('seis vértices', D, E)",
+      "answers": [
+        "tem_grau('seis vértices', 'v1', 4)",
+        "tem_grau('seis vértices', 'v1', 4)",
+        "tem_grau('seis vértices', 'v1', 4)",
+        "tem_grau('seis vértices', 'v1', 4)",
+        "tem_grau('seis vértices', 'v2', 4)",
+        "tem_grau('seis vértices', 'v2', 4)",
+        "tem_grau('seis vértices', 'v2', 4)",
+        "tem_grau('seis vértices', 'v3', 4)",
+        "tem_grau('seis vértices', 'v3', 4)",
+        "tem_grau('seis vértices', 'v4', 4)",
+        "tem_grau('seis vértices', 'v4', 4)",
+        "tem_grau('seis vértices', 'v2', 4)",
+        "tem_grau('seis vértices', 'v3', 4)",
+        "tem_grau('seis vértices', 'v5', 2)",
+        "tem_grau('seis vértices', 'v6', 4)",
+        "tem_grau('seis vértices', 'v3', 4)",
+        "tem_grau('seis vértices', 'v4', 4)",
+        "tem_grau('seis vértices', 'v6', 4)",
+        "tem_grau('seis vértices', 'v4', 4)",
+        "tem_grau('seis vértices', 'v6', 4)",
+        "tem_grau('seis vértices', 'v5', 2)",
+        "tem_grau('seis vértices', 'v6', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pertence_a_o_grafo('seis vértices', F)",
+      "answers": [
+        "pertence_a_o_grafo('seis vértices', 'v1')",
+        "pertence_a_o_grafo('seis vértices', 'v1')",
+        "pertence_a_o_grafo('seis vértices', 'v1')",
+        "pertence_a_o_grafo('seis vértices', 'v1')",
+        "pertence_a_o_grafo('seis vértices', 'v2')",
+        "pertence_a_o_grafo('seis vértices', 'v2')",
+        "pertence_a_o_grafo('seis vértices', 'v2')",
+        "pertence_a_o_grafo('seis vértices', 'v3')",
+        "pertence_a_o_grafo('seis vértices', 'v3')",
+        "pertence_a_o_grafo('seis vértices', 'v4')",
+        "pertence_a_o_grafo('seis vértices', 'v4')",
+        "pertence_a_o_grafo('seis vértices', 'v2')",
+        "pertence_a_o_grafo('seis vértices', 'v3')",
+        "pertence_a_o_grafo('seis vértices', 'v5')",
+        "pertence_a_o_grafo('seis vértices', 'v6')",
+        "pertence_a_o_grafo('seis vértices', 'v3')",
+        "pertence_a_o_grafo('seis vértices', 'v4')",
+        "pertence_a_o_grafo('seis vértices', 'v6')",
+        "pertence_a_o_grafo('seis vértices', 'v4')",
+        "pertence_a_o_grafo('seis vértices', 'v6')",
+        "pertence_a_o_grafo('seis vértices', 'v5')",
+        "pertence_a_o_grafo('seis vértices', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'seis vértices', G, H)",
+      "answers": [
+        "struct('é_adjacente_a', 'seis vértices', 'v1', 'v2')",
+        "struct('é_adjacente_a', 'seis vértices', 'v1', 'v3')",
+        "struct('é_adjacente_a', 'seis vértices', 'v1', 'v5')",
+        "struct('é_adjacente_a', 'seis vértices', 'v1', 'v6')",
+        "struct('é_adjacente_a', 'seis vértices', 'v2', 'v3')",
+        "struct('é_adjacente_a', 'seis vértices', 'v2', 'v4')",
+        "struct('é_adjacente_a', 'seis vértices', 'v2', 'v6')",
+        "struct('é_adjacente_a', 'seis vértices', 'v3', 'v4')",
+        "struct('é_adjacente_a', 'seis vértices', 'v3', 'v6')",
+        "struct('é_adjacente_a', 'seis vértices', 'v4', 'v5')",
+        "struct('é_adjacente_a', 'seis vértices', 'v4', 'v6')",
+        "struct('é_adjacente_a', 'seis vértices', 'v2', 'v1')",
+        "struct('é_adjacente_a', 'seis vértices', 'v3', 'v1')",
+        "struct('é_adjacente_a', 'seis vértices', 'v5', 'v1')",
+        "struct('é_adjacente_a', 'seis vértices', 'v6', 'v1')",
+        "struct('é_adjacente_a', 'seis vértices', 'v3', 'v2')",
+        "struct('é_adjacente_a', 'seis vértices', 'v4', 'v2')",
+        "struct('é_adjacente_a', 'seis vértices', 'v6', 'v2')",
+        "struct('é_adjacente_a', 'seis vértices', 'v4', 'v3')",
+        "struct('é_adjacente_a', 'seis vértices', 'v6', 'v3')",
+        "struct('é_adjacente_a', 'seis vértices', 'v5', 'v4')",
+        "struct('é_adjacente_a', 'seis vértices', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'seis vértices', 'v1', I)",
+      "answers": [
+        "struct('é_adjacente_a', 'seis vértices', 'v1', 'v2')",
+        "struct('é_adjacente_a', 'seis vértices', 'v1', 'v3')",
+        "struct('é_adjacente_a', 'seis vértices', 'v1', 'v5')",
+        "struct('é_adjacente_a', 'seis vértices', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v5', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v5', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v5', 'v6'], K)",
+      "answers": [
+        "struct('le:count', ['v3', 'v5', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5', 'v6'], L)",
+      "answers": [
+        "struct('le:count', ['v5', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v6'], M)",
+      "answers": [
+        "struct('le:count', ['v6'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', [], N)",
+      "answers": [
+        "struct('le:count', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'seis vértices', 'v2', I)",
+      "answers": [
+        "struct('é_adjacente_a', 'seis vértices', 'v2', 'v3')",
+        "struct('é_adjacente_a', 'seis vértices', 'v2', 'v4')",
+        "struct('é_adjacente_a', 'seis vértices', 'v2', 'v6')",
+        "struct('é_adjacente_a', 'seis vértices', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4', 'v6'], O)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v6'], P)",
+      "answers": [
+        "struct('le:count', ['v4', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'seis vértices', 'v3', I)",
+      "answers": [
+        "struct('é_adjacente_a', 'seis vértices', 'v3', 'v4')",
+        "struct('é_adjacente_a', 'seis vértices', 'v3', 'v6')",
+        "struct('é_adjacente_a', 'seis vértices', 'v3', 'v1')",
+        "struct('é_adjacente_a', 'seis vértices', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v4', 'v6'], Q)",
+      "answers": [
+        "struct('le:count', ['v2', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'seis vértices', 'v4', I)",
+      "answers": [
+        "struct('é_adjacente_a', 'seis vértices', 'v4', 'v5')",
+        "struct('é_adjacente_a', 'seis vértices', 'v4', 'v6')",
+        "struct('é_adjacente_a', 'seis vértices', 'v4', 'v2')",
+        "struct('é_adjacente_a', 'seis vértices', 'v4', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'seis vértices', 'v5', I)",
+      "answers": [
+        "struct('é_adjacente_a', 'seis vértices', 'v5', 'v1')",
+        "struct('é_adjacente_a', 'seis vértices', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4'], R)",
+      "answers": [
+        "struct('le:count', ['v4'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'seis vértices', 'v6', I)",
+      "answers": [
+        "struct('é_adjacente_a', 'seis vértices', 'v6', 'v1')",
+        "struct('é_adjacente_a', 'seis vértices', 'v6', 'v2')",
+        "struct('é_adjacente_a', 'seis vértices', 'v6', 'v3')",
+        "struct('é_adjacente_a', 'seis vértices', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v3', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v3', 'v4'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v4'], S)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v4'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4'], T)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_grau('cadeia aberta', D, E)",
+      "answers": [
+        "tem_grau('cadeia aberta', 'v1', 1)",
+        "tem_grau('cadeia aberta', 'v2', 2)",
+        "tem_grau('cadeia aberta', 'v2', 2)",
+        "tem_grau('cadeia aberta', 'v3', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pertence_a_o_grafo('cadeia aberta', U)",
+      "answers": [
+        "pertence_a_o_grafo('cadeia aberta', 'v1')",
+        "pertence_a_o_grafo('cadeia aberta', 'v2')",
+        "pertence_a_o_grafo('cadeia aberta', 'v2')",
+        "pertence_a_o_grafo('cadeia aberta', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'cadeia aberta', V, W)",
+      "answers": [
+        "struct('é_adjacente_a', 'cadeia aberta', 'v1', 'v2')",
+        "struct('é_adjacente_a', 'cadeia aberta', 'v2', 'v3')",
+        "struct('é_adjacente_a', 'cadeia aberta', 'v2', 'v1')",
+        "struct('é_adjacente_a', 'cadeia aberta', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'cadeia aberta', 'v1', X)",
+      "answers": [
+        "struct('é_adjacente_a', 'cadeia aberta', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2'], Y)",
+      "answers": [
+        "struct('le:count', ['v2'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'cadeia aberta', 'v2', X)",
+      "answers": [
+        "struct('é_adjacente_a', 'cadeia aberta', 'v2', 'v3')",
+        "struct('é_adjacente_a', 'cadeia aberta', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3'], Y)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3'], Z)",
+      "answers": [
+        "struct('le:count', ['v3'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'cadeia aberta', 'v3', X)",
+      "answers": [
+        "struct('é_adjacente_a', 'cadeia aberta', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_grau('dois triângulos', D, E)",
+      "answers": [
+        "tem_grau('dois triângulos', 'v1', 2)",
+        "tem_grau('dois triângulos', 'v2', 2)",
+        "tem_grau('dois triângulos', 'v3', 2)",
+        "tem_grau('dois triângulos', 'v4', 2)",
+        "tem_grau('dois triângulos', 'v5', 2)",
+        "tem_grau('dois triângulos', 'v6', 2)",
+        "tem_grau('dois triângulos', 'v2', 2)",
+        "tem_grau('dois triângulos', 'v3', 2)",
+        "tem_grau('dois triângulos', 'v1', 2)",
+        "tem_grau('dois triângulos', 'v5', 2)",
+        "tem_grau('dois triângulos', 'v6', 2)",
+        "tem_grau('dois triângulos', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pertence_a_o_grafo('dois triângulos', A1)",
+      "answers": [
+        "pertence_a_o_grafo('dois triângulos', 'v1')",
+        "pertence_a_o_grafo('dois triângulos', 'v2')",
+        "pertence_a_o_grafo('dois triângulos', 'v3')",
+        "pertence_a_o_grafo('dois triângulos', 'v4')",
+        "pertence_a_o_grafo('dois triângulos', 'v5')",
+        "pertence_a_o_grafo('dois triângulos', 'v6')",
+        "pertence_a_o_grafo('dois triângulos', 'v2')",
+        "pertence_a_o_grafo('dois triângulos', 'v3')",
+        "pertence_a_o_grafo('dois triângulos', 'v1')",
+        "pertence_a_o_grafo('dois triângulos', 'v5')",
+        "pertence_a_o_grafo('dois triângulos', 'v6')",
+        "pertence_a_o_grafo('dois triângulos', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'dois triângulos', B1, C1)",
+      "answers": [
+        "struct('é_adjacente_a', 'dois triângulos', 'v1', 'v2')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v2', 'v3')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v3', 'v1')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v4', 'v5')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v5', 'v6')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v6', 'v4')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v2', 'v1')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v3', 'v2')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v1', 'v3')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v5', 'v4')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v6', 'v5')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'dois triângulos', 'v1', D1)",
+      "answers": [
+        "struct('é_adjacente_a', 'dois triângulos', 'v1', 'v2')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3'], E1)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'dois triângulos', 'v2', D1)",
+      "answers": [
+        "struct('é_adjacente_a', 'dois triângulos', 'v2', 'v3')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'dois triângulos', 'v3', D1)",
+      "answers": [
+        "struct('é_adjacente_a', 'dois triângulos', 'v3', 'v1')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2'], E1)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'dois triângulos', 'v4', D1)",
+      "answers": [
+        "struct('é_adjacente_a', 'dois triângulos', 'v4', 'v5')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'dois triângulos', 'v5', D1)",
+      "answers": [
+        "struct('é_adjacente_a', 'dois triângulos', 'v5', 'v6')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_adjacente_a', 'dois triângulos', 'v6', D1)",
+      "answers": [
+        "struct('é_adjacente_a', 'dois triângulos', 'v6', 'v4')",
+        "struct('é_adjacente_a', 'dois triângulos', 'v6', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v5'], E1)",
+      "answers": [
+        "struct('le:count', ['v4', 'v5'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5'], F1)",
+      "answers": [
+        "struct('le:count', ['v5'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'circuitos', G1, H1)",
+      "answers": [
+        "struct('le:answer', 'circuitos', 'seis vértices', 'circuito existe')",
+        "struct('le:answer', 'circuitos', 'seis vértices', 'circuito existe')",
+        "struct('le:answer', 'circuitos', 'seis vértices', 'circuito existe')",
+        "struct('le:answer', 'circuitos', 'seis vértices', 'circuito existe')",
+        "struct('le:answer', 'circuitos', 'cadeia aberta', 'grau ímpar')",
+        "struct('le:answer', 'circuitos', 'cadeia aberta', 'grau ímpar')",
+        "struct('le:answer', 'circuitos', 'dois triângulos', 'desconexo')",
+        "struct('le:answer', 'circuitos', 'dois triângulos', 'desconexo')",
+        "struct('le:answer', 'circuitos', 'dois triângulos', 'desconexo')",
+        "struct('le:answer', 'circuitos', 'dois triângulos', 'desconexo')",
+        "struct('le:answer', 'circuitos', 'dois triângulos', 'desconexo')",
+        "struct('le:answer', 'circuitos', 'dois triângulos', 'desconexo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "o_grafo_tem_veredicto('seis vértices', I1)",
+      "answers": [
+        "o_grafo_tem_veredicto('seis vértices', 'circuito existe')",
+        "o_grafo_tem_veredicto('seis vértices', 'circuito existe')",
+        "o_grafo_tem_veredicto('seis vértices', 'circuito existe')",
+        "o_grafo_tem_veredicto('seis vértices', 'circuito existe')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'seis vértices', 'v1')",
+      "answers": [
+        "struct('é_alcançável', 'seis vértices', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'seis vértices', 'v2')",
+      "answers": [
+        "struct('é_alcançável', 'seis vértices', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'seis vértices', 'v3')",
+      "answers": [
+        "struct('é_alcançável', 'seis vértices', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'seis vértices', 'v4')",
+      "answers": [
+        "struct('é_alcançável', 'seis vértices', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'seis vértices', 'v5')",
+      "answers": [
+        "struct('é_alcançável', 'seis vértices', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'seis vértices', 'v6')",
+      "answers": [
+        "struct('é_alcançável', 'seis vértices', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pertence_a_o_grafo('seis vértices', 'v1')",
+      "answers": [
+        "pertence_a_o_grafo('seis vértices', 'v1')",
+        "pertence_a_o_grafo('seis vértices', 'v1')",
+        "pertence_a_o_grafo('seis vértices', 'v1')",
+        "pertence_a_o_grafo('seis vértices', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_grafo_tem_veredicto#1', 'seis vértices', 'desconexo')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_grafo_tem_veredicto#1', 'seis vértices', 'grau ímpar')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "o_grafo_tem_veredicto('cadeia aberta', I1)",
+      "answers": [
+        "o_grafo_tem_veredicto('cadeia aberta', 'grau ímpar')",
+        "o_grafo_tem_veredicto('cadeia aberta', 'grau ímpar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'cadeia aberta', 'v1')",
+      "answers": [
+        "struct('é_alcançável', 'cadeia aberta', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'cadeia aberta', 'v2')",
+      "answers": [
+        "struct('é_alcançável', 'cadeia aberta', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'cadeia aberta', 'v3')",
+      "answers": [
+        "struct('é_alcançável', 'cadeia aberta', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pertence_a_o_grafo('cadeia aberta', 'v1')",
+      "answers": [
+        "pertence_a_o_grafo('cadeia aberta', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_grafo_tem_veredicto#1', 'cadeia aberta', 'desconexo')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_grafo_tem_veredicto#1', 'cadeia aberta', 'grau ímpar')",
+      "answers": [
+        "struct('o_grafo_tem_veredicto#1', 'cadeia aberta', 'grau ímpar')",
+        "struct('o_grafo_tem_veredicto#1', 'cadeia aberta', 'grau ímpar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "o_grafo_tem_veredicto('dois triângulos', I1)",
+      "answers": [
+        "o_grafo_tem_veredicto('dois triângulos', 'desconexo')",
+        "o_grafo_tem_veredicto('dois triângulos', 'desconexo')",
+        "o_grafo_tem_veredicto('dois triângulos', 'desconexo')",
+        "o_grafo_tem_veredicto('dois triângulos', 'desconexo')",
+        "o_grafo_tem_veredicto('dois triângulos', 'desconexo')",
+        "o_grafo_tem_veredicto('dois triângulos', 'desconexo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'dois triângulos', 'v1')",
+      "answers": [
+        "struct('é_alcançável', 'dois triângulos', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'dois triângulos', 'v2')",
+      "answers": [
+        "struct('é_alcançável', 'dois triângulos', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'dois triângulos', 'v3')",
+      "answers": [
+        "struct('é_alcançável', 'dois triângulos', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'dois triângulos', 'v4')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'dois triângulos', 'v5')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', 'dois triângulos', 'v6')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pertence_a_o_grafo('dois triângulos', 'v1')",
+      "answers": [
+        "pertence_a_o_grafo('dois triângulos', 'v1')",
+        "pertence_a_o_grafo('dois triângulos', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('o_grafo_tem_veredicto#1', 'dois triângulos', 'desconexo')",
+      "answers": [
+        "struct('o_grafo_tem_veredicto#1', 'dois triângulos', 'desconexo')",
+        "struct('o_grafo_tem_veredicto#1', 'dois triângulos', 'desconexo')",
+        "struct('o_grafo_tem_veredicto#1', 'dois triângulos', 'desconexo')",
+        "struct('o_grafo_tem_veredicto#1', 'dois triângulos', 'desconexo')",
+        "struct('o_grafo_tem_veredicto#1', 'dois triângulos', 'desconexo')",
+        "struct('o_grafo_tem_veredicto#1', 'dois triângulos', 'desconexo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_alcançável', J1, K1)",
+      "answers": [
+        "struct('é_alcançável', 'seis vértices', 'v1')",
+        "struct('é_alcançável', 'cadeia aberta', 'v1')",
+        "struct('é_alcançável', 'dois triângulos', 'v1')",
+        "struct('é_alcançável', 'seis vértices', 'v2')",
+        "struct('é_alcançável', 'seis vértices', 'v3')",
+        "struct('é_alcançável', 'seis vértices', 'v5')",
+        "struct('é_alcançável', 'seis vértices', 'v6')",
+        "struct('é_alcançável', 'cadeia aberta', 'v2')",
+        "struct('é_alcançável', 'dois triângulos', 'v2')",
+        "struct('é_alcançável', 'dois triângulos', 'v3')",
+        "struct('é_alcançável', 'seis vértices', 'v4')",
+        "struct('é_alcançável', 'cadeia aberta', 'v3')"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 *One rule that renames many fields at once, driven by a small mapping table.*
 
-[variable-predicates.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/variable-predicates.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/variable-predicates.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/variable-predicates.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/variable-predicates.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=variable-predicates)
+[variable-predicates.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/variable-predicates.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/variable-predicates.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/variable-predicates.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/variable-predicates.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=variable-predicates)
 
 ---
 

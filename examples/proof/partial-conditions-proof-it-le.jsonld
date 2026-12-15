@@ -1,0 +1,88 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fondamenti', 'domande fittizie', 'domanda-Ada', 'Ada', 'più-di-65', 'data-di-nascita')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fondamenti', 'domande fittizie', 'domanda-Ada', 'Ada', 'reddito-sotto-limite', 'dato-di-reddito')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fondamenti', 'domande fittizie', 'domanda-Bo', 'Bo', 'più-di-65', 'conferma-di-prova')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fondamenti', 'domande fittizie', 'domanda-Bo', 'Bo', 'reddito-sotto-limite', 'conferma-di-prova')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'carta sconto', 'domande fittizie', 'domanda-Ada', 'Ada')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'carta sconto', 'domande fittizie', 'domanda-Bo', 'Bo')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'fondamenti', A, B, C, D, E)",
+      "answers": [
+        "struct('le:answer', 'fondamenti', 'domande fittizie', 'domanda-Ada', 'Ada', 'più-di-65', 'data-di-nascita')",
+        "struct('le:answer', 'fondamenti', 'domande fittizie', 'domanda-Ada', 'Ada', 'reddito-sotto-limite', 'dato-di-reddito')",
+        "struct('le:answer', 'fondamenti', 'domande fittizie', 'domanda-Bo', 'Bo', 'più-di-65', 'conferma-di-prova')",
+        "struct('le:answer', 'fondamenti', 'domande fittizie', 'domanda-Bo', 'Bo', 'reddito-sotto-limite', 'conferma-di-prova')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "di_dimostra_tramite('domande fittizie', F, G, H, I)",
+      "answers": [
+        "di_dimostra_tramite('domande fittizie', 'domanda-Ada', 'Ada', 'più-di-65', 'data-di-nascita')",
+        "di_dimostra_tramite('domande fittizie', 'domanda-Ada', 'Ada', 'reddito-sotto-limite', 'dato-di-reddito')",
+        "di_dimostra_tramite('domande fittizie', 'domanda-Bo', 'Bo', 'più-di-65', 'conferma-di-prova')",
+        "di_dimostra_tramite('domande fittizie', 'domanda-Bo', 'Bo', 'reddito-sotto-limite', 'conferma-di-prova')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'carta sconto', J, K, L)",
+      "answers": [
+        "struct('le:answer', 'carta sconto', 'domande fittizie', 'domanda-Ada', 'Ada')",
+        "struct('le:answer', 'carta sconto', 'domande fittizie', 'domanda-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "di_soddisfa_le_condizioni_della_carta_sconto('domande fittizie', M, N)",
+      "answers": [
+        "di_soddisfa_le_condizioni_della_carta_sconto('domande fittizie', 'domanda-Ada', 'Ada')",
+        "di_soddisfa_le_condizioni_della_carta_sconto('domande fittizie', 'domanda-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "di_dimostra_tramite('domande fittizie', O, P, 'più-di-65', Q)",
+      "answers": [
+        "di_dimostra_tramite('domande fittizie', 'domanda-Ada', 'Ada', 'più-di-65', 'data-di-nascita')",
+        "di_dimostra_tramite('domande fittizie', 'domanda-Bo', 'Bo', 'più-di-65', 'conferma-di-prova')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "di_dimostra_tramite('domande fittizie', 'domanda-Ada', 'Ada', 'reddito-sotto-limite', R)",
+      "answers": [
+        "di_dimostra_tramite('domande fittizie', 'domanda-Ada', 'Ada', 'reddito-sotto-limite', 'dato-di-reddito')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "di_dimostra_tramite('domande fittizie', 'domanda-Bo', 'Bo', 'reddito-sotto-limite', R)",
+      "answers": [
+        "di_dimostra_tramite('domande fittizie', 'domanda-Bo', 'Bo', 'reddito-sotto-limite', 'conferma-di-prova')"
+      ]
+    }
+  ]
+}

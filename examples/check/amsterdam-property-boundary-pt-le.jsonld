@@ -1,0 +1,22 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 10,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'em-falta', 'árvores', 'árvore-centro', 'licitude', 'consentimento-vizinho')",
+    "struct('le:answer', 'em-falta', 'árvores', 'árvore-centro', 'direito-de-oposição', 'mais-alta-que-muro-divisório')",
+    "struct('le:answer', 'em-falta', 'árvores', 'árvore-centro', 'indemnização', 'data-interpelação')",
+    "struct('le:answer', 'em-falta', 'árvores', 'árvore-exterior', 'licitude', 'consentimento-vizinho')",
+    "struct('le:answer', 'em-falta', 'árvores', 'árvore-exterior', 'direito-de-oposição', 'mais-alta-que-muro-divisório')",
+    "struct('le:answer', 'em-falta', 'árvores', 'árvore-exterior', 'indemnização', 'data-interpelação')",
+    "struct('le:answer', 'centímetros', 'árvores', 'árvore-centro', 100, 'fictieve APV 2.75')",
+    "struct('le:answer', 'centímetros', 'árvores', 'árvore-exterior', 200, 'BW 5:42 lid 2')",
+    "struct('le:answer', 'metros', 'árvores', 'árvore-centro', 1)",
+    "struct('le:answer', 'metros', 'árvores', 'árvore-exterior', 2)"
+  ],
+  "halted": false,
+  "failures": []
+}

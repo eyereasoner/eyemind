@@ -2,7 +2,7 @@
 
 *A sign analysis grows to a fixpoint and warns where a divisor can be zero.*
 
-[abstract-interpretation-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/abstract-interpretation-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/abstract-interpretation-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/abstract-interpretation-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/abstract-interpretation-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=abstract-interpretation-pl)
+[abstract-interpretation-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/abstract-interpretation-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/abstract-interpretation-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/abstract-interpretation-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/abstract-interpretation-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=abstract-interpretation-pl)
 
 ## The question
 
@@ -73,5 +73,5 @@ on the complete listing of the signs that reach it.
 ```sh
 node bin/eyemind.js examples/abstract-interpretation-pl.pl
 node bin/eyemind.js --proof examples/abstract-interpretation-pl.pl
-node bin/eyemind.js --check-proof examples/proof/abstract-interpretation-pl.js examples/abstract-interpretation-pl.pl
+node bin/eyemind.js --check-proof examples/proof/abstract-interpretation-pl.jsonld examples/abstract-interpretation-pl.pl
 ```

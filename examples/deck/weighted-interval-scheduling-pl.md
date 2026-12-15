@@ -2,7 +2,7 @@
 
 *Tabled dynamic programming chooses the nonoverlapping intervals of greatest total value.*
 
-[weighted-interval-scheduling-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/weighted-interval-scheduling-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/weighted-interval-scheduling-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/weighted-interval-scheduling-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/weighted-interval-scheduling-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=weighted-interval-scheduling-pl)
+[weighted-interval-scheduling-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/weighted-interval-scheduling-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/weighted-interval-scheduling-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/weighted-interval-scheduling-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/weighted-interval-scheduling-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=weighted-interval-scheduling-pl)
 
 ## The question
 
@@ -69,5 +69,5 @@ intervals, and the negation on the listing of chosen intervals.
 ```sh
 node bin/eyemind.js examples/weighted-interval-scheduling-pl.pl
 node bin/eyemind.js --proof examples/weighted-interval-scheduling-pl.pl
-node bin/eyemind.js --check-proof examples/proof/weighted-interval-scheduling-pl.js examples/weighted-interval-scheduling-pl.pl
+node bin/eyemind.js --check-proof examples/proof/weighted-interval-scheduling-pl.jsonld examples/weighted-interval-scheduling-pl.pl
 ```

@@ -1,6 +1,6 @@
 # Molarmasser
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-en-le)
 
@@ -41,5 +41,5 @@ Resultatet **checked** bekræfter en molarmasse på 18 015 mg per mol for vand 
 
 ```sh
 node bin/eyemind.js examples/molar-mass-da.le
-node bin/eyemind.js --check-proof examples/proof/molar-mass-da-le.js examples/molar-mass-da.le
+node bin/eyemind.js --check-proof examples/proof/molar-mass-da-le.jsonld examples/molar-mass-da.le
 ```

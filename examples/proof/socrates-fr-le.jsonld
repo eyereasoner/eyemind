@@ -1,0 +1,67 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mortels', 'Socrate', 'Mortel')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mortels', 'Socrate', 'Humain')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('appartient_à', 'Socrate', 'Mortel')",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "Chose",
+          "value": "'Socrate'"
+        },
+        {
+          "variable": "Classe",
+          "value": "'Humain'"
+        },
+        {
+          "variable": "Superclasse",
+          "value": "'Mortel'"
+        }
+      ],
+      "uses": [
+        "struct('appartient_à', 'Socrate', 'Humain')",
+        "struct('est_une_sous-classe_de', 'Humain', 'Mortel')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('appartient_à', 'Socrate', 'Humain')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('appartient_à', A, B)",
+      "facts": [
+        "struct('appartient_à', 'Socrate', 'Mortel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'mortels', A, B)",
+      "answers": [
+        "struct('le:answer', 'mortels', 'Socrate', 'Mortel')",
+        "struct('le:answer', 'mortels', 'Socrate', 'Humain')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à', C, D)",
+      "answers": [
+        "struct('appartient_à', 'Socrate', 'Mortel')",
+        "struct('appartient_à', 'Socrate', 'Humain')"
+      ]
+    }
+  ]
+}

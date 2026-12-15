@@ -1,6 +1,6 @@
 # A name directory
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/strings.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/strings.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/strings.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/strings.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/strings.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=strings)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/strings.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/strings.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/strings.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/strings.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/strings.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=strings)
 
 ## The question
 
@@ -51,5 +51,5 @@ ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/strings.jsonld examples/data/strings.jsonld
 node bin/eyemind.js --proof examples/strings.jsonld examples/data/strings.jsonld
-node bin/eyemind.js --check-proof examples/proof/strings.js examples/strings.jsonld examples/data/strings.jsonld
+node bin/eyemind.js --check-proof examples/proof/strings.jsonld examples/strings.jsonld examples/data/strings.jsonld
 ```

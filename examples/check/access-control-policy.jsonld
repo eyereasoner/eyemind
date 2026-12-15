@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 0,
+  "answers": [
+    "result_rdf(iri('http://example.org/access#PolicyX'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/access#AcceptedPolicy'), 'default_graph')",
+    "result_rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#passes'), iri('http://example.org/access#allOfTest'), 'default_graph')",
+    "result_rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#passes'), iri('http://example.org/access#anyOfTest'), 'default_graph')",
+    "result_rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#passes'), iri('http://example.org/access#noneOfTest'), 'default_graph')",
+    "result_rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#passCount'), 3, 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

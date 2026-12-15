@@ -1,6 +1,6 @@
 # Garbus z zagnieżdżonymi alternatywami
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-en-le)
 
@@ -30,5 +30,5 @@ Werdykt **checked** potwierdza wniosek dla każdej gałęzi, również niebieski
 
 ```sh
 node bin/eyemind.js examples/beetle12-pl.le
-node bin/eyemind.js --check-proof examples/proof/beetle12-pl-le.js examples/beetle12-pl.le
+node bin/eyemind.js --check-proof examples/proof/beetle12-pl-le.jsonld examples/beetle12-pl.le
 ```

@@ -1,0 +1,76 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "derived_need('sugar_insight', 'low_sugar')"
+    },
+    {
+      "@type": "Step",
+      "fact": "derived_need('sugar_insight', 'low_sugar')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Insight",
+          "value": "'sugar_insight'"
+        }
+      ],
+      "uses": [
+        "low_sugar_case('delfour')",
+        "shares('delfour', 'sugar_insight')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "low_sugar_case('delfour')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Case",
+          "value": "'delfour'"
+        },
+        {
+          "variable": "Household",
+          "value": "'household_profile'"
+        }
+      ],
+      "uses": [
+        "household('delfour', 'household_profile')",
+        "condition('household_profile', 'Diabetes')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "derived_need(A, B)",
+      "facts": [
+        "derived_need('sugar_insight', 'low_sugar')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "low_sugar_case(A)",
+      "facts": [
+        "low_sugar_case('delfour')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "derived_need(A, B)",
+      "answers": [
+        "derived_need('sugar_insight', 'low_sugar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "low_sugar_case(C)",
+      "answers": [
+        "low_sugar_case('delfour')"
+      ]
+    }
+  ]
+}

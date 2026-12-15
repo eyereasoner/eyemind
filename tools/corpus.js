@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { basename, dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkReport, run } from '../src/index.js';
+import { proofToJrl, reportToJrl, run } from '../src/index.js';
 import { COMPILED_LIMITS } from '../src/engine.js';
 import { RDF_PROFILES, defaultFormat, loadInputs, writeConclusions } from '../src/formats.js';
 import { nodeIO } from '../src/node.js';
@@ -70,10 +70,9 @@ export const outputExtension = (entry) => entry.output ??
 // examples/ itself, not a data file under examples/data/.
 export const isProgramFile = (file) => /\.jrl$/.test(file) || /^[^/]+\.jsonld$/.test(file);
 const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|jrl|rq|ru|le|pl)$/.test(file) || isProgramFile(file));
-// Proofs and check reports are eyemind's own JavaScript expressions for
-// every example, so all examples keep them in one standard form.
+// Saved proofs and check reports use the same JSON-LD format as --to jrl.
 export function artifactPath(kind, entry) {
-  const extension = kind === 'output' ? outputExtension(entry) : 'js';
+  const extension = kind === 'output' ? outputExtension(entry) : 'jsonld';
   const stem = kind === 'output' && extension === 'le' ? basename(nativeSource(entry), '.le') : entry.name;
   return join(ROOT, kind, `${stem}.${extension}`);
 }
@@ -127,6 +126,9 @@ export function cliOutput(entry) {
   return out.map((chunk) => typeof chunk === 'string' ? chunk : Buffer.from(chunk).toString('latin1')).join('');
 }
 
+export const proofText = (proved) => `${JSON.stringify(proofToJrl(proved.proof), null, 2)}\n`;
+export const checkText = (report) => `${JSON.stringify(reportToJrl(report), null, 2)}\n`;
+
 export function evaluate(entry) {
   if (artifactKinds(entry).length === 1) return { output: cliOutput(entry) };
   const loaded = loadExampleInputs(entry);
@@ -134,5 +136,5 @@ export function evaluate(entry) {
   const limits = exampleLimits(loaded);
   const output = run(program, limits);
   const proved = certify(entry, program, output, limits);
-  return { output: outputText(loaded, output), proof: proved.proof, check: checkReport(proved.proofReport) };
+  return { output: outputText(loaded, output), proof: proofText(proved), check: checkText(proved.proofReport) };
 }

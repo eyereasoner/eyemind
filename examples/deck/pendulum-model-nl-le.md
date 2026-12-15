@@ -1,6 +1,6 @@
 # Een slingermodel met grootheden
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-nl-le.js) · [Speeltuin](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-nl-le.jsonld) · [Speeltuin](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-en-le)
 
@@ -39,5 +39,5 @@ Het verdict **checked** bevestigt de omrekening, de berekening en beide toetsen 
 
 ```sh
 node bin/eyemind.js examples/pendulum-model-nl.le
-node bin/eyemind.js --check-proof examples/proof/pendulum-model-nl-le.js examples/pendulum-model-nl.le
+node bin/eyemind.js --check-proof examples/proof/pendulum-model-nl-le.jsonld examples/pendulum-model-nl.le
 ```

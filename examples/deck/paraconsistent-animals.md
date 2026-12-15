@@ -2,7 +2,7 @@
 
 *When the facts disagree, say so, instead of pretending they don't.*
 
-[paraconsistent-animals.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/paraconsistent-animals.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/paraconsistent-animals.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/paraconsistent-animals.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/paraconsistent-animals.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=paraconsistent-animals)
+[paraconsistent-animals.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/paraconsistent-animals.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/paraconsistent-animals.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/paraconsistent-animals.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/paraconsistent-animals.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=paraconsistent-animals)
 
 ---
 
@@ -189,7 +189,7 @@ is 158 lines: the 50 conclusions, 50 steps, 11 listings and 46 call tables.
 Here are its opening, the complete steps behind two decisions, Falco flies
 safely and Tweety's flight is undecided, and the certificate lines they lean
 on. The
-[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/paraconsistent-animals.js)
+[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/paraconsistent-animals.jsonld)
 is online.
 
 ```js

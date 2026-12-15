@@ -1,6 +1,6 @@
 # Balkböjning
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-en-le)
 
@@ -37,5 +37,5 @@ Utlåtandet **checked** bekräftar att bara lasten 10 000 N ger en spänning ö
 
 ```sh
 node bin/eyemind.js examples/beam-bending-sv.le
-node bin/eyemind.js --check-proof examples/proof/beam-bending-sv-le.js examples/beam-bending-sv.le
+node bin/eyemind.js --check-proof examples/proof/beam-bending-sv-le.jsonld examples/beam-bending-sv.le
 ```

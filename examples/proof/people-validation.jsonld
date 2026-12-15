@@ -1,0 +1,908 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#report'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#report'), iri('http://www.w3.org/ns/shacl#conforms'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#report'), iri('http://www.w3.org/ns/shacl#result'), iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#report'), iri('http://www.w3.org/ns/shacl#result'), iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('The directory requires adults.', lang('en')), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Supply one name.', lang('en')), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#age'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#name'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#AgeShape'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#NameShape'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#value'), 17, 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "violation(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#age'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 17, literal('The directory requires adults.', lang('en')))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_shape",
+          "value": "iri('https://example.org/directory#AgeShape')"
+        },
+        {
+          "variable": "V_message",
+          "value": "literal('The directory requires adults.', lang('en'))"
+        },
+        {
+          "variable": "V_min",
+          "value": "18"
+        },
+        {
+          "variable": "V_path",
+          "value": "iri('https://example.org/directory#age')"
+        },
+        {
+          "variable": "V_focus",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "V_value",
+          "value": "17"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/directory#AgeShape'), iri('http://www.w3.org/ns/shacl#message'), literal('The directory requires adults.', lang('en')), 'default_graph')",
+        "rdf(iri('https://example.org/directory#AgeShape'), iri('http://www.w3.org/ns/shacl#minInclusive'), 18, 'default_graph')",
+        "rdf(iri('https://example.org/directory#AgeShape'), iri('http://www.w3.org/ns/shacl#path'), iri('https://example.org/directory#age'), 'default_graph')",
+        "focus(iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'))",
+        "rdf(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, 'default_graph')",
+        "srl_order(17, 18, '<')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "violation(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#name'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'none', literal('Supply one name.', lang('en')))",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "V_shape",
+          "value": "iri('https://example.org/directory#NameShape')"
+        },
+        {
+          "variable": "V_message",
+          "value": "literal('Supply one name.', lang('en'))"
+        },
+        {
+          "variable": "V_min",
+          "value": "1"
+        },
+        {
+          "variable": "V_path",
+          "value": "iri('https://example.org/directory#name')"
+        },
+        {
+          "variable": "V_focus",
+          "value": "iri('https://example.org/directory#Bob')"
+        },
+        {
+          "variable": "V_count",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/directory#NameShape'), iri('http://www.w3.org/ns/shacl#message'), literal('Supply one name.', lang('en')), 'default_graph')",
+        "rdf(iri('https://example.org/directory#NameShape'), iri('http://www.w3.org/ns/shacl#minCount'), 1, 'default_graph')",
+        "rdf(iri('https://example.org/directory#NameShape'), iri('http://www.w3.org/ns/shacl#path'), iri('https://example.org/directory#name'), 'default_graph')",
+        "focus(iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'))",
+        "values(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 0)",
+        "lt(0, 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "violation(A, B, C, D, E, F)",
+      "facts": [
+        "violation(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#age'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 17, literal('The directory requires adults.', lang('en')))",
+        "violation(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#name'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'none', literal('Supply one name.', lang('en')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('https://example.org/directory#report'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#report'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#report'), iri('http://www.w3.org/ns/shacl#conforms'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#report'), iri('http://www.w3.org/ns/shacl#conforms'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#report'), iri('http://www.w3.org/ns/shacl#result'), iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#report'), iri('http://www.w3.org/ns/shacl#result'), iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/directory#Bob'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('The directory requires adults.', lang('en')), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Supply one name.', lang('en')), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#age'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/ns/shacl#resultPath'), iri('https://example.org/directory#name'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#AgeShape'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), iri('http://www.w3.org/ns/shacl#sourceShape'), iri('https://example.org/directory#NameShape'), 'default_graph')",
+        "result_rdf(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'), iri('http://www.w3.org/ns/shacl#value'), 17, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "violation(E, F, G, H, _8, J)",
+      "answers": [
+        "violation(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#age'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 17, literal('The directory requires adults.', lang('en')))",
+        "violation(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#name'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'none', literal('Supply one name.', lang('en')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_iri(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#AgeShape'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), K)",
+      "answers": [
+        "result_iri(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#AgeShape'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "local_name(iri('https://example.org/directory#Bob'), L)",
+      "answers": [
+        "local_name(iri('https://example.org/directory#Bob'), 'Bob')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "local_name(iri('https://example.org/directory#AgeShape'), M)",
+      "answers": [
+        "local_name(iri('https://example.org/directory#AgeShape'), 'AgeShape')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "local_name(iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), N)",
+      "answers": [
+        "local_name(iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'MinInclusiveConstraintComponent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_iri(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#NameShape'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), K)",
+      "answers": [
+        "result_iri(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#NameShape'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "local_name(iri('https://example.org/directory#NameShape'), O)",
+      "answers": [
+        "local_name(iri('https://example.org/directory#NameShape'), 'NameShape')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "local_name(iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), P)",
+      "answers": [
+        "local_name(iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'MinCountConstraintComponent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'))",
+      "answers": [
+        "ls_object(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent')",
+      "answers": [
+        "ls_iri_text('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'))",
+      "answers": [
+        "ls_object(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent')",
+      "answers": [
+        "ls_iri_text('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('https://example.org/directory#Bob'))",
+      "answers": [
+        "ls_object(iri('https://example.org/directory#Bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/directory#Bob'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/directory#Bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/directory#Bob'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/directory#Bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/directory#Bob')",
+      "answers": [
+        "ls_iri_text('https://example.org/directory#Bob')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(literal('The directory requires adults.', lang('en')))",
+      "answers": [
+        "ls_object(literal('The directory requires adults.', lang('en')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(literal('The directory requires adults.', lang('en')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(literal('The directory requires adults.', lang('en')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_lang('en')",
+      "answers": [
+        "ls_lang('en')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(literal('Supply one name.', lang('en')))",
+      "answers": [
+        "ls_object(literal('Supply one name.', lang('en')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(literal('Supply one name.', lang('en')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(literal('Supply one name.', lang('en')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('https://example.org/directory#age'))",
+      "answers": [
+        "ls_object(iri('https://example.org/directory#age'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/directory#age'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/directory#age'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/directory#age'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/directory#age'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/directory#age')",
+      "answers": [
+        "ls_iri_text('https://example.org/directory#age')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('https://example.org/directory#name'))",
+      "answers": [
+        "ls_object(iri('https://example.org/directory#name'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/directory#name'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/directory#name'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/directory#name'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/directory#name'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/directory#name')",
+      "answers": [
+        "ls_iri_text('https://example.org/directory#name')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'))",
+      "answers": [
+        "ls_object(iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'))",
+      "answers": [
+        "ls_resource(iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'))",
+      "answers": [
+        "ls_iri(iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')",
+      "answers": [
+        "ls_iri_text('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'))",
+      "answers": [
+        "ls_object(iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'))",
+      "answers": [
+        "ls_resource(iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'))",
+      "answers": [
+        "ls_iri(iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://www.w3.org/ns/shacl#MinCountConstraintComponent')",
+      "answers": [
+        "ls_iri_text('http://www.w3.org/ns/shacl#MinCountConstraintComponent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('https://example.org/directory#AgeShape'))",
+      "answers": [
+        "ls_object(iri('https://example.org/directory#AgeShape'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/directory#AgeShape'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/directory#AgeShape'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/directory#AgeShape'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/directory#AgeShape'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/directory#AgeShape')",
+      "answers": [
+        "ls_iri_text('https://example.org/directory#AgeShape')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('https://example.org/directory#NameShape'))",
+      "answers": [
+        "ls_object(iri('https://example.org/directory#NameShape'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/directory#NameShape'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/directory#NameShape'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/directory#NameShape'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/directory#NameShape'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/directory#NameShape')",
+      "answers": [
+        "ls_iri_text('https://example.org/directory#NameShape')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "violation(Q, R, _18, T, U, _21)",
+      "answers": [
+        "violation(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#age'), iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 17, literal('The directory requires adults.', lang('en')))",
+        "violation(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#name'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'none', literal('Supply one name.', lang('en')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(17)",
+      "answers": [
+        "ls_object(17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(17)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(17)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "focus(iri('https://example.org/directory#AgeShape'), W)",
+      "answers": [
+        "focus(iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Alice'))",
+        "focus(iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "values(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#age'), X)",
+      "answers": [
+        "values(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#age'), 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#age'), Y)",
+      "answers": [
+        "ls_pattern1(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#age'), 28)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([28], Z)",
+      "answers": [
+        "srl_count([28], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([28], A1)",
+      "answers": [
+        "srl_length([28], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([28], 0, B1)",
+      "answers": [
+        "srl_length_([28], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 1, C1)",
+      "answers": [
+        "srl_length_([], 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "values(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), X)",
+      "answers": [
+        "values(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), D1)",
+      "answers": [
+        "ls_pattern1(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([17], E1)",
+      "answers": [
+        "srl_count([17], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([17], F1)",
+      "answers": [
+        "srl_length([17], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([17], 0, G1)",
+      "answers": [
+        "srl_length_([17], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "focus(iri('https://example.org/directory#NameShape'), W)",
+      "answers": [
+        "focus(iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Alice'))",
+        "focus(iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "values(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#name'), X)",
+      "answers": [
+        "values(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#name'), 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#name'), H1)",
+      "answers": [
+        "ls_pattern1(iri('https://example.org/directory#Alice'), iri('https://example.org/directory#name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))], I1)",
+      "answers": [
+        "srl_count([literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))], J1)",
+      "answers": [
+        "srl_length([literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))], 0, K1)",
+      "answers": [
+        "srl_length_([literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "values(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), X)",
+      "answers": [
+        "values(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), L1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([], M1)",
+      "answers": [
+        "srl_count([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([], N1)",
+      "answers": [
+        "srl_length([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 0, O1)",
+      "answers": [
+        "srl_length_([], 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_datatype(28, 'http://www.w3.org/2001/XMLSchema#integer')",
+      "answers": [
+        "has_datatype(28, 'http://www.w3.org/2001/XMLSchema#integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_datatype(17, 'http://www.w3.org/2001/XMLSchema#integer')",
+      "answers": [
+        "has_datatype(17, 'http://www.w3.org/2001/XMLSchema#integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_datatype(literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')), 'http://www.w3.org/2001/XMLSchema#string')",
+      "answers": [
+        "has_datatype(literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')), 'http://www.w3.org/2001/XMLSchema#string')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(28, 18, '<')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(28, 18, '<')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(28, 18, _41, Q1, R1)",
+      "answers": [
+        "srl_pair(28, 18, 'integer', 28, 18)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(28, S1, T1)",
+      "answers": [
+        "srl_num(28, 'integer', 28)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(18, U1, V1)",
+      "answers": [
+        "srl_num(18, 'integer', 18)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_promote('integer', 'integer', W1)",
+      "answers": [
+        "srl_promote('integer', 'integer', 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 28, X1)",
+      "answers": [
+        "srl_numeric_value('integer', 28, 28)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 18, Y1)",
+      "answers": [
+        "srl_numeric_value('integer', 18, 18)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(28, 18, '<')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(28, 18, '<')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(28)",
+      "answers": [
+        "srl_float_operand(28)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(18)",
+      "answers": [
+        "srl_float_operand(18)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_boolean(28, Z1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(17, 18, '<')",
+      "answers": [
+        "srl_order(17, 18, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(17, 18, '<')",
+      "answers": [
+        "srl_order_(17, 18, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(17, 18, _52, B2, C2)",
+      "answers": [
+        "srl_pair(17, 18, 'integer', 17, 18)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(17, D2, E2)",
+      "answers": [
+        "srl_num(17, 'integer', 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 17, F2)",
+      "answers": [
+        "srl_numeric_value('integer', 17, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(17, 18, '<')",
+      "answers": [
+        "srl_value_compare(17, 18, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(17, 18, '<')",
+      "answers": [
+        "srl_compare(17, 18, '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(17)",
+      "answers": [
+        "srl_float_operand(17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_boolean(17, G2)",
+      "answers": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Licznik kodu Graya
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-en-le)
 
@@ -32,5 +32,5 @@ Werdykt **checked** potwierdza osiem stanów w cyklu i zmianę jednego bitu na k
 
 ```sh
 node bin/eyemind.js examples/gray-code-counter-pl.le
-node bin/eyemind.js --check-proof examples/proof/gray-code-counter-pl-le.js examples/gray-code-counter-pl.le
+node bin/eyemind.js --check-proof examples/proof/gray-code-counter-pl-le.jsonld examples/gray-code-counter-pl.le
 ```

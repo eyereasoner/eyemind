@@ -1,0 +1,1059 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'möten', 'förenad förgrening', 'topp')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanter', 'förenad förgrening', 'ursprunglig', 'uppfylls')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanter', 'förenad förgrening', 'reflexivt hölje', 'uppfylls')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanter', 'ensam kant', 'reflexivt hölje', 'uppfylls')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanter', 'ensam kant', 'ursprunglig', 'brister')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanter', 'öppen förgrening', 'ursprunglig', 'brister')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanter', 'öppen förgrening', 'reflexivt hölje', 'brister')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'diamanter', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'diamanter', 'förenad förgrening', 'ursprunglig', 'uppfylls')",
+        "struct('le:answer', 'diamanter', 'förenad förgrening', 'reflexivt hölje', 'uppfylls')",
+        "struct('le:answer', 'diamanter', 'ensam kant', 'reflexivt hölje', 'uppfylls')",
+        "struct('le:answer', 'diamanter', 'ensam kant', 'ursprunglig', 'brister')",
+        "struct('le:answer', 'diamanter', 'öppen förgrening', 'ursprunglig', 'brister')",
+        "struct('le:answer', 'diamanter', 'öppen förgrening', 'ursprunglig', 'brister')",
+        "struct('le:answer', 'diamanter', 'öppen förgrening', 'ursprunglig', 'brister')",
+        "struct('le:answer', 'diamanter', 'öppen förgrening', 'ursprunglig', 'brister')",
+        "struct('le:answer', 'diamanter', 'öppen förgrening', 'reflexivt hölje', 'brister')",
+        "struct('le:answer', 'diamanter', 'öppen förgrening', 'reflexivt hölje', 'brister')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_diamantomdömet', 'förenad förgrening', D, E)",
+      "answers": [
+        "struct('har_diamantomdömet', 'förenad förgrening', 'ursprunglig', 'uppfylls')",
+        "struct('har_diamantomdömet', 'förenad förgrening', 'reflexivt hölje', 'uppfylls')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', F, ['ursprunglig', 'reflexivt hölje'])",
+      "answers": [
+        "struct('le:member', 'ursprunglig', ['ursprunglig', 'reflexivt hölje'])",
+        "struct('le:member', 'reflexivt hölje', ['ursprunglig', 'reflexivt hölje'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', G, ['reflexivt hölje'])",
+      "answers": [
+        "struct('le:member', 'reflexivt hölje', ['reflexivt hölje'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', H, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_öppen_förgrening', 'förenad förgrening', 'ursprunglig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', I, J, 'ursprunglig')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'vänster', 'ursprunglig')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'höger', 'ursprunglig')",
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'topp', 'ursprunglig')",
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'topp', 'ursprunglig')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'rot', K, 'ursprunglig')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'vänster', 'ursprunglig')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'höger', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'vänster', _11, 'ursprunglig')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'vänster', 'topp', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'vänster', M, 'ursprunglig')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'topp', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'vänster', 'topp', 'ursprunglig')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'topp', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'höger', _11, 'ursprunglig')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'höger', 'topp', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'höger', 'topp', 'ursprunglig')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'topp', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'vänster', _11, 'ursprunglig')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'vänster', 'topp', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'höger', N, 'ursprunglig')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'topp', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'höger', _11, 'ursprunglig')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'höger', 'topp', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', _11, 'ursprunglig')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'topp', O, 'ursprunglig')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'ursprunglig')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_öppen_förgrening', 'förenad förgrening', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', P, Q, 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'höger', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'höger', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'höger', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_relationen', 'förenad förgrening', R)",
+      "answers": [
+        "struct('tillhör_relationen', 'förenad förgrening', 'rot')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'rot')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'vänster')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'höger')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'topp')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'vänster')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'höger')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'topp')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'topp')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'topp')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'rot', S, 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'höger', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'rot', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_relationen', 'förenad förgrening', 'rot')",
+      "answers": [
+        "struct('tillhör_relationen', 'förenad förgrening', 'rot')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'rot')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'vänster', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'vänster', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'vänster', 'vänster', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'vänster', 'vänster', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'vänster', 'vänster', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'vänster', U, 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_relationen', 'förenad förgrening', 'vänster')",
+      "answers": [
+        "struct('tillhör_relationen', 'förenad förgrening', 'vänster')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'vänster')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'vänster', 'topp', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'vänster', 'vänster', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'höger', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'höger', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'höger', 'topp', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'höger', 'vänster', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'rot', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'rot', 'vänster', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'rot', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'rot', 'topp', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'rot', 'vänster', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'vänster', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'vänster', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'höger', V, 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'höger', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_relationen', 'förenad förgrening', 'höger')",
+      "answers": [
+        "struct('tillhör_relationen', 'förenad förgrening', 'höger')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'höger')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'vänster', 'höger', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'höger', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'höger', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'höger', 'höger', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'höger', 'höger', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'höger', 'höger', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'höger', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'höger', 'höger', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'höger', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'rot', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'rot', 'höger', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'rot', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'rot', 'höger', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'topp', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'topp', W, 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_relationen', 'förenad förgrening', 'topp')",
+      "answers": [
+        "struct('tillhör_relationen', 'förenad förgrening', 'topp')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'topp')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'topp')",
+        "struct('tillhör_relationen', 'förenad förgrening', 'topp')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'vänster', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'vänster', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'vänster', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'vänster', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'vänster', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'vänster', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'höger', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'höger', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'höger', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'höger', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'höger', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'topp', 'höger', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'rot', 'vänster', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'rot', 'vänster', 'vänster', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'rot', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'vänster', 'rot', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'rot', 'höger', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'rot', 'höger', 'höger', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'rot', 'höger', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'höger', 'rot', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'rot', 'rot', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'rot', 'rot', 'vänster', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'rot', 'rot', 'höger', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'rot', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'rot', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'rot', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'rot', 'rot', 'rot', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'rot', 'rot', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'rot', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'topp', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'topp', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'topp', 'vänster', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'topp', _19, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'höger', 'topp', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', 'topp', 'höger', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_öppen_förgrening', 'förenad förgrening', X)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'förenad förgrening', Y, Z, A1)",
+      "answers": [
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'vänster', 'ursprunglig')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'höger', 'ursprunglig')",
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'topp', 'ursprunglig')",
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'topp', 'ursprunglig')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'ursprunglig')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'höger', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'höger', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'vänster', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'höger', 'höger', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')",
+        "struct('går_till_i', 'förenad förgrening', 'topp', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_diamantomdömet', 'ensam kant', D, E)",
+      "answers": [
+        "struct('har_diamantomdömet', 'ensam kant', 'reflexivt hölje', 'uppfylls')",
+        "struct('har_diamantomdömet', 'ensam kant', 'ursprunglig', 'brister')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_öppen_förgrening', 'ensam kant', 'ursprunglig')",
+      "answers": [
+        "struct('har_en_öppen_förgrening', 'ensam kant', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'ensam kant', B1, C1, 'ursprunglig')",
+      "answers": [
+        "struct('går_till_i', 'ensam kant', 'rot', 'vänster', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'ensam kant', 'rot', D1, 'ursprunglig')",
+      "answers": [
+        "struct('går_till_i', 'ensam kant', 'rot', 'vänster', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'ensam kant', 'vänster', 'vänster', _30, 'ursprunglig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'ensam kant', 'vänster', F1, 'ursprunglig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_öppen_förgrening', 'ensam kant', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'ensam kant', G1, H1, 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'ensam kant', 'rot', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'ensam kant', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'ensam kant', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_relationen', 'ensam kant', I1)",
+      "answers": [
+        "struct('tillhör_relationen', 'ensam kant', 'rot')",
+        "struct('tillhör_relationen', 'ensam kant', 'vänster')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'ensam kant', 'rot', J1, 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'ensam kant', 'rot', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'ensam kant', 'rot', 'rot', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_relationen', 'ensam kant', 'rot')",
+      "answers": [
+        "struct('tillhör_relationen', 'ensam kant', 'rot')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'ensam kant', 'vänster', 'vänster', _36, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'ensam kant', 'vänster', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'ensam kant', 'vänster', L1, 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'ensam kant', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_relationen', 'ensam kant', 'vänster')",
+      "answers": [
+        "struct('tillhör_relationen', 'ensam kant', 'vänster')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'ensam kant', 'vänster', 'vänster', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'ensam kant', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'ensam kant', 'vänster', 'rot', _36, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'ensam kant', 'vänster', 'rot', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'ensam kant', 'rot', 'vänster', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'ensam kant', 'rot', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'ensam kant', 'rot', 'vänster', _36, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'ensam kant', 'rot', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'ensam kant', 'vänster', 'rot', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'ensam kant', 'rot', 'rot', _36, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'ensam kant', 'rot', 'rot', 'vänster', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'ensam kant', 'rot', 'rot', 'rot', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'ensam kant', 'rot', 'rot', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'ensam kant', 'rot', 'rot', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_öppen_förgrening', 'ensam kant', M1)",
+      "answers": [
+        "struct('har_en_öppen_förgrening', 'ensam kant', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'ensam kant', N1, O1, P1)",
+      "answers": [
+        "struct('går_till_i', 'ensam kant', 'rot', 'vänster', 'ursprunglig')",
+        "struct('går_till_i', 'ensam kant', 'rot', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'ensam kant', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'ensam kant', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_diamantomdömet', 'öppen förgrening', D, E)",
+      "answers": [
+        "struct('har_diamantomdömet', 'öppen förgrening', 'ursprunglig', 'brister')",
+        "struct('har_diamantomdömet', 'öppen förgrening', 'ursprunglig', 'brister')",
+        "struct('har_diamantomdömet', 'öppen förgrening', 'ursprunglig', 'brister')",
+        "struct('har_diamantomdömet', 'öppen förgrening', 'ursprunglig', 'brister')",
+        "struct('har_diamantomdömet', 'öppen förgrening', 'reflexivt hölje', 'brister')",
+        "struct('har_diamantomdömet', 'öppen förgrening', 'reflexivt hölje', 'brister')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_öppen_förgrening', 'öppen förgrening', 'ursprunglig')",
+      "answers": [
+        "struct('har_en_öppen_förgrening', 'öppen förgrening', 'ursprunglig')",
+        "struct('har_en_öppen_förgrening', 'öppen förgrening', 'ursprunglig')",
+        "struct('har_en_öppen_förgrening', 'öppen förgrening', 'ursprunglig')",
+        "struct('har_en_öppen_förgrening', 'öppen förgrening', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', Q1, R1, 'ursprunglig')",
+      "answers": [
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'vänster', 'ursprunglig')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'höger', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'rot', S1, 'ursprunglig')",
+      "answers": [
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'vänster', 'ursprunglig')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'höger', 'ursprunglig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'vänster', 'vänster', _45, 'ursprunglig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'vänster', U1, 'ursprunglig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'vänster', 'höger', _45, 'ursprunglig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'höger', 'vänster', _45, 'ursprunglig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'höger', V1, 'ursprunglig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'höger', 'höger', _45, 'ursprunglig')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_öppen_förgrening', 'öppen förgrening', 'reflexivt hölje')",
+      "answers": [
+        "struct('har_en_öppen_förgrening', 'öppen förgrening', 'reflexivt hölje')",
+        "struct('har_en_öppen_förgrening', 'öppen förgrening', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', W1, X1, 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'höger', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'vänster', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'höger', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_relationen', 'öppen förgrening', Y1)",
+      "answers": [
+        "struct('tillhör_relationen', 'öppen förgrening', 'rot')",
+        "struct('tillhör_relationen', 'öppen förgrening', 'rot')",
+        "struct('tillhör_relationen', 'öppen förgrening', 'vänster')",
+        "struct('tillhör_relationen', 'öppen förgrening', 'höger')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'rot', Z1, 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'höger', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'rot', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_relationen', 'öppen förgrening', 'rot')",
+      "answers": [
+        "struct('tillhör_relationen', 'öppen förgrening', 'rot')",
+        "struct('tillhör_relationen', 'öppen förgrening', 'rot')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'vänster', 'vänster', _52, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'öppen förgrening', 'vänster', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'vänster', B2, 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'öppen förgrening', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_relationen', 'öppen förgrening', 'vänster')",
+      "answers": [
+        "struct('tillhör_relationen', 'öppen förgrening', 'vänster')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'vänster', 'vänster', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'öppen förgrening', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'vänster', 'höger', _52, 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'höger', 'vänster', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'vänster', 'rot', _52, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'öppen förgrening', 'vänster', 'rot', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'rot', 'vänster', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'höger', 'vänster', _52, 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'höger', C2, 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'öppen förgrening', 'höger', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tillhör_relationen', 'öppen förgrening', 'höger')",
+      "answers": [
+        "struct('tillhör_relationen', 'öppen förgrening', 'höger')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'vänster', 'höger', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'höger', 'höger', _52, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'öppen förgrening', 'höger', 'höger', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'höger', 'höger', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'öppen förgrening', 'höger', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'höger', 'rot', _52, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'öppen förgrening', 'höger', 'rot', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'rot', 'höger', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'rot', 'vänster', _52, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'öppen förgrening', 'rot', 'vänster', 'vänster', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'vänster', 'rot', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'rot', 'höger', _52, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'öppen förgrening', 'rot', 'höger', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'höger', 'rot', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'rot', 'rot', _52, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'öppen förgrening', 'rot', 'rot', 'vänster', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'öppen förgrening', 'rot', 'rot', 'höger', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'öppen förgrening', 'rot', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'öppen förgrening', 'rot', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'öppen förgrening', 'rot', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('och_möts_i_i_relationen', 'öppen förgrening', 'rot', 'rot', 'rot', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', 'rot', 'rot', 'reflexivt hölje')",
+      "answers": [
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'rot', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('har_en_öppen_förgrening', 'öppen förgrening', D2)",
+      "answers": [
+        "struct('har_en_öppen_förgrening', 'öppen förgrening', 'ursprunglig')",
+        "struct('har_en_öppen_förgrening', 'öppen förgrening', 'ursprunglig')",
+        "struct('har_en_öppen_förgrening', 'öppen förgrening', 'ursprunglig')",
+        "struct('har_en_öppen_förgrening', 'öppen förgrening', 'ursprunglig')",
+        "struct('har_en_öppen_förgrening', 'öppen förgrening', 'reflexivt hölje')",
+        "struct('har_en_öppen_förgrening', 'öppen förgrening', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'öppen förgrening', E2, F2, G2)",
+      "answers": [
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'vänster', 'ursprunglig')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'höger', 'ursprunglig')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'höger', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'rot', 'rot', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'vänster', 'vänster', 'reflexivt hölje')",
+        "struct('går_till_i', 'öppen förgrening', 'höger', 'höger', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'möten', H2, I2)",
+      "answers": [
+        "struct('le:answer', 'möten', 'förenad förgrening', 'topp')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'höger', J2, 'reflexivt hölje')",
+      "answers": [
+        "struct('och_möts_i_i_relationen', 'förenad förgrening', 'vänster', 'höger', 'topp', 'reflexivt hölje')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'ensam kant', 'vänster', 'höger', J2, 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_till_i', 'ensam kant', 'höger', 'vänster', 'reflexivt hölje')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('och_möts_i_i_relationen', 'öppen förgrening', 'vänster', 'höger', J2, 'reflexivt hölje')",
+      "answers": []
+    }
+  ]
+}

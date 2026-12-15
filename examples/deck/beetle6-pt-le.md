@@ -1,6 +1,6 @@
 # O Carocha com alternativas impossíveis
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-pt-le.js) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-pt-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-pt-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-pt-le.jsonld) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-pt-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-pt-le)
 
 [Todas as versões linguísticas](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
 
@@ -32,5 +32,5 @@ O veredicto **checked** confirma que se exclui primeiro azul e depois bonito. Re
 
 ```sh
 node bin/eyemind.js examples/beetle6-pt.le
-node bin/eyemind.js --check-proof examples/proof/beetle6-pt-le.js examples/beetle6-pt.le
+node bin/eyemind.js --check-proof examples/proof/beetle6-pt-le.jsonld examples/beetle6-pt.le
 ```

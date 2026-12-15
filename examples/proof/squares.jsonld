@@ -1,0 +1,93 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "square(9, -3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "square(0, 0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "square(16, 4)"
+    },
+    {
+      "@type": "Step",
+      "fact": "square(9, -3)",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "-3"
+        },
+        {
+          "variable": "Y",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "integer(-3)",
+        "is(9, mul(-3, -3))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "square(0, 0)",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "0"
+        },
+        {
+          "variable": "Y",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "integer(0)",
+        "is(0, mul(0, 0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "square(16, 4)",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4"
+        },
+        {
+          "variable": "Y",
+          "value": "16"
+        }
+      ],
+      "uses": [
+        "integer(4)",
+        "is(16, mul(4, 4))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "square(A, B)",
+      "facts": [
+        "square(9, -3)",
+        "square(0, 0)",
+        "square(16, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "square(A, B)",
+      "answers": [
+        "square(9, -3)",
+        "square(0, 0)",
+        "square(16, 4)"
+      ]
+    }
+  ]
+}

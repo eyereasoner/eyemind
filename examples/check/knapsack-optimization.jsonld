@@ -1,0 +1,16 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 4,
+  "steps": 115,
+  "answers": [
+    "knapsack_answer('best_pack', ['atlas', 'battery', 'camera', 'medkit', 'sensor'])",
+    "knapsack_answer('total_weight', 15)",
+    "knapsack_answer('total_value', 40)",
+    "knapsack_answer('feasible_pack_count', 113)"
+  ],
+  "halted": false,
+  "failures": []
+}

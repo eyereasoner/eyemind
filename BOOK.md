@@ -511,7 +511,7 @@ the shape of a statement, and then checks that proof as usual. With
 `--to jrl`, `--prove-and-check` and `--check-proof` write their check
 report as JSON-LD too, with an EARL outcome: `earl:passed` or
 `earl:failed`.
-[Proofs and check reports in JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC#9-proofs-and-check-reports)
+[Proofs and check reports in JSON-LD Rules](https://eyereasoner.github.io/eyemind/LS-SPEC#23-json-ld-proofs-and-check-reports)
 
 ### Checking the translation
 
@@ -1346,7 +1346,7 @@ JSON-LD Rules, as far as JRL can express its clauses, and `--proof --to
 jrl` writes the proof of any run as a JRL proof
 ([chapter 3](#proofs-as-json-ld)). The JSON-LD Rules conformance suite
 runs in the browser too.
-[JSON-LD Rules specification](https://eyereasoner.github.io/eyemind/JRL-SPEC)
+[JSON-LD notation in the Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC#15-json-ld-notation)
 
 ### One canonical form
 
@@ -1787,7 +1787,7 @@ eyemind --prove-and-check program.jsonld
 
 | Option | Meaning |
 | --- | --- |
-| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read. An extensionless URL is read by its media type. A `.jsonld` document of type `Program` is Logic Script, including on standard input. Other `.jsonld` documents, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.jrl` is [JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC); `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
+| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read. An extensionless URL is read by its media type. A `.jsonld` document of type `Program` is Logic Script, including on standard input. Other `.jsonld` documents, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.jrl` is [JSON-LD Rules](https://eyereasoner.github.io/eyemind/LS-SPEC#15-json-ld-notation); `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
 | `-p`, `--proof` | Prints a proof of the conclusions instead of the conclusions themselves: a Logic Script proof, or with `--to jrl` a JRL proof. |
 | `-c`, `--prove-and-check` | Makes a proof, checks it, and prints the checked answers together with the check report. |
 | `--check-proof FILE` | Checks a saved proof, a Logic Script proof or a JRL proof, against the program given by the other files. Use `-` to read the proof from standard input. |
@@ -2001,7 +2001,7 @@ To run JSON-LD Rules, pass the `.jrl` sources and their RDF data to
 `loadInputs`, run `loaded.program`, and serialize the resulting dataset
 with `writeConclusions(loaded, result, { format: 'json-ld' })` from
 `eyemind/formats`. `loaded.text` holds the generated Logic Script.
-[JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC)
+[JSON-LD Rules](https://eyereasoner.github.io/eyemind/LS-SPEC#15-json-ld-notation)
 
 `unitConversion` takes two QUDT unit IRIs and returns `{ scale, offset,
 dimensionVector, sharedQuantityKinds }`: a value in the second unit equals
@@ -2193,7 +2193,8 @@ the extended browser workflows, and a `-k` filter can select one of them
 through `npm test`.
 
 The example tests compare each example's saved conclusions and proof, and
-check every saved proof. After an intentional change to an example,
+check every saved proof. Bundled proofs and check reports are saved as
+JSON-LD documents. After an intentional change to an example,
 regenerate its files with `node tools/update-examples.js [NAME ...]` and
 review the differences.
 

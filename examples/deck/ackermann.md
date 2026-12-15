@@ -2,7 +2,7 @@
 
 *A function that grows faster than you can imagine, computed exactly and checked step by step.*
 
-[ackermann.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/ackermann.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ackermann.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ackermann.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ackermann.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=ackermann)
+[ackermann.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/ackermann.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ackermann.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ackermann.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ackermann.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=ackermann)
 
 ---
 
@@ -188,7 +188,7 @@ computed in full. Note that A(4, 1) and A(5, 0) are both 65,533.
 
 `eyemind --proof` writes down how it reached each answer. The proof is 47
 lines and 81 KB, mostly because the 19,729-digit number appears in four of
-them; the [full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ackermann.js)
+them; the [full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ackermann.jsonld)
 is linked above. After the 11 claims comes the certificate. Here are the call
 tables behind A(4, 0) = 13 and A(4, 1) = 65533:
 

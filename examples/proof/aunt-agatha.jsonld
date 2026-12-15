@@ -1,0 +1,839 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "witness(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/dreadbury#agatha'), iri('http://example.org/dreadbury#models'), 4, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/dreadbury#butler'), iri('http://example.org/dreadbury#models'), 0, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/dreadbury#charles'), iri('http://example.org/dreadbury#models'), 0, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/dreadbury#agatha'), iri('http://example.org/dreadbury#killed'), iri('http://example.org/dreadbury#agatha'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "witness(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "V_killer",
+          "value": "iri('http://example.org/dreadbury#agatha')"
+        },
+        {
+          "variable": "V_w",
+          "value": "world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no'))"
+        }
+      ],
+      "uses": [
+        "once(model(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no'))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "models(iri('http://example.org/dreadbury#agatha'), 4)",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "V_suspect",
+          "value": "iri('http://example.org/dreadbury#agatha')"
+        },
+        {
+          "variable": "V_w",
+          "value": "A"
+        },
+        {
+          "variable": "V_ws",
+          "value": "[world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))]"
+        },
+        {
+          "variable": "V_n",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/dreadbury#dreadbury'), iri('http://example.org/dreadbury#resident'), iri('http://example.org/dreadbury#agatha'), 'default_graph')",
+        "findall(A, model(iri('http://example.org/dreadbury#agatha'), A), [world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))])",
+        "srl_count([world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))], 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "models(iri('http://example.org/dreadbury#butler'), 0)",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "V_suspect",
+          "value": "iri('http://example.org/dreadbury#butler')"
+        },
+        {
+          "variable": "V_w",
+          "value": "A"
+        },
+        {
+          "variable": "V_ws",
+          "value": "[]"
+        },
+        {
+          "variable": "V_n",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/dreadbury#dreadbury'), iri('http://example.org/dreadbury#resident'), iri('http://example.org/dreadbury#butler'), 'default_graph')",
+        "findall(A, model(iri('http://example.org/dreadbury#butler'), A), [])",
+        "srl_count([], 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "models(iri('http://example.org/dreadbury#charles'), 0)",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "V_suspect",
+          "value": "iri('http://example.org/dreadbury#charles')"
+        },
+        {
+          "variable": "V_w",
+          "value": "A"
+        },
+        {
+          "variable": "V_ws",
+          "value": "[]"
+        },
+        {
+          "variable": "V_n",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/dreadbury#dreadbury'), iri('http://example.org/dreadbury#resident'), iri('http://example.org/dreadbury#charles'), 'default_graph')",
+        "findall(A, model(iri('http://example.org/dreadbury#charles'), A), [])",
+        "srl_count([], 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "entailed(killed(iri('http://example.org/dreadbury#agatha'), iri('http://example.org/dreadbury#agatha')))",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "models(iri('http://example.org/dreadbury#agatha'), 4)",
+        "gt(4, 0)",
+        "models(iri('http://example.org/dreadbury#butler'), 0)",
+        "models(iri('http://example.org/dreadbury#charles'), 0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "witness(B, C)",
+      "facts": [
+        "witness(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "models(B, C)",
+      "facts": [
+        "models(iri('http://example.org/dreadbury#agatha'), 4)",
+        "models(iri('http://example.org/dreadbury#butler'), 0)",
+        "models(iri('http://example.org/dreadbury#charles'), 0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "entailed(B)",
+      "facts": [
+        "entailed(killed(iri('http://example.org/dreadbury#agatha'), iri('http://example.org/dreadbury#agatha')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "witness(A, B)",
+      "answers": [
+        "witness(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "model(C, D)",
+      "answers": [
+        "model(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')))",
+        "model(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')))",
+        "model(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')))",
+        "model(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'no', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', _4, 'no'])",
+      "answers": [
+        "label(['no', 'no', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'no', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', _5, 'no'])",
+      "answers": [
+        "label(['no', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', _6, 'no'])",
+      "answers": [
+        "label(['no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', _7, 'no'])",
+      "answers": [
+        "label(['yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'yes', 'yes', 'yes', 'yes', 'no', _8, 'no'])",
+      "answers": [
+        "label(['no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', 'yes', 'yes', 'no', _9, 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', 'yes', 'no', _10, 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', 'no', _11, 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'no', _12, 'no'])",
+      "answers": [
+        "label(['yes', 'no', 'no', 'no'])",
+        "label(['yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', _13, 'no'])",
+      "answers": [
+        "label(['no', 'no', 'no'])",
+        "label(['no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label([_14, 'no'])",
+      "answers": [
+        "label(['no', 'no'])",
+        "label(['yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no'])",
+      "answers": [
+        "label(['no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label([])",
+      "answers": [
+        "label([])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'no', 'yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', _4, 'no'])",
+      "answers": [
+        "label(['no', 'no', 'yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'no', 'yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', _15, 'no'])",
+      "answers": [
+        "label(['no', 'yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', _16, 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'yes', 'no', 'yes', 'no', 'yes', 'yes', _17, 'yes', 'no', _4, 'no'])",
+      "answers": [
+        "label(['no', 'yes', 'no', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'yes', 'no', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'])",
+        "label(['no', 'yes', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'yes', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'no', 'yes', 'no', 'yes', 'yes', _18, 'yes', 'no', _19, 'no'])",
+      "answers": [
+        "label(['yes', 'no', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'no', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'])",
+        "label(['yes', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'yes', 'no', 'yes', 'yes', _20, 'yes', 'no', _21, 'no'])",
+      "answers": [
+        "label(['no', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'])",
+        "label(['no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'no', 'yes', 'yes', _22, 'yes', 'no', _23, 'no'])",
+      "answers": [
+        "label(['yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'])",
+        "label(['yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'yes', 'yes', _24, 'yes', 'no', _25, 'no'])",
+      "answers": [
+        "label(['no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'])",
+        "label(['no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', _26, 'yes', 'no', _27, 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'no', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'])",
+        "label(['yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', _28, 'yes', 'no', _29, 'no'])",
+      "answers": [
+        "label(['yes', 'no', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'no', 'yes', 'no', 'yes', 'no'])",
+        "label(['yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label([_30, 'yes', 'no', _31, 'no'])",
+      "answers": [
+        "label(['no', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'yes', 'no', 'yes', 'no'])",
+        "label(['yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', _32, 'yes', 'no', _4, 'no'])",
+      "answers": [
+        "label(['no', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'])",
+        "label(['no', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['no', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', 'yes', 'no', 'yes', 'yes', _33, 'yes', 'no', _34, 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'])",
+        "label(['yes', 'yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', 'no', 'yes', 'yes', _35, 'yes', 'no', _36, 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'])",
+        "label(['yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'no', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['no', 'no', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['no', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'no', 'no'])",
+      "answers": [
+        "label(['no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'no'])",
+      "answers": [
+        "label(['no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['no', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'no', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', _37, 'no'])",
+      "answers": [
+        "label(['yes', 'no', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'no', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'no', 'yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', _37, 'no'])",
+      "answers": [
+        "label(['yes', 'no', 'yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+        "label(['yes', 'no', 'yes', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'no', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['yes', 'no', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "label(['yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])",
+      "answers": [
+        "label(['yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'no', 'no'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(M1, N1, O1, P1)",
+      "answers": [
+        "result_rdf(iri('http://example.org/dreadbury#agatha'), iri('http://example.org/dreadbury#models'), 4, 'default_graph')",
+        "result_rdf(iri('http://example.org/dreadbury#butler'), iri('http://example.org/dreadbury#models'), 0, 'default_graph')",
+        "result_rdf(iri('http://example.org/dreadbury#charles'), iri('http://example.org/dreadbury#models'), 0, 'default_graph')",
+        "result_rdf(iri('http://example.org/dreadbury#agatha'), iri('http://example.org/dreadbury#killed'), iri('http://example.org/dreadbury#agatha'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "models(Q1, R1)",
+      "answers": [
+        "models(iri('http://example.org/dreadbury#agatha'), 4)",
+        "models(iri('http://example.org/dreadbury#butler'), 0)",
+        "models(iri('http://example.org/dreadbury#charles'), 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/dreadbury#agatha'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/dreadbury#agatha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/dreadbury#agatha'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/dreadbury#agatha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/dreadbury#agatha'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/dreadbury#agatha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/dreadbury#agatha')",
+      "answers": [
+        "ls_iri_text('http://example.org/dreadbury#agatha')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(4)",
+      "answers": [
+        "ls_object(4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/dreadbury#butler'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/dreadbury#butler'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/dreadbury#butler'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/dreadbury#butler'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/dreadbury#butler'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/dreadbury#butler'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/dreadbury#butler')",
+      "answers": [
+        "ls_iri_text('http://example.org/dreadbury#butler')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(0)",
+      "answers": [
+        "ls_object(0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/dreadbury#charles'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/dreadbury#charles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/dreadbury#charles'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/dreadbury#charles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/dreadbury#charles'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/dreadbury#charles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/dreadbury#charles')",
+      "answers": [
+        "ls_iri_text('http://example.org/dreadbury#charles')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "entailed(killed(S1, T1))",
+      "answers": [
+        "entailed(killed(iri('http://example.org/dreadbury#agatha'), iri('http://example.org/dreadbury#agatha')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('http://example.org/dreadbury#agatha'))",
+      "answers": [
+        "ls_object(iri('http://example.org/dreadbury#agatha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "model(iri('http://example.org/dreadbury#agatha'), U1)",
+      "answers": [
+        "model(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')))",
+        "model(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')))",
+        "model(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')))",
+        "model(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))], V1)",
+      "answers": [
+        "srl_count([world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))], W1)",
+      "answers": [
+        "srl_length([world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))], 0, X1)",
+      "answers": [
+        "srl_length_([world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))], 0, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))], 1, Y1)",
+      "answers": [
+        "srl_length_([world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))], 1, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))], 2, Z1)",
+      "answers": [
+        "srl_length_([world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))], 2, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))], 3, A2)",
+      "answers": [
+        "srl_length_([world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))], 3, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 4, B2)",
+      "answers": [
+        "srl_length_([], 4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "model(iri('http://example.org/dreadbury#butler'), U1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([], V1)",
+      "answers": [
+        "srl_count([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([], C2)",
+      "answers": [
+        "srl_length([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 0, D2)",
+      "answers": [
+        "srl_length_([], 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "model(iri('http://example.org/dreadbury#charles'), U1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "models(iri('http://example.org/dreadbury#agatha'), E2)",
+      "answers": [
+        "models(iri('http://example.org/dreadbury#agatha'), 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "models(iri('http://example.org/dreadbury#butler'), 0)",
+      "answers": [
+        "models(iri('http://example.org/dreadbury#butler'), 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "models(iri('http://example.org/dreadbury#charles'), 0)",
+      "answers": [
+        "models(iri('http://example.org/dreadbury#charles'), 0)"
+      ]
+    }
+  ]
+}

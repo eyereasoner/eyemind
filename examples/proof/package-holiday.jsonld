@@ -1,0 +1,2440 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "assessment('directive_2015', 'r7', refused_by_terms([unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]), basis(['ex:terms']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('directive_2015', 'r8', refused_by_terms([unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]), basis(['ex:terms']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('revised_2026', 'r7', refused_by_terms([unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]), basis(['ex:terms']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('revised_2026', 'r8', refused_by_terms([unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]), basis(['ex:terms']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('directive_2015', 'r1', pay_fee(percent(25), fee(600), refund(1800), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('directive_2015', 'r2', pay_fee(percent(100), fee(1800), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('directive_2015', 'r3', refund(1500, within_days(14)), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD Art. 12(4)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('directive_2015', 'r4', pay_fee(percent(100), fee(2100), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('directive_2015', 'r5', refund(1200, within_days(14)), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD Art. 12(4)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('directive_2015', 'r6', voucher(value(1600), terms('as_agreed')), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD 2015: no voucher rules']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('revised_2026', 'r1', pay_fee(percent(25), fee(600), refund(1800), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('revised_2026', 'r2', pay_fee(percent(100), fee(1800), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('revised_2026', 'r3', refund(1500, within_days(14)), basis(['ex:terms', 'revised PTD: destination', 'PTD Art. 12(4)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('revised_2026', 'r4', refund(2100, within_days(14)), basis(['ex:terms', 'revised PTD: point of departure', 'PTD Art. 12(4)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('revised_2026', 'r5', refund(1200, within_days(14)), basis(['ex:terms', 'revised PTD: destination', 'revised PTD: vouchers']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('revised_2026', 'r6', voucher(value(1600), valid_months(12), 'unused_value_refunded'), basis(['ex:terms', 'revised PTD: destination', 'revised PTD: vouchers']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "complaint_plan('directive_2015', 'k1', deadlines('set_by_national_law'), basis(['PTD 2015: no complaint deadlines']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "complaint_plan('directive_2015', 'k2', deadlines('set_by_national_law'), basis(['PTD 2015: no complaint deadlines']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "complaint_plan('revised_2026', 'k1', deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))), basis(['revised PTD: complaints']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "complaint_plan('revised_2026', 'k2', deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))), basis(['revised PTD: complaints']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "changed(cancellation('r4'), from(pay_fee(percent(100), fee(2100), refund(0), within_days(14))), to(refund(2100, within_days(14))))"
+    },
+    {
+      "@type": "Claim",
+      "term": "changed(cancellation('r6'), from(voucher(value(1600), terms('as_agreed'))), to(voucher(value(1600), valid_months(12), 'unused_value_refunded')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "changed(complaint('k1'), from(deadlines('set_by_national_law')), to(deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60)))))"
+    },
+    {
+      "@type": "Claim",
+      "term": "changed(complaint('k2'), from(deadlines('set_by_national_law')), to(deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60)))))"
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('directive_2015', 'r7', refused_by_terms([unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]), basis(['ex:terms']))",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'directive_2015'"
+        },
+        {
+          "variable": "C",
+          "value": "'r7'"
+        },
+        {
+          "variable": "Reasons",
+          "value": "[unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]"
+        }
+      ],
+      "uses": [
+        "regime('directive_2015')",
+        "policy_result('r7', refuse([unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('directive_2015', 'r8', refused_by_terms([unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]), basis(['ex:terms']))",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'directive_2015'"
+        },
+        {
+          "variable": "C",
+          "value": "'r8'"
+        },
+        {
+          "variable": "Reasons",
+          "value": "[unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]"
+        }
+      ],
+      "uses": [
+        "regime('directive_2015')",
+        "policy_result('r8', refuse([unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('revised_2026', 'r7', refused_by_terms([unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]), basis(['ex:terms']))",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'revised_2026'"
+        },
+        {
+          "variable": "C",
+          "value": "'r7'"
+        },
+        {
+          "variable": "Reasons",
+          "value": "[unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]"
+        }
+      ],
+      "uses": [
+        "regime('revised_2026')",
+        "policy_result('r7', refuse([unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('revised_2026', 'r8', refused_by_terms([unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]), basis(['ex:terms']))",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'revised_2026'"
+        },
+        {
+          "variable": "C",
+          "value": "'r8'"
+        },
+        {
+          "variable": "Reasons",
+          "value": "[unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]"
+        }
+      ],
+      "uses": [
+        "regime('revised_2026')",
+        "policy_result('r8', refuse([unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('directive_2015', 'r1', pay_fee(percent(25), fee(600), refund(1800), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'directive_2015'"
+        },
+        {
+          "variable": "C",
+          "value": "'r1'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:cancellation'"
+        },
+        {
+          "variable": "B",
+          "value": "'bk1'"
+        },
+        {
+          "variable": "_0",
+          "value": "by('anna')"
+        },
+        {
+          "variable": "_1",
+          "value": "'ex:cancel'"
+        },
+        {
+          "variable": "D",
+          "value": "90"
+        },
+        {
+          "variable": "What",
+          "value": "'none'"
+        },
+        {
+          "variable": "V",
+          "value": "'not_offered'"
+        },
+        {
+          "variable": "_2",
+          "value": "operator('ex:sunTrips')"
+        },
+        {
+          "variable": "_3",
+          "value": "lead('anna')"
+        },
+        {
+          "variable": "P",
+          "value": "2400"
+        },
+        {
+          "variable": "F",
+          "value": "'no'"
+        },
+        {
+          "variable": "Free",
+          "value": "'PTD Art. 12(1)'"
+        },
+        {
+          "variable": "Outcome",
+          "value": "pay_fee(percent(25), fee(600), refund(1800), within_days(14))"
+        },
+        {
+          "variable": "Money",
+          "value": "'PTD Art. 12(4)'"
+        }
+      ],
+      "uses": [
+        "regime('directive_2015')",
+        "policy_result('r1', permit('ex:cancellation'))",
+        "request('r1', 'bk1', by('anna'), 'ex:cancel', days(90), circumstances('none'), voucher('not_offered'))",
+        "booking('bk1', operator('ex:sunTrips'), lead('anna'), price(2400))",
+        "free_cancellation('directive_2015', 'none', 'no', 'PTD Art. 12(1)')",
+        "settle('directive_2015', 'no', 'ex:cancellation', 2400, 90, 'not_offered', pay_fee(percent(25), fee(600), refund(1800), within_days(14)))",
+        "money_basis('directive_2015', 'no', 'not_offered', 'PTD Art. 12(4)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('directive_2015', 'r2', pay_fee(percent(100), fee(1800), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'directive_2015'"
+        },
+        {
+          "variable": "C",
+          "value": "'r2'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:cancellation'"
+        },
+        {
+          "variable": "B",
+          "value": "'bk2'"
+        },
+        {
+          "variable": "_0",
+          "value": "by('ben')"
+        },
+        {
+          "variable": "_1",
+          "value": "'ex:cancel'"
+        },
+        {
+          "variable": "D",
+          "value": "20"
+        },
+        {
+          "variable": "What",
+          "value": "'none'"
+        },
+        {
+          "variable": "V",
+          "value": "'not_offered'"
+        },
+        {
+          "variable": "_2",
+          "value": "operator('ex:sunTrips')"
+        },
+        {
+          "variable": "_3",
+          "value": "lead('ben')"
+        },
+        {
+          "variable": "P",
+          "value": "1800"
+        },
+        {
+          "variable": "F",
+          "value": "'no'"
+        },
+        {
+          "variable": "Free",
+          "value": "'PTD Art. 12(1)'"
+        },
+        {
+          "variable": "Outcome",
+          "value": "pay_fee(percent(100), fee(1800), refund(0), within_days(14))"
+        },
+        {
+          "variable": "Money",
+          "value": "'PTD Art. 12(4)'"
+        }
+      ],
+      "uses": [
+        "regime('directive_2015')",
+        "policy_result('r2', permit('ex:cancellation'))",
+        "request('r2', 'bk2', by('ben'), 'ex:cancel', days(20), circumstances('none'), voucher('not_offered'))",
+        "booking('bk2', operator('ex:sunTrips'), lead('ben'), price(1800))",
+        "free_cancellation('directive_2015', 'none', 'no', 'PTD Art. 12(1)')",
+        "settle('directive_2015', 'no', 'ex:cancellation', 1800, 20, 'not_offered', pay_fee(percent(100), fee(1800), refund(0), within_days(14)))",
+        "money_basis('directive_2015', 'no', 'not_offered', 'PTD Art. 12(4)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('directive_2015', 'r3', refund(1500, within_days(14)), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD Art. 12(4)']))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'directive_2015'"
+        },
+        {
+          "variable": "C",
+          "value": "'r3'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:cancellation'"
+        },
+        {
+          "variable": "B",
+          "value": "'bk3'"
+        },
+        {
+          "variable": "_0",
+          "value": "by('chloe')"
+        },
+        {
+          "variable": "_1",
+          "value": "'ex:cancel'"
+        },
+        {
+          "variable": "D",
+          "value": "10"
+        },
+        {
+          "variable": "What",
+          "value": "at('destination', 'hurricane')"
+        },
+        {
+          "variable": "V",
+          "value": "'not_offered'"
+        },
+        {
+          "variable": "_2",
+          "value": "operator('ex:sunTrips')"
+        },
+        {
+          "variable": "_3",
+          "value": "lead('chloe')"
+        },
+        {
+          "variable": "P",
+          "value": "1500"
+        },
+        {
+          "variable": "F",
+          "value": "'yes'"
+        },
+        {
+          "variable": "Free",
+          "value": "'PTD Art. 12(2)'"
+        },
+        {
+          "variable": "Outcome",
+          "value": "refund(1500, within_days(14))"
+        },
+        {
+          "variable": "Money",
+          "value": "'PTD Art. 12(4)'"
+        }
+      ],
+      "uses": [
+        "regime('directive_2015')",
+        "policy_result('r3', permit('ex:cancellation'))",
+        "request('r3', 'bk3', by('chloe'), 'ex:cancel', days(10), circumstances(at('destination', 'hurricane')), voucher('not_offered'))",
+        "booking('bk3', operator('ex:sunTrips'), lead('chloe'), price(1500))",
+        "free_cancellation('directive_2015', at('destination', 'hurricane'), 'yes', 'PTD Art. 12(2)')",
+        "settle('directive_2015', 'yes', 'ex:cancellation', 1500, 10, 'not_offered', refund(1500, within_days(14)))",
+        "money_basis('directive_2015', 'yes', 'not_offered', 'PTD Art. 12(4)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('directive_2015', 'r4', pay_fee(percent(100), fee(2100), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'directive_2015'"
+        },
+        {
+          "variable": "C",
+          "value": "'r4'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:cancellation'"
+        },
+        {
+          "variable": "B",
+          "value": "'bk4'"
+        },
+        {
+          "variable": "_0",
+          "value": "by('david')"
+        },
+        {
+          "variable": "_1",
+          "value": "'ex:cancel'"
+        },
+        {
+          "variable": "D",
+          "value": "5"
+        },
+        {
+          "variable": "What",
+          "value": "at('departure', 'airport_closed_by_floods')"
+        },
+        {
+          "variable": "V",
+          "value": "'not_offered'"
+        },
+        {
+          "variable": "_2",
+          "value": "operator('ex:sunTrips')"
+        },
+        {
+          "variable": "_3",
+          "value": "lead('david')"
+        },
+        {
+          "variable": "P",
+          "value": "2100"
+        },
+        {
+          "variable": "F",
+          "value": "'no'"
+        },
+        {
+          "variable": "Free",
+          "value": "'PTD Art. 12(1)'"
+        },
+        {
+          "variable": "Outcome",
+          "value": "pay_fee(percent(100), fee(2100), refund(0), within_days(14))"
+        },
+        {
+          "variable": "Money",
+          "value": "'PTD Art. 12(4)'"
+        }
+      ],
+      "uses": [
+        "regime('directive_2015')",
+        "policy_result('r4', permit('ex:cancellation'))",
+        "request('r4', 'bk4', by('david'), 'ex:cancel', days(5), circumstances(at('departure', 'airport_closed_by_floods')), voucher('not_offered'))",
+        "booking('bk4', operator('ex:sunTrips'), lead('david'), price(2100))",
+        "free_cancellation('directive_2015', at('departure', 'airport_closed_by_floods'), 'no', 'PTD Art. 12(1)')",
+        "settle('directive_2015', 'no', 'ex:cancellation', 2100, 5, 'not_offered', pay_fee(percent(100), fee(2100), refund(0), within_days(14)))",
+        "money_basis('directive_2015', 'no', 'not_offered', 'PTD Art. 12(4)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('directive_2015', 'r5', refund(1200, within_days(14)), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD Art. 12(4)']))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'directive_2015'"
+        },
+        {
+          "variable": "C",
+          "value": "'r5'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:cancellation'"
+        },
+        {
+          "variable": "B",
+          "value": "'bk5'"
+        },
+        {
+          "variable": "_0",
+          "value": "by('emma')"
+        },
+        {
+          "variable": "_1",
+          "value": "'ex:cancel'"
+        },
+        {
+          "variable": "D",
+          "value": "12"
+        },
+        {
+          "variable": "What",
+          "value": "at('destination', 'hurricane')"
+        },
+        {
+          "variable": "V",
+          "value": "offered('refused')"
+        },
+        {
+          "variable": "_2",
+          "value": "operator('ex:sunTrips')"
+        },
+        {
+          "variable": "_3",
+          "value": "lead('emma')"
+        },
+        {
+          "variable": "P",
+          "value": "1200"
+        },
+        {
+          "variable": "F",
+          "value": "'yes'"
+        },
+        {
+          "variable": "Free",
+          "value": "'PTD Art. 12(2)'"
+        },
+        {
+          "variable": "Outcome",
+          "value": "refund(1200, within_days(14))"
+        },
+        {
+          "variable": "Money",
+          "value": "'PTD Art. 12(4)'"
+        }
+      ],
+      "uses": [
+        "regime('directive_2015')",
+        "policy_result('r5', permit('ex:cancellation'))",
+        "request('r5', 'bk5', by('emma'), 'ex:cancel', days(12), circumstances(at('destination', 'hurricane')), voucher(offered('refused')))",
+        "booking('bk5', operator('ex:sunTrips'), lead('emma'), price(1200))",
+        "free_cancellation('directive_2015', at('destination', 'hurricane'), 'yes', 'PTD Art. 12(2)')",
+        "settle('directive_2015', 'yes', 'ex:cancellation', 1200, 12, offered('refused'), refund(1200, within_days(14)))",
+        "money_basis('directive_2015', 'yes', offered('refused'), 'PTD Art. 12(4)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('directive_2015', 'r6', voucher(value(1600), terms('as_agreed')), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD 2015: no voucher rules']))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'directive_2015'"
+        },
+        {
+          "variable": "C",
+          "value": "'r6'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:cancellation'"
+        },
+        {
+          "variable": "B",
+          "value": "'bk6'"
+        },
+        {
+          "variable": "_0",
+          "value": "by('farid')"
+        },
+        {
+          "variable": "_1",
+          "value": "'ex:cancel'"
+        },
+        {
+          "variable": "D",
+          "value": "12"
+        },
+        {
+          "variable": "What",
+          "value": "at('destination', 'hurricane')"
+        },
+        {
+          "variable": "V",
+          "value": "offered('accepted')"
+        },
+        {
+          "variable": "_2",
+          "value": "operator('ex:sunTrips')"
+        },
+        {
+          "variable": "_3",
+          "value": "lead('farid')"
+        },
+        {
+          "variable": "P",
+          "value": "1600"
+        },
+        {
+          "variable": "F",
+          "value": "'yes'"
+        },
+        {
+          "variable": "Free",
+          "value": "'PTD Art. 12(2)'"
+        },
+        {
+          "variable": "Outcome",
+          "value": "voucher(value(1600), terms('as_agreed'))"
+        },
+        {
+          "variable": "Money",
+          "value": "'PTD 2015: no voucher rules'"
+        }
+      ],
+      "uses": [
+        "regime('directive_2015')",
+        "policy_result('r6', permit('ex:cancellation'))",
+        "request('r6', 'bk6', by('farid'), 'ex:cancel', days(12), circumstances(at('destination', 'hurricane')), voucher(offered('accepted')))",
+        "booking('bk6', operator('ex:sunTrips'), lead('farid'), price(1600))",
+        "free_cancellation('directive_2015', at('destination', 'hurricane'), 'yes', 'PTD Art. 12(2)')",
+        "settle('directive_2015', 'yes', 'ex:cancellation', 1600, 12, offered('accepted'), voucher(value(1600), terms('as_agreed')))",
+        "money_basis('directive_2015', 'yes', offered('accepted'), 'PTD 2015: no voucher rules')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('revised_2026', 'r1', pay_fee(percent(25), fee(600), refund(1800), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'revised_2026'"
+        },
+        {
+          "variable": "C",
+          "value": "'r1'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:cancellation'"
+        },
+        {
+          "variable": "B",
+          "value": "'bk1'"
+        },
+        {
+          "variable": "_0",
+          "value": "by('anna')"
+        },
+        {
+          "variable": "_1",
+          "value": "'ex:cancel'"
+        },
+        {
+          "variable": "D",
+          "value": "90"
+        },
+        {
+          "variable": "What",
+          "value": "'none'"
+        },
+        {
+          "variable": "V",
+          "value": "'not_offered'"
+        },
+        {
+          "variable": "_2",
+          "value": "operator('ex:sunTrips')"
+        },
+        {
+          "variable": "_3",
+          "value": "lead('anna')"
+        },
+        {
+          "variable": "P",
+          "value": "2400"
+        },
+        {
+          "variable": "F",
+          "value": "'no'"
+        },
+        {
+          "variable": "Free",
+          "value": "'PTD Art. 12(1)'"
+        },
+        {
+          "variable": "Outcome",
+          "value": "pay_fee(percent(25), fee(600), refund(1800), within_days(14))"
+        },
+        {
+          "variable": "Money",
+          "value": "'PTD Art. 12(4)'"
+        }
+      ],
+      "uses": [
+        "regime('revised_2026')",
+        "policy_result('r1', permit('ex:cancellation'))",
+        "request('r1', 'bk1', by('anna'), 'ex:cancel', days(90), circumstances('none'), voucher('not_offered'))",
+        "booking('bk1', operator('ex:sunTrips'), lead('anna'), price(2400))",
+        "free_cancellation('revised_2026', 'none', 'no', 'PTD Art. 12(1)')",
+        "settle('revised_2026', 'no', 'ex:cancellation', 2400, 90, 'not_offered', pay_fee(percent(25), fee(600), refund(1800), within_days(14)))",
+        "money_basis('revised_2026', 'no', 'not_offered', 'PTD Art. 12(4)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('revised_2026', 'r2', pay_fee(percent(100), fee(1800), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'revised_2026'"
+        },
+        {
+          "variable": "C",
+          "value": "'r2'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:cancellation'"
+        },
+        {
+          "variable": "B",
+          "value": "'bk2'"
+        },
+        {
+          "variable": "_0",
+          "value": "by('ben')"
+        },
+        {
+          "variable": "_1",
+          "value": "'ex:cancel'"
+        },
+        {
+          "variable": "D",
+          "value": "20"
+        },
+        {
+          "variable": "What",
+          "value": "'none'"
+        },
+        {
+          "variable": "V",
+          "value": "'not_offered'"
+        },
+        {
+          "variable": "_2",
+          "value": "operator('ex:sunTrips')"
+        },
+        {
+          "variable": "_3",
+          "value": "lead('ben')"
+        },
+        {
+          "variable": "P",
+          "value": "1800"
+        },
+        {
+          "variable": "F",
+          "value": "'no'"
+        },
+        {
+          "variable": "Free",
+          "value": "'PTD Art. 12(1)'"
+        },
+        {
+          "variable": "Outcome",
+          "value": "pay_fee(percent(100), fee(1800), refund(0), within_days(14))"
+        },
+        {
+          "variable": "Money",
+          "value": "'PTD Art. 12(4)'"
+        }
+      ],
+      "uses": [
+        "regime('revised_2026')",
+        "policy_result('r2', permit('ex:cancellation'))",
+        "request('r2', 'bk2', by('ben'), 'ex:cancel', days(20), circumstances('none'), voucher('not_offered'))",
+        "booking('bk2', operator('ex:sunTrips'), lead('ben'), price(1800))",
+        "free_cancellation('revised_2026', 'none', 'no', 'PTD Art. 12(1)')",
+        "settle('revised_2026', 'no', 'ex:cancellation', 1800, 20, 'not_offered', pay_fee(percent(100), fee(1800), refund(0), within_days(14)))",
+        "money_basis('revised_2026', 'no', 'not_offered', 'PTD Art. 12(4)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('revised_2026', 'r3', refund(1500, within_days(14)), basis(['ex:terms', 'revised PTD: destination', 'PTD Art. 12(4)']))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'revised_2026'"
+        },
+        {
+          "variable": "C",
+          "value": "'r3'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:cancellation'"
+        },
+        {
+          "variable": "B",
+          "value": "'bk3'"
+        },
+        {
+          "variable": "_0",
+          "value": "by('chloe')"
+        },
+        {
+          "variable": "_1",
+          "value": "'ex:cancel'"
+        },
+        {
+          "variable": "D",
+          "value": "10"
+        },
+        {
+          "variable": "What",
+          "value": "at('destination', 'hurricane')"
+        },
+        {
+          "variable": "V",
+          "value": "'not_offered'"
+        },
+        {
+          "variable": "_2",
+          "value": "operator('ex:sunTrips')"
+        },
+        {
+          "variable": "_3",
+          "value": "lead('chloe')"
+        },
+        {
+          "variable": "P",
+          "value": "1500"
+        },
+        {
+          "variable": "F",
+          "value": "'yes'"
+        },
+        {
+          "variable": "Free",
+          "value": "'revised PTD: destination'"
+        },
+        {
+          "variable": "Outcome",
+          "value": "refund(1500, within_days(14))"
+        },
+        {
+          "variable": "Money",
+          "value": "'PTD Art. 12(4)'"
+        }
+      ],
+      "uses": [
+        "regime('revised_2026')",
+        "policy_result('r3', permit('ex:cancellation'))",
+        "request('r3', 'bk3', by('chloe'), 'ex:cancel', days(10), circumstances(at('destination', 'hurricane')), voucher('not_offered'))",
+        "booking('bk3', operator('ex:sunTrips'), lead('chloe'), price(1500))",
+        "free_cancellation('revised_2026', at('destination', 'hurricane'), 'yes', 'revised PTD: destination')",
+        "settle('revised_2026', 'yes', 'ex:cancellation', 1500, 10, 'not_offered', refund(1500, within_days(14)))",
+        "money_basis('revised_2026', 'yes', 'not_offered', 'PTD Art. 12(4)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('revised_2026', 'r4', refund(2100, within_days(14)), basis(['ex:terms', 'revised PTD: point of departure', 'PTD Art. 12(4)']))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'revised_2026'"
+        },
+        {
+          "variable": "C",
+          "value": "'r4'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:cancellation'"
+        },
+        {
+          "variable": "B",
+          "value": "'bk4'"
+        },
+        {
+          "variable": "_0",
+          "value": "by('david')"
+        },
+        {
+          "variable": "_1",
+          "value": "'ex:cancel'"
+        },
+        {
+          "variable": "D",
+          "value": "5"
+        },
+        {
+          "variable": "What",
+          "value": "at('departure', 'airport_closed_by_floods')"
+        },
+        {
+          "variable": "V",
+          "value": "'not_offered'"
+        },
+        {
+          "variable": "_2",
+          "value": "operator('ex:sunTrips')"
+        },
+        {
+          "variable": "_3",
+          "value": "lead('david')"
+        },
+        {
+          "variable": "P",
+          "value": "2100"
+        },
+        {
+          "variable": "F",
+          "value": "'yes'"
+        },
+        {
+          "variable": "Free",
+          "value": "'revised PTD: point of departure'"
+        },
+        {
+          "variable": "Outcome",
+          "value": "refund(2100, within_days(14))"
+        },
+        {
+          "variable": "Money",
+          "value": "'PTD Art. 12(4)'"
+        }
+      ],
+      "uses": [
+        "regime('revised_2026')",
+        "policy_result('r4', permit('ex:cancellation'))",
+        "request('r4', 'bk4', by('david'), 'ex:cancel', days(5), circumstances(at('departure', 'airport_closed_by_floods')), voucher('not_offered'))",
+        "booking('bk4', operator('ex:sunTrips'), lead('david'), price(2100))",
+        "free_cancellation('revised_2026', at('departure', 'airport_closed_by_floods'), 'yes', 'revised PTD: point of departure')",
+        "settle('revised_2026', 'yes', 'ex:cancellation', 2100, 5, 'not_offered', refund(2100, within_days(14)))",
+        "money_basis('revised_2026', 'yes', 'not_offered', 'PTD Art. 12(4)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('revised_2026', 'r5', refund(1200, within_days(14)), basis(['ex:terms', 'revised PTD: destination', 'revised PTD: vouchers']))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'revised_2026'"
+        },
+        {
+          "variable": "C",
+          "value": "'r5'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:cancellation'"
+        },
+        {
+          "variable": "B",
+          "value": "'bk5'"
+        },
+        {
+          "variable": "_0",
+          "value": "by('emma')"
+        },
+        {
+          "variable": "_1",
+          "value": "'ex:cancel'"
+        },
+        {
+          "variable": "D",
+          "value": "12"
+        },
+        {
+          "variable": "What",
+          "value": "at('destination', 'hurricane')"
+        },
+        {
+          "variable": "V",
+          "value": "offered('refused')"
+        },
+        {
+          "variable": "_2",
+          "value": "operator('ex:sunTrips')"
+        },
+        {
+          "variable": "_3",
+          "value": "lead('emma')"
+        },
+        {
+          "variable": "P",
+          "value": "1200"
+        },
+        {
+          "variable": "F",
+          "value": "'yes'"
+        },
+        {
+          "variable": "Free",
+          "value": "'revised PTD: destination'"
+        },
+        {
+          "variable": "Outcome",
+          "value": "refund(1200, within_days(14))"
+        },
+        {
+          "variable": "Money",
+          "value": "'revised PTD: vouchers'"
+        }
+      ],
+      "uses": [
+        "regime('revised_2026')",
+        "policy_result('r5', permit('ex:cancellation'))",
+        "request('r5', 'bk5', by('emma'), 'ex:cancel', days(12), circumstances(at('destination', 'hurricane')), voucher(offered('refused')))",
+        "booking('bk5', operator('ex:sunTrips'), lead('emma'), price(1200))",
+        "free_cancellation('revised_2026', at('destination', 'hurricane'), 'yes', 'revised PTD: destination')",
+        "settle('revised_2026', 'yes', 'ex:cancellation', 1200, 12, offered('refused'), refund(1200, within_days(14)))",
+        "money_basis('revised_2026', 'yes', offered('refused'), 'revised PTD: vouchers')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('revised_2026', 'r6', voucher(value(1600), valid_months(12), 'unused_value_refunded'), basis(['ex:terms', 'revised PTD: destination', 'revised PTD: vouchers']))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'revised_2026'"
+        },
+        {
+          "variable": "C",
+          "value": "'r6'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:cancellation'"
+        },
+        {
+          "variable": "B",
+          "value": "'bk6'"
+        },
+        {
+          "variable": "_0",
+          "value": "by('farid')"
+        },
+        {
+          "variable": "_1",
+          "value": "'ex:cancel'"
+        },
+        {
+          "variable": "D",
+          "value": "12"
+        },
+        {
+          "variable": "What",
+          "value": "at('destination', 'hurricane')"
+        },
+        {
+          "variable": "V",
+          "value": "offered('accepted')"
+        },
+        {
+          "variable": "_2",
+          "value": "operator('ex:sunTrips')"
+        },
+        {
+          "variable": "_3",
+          "value": "lead('farid')"
+        },
+        {
+          "variable": "P",
+          "value": "1600"
+        },
+        {
+          "variable": "F",
+          "value": "'yes'"
+        },
+        {
+          "variable": "Free",
+          "value": "'revised PTD: destination'"
+        },
+        {
+          "variable": "Outcome",
+          "value": "voucher(value(1600), valid_months(12), 'unused_value_refunded')"
+        },
+        {
+          "variable": "Money",
+          "value": "'revised PTD: vouchers'"
+        }
+      ],
+      "uses": [
+        "regime('revised_2026')",
+        "policy_result('r6', permit('ex:cancellation'))",
+        "request('r6', 'bk6', by('farid'), 'ex:cancel', days(12), circumstances(at('destination', 'hurricane')), voucher(offered('accepted')))",
+        "booking('bk6', operator('ex:sunTrips'), lead('farid'), price(1600))",
+        "free_cancellation('revised_2026', at('destination', 'hurricane'), 'yes', 'revised PTD: destination')",
+        "settle('revised_2026', 'yes', 'ex:cancellation', 1600, 12, offered('accepted'), voucher(value(1600), valid_months(12), 'unused_value_refunded'))",
+        "money_basis('revised_2026', 'yes', offered('accepted'), 'revised PTD: vouchers')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "complaint_plan('directive_2015', 'k1', deadlines('set_by_national_law'), basis(['PTD 2015: no complaint deadlines']))",
+      "by": "clause(73)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "'k1'"
+        },
+        {
+          "variable": "_0",
+          "value": "'pool closed for the whole stay'"
+        }
+      ],
+      "uses": [
+        "complaint('k1', 'pool closed for the whole stay')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "complaint_plan('directive_2015', 'k2', deadlines('set_by_national_law'), basis(['PTD 2015: no complaint deadlines']))",
+      "by": "clause(73)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "'k2'"
+        },
+        {
+          "variable": "_0",
+          "value": "'refund not received'"
+        }
+      ],
+      "uses": [
+        "complaint('k2', 'refund not received')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "complaint_plan('revised_2026', 'k1', deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))), basis(['revised PTD: complaints']))",
+      "by": "clause(74)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "'k1'"
+        },
+        {
+          "variable": "_0",
+          "value": "'pool closed for the whole stay'"
+        }
+      ],
+      "uses": [
+        "complaint('k1', 'pool closed for the whole stay')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "complaint_plan('revised_2026', 'k2', deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))), basis(['revised PTD: complaints']))",
+      "by": "clause(74)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "'k2'"
+        },
+        {
+          "variable": "_0",
+          "value": "'refund not received'"
+        }
+      ],
+      "uses": [
+        "complaint('k2', 'refund not received')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "changed(cancellation('r4'), from(pay_fee(percent(100), fee(2100), refund(0), within_days(14))), to(refund(2100, within_days(14))))",
+      "by": "clause(75)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'r4'"
+        },
+        {
+          "variable": "Old",
+          "value": "pay_fee(percent(100), fee(2100), refund(0), within_days(14))"
+        },
+        {
+          "variable": "_0",
+          "value": "basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)'])"
+        },
+        {
+          "variable": "New",
+          "value": "refund(2100, within_days(14))"
+        },
+        {
+          "variable": "_1",
+          "value": "basis(['ex:terms', 'revised PTD: point of departure', 'PTD Art. 12(4)'])"
+        }
+      ],
+      "uses": [
+        "assessment('directive_2015', 'r4', pay_fee(percent(100), fee(2100), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('revised_2026', 'r4', refund(2100, within_days(14)), basis(['ex:terms', 'revised PTD: point of departure', 'PTD Art. 12(4)']))",
+        "not_identical(pay_fee(percent(100), fee(2100), refund(0), within_days(14)), refund(2100, within_days(14)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "changed(cancellation('r6'), from(voucher(value(1600), terms('as_agreed'))), to(voucher(value(1600), valid_months(12), 'unused_value_refunded')))",
+      "by": "clause(75)",
+      "bindings": [
+        {
+          "variable": "C",
+          "value": "'r6'"
+        },
+        {
+          "variable": "Old",
+          "value": "voucher(value(1600), terms('as_agreed'))"
+        },
+        {
+          "variable": "_0",
+          "value": "basis(['ex:terms', 'PTD Art. 12(2)', 'PTD 2015: no voucher rules'])"
+        },
+        {
+          "variable": "New",
+          "value": "voucher(value(1600), valid_months(12), 'unused_value_refunded')"
+        },
+        {
+          "variable": "_1",
+          "value": "basis(['ex:terms', 'revised PTD: destination', 'revised PTD: vouchers'])"
+        }
+      ],
+      "uses": [
+        "assessment('directive_2015', 'r6', voucher(value(1600), terms('as_agreed')), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD 2015: no voucher rules']))",
+        "assessment('revised_2026', 'r6', voucher(value(1600), valid_months(12), 'unused_value_refunded'), basis(['ex:terms', 'revised PTD: destination', 'revised PTD: vouchers']))",
+        "not_identical(voucher(value(1600), terms('as_agreed')), voucher(value(1600), valid_months(12), 'unused_value_refunded'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "changed(complaint('k1'), from(deadlines('set_by_national_law')), to(deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60)))))",
+      "by": "clause(76)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "'k1'"
+        },
+        {
+          "variable": "Old",
+          "value": "deadlines('set_by_national_law')"
+        },
+        {
+          "variable": "_0",
+          "value": "basis(['PTD 2015: no complaint deadlines'])"
+        },
+        {
+          "variable": "New",
+          "value": "deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60)))"
+        },
+        {
+          "variable": "_1",
+          "value": "basis(['revised PTD: complaints'])"
+        }
+      ],
+      "uses": [
+        "complaint_plan('directive_2015', 'k1', deadlines('set_by_national_law'), basis(['PTD 2015: no complaint deadlines']))",
+        "complaint_plan('revised_2026', 'k1', deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))), basis(['revised PTD: complaints']))",
+        "not_identical(deadlines('set_by_national_law'), deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "changed(complaint('k2'), from(deadlines('set_by_national_law')), to(deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60)))))",
+      "by": "clause(76)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "'k2'"
+        },
+        {
+          "variable": "Old",
+          "value": "deadlines('set_by_national_law')"
+        },
+        {
+          "variable": "_0",
+          "value": "basis(['PTD 2015: no complaint deadlines'])"
+        },
+        {
+          "variable": "New",
+          "value": "deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60)))"
+        },
+        {
+          "variable": "_1",
+          "value": "basis(['revised PTD: complaints'])"
+        }
+      ],
+      "uses": [
+        "complaint_plan('directive_2015', 'k2', deadlines('set_by_national_law'), basis(['PTD 2015: no complaint deadlines']))",
+        "complaint_plan('revised_2026', 'k2', deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))), basis(['revised PTD: complaints']))",
+        "not_identical(deadlines('set_by_national_law'), deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "assessment(A, B, C, D)",
+      "facts": [
+        "assessment('directive_2015', 'r7', refused_by_terms([unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]), basis(['ex:terms']))",
+        "assessment('directive_2015', 'r8', refused_by_terms([unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]), basis(['ex:terms']))",
+        "assessment('revised_2026', 'r7', refused_by_terms([unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]), basis(['ex:terms']))",
+        "assessment('revised_2026', 'r8', refused_by_terms([unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]), basis(['ex:terms']))",
+        "assessment('directive_2015', 'r1', pay_fee(percent(25), fee(600), refund(1800), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r2', pay_fee(percent(100), fee(1800), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r3', refund(1500, within_days(14)), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r4', pay_fee(percent(100), fee(2100), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r5', refund(1200, within_days(14)), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r6', voucher(value(1600), terms('as_agreed')), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD 2015: no voucher rules']))",
+        "assessment('revised_2026', 'r1', pay_fee(percent(25), fee(600), refund(1800), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('revised_2026', 'r2', pay_fee(percent(100), fee(1800), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('revised_2026', 'r3', refund(1500, within_days(14)), basis(['ex:terms', 'revised PTD: destination', 'PTD Art. 12(4)']))",
+        "assessment('revised_2026', 'r4', refund(2100, within_days(14)), basis(['ex:terms', 'revised PTD: point of departure', 'PTD Art. 12(4)']))",
+        "assessment('revised_2026', 'r5', refund(1200, within_days(14)), basis(['ex:terms', 'revised PTD: destination', 'revised PTD: vouchers']))",
+        "assessment('revised_2026', 'r6', voucher(value(1600), valid_months(12), 'unused_value_refunded'), basis(['ex:terms', 'revised PTD: destination', 'revised PTD: vouchers']))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "complaint_plan(A, B, C, D)",
+      "facts": [
+        "complaint_plan('directive_2015', 'k1', deadlines('set_by_national_law'), basis(['PTD 2015: no complaint deadlines']))",
+        "complaint_plan('directive_2015', 'k2', deadlines('set_by_national_law'), basis(['PTD 2015: no complaint deadlines']))",
+        "complaint_plan('revised_2026', 'k1', deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))), basis(['revised PTD: complaints']))",
+        "complaint_plan('revised_2026', 'k2', deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))), basis(['revised PTD: complaints']))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "changed(A, B, C)",
+      "facts": [
+        "changed(cancellation('r4'), from(pay_fee(percent(100), fee(2100), refund(0), within_days(14))), to(refund(2100, within_days(14))))",
+        "changed(cancellation('r6'), from(voucher(value(1600), terms('as_agreed'))), to(voucher(value(1600), valid_months(12), 'unused_value_refunded')))",
+        "changed(complaint('k1'), from(deadlines('set_by_national_law')), to(deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60)))))",
+        "changed(complaint('k2'), from(deadlines('set_by_national_law')), to(deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60)))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment(A, B, refused_by_terms(C), basis(['ex:terms']))",
+      "answers": [
+        "assessment('directive_2015', 'r7', refused_by_terms([unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]), basis(['ex:terms']))",
+        "assessment('directive_2015', 'r8', refused_by_terms([unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]), basis(['ex:terms']))",
+        "assessment('revised_2026', 'r7', refused_by_terms([unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]), basis(['ex:terms']))",
+        "assessment('revised_2026', 'r8', refused_by_terms([unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]), basis(['ex:terms']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result(D, refuse(E))",
+      "answers": [
+        "policy_result('r7', refuse([unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]))",
+        "policy_result('r8', refuse([unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses(F, G)",
+      "answers": [
+        "addresses('r1', 'ex:cancellation')",
+        "addresses('r2', 'ex:cancellation')",
+        "addresses('r3', 'ex:cancellation')",
+        "addresses('r4', 'ex:cancellation')",
+        "addresses('r5', 'ex:cancellation')",
+        "addresses('r6', 'ex:cancellation')",
+        "addresses('r7', 'ex:cancellation')",
+        "addresses('r8', 'ex:cancellation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r1', ['ex:byLeadTraveller', 'ex:beforeDeparture'], H)",
+      "answers": [
+        "unmet('r1', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r1', 'ex:byLeadTraveller', 'met')",
+      "answers": [
+        "condition('r1', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r1', 'ex:requesterRole', I)",
+      "answers": [
+        "value('r1', 'ex:requesterRole', 'ex:leadTraveller')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compare_('odrl:eq', 'ex:leadTraveller', 'ex:leadTraveller', J)",
+      "answers": [
+        "compare_('odrl:eq', 'ex:leadTraveller', 'ex:leadTraveller', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r1', ['ex:beforeDeparture'], K)",
+      "answers": [
+        "unmet('r1', ['ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r1', 'ex:beforeDeparture', 'met')",
+      "answers": [
+        "condition('r1', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r1', 'ex:daysBeforeDeparture', L)",
+      "answers": [
+        "value('r1', 'ex:daysBeforeDeparture', 90)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compare_('odrl:gt', 90, 0, M)",
+      "answers": [
+        "compare_('odrl:gt', 90, 0, 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r1', [], N)",
+      "answers": [
+        "unmet('r1', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r1', 'ex:beforeDeparture', O)",
+      "answers": [
+        "condition('r1', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r1', 'ex:byLeadTraveller', P)",
+      "answers": [
+        "condition('r1', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r2', ['ex:byLeadTraveller', 'ex:beforeDeparture'], H)",
+      "answers": [
+        "unmet('r2', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r2', 'ex:byLeadTraveller', 'met')",
+      "answers": [
+        "condition('r2', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r2', 'ex:requesterRole', Q)",
+      "answers": [
+        "value('r2', 'ex:requesterRole', 'ex:leadTraveller')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r2', ['ex:beforeDeparture'], R)",
+      "answers": [
+        "unmet('r2', ['ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r2', 'ex:beforeDeparture', 'met')",
+      "answers": [
+        "condition('r2', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r2', 'ex:daysBeforeDeparture', S)",
+      "answers": [
+        "value('r2', 'ex:daysBeforeDeparture', 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compare_('odrl:gt', 20, 0, T)",
+      "answers": [
+        "compare_('odrl:gt', 20, 0, 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r2', [], U)",
+      "answers": [
+        "unmet('r2', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r2', 'ex:beforeDeparture', V)",
+      "answers": [
+        "condition('r2', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r2', 'ex:byLeadTraveller', W)",
+      "answers": [
+        "condition('r2', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r3', ['ex:byLeadTraveller', 'ex:beforeDeparture'], H)",
+      "answers": [
+        "unmet('r3', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r3', 'ex:byLeadTraveller', 'met')",
+      "answers": [
+        "condition('r3', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r3', 'ex:requesterRole', X)",
+      "answers": [
+        "value('r3', 'ex:requesterRole', 'ex:leadTraveller')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r3', ['ex:beforeDeparture'], Y)",
+      "answers": [
+        "unmet('r3', ['ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r3', 'ex:beforeDeparture', 'met')",
+      "answers": [
+        "condition('r3', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r3', 'ex:daysBeforeDeparture', Z)",
+      "answers": [
+        "value('r3', 'ex:daysBeforeDeparture', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compare_('odrl:gt', 10, 0, A1)",
+      "answers": [
+        "compare_('odrl:gt', 10, 0, 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r3', [], B1)",
+      "answers": [
+        "unmet('r3', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r3', 'ex:beforeDeparture', C1)",
+      "answers": [
+        "condition('r3', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r3', 'ex:byLeadTraveller', D1)",
+      "answers": [
+        "condition('r3', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r4', ['ex:byLeadTraveller', 'ex:beforeDeparture'], H)",
+      "answers": [
+        "unmet('r4', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r4', 'ex:byLeadTraveller', 'met')",
+      "answers": [
+        "condition('r4', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r4', 'ex:requesterRole', E1)",
+      "answers": [
+        "value('r4', 'ex:requesterRole', 'ex:leadTraveller')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r4', ['ex:beforeDeparture'], F1)",
+      "answers": [
+        "unmet('r4', ['ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r4', 'ex:beforeDeparture', 'met')",
+      "answers": [
+        "condition('r4', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r4', 'ex:daysBeforeDeparture', G1)",
+      "answers": [
+        "value('r4', 'ex:daysBeforeDeparture', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compare_('odrl:gt', 5, 0, H1)",
+      "answers": [
+        "compare_('odrl:gt', 5, 0, 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r4', [], I1)",
+      "answers": [
+        "unmet('r4', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r4', 'ex:beforeDeparture', J1)",
+      "answers": [
+        "condition('r4', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r4', 'ex:byLeadTraveller', K1)",
+      "answers": [
+        "condition('r4', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r5', ['ex:byLeadTraveller', 'ex:beforeDeparture'], H)",
+      "answers": [
+        "unmet('r5', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r5', 'ex:byLeadTraveller', 'met')",
+      "answers": [
+        "condition('r5', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r5', 'ex:requesterRole', L1)",
+      "answers": [
+        "value('r5', 'ex:requesterRole', 'ex:leadTraveller')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r5', ['ex:beforeDeparture'], M1)",
+      "answers": [
+        "unmet('r5', ['ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r5', 'ex:beforeDeparture', 'met')",
+      "answers": [
+        "condition('r5', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r5', 'ex:daysBeforeDeparture', N1)",
+      "answers": [
+        "value('r5', 'ex:daysBeforeDeparture', 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compare_('odrl:gt', 12, 0, O1)",
+      "answers": [
+        "compare_('odrl:gt', 12, 0, 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r5', [], P1)",
+      "answers": [
+        "unmet('r5', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r5', 'ex:beforeDeparture', Q1)",
+      "answers": [
+        "condition('r5', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r5', 'ex:byLeadTraveller', R1)",
+      "answers": [
+        "condition('r5', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r6', ['ex:byLeadTraveller', 'ex:beforeDeparture'], H)",
+      "answers": [
+        "unmet('r6', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r6', 'ex:byLeadTraveller', 'met')",
+      "answers": [
+        "condition('r6', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r6', 'ex:requesterRole', S1)",
+      "answers": [
+        "value('r6', 'ex:requesterRole', 'ex:leadTraveller')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r6', ['ex:beforeDeparture'], T1)",
+      "answers": [
+        "unmet('r6', ['ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r6', 'ex:beforeDeparture', 'met')",
+      "answers": [
+        "condition('r6', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r6', 'ex:daysBeforeDeparture', U1)",
+      "answers": [
+        "value('r6', 'ex:daysBeforeDeparture', 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r6', [], V1)",
+      "answers": [
+        "unmet('r6', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r6', 'ex:beforeDeparture', W1)",
+      "answers": [
+        "condition('r6', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r6', 'ex:byLeadTraveller', X1)",
+      "answers": [
+        "condition('r6', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r7', ['ex:byLeadTraveller', 'ex:beforeDeparture'], H)",
+      "answers": [
+        "unmet('r7', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r7', 'ex:byLeadTraveller', 'met')",
+      "answers": [
+        "condition('r7', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r7', 'ex:requesterRole', Y1)",
+      "answers": [
+        "value('r7', 'ex:requesterRole', 'ex:leadTraveller')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r7', ['ex:beforeDeparture'], Z1)",
+      "answers": [
+        "unmet('r7', ['ex:beforeDeparture'], [unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r7', 'ex:beforeDeparture', 'met')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r7', 'ex:daysBeforeDeparture', A2)",
+      "answers": [
+        "value('r7', 'ex:daysBeforeDeparture', -2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compare_('odrl:gt', -2, 0, B2)",
+      "answers": [
+        "compare_('odrl:gt', -2, 0, 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r7', 'ex:beforeDeparture', C2)",
+      "answers": [
+        "condition('r7', 'ex:beforeDeparture', unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r7', [], D2)",
+      "answers": [
+        "unmet('r7', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r7', 'ex:byLeadTraveller', E2)",
+      "answers": [
+        "condition('r7', 'ex:byLeadTraveller', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r8', ['ex:byLeadTraveller', 'ex:beforeDeparture'], H)",
+      "answers": [
+        "unmet('r8', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r8', 'ex:byLeadTraveller', 'met')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r8', 'ex:requesterRole', F2)",
+      "answers": [
+        "value('r8', 'ex:requesterRole', 'ex:otherPerson')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compare_('odrl:eq', 'ex:otherPerson', 'ex:leadTraveller', G2)",
+      "answers": [
+        "compare_('odrl:eq', 'ex:otherPerson', 'ex:leadTraveller', 'false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r8', 'ex:byLeadTraveller', H2)",
+      "answers": [
+        "condition('r8', 'ex:byLeadTraveller', unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r8', ['ex:beforeDeparture'], I2)",
+      "answers": [
+        "unmet('r8', ['ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r8', 'ex:beforeDeparture', 'met')",
+      "answers": [
+        "condition('r8', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('r8', 'ex:daysBeforeDeparture', J2)",
+      "answers": [
+        "value('r8', 'ex:daysBeforeDeparture', 40)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "compare_('odrl:gt', 40, 0, K2)",
+      "answers": [
+        "compare_('odrl:gt', 40, 0, 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r8', [], L2)",
+      "answers": [
+        "unmet('r8', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "condition('r8', 'ex:beforeDeparture', M2)",
+      "answers": [
+        "condition('r8', 'ex:beforeDeparture', 'met')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result(N2, permit(O2))",
+      "answers": [
+        "policy_result('r1', permit('ex:cancellation'))",
+        "policy_result('r2', permit('ex:cancellation'))",
+        "policy_result('r3', permit('ex:cancellation'))",
+        "policy_result('r4', permit('ex:cancellation'))",
+        "policy_result('r5', permit('ex:cancellation'))",
+        "policy_result('r6', permit('ex:cancellation'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r1', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])",
+      "answers": [
+        "unmet('r1', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r1', ['ex:beforeDeparture'], [])",
+      "answers": [
+        "unmet('r1', ['ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r1', [], [])",
+      "answers": [
+        "unmet('r1', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r2', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])",
+      "answers": [
+        "unmet('r2', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r2', ['ex:beforeDeparture'], [])",
+      "answers": [
+        "unmet('r2', ['ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r2', [], [])",
+      "answers": [
+        "unmet('r2', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r3', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])",
+      "answers": [
+        "unmet('r3', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r3', ['ex:beforeDeparture'], [])",
+      "answers": [
+        "unmet('r3', ['ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r3', [], [])",
+      "answers": [
+        "unmet('r3', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r4', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])",
+      "answers": [
+        "unmet('r4', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r4', ['ex:beforeDeparture'], [])",
+      "answers": [
+        "unmet('r4', ['ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r4', [], [])",
+      "answers": [
+        "unmet('r4', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r5', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])",
+      "answers": [
+        "unmet('r5', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r5', ['ex:beforeDeparture'], [])",
+      "answers": [
+        "unmet('r5', ['ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r5', [], [])",
+      "answers": [
+        "unmet('r5', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r6', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])",
+      "answers": [
+        "unmet('r6', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r6', ['ex:beforeDeparture'], [])",
+      "answers": [
+        "unmet('r6', ['ex:beforeDeparture'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r6', [], [])",
+      "answers": [
+        "unmet('r6', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r7', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r7', ['ex:beforeDeparture'], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('r8', ['ex:byLeadTraveller', 'ex:beforeDeparture'], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "settle('directive_2015', 'no', 'ex:cancellation', 2400, 90, 'not_offered', P2)",
+      "answers": [
+        "settle('directive_2015', 'no', 'ex:cancellation', 2400, 90, 'not_offered', pay_fee(percent(25), fee(600), refund(1800), within_days(14)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fee_percent('ex:cancellation', 90, Q2)",
+      "answers": [
+        "fee_percent('ex:cancellation', 90, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "band(90, [band(60, 999, 25), band(30, 59, 50), band(1, 29, 100)], R2)",
+      "answers": [
+        "band(90, [band(60, 999, 25), band(30, 59, 50), band(1, 29, 100)], 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "settle('directive_2015', 'no', 'ex:cancellation', 1800, 20, 'not_offered', P2)",
+      "answers": [
+        "settle('directive_2015', 'no', 'ex:cancellation', 1800, 20, 'not_offered', pay_fee(percent(100), fee(1800), refund(0), within_days(14)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fee_percent('ex:cancellation', 20, S2)",
+      "answers": [
+        "fee_percent('ex:cancellation', 20, 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "band(20, [band(60, 999, 25), band(30, 59, 50), band(1, 29, 100)], T2)",
+      "answers": [
+        "band(20, [band(60, 999, 25), band(30, 59, 50), band(1, 29, 100)], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "band(20, [band(30, 59, 50), band(1, 29, 100)], U2)",
+      "answers": [
+        "band(20, [band(30, 59, 50), band(1, 29, 100)], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "band(20, [band(1, 29, 100)], V2)",
+      "answers": [
+        "band(20, [band(1, 29, 100)], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "settle('directive_2015', 'yes', 'ex:cancellation', 1500, 10, 'not_offered', P2)",
+      "answers": [
+        "settle('directive_2015', 'yes', 'ex:cancellation', 1500, 10, 'not_offered', refund(1500, within_days(14)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "settle('directive_2015', 'no', 'ex:cancellation', 2100, 5, 'not_offered', P2)",
+      "answers": [
+        "settle('directive_2015', 'no', 'ex:cancellation', 2100, 5, 'not_offered', pay_fee(percent(100), fee(2100), refund(0), within_days(14)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fee_percent('ex:cancellation', 5, W2)",
+      "answers": [
+        "fee_percent('ex:cancellation', 5, 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "band(5, [band(60, 999, 25), band(30, 59, 50), band(1, 29, 100)], X2)",
+      "answers": [
+        "band(5, [band(60, 999, 25), band(30, 59, 50), band(1, 29, 100)], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "band(5, [band(30, 59, 50), band(1, 29, 100)], Y2)",
+      "answers": [
+        "band(5, [band(30, 59, 50), band(1, 29, 100)], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "band(5, [band(1, 29, 100)], Z2)",
+      "answers": [
+        "band(5, [band(1, 29, 100)], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "settle('directive_2015', 'yes', 'ex:cancellation', 1200, 12, offered('refused'), P2)",
+      "answers": [
+        "settle('directive_2015', 'yes', 'ex:cancellation', 1200, 12, offered('refused'), refund(1200, within_days(14)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "settle('directive_2015', 'yes', 'ex:cancellation', 1600, 12, offered('accepted'), P2)",
+      "answers": [
+        "settle('directive_2015', 'yes', 'ex:cancellation', 1600, 12, offered('accepted'), voucher(value(1600), terms('as_agreed')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "settle('revised_2026', 'no', 'ex:cancellation', 2400, 90, 'not_offered', P2)",
+      "answers": [
+        "settle('revised_2026', 'no', 'ex:cancellation', 2400, 90, 'not_offered', pay_fee(percent(25), fee(600), refund(1800), within_days(14)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "settle('revised_2026', 'no', 'ex:cancellation', 1800, 20, 'not_offered', P2)",
+      "answers": [
+        "settle('revised_2026', 'no', 'ex:cancellation', 1800, 20, 'not_offered', pay_fee(percent(100), fee(1800), refund(0), within_days(14)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "settle('revised_2026', 'yes', 'ex:cancellation', 1500, 10, 'not_offered', P2)",
+      "answers": [
+        "settle('revised_2026', 'yes', 'ex:cancellation', 1500, 10, 'not_offered', refund(1500, within_days(14)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "settle('revised_2026', 'yes', 'ex:cancellation', 2100, 5, 'not_offered', P2)",
+      "answers": [
+        "settle('revised_2026', 'yes', 'ex:cancellation', 2100, 5, 'not_offered', refund(2100, within_days(14)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "settle('revised_2026', 'yes', 'ex:cancellation', 1200, 12, offered('refused'), P2)",
+      "answers": [
+        "settle('revised_2026', 'yes', 'ex:cancellation', 1200, 12, offered('refused'), refund(1200, within_days(14)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "settle('revised_2026', 'yes', 'ex:cancellation', 1600, 12, offered('accepted'), P2)",
+      "answers": [
+        "settle('revised_2026', 'yes', 'ex:cancellation', 1600, 12, offered('accepted'), voucher(value(1600), valid_months(12), 'unused_value_refunded'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment(A3, B3, C3, basis(['ex:terms', D3, E3]))",
+      "answers": [
+        "assessment('directive_2015', 'r1', pay_fee(percent(25), fee(600), refund(1800), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r2', pay_fee(percent(100), fee(1800), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r3', refund(1500, within_days(14)), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r4', pay_fee(percent(100), fee(2100), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r5', refund(1200, within_days(14)), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r6', voucher(value(1600), terms('as_agreed')), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD 2015: no voucher rules']))",
+        "assessment('revised_2026', 'r1', pay_fee(percent(25), fee(600), refund(1800), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('revised_2026', 'r2', pay_fee(percent(100), fee(1800), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('revised_2026', 'r3', refund(1500, within_days(14)), basis(['ex:terms', 'revised PTD: destination', 'PTD Art. 12(4)']))",
+        "assessment('revised_2026', 'r4', refund(2100, within_days(14)), basis(['ex:terms', 'revised PTD: point of departure', 'PTD Art. 12(4)']))",
+        "assessment('revised_2026', 'r5', refund(1200, within_days(14)), basis(['ex:terms', 'revised PTD: destination', 'revised PTD: vouchers']))",
+        "assessment('revised_2026', 'r6', voucher(value(1600), valid_months(12), 'unused_value_refunded'), basis(['ex:terms', 'revised PTD: destination', 'revised PTD: vouchers']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "complaint_plan('directive_2015', F3, deadlines('set_by_national_law'), basis(['PTD 2015: no complaint deadlines']))",
+      "answers": [
+        "complaint_plan('directive_2015', 'k1', deadlines('set_by_national_law'), basis(['PTD 2015: no complaint deadlines']))",
+        "complaint_plan('directive_2015', 'k2', deadlines('set_by_national_law'), basis(['PTD 2015: no complaint deadlines']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "complaint_plan('revised_2026', G3, deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))), basis(['revised PTD: complaints']))",
+      "answers": [
+        "complaint_plan('revised_2026', 'k1', deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))), basis(['revised PTD: complaints']))",
+        "complaint_plan('revised_2026', 'k2', deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))), basis(['revised PTD: complaints']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changed(cancellation(H3), from(I3), to(J3))",
+      "answers": [
+        "changed(cancellation('r4'), from(pay_fee(percent(100), fee(2100), refund(0), within_days(14))), to(refund(2100, within_days(14))))",
+        "changed(cancellation('r6'), from(voucher(value(1600), terms('as_agreed'))), to(voucher(value(1600), valid_months(12), 'unused_value_refunded')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('directive_2015', K3, L3, _90)",
+      "answers": [
+        "assessment('directive_2015', 'r7', refused_by_terms([unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]), basis(['ex:terms']))",
+        "assessment('directive_2015', 'r8', refused_by_terms([unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]), basis(['ex:terms']))",
+        "assessment('directive_2015', 'r1', pay_fee(percent(25), fee(600), refund(1800), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r2', pay_fee(percent(100), fee(1800), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r3', refund(1500, within_days(14)), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r4', pay_fee(percent(100), fee(2100), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r5', refund(1200, within_days(14)), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD Art. 12(4)']))",
+        "assessment('directive_2015', 'r6', voucher(value(1600), terms('as_agreed')), basis(['ex:terms', 'PTD Art. 12(2)', 'PTD 2015: no voucher rules']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('revised_2026', 'r7', N3, _92)",
+      "answers": [
+        "assessment('revised_2026', 'r7', refused_by_terms([unmet('ex:beforeDeparture', 'ex:daysBeforeDeparture', -2, 'odrl:gt', 0)]), basis(['ex:terms']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('revised_2026', 'r8', N3, _92)",
+      "answers": [
+        "assessment('revised_2026', 'r8', refused_by_terms([unmet('ex:byLeadTraveller', 'ex:requesterRole', 'ex:otherPerson', 'odrl:eq', 'ex:leadTraveller')]), basis(['ex:terms']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('revised_2026', 'r1', N3, _92)",
+      "answers": [
+        "assessment('revised_2026', 'r1', pay_fee(percent(25), fee(600), refund(1800), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('revised_2026', 'r2', N3, _92)",
+      "answers": [
+        "assessment('revised_2026', 'r2', pay_fee(percent(100), fee(1800), refund(0), within_days(14)), basis(['ex:terms', 'PTD Art. 12(1)', 'PTD Art. 12(4)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('revised_2026', 'r3', N3, _92)",
+      "answers": [
+        "assessment('revised_2026', 'r3', refund(1500, within_days(14)), basis(['ex:terms', 'revised PTD: destination', 'PTD Art. 12(4)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('revised_2026', 'r4', N3, _92)",
+      "answers": [
+        "assessment('revised_2026', 'r4', refund(2100, within_days(14)), basis(['ex:terms', 'revised PTD: point of departure', 'PTD Art. 12(4)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('revised_2026', 'r5', N3, _92)",
+      "answers": [
+        "assessment('revised_2026', 'r5', refund(1200, within_days(14)), basis(['ex:terms', 'revised PTD: destination', 'revised PTD: vouchers']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('revised_2026', 'r6', N3, _92)",
+      "answers": [
+        "assessment('revised_2026', 'r6', voucher(value(1600), valid_months(12), 'unused_value_refunded'), basis(['ex:terms', 'revised PTD: destination', 'revised PTD: vouchers']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "complaint_plan('directive_2015', P3, Q3, _95)",
+      "answers": [
+        "complaint_plan('directive_2015', 'k1', deadlines('set_by_national_law'), basis(['PTD 2015: no complaint deadlines']))",
+        "complaint_plan('directive_2015', 'k2', deadlines('set_by_national_law'), basis(['PTD 2015: no complaint deadlines']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "complaint_plan('revised_2026', 'k1', S3, _97)",
+      "answers": [
+        "complaint_plan('revised_2026', 'k1', deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))), basis(['revised PTD: complaints']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "complaint_plan('revised_2026', 'k2', S3, _97)",
+      "answers": [
+        "complaint_plan('revised_2026', 'k2', deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60))), basis(['revised PTD: complaints']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changed(complaint(U3), from(V3), to(W3))",
+      "answers": [
+        "changed(complaint('k1'), from(deadlines('set_by_national_law')), to(deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60)))))",
+        "changed(complaint('k2'), from(deadlines('set_by_national_law')), to(deadlines(acknowledge(within_days(7)), reasoned_reply(within_days(60)))))"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 *Negation as failure selects the players with no recorded need for rest, after the rule it depends on has finished.*
 
-[negation-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/negation-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/negation-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/negation-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/negation-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=negation-pl)
+[negation-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/negation-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/negation-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/negation-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/negation-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=negation-pl)
 
 ## The question
 
@@ -77,5 +77,5 @@ on her `tired-player` fact.
 ```sh
 node bin/eyemind.js examples/negation-pl.pl
 node bin/eyemind.js --proof examples/negation-pl.pl
-node bin/eyemind.js --check-proof examples/proof/negation-pl.js examples/negation-pl.pl
+node bin/eyemind.js --check-proof examples/proof/negation-pl.jsonld examples/negation-pl.pl
 ```

@@ -2,7 +2,7 @@
 
 *Chained float rules compare each cow's feed energy with its needs and sort the balances into three ranges.*
 
-[dairy-energy-balance-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/dairy-energy-balance-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/dairy-energy-balance-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/dairy-energy-balance-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/dairy-energy-balance-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=dairy-energy-balance-pl)
+[dairy-energy-balance-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/dairy-energy-balance-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/dairy-energy-balance-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/dairy-energy-balance-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/dairy-energy-balance-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=dairy-energy-balance-pl)
 
 ## The question
 
@@ -67,5 +67,5 @@ listing of reports.
 ```sh
 node bin/eyemind.js examples/dairy-energy-balance-pl.pl
 node bin/eyemind.js --proof examples/dairy-energy-balance-pl.pl
-node bin/eyemind.js --check-proof examples/proof/dairy-energy-balance-pl.js examples/dairy-energy-balance-pl.pl
+node bin/eyemind.js --check-proof examples/proof/dairy-energy-balance-pl.jsonld examples/dairy-energy-balance-pl.pl
 ```

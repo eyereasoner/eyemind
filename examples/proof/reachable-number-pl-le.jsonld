@@ -1,0 +1,88 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'trzy')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('jest_osiągalna', 3)",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "3"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('jest_osiągalna', 2)",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('jest_osiągalna', 2)",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "2"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('jest_osiągalna', 1)",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('jest_osiągalna', 1)",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('jest_osiągalna', 0)",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('jest_osiągalna', 0)",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'trzy')",
+      "answers": [
+        "struct('le:answer', 'trzy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('jest_osiągalna', 3)",
+      "answers": [
+        "struct('jest_osiągalna', 3)"
+      ]
+    }
+  ]
+}

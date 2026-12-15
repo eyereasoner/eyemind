@@ -1,6 +1,6 @@
 # Vargen, geten och kålen
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le)
 
@@ -31,5 +31,5 @@ Utlåtandet **checked** bekräftar två planer med sju överfarter. Geten följe
 
 ```sh
 node bin/eyemind.js examples/river-crossing-sv.le
-node bin/eyemind.js --check-proof examples/proof/river-crossing-sv-le.js examples/river-crossing-sv.le
+node bin/eyemind.js --check-proof examples/proof/river-crossing-sv-le.jsonld examples/river-crossing-sv.le
 ```

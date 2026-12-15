@@ -1,0 +1,30 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "'false'"
+    },
+    {
+      "@type": "Step",
+      "fact": "'false'",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "V_account",
+          "value": "iri('http://example.org/bank#bob')"
+        },
+        {
+          "variable": "V_balance",
+          "value": "-5"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/bank#bob'), iri('http://example.org/bank#balance'), -5, 'default_graph')",
+        "rdf(iri('http://example.org/bank#bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/bank#Account'), 'default_graph')",
+        "lt(-5, 0)"
+      ]
+    }
+  ]
+}

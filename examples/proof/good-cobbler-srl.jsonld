@@ -1,0 +1,253 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/good-cobbler#test'), iri('http://example.org/good-cobbler#goodAt'), iri('http://example.org/good-cobbler#Cobbler'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#classifiedAs'), iri('http://example.org/good-cobbler#Cobbler'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#good'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#Cobbler'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#is'), bnode('srl', 'b1'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/good-cobbler#test'), iri('http://example.org/good-cobbler#goodAt'), iri('http://example.org/good-cobbler#Cobbler'))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "B3",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "B4",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "Trade",
+          "value": "iri('http://example.org/good-cobbler#Cobbler')"
+        },
+        {
+          "variable": "Person",
+          "value": "iri('http://example.org/good-cobbler#joe')"
+        }
+      ],
+      "uses": [
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#good'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#Cobbler'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "rdf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#is'), bnode('srl', 'b1'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#good'))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#Cobbler'))",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#is'), bnode('srl', 'b1'))",
+      "by": "clause(9)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#classifiedAs'), iri('http://example.org/good-cobbler#Cobbler'))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "B5",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "B6",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "Trade",
+          "value": "iri('http://example.org/good-cobbler#Cobbler')"
+        },
+        {
+          "variable": "Person",
+          "value": "iri('http://example.org/good-cobbler#joe')"
+        }
+      ],
+      "uses": [
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#good'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#Cobbler'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "rdf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#is'), bnode('srl', 'b1'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/good-cobbler#test'), iri('http://example.org/good-cobbler#goodAt'), iri('http://example.org/good-cobbler#Cobbler'))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "B3",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "B4",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "Trade",
+          "value": "iri('http://example.org/good-cobbler#Cobbler')"
+        },
+        {
+          "variable": "Person",
+          "value": "iri('http://example.org/good-cobbler#joe')"
+        }
+      ],
+      "uses": [
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#good'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#Cobbler'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "rdf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#is'), bnode('srl', 'b1'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#classifiedAs'), iri('http://example.org/good-cobbler#Cobbler'))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "B5",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "B6",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "Trade",
+          "value": "iri('http://example.org/good-cobbler#Cobbler')"
+        },
+        {
+          "variable": "Person",
+          "value": "iri('http://example.org/good-cobbler#joe')"
+        }
+      ],
+      "uses": [
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#good'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#Cobbler'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "rdf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#is'), bnode('srl', 'b1'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inf(A, B, C)",
+      "facts": [
+        "inf(iri('http://example.org/good-cobbler#test'), iri('http://example.org/good-cobbler#goodAt'), iri('http://example.org/good-cobbler#Cobbler'))",
+        "inf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#classifiedAs'), iri('http://example.org/good-cobbler#Cobbler'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('http://example.org/good-cobbler#test'), iri('http://example.org/good-cobbler#goodAt'), iri('http://example.org/good-cobbler#Cobbler'))",
+        "rdf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#classifiedAs'), iri('http://example.org/good-cobbler#Cobbler'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inf(A, B, C)",
+      "answers": [
+        "inf(iri('http://example.org/good-cobbler#test'), iri('http://example.org/good-cobbler#goodAt'), iri('http://example.org/good-cobbler#Cobbler'))",
+        "inf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#classifiedAs'), iri('http://example.org/good-cobbler#Cobbler'))",
+        "inf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#good'))",
+        "inf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+        "inf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#Cobbler'))",
+        "inf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "inf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#is'), bnode('srl', 'b1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#good'))",
+      "answers": [
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#good'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), E)",
+      "answers": [
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), F)",
+      "answers": [
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('http://example.org/good-cobbler#Cobbler'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+      "answers": [
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(G, iri('http://example.org/good-cobbler#is'), bnode('srl', 'b1'))",
+      "answers": [
+        "rdf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#is'), bnode('srl', 'b1'))"
+      ]
+    }
+  ]
+}

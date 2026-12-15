@@ -2,7 +2,7 @@
 
 *The small-angle period 2 pi sqrt(L / g) meets a two-second target.*
 
-[pendulum-period-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-period-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-period-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-period-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-period-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-period-pl)
+[pendulum-period-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-period-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-period-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-period-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-period-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-period-pl)
 
 ## The question
 
@@ -65,5 +65,5 @@ in the last place on another implementation.
 ```sh
 node bin/eyemind.js examples/pendulum-period-pl.pl
 node bin/eyemind.js --proof examples/pendulum-period-pl.pl
-node bin/eyemind.js --check-proof examples/proof/pendulum-period-pl.js examples/pendulum-period-pl.pl
+node bin/eyemind.js --check-proof examples/proof/pendulum-period-pl.jsonld examples/pendulum-period-pl.pl
 ```

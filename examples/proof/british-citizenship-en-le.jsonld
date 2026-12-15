@@ -1,0 +1,445 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'citizens', 'families', 'Eve')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'citizens', 'families', 'Gwen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'parents', 'families', 'Farid', 'Anna')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'parents', 'families', 'Gwen', 'Hugo')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'citizens', 'families', 'Anna')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'parents', 'families', 'Anna', 'Ben')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'parents', 'families', 'Anna', 'Jo')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'citizens', 'families', 'Ben')"
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a_British_citizen('families', 'Eve')",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "Person",
+          "value": "'Eve'"
+        },
+        {
+          "variable": "Date",
+          "value": "date(2020, 6, 1)"
+        }
+      ],
+      "uses": [
+        "struct('is_found_as_a_new-born_infant_in_on', 'families', 'Eve', 'the UK', date(2020, 6, 1))",
+        "is_after_commencement('families', date(2020, 6, 1))",
+        "not(the_contrary_is_shown_for('families', 'Eve'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a_British_citizen('families', 'Anna')",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "Person",
+          "value": "'Anna'"
+        },
+        {
+          "variable": "Date",
+          "value": "date(1990, 5, 12)"
+        },
+        {
+          "variable": "OtherPerson",
+          "value": "'Farid'"
+        }
+      ],
+      "uses": [
+        "is_born_in_on('families', 'Anna', 'the UK', date(1990, 5, 12))",
+        "is_after_commencement('families', date(1990, 5, 12))",
+        "is_a_qualifying_parent_of('families', 'Farid', 'Anna')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a_qualifying_parent_of('families', 'Farid', 'Anna')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "Person",
+          "value": "'Farid'"
+        },
+        {
+          "variable": "OtherPerson",
+          "value": "'Anna'"
+        },
+        {
+          "variable": "Place",
+          "value": "'the UK'"
+        },
+        {
+          "variable": "Date",
+          "value": "date(1990, 5, 12)"
+        },
+        {
+          "variable": "SecondDate",
+          "value": "date(1975, 3, 1)"
+        }
+      ],
+      "uses": [
+        "is_a_parent_of('families', 'Farid', 'Anna')",
+        "or(is_a_British_citizen('families', 'Farid'), and(is_born_in_on('families', 'Anna', 'the UK', date(1990, 5, 12)), is_settled_in_the_UK_since('families', 'Farid', date(1975, 3, 1)), or(compare('<', date(1975, 3, 1), date(1990, 5, 12)), compare('=', date(1975, 3, 1), date(1990, 5, 12)))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "or(is_a_British_citizen('families', 'Farid'), and(is_born_in_on('families', 'Anna', 'the UK', date(1990, 5, 12)), is_settled_in_the_UK_since('families', 'Farid', date(1975, 3, 1)), or(compare('<', date(1975, 3, 1), date(1990, 5, 12)), compare('=', date(1975, 3, 1), date(1990, 5, 12)))))",
+      "by": "'control'",
+      "bindings": [],
+      "uses": [
+        "is_born_in_on('families', 'Anna', 'the UK', date(1990, 5, 12))",
+        "is_settled_in_the_UK_since('families', 'Farid', date(1975, 3, 1))",
+        "or(compare('<', date(1975, 3, 1), date(1990, 5, 12)), compare('=', date(1975, 3, 1), date(1990, 5, 12)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a_British_citizen('families', 'Ben')",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "Person",
+          "value": "'Ben'"
+        },
+        {
+          "variable": "Date",
+          "value": "date(2015, 8, 20)"
+        },
+        {
+          "variable": "OtherPerson",
+          "value": "'Anna'"
+        }
+      ],
+      "uses": [
+        "is_born_in_on('families', 'Ben', 'the UK', date(2015, 8, 20))",
+        "is_after_commencement('families', date(2015, 8, 20))",
+        "is_a_qualifying_parent_of('families', 'Anna', 'Ben')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a_qualifying_parent_of('families', 'Anna', 'Ben')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "Person",
+          "value": "'Anna'"
+        },
+        {
+          "variable": "OtherPerson",
+          "value": "'Ben'"
+        },
+        {
+          "variable": "Place",
+          "value": "A"
+        },
+        {
+          "variable": "Date",
+          "value": "B"
+        },
+        {
+          "variable": "SecondDate",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "is_a_parent_of('families', 'Anna', 'Ben')",
+        "or(is_a_British_citizen('families', 'Anna'), and(is_born_in_on('families', 'Ben', A, B), is_settled_in_the_UK_since('families', 'Anna', C), or(compare('<', C, B), compare('=', C, B))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "or(is_a_British_citizen('families', 'Anna'), and(is_born_in_on('families', 'Ben', A, B), is_settled_in_the_UK_since('families', 'Anna', C), or(compare('<', C, B), compare('=', C, B))))",
+      "by": "'control'",
+      "bindings": [],
+      "uses": [
+        "is_a_British_citizen('families', 'Anna')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a_qualifying_parent_of('families', 'Gwen', 'Hugo')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "Person",
+          "value": "'Gwen'"
+        },
+        {
+          "variable": "OtherPerson",
+          "value": "'Hugo'"
+        },
+        {
+          "variable": "Place",
+          "value": "D"
+        },
+        {
+          "variable": "Date",
+          "value": "E"
+        },
+        {
+          "variable": "SecondDate",
+          "value": "F"
+        }
+      ],
+      "uses": [
+        "is_a_parent_of('families', 'Gwen', 'Hugo')",
+        "or(is_a_British_citizen('families', 'Gwen'), and(is_born_in_on('families', 'Hugo', D, E), is_settled_in_the_UK_since('families', 'Gwen', F), or(compare('<', F, E), compare('=', F, E))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "or(is_a_British_citizen('families', 'Gwen'), and(is_born_in_on('families', 'Hugo', D, E), is_settled_in_the_UK_since('families', 'Gwen', F), or(compare('<', F, E), compare('=', F, E))))",
+      "by": "'control'",
+      "bindings": [],
+      "uses": [
+        "is_a_British_citizen('families', 'Gwen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a_British_citizen('families', 'Gwen')",
+      "by": "clause(13)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a_qualifying_parent_of('families', 'Anna', 'Jo')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'families'"
+        },
+        {
+          "variable": "Person",
+          "value": "'Anna'"
+        },
+        {
+          "variable": "OtherPerson",
+          "value": "'Jo'"
+        },
+        {
+          "variable": "Place",
+          "value": "A"
+        },
+        {
+          "variable": "Date",
+          "value": "B"
+        },
+        {
+          "variable": "SecondDate",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "is_a_parent_of('families', 'Anna', 'Jo')",
+        "or(is_a_British_citizen('families', 'Anna'), and(is_born_in_on('families', 'Jo', A, B), is_settled_in_the_UK_since('families', 'Anna', C), or(compare('<', C, B), compare('=', C, B))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "or(is_a_British_citizen('families', 'Anna'), and(is_born_in_on('families', 'Jo', A, B), is_settled_in_the_UK_since('families', 'Anna', C), or(compare('<', C, B), compare('=', C, B))))",
+      "by": "'control'",
+      "bindings": [],
+      "uses": [
+        "is_a_British_citizen('families', 'Anna')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_a_British_citizen(G, H)",
+      "facts": [
+        "is_a_British_citizen('families', 'Eve')",
+        "is_a_British_citizen('families', 'Anna')",
+        "is_a_British_citizen('families', 'Ben')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_a_qualifying_parent_of(G, H, I)",
+      "facts": [
+        "is_a_qualifying_parent_of('families', 'Farid', 'Anna')",
+        "is_a_qualifying_parent_of('families', 'Gwen', 'Hugo')",
+        "is_a_qualifying_parent_of('families', 'Anna', 'Ben')",
+        "is_a_qualifying_parent_of('families', 'Anna', 'Jo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'citizens', A, B)",
+      "answers": [
+        "struct('le:answer', 'citizens', 'families', 'Eve')",
+        "struct('le:answer', 'citizens', 'families', 'Anna')",
+        "struct('le:answer', 'citizens', 'families', 'Ben')",
+        "struct('le:answer', 'citizens', 'families', 'Gwen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a_British_citizen('families', C)",
+      "answers": [
+        "is_a_British_citizen('families', 'Eve')",
+        "is_a_British_citizen('families', 'Anna')",
+        "is_a_British_citizen('families', 'Ben')",
+        "is_a_British_citizen('families', 'Gwen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_after_commencement('families', date(1990, 5, 12))",
+      "answers": [
+        "is_after_commencement('families', date(1990, 5, 12))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a_qualifying_parent_of('families', D, 'Anna')",
+      "answers": [
+        "is_a_qualifying_parent_of('families', 'Farid', 'Anna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_after_commencement('families', date(2015, 8, 20))",
+      "answers": [
+        "is_after_commencement('families', date(2015, 8, 20))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a_qualifying_parent_of('families', D, 'Ben')",
+      "answers": [
+        "is_a_qualifying_parent_of('families', 'Anna', 'Ben')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_after_commencement('families', date(1980, 1, 1))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_after_commencement('families', date(2001, 3, 4))",
+      "answers": [
+        "is_after_commencement('families', date(2001, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a_qualifying_parent_of('families', D, 'Dara')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_after_commencement('families', date(2020, 6, 1))",
+      "answers": [
+        "is_after_commencement('families', date(2020, 6, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_after_commencement('families', date(2018, 1, 1))",
+      "answers": [
+        "is_after_commencement('families', date(2018, 1, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a_British_citizen('families', 'Farid')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a_British_citizen('families', 'Anna')",
+      "answers": [
+        "is_a_British_citizen('families', 'Anna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a_British_citizen('families', 'Gwen')",
+      "answers": [
+        "is_a_British_citizen('families', 'Gwen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a_British_citizen('families', 'Ivan')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'parents', E, F, G)",
+      "answers": [
+        "struct('le:answer', 'parents', 'families', 'Farid', 'Anna')",
+        "struct('le:answer', 'parents', 'families', 'Gwen', 'Hugo')",
+        "struct('le:answer', 'parents', 'families', 'Anna', 'Ben')",
+        "struct('le:answer', 'parents', 'families', 'Anna', 'Jo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a_qualifying_parent_of('families', H, I)",
+      "answers": [
+        "is_a_qualifying_parent_of('families', 'Farid', 'Anna')",
+        "is_a_qualifying_parent_of('families', 'Gwen', 'Hugo')",
+        "is_a_qualifying_parent_of('families', 'Anna', 'Ben')",
+        "is_a_qualifying_parent_of('families', 'Anna', 'Jo')"
+      ]
+    }
+  ]
+}

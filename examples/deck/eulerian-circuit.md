@@ -1,6 +1,6 @@
 # Eulerian circuits in named graphs
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/eulerian-circuit.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/eulerian-circuit.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit)
 
 ## The question
 
@@ -61,5 +61,5 @@ order the rounds produced them, so it can be checked. The report ends with
 ```sh
 node bin/eyemind.js examples/eulerian-circuit.jsonld examples/data/eulerian-circuit.jsonld
 node bin/eyemind.js --proof examples/eulerian-circuit.jsonld examples/data/eulerian-circuit.jsonld
-node bin/eyemind.js --check-proof examples/proof/eulerian-circuit.js examples/eulerian-circuit.jsonld examples/data/eulerian-circuit.jsonld
+node bin/eyemind.js --check-proof examples/proof/eulerian-circuit.jsonld examples/eulerian-circuit.jsonld examples/data/eulerian-circuit.jsonld
 ```

@@ -1,0 +1,172 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Spannungen', 'Lasten', 'leichtes Regal', 8333.333333333334)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Spannungen', 'Lasten', 'Deckenbalken', 11250)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Spannungen', 'Lasten', 'überlasteter Balken', 22500)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Spannungen', 'Lasten', 'höherer Balken', 5000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Urteile', 'Lasten', 'leichtes Regal', 'zulässig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Urteile', 'Lasten', 'Deckenbalken', 'zulässig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Urteile', 'Lasten', 'höherer Balken', 'zulässig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Urteile', 'Lasten', 'überlasteter Balken', 'überlastet')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Spannungen', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'Spannungen', 'Lasten', 'leichtes Regal', 8333.333333333334)",
+        "struct('le:answer', 'Spannungen', 'Lasten', 'Deckenbalken', 11250)",
+        "struct('le:answer', 'Spannungen', 'Lasten', 'überlasteter Balken', 22500)",
+        "struct('le:answer', 'Spannungen', 'Lasten', 'höherer Balken', 5000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_die_Biegespannung_kPa('Lasten', D, E)",
+      "answers": [
+        "hat_die_Biegespannung_kPa('Lasten', 'leichtes Regal', 8333.333333333334)",
+        "hat_die_Biegespannung_kPa('Lasten', 'Deckenbalken', 11250)",
+        "hat_die_Biegespannung_kPa('Lasten', 'überlasteter Balken', 22500)",
+        "hat_die_Biegespannung_kPa('Lasten', 'höherer Balken', 5000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_Zähler_und_Nenner_für_die_Spannung', 'Lasten', F, G, H)",
+      "answers": [
+        "struct('hat_Zähler_und_Nenner_für_die_Spannung', 'Lasten', 'leichtes Regal', 1200000000, 144000)",
+        "struct('hat_Zähler_und_Nenner_für_die_Spannung', 'Lasten', 'Deckenbalken', 22500000000, 2000000)",
+        "struct('hat_Zähler_und_Nenner_für_die_Spannung', 'Lasten', 'überlasteter Balken', 45000000000, 2000000)",
+        "struct('hat_Zähler_und_Nenner_für_die_Spannung', 'Lasten', 'höherer Balken', 22500000000, 4500000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 1200000000, 144000, I)",
+      "answers": [
+        "struct('le:divide', 1200000000, 144000, 8333.333333333334)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 1200000000, 144000, J)",
+      "answers": [
+        "struct('le:quotient', 1200000000, 144000, 8333.333333333334)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 22500000000, 2000000, I)",
+      "answers": [
+        "struct('le:divide', 22500000000, 2000000, 11250)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 22500000000, 2000000, K)",
+      "answers": [
+        "struct('le:quotient', 22500000000, 2000000, 11250)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 45000000000, 2000000, I)",
+      "answers": [
+        "struct('le:divide', 45000000000, 2000000, 22500)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 45000000000, 2000000, L)",
+      "answers": [
+        "struct('le:quotient', 45000000000, 2000000, 22500)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 22500000000, 4500000, I)",
+      "answers": [
+        "struct('le:divide', 22500000000, 4500000, 5000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 22500000000, 4500000, M)",
+      "answers": [
+        "struct('le:quotient', 22500000000, 4500000, 5000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Urteile', N, O, P)",
+      "answers": [
+        "struct('le:answer', 'Urteile', 'Lasten', 'leichtes Regal', 'zulässig')",
+        "struct('le:answer', 'Urteile', 'Lasten', 'Deckenbalken', 'zulässig')",
+        "struct('le:answer', 'Urteile', 'Lasten', 'höherer Balken', 'zulässig')",
+        "struct('le:answer', 'Urteile', 'Lasten', 'überlasteter Balken', 'überlastet')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_das_Urteil', 'Lasten', Q, R)",
+      "answers": [
+        "struct('erhält_das_Urteil', 'Lasten', 'leichtes Regal', 'zulässig')",
+        "struct('erhält_das_Urteil', 'Lasten', 'Deckenbalken', 'zulässig')",
+        "struct('erhält_das_Urteil', 'Lasten', 'höherer Balken', 'zulässig')",
+        "struct('erhält_das_Urteil', 'Lasten', 'überlasteter Balken', 'überlastet')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_Zähler_und_Nenner_für_die_Spannung', 'Lasten', 'leichtes Regal', S, T)",
+      "answers": [
+        "struct('hat_Zähler_und_Nenner_für_die_Spannung', 'Lasten', 'leichtes Regal', 1200000000, 144000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_Zähler_und_Nenner_für_die_Spannung', 'Lasten', 'Deckenbalken', S, T)",
+      "answers": [
+        "struct('hat_Zähler_und_Nenner_für_die_Spannung', 'Lasten', 'Deckenbalken', 22500000000, 2000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_Zähler_und_Nenner_für_die_Spannung', 'Lasten', 'überlasteter Balken', S, T)",
+      "answers": [
+        "struct('hat_Zähler_und_Nenner_für_die_Spannung', 'Lasten', 'überlasteter Balken', 45000000000, 2000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('hat_Zähler_und_Nenner_für_die_Spannung', 'Lasten', 'höherer Balken', S, T)",
+      "answers": [
+        "struct('hat_Zähler_und_Nenner_für_die_Spannung', 'Lasten', 'höherer Balken', 22500000000, 4500000)"
+      ]
+    }
+  ]
+}

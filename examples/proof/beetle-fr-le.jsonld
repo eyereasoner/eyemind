@@ -1,0 +1,31 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'belle')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'belle')",
+      "answers": [
+        "struct('le:answer', 'belle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_belle('la Coccinelle')",
+      "answers": [
+        "est_belle('la Coccinelle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('possède_la_propriété_ou', 'la Coccinelle', A, B)",
+      "answers": [
+        "struct('possède_la_propriété_ou', 'la Coccinelle', 'verte', 'bleue')"
+      ]
+    }
+  ]
+}

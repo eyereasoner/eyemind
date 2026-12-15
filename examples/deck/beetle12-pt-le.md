@@ -1,6 +1,6 @@
 # O Carocha com alternativas encadeadas
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-pt-le.js) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-pt-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-pt-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-pt-le.jsonld) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-pt-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-pt-le)
 
 [Todas as versões linguísticas](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-en-le)
 
@@ -30,5 +30,5 @@ O veredicto **checked** confirma que cada ramo, incluindo azul, sustenta a concl
 
 ```sh
 node bin/eyemind.js examples/beetle12-pt.le
-node bin/eyemind.js --check-proof examples/proof/beetle12-pt-le.js examples/beetle12-pt.le
+node bin/eyemind.js --check-proof examples/proof/beetle12-pt-le.jsonld examples/beetle12-pt.le
 ```

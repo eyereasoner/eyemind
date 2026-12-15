@@ -1,6 +1,6 @@
 # Course prerequisites
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/course-prerequisites.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/course-prerequisites.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/course-prerequisites.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/course-prerequisites.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/course-prerequisites.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=course-prerequisites)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/course-prerequisites.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/course-prerequisites.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/course-prerequisites.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/course-prerequisites.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/course-prerequisites.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=course-prerequisites)
 
 ## The question
 
@@ -65,5 +65,5 @@ offered course has an unpassed prerequisite. The report ends with
 ```sh
 node bin/eyemind.js examples/course-prerequisites.jsonld examples/data/course-prerequisites.jsonld
 node bin/eyemind.js --proof examples/course-prerequisites.jsonld examples/data/course-prerequisites.jsonld
-node bin/eyemind.js --check-proof examples/proof/course-prerequisites.js examples/course-prerequisites.jsonld examples/data/course-prerequisites.jsonld
+node bin/eyemind.js --check-proof examples/proof/course-prerequisites.jsonld examples/course-prerequisites.jsonld examples/data/course-prerequisites.jsonld
 ```

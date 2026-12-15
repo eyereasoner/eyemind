@@ -1,0 +1,88 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grounds', 'trial applications', 'application-Ada', 'Ada', 'older-than-65', 'birth-date')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grounds', 'trial applications', 'application-Ada', 'Ada', 'income-below-limit', 'income-data')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grounds', 'trial applications', 'application-Bo', 'Bo', 'older-than-65', 'proof-confirmation')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'grounds', 'trial applications', 'application-Bo', 'Bo', 'income-below-limit', 'proof-confirmation')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'discount pass', 'trial applications', 'application-Ada', 'Ada')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'discount pass', 'trial applications', 'application-Bo', 'Bo')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'grounds', A, B, C, D, E)",
+      "answers": [
+        "struct('le:answer', 'grounds', 'trial applications', 'application-Ada', 'Ada', 'older-than-65', 'birth-date')",
+        "struct('le:answer', 'grounds', 'trial applications', 'application-Ada', 'Ada', 'income-below-limit', 'income-data')",
+        "struct('le:answer', 'grounds', 'trial applications', 'application-Bo', 'Bo', 'older-than-65', 'proof-confirmation')",
+        "struct('le:answer', 'grounds', 'trial applications', 'application-Bo', 'Bo', 'income-below-limit', 'proof-confirmation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "of_demonstrates_through('trial applications', F, G, H, I)",
+      "answers": [
+        "of_demonstrates_through('trial applications', 'application-Ada', 'Ada', 'older-than-65', 'birth-date')",
+        "of_demonstrates_through('trial applications', 'application-Ada', 'Ada', 'income-below-limit', 'income-data')",
+        "of_demonstrates_through('trial applications', 'application-Bo', 'Bo', 'older-than-65', 'proof-confirmation')",
+        "of_demonstrates_through('trial applications', 'application-Bo', 'Bo', 'income-below-limit', 'proof-confirmation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'discount pass', J, K, L)",
+      "answers": [
+        "struct('le:answer', 'discount pass', 'trial applications', 'application-Ada', 'Ada')",
+        "struct('le:answer', 'discount pass', 'trial applications', 'application-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "of_meets_the_conditions_for_the_discount_pass('trial applications', M, N)",
+      "answers": [
+        "of_meets_the_conditions_for_the_discount_pass('trial applications', 'application-Ada', 'Ada')",
+        "of_meets_the_conditions_for_the_discount_pass('trial applications', 'application-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "of_demonstrates_through('trial applications', O, P, 'older-than-65', Q)",
+      "answers": [
+        "of_demonstrates_through('trial applications', 'application-Ada', 'Ada', 'older-than-65', 'birth-date')",
+        "of_demonstrates_through('trial applications', 'application-Bo', 'Bo', 'older-than-65', 'proof-confirmation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "of_demonstrates_through('trial applications', 'application-Ada', 'Ada', 'income-below-limit', R)",
+      "answers": [
+        "of_demonstrates_through('trial applications', 'application-Ada', 'Ada', 'income-below-limit', 'income-data')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "of_demonstrates_through('trial applications', 'application-Bo', 'Bo', 'income-below-limit', R)",
+      "answers": [
+        "of_demonstrates_through('trial applications', 'application-Bo', 'Bo', 'income-below-limit', 'proof-confirmation')"
+      ]
+    }
+  ]
+}

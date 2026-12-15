@@ -2,7 +2,7 @@
 
 *Solving equations up to x⁴ with formulas from the 1500s and 1700s.*
 
-[polynomial.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/polynomial.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/polynomial.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/polynomial.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/polynomial.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=polynomial)
+[polynomial.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/polynomial.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/polynomial.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/polynomial.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/polynomial.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=polynomial)
 
 ---
 

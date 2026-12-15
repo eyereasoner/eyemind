@@ -1,0 +1,98 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "found(triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en'))))"
+    },
+    {
+      "@type": "Claim",
+      "term": "witness(graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))]), skolem(6, 'W', [graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))])]))"
+    },
+    {
+      "@type": "Step",
+      "fact": "found(triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en'))))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))])"
+        },
+        {
+          "variable": "T",
+          "value": "triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))"
+        }
+      ],
+      "uses": [
+        "quoted(graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))]))",
+        "includes(graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))]), triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en'))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "witness(graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))]), skolem(6, 'W', [graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))])]))",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))])"
+        },
+        {
+          "variable": "W",
+          "value": "skolem(6, 'W', [graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))])])"
+        }
+      ],
+      "uses": [
+        "quoted(graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))]))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "found(A)",
+      "facts": [
+        "found(triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en'))))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "witness(A, B)",
+      "facts": [
+        "witness(graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))]), skolem(6, 'W', [graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))])]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "found(A)",
+      "answers": [
+        "found(triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "includes(graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))]), B)",
+      "answers": [
+        "includes(graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))]), triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member_of(C, [triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))])",
+      "answers": [
+        "member_of(triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en'))), [triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member_of(D, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "witness(E, F)",
+      "answers": [
+        "witness(graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))]), skolem(6, 'W', [graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))])]))"
+      ]
+    }
+  ]
+}

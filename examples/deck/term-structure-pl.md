@@ -2,7 +2,7 @@
 
 *=.. takes records apart to check them against a schema and builds a receipt for each accepted one.*
 
-[term-structure-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/term-structure-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/term-structure-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/term-structure-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/term-structure-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=term-structure-pl)
+[term-structure-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/term-structure-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/term-structure-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/term-structure-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/term-structure-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=term-structure-pl)
 
 ## The question
 
@@ -68,5 +68,5 @@ the schema.
 ```sh
 node bin/eyemind.js examples/term-structure-pl.pl
 node bin/eyemind.js --proof examples/term-structure-pl.pl
-node bin/eyemind.js --check-proof examples/proof/term-structure-pl.js examples/term-structure-pl.pl
+node bin/eyemind.js --check-proof examples/proof/term-structure-pl.jsonld examples/term-structure-pl.pl
 ```

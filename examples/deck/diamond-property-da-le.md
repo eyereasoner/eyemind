@@ -1,6 +1,6 @@
 # Diamantegenskaben
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-en-le)
 
@@ -36,5 +36,5 @@ Resultatet **checked** bekræfter, at lukningen reparerer den enlige kant og bev
 
 ```sh
 node bin/eyemind.js examples/diamond-property-da.le
-node bin/eyemind.js --check-proof examples/proof/diamond-property-da-le.js examples/diamond-property-da.le
+node bin/eyemind.js --check-proof examples/proof/diamond-property-da-le.jsonld examples/diamond-property-da.le
 ```

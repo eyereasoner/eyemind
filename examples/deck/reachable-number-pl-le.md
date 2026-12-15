@@ -1,6 +1,6 @@
 # Osiągalne liczby
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/reachable-number-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachable-number-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachable-number-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachable-number-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=reachable-number-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/reachable-number-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachable-number-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachable-number-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachable-number-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=reachable-number-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-en-le)
 
@@ -30,5 +30,5 @@ Werdykt **checked** potwierdza wyprowadzenie 3 z 0.
 
 ```sh
 node bin/eyemind.js --tabling examples/reachable-number-pl.le
-node bin/eyemind.js --check-proof examples/proof/reachable-number-pl-le.js --tabling examples/reachable-number-pl.le
+node bin/eyemind.js --check-proof examples/proof/reachable-number-pl-le.jsonld --tabling examples/reachable-number-pl.le
 ```

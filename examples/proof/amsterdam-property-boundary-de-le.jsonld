@@ -1,0 +1,149 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Fehlend', 'Bäume', 'Zentrumsbaum', 'Zulässigkeit', 'Zustimmung-Nachbar')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Fehlend', 'Bäume', 'Zentrumsbaum', 'Einspruchsrecht', 'höher-als-Trennmauer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Fehlend', 'Bäume', 'Zentrumsbaum', 'Schadensersatz', 'Datum-Mahnung')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Fehlend', 'Bäume', 'Außenbaum', 'Zulässigkeit', 'Zustimmung-Nachbar')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Fehlend', 'Bäume', 'Außenbaum', 'Einspruchsrecht', 'höher-als-Trennmauer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Fehlend', 'Bäume', 'Außenbaum', 'Schadensersatz', 'Datum-Mahnung')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Zentimeter', 'Bäume', 'Zentrumsbaum', 100, 'fictieve APV 2.75')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Zentimeter', 'Bäume', 'Außenbaum', 200, 'BW 5:42 lid 2')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Meter', 'Bäume', 'Zentrumsbaum', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Meter', 'Bäume', 'Außenbaum', 2)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Zentimeter', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'Zentimeter', 'Bäume', 'Zentrumsbaum', 100, 'fictieve APV 2.75')",
+        "struct('le:answer', 'Zentimeter', 'Bäume', 'Außenbaum', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_einen_Mindestabstand_von_Zentimetern_gemäß', 'Bäume', E, F, G)",
+      "answers": [
+        "struct('erhält_einen_Mindestabstand_von_Zentimetern_gemäß', 'Bäume', 'Zentrumsbaum', 100, 'fictieve APV 2.75')",
+        "struct('erhält_einen_Mindestabstand_von_Zentimetern_gemäß', 'Bäume', 'Außenbaum', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_örtlich_einen_Abstand_von_Zentimetern_gemäß', 'Bäume', H, I, J)",
+      "answers": [
+        "struct('erhält_örtlich_einen_Abstand_von_Zentimetern_gemäß', 'Bäume', 'Zentrumsbaum', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_örtlich_einen_Abstand_von_Zentimetern_gemäß', 'Bäume', 'Zentrumsbaum', _10, _11)",
+      "answers": [
+        "struct('erhält_örtlich_einen_Abstand_von_Zentimetern_gemäß', 'Bäume', 'Zentrumsbaum', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_örtlich_einen_Abstand_von_Zentimetern_gemäß', 'Bäume', 'Außenbaum', _10, _11)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Meter', M, N, O)",
+      "answers": [
+        "struct('le:answer', 'Meter', 'Bäume', 'Zentrumsbaum', 1)",
+        "struct('le:answer', 'Meter', 'Bäume', 'Außenbaum', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('erhält_einen_Mindestabstand_in_Metern_von', 'Bäume', P, Q)",
+      "answers": [
+        "struct('erhält_einen_Mindestabstand_in_Metern_von', 'Bäume', 'Zentrumsbaum', 1)",
+        "struct('erhält_einen_Mindestabstand_in_Metern_von', 'Bäume', 'Außenbaum', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 100, 100, R)",
+      "answers": [
+        "struct('le:divide', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 100, 100, S)",
+      "answers": [
+        "struct('le:quotient', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 200, 100, R)",
+      "answers": [
+        "struct('le:divide', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 200, 100, T)",
+      "answers": [
+        "struct('le:quotient', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Fehlend', U, V, W, X)",
+      "answers": [
+        "struct('le:answer', 'Fehlend', 'Bäume', 'Zentrumsbaum', 'Zulässigkeit', 'Zustimmung-Nachbar')",
+        "struct('le:answer', 'Fehlend', 'Bäume', 'Zentrumsbaum', 'Einspruchsrecht', 'höher-als-Trennmauer')",
+        "struct('le:answer', 'Fehlend', 'Bäume', 'Zentrumsbaum', 'Schadensersatz', 'Datum-Mahnung')",
+        "struct('le:answer', 'Fehlend', 'Bäume', 'Außenbaum', 'Zulässigkeit', 'Zustimmung-Nachbar')",
+        "struct('le:answer', 'Fehlend', 'Bäume', 'Außenbaum', 'Einspruchsrecht', 'höher-als-Trennmauer')",
+        "struct('le:answer', 'Fehlend', 'Bäume', 'Außenbaum', 'Schadensersatz', 'Datum-Mahnung')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('braucht_für_noch_die_Angabe', 'Bäume', Y, Z, A1)",
+      "answers": [
+        "struct('braucht_für_noch_die_Angabe', 'Bäume', 'Zentrumsbaum', 'Zulässigkeit', 'Zustimmung-Nachbar')",
+        "struct('braucht_für_noch_die_Angabe', 'Bäume', 'Zentrumsbaum', 'Einspruchsrecht', 'höher-als-Trennmauer')",
+        "struct('braucht_für_noch_die_Angabe', 'Bäume', 'Zentrumsbaum', 'Schadensersatz', 'Datum-Mahnung')",
+        "struct('braucht_für_noch_die_Angabe', 'Bäume', 'Außenbaum', 'Zulässigkeit', 'Zustimmung-Nachbar')",
+        "struct('braucht_für_noch_die_Angabe', 'Bäume', 'Außenbaum', 'Einspruchsrecht', 'höher-als-Trennmauer')",
+        "struct('braucht_für_noch_die_Angabe', 'Bäume', 'Außenbaum', 'Schadensersatz', 'Datum-Mahnung')"
+      ]
+    }
+  ]
+}

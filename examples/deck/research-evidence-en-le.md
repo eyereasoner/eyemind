@@ -2,7 +2,7 @@
 
 *Reconstruct each review from the studies and report versions available on its date.*
 
-[research-evidence-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-en-le)
+[research-evidence-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-pl-le)
 
@@ -78,7 +78,7 @@ publication record and applied the example's review policy to those reports.
 ```sh
 node bin/eyemind.js examples/research-evidence-en.le
 node bin/eyemind.js --program examples/research-evidence-en.le > /tmp/research-evidence-en-le.js
-node bin/eyemind.js --check-proof examples/proof/research-evidence-en-le.js examples/research-evidence-en.le
+node bin/eyemind.js --check-proof examples/proof/research-evidence-en-le.jsonld examples/research-evidence-en.le
 node bin/eyemind.js --explain examples/research-evidence-en.le
 ```
 

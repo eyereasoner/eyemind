@@ -1,6 +1,6 @@
 # Crachás de visitantes
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-pt-le.js) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-pt-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-pt-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-pt-le.jsonld) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-pt-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-pt-le)
 
 [Todas as versões linguísticas](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-en-le)
 
@@ -32,5 +32,5 @@ O veredicto **checked** confirma os dois crachás e associa Bob ao seu. Alice n�
 
 ```sh
 node bin/eyemind.js examples/registration-badges-pt.le
-node bin/eyemind.js --check-proof examples/proof/registration-badges-pt-le.js examples/registration-badges-pt.le
+node bin/eyemind.js --check-proof examples/proof/registration-badges-pt-le.jsonld examples/registration-badges-pt.le
 ```

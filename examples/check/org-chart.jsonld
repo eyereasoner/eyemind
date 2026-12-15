@@ -1,0 +1,20 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 8,
+  "steps": 17,
+  "answers": [
+    "result_rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#names'), literal('Alan, Barbara, Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+    "result_rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#names'), literal('Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+    "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#names'), literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+    "result_rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#names'), literal('Ken', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+    "result_rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#people'), 3, 'default_graph')",
+    "result_rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#people'), 1, 'default_graph')",
+    "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#people'), 6, 'default_graph')",
+    "result_rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#people'), 1, 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

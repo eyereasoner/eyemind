@@ -1246,7 +1246,7 @@ const allProofs = process.env.EYEMIND_PROOF_FORGERIES_ALL === '1';
 for (const entry of readManifest()) {
   if ((!allProofs && !proofSamples.has(entry.name)) || !artifactKinds(entry).includes('proof')) continue;
   const path = artifactPath('proof', entry);
-  const text = readFileSync(path, 'utf8');
+  const text = jrlToProof(readFileSync(path, 'utf8'));
   // Proofs over 200 KB are too slow to mutate many times.
   if (text.length <= 200000) {
     const count = text.length <= 12000 ? 30 : text.length <= 40000 ? 15 : text.length <= 100000 ? 8 : 4;

@@ -1,6 +1,6 @@
 # Relatórios citados
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/quoted-report-pt.le) · [Dados](https://github.com/eyereasoner/eyemind/blob/main/examples/data/quoted-report-pt.n3) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quoted-report-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quoted-report-pt-le.js) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quoted-report-pt-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=quoted-report-pt-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/quoted-report-pt.le) · [Dados](https://github.com/eyereasoner/eyemind/blob/main/examples/data/quoted-report-pt.n3) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quoted-report-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quoted-report-pt-le.jsonld) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quoted-report-pt-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=quoted-report-pt-le)
 
 [Todas as versões linguísticas](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le)
 
@@ -31,5 +31,5 @@ O veredicto **checked** confirma o 4 no relatório original e o 6 nos dados exte
 
 ```sh
 node bin/eyemind.js examples/quoted-report-pt.le examples/data/quoted-report-pt.n3
-node bin/eyemind.js --check-proof examples/proof/quoted-report-pt-le.js examples/quoted-report-pt.le examples/data/quoted-report-pt.n3
+node bin/eyemind.js --check-proof examples/proof/quoted-report-pt-le.jsonld examples/quoted-report-pt.le examples/data/quoted-report-pt.n3
 ```

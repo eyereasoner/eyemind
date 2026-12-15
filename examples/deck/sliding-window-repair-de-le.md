@@ -1,6 +1,6 @@
 # Konfliktauflösung im gleitenden Fenster
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/sliding-window-repair-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sliding-window-repair-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sliding-window-repair-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sliding-window-repair-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=sliding-window-repair-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/sliding-window-repair-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sliding-window-repair-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sliding-window-repair-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sliding-window-repair-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=sliding-window-repair-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le)
 
@@ -38,5 +38,5 @@ Das Urteil **checked** bestätigt den Gleichstand in Fenster 4, die geschlossene
 
 ```sh
 node bin/eyemind.js examples/sliding-window-repair-de.le
-node bin/eyemind.js --check-proof examples/proof/sliding-window-repair-de-le.js examples/sliding-window-repair-de.le
+node bin/eyemind.js --check-proof examples/proof/sliding-window-repair-de-le.jsonld examples/sliding-window-repair-de.le
 ```

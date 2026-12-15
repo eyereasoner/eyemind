@@ -2,7 +2,7 @@
 
 *Count, sum, minimum and maximum aggregates, where a repeated fact counts once and equal scores of different players count apart.*
 
-[aggregation-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/aggregation-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/aggregation-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/aggregation-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/aggregation-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=aggregation-pl)
+[aggregation-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/aggregation-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/aggregation-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/aggregation-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/aggregation-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=aggregation-pl)
 
 ## The question
 
@@ -63,5 +63,5 @@ derived.
 ```sh
 node bin/eyemind.js examples/aggregation-pl.pl
 node bin/eyemind.js --proof examples/aggregation-pl.pl
-node bin/eyemind.js --check-proof examples/proof/aggregation-pl.js examples/aggregation-pl.pl
+node bin/eyemind.js --check-proof examples/proof/aggregation-pl.jsonld examples/aggregation-pl.pl
 ```

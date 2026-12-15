@@ -1,0 +1,702 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "schedule('requirements', 0, 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "schedule('architecture', 2, 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "schedule('api_design', 2, 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "schedule('database', 5, 9)"
+    },
+    {
+      "@type": "Claim",
+      "term": "schedule('backend', 9, 15)"
+    },
+    {
+      "@type": "Claim",
+      "term": "schedule('frontend', 4, 9)"
+    },
+    {
+      "@type": "Claim",
+      "term": "schedule('auth', 5, 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "schedule('integration', 15, 19)"
+    },
+    {
+      "@type": "Claim",
+      "term": "schedule('security_review', 19, 22)"
+    },
+    {
+      "@type": "Claim",
+      "term": "schedule('load_test', 19, 21)"
+    },
+    {
+      "@type": "Claim",
+      "term": "schedule('launch', 22, 23)"
+    },
+    {
+      "@type": "Claim",
+      "term": "project_finish(23)"
+    },
+    {
+      "@type": "Claim",
+      "term": "critical_task('launch')"
+    },
+    {
+      "@type": "Claim",
+      "term": "critical_task('security_review')"
+    },
+    {
+      "@type": "Claim",
+      "term": "critical_task('integration')"
+    },
+    {
+      "@type": "Claim",
+      "term": "critical_task('backend')"
+    },
+    {
+      "@type": "Claim",
+      "term": "critical_task('database')"
+    },
+    {
+      "@type": "Claim",
+      "term": "critical_task('architecture')"
+    },
+    {
+      "@type": "Claim",
+      "term": "critical_task('requirements')"
+    },
+    {
+      "@type": "Step",
+      "fact": "project_finish(23)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Task",
+          "value": "'launch'"
+        },
+        {
+          "variable": "_0",
+          "value": "22"
+        },
+        {
+          "variable": "Finish",
+          "value": "23"
+        }
+      ],
+      "uses": [
+        "project_end('launch')",
+        "schedule('launch', 22, 23)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "critical_task('launch')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Task",
+          "value": "'launch'"
+        }
+      ],
+      "uses": [
+        "project_end('launch')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "critical_task('security_review')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "Task",
+          "value": "'launch'"
+        },
+        {
+          "variable": "Parent",
+          "value": "'security_review'"
+        }
+      ],
+      "uses": [
+        "critical_task('launch')",
+        "critical_predecessor('launch', 'security_review')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "critical_task('integration')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "Task",
+          "value": "'security_review'"
+        },
+        {
+          "variable": "Parent",
+          "value": "'integration'"
+        }
+      ],
+      "uses": [
+        "critical_task('security_review')",
+        "critical_predecessor('security_review', 'integration')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "critical_task('backend')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "Task",
+          "value": "'integration'"
+        },
+        {
+          "variable": "Parent",
+          "value": "'backend'"
+        }
+      ],
+      "uses": [
+        "critical_task('integration')",
+        "critical_predecessor('integration', 'backend')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "critical_task('database')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "Task",
+          "value": "'backend'"
+        },
+        {
+          "variable": "Parent",
+          "value": "'database'"
+        }
+      ],
+      "uses": [
+        "critical_task('backend')",
+        "critical_predecessor('backend', 'database')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "critical_task('architecture')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "Task",
+          "value": "'database'"
+        },
+        {
+          "variable": "Parent",
+          "value": "'architecture'"
+        }
+      ],
+      "uses": [
+        "critical_task('database')",
+        "critical_predecessor('database', 'architecture')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "critical_task('requirements')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "Task",
+          "value": "'architecture'"
+        },
+        {
+          "variable": "Parent",
+          "value": "'requirements'"
+        }
+      ],
+      "uses": [
+        "critical_task('architecture')",
+        "critical_predecessor('architecture', 'requirements')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "project_finish(A)",
+      "facts": [
+        "project_finish(23)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "critical_task(A)",
+      "facts": [
+        "critical_task('launch')",
+        "critical_task('security_review')",
+        "critical_task('integration')",
+        "critical_task('backend')",
+        "critical_task('database')",
+        "critical_task('architecture')",
+        "critical_task('requirements')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule(A, B, C)",
+      "answers": [
+        "schedule('requirements', 0, 2)",
+        "schedule('architecture', 2, 5)",
+        "schedule('api_design', 2, 4)",
+        "schedule('database', 5, 9)",
+        "schedule('backend', 9, 15)",
+        "schedule('frontend', 4, 9)",
+        "schedule('auth', 5, 8)",
+        "schedule('integration', 15, 19)",
+        "schedule('security_review', 19, 22)",
+        "schedule('load_test', 19, 21)",
+        "schedule('launch', 22, 23)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish([], D)",
+      "answers": [
+        "latest_finish([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['requirements'], D)",
+      "answers": [
+        "latest_finish(['requirements'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('requirements', _4, F)",
+      "answers": [
+        "schedule('requirements', 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['architecture'], D)",
+      "answers": [
+        "latest_finish(['architecture'], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('architecture', _6, H)",
+      "answers": [
+        "schedule('architecture', 2, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['api_design', 'database'], D)",
+      "answers": [
+        "latest_finish(['api_design', 'database'], 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('api_design', _8, J)",
+      "answers": [
+        "schedule('api_design', 2, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['database'], K)",
+      "answers": [
+        "latest_finish(['database'], 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('database', _11, M)",
+      "answers": [
+        "schedule('database', 5, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['api_design'], D)",
+      "answers": [
+        "latest_finish(['api_design'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['backend', 'frontend', 'auth'], D)",
+      "answers": [
+        "latest_finish(['backend', 'frontend', 'auth'], 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('backend', _13, O)",
+      "answers": [
+        "schedule('backend', 9, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['frontend', 'auth'], P)",
+      "answers": [
+        "latest_finish(['frontend', 'auth'], 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('frontend', _16, R)",
+      "answers": [
+        "schedule('frontend', 4, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['auth'], S)",
+      "answers": [
+        "latest_finish(['auth'], 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('auth', _19, U)",
+      "answers": [
+        "schedule('auth', 5, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['integration'], D)",
+      "answers": [
+        "latest_finish(['integration'], 19)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('integration', _21, W)",
+      "answers": [
+        "schedule('integration', 15, 19)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['security_review', 'load_test'], D)",
+      "answers": [
+        "latest_finish(['security_review', 'load_test'], 22)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('security_review', _23, Y)",
+      "answers": [
+        "schedule('security_review', 19, 22)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['load_test'], Z)",
+      "answers": [
+        "latest_finish(['load_test'], 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('load_test', _26, B1)",
+      "answers": [
+        "schedule('load_test', 19, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "project_finish(C1)",
+      "answers": [
+        "project_finish(23)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('launch', _29, E1)",
+      "answers": [
+        "schedule('launch', 22, 23)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "critical_task(F1)",
+      "answers": [
+        "critical_task('launch')",
+        "critical_task('security_review')",
+        "critical_task('integration')",
+        "critical_task('backend')",
+        "critical_task('database')",
+        "critical_task('architecture')",
+        "critical_task('requirements')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "critical_predecessor('launch', G1)",
+      "answers": [
+        "critical_predecessor('launch', 'security_review')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(H1, ['security_review', 'load_test'])",
+      "answers": [
+        "member('security_review', ['security_review', 'load_test'])",
+        "member('load_test', ['security_review', 'load_test'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(I1, ['load_test'])",
+      "answers": [
+        "member('load_test', ['load_test'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(J1, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('launch', 22, _36)",
+      "answers": [
+        "schedule('launch', 22, 23)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['security_review', 'load_test'], 22)",
+      "answers": [
+        "latest_finish(['security_review', 'load_test'], 22)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('launch', 21, _36)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['security_review', 'load_test'], 21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "critical_predecessor('security_review', G1)",
+      "answers": [
+        "critical_predecessor('security_review', 'integration')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(L1, ['integration'])",
+      "answers": [
+        "member('integration', ['integration'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('security_review', 19, _38)",
+      "answers": [
+        "schedule('security_review', 19, 22)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['integration'], 19)",
+      "answers": [
+        "latest_finish(['integration'], 19)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "critical_predecessor('integration', G1)",
+      "answers": [
+        "critical_predecessor('integration', 'backend')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(N1, ['backend', 'frontend', 'auth'])",
+      "answers": [
+        "member('backend', ['backend', 'frontend', 'auth'])",
+        "member('frontend', ['backend', 'frontend', 'auth'])",
+        "member('auth', ['backend', 'frontend', 'auth'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(O1, ['frontend', 'auth'])",
+      "answers": [
+        "member('frontend', ['frontend', 'auth'])",
+        "member('auth', ['frontend', 'auth'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(P1, ['auth'])",
+      "answers": [
+        "member('auth', ['auth'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('integration', 15, _42)",
+      "answers": [
+        "schedule('integration', 15, 19)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['backend', 'frontend', 'auth'], 15)",
+      "answers": [
+        "latest_finish(['backend', 'frontend', 'auth'], 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('integration', 9, _42)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['backend', 'frontend', 'auth'], 9)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('integration', 8, _42)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['backend', 'frontend', 'auth'], 8)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "critical_predecessor('backend', G1)",
+      "answers": [
+        "critical_predecessor('backend', 'database')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(R1, ['api_design', 'database'])",
+      "answers": [
+        "member('api_design', ['api_design', 'database'])",
+        "member('database', ['api_design', 'database'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(S1, ['database'])",
+      "answers": [
+        "member('database', ['database'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('backend', 4, _45)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['api_design', 'database'], 4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('backend', 9, _45)",
+      "answers": [
+        "schedule('backend', 9, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['api_design', 'database'], 9)",
+      "answers": [
+        "latest_finish(['api_design', 'database'], 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "critical_predecessor('database', G1)",
+      "answers": [
+        "critical_predecessor('database', 'architecture')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(U1, ['architecture'])",
+      "answers": [
+        "member('architecture', ['architecture'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('database', 5, _47)",
+      "answers": [
+        "schedule('database', 5, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['architecture'], 5)",
+      "answers": [
+        "latest_finish(['architecture'], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "critical_predecessor('architecture', G1)",
+      "answers": [
+        "critical_predecessor('architecture', 'requirements')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(W1, ['requirements'])",
+      "answers": [
+        "member('requirements', ['requirements'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "schedule('architecture', 2, _49)",
+      "answers": [
+        "schedule('architecture', 2, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "latest_finish(['requirements'], 2)",
+      "answers": [
+        "latest_finish(['requirements'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "critical_predecessor('requirements', G1)",
+      "answers": []
+    }
+  ]
+}

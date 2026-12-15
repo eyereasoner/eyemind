@@ -1,0 +1,29 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 17,
+  "steps": 31,
+  "answers": [
+    "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charles'), 'default_graph')",
+    "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#parent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+    "rdf(iri('https://example.org/family#Charles'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+    "rdf(iri('https://example.org/family#Charlie'), iri('https://example.org/family#child'), iri('https://example.org/family#Bob'), 'default_graph')",
+    "rdf(iri('https://example.org/family#Bob'), iri('https://example.org/family#child'), iri('https://example.org/family#Alice'), 'default_graph')",
+    "rdf(iri('https://example.org/family#Bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+    "rdf(iri('https://example.org/family#Alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+    "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+    "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Person'), 'default_graph')",
+    "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charles'), 'default_graph')",
+    "rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charlie'), 'default_graph')",
+    "rdf(iri('https://example.org/family#Charles'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charlie'), 'default_graph')",
+    "rdf(iri('https://example.org/family#Charlie'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/family#Charles'), 'default_graph')",
+    "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/family#Conflict'), 'default_graph')",
+    "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#left'), iri('https://example.org/family#Charles'), 'default_graph')",
+    "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#right'), iri('https://example.org/family#Charlie'), 'default_graph')",
+    "rdf(skolem(22, 'W_1', [iri('https://example.org/family#Charles'), iri('https://example.org/family#Charlie')]), iri('https://example.org/family#rule'), literal('eq-diff1', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

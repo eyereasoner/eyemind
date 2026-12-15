@@ -1,0 +1,15 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 3,
+  "steps": 0,
+  "answers": [
+    "route('a', 'f', ['a', 'c', 'b', 'd', 'e', 'f'], 13)",
+    "route('f', 'a', ['f', 'e', 'd', 'b', 'c', 'a'], 13)",
+    "route('a', 'a', ['a'], 0)"
+  ],
+  "halted": false,
+  "failures": []
+}

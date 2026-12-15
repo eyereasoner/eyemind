@@ -1,6 +1,6 @@
 # Flexion de poutres
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-en-le)
 
@@ -37,5 +37,5 @@ Le verdict **checked** confirme que seule la charge de 10 000 N entraîne une c
 
 ```sh
 node bin/eyemind.js examples/beam-bending-fr.le
-node bin/eyemind.js --check-proof examples/proof/beam-bending-fr-le.js examples/beam-bending-fr.le
+node bin/eyemind.js --check-proof examples/proof/beam-bending-fr-le.jsonld examples/beam-bending-fr.le
 ```

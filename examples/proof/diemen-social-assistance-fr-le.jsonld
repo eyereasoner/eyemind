@@ -1,0 +1,256 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'contrôle', 'Diemen', 'dossier-Diemen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'contrôle', 'catégorie-1', 'dossier-lichter')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mesure', 'Diemen', 'dossier-Diemen', 'Diemen art. 9', 30, 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mesure', 'catégorie-1', 'dossier-lichter', 'Diemen art. 9', 5, 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'réduction', 'Diemen', 'dossier-Diemen', 3275130)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'réduction', 'catégorie-1', 'dossier-lichter', 545855)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'prestation', 'Diemen', 'dossier-Diemen', 7641970)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'prestation', 'catégorie-1', 'dossier-lichter', 10371245)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'motivation', 'Diemen', 'dossier-Diemen', 'Awb 3:46')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'motivation', 'catégorie-1', 'dossier-lichter', 'Awb 3:46')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'recours', 'Diemen', 'dossier-Diemen', 6, 'Awb 6:7')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'recours', 'catégorie-1', 'dossier-lichter', 6, 'Awb 6:7')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'contrôle', A, B)",
+      "answers": [
+        "struct('le:answer', 'contrôle', 'Diemen', 'dossier-Diemen')",
+        "struct('le:answer', 'contrôle', 'catégorie-1', 'dossier-lichter')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('remplit_dans_le_modèle_les_conditions_de_l’_article_21_de_la_Participatiewet', 'Diemen', C)",
+      "answers": [
+        "struct('remplit_dans_le_modèle_les_conditions_de_l’_article_21_de_la_Participatiewet', 'Diemen', 'dossier-Diemen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('remplit_dans_le_modèle_les_conditions_de_l’_article_21_de_la_Participatiewet', 'catégorie-1', C)",
+      "answers": [
+        "struct('remplit_dans_le_modèle_les_conditions_de_l’_article_21_de_la_Participatiewet', 'catégorie-1', 'dossier-lichter')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'mesure', D, E, F, G, H)",
+      "answers": [
+        "struct('le:answer', 'mesure', 'Diemen', 'dossier-Diemen', 'Diemen art. 9', 30, 1)",
+        "struct('le:answer', 'mesure', 'catégorie-1', 'dossier-lichter', 'Diemen art. 9', 5, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_à_le_titre_de_l’_article_8_via_une_réduction_de_pour_cent_pendant_mois', 'Diemen', I, J, K, L)",
+      "answers": [
+        "struct('reçoit_à_le_titre_de_l’_article_8_via_une_réduction_de_pour_cent_pendant_mois', 'Diemen', 'dossier-Diemen', 'Diemen art. 9', 30, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_à_le_titre_de_l’_article_8_via_une_réduction_de_pour_cent_pendant_mois', 'catégorie-1', I, J, K, L)",
+      "answers": [
+        "struct('reçoit_à_le_titre_de_l’_article_8_via_une_réduction_de_pour_cent_pendant_mois', 'catégorie-1', 'dossier-lichter', 'Diemen art. 9', 5, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'réduction', M, N, O)",
+      "answers": [
+        "struct('le:answer', 'réduction', 'Diemen', 'dossier-Diemen', 3275130)",
+        "struct('le:answer', 'réduction', 'catégorie-1', 'dossier-lichter', 545855)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_à_le_titre_de_l’_article_43_une_réduction_de_centièmes_de_centime_d’_euro', 'Diemen', P, Q)",
+      "answers": [
+        "struct('reçoit_à_le_titre_de_l’_article_43_une_réduction_de_centièmes_de_centime_d’_euro', 'Diemen', 'dossier-Diemen', 3275130)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_à_le_titre_de_l’_article_21_une_norme_de_centimes_d’_euro', 'Diemen', R, S)",
+      "answers": [
+        "struct('a_à_le_titre_de_l’_article_21_une_norme_de_centimes_d’_euro', 'Diemen', 'dossier-Diemen', 109171)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_à_le_titre_de_l’_article_8_via_une_réduction_de_pour_cent_pendant_mois', 'Diemen', 'dossier-Diemen', T, U, V)",
+      "answers": [
+        "struct('reçoit_à_le_titre_de_l’_article_8_via_une_réduction_de_pour_cent_pendant_mois', 'Diemen', 'dossier-Diemen', 'Diemen art. 9', 30, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_à_le_titre_de_l’_article_43_une_réduction_de_centièmes_de_centime_d’_euro', 'catégorie-1', P, Q)",
+      "answers": [
+        "struct('reçoit_à_le_titre_de_l’_article_43_une_réduction_de_centièmes_de_centime_d’_euro', 'catégorie-1', 'dossier-lichter', 545855)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_à_le_titre_de_l’_article_21_une_norme_de_centimes_d’_euro', 'catégorie-1', W, X)",
+      "answers": [
+        "struct('a_à_le_titre_de_l’_article_21_une_norme_de_centimes_d’_euro', 'catégorie-1', 'dossier-lichter', 109171)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_à_le_titre_de_l’_article_8_via_une_réduction_de_pour_cent_pendant_mois', 'catégorie-1', 'dossier-lichter', Y, Z, A1)",
+      "answers": [
+        "struct('reçoit_à_le_titre_de_l’_article_8_via_une_réduction_de_pour_cent_pendant_mois', 'catégorie-1', 'dossier-lichter', 'Diemen art. 9', 5, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'prestation', B1, C1, D1)",
+      "answers": [
+        "struct('le:answer', 'prestation', 'Diemen', 'dossier-Diemen', 7641970)",
+        "struct('le:answer', 'prestation', 'catégorie-1', 'dossier-lichter', 10371245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_à_le_titre_de_l’_article_43_une_prestation_de_centièmes_de_centime_d’_euro', 'Diemen', E1, F1)",
+      "answers": [
+        "struct('reçoit_à_le_titre_de_l’_article_43_une_prestation_de_centièmes_de_centime_d’_euro', 'Diemen', 'dossier-Diemen', 7641970)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_à_le_titre_de_l’_article_43_une_réduction_de_centièmes_de_centime_d’_euro', 'Diemen', 'dossier-Diemen', G1)",
+      "answers": [
+        "struct('reçoit_à_le_titre_de_l’_article_43_une_réduction_de_centièmes_de_centime_d’_euro', 'Diemen', 'dossier-Diemen', 3275130)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_à_le_titre_de_l’_article_21_une_norme_de_centimes_d’_euro', 'Diemen', 'dossier-Diemen', H1)",
+      "answers": [
+        "struct('a_à_le_titre_de_l’_article_21_une_norme_de_centimes_d’_euro', 'Diemen', 'dossier-Diemen', 109171)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('remplit_dans_le_modèle_les_conditions_de_l’_article_21_de_la_Participatiewet', 'Diemen', 'dossier-Diemen')",
+      "answers": [
+        "struct('remplit_dans_le_modèle_les_conditions_de_l’_article_21_de_la_Participatiewet', 'Diemen', 'dossier-Diemen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_à_le_titre_de_l’_article_43_une_prestation_de_centièmes_de_centime_d’_euro', 'catégorie-1', E1, F1)",
+      "answers": [
+        "struct('reçoit_à_le_titre_de_l’_article_43_une_prestation_de_centièmes_de_centime_d’_euro', 'catégorie-1', 'dossier-lichter', 10371245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_à_le_titre_de_l’_article_43_une_réduction_de_centièmes_de_centime_d’_euro', 'catégorie-1', 'dossier-lichter', I1)",
+      "answers": [
+        "struct('reçoit_à_le_titre_de_l’_article_43_une_réduction_de_centièmes_de_centime_d’_euro', 'catégorie-1', 'dossier-lichter', 545855)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_à_le_titre_de_l’_article_21_une_norme_de_centimes_d’_euro', 'catégorie-1', 'dossier-lichter', J1)",
+      "answers": [
+        "struct('a_à_le_titre_de_l’_article_21_une_norme_de_centimes_d’_euro', 'catégorie-1', 'dossier-lichter', 109171)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('remplit_dans_le_modèle_les_conditions_de_l’_article_21_de_la_Participatiewet', 'catégorie-1', 'dossier-lichter')",
+      "answers": [
+        "struct('remplit_dans_le_modèle_les_conditions_de_l’_article_21_de_la_Participatiewet', 'catégorie-1', 'dossier-lichter')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'motivation', K1, L1, M1)",
+      "answers": [
+        "struct('le:answer', 'motivation', 'Diemen', 'dossier-Diemen', 'Awb 3:46')",
+        "struct('le:answer', 'motivation', 'catégorie-1', 'dossier-lichter', 'Awb 3:46')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('doit_être_motivé_sur_la_base_de', 'Diemen', N1, O1)",
+      "answers": [
+        "struct('doit_être_motivé_sur_la_base_de', 'Diemen', 'dossier-Diemen', 'Awb 3:46')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('doit_être_motivé_sur_la_base_de', 'catégorie-1', N1, O1)",
+      "answers": [
+        "struct('doit_être_motivé_sur_la_base_de', 'catégorie-1', 'dossier-lichter', 'Awb 3:46')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'recours', P1, Q1, R1, S1)",
+      "answers": [
+        "struct('le:answer', 'recours', 'Diemen', 'dossier-Diemen', 6, 'Awb 6:7')",
+        "struct('le:answer', 'recours', 'catégorie-1', 'dossier-lichter', 6, 'Awb 6:7')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_un_délai_de_recours_de_semaines_sur_la_base_de', 'Diemen', T1, U1, V1)",
+      "answers": [
+        "struct('a_un_délai_de_recours_de_semaines_sur_la_base_de', 'Diemen', 'dossier-Diemen', 6, 'Awb 6:7')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_un_délai_de_recours_de_semaines_sur_la_base_de', 'catégorie-1', T1, U1, V1)",
+      "answers": [
+        "struct('a_un_délai_de_recours_de_semaines_sur_la_base_de', 'catégorie-1', 'dossier-lichter', 6, 'Awb 6:7')"
+      ]
+    }
+  ]
+}

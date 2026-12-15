@@ -1,0 +1,2624 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, [[]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, [[run('busy', 1)]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [[run('idle', 3), run('busy', 2), run('idle', 1)], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Step",
+      "fact": "round_trip('example', [run('idle', 3), run('busy', 2), run('idle', 1)], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'example'"
+        },
+        {
+          "variable": "Log",
+          "value": "['idle', 'idle', 'idle', 'busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('idle', 3), run('busy', 2), run('idle', 1)]"
+        },
+        {
+          "variable": "Restored",
+          "value": "['idle', 'idle', 'idle', 'busy', 'busy', 'idle']"
+        }
+      ],
+      "uses": [
+        "log('example', ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])",
+        "runs(['idle', 'idle', 'idle', 'busy', 'busy', 'idle'], [run('idle', 3), run('busy', 2), run('idle', 1)])",
+        "samples([run('idle', 3), run('busy', 2), run('idle', 1)], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "runs(['idle', 'idle', 'idle', 'busy', 'busy', 'idle'], [run('idle', 3), run('busy', 2), run('idle', 1)])",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['idle', 'idle', 'busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('idle', 3), run('busy', 2), run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'idle', ['idle', 'idle', 'busy', 'busy', 'idle'])",
+        "scan_run(['idle', 'idle', 'busy', 'busy', 'idle'], 'idle', 1, [run('idle', 3), run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'idle', ['idle', 'idle', 'busy', 'busy', 'idle'])",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['idle', 'idle', 'busy', 'busy', 'idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:runs/2:bf', ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:runs/2:bf', ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'example'"
+        },
+        {
+          "variable": "Log",
+          "value": "['idle', 'idle', 'idle', 'busy', 'busy', 'idle']"
+        }
+      ],
+      "uses": [
+        "log('example', ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "scan_run(['idle', 'idle', 'busy', 'busy', 'idle'], 'idle', 1, [run('idle', 3), run('busy', 2), run('idle', 1)])",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['idle', 'busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "More",
+          "value": "2"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('idle', 3), run('busy', 2), run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 'idle', ['idle', 'busy', 'busy', 'idle'], 1, 2)",
+        "scan_run(['idle', 'busy', 'busy', 'idle'], 'idle', 2, [run('idle', 3), run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 'idle', ['idle', 'busy', 'busy', 'idle'], 1, 2)",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['idle', 'busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "More",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:scan_run/4:bbbf', ['idle', 'idle', 'busy', 'busy', 'idle'], 'idle', 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:scan_run/4:bbbf', ['idle', 'idle', 'busy', 'busy', 'idle'], 'idle', 1)",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['idle', 'idle', 'busy', 'busy', 'idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'idle', ['idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "scan_run(['idle', 'busy', 'busy', 'idle'], 'idle', 2, [run('idle', 3), run('busy', 2), run('idle', 1)])",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "More",
+          "value": "3"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('idle', 3), run('busy', 2), run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 'idle', ['busy', 'busy', 'idle'], 2, 3)",
+        "scan_run(['busy', 'busy', 'idle'], 'idle', 3, [run('idle', 3), run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 'idle', ['busy', 'busy', 'idle'], 2, 3)",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "More",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:scan_run/4:bbbf', ['idle', 'busy', 'busy', 'idle'], 'idle', 2)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:scan_run/4:bbbf', ['idle', 'busy', 'busy', 'idle'], 'idle', 2)",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['idle', 'busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "More",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 'idle', ['idle', 'busy', 'busy', 'idle'], 1, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "scan_run(['busy', 'busy', 'idle'], 'idle', 3, [run('idle', 3), run('busy', 2), run('idle', 1)])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Next",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['busy', 'idle']"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('busy', 2), run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'busy', ['busy', 'idle'], 'idle', 3)",
+        "scan_run(['busy', 'idle'], 'busy', 1, [run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'busy', ['busy', 'idle'], 'idle', 3)",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Next",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['busy', 'idle']"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:scan_run/4:bbbf', ['busy', 'busy', 'idle'], 'idle', 3)",
+        "not_unify('busy', 'idle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:scan_run/4:bbbf', ['busy', 'busy', 'idle'], 'idle', 3)",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "More",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 'idle', ['busy', 'busy', 'idle'], 2, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "scan_run(['busy', 'idle'], 'busy', 1, [run('busy', 2), run('idle', 1)])",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['idle']"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "More",
+          "value": "2"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('busy', 2), run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 'busy', ['idle'], 1, 2)",
+        "scan_run(['idle'], 'busy', 2, [run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 'busy', ['idle'], 1, 2)",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['idle']"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "More",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:scan_run/4:bbbf', ['busy', 'idle'], 'busy', 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:scan_run/4:bbbf', ['busy', 'idle'], 'busy', 1)",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Next",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['busy', 'idle']"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'busy', ['busy', 'idle'], 'idle', 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "scan_run(['idle'], 'busy', 2, [run('busy', 2), run('idle', 1)])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Next",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'idle', [], 'busy', 2)",
+        "scan_run([], 'idle', 1, [run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'idle', [], 'busy', 2)",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Next",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:scan_run/4:bbbf', ['idle'], 'busy', 2)",
+        "not_unify('idle', 'busy')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:scan_run/4:bbbf', ['idle'], 'busy', 2)",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['idle']"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "More",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 'busy', ['idle'], 1, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "scan_run([], 'idle', 1, [run('idle', 1)])",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:scan_run/4:bbbb', [], 'idle', 1, [run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:scan_run/4:bbbb', [], 'idle', 1, [run('idle', 1)])",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "Next",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'idle', [], 'busy', 1, [run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'idle', [], 'busy', 1, [run('idle', 1)])",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Next",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:scan_run/4:bbbb', ['idle'], 'busy', 1, [run('busy', 1), run('idle', 1)])",
+        "not_unify('idle', 'busy')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:scan_run/4:bbbb', ['idle'], 'busy', 1, [run('busy', 1), run('idle', 1)])",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "Next",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['idle']"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('busy', 1), run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'busy', ['idle'], 'idle', 1, [run('busy', 1), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'busy', ['idle'], 'idle', 1, [run('busy', 1), run('idle', 1)])",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Next",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['idle']"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('busy', 1), run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:scan_run/4:bbbb', ['busy', 'idle'], 'idle', 1, [run('idle', 1), run('busy', 1), run('idle', 1)])",
+        "not_unify('busy', 'idle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:scan_run/4:bbbb', ['busy', 'idle'], 'idle', 1, [run('idle', 1), run('busy', 1), run('idle', 1)])",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['busy', 'idle']"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('idle', 1), run('busy', 1), run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 'idle', ['busy', 'idle'], [run('idle', 1), run('busy', 1), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 'idle', ['busy', 'idle'], [run('idle', 1), run('busy', 1), run('idle', 1)])",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['busy', 'idle']"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('idle', 1), run('busy', 1), run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:runs/2:bb', ['idle', 'busy', 'idle'], [run('idle', 1), run('busy', 1), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "samples([run('idle', 3), run('busy', 2), run('idle', 1)], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[run('busy', 2), run('idle', 1)]"
+        },
+        {
+          "variable": "Tail",
+          "value": "['busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Samples",
+          "value": "['idle', 'idle', 'idle', 'busy', 'busy', 'idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'idle', 3, [run('busy', 2), run('idle', 1)], ['busy', 'busy', 'idle'])",
+        "copies_before(3, 'idle', ['busy', 'busy', 'idle'], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 'idle', 3, [run('busy', 2), run('idle', 1)], ['busy', 'busy', 'idle'])",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[run('busy', 2), run('idle', 1)]"
+        },
+        {
+          "variable": "Tail",
+          "value": "['busy', 'busy', 'idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'idle', 3, [run('busy', 2), run('idle', 1)])",
+        "samples([run('busy', 2), run('idle', 1)], ['busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 'idle', 3, [run('busy', 2), run('idle', 1)])",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[run('busy', 2), run('idle', 1)]"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:samples/2:bf', [run('idle', 3), run('busy', 2), run('idle', 1)])",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "gt(3, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:samples/2:bf', [run('idle', 3), run('busy', 2), run('idle', 1)])",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'example'"
+        },
+        {
+          "variable": "Log",
+          "value": "['idle', 'idle', 'idle', 'busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('idle', 3), run('busy', 2), run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "log('example', ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])",
+        "runs(['idle', 'idle', 'idle', 'busy', 'busy', 'idle'], [run('idle', 3), run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "samples([run('busy', 2), run('idle', 1)], ['busy', 'busy', 'idle'])",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[run('idle', 1)]"
+        },
+        {
+          "variable": "Tail",
+          "value": "['idle']"
+        },
+        {
+          "variable": "Samples",
+          "value": "['busy', 'busy', 'idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'busy', 2, [run('idle', 1)], ['idle'])",
+        "copies_before(2, 'busy', ['idle'], ['busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 'busy', 2, [run('idle', 1)], ['idle'])",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[run('idle', 1)]"
+        },
+        {
+          "variable": "Tail",
+          "value": "['idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'busy', 2, [run('idle', 1)])",
+        "samples([run('idle', 1)], ['idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 'busy', 2, [run('idle', 1)])",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[run('idle', 1)]"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:samples/2:bf', [run('busy', 2), run('idle', 1)])",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "gt(2, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:samples/2:bf', [run('busy', 2), run('idle', 1)])",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[run('busy', 2), run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'idle', 3, [run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "samples([run('idle', 1)], ['idle'])",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Samples",
+          "value": "['idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'idle', 1, [], [])",
+        "copies_before(1, 'idle', [], ['idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 'idle', 1, [], [])",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'idle', 1, [])",
+        "samples([], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 'idle', 1, [])",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:samples/2:bf', [run('idle', 1)])",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "gt(1, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:samples/2:bf', [run('idle', 1)])",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'busy', 2, [run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "samples([], [])",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "copies_before(1, 'idle', [], ['idle'])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Fewer",
+          "value": "0"
+        },
+        {
+          "variable": "More",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 1, 'idle', [], 0)",
+        "copies_before(0, 'idle', [], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 1, 'idle', [], 0)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Fewer",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:copies_before/4:bbbf', 1, 'idle', [])",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "gt(1, 0)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(0, sub(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:copies_before/4:bbbf', 1, 'idle', [])",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'idle', 1, [], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "copies_before(0, 'idle', [], [])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:copies_before/4:bbbf', 0, 'idle', [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:copies_before/4:bbbf', 0, 'idle', [])",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Fewer",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 1, 'idle', [], 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "copies_before(2, 'busy', ['idle'], ['busy', 'busy', 'idle'])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['idle']"
+        },
+        {
+          "variable": "Fewer",
+          "value": "1"
+        },
+        {
+          "variable": "More",
+          "value": "['busy', 'idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 2, 'busy', ['idle'], 1)",
+        "copies_before(1, 'busy', ['idle'], ['busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 2, 'busy', ['idle'], 1)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['idle']"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Fewer",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:copies_before/4:bbbf', 2, 'busy', ['idle'])",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "gt(2, 0)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(1, sub(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:copies_before/4:bbbf', 2, 'busy', ['idle'])",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "Rest",
+          "value": "[run('idle', 1)]"
+        },
+        {
+          "variable": "Tail",
+          "value": "['idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'busy', 2, [run('idle', 1)], ['idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "copies_before(1, 'busy', ['idle'], ['busy', 'idle'])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['idle']"
+        },
+        {
+          "variable": "Fewer",
+          "value": "0"
+        },
+        {
+          "variable": "More",
+          "value": "['idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 1, 'busy', ['idle'], 0)",
+        "copies_before(0, 'busy', ['idle'], ['idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 1, 'busy', ['idle'], 0)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['idle']"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Fewer",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:copies_before/4:bbbf', 1, 'busy', ['idle'])",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "gt(1, 0)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(0, sub(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:copies_before/4:bbbf', 1, 'busy', ['idle'])",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['idle']"
+        },
+        {
+          "variable": "Fewer",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 2, 'busy', ['idle'], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "copies_before(0, 'busy', ['idle'], ['idle'])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:copies_before/4:bbbf', 0, 'busy', ['idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:copies_before/4:bbbf', 0, 'busy', ['idle'])",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['idle']"
+        },
+        {
+          "variable": "Fewer",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 1, 'busy', ['idle'], 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "copies_before(3, 'idle', ['busy', 'busy', 'idle'], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "3"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Fewer",
+          "value": "2"
+        },
+        {
+          "variable": "More",
+          "value": "['idle', 'idle', 'busy', 'busy', 'idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 3, 'idle', ['busy', 'busy', 'idle'], 2)",
+        "copies_before(2, 'idle', ['busy', 'busy', 'idle'], ['idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 3, 'idle', ['busy', 'busy', 'idle'], 2)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "3"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        },
+        {
+          "variable": "Fewer",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:copies_before/4:bbbf', 3, 'idle', ['busy', 'busy', 'idle'])",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "gt(3, 0)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(2, sub(3, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:copies_before/4:bbbf', 3, 'idle', ['busy', 'busy', 'idle'])",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[run('busy', 2), run('idle', 1)]"
+        },
+        {
+          "variable": "Tail",
+          "value": "['busy', 'busy', 'idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'idle', 3, [run('busy', 2), run('idle', 1)], ['busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "copies_before(2, 'idle', ['busy', 'busy', 'idle'], ['idle', 'idle', 'busy', 'busy', 'idle'])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Fewer",
+          "value": "1"
+        },
+        {
+          "variable": "More",
+          "value": "['idle', 'busy', 'busy', 'idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 2, 'idle', ['busy', 'busy', 'idle'], 1)",
+        "copies_before(1, 'idle', ['busy', 'busy', 'idle'], ['idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 2, 'idle', ['busy', 'busy', 'idle'], 1)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Fewer",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:copies_before/4:bbbf', 2, 'idle', ['busy', 'busy', 'idle'])",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "gt(2, 0)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(1, sub(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:copies_before/4:bbbf', 2, 'idle', ['busy', 'busy', 'idle'])",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "3"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Fewer",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 3, 'idle', ['busy', 'busy', 'idle'], 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "copies_before(1, 'idle', ['busy', 'busy', 'idle'], ['idle', 'busy', 'busy', 'idle'])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Fewer",
+          "value": "0"
+        },
+        {
+          "variable": "More",
+          "value": "['busy', 'busy', 'idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 1, 'idle', ['busy', 'busy', 'idle'], 0)",
+        "copies_before(0, 'idle', ['busy', 'busy', 'idle'], ['busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 1, 'idle', ['busy', 'busy', 'idle'], 0)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Fewer",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:copies_before/4:bbbf', 1, 'idle', ['busy', 'busy', 'idle'])",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "gt(1, 0)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(0, sub(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:copies_before/4:bbbf', 1, 'idle', ['busy', 'busy', 'idle'])",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Fewer",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 2, 'idle', ['busy', 'busy', 'idle'], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "copies_before(0, 'idle', ['busy', 'busy', 'idle'], ['busy', 'busy', 'idle'])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['busy', 'busy', 'idle']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:copies_before/4:bbbf', 0, 'idle', ['busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:copies_before/4:bbbf', 0, 'idle', ['busy', 'busy', 'idle'])",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['busy', 'busy', 'idle']"
+        },
+        {
+          "variable": "Fewer",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 1, 'idle', ['busy', 'busy', 'idle'], 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "runs(['busy'], [run('busy', 1)])",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('busy', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'busy', [])",
+        "scan_run([], 'busy', 1, [run('busy', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'busy', [])",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:runs/2:bf', ['busy'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:runs/2:bf', ['busy'])",
+      "by": "clause(12)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "scan_run([], 'busy', 1, [run('busy', 1)])",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:scan_run/4:bbbf', [], 'busy', 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:scan_run/4:bbbf', [], 'busy', 1)",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'busy', [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "runs(['idle', 'busy', 'idle'], [run('idle', 1), run('busy', 1), run('idle', 1)])",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['busy', 'idle']"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('idle', 1), run('busy', 1), run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 'idle', ['busy', 'idle'], [run('idle', 1), run('busy', 1), run('idle', 1)])",
+        "scan_run(['busy', 'idle'], 'idle', 1, [run('idle', 1), run('busy', 1), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "scan_run(['busy', 'idle'], 'idle', 1, [run('idle', 1), run('busy', 1), run('idle', 1)])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Next",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['idle']"
+        },
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('busy', 1), run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'busy', ['idle'], 'idle', 1, [run('busy', 1), run('idle', 1)])",
+        "scan_run(['idle'], 'busy', 1, [run('busy', 1), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "scan_run(['idle'], 'busy', 1, [run('busy', 1), run('idle', 1)])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Next",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "Runs",
+          "value": "[run('idle', 1)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'idle', [], 'busy', 1, [run('idle', 1)])",
+        "scan_run([], 'idle', 1, [run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:scan_run/4:bbbf', [], 'idle', 1)",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Next",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "State",
+          "value": "'busy'"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'idle', [], 'busy', 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:samples/2:bf', [])",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "State",
+          "value": "'idle'"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'idle', 1, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "round_trip(A, B, C)",
+      "facts": [
+        "round_trip('example', [run('idle', 3), run('busy', 2), run('idle', 1)], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "runs(A, B)",
+      "facts": [
+        "runs(['busy'], [run('busy', 1)])",
+        "runs(['idle', 'busy', 'idle'], [run('idle', 1), run('busy', 1), run('idle', 1)])",
+        "runs(['idle', 'idle', 'idle', 'busy', 'busy', 'idle'], [run('idle', 3), run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "samples(A, B)",
+      "facts": [
+        "samples([run('idle', 1)], ['idle'])",
+        "samples([run('busy', 2), run('idle', 1)], ['busy', 'busy', 'idle'])",
+        "samples([run('idle', 3), run('busy', 2), run('idle', 1)], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:1:1', 'idle', ['idle', 'idle', 'busy', 'busy', 'idle'])",
+        "struct('$pl:sup:1:1', 'busy', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "scan_run(A, B, C, D)",
+      "facts": [
+        "scan_run([], 'busy', 1, [run('busy', 1)])",
+        "scan_run([], 'idle', 1, [run('idle', 1)])",
+        "scan_run(['idle'], 'busy', 1, [run('busy', 1), run('idle', 1)])",
+        "scan_run(['idle'], 'busy', 2, [run('busy', 2), run('idle', 1)])",
+        "scan_run(['busy', 'idle'], 'idle', 1, [run('idle', 1), run('busy', 1), run('idle', 1)])",
+        "scan_run(['busy', 'idle'], 'busy', 1, [run('busy', 2), run('idle', 1)])",
+        "scan_run(['busy', 'busy', 'idle'], 'idle', 3, [run('idle', 3), run('busy', 2), run('idle', 1)])",
+        "scan_run(['idle', 'busy', 'busy', 'idle'], 'idle', 2, [run('idle', 3), run('busy', 2), run('idle', 1)])",
+        "scan_run(['idle', 'idle', 'busy', 'busy', 'idle'], 'idle', 1, [run('idle', 3), run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:3:1', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:3:1', 'idle', ['busy', 'idle'], [run('idle', 1), run('busy', 1), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:runs/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:runs/2:bf', ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:scan_run/4:bbbf', A, B, C)",
+      "facts": [
+        "struct('$pl:call:scan_run/4:bbbf', ['idle', 'idle', 'busy', 'busy', 'idle'], 'idle', 1)",
+        "struct('$pl:call:scan_run/4:bbbf', [], 'busy', 1)",
+        "struct('$pl:call:scan_run/4:bbbf', ['idle', 'busy', 'busy', 'idle'], 'idle', 2)",
+        "struct('$pl:call:scan_run/4:bbbf', ['busy', 'busy', 'idle'], 'idle', 3)",
+        "struct('$pl:call:scan_run/4:bbbf', ['busy', 'idle'], 'busy', 1)",
+        "struct('$pl:call:scan_run/4:bbbf', ['idle'], 'busy', 2)",
+        "struct('$pl:call:scan_run/4:bbbf', [], 'idle', 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:6:1', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:6:1', 'idle', ['idle', 'busy', 'busy', 'idle'], 1, 2)",
+        "struct('$pl:sup:6:1', 'idle', ['busy', 'busy', 'idle'], 2, 3)",
+        "struct('$pl:sup:6:1', 'busy', ['idle'], 1, 2)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:7:1', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:7:1', 'busy', ['busy', 'idle'], 'idle', 3)",
+        "struct('$pl:sup:7:1', 'idle', [], 'busy', 2)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:scan_run/4:bbbb', A, B, C, D)",
+      "facts": [
+        "struct('$pl:call:scan_run/4:bbbb', ['busy', 'idle'], 'idle', 1, [run('idle', 1), run('busy', 1), run('idle', 1)])",
+        "struct('$pl:call:scan_run/4:bbbb', ['idle'], 'busy', 1, [run('busy', 1), run('idle', 1)])",
+        "struct('$pl:call:scan_run/4:bbbb', [], 'idle', 1, [run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:11:1', A, B, C, D, E)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:12:1', A, B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:12:1', 'busy', ['idle'], 'idle', 1, [run('busy', 1), run('idle', 1)])",
+        "struct('$pl:sup:12:1', 'idle', [], 'busy', 1, [run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:2', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:2:2', 'idle', 1, [], [])",
+        "struct('$pl:sup:2:2', 'busy', 2, [run('idle', 1)], ['idle'])",
+        "struct('$pl:sup:2:2', 'idle', 3, [run('busy', 2), run('idle', 1)], ['busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "copies_before(A, B, C, D)",
+      "facts": [
+        "copies_before(0, 'idle', [], [])",
+        "copies_before(1, 'idle', [], ['idle'])",
+        "copies_before(0, 'busy', ['idle'], ['idle'])",
+        "copies_before(1, 'busy', ['idle'], ['busy', 'idle'])",
+        "copies_before(2, 'busy', ['idle'], ['busy', 'busy', 'idle'])",
+        "copies_before(0, 'idle', ['busy', 'busy', 'idle'], ['busy', 'busy', 'idle'])",
+        "copies_before(1, 'idle', ['busy', 'busy', 'idle'], ['idle', 'busy', 'busy', 'idle'])",
+        "copies_before(2, 'idle', ['busy', 'busy', 'idle'], ['idle', 'idle', 'busy', 'busy', 'idle'])",
+        "copies_before(3, 'idle', ['busy', 'busy', 'idle'], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:4:2', A, B, C, D, E)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:1', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:2:1', 'idle', 3, [run('busy', 2), run('idle', 1)])",
+        "struct('$pl:sup:2:1', 'busy', 2, [run('idle', 1)])",
+        "struct('$pl:sup:2:1', 'idle', 1, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:samples/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:samples/2:bf', [run('idle', 3), run('busy', 2), run('idle', 1)])",
+        "struct('$pl:call:samples/2:bf', [run('busy', 2), run('idle', 1)])",
+        "struct('$pl:call:samples/2:bf', [run('idle', 1)])",
+        "struct('$pl:call:samples/2:bf', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:4:1', A, B, C, D)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:copies_before/4:bbbf', A, B, C)",
+      "facts": [
+        "struct('$pl:call:copies_before/4:bbbf', 1, 'idle', [])",
+        "struct('$pl:call:copies_before/4:bbbf', 0, 'idle', [])",
+        "struct('$pl:call:copies_before/4:bbbf', 2, 'busy', ['idle'])",
+        "struct('$pl:call:copies_before/4:bbbf', 1, 'busy', ['idle'])",
+        "struct('$pl:call:copies_before/4:bbbf', 0, 'busy', ['idle'])",
+        "struct('$pl:call:copies_before/4:bbbf', 3, 'idle', ['busy', 'busy', 'idle'])",
+        "struct('$pl:call:copies_before/4:bbbf', 2, 'idle', ['busy', 'busy', 'idle'])",
+        "struct('$pl:call:copies_before/4:bbbf', 1, 'idle', ['busy', 'busy', 'idle'])",
+        "struct('$pl:call:copies_before/4:bbbf', 0, 'idle', ['busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:9:1', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:9:1', 1, 'idle', [], 0)",
+        "struct('$pl:sup:9:1', 2, 'busy', ['idle'], 1)",
+        "struct('$pl:sup:9:1', 1, 'busy', ['idle'], 0)",
+        "struct('$pl:sup:9:1', 3, 'idle', ['busy', 'busy', 'idle'], 2)",
+        "struct('$pl:sup:9:1', 2, 'idle', ['busy', 'busy', 'idle'], 1)",
+        "struct('$pl:sup:9:1', 1, 'idle', ['busy', 'busy', 'idle'], 0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:copies_before/4:bbbb', A, B, C, D)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:14:1', A, B, C, D, E)",
+      "facts": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, [[run('idle', 3), run('busy', 2), run('idle', 1)], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "round_trip('example', C, D)",
+      "answers": [
+        "round_trip('example', [run('idle', 3), run('busy', 2), run('idle', 1)], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "runs(['idle', 'idle', 'idle', 'busy', 'busy', 'idle'], E)",
+      "answers": [
+        "runs(['idle', 'idle', 'idle', 'busy', 'busy', 'idle'], [run('idle', 3), run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "samples([run('idle', 3), run('busy', 2), run('idle', 1)], F)",
+      "answers": [
+        "samples([run('idle', 3), run('busy', 2), run('idle', 1)], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:1', G, H)",
+      "answers": [
+        "struct('$pl:sup:1:1', 'idle', ['idle', 'idle', 'busy', 'busy', 'idle'])",
+        "struct('$pl:sup:1:1', 'busy', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "scan_run(['idle', 'idle', 'busy', 'busy', 'idle'], 'idle', 1, I)",
+      "answers": [
+        "scan_run(['idle', 'idle', 'busy', 'busy', 'idle'], 'idle', 1, [run('idle', 3), run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "scan_run([], 'busy', 1, I)",
+      "answers": [
+        "scan_run([], 'busy', 1, [run('busy', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:3:1', J, K, L)",
+      "answers": [
+        "struct('$pl:sup:3:1', 'idle', ['busy', 'idle'], [run('idle', 1), run('busy', 1), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "scan_run(['busy', 'idle'], 'idle', 1, [run('idle', 1), run('busy', 1), run('idle', 1)])",
+      "answers": [
+        "scan_run(['busy', 'idle'], 'idle', 1, [run('idle', 1), run('busy', 1), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:runs/2:bf', [M, ...N])",
+      "answers": [
+        "struct('$pl:call:runs/2:bf', ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])",
+        "struct('$pl:call:runs/2:bf', ['busy'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:scan_run/4:bbbf', [], O, P)",
+      "answers": [
+        "struct('$pl:call:scan_run/4:bbbf', [], 'busy', 1)",
+        "struct('$pl:call:scan_run/4:bbbf', [], 'idle', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:6:1', Q, R, S, T)",
+      "answers": [
+        "struct('$pl:sup:6:1', 'idle', ['idle', 'busy', 'busy', 'idle'], 1, 2)",
+        "struct('$pl:sup:6:1', 'idle', ['busy', 'busy', 'idle'], 2, 3)",
+        "struct('$pl:sup:6:1', 'busy', ['idle'], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "scan_run(['idle', 'busy', 'busy', 'idle'], 'idle', 2, U)",
+      "answers": [
+        "scan_run(['idle', 'busy', 'busy', 'idle'], 'idle', 2, [run('idle', 3), run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "scan_run(['busy', 'busy', 'idle'], 'idle', 3, U)",
+      "answers": [
+        "scan_run(['busy', 'busy', 'idle'], 'idle', 3, [run('idle', 3), run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "scan_run(['idle'], 'busy', 2, U)",
+      "answers": [
+        "scan_run(['idle'], 'busy', 2, [run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:7:1', V, W, X, Y)",
+      "answers": [
+        "struct('$pl:sup:7:1', 'busy', ['busy', 'idle'], 'idle', 3)",
+        "struct('$pl:sup:7:1', 'idle', [], 'busy', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "scan_run(['busy', 'idle'], 'busy', 1, Z)",
+      "answers": [
+        "scan_run(['busy', 'idle'], 'busy', 1, [run('busy', 2), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "scan_run([], 'idle', 1, Z)",
+      "answers": [
+        "scan_run([], 'idle', 1, [run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:scan_run/4:bbbb', [], A1, B1, [run(A1, B1)])",
+      "answers": [
+        "struct('$pl:call:scan_run/4:bbbb', [], 'idle', 1, [run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:11:1', C1, D1, E1, F1, G1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:12:1', H1, I1, J1, K1, L1)",
+      "answers": [
+        "struct('$pl:sup:12:1', 'busy', ['idle'], 'idle', 1, [run('busy', 1), run('idle', 1)])",
+        "struct('$pl:sup:12:1', 'idle', [], 'busy', 1, [run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "scan_run(['idle'], 'busy', 1, [run('busy', 1), run('idle', 1)])",
+      "answers": [
+        "scan_run(['idle'], 'busy', 1, [run('busy', 1), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "scan_run([], 'idle', 1, [run('idle', 1)])",
+      "answers": [
+        "scan_run([], 'idle', 1, [run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:scan_run/4:bbbf', [M1, ...N1], M1, O1)",
+      "answers": [
+        "struct('$pl:call:scan_run/4:bbbf', ['idle', 'idle', 'busy', 'busy', 'idle'], 'idle', 1)",
+        "struct('$pl:call:scan_run/4:bbbf', ['idle', 'busy', 'busy', 'idle'], 'idle', 2)",
+        "struct('$pl:call:scan_run/4:bbbf', ['busy', 'idle'], 'busy', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:scan_run/4:bbbf', [P1, ...Q1], R1, S1)",
+      "answers": [
+        "struct('$pl:call:scan_run/4:bbbf', ['idle', 'idle', 'busy', 'busy', 'idle'], 'idle', 1)",
+        "struct('$pl:call:scan_run/4:bbbf', ['idle', 'busy', 'busy', 'idle'], 'idle', 2)",
+        "struct('$pl:call:scan_run/4:bbbf', ['busy', 'busy', 'idle'], 'idle', 3)",
+        "struct('$pl:call:scan_run/4:bbbf', ['busy', 'idle'], 'busy', 1)",
+        "struct('$pl:call:scan_run/4:bbbf', ['idle'], 'busy', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:scan_run/4:bbbb', [T1, ...U1], T1, V1, W1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:scan_run/4:bbbb', [X1, ...Y1], Z1, A2, [run(Z1, A2), ...B2])",
+      "answers": [
+        "struct('$pl:call:scan_run/4:bbbb', ['busy', 'idle'], 'idle', 1, [run('idle', 1), run('busy', 1), run('idle', 1)])",
+        "struct('$pl:call:scan_run/4:bbbb', ['idle'], 'busy', 1, [run('busy', 1), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:2', C2, D2, E2, F2)",
+      "answers": [
+        "struct('$pl:sup:2:2', 'idle', 1, [], [])",
+        "struct('$pl:sup:2:2', 'busy', 2, [run('idle', 1)], ['idle'])",
+        "struct('$pl:sup:2:2', 'idle', 3, [run('busy', 2), run('idle', 1)], ['busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "copies_before(1, 'idle', [], G2)",
+      "answers": [
+        "copies_before(1, 'idle', [], ['idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "copies_before(2, 'busy', ['idle'], G2)",
+      "answers": [
+        "copies_before(2, 'busy', ['idle'], ['busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "copies_before(3, 'idle', ['busy', 'busy', 'idle'], G2)",
+      "answers": [
+        "copies_before(3, 'idle', ['busy', 'busy', 'idle'], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:4:2', H2, I2, J2, K2, L2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:1', M2, N2, O2)",
+      "answers": [
+        "struct('$pl:sup:2:1', 'idle', 3, [run('busy', 2), run('idle', 1)])",
+        "struct('$pl:sup:2:1', 'busy', 2, [run('idle', 1)])",
+        "struct('$pl:sup:2:1', 'idle', 1, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "samples([run('busy', 2), run('idle', 1)], P2)",
+      "answers": [
+        "samples([run('busy', 2), run('idle', 1)], ['busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "samples([run('idle', 1)], P2)",
+      "answers": [
+        "samples([run('idle', 1)], ['idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "samples([], P2)",
+      "answers": [
+        "samples([], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:samples/2:bf', [run(Q2, R2), ...S2])",
+      "answers": [
+        "struct('$pl:call:samples/2:bf', [run('idle', 3), run('busy', 2), run('idle', 1)])",
+        "struct('$pl:call:samples/2:bf', [run('busy', 2), run('idle', 1)])",
+        "struct('$pl:call:samples/2:bf', [run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:4:1', T2, U2, V2, W2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:copies_before/4:bbbf', 0, _75, Y2)",
+      "answers": [
+        "struct('$pl:call:copies_before/4:bbbf', 0, 'idle', [])",
+        "struct('$pl:call:copies_before/4:bbbf', 0, 'busy', ['idle'])",
+        "struct('$pl:call:copies_before/4:bbbf', 0, 'idle', ['busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:9:1', Z2, A3, B3, C3)",
+      "answers": [
+        "struct('$pl:sup:9:1', 1, 'idle', [], 0)",
+        "struct('$pl:sup:9:1', 2, 'busy', ['idle'], 1)",
+        "struct('$pl:sup:9:1', 1, 'busy', ['idle'], 0)",
+        "struct('$pl:sup:9:1', 3, 'idle', ['busy', 'busy', 'idle'], 2)",
+        "struct('$pl:sup:9:1', 2, 'idle', ['busy', 'busy', 'idle'], 1)",
+        "struct('$pl:sup:9:1', 1, 'idle', ['busy', 'busy', 'idle'], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "copies_before(0, 'idle', [], D3)",
+      "answers": [
+        "copies_before(0, 'idle', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "copies_before(1, 'busy', ['idle'], D3)",
+      "answers": [
+        "copies_before(1, 'busy', ['idle'], ['busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "copies_before(0, 'busy', ['idle'], D3)",
+      "answers": [
+        "copies_before(0, 'busy', ['idle'], ['idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "copies_before(2, 'idle', ['busy', 'busy', 'idle'], D3)",
+      "answers": [
+        "copies_before(2, 'idle', ['busy', 'busy', 'idle'], ['idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "copies_before(1, 'idle', ['busy', 'busy', 'idle'], D3)",
+      "answers": [
+        "copies_before(1, 'idle', ['busy', 'busy', 'idle'], ['idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "copies_before(0, 'idle', ['busy', 'busy', 'idle'], D3)",
+      "answers": [
+        "copies_before(0, 'idle', ['busy', 'busy', 'idle'], ['busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:copies_before/4:bbbb', 0, _82, F3, F3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:14:1', G3, H3, I3, J3, K3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:copies_before/4:bbbf', L3, M3, N3)",
+      "answers": [
+        "struct('$pl:call:copies_before/4:bbbf', 1, 'idle', [])",
+        "struct('$pl:call:copies_before/4:bbbf', 0, 'idle', [])",
+        "struct('$pl:call:copies_before/4:bbbf', 2, 'busy', ['idle'])",
+        "struct('$pl:call:copies_before/4:bbbf', 1, 'busy', ['idle'])",
+        "struct('$pl:call:copies_before/4:bbbf', 0, 'busy', ['idle'])",
+        "struct('$pl:call:copies_before/4:bbbf', 3, 'idle', ['busy', 'busy', 'idle'])",
+        "struct('$pl:call:copies_before/4:bbbf', 2, 'idle', ['busy', 'busy', 'idle'])",
+        "struct('$pl:call:copies_before/4:bbbf', 1, 'idle', ['busy', 'busy', 'idle'])",
+        "struct('$pl:call:copies_before/4:bbbf', 0, 'idle', ['busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:copies_before/4:bbbb', O3, P3, Q3, [P3, ...R3])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [S3])",
+      "answers": [
+        "struct('$pl:answer', 2, [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "runs([], T3)",
+      "answers": [
+        "runs([], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [U3])",
+      "answers": [
+        "struct('$pl:answer', 3, [[run('busy', 1)]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "runs(['busy'], V3)",
+      "answers": [
+        "runs(['busy'], [run('busy', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "round_trip('example', [run('idle', 3), run('busy', 2), run('idle', 1)], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])",
+      "answers": [
+        "round_trip('example', [run('idle', 3), run('busy', 2), run('idle', 1)], ['idle', 'idle', 'idle', 'busy', 'busy', 'idle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "runs(['idle', 'busy', 'idle'], [run('idle', 1), run('busy', 1), run('idle', 1)])",
+      "answers": [
+        "runs(['idle', 'busy', 'idle'], [run('idle', 1), run('busy', 1), run('idle', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "samples([], [])",
+      "answers": [
+        "samples([], [])"
+      ]
+    }
+  ]
+}

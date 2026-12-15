@@ -2,7 +2,7 @@
 
 *A forward rule binds a square by arithmetic, then concludes a relation.*
 
-[squares.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/squares.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/squares.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/squares.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/squares.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=squares)
+[squares.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/squares.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/squares.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/squares.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/squares.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=squares)
 
 ## The question
 
@@ -82,7 +82,7 @@ multiplication.
 
 ```sh
 node bin/eyemind.js examples/squares.jsonld
-node bin/eyemind.js --check-proof examples/proof/squares.js examples/squares.jsonld
+node bin/eyemind.js --check-proof examples/proof/squares.jsonld examples/squares.jsonld
 ```
 
 Add an `integer` fact whose argument is

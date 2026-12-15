@@ -2,7 +2,7 @@
 
 *En bedömningsmodell för en reserverad parkeringsplats och ett EU-funktionshinderkort.*
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le)
 
@@ -63,5 +63,5 @@ saknade uppgifterna som följer av de givna demokriterierna och scenarierna.
 
 ```sh
 node bin/eyemind.js examples/mobility-dossiers-sv.le
-node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-sv-le.js examples/mobility-dossiers-sv.le
+node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-sv-le.jsonld examples/mobility-dossiers-sv.le
 ```

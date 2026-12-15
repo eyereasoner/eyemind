@@ -1,6 +1,6 @@
 # The sieve of Eratosthenes
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/sieve.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sieve.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sieve.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sieve.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=sieve)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/sieve.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sieve.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sieve.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sieve.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=sieve)
 
 ## The question
 
@@ -49,5 +49,5 @@ recomputes every comparison and remainder and reports `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/sieve.jsonld
 node bin/eyemind.js --proof examples/sieve.jsonld
-node bin/eyemind.js --check-proof examples/proof/sieve.js examples/sieve.jsonld
+node bin/eyemind.js --check-proof examples/proof/sieve.jsonld examples/sieve.jsonld
 ```

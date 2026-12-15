@@ -1,0 +1,483 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 7, [[3.141592653589793, 2.718281828459045]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [9007199254740993])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, [[-2, -3, -1, 2]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, [[-3, -2, -2, -2, -2.0, -0.5]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 4, [[1e+21, 1000000000000000000001]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 5, [6])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 6, [[4, 15, 11, -14, 104, 1]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 8, [18.84955592153876])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 9, [0.9999999999999999])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 11)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 12)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 13)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 14)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 15)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 16)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 17)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 18)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 19)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 20)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 21)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 22)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 23)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, [9007199254740993])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "absolute('magnitude', B)",
+      "answers": [
+        "absolute('magnitude', 9007199254740993)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [C])",
+      "answers": [
+        "struct('$pl:answer', 2, [[-2, -3, -1, 2]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result('division', D)",
+      "answers": [
+        "result('division', [-2, -3, -1, 2])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:intdiv', -7, 3, _4)",
+      "answers": [
+        "struct('$pl:intdiv', -7, 3, -2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:int', -7)",
+      "answers": [
+        "struct('$pl:int', -7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:int', 3)",
+      "answers": [
+        "struct('$pl:int', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:floordiv', -7, 3, _5)",
+      "answers": [
+        "struct('$pl:floordiv', -7, 3, -3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:rem', -7, 3, _6)",
+      "answers": [
+        "struct('$pl:rem', -7, 3, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:intdiv', -7, 3, H)",
+      "answers": [
+        "struct('$pl:intdiv', -7, 3, -2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:mod', -7, 3, _8)",
+      "answers": [
+        "struct('$pl:mod', -7, 3, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [J])",
+      "answers": [
+        "struct('$pl:answer', 3, [[-3, -2, -2, -2, -2.0, -0.5]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result('rounding', K)",
+      "answers": [
+        "result('rounding', [-3, -2, -2, -2, -2.0, -0.5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:floor', -2.5, _11)",
+      "answers": [
+        "struct('$pl:floor', -2.5, -3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', -2.5)",
+      "answers": [
+        "struct('$pl:real', -2.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:ceiling', -2.5, _12)",
+      "answers": [
+        "struct('$pl:ceiling', -2.5, -2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', -2.5, _13)",
+      "answers": [
+        "struct('$pl:round', -2.5, -2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:truncate', -2.5, _14)",
+      "answers": [
+        "struct('$pl:truncate', -2.5, -2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:integer_part', -2.5, _15)",
+      "answers": [
+        "struct('$pl:integer_part', -2.5, -2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:fractional_part', -2.5, _16)",
+      "answers": [
+        "struct('$pl:fractional_part', -2.5, -0.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 4, [R])",
+      "answers": [
+        "struct('$pl:answer', 4, [[1e+21, 1000000000000000000001]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result('extrema', S)",
+      "answers": [
+        "result('extrema', [1e+21, 1000000000000000000001])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 5, [T])",
+      "answers": [
+        "struct('$pl:answer', 5, [6])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result('gcd', U)",
+      "answers": [
+        "result('gcd', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 6, [V])",
+      "answers": [
+        "struct('$pl:answer', 6, [[4, 15, 11, -14, 104, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result('bits', W)",
+      "answers": [
+        "result('bits', [4, 15, 11, -14, 104, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 7, [X])",
+      "answers": [
+        "struct('$pl:answer', 7, [[3.141592653589793, 2.718281828459045]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "constants('mathematics', Y)",
+      "answers": [
+        "constants('mathematics', [3.141592653589793, 2.718281828459045])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 8, [Z])",
+      "answers": [
+        "struct('$pl:answer', 8, [18.84955592153876])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "circumference('circle', A1)",
+      "answers": [
+        "circumference('circle', 18.84955592153876)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 9, [B1])",
+      "answers": [
+        "struct('$pl:answer', 9, [0.9999999999999999])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('round-trip', 'trigonometry', C1)",
+      "answers": [
+        "struct('round-trip', 'trigonometry', 0.9999999999999999)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 10)",
+      "answers": [
+        "struct('$pl:check', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "absolute('magnitude', 9007199254740993)",
+      "answers": [
+        "absolute('magnitude', 9007199254740993)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 11)",
+      "answers": [
+        "struct('$pl:check', 11)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result('division', [-2, -3, -1, 2])",
+      "answers": [
+        "result('division', [-2, -3, -1, 2])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 12)",
+      "answers": [
+        "struct('$pl:check', 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 13)",
+      "answers": [
+        "struct('$pl:check', 13)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 14)",
+      "answers": [
+        "struct('$pl:check', 14)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result('rounding', [-3, -2, -2, -2, -2.0, -0.5])",
+      "answers": [
+        "result('rounding', [-3, -2, -2, -2, -2.0, -0.5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 15)",
+      "answers": [
+        "struct('$pl:check', 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', -1.5, _29)",
+      "answers": [
+        "struct('$pl:round', -1.5, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', -1.5)",
+      "answers": [
+        "struct('$pl:real', -1.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 16)",
+      "answers": [
+        "struct('$pl:check', 16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result('extrema', [1e+21, 1000000000000000000001])",
+      "answers": [
+        "result('extrema', [1e+21, 1000000000000000000001])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 17)",
+      "answers": [
+        "struct('$pl:check', 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result('gcd', 6)",
+      "answers": [
+        "result('gcd', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 18)",
+      "answers": [
+        "struct('$pl:check', 18)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result('bits', [4, 15, 11, -14, 104, 1])",
+      "answers": [
+        "result('bits', [4, 15, 11, -14, 104, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 19)",
+      "answers": [
+        "struct('$pl:check', 19)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 20)",
+      "answers": [
+        "struct('$pl:check', 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 21)",
+      "answers": [
+        "struct('$pl:check', 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 22)",
+      "answers": [
+        "struct('$pl:check', 22)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "circumference('circle', 18.84955592153876)",
+      "answers": [
+        "circumference('circle', 18.84955592153876)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 23)",
+      "answers": [
+        "struct('$pl:check', 23)"
+      ]
+    }
+  ]
+}

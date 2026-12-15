@@ -1,6 +1,6 @@
 # Der Käfer mit verschachtelten Alternativen
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-en-le)
 
@@ -30,5 +30,5 @@ Das Urteil **checked** bestätigt, dass jeder Zweig einschließlich blau zur Fol
 
 ```sh
 node bin/eyemind.js examples/beetle12-de.le
-node bin/eyemind.js --check-proof examples/proof/beetle12-de-le.js examples/beetle12-de.le
+node bin/eyemind.js --check-proof examples/proof/beetle12-de-le.jsonld examples/beetle12-de.le
 ```

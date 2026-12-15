@@ -1,6 +1,6 @@
 # Delvillkor med bevis på logisk svenska
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-nl-le)
 
@@ -52,7 +52,7 @@ kontrollanten.
 
 ```sh
 node bin/eyemind.js examples/partial-conditions-proof-sv.le
-node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-sv-le.js examples/partial-conditions-proof-sv.le
+node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-sv-le.jsonld examples/partial-conditions-proof-sv.le
 ```
 
 Ta bort inkomstbekräftelsen för Bo. Då uppfyller bara Ada villkoren.

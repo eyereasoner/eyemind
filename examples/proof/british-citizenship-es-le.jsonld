@@ -1,0 +1,445 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ciudadanos', 'familias', 'Eve')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ciudadanos', 'familias', 'Gwen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'progenitores', 'familias', 'Farid', 'Anna')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'progenitores', 'familias', 'Gwen', 'Hugo')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ciudadanos', 'familias', 'Anna')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'progenitores', 'familias', 'Anna', 'Ben')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'progenitores', 'familias', 'Anna', 'Jo')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ciudadanos', 'familias', 'Ben')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('tiene_la_ciudadanía_británica', 'familias', 'Eve')",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'familias'"
+        },
+        {
+          "variable": "P",
+          "value": "'Eve'"
+        },
+        {
+          "variable": "D",
+          "value": "date(2020, 6, 1)"
+        }
+      ],
+      "uses": [
+        "struct('figura_como_expósito_hallado_en_con_fecha', 'familias', 'Eve', 'Reino-Unido', date(2020, 6, 1))",
+        "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(2020, 6, 1))",
+        "not(se_ha_probado_lo_contrario_para('familias', 'Eve'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('tiene_la_ciudadanía_británica', 'familias', 'Anna')",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'familias'"
+        },
+        {
+          "variable": "P",
+          "value": "'Anna'"
+        },
+        {
+          "variable": "D",
+          "value": "date(1990, 5, 12)"
+        },
+        {
+          "variable": "O",
+          "value": "'Farid'"
+        }
+      ],
+      "uses": [
+        "struct('nació_en_con_fecha', 'familias', 'Anna', 'Reino-Unido', date(1990, 5, 12))",
+        "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(1990, 5, 12))",
+        "es_progenitor_cualificado_de('familias', 'Farid', 'Anna')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "es_progenitor_cualificado_de('familias', 'Farid', 'Anna')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'familias'"
+        },
+        {
+          "variable": "O",
+          "value": "'Farid'"
+        },
+        {
+          "variable": "K",
+          "value": "'Anna'"
+        },
+        {
+          "variable": "L",
+          "value": "'Reino-Unido'"
+        },
+        {
+          "variable": "D",
+          "value": "date(1990, 5, 12)"
+        },
+        {
+          "variable": "S",
+          "value": "date(1975, 3, 1)"
+        }
+      ],
+      "uses": [
+        "es_progenitor_de('familias', 'Farid', 'Anna')",
+        "or(struct('tiene_la_ciudadanía_británica', 'familias', 'Farid'), and(struct('nació_en_con_fecha', 'familias', 'Anna', 'Reino-Unido', date(1990, 5, 12)), reside_legalmente_en_el_Reino_Unido_desde('familias', 'Farid', date(1975, 3, 1)), or(compare('<', date(1975, 3, 1), date(1990, 5, 12)), compare('=', date(1975, 3, 1), date(1990, 5, 12)))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "or(struct('tiene_la_ciudadanía_británica', 'familias', 'Farid'), and(struct('nació_en_con_fecha', 'familias', 'Anna', 'Reino-Unido', date(1990, 5, 12)), reside_legalmente_en_el_Reino_Unido_desde('familias', 'Farid', date(1975, 3, 1)), or(compare('<', date(1975, 3, 1), date(1990, 5, 12)), compare('=', date(1975, 3, 1), date(1990, 5, 12)))))",
+      "by": "'control'",
+      "bindings": [],
+      "uses": [
+        "struct('nació_en_con_fecha', 'familias', 'Anna', 'Reino-Unido', date(1990, 5, 12))",
+        "reside_legalmente_en_el_Reino_Unido_desde('familias', 'Farid', date(1975, 3, 1))",
+        "or(compare('<', date(1975, 3, 1), date(1990, 5, 12)), compare('=', date(1975, 3, 1), date(1990, 5, 12)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('tiene_la_ciudadanía_británica', 'familias', 'Ben')",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'familias'"
+        },
+        {
+          "variable": "P",
+          "value": "'Ben'"
+        },
+        {
+          "variable": "D",
+          "value": "date(2015, 8, 20)"
+        },
+        {
+          "variable": "O",
+          "value": "'Anna'"
+        }
+      ],
+      "uses": [
+        "struct('nació_en_con_fecha', 'familias', 'Ben', 'Reino-Unido', date(2015, 8, 20))",
+        "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(2015, 8, 20))",
+        "es_progenitor_cualificado_de('familias', 'Anna', 'Ben')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "es_progenitor_cualificado_de('familias', 'Anna', 'Ben')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'familias'"
+        },
+        {
+          "variable": "O",
+          "value": "'Anna'"
+        },
+        {
+          "variable": "K",
+          "value": "'Ben'"
+        },
+        {
+          "variable": "L",
+          "value": "A"
+        },
+        {
+          "variable": "D",
+          "value": "B"
+        },
+        {
+          "variable": "S",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "es_progenitor_de('familias', 'Anna', 'Ben')",
+        "or(struct('tiene_la_ciudadanía_británica', 'familias', 'Anna'), and(struct('nació_en_con_fecha', 'familias', 'Ben', A, B), reside_legalmente_en_el_Reino_Unido_desde('familias', 'Anna', C), or(compare('<', C, B), compare('=', C, B))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "or(struct('tiene_la_ciudadanía_británica', 'familias', 'Anna'), and(struct('nació_en_con_fecha', 'familias', 'Ben', A, B), reside_legalmente_en_el_Reino_Unido_desde('familias', 'Anna', C), or(compare('<', C, B), compare('=', C, B))))",
+      "by": "'control'",
+      "bindings": [],
+      "uses": [
+        "struct('tiene_la_ciudadanía_británica', 'familias', 'Anna')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "es_progenitor_cualificado_de('familias', 'Gwen', 'Hugo')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'familias'"
+        },
+        {
+          "variable": "O",
+          "value": "'Gwen'"
+        },
+        {
+          "variable": "K",
+          "value": "'Hugo'"
+        },
+        {
+          "variable": "L",
+          "value": "D"
+        },
+        {
+          "variable": "D",
+          "value": "E"
+        },
+        {
+          "variable": "S",
+          "value": "F"
+        }
+      ],
+      "uses": [
+        "es_progenitor_de('familias', 'Gwen', 'Hugo')",
+        "or(struct('tiene_la_ciudadanía_británica', 'familias', 'Gwen'), and(struct('nació_en_con_fecha', 'familias', 'Hugo', D, E), reside_legalmente_en_el_Reino_Unido_desde('familias', 'Gwen', F), or(compare('<', F, E), compare('=', F, E))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "or(struct('tiene_la_ciudadanía_británica', 'familias', 'Gwen'), and(struct('nació_en_con_fecha', 'familias', 'Hugo', D, E), reside_legalmente_en_el_Reino_Unido_desde('familias', 'Gwen', F), or(compare('<', F, E), compare('=', F, E))))",
+      "by": "'control'",
+      "bindings": [],
+      "uses": [
+        "struct('tiene_la_ciudadanía_británica', 'familias', 'Gwen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('tiene_la_ciudadanía_británica', 'familias', 'Gwen')",
+      "by": "clause(13)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "es_progenitor_cualificado_de('familias', 'Anna', 'Jo')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'familias'"
+        },
+        {
+          "variable": "O",
+          "value": "'Anna'"
+        },
+        {
+          "variable": "K",
+          "value": "'Jo'"
+        },
+        {
+          "variable": "L",
+          "value": "A"
+        },
+        {
+          "variable": "D",
+          "value": "B"
+        },
+        {
+          "variable": "S",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "es_progenitor_de('familias', 'Anna', 'Jo')",
+        "or(struct('tiene_la_ciudadanía_británica', 'familias', 'Anna'), and(struct('nació_en_con_fecha', 'familias', 'Jo', A, B), reside_legalmente_en_el_Reino_Unido_desde('familias', 'Anna', C), or(compare('<', C, B), compare('=', C, B))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "or(struct('tiene_la_ciudadanía_británica', 'familias', 'Anna'), and(struct('nació_en_con_fecha', 'familias', 'Jo', A, B), reside_legalmente_en_el_Reino_Unido_desde('familias', 'Anna', C), or(compare('<', C, B), compare('=', C, B))))",
+      "by": "'control'",
+      "bindings": [],
+      "uses": [
+        "struct('tiene_la_ciudadanía_británica', 'familias', 'Anna')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('tiene_la_ciudadanía_británica', G, H)",
+      "facts": [
+        "struct('tiene_la_ciudadanía_británica', 'familias', 'Eve')",
+        "struct('tiene_la_ciudadanía_británica', 'familias', 'Anna')",
+        "struct('tiene_la_ciudadanía_británica', 'familias', 'Ben')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "es_progenitor_cualificado_de(G, H, I)",
+      "facts": [
+        "es_progenitor_cualificado_de('familias', 'Farid', 'Anna')",
+        "es_progenitor_cualificado_de('familias', 'Gwen', 'Hugo')",
+        "es_progenitor_cualificado_de('familias', 'Anna', 'Ben')",
+        "es_progenitor_cualificado_de('familias', 'Anna', 'Jo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'ciudadanos', A, B)",
+      "answers": [
+        "struct('le:answer', 'ciudadanos', 'familias', 'Eve')",
+        "struct('le:answer', 'ciudadanos', 'familias', 'Anna')",
+        "struct('le:answer', 'ciudadanos', 'familias', 'Ben')",
+        "struct('le:answer', 'ciudadanos', 'familias', 'Gwen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_la_ciudadanía_británica', 'familias', C)",
+      "answers": [
+        "struct('tiene_la_ciudadanía_británica', 'familias', 'Eve')",
+        "struct('tiene_la_ciudadanía_británica', 'familias', 'Anna')",
+        "struct('tiene_la_ciudadanía_británica', 'familias', 'Ben')",
+        "struct('tiene_la_ciudadanía_británica', 'familias', 'Gwen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(1990, 5, 12))",
+      "answers": [
+        "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(1990, 5, 12))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "es_progenitor_cualificado_de('familias', D, 'Anna')",
+      "answers": [
+        "es_progenitor_cualificado_de('familias', 'Farid', 'Anna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(2015, 8, 20))",
+      "answers": [
+        "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(2015, 8, 20))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "es_progenitor_cualificado_de('familias', D, 'Ben')",
+      "answers": [
+        "es_progenitor_cualificado_de('familias', 'Anna', 'Ben')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(1980, 1, 1))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(2001, 3, 4))",
+      "answers": [
+        "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(2001, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "es_progenitor_cualificado_de('familias', D, 'Dara')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(2020, 6, 1))",
+      "answers": [
+        "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(2020, 6, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(2018, 1, 1))",
+      "answers": [
+        "struct('cae_en_el_período_de_vigencia_de_la_ley', 'familias', date(2018, 1, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_la_ciudadanía_británica', 'familias', 'Farid')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_la_ciudadanía_británica', 'familias', 'Anna')",
+      "answers": [
+        "struct('tiene_la_ciudadanía_británica', 'familias', 'Anna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_la_ciudadanía_británica', 'familias', 'Gwen')",
+      "answers": [
+        "struct('tiene_la_ciudadanía_británica', 'familias', 'Gwen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tiene_la_ciudadanía_británica', 'familias', 'Ivan')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'progenitores', E, F, G)",
+      "answers": [
+        "struct('le:answer', 'progenitores', 'familias', 'Farid', 'Anna')",
+        "struct('le:answer', 'progenitores', 'familias', 'Gwen', 'Hugo')",
+        "struct('le:answer', 'progenitores', 'familias', 'Anna', 'Ben')",
+        "struct('le:answer', 'progenitores', 'familias', 'Anna', 'Jo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "es_progenitor_cualificado_de('familias', H, I)",
+      "answers": [
+        "es_progenitor_cualificado_de('familias', 'Farid', 'Anna')",
+        "es_progenitor_cualificado_de('familias', 'Gwen', 'Hugo')",
+        "es_progenitor_cualificado_de('familias', 'Anna', 'Ben')",
+        "es_progenitor_cualificado_de('familias', 'Anna', 'Jo')"
+      ]
+    }
+  ]
+}

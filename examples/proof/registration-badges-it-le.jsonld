@@ -1,0 +1,58 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'tesserini', 'Alice', ['badge', 'Alice'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'tesserini', 'Bob', ['badge', 'Bob'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Bob', 'Bob')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'tesserini', A, B)",
+      "answers": [
+        "struct('le:answer', 'tesserini', 'Alice', ['badge', 'Alice'])",
+        "struct('le:answer', 'tesserini', 'Bob', ['badge', 'Bob'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_il_tesserino(C, D)",
+      "answers": [
+        "ha_il_tesserino('Alice', ['badge', 'Alice'])",
+        "ha_il_tesserino('Bob', ['badge', 'Bob'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'blu')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_il_tesserino('Alice', 'blu')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Bob', E)",
+      "answers": [
+        "struct('le:answer', 'Bob', 'Bob')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_il_tesserino(F, ['badge', 'Bob'])",
+      "answers": [
+        "ha_il_tesserino('Bob', ['badge', 'Bob'])"
+      ]
+    }
+  ]
+}

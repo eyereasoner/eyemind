@@ -1,6 +1,6 @@
 # Fortrydelse af et onlinekøb
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le)
 
@@ -44,7 +44,7 @@ Resultatet **checked** bekræfter hver frist, udelukkelse og tilbagebetaling ud 
 
 ```sh
 node bin/eyemind.js examples/consumer-withdrawal-da.le
-node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-da-le.js examples/consumer-withdrawal-da.le
+node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-da-le.jsonld examples/consumer-withdrawal-da.le
 ```
 
 Tilføj, at varerne i `kaffemaskineordre` blev sendt tilbage den `2026-04-25`: butikken må så ikke længere tilbageholde tilbagebetalingen.

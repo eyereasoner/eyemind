@@ -1,0 +1,42 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "test(a(A), c(A))"
+    },
+    {
+      "@type": "Step",
+      "fact": "test(a(B), c(B))",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "a(B)"
+        },
+        {
+          "variable": "Y",
+          "value": "c(B)"
+        }
+      ],
+      "uses": [
+        "implies(a(B), c(B))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "test(C, D)",
+      "facts": [
+        "test(a(B), c(B))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "test(A, B)",
+      "answers": [
+        "test(a(C), c(C))"
+      ]
+    }
+  ]
+}

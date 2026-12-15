@@ -1,0 +1,220 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/staff#ada'), iri('https://example.org/staff#level'), 3, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/staff#linus'), iri('https://example.org/staff#level'), 2, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/staff#ada'), iri('https://example.org/staff#team'), iri('https://example.org/staff#platform'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/staff#linus'), iri('https://example.org/staff#team'), iri('https://example.org/staff#tools'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/staff#ada'), iri('https://example.org/staff#manager'), iri('https://example.org/staff#grace'), 'default_graph')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('https://example.org/staff#ada'), iri('https://example.org/staff#level'), 3, 'default_graph')",
+        "result_rdf(iri('https://example.org/staff#linus'), iri('https://example.org/staff#level'), 2, 'default_graph')",
+        "result_rdf(iri('https://example.org/staff#ada'), iri('https://example.org/staff#team'), iri('https://example.org/staff#platform'), 'default_graph')",
+        "result_rdf(iri('https://example.org/staff#linus'), iri('https://example.org/staff#team'), iri('https://example.org/staff#tools'), 'default_graph')",
+        "result_rdf(iri('https://example.org/staff#ada'), iri('https://example.org/staff#manager'), iri('https://example.org/staff#grace'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate(E, F)",
+      "answers": [
+        "candidate(iri('https://example.org/staff#ada'), 3)",
+        "candidate(iri('https://example.org/staff#linus'), 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('https://example.org/staff#ada'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('https://example.org/staff#alan'))",
+      "answers": [
+        "ls_pattern1(iri('https://example.org/staff#alan'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('https://example.org/staff#linus'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/staff#ada'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/staff#ada'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/staff#ada'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/staff#ada'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/staff#ada'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/staff#ada'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/staff#ada')",
+      "answers": [
+        "ls_iri_text('https://example.org/staff#ada')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(3)",
+      "answers": [
+        "ls_object(3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/staff#linus'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/staff#linus'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/staff#linus'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/staff#linus'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/staff#linus'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/staff#linus'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/staff#linus')",
+      "answers": [
+        "ls_iri_text('https://example.org/staff#linus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(2)",
+      "answers": [
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('https://example.org/staff#platform'))",
+      "answers": [
+        "ls_object(iri('https://example.org/staff#platform'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/staff#platform'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/staff#platform'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/staff#platform'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/staff#platform'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/staff#platform')",
+      "answers": [
+        "ls_iri_text('https://example.org/staff#platform')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('https://example.org/staff#tools'))",
+      "answers": [
+        "ls_object(iri('https://example.org/staff#tools'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/staff#tools'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/staff#tools'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/staff#tools'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/staff#tools'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/staff#tools')",
+      "answers": [
+        "ls_iri_text('https://example.org/staff#tools')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate(iri('https://example.org/staff#ada'), _6)",
+      "answers": [
+        "candidate(iri('https://example.org/staff#ada'), 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate(iri('https://example.org/staff#barbara'), _6)",
+      "answers": []
+    }
+  ]
+}

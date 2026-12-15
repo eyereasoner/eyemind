@@ -1,0 +1,104 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "type('Socrates', 'Mortal')"
+    },
+    {
+      "@type": "Claim",
+      "term": "t('test', 'is', 'true')"
+    },
+    {
+      "@type": "Step",
+      "fact": "type('Socrates', 'Mortal')",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'Socrates'"
+        },
+        {
+          "variable": "A",
+          "value": "'Human'"
+        },
+        {
+          "variable": "B",
+          "value": "'Mortal'"
+        }
+      ],
+      "uses": [
+        "type('Socrates', 'Human')",
+        "subclass_of('Human', 'Mortal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "type('Socrates', 'Human')",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": [
+        "'true'",
+        "'true'"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "t('test', 'is', 'true')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": [
+        "type('Socrates', 'Mortal')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "type(A, B)",
+      "facts": [
+        "type('Socrates', 'Mortal')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "t(A, B, C)",
+      "facts": [
+        "t('test', 'is', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(A, B)",
+      "answers": [
+        "type('Socrates', 'Mortal')",
+        "type('Socrates', 'Human')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "subclass_of('Mortal', C)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "subclass_of('Human', C)",
+      "answers": [
+        "subclass_of('Human', 'Mortal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('test', 'is', 'true')",
+      "answers": [
+        "t('test', 'is', 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type('Socrates', 'Mortal')",
+      "answers": [
+        "type('Socrates', 'Mortal')"
+      ]
+    }
+  ]
+}

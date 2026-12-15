@@ -1,6 +1,6 @@
 # Contador en código Gray
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-en-le)
 
@@ -32,5 +32,5 @@ El veredicto **checked** confirma que el ciclo pasa por ocho estados y cambia un
 
 ```sh
 node bin/eyemind.js examples/gray-code-counter-es.le
-node bin/eyemind.js --check-proof examples/proof/gray-code-counter-es-le.js examples/gray-code-counter-es.le
+node bin/eyemind.js --check-proof examples/proof/gray-code-counter-es-le.jsonld examples/gray-code-counter-es.le
 ```

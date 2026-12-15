@@ -1,0 +1,1958 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['early_lactation', -43.5, 26.40625, 'negative'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['mid_lactation', 7.05, 30.203125, 'near'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['late_lactation', 20.4, 24.375, 'positive'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['pasture', -8.0, 11.5, 'near'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 10)"
+    },
+    {
+      "@type": "Step",
+      "fact": "report('early_lactation', -43.5, 26.40625, 'negative')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'early_lactation'"
+        },
+        {
+          "variable": "E",
+          "value": "-43.5"
+        },
+        {
+          "variable": "M",
+          "value": "26.40625"
+        },
+        {
+          "variable": "Status",
+          "value": "'negative'"
+        },
+        {
+          "variable": "_0",
+          "value": "-43.5"
+        },
+        {
+          "variable": "_1",
+          "value": "-43500000.0"
+        },
+        {
+          "variable": "_2",
+          "value": "-43500000"
+        },
+        {
+          "variable": "Balance",
+          "value": "-43.5"
+        },
+        {
+          "variable": "_3",
+          "value": "26.40625"
+        },
+        {
+          "variable": "_4",
+          "value": "26406250.0"
+        },
+        {
+          "variable": "_5",
+          "value": "26406250"
+        },
+        {
+          "variable": "Milk",
+          "value": "26.40625"
+        }
+      ],
+      "uses": [
+        "balance('early_lactation', -43.5)",
+        "milk_supported('early_lactation', 26.40625)",
+        "energy_status('early_lactation', 'negative')",
+        "once(or(and(is_number(-43.5), unify(-43.5, -43.5)), struct('$pl:eval', -43.5, -43.5)))",
+        "is(-43500000.0, mul(-43.5, 1000000))",
+        "struct('$pl:round', -43500000.0, -43500000)",
+        "is(-43.5, div(-43500000, 1000000))",
+        "once(or(and(is_number(26.40625), unify(26.40625, 26.40625)), struct('$pl:eval', 26.40625, 26.40625)))",
+        "is(26406250.0, mul(26.40625, 1000000))",
+        "struct('$pl:round', 26406250.0, 26406250)",
+        "is(26.40625, div(26406250, 1000000))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "balance('early_lactation', -43.5)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'early_lactation'"
+        },
+        {
+          "variable": "S",
+          "value": "136.5"
+        },
+        {
+          "variable": "R",
+          "value": "180.0"
+        },
+        {
+          "variable": "_0",
+          "value": "136.5"
+        },
+        {
+          "variable": "_1",
+          "value": "180.0"
+        },
+        {
+          "variable": "Energy",
+          "value": "-43.5"
+        }
+      ],
+      "uses": [
+        "supply('early_lactation', 136.5)",
+        "requirement('early_lactation', 180.0)",
+        "once(or(and(is_number(136.5), unify(136.5, 136.5)), struct('$pl:eval', 136.5, 136.5)))",
+        "once(or(and(is_number(180.0), unify(180.0, 180.0)), struct('$pl:eval', 180.0, 180.0)))",
+        "is(-43.5, sub(136.5, 180.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "supply('early_lactation', 136.5)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'early_lactation'"
+        },
+        {
+          "variable": "_0",
+          "value": "650.0"
+        },
+        {
+          "variable": "_1",
+          "value": "40.0"
+        },
+        {
+          "variable": "Density",
+          "value": "6.5"
+        },
+        {
+          "variable": "Intake",
+          "value": "21.0"
+        },
+        {
+          "variable": "_2",
+          "value": "6.5"
+        },
+        {
+          "variable": "_3",
+          "value": "21.0"
+        },
+        {
+          "variable": "Energy",
+          "value": "136.5"
+        }
+      ],
+      "uses": [
+        "cow('early_lactation', 650.0, 40.0, 6.5, 21.0)",
+        "once(or(and(is_number(6.5), unify(6.5, 6.5)), struct('$pl:eval', 6.5, 6.5)))",
+        "once(or(and(is_number(21.0), unify(21.0, 21.0)), struct('$pl:eval', 21.0, 21.0)))",
+        "is(136.5, mul(6.5, 21.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "requirement('early_lactation', 180.0)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'early_lactation'"
+        },
+        {
+          "variable": "M",
+          "value": "52.0"
+        },
+        {
+          "variable": "Milk",
+          "value": "128.0"
+        },
+        {
+          "variable": "_0",
+          "value": "52.0"
+        },
+        {
+          "variable": "_1",
+          "value": "128.0"
+        },
+        {
+          "variable": "Energy",
+          "value": "180.0"
+        }
+      ],
+      "uses": [
+        "maintenance('early_lactation', 52.0)",
+        "milk_energy('early_lactation', 128.0)",
+        "once(or(and(is_number(52.0), unify(52.0, 52.0)), struct('$pl:eval', 52.0, 52.0)))",
+        "once(or(and(is_number(128.0), unify(128.0, 128.0)), struct('$pl:eval', 128.0, 128.0)))",
+        "is(180.0, add(52.0, 128.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "maintenance('early_lactation', 52.0)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'early_lactation'"
+        },
+        {
+          "variable": "Weight",
+          "value": "650.0"
+        },
+        {
+          "variable": "_0",
+          "value": "40.0"
+        },
+        {
+          "variable": "_1",
+          "value": "6.5"
+        },
+        {
+          "variable": "_2",
+          "value": "21.0"
+        },
+        {
+          "variable": "_3",
+          "value": "650.0"
+        },
+        {
+          "variable": "Energy",
+          "value": "52.0"
+        }
+      ],
+      "uses": [
+        "cow('early_lactation', 650.0, 40.0, 6.5, 21.0)",
+        "once(or(and(is_number(650.0), unify(650.0, 650.0)), struct('$pl:eval', 650.0, 650.0)))",
+        "is(52.0, mul(0.08, 650.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "milk_energy('early_lactation', 128.0)",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'early_lactation'"
+        },
+        {
+          "variable": "_0",
+          "value": "650.0"
+        },
+        {
+          "variable": "Yield",
+          "value": "40.0"
+        },
+        {
+          "variable": "_1",
+          "value": "6.5"
+        },
+        {
+          "variable": "_2",
+          "value": "21.0"
+        },
+        {
+          "variable": "_3",
+          "value": "40.0"
+        },
+        {
+          "variable": "Energy",
+          "value": "128.0"
+        }
+      ],
+      "uses": [
+        "cow('early_lactation', 650.0, 40.0, 6.5, 21.0)",
+        "once(or(and(is_number(40.0), unify(40.0, 40.0)), struct('$pl:eval', 40.0, 40.0)))",
+        "is(128.0, mul(3.2, 40.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "milk_supported('early_lactation', 26.40625)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'early_lactation'"
+        },
+        {
+          "variable": "S",
+          "value": "136.5"
+        },
+        {
+          "variable": "M",
+          "value": "52.0"
+        },
+        {
+          "variable": "_0",
+          "value": "136.5"
+        },
+        {
+          "variable": "_1",
+          "value": "52.0"
+        },
+        {
+          "variable": "Milk",
+          "value": "26.40625"
+        }
+      ],
+      "uses": [
+        "supply('early_lactation', 136.5)",
+        "maintenance('early_lactation', 52.0)",
+        "once(or(and(is_number(136.5), unify(136.5, 136.5)), struct('$pl:eval', 136.5, 136.5)))",
+        "once(or(and(is_number(52.0), unify(52.0, 52.0)), struct('$pl:eval', 52.0, 52.0)))",
+        "is(26.40625, div(sub(136.5, 52.0), 3.2))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "energy_status('early_lactation', 'negative')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'early_lactation'"
+        },
+        {
+          "variable": "E",
+          "value": "-43.5"
+        },
+        {
+          "variable": "_0",
+          "value": "-43.5"
+        }
+      ],
+      "uses": [
+        "balance('early_lactation', -43.5)",
+        "once(or(and(is_number(-43.5), unify(-43.5, -43.5)), struct('$pl:eval', -43.5, -43.5)))",
+        "lt(-43.5, -10)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "report('mid_lactation', 7.05, 30.203125, 'near')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'mid_lactation'"
+        },
+        {
+          "variable": "E",
+          "value": "7.049999999999983"
+        },
+        {
+          "variable": "M",
+          "value": "30.203125"
+        },
+        {
+          "variable": "Status",
+          "value": "'near'"
+        },
+        {
+          "variable": "_0",
+          "value": "7.049999999999983"
+        },
+        {
+          "variable": "_1",
+          "value": "7049999.999999983"
+        },
+        {
+          "variable": "_2",
+          "value": "7050000"
+        },
+        {
+          "variable": "Balance",
+          "value": "7.05"
+        },
+        {
+          "variable": "_3",
+          "value": "30.203125"
+        },
+        {
+          "variable": "_4",
+          "value": "30203125.0"
+        },
+        {
+          "variable": "_5",
+          "value": "30203125"
+        },
+        {
+          "variable": "Milk",
+          "value": "30.203125"
+        }
+      ],
+      "uses": [
+        "balance('mid_lactation', 7.049999999999983)",
+        "milk_supported('mid_lactation', 30.203125)",
+        "energy_status('mid_lactation', 'near')",
+        "once(or(and(is_number(7.049999999999983), unify(7.049999999999983, 7.049999999999983)), struct('$pl:eval', 7.049999999999983, 7.049999999999983)))",
+        "is(7049999.999999983, mul(7.049999999999983, 1000000))",
+        "struct('$pl:round', 7049999.999999983, 7050000)",
+        "is(7.05, div(7050000, 1000000))",
+        "once(or(and(is_number(30.203125), unify(30.203125, 30.203125)), struct('$pl:eval', 30.203125, 30.203125)))",
+        "is(30203125.0, mul(30.203125, 1000000))",
+        "struct('$pl:round', 30203125.0, 30203125)",
+        "is(30.203125, div(30203125, 1000000))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "balance('mid_lactation', 7.049999999999983)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'mid_lactation'"
+        },
+        {
+          "variable": "S",
+          "value": "146.25"
+        },
+        {
+          "variable": "R",
+          "value": "139.20000000000002"
+        },
+        {
+          "variable": "_0",
+          "value": "146.25"
+        },
+        {
+          "variable": "_1",
+          "value": "139.20000000000002"
+        },
+        {
+          "variable": "Energy",
+          "value": "7.049999999999983"
+        }
+      ],
+      "uses": [
+        "supply('mid_lactation', 146.25)",
+        "requirement('mid_lactation', 139.20000000000002)",
+        "once(or(and(is_number(146.25), unify(146.25, 146.25)), struct('$pl:eval', 146.25, 146.25)))",
+        "once(or(and(is_number(139.20000000000002), unify(139.20000000000002, 139.20000000000002)), struct('$pl:eval', 139.20000000000002, 139.20000000000002)))",
+        "is(7.049999999999983, sub(146.25, 139.20000000000002))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "supply('mid_lactation', 146.25)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'mid_lactation'"
+        },
+        {
+          "variable": "_0",
+          "value": "620.0"
+        },
+        {
+          "variable": "_1",
+          "value": "28.0"
+        },
+        {
+          "variable": "Density",
+          "value": "6.5"
+        },
+        {
+          "variable": "Intake",
+          "value": "22.5"
+        },
+        {
+          "variable": "_2",
+          "value": "6.5"
+        },
+        {
+          "variable": "_3",
+          "value": "22.5"
+        },
+        {
+          "variable": "Energy",
+          "value": "146.25"
+        }
+      ],
+      "uses": [
+        "cow('mid_lactation', 620.0, 28.0, 6.5, 22.5)",
+        "once(or(and(is_number(6.5), unify(6.5, 6.5)), struct('$pl:eval', 6.5, 6.5)))",
+        "once(or(and(is_number(22.5), unify(22.5, 22.5)), struct('$pl:eval', 22.5, 22.5)))",
+        "is(146.25, mul(6.5, 22.5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "requirement('mid_lactation', 139.20000000000002)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'mid_lactation'"
+        },
+        {
+          "variable": "M",
+          "value": "49.6"
+        },
+        {
+          "variable": "Milk",
+          "value": "89.60000000000001"
+        },
+        {
+          "variable": "_0",
+          "value": "49.6"
+        },
+        {
+          "variable": "_1",
+          "value": "89.60000000000001"
+        },
+        {
+          "variable": "Energy",
+          "value": "139.20000000000002"
+        }
+      ],
+      "uses": [
+        "maintenance('mid_lactation', 49.6)",
+        "milk_energy('mid_lactation', 89.60000000000001)",
+        "once(or(and(is_number(49.6), unify(49.6, 49.6)), struct('$pl:eval', 49.6, 49.6)))",
+        "once(or(and(is_number(89.60000000000001), unify(89.60000000000001, 89.60000000000001)), struct('$pl:eval', 89.60000000000001, 89.60000000000001)))",
+        "is(139.20000000000002, add(49.6, 89.60000000000001))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "maintenance('mid_lactation', 49.6)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'mid_lactation'"
+        },
+        {
+          "variable": "Weight",
+          "value": "620.0"
+        },
+        {
+          "variable": "_0",
+          "value": "28.0"
+        },
+        {
+          "variable": "_1",
+          "value": "6.5"
+        },
+        {
+          "variable": "_2",
+          "value": "22.5"
+        },
+        {
+          "variable": "_3",
+          "value": "620.0"
+        },
+        {
+          "variable": "Energy",
+          "value": "49.6"
+        }
+      ],
+      "uses": [
+        "cow('mid_lactation', 620.0, 28.0, 6.5, 22.5)",
+        "once(or(and(is_number(620.0), unify(620.0, 620.0)), struct('$pl:eval', 620.0, 620.0)))",
+        "is(49.6, mul(0.08, 620.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "milk_energy('mid_lactation', 89.60000000000001)",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'mid_lactation'"
+        },
+        {
+          "variable": "_0",
+          "value": "620.0"
+        },
+        {
+          "variable": "Yield",
+          "value": "28.0"
+        },
+        {
+          "variable": "_1",
+          "value": "6.5"
+        },
+        {
+          "variable": "_2",
+          "value": "22.5"
+        },
+        {
+          "variable": "_3",
+          "value": "28.0"
+        },
+        {
+          "variable": "Energy",
+          "value": "89.60000000000001"
+        }
+      ],
+      "uses": [
+        "cow('mid_lactation', 620.0, 28.0, 6.5, 22.5)",
+        "once(or(and(is_number(28.0), unify(28.0, 28.0)), struct('$pl:eval', 28.0, 28.0)))",
+        "is(89.60000000000001, mul(3.2, 28.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "milk_supported('mid_lactation', 30.203125)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'mid_lactation'"
+        },
+        {
+          "variable": "S",
+          "value": "146.25"
+        },
+        {
+          "variable": "M",
+          "value": "49.6"
+        },
+        {
+          "variable": "_0",
+          "value": "146.25"
+        },
+        {
+          "variable": "_1",
+          "value": "49.6"
+        },
+        {
+          "variable": "Milk",
+          "value": "30.203125"
+        }
+      ],
+      "uses": [
+        "supply('mid_lactation', 146.25)",
+        "maintenance('mid_lactation', 49.6)",
+        "once(or(and(is_number(146.25), unify(146.25, 146.25)), struct('$pl:eval', 146.25, 146.25)))",
+        "once(or(and(is_number(49.6), unify(49.6, 49.6)), struct('$pl:eval', 49.6, 49.6)))",
+        "is(30.203125, div(sub(146.25, 49.6), 3.2))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "energy_status('mid_lactation', 'near')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'mid_lactation'"
+        },
+        {
+          "variable": "E",
+          "value": "7.049999999999983"
+        },
+        {
+          "variable": "_0",
+          "value": "7.049999999999983"
+        },
+        {
+          "variable": "_1",
+          "value": "7.049999999999983"
+        }
+      ],
+      "uses": [
+        "balance('mid_lactation', 7.049999999999983)",
+        "once(or(and(is_number(7.049999999999983), unify(7.049999999999983, 7.049999999999983)), struct('$pl:eval', 7.049999999999983, 7.049999999999983)))",
+        "ge(7.049999999999983, -10)",
+        "once(or(and(is_number(7.049999999999983), unify(7.049999999999983, 7.049999999999983)), struct('$pl:eval', 7.049999999999983, 7.049999999999983)))",
+        "le(7.049999999999983, 10)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "report('late_lactation', 20.4, 24.375, 'positive')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'late_lactation'"
+        },
+        {
+          "variable": "E",
+          "value": "20.400000000000006"
+        },
+        {
+          "variable": "M",
+          "value": "24.375"
+        },
+        {
+          "variable": "Status",
+          "value": "'positive'"
+        },
+        {
+          "variable": "_0",
+          "value": "20.400000000000006"
+        },
+        {
+          "variable": "_1",
+          "value": "20400000.000000007"
+        },
+        {
+          "variable": "_2",
+          "value": "20400000"
+        },
+        {
+          "variable": "Balance",
+          "value": "20.4"
+        },
+        {
+          "variable": "_3",
+          "value": "24.375"
+        },
+        {
+          "variable": "_4",
+          "value": "24375000.0"
+        },
+        {
+          "variable": "_5",
+          "value": "24375000"
+        },
+        {
+          "variable": "Milk",
+          "value": "24.375"
+        }
+      ],
+      "uses": [
+        "balance('late_lactation', 20.400000000000006)",
+        "milk_supported('late_lactation', 24.375)",
+        "energy_status('late_lactation', 'positive')",
+        "once(or(and(is_number(20.400000000000006), unify(20.400000000000006, 20.400000000000006)), struct('$pl:eval', 20.400000000000006, 20.400000000000006)))",
+        "is(20400000.000000007, mul(20.400000000000006, 1000000))",
+        "struct('$pl:round', 20400000.000000007, 20400000)",
+        "is(20.4, div(20400000, 1000000))",
+        "once(or(and(is_number(24.375), unify(24.375, 24.375)), struct('$pl:eval', 24.375, 24.375)))",
+        "is(24375000.0, mul(24.375, 1000000))",
+        "struct('$pl:round', 24375000.0, 24375000)",
+        "is(24.375, div(24375000, 1000000))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "balance('late_lactation', 20.400000000000006)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'late_lactation'"
+        },
+        {
+          "variable": "S",
+          "value": "130.0"
+        },
+        {
+          "variable": "R",
+          "value": "109.6"
+        },
+        {
+          "variable": "_0",
+          "value": "130.0"
+        },
+        {
+          "variable": "_1",
+          "value": "109.6"
+        },
+        {
+          "variable": "Energy",
+          "value": "20.400000000000006"
+        }
+      ],
+      "uses": [
+        "supply('late_lactation', 130.0)",
+        "requirement('late_lactation', 109.6)",
+        "once(or(and(is_number(130.0), unify(130.0, 130.0)), struct('$pl:eval', 130.0, 130.0)))",
+        "once(or(and(is_number(109.6), unify(109.6, 109.6)), struct('$pl:eval', 109.6, 109.6)))",
+        "is(20.400000000000006, sub(130.0, 109.6))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "supply('late_lactation', 130.0)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'late_lactation'"
+        },
+        {
+          "variable": "_0",
+          "value": "650.0"
+        },
+        {
+          "variable": "_1",
+          "value": "18.0"
+        },
+        {
+          "variable": "Density",
+          "value": "6.5"
+        },
+        {
+          "variable": "Intake",
+          "value": "20.0"
+        },
+        {
+          "variable": "_2",
+          "value": "6.5"
+        },
+        {
+          "variable": "_3",
+          "value": "20.0"
+        },
+        {
+          "variable": "Energy",
+          "value": "130.0"
+        }
+      ],
+      "uses": [
+        "cow('late_lactation', 650.0, 18.0, 6.5, 20.0)",
+        "once(or(and(is_number(6.5), unify(6.5, 6.5)), struct('$pl:eval', 6.5, 6.5)))",
+        "once(or(and(is_number(20.0), unify(20.0, 20.0)), struct('$pl:eval', 20.0, 20.0)))",
+        "is(130.0, mul(6.5, 20.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "requirement('late_lactation', 109.6)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'late_lactation'"
+        },
+        {
+          "variable": "M",
+          "value": "52.0"
+        },
+        {
+          "variable": "Milk",
+          "value": "57.6"
+        },
+        {
+          "variable": "_0",
+          "value": "52.0"
+        },
+        {
+          "variable": "_1",
+          "value": "57.6"
+        },
+        {
+          "variable": "Energy",
+          "value": "109.6"
+        }
+      ],
+      "uses": [
+        "maintenance('late_lactation', 52.0)",
+        "milk_energy('late_lactation', 57.6)",
+        "once(or(and(is_number(52.0), unify(52.0, 52.0)), struct('$pl:eval', 52.0, 52.0)))",
+        "once(or(and(is_number(57.6), unify(57.6, 57.6)), struct('$pl:eval', 57.6, 57.6)))",
+        "is(109.6, add(52.0, 57.6))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "maintenance('late_lactation', 52.0)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'late_lactation'"
+        },
+        {
+          "variable": "Weight",
+          "value": "650.0"
+        },
+        {
+          "variable": "_0",
+          "value": "18.0"
+        },
+        {
+          "variable": "_1",
+          "value": "6.5"
+        },
+        {
+          "variable": "_2",
+          "value": "20.0"
+        },
+        {
+          "variable": "_3",
+          "value": "650.0"
+        },
+        {
+          "variable": "Energy",
+          "value": "52.0"
+        }
+      ],
+      "uses": [
+        "cow('late_lactation', 650.0, 18.0, 6.5, 20.0)",
+        "once(or(and(is_number(650.0), unify(650.0, 650.0)), struct('$pl:eval', 650.0, 650.0)))",
+        "is(52.0, mul(0.08, 650.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "milk_energy('late_lactation', 57.6)",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'late_lactation'"
+        },
+        {
+          "variable": "_0",
+          "value": "650.0"
+        },
+        {
+          "variable": "Yield",
+          "value": "18.0"
+        },
+        {
+          "variable": "_1",
+          "value": "6.5"
+        },
+        {
+          "variable": "_2",
+          "value": "20.0"
+        },
+        {
+          "variable": "_3",
+          "value": "18.0"
+        },
+        {
+          "variable": "Energy",
+          "value": "57.6"
+        }
+      ],
+      "uses": [
+        "cow('late_lactation', 650.0, 18.0, 6.5, 20.0)",
+        "once(or(and(is_number(18.0), unify(18.0, 18.0)), struct('$pl:eval', 18.0, 18.0)))",
+        "is(57.6, mul(3.2, 18.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "milk_supported('late_lactation', 24.375)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'late_lactation'"
+        },
+        {
+          "variable": "S",
+          "value": "130.0"
+        },
+        {
+          "variable": "M",
+          "value": "52.0"
+        },
+        {
+          "variable": "_0",
+          "value": "130.0"
+        },
+        {
+          "variable": "_1",
+          "value": "52.0"
+        },
+        {
+          "variable": "Milk",
+          "value": "24.375"
+        }
+      ],
+      "uses": [
+        "supply('late_lactation', 130.0)",
+        "maintenance('late_lactation', 52.0)",
+        "once(or(and(is_number(130.0), unify(130.0, 130.0)), struct('$pl:eval', 130.0, 130.0)))",
+        "once(or(and(is_number(52.0), unify(52.0, 52.0)), struct('$pl:eval', 52.0, 52.0)))",
+        "is(24.375, div(sub(130.0, 52.0), 3.2))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "energy_status('late_lactation', 'positive')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'late_lactation'"
+        },
+        {
+          "variable": "E",
+          "value": "20.400000000000006"
+        },
+        {
+          "variable": "_0",
+          "value": "20.400000000000006"
+        }
+      ],
+      "uses": [
+        "balance('late_lactation', 20.400000000000006)",
+        "once(or(and(is_number(20.400000000000006), unify(20.400000000000006, 20.400000000000006)), struct('$pl:eval', 20.400000000000006, 20.400000000000006)))",
+        "gt(20.400000000000006, 10)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "report('pasture', -8.0, 11.5, 'near')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'pasture'"
+        },
+        {
+          "variable": "E",
+          "value": "-8.000000000000014"
+        },
+        {
+          "variable": "M",
+          "value": "11.499999999999998"
+        },
+        {
+          "variable": "Status",
+          "value": "'near'"
+        },
+        {
+          "variable": "_0",
+          "value": "-8.000000000000014"
+        },
+        {
+          "variable": "_1",
+          "value": "-8000000.000000014"
+        },
+        {
+          "variable": "_2",
+          "value": "-8000000"
+        },
+        {
+          "variable": "Balance",
+          "value": "-8.0"
+        },
+        {
+          "variable": "_3",
+          "value": "11.499999999999998"
+        },
+        {
+          "variable": "_4",
+          "value": "11499999.999999998"
+        },
+        {
+          "variable": "_5",
+          "value": "11500000"
+        },
+        {
+          "variable": "Milk",
+          "value": "11.5"
+        }
+      ],
+      "uses": [
+        "balance('pasture', -8.000000000000014)",
+        "milk_supported('pasture', 11.499999999999998)",
+        "energy_status('pasture', 'near')",
+        "once(or(and(is_number(-8.000000000000014), unify(-8.000000000000014, -8.000000000000014)), struct('$pl:eval', -8.000000000000014, -8.000000000000014)))",
+        "is(-8000000.000000014, mul(-8.000000000000014, 1000000))",
+        "struct('$pl:round', -8000000.000000014, -8000000)",
+        "is(-8.0, div(-8000000, 1000000))",
+        "once(or(and(is_number(11.499999999999998), unify(11.499999999999998, 11.499999999999998)), struct('$pl:eval', 11.499999999999998, 11.499999999999998)))",
+        "is(11499999.999999998, mul(11.499999999999998, 1000000))",
+        "struct('$pl:round', 11499999.999999998, 11500000)",
+        "is(11.5, div(11500000, 1000000))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "balance('pasture', -8.000000000000014)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'pasture'"
+        },
+        {
+          "variable": "S",
+          "value": "84.8"
+        },
+        {
+          "variable": "R",
+          "value": "92.80000000000001"
+        },
+        {
+          "variable": "_0",
+          "value": "84.8"
+        },
+        {
+          "variable": "_1",
+          "value": "92.80000000000001"
+        },
+        {
+          "variable": "Energy",
+          "value": "-8.000000000000014"
+        }
+      ],
+      "uses": [
+        "supply('pasture', 84.8)",
+        "requirement('pasture', 92.80000000000001)",
+        "once(or(and(is_number(84.8), unify(84.8, 84.8)), struct('$pl:eval', 84.8, 84.8)))",
+        "once(or(and(is_number(92.80000000000001), unify(92.80000000000001, 92.80000000000001)), struct('$pl:eval', 92.80000000000001, 92.80000000000001)))",
+        "is(-8.000000000000014, sub(84.8, 92.80000000000001))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "supply('pasture', 84.8)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'pasture'"
+        },
+        {
+          "variable": "_0",
+          "value": "600.0"
+        },
+        {
+          "variable": "_1",
+          "value": "14.0"
+        },
+        {
+          "variable": "Density",
+          "value": "5.3"
+        },
+        {
+          "variable": "Intake",
+          "value": "16.0"
+        },
+        {
+          "variable": "_2",
+          "value": "5.3"
+        },
+        {
+          "variable": "_3",
+          "value": "16.0"
+        },
+        {
+          "variable": "Energy",
+          "value": "84.8"
+        }
+      ],
+      "uses": [
+        "cow('pasture', 600.0, 14.0, 5.3, 16.0)",
+        "once(or(and(is_number(5.3), unify(5.3, 5.3)), struct('$pl:eval', 5.3, 5.3)))",
+        "once(or(and(is_number(16.0), unify(16.0, 16.0)), struct('$pl:eval', 16.0, 16.0)))",
+        "is(84.8, mul(5.3, 16.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "requirement('pasture', 92.80000000000001)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'pasture'"
+        },
+        {
+          "variable": "M",
+          "value": "48.0"
+        },
+        {
+          "variable": "Milk",
+          "value": "44.800000000000004"
+        },
+        {
+          "variable": "_0",
+          "value": "48.0"
+        },
+        {
+          "variable": "_1",
+          "value": "44.800000000000004"
+        },
+        {
+          "variable": "Energy",
+          "value": "92.80000000000001"
+        }
+      ],
+      "uses": [
+        "maintenance('pasture', 48.0)",
+        "milk_energy('pasture', 44.800000000000004)",
+        "once(or(and(is_number(48.0), unify(48.0, 48.0)), struct('$pl:eval', 48.0, 48.0)))",
+        "once(or(and(is_number(44.800000000000004), unify(44.800000000000004, 44.800000000000004)), struct('$pl:eval', 44.800000000000004, 44.800000000000004)))",
+        "is(92.80000000000001, add(48.0, 44.800000000000004))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "maintenance('pasture', 48.0)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'pasture'"
+        },
+        {
+          "variable": "Weight",
+          "value": "600.0"
+        },
+        {
+          "variable": "_0",
+          "value": "14.0"
+        },
+        {
+          "variable": "_1",
+          "value": "5.3"
+        },
+        {
+          "variable": "_2",
+          "value": "16.0"
+        },
+        {
+          "variable": "_3",
+          "value": "600.0"
+        },
+        {
+          "variable": "Energy",
+          "value": "48.0"
+        }
+      ],
+      "uses": [
+        "cow('pasture', 600.0, 14.0, 5.3, 16.0)",
+        "once(or(and(is_number(600.0), unify(600.0, 600.0)), struct('$pl:eval', 600.0, 600.0)))",
+        "is(48.0, mul(0.08, 600.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "milk_energy('pasture', 44.800000000000004)",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'pasture'"
+        },
+        {
+          "variable": "_0",
+          "value": "600.0"
+        },
+        {
+          "variable": "Yield",
+          "value": "14.0"
+        },
+        {
+          "variable": "_1",
+          "value": "5.3"
+        },
+        {
+          "variable": "_2",
+          "value": "16.0"
+        },
+        {
+          "variable": "_3",
+          "value": "14.0"
+        },
+        {
+          "variable": "Energy",
+          "value": "44.800000000000004"
+        }
+      ],
+      "uses": [
+        "cow('pasture', 600.0, 14.0, 5.3, 16.0)",
+        "once(or(and(is_number(14.0), unify(14.0, 14.0)), struct('$pl:eval', 14.0, 14.0)))",
+        "is(44.800000000000004, mul(3.2, 14.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "milk_supported('pasture', 11.499999999999998)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'pasture'"
+        },
+        {
+          "variable": "S",
+          "value": "84.8"
+        },
+        {
+          "variable": "M",
+          "value": "48.0"
+        },
+        {
+          "variable": "_0",
+          "value": "84.8"
+        },
+        {
+          "variable": "_1",
+          "value": "48.0"
+        },
+        {
+          "variable": "Milk",
+          "value": "11.499999999999998"
+        }
+      ],
+      "uses": [
+        "supply('pasture', 84.8)",
+        "maintenance('pasture', 48.0)",
+        "once(or(and(is_number(84.8), unify(84.8, 84.8)), struct('$pl:eval', 84.8, 84.8)))",
+        "once(or(and(is_number(48.0), unify(48.0, 48.0)), struct('$pl:eval', 48.0, 48.0)))",
+        "is(11.499999999999998, div(sub(84.8, 48.0), 3.2))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "energy_status('pasture', 'near')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Cow",
+          "value": "'pasture'"
+        },
+        {
+          "variable": "E",
+          "value": "-8.000000000000014"
+        },
+        {
+          "variable": "_0",
+          "value": "-8.000000000000014"
+        },
+        {
+          "variable": "_1",
+          "value": "-8.000000000000014"
+        }
+      ],
+      "uses": [
+        "balance('pasture', -8.000000000000014)",
+        "once(or(and(is_number(-8.000000000000014), unify(-8.000000000000014, -8.000000000000014)), struct('$pl:eval', -8.000000000000014, -8.000000000000014)))",
+        "ge(-8.000000000000014, -10)",
+        "once(or(and(is_number(-8.000000000000014), unify(-8.000000000000014, -8.000000000000014)), struct('$pl:eval', -8.000000000000014, -8.000000000000014)))",
+        "le(-8.000000000000014, 10)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "report(A, B, C, D)",
+      "facts": [
+        "report('early_lactation', -43.5, 26.40625, 'negative')",
+        "report('mid_lactation', 7.05, 30.203125, 'near')",
+        "report('late_lactation', 20.4, 24.375, 'positive')",
+        "report('pasture', -8.0, 11.5, 'near')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "balance(A, B)",
+      "facts": [
+        "balance('early_lactation', -43.5)",
+        "balance('mid_lactation', 7.049999999999983)",
+        "balance('late_lactation', 20.400000000000006)",
+        "balance('pasture', -8.000000000000014)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "milk_supported(A, B)",
+      "facts": [
+        "milk_supported('early_lactation', 26.40625)",
+        "milk_supported('mid_lactation', 30.203125)",
+        "milk_supported('late_lactation', 24.375)",
+        "milk_supported('pasture', 11.499999999999998)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "energy_status(A, B)",
+      "facts": [
+        "energy_status('early_lactation', 'negative')",
+        "energy_status('mid_lactation', 'near')",
+        "energy_status('pasture', 'near')",
+        "energy_status('late_lactation', 'positive')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "supply(A, B)",
+      "facts": [
+        "supply('early_lactation', 136.5)",
+        "supply('mid_lactation', 146.25)",
+        "supply('late_lactation', 130.0)",
+        "supply('pasture', 84.8)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "requirement(A, B)",
+      "facts": [
+        "requirement('early_lactation', 180.0)",
+        "requirement('mid_lactation', 139.20000000000002)",
+        "requirement('late_lactation', 109.6)",
+        "requirement('pasture', 92.80000000000001)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "maintenance(A, B)",
+      "facts": [
+        "maintenance('early_lactation', 52.0)",
+        "maintenance('mid_lactation', 49.6)",
+        "maintenance('late_lactation', 52.0)",
+        "maintenance('pasture', 48.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "milk_energy(A, B)",
+      "facts": [
+        "milk_energy('early_lactation', 128.0)",
+        "milk_energy('mid_lactation', 89.60000000000001)",
+        "milk_energy('late_lactation', 57.6)",
+        "milk_energy('pasture', 44.800000000000004)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B, C, D])",
+      "answers": [
+        "struct('$pl:answer', 1, ['early_lactation', -43.5, 26.40625, 'negative'])",
+        "struct('$pl:answer', 1, ['mid_lactation', 7.05, 30.203125, 'near'])",
+        "struct('$pl:answer', 1, ['late_lactation', 20.4, 24.375, 'positive'])",
+        "struct('$pl:answer', 1, ['pasture', -8.0, 11.5, 'near'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "report(E, F, G, H)",
+      "answers": [
+        "report('early_lactation', -43.5, 26.40625, 'negative')",
+        "report('mid_lactation', 7.05, 30.203125, 'near')",
+        "report('late_lactation', 20.4, 24.375, 'positive')",
+        "report('pasture', -8.0, 11.5, 'near')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "balance(I, J)",
+      "answers": [
+        "balance('early_lactation', -43.5)",
+        "balance('mid_lactation', 7.049999999999983)",
+        "balance('late_lactation', 20.400000000000006)",
+        "balance('pasture', -8.000000000000014)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "milk_supported('early_lactation', K)",
+      "answers": [
+        "milk_supported('early_lactation', 26.40625)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "energy_status('early_lactation', L)",
+      "answers": [
+        "energy_status('early_lactation', 'negative')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', -43500000.0, _12)",
+      "answers": [
+        "struct('$pl:round', -43500000.0, -43500000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', -43500000.0)",
+      "answers": [
+        "struct('$pl:real', -43500000.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 26406250.0, _13)",
+      "answers": [
+        "struct('$pl:round', 26406250.0, 26406250)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 26406250.0)",
+      "answers": [
+        "struct('$pl:real', 26406250.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "milk_supported('mid_lactation', K)",
+      "answers": [
+        "milk_supported('mid_lactation', 30.203125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "energy_status('mid_lactation', L)",
+      "answers": [
+        "energy_status('mid_lactation', 'near')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 7049999.999999983, _12)",
+      "answers": [
+        "struct('$pl:round', 7049999.999999983, 7050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 7049999.999999983)",
+      "answers": [
+        "struct('$pl:real', 7049999.999999983)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 30203125.0, _13)",
+      "answers": [
+        "struct('$pl:round', 30203125.0, 30203125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 30203125.0)",
+      "answers": [
+        "struct('$pl:real', 30203125.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "milk_supported('late_lactation', K)",
+      "answers": [
+        "milk_supported('late_lactation', 24.375)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "energy_status('late_lactation', L)",
+      "answers": [
+        "energy_status('late_lactation', 'positive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 20400000.000000007, _12)",
+      "answers": [
+        "struct('$pl:round', 20400000.000000007, 20400000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 20400000.000000007)",
+      "answers": [
+        "struct('$pl:real', 20400000.000000007)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 24375000.0, _13)",
+      "answers": [
+        "struct('$pl:round', 24375000.0, 24375000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 24375000.0)",
+      "answers": [
+        "struct('$pl:real', 24375000.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "milk_supported('pasture', K)",
+      "answers": [
+        "milk_supported('pasture', 11.499999999999998)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "energy_status('pasture', L)",
+      "answers": [
+        "energy_status('pasture', 'near')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', -8000000.000000014, _12)",
+      "answers": [
+        "struct('$pl:round', -8000000.000000014, -8000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', -8000000.000000014)",
+      "answers": [
+        "struct('$pl:real', -8000000.000000014)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 11499999.999999998, _13)",
+      "answers": [
+        "struct('$pl:round', 11499999.999999998, 11500000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 11499999.999999998)",
+      "answers": [
+        "struct('$pl:real', 11499999.999999998)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "supply(O, P)",
+      "answers": [
+        "supply('early_lactation', 136.5)",
+        "supply('mid_lactation', 146.25)",
+        "supply('late_lactation', 130.0)",
+        "supply('pasture', 84.8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "requirement('early_lactation', Q)",
+      "answers": [
+        "requirement('early_lactation', 180.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "requirement('mid_lactation', Q)",
+      "answers": [
+        "requirement('mid_lactation', 139.20000000000002)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "requirement('late_lactation', Q)",
+      "answers": [
+        "requirement('late_lactation', 109.6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "requirement('pasture', Q)",
+      "answers": [
+        "requirement('pasture', 92.80000000000001)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "maintenance(R, S)",
+      "answers": [
+        "maintenance('early_lactation', 52.0)",
+        "maintenance('mid_lactation', 49.6)",
+        "maintenance('late_lactation', 52.0)",
+        "maintenance('pasture', 48.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "milk_energy('early_lactation', T)",
+      "answers": [
+        "milk_energy('early_lactation', 128.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "milk_energy('mid_lactation', T)",
+      "answers": [
+        "milk_energy('mid_lactation', 89.60000000000001)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "milk_energy('late_lactation', T)",
+      "answers": [
+        "milk_energy('late_lactation', 57.6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "milk_energy('pasture', T)",
+      "answers": [
+        "milk_energy('pasture', 44.800000000000004)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "maintenance('early_lactation', U)",
+      "answers": [
+        "maintenance('early_lactation', 52.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "maintenance('mid_lactation', U)",
+      "answers": [
+        "maintenance('mid_lactation', 49.6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "maintenance('late_lactation', U)",
+      "answers": [
+        "maintenance('late_lactation', 52.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "maintenance('pasture', U)",
+      "answers": [
+        "maintenance('pasture', 48.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 2)",
+      "answers": [
+        "struct('$pl:check', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "balance('early_lactation', V)",
+      "answers": [
+        "balance('early_lactation', -43.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "balance('mid_lactation', W)",
+      "answers": [
+        "balance('mid_lactation', 7.049999999999983)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "balance('late_lactation', X)",
+      "answers": [
+        "balance('late_lactation', 20.400000000000006)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "balance('pasture', Y)",
+      "answers": [
+        "balance('pasture', -8.000000000000014)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "energy_status('mid_lactation', 'near')",
+      "answers": [
+        "energy_status('mid_lactation', 'near')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "energy_status('late_lactation', 'positive')",
+      "answers": [
+        "energy_status('late_lactation', 'positive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "energy_status('pasture', 'near')",
+      "answers": [
+        "energy_status('pasture', 'near')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 10)",
+      "answers": [
+        "struct('$pl:check', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['early_lactation', -43.5, 26.40625, 'negative'], ['late_lactation', 20.4, 24.375, 'positive'], ['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], _25)",
+      "answers": [
+        "struct('$pl:distinct', [['early_lactation', -43.5, 26.40625, 'negative'], ['late_lactation', 20.4, 24.375, 'positive'], ['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], [['early_lactation', -43.5, 26.40625, 'negative'], ['late_lactation', 20.4, 24.375, 'positive'], ['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['late_lactation', 20.4, 24.375, 'positive'], ['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], A1)",
+      "answers": [
+        "struct('$pl:distinct', [['late_lactation', 20.4, 24.375, 'positive'], ['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], [['late_lactation', 20.4, 24.375, 'positive'], ['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], B1)",
+      "answers": [
+        "struct('$pl:distinct', [['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], [['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['pasture', -8.0, 11.5, 'near']], C1)",
+      "answers": [
+        "struct('$pl:distinct', [['pasture', -8.0, 11.5, 'near']], [['pasture', -8.0, 11.5, 'near']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['early_lactation', -43.5, 26.40625, 'negative'], ['late_lactation', 20.4, 24.375, 'positive'], ['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], _29)",
+      "answers": [
+        "struct('$pl:count', [['early_lactation', -43.5, 26.40625, 'negative'], ['late_lactation', 20.4, 24.375, 'positive'], ['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['early_lactation', -43.5, 26.40625, 'negative'], ['late_lactation', 20.4, 24.375, 'positive'], ['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], 0, E1)",
+      "answers": [
+        "struct('$pl:count', [['early_lactation', -43.5, 26.40625, 'negative'], ['late_lactation', 20.4, 24.375, 'positive'], ['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], 0, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['late_lactation', 20.4, 24.375, 'positive'], ['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], 1, F1)",
+      "answers": [
+        "struct('$pl:count', [['late_lactation', 20.4, 24.375, 'positive'], ['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], 1, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], 2, G1)",
+      "answers": [
+        "struct('$pl:count', [['mid_lactation', 7.05, 30.203125, 'near'], ['pasture', -8.0, 11.5, 'near']], 2, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['pasture', -8.0, 11.5, 'near']], 3, H1)",
+      "answers": [
+        "struct('$pl:count', [['pasture', -8.0, 11.5, 'near']], 3, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 4, I1)",
+      "answers": [
+        "struct('$pl:count', [], 4, 4)"
+      ]
+    }
+  ]
+}

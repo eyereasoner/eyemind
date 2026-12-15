@@ -1,0 +1,50 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "append([], ['a', 'b'], ['a', 'b'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "append(['a'], ['b'], ['a', 'b'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "append(['a', 'b'], [], ['a', 'b'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "matching_pair(pair('same', 'same'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "head_tail(['a', 'b', 'c'], 'a', ['b', 'c'])"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(A, B, ['a', 'b'])",
+      "answers": [
+        "append([], ['a', 'b'], ['a', 'b'])",
+        "append(['a'], ['b'], ['a', 'b'])",
+        "append(['a', 'b'], [], ['a', 'b'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(C, D, ['b'])",
+      "answers": [
+        "append([], ['b'], ['b'])",
+        "append(['b'], [], ['b'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(E, F, [])",
+      "answers": [
+        "append([], [], [])"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "allowed('alice', 'read')"
+    },
+    {
+      "@type": "Claim",
+      "term": "allowed('alice', 'write')"
+    },
+    {
+      "@type": "Claim",
+      "term": "allowed('bob', 'read')"
+    },
+    {
+      "@type": "Step",
+      "fact": "allowed('alice', 'read')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "User",
+          "value": "'alice'"
+        },
+        {
+          "variable": "Action",
+          "value": "'read'"
+        }
+      ],
+      "uses": [
+        "candidate('alice', 'read')",
+        "not(suspended('alice'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "candidate('alice', 'read')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "User",
+          "value": "'alice'"
+        },
+        {
+          "variable": "Role",
+          "value": "'editor'"
+        },
+        {
+          "variable": "Action",
+          "value": "'read'"
+        }
+      ],
+      "uses": [
+        "role('alice', 'editor')",
+        "permits('editor', 'read')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "allowed('alice', 'write')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "User",
+          "value": "'alice'"
+        },
+        {
+          "variable": "Action",
+          "value": "'write'"
+        }
+      ],
+      "uses": [
+        "candidate('alice', 'write')",
+        "not(suspended('alice'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "candidate('alice', 'write')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "User",
+          "value": "'alice'"
+        },
+        {
+          "variable": "Role",
+          "value": "'editor'"
+        },
+        {
+          "variable": "Action",
+          "value": "'write'"
+        }
+      ],
+      "uses": [
+        "role('alice', 'editor')",
+        "permits('editor', 'write')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "allowed('bob', 'read')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "User",
+          "value": "'bob'"
+        },
+        {
+          "variable": "Action",
+          "value": "'read'"
+        }
+      ],
+      "uses": [
+        "candidate('bob', 'read')",
+        "not(suspended('bob'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "candidate('bob', 'read')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "User",
+          "value": "'bob'"
+        },
+        {
+          "variable": "Role",
+          "value": "'viewer'"
+        },
+        {
+          "variable": "Action",
+          "value": "'read'"
+        }
+      ],
+      "uses": [
+        "role('bob', 'viewer')",
+        "permits('viewer', 'read')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "candidate('carol', 'read')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "User",
+          "value": "'carol'"
+        },
+        {
+          "variable": "Role",
+          "value": "'editor'"
+        },
+        {
+          "variable": "Action",
+          "value": "'read'"
+        }
+      ],
+      "uses": [
+        "role('carol', 'editor')",
+        "permits('editor', 'read')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "candidate('carol', 'write')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "User",
+          "value": "'carol'"
+        },
+        {
+          "variable": "Role",
+          "value": "'editor'"
+        },
+        {
+          "variable": "Action",
+          "value": "'write'"
+        }
+      ],
+      "uses": [
+        "role('carol', 'editor')",
+        "permits('editor', 'write')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "allowed(A, B)",
+      "facts": [
+        "allowed('alice', 'read')",
+        "allowed('alice', 'write')",
+        "allowed('bob', 'read')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "candidate(A, B)",
+      "facts": [
+        "candidate('alice', 'read')",
+        "candidate('alice', 'write')",
+        "candidate('bob', 'read')",
+        "candidate('carol', 'read')",
+        "candidate('carol', 'write')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "allowed(A, B)",
+      "answers": [
+        "allowed('alice', 'read')",
+        "allowed('alice', 'write')",
+        "allowed('bob', 'read')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate(C, D)",
+      "answers": [
+        "candidate('alice', 'read')",
+        "candidate('alice', 'write')",
+        "candidate('bob', 'read')",
+        "candidate('carol', 'read')",
+        "candidate('carol', 'write')"
+      ]
+    }
+  ]
+}

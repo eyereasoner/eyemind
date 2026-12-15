@@ -1,0 +1,352 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "type_answer('id', fun('t0', 't0'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "type_answer('const', fun('t0', fun('t1', 't0')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "type_answer('apply_id', 'int')"
+    },
+    {
+      "@type": "Claim",
+      "term": "type_answer('compose', fun(fun('t1', 't2'), fun(fun('t0', 't1'), fun('t0', 't2'))))"
+    },
+    {
+      "@type": "Claim",
+      "term": "type_answer('branch', 'int')"
+    },
+    {
+      "@type": "Claim",
+      "term": "type_answer('first_of_pair', 'bool')"
+    },
+    {
+      "@type": "Claim",
+      "term": "type_reason('compose', 'application unifies f with t1 -> t2 and g with t0 -> t1')"
+    },
+    {
+      "@type": "Claim",
+      "term": "type_reason('apply_id', 'the identity function\\'s parameter type is unified with int')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_answer(A, B)",
+      "answers": [
+        "type_answer('id', fun('t0', 't0'))",
+        "type_answer('const', fun('t0', fun('t1', 't0')))",
+        "type_answer('apply_id', 'int')",
+        "type_answer('compose', fun(fun('t1', 't2'), fun(fun('t0', 't1'), fun('t0', 't2'))))",
+        "type_answer('branch', 'int')",
+        "type_answer('first_of_pair', 'bool')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], lam('x', 't0', ref('x')), C)",
+      "answers": [
+        "type_expr([], lam('x', 't0', ref('x')), fun('t0', 't0'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([['x', 't0']], ref('x'), D)",
+      "answers": [
+        "type_expr([['x', 't0']], ref('x'), 't0')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lookup('x', [['x', 't0']], E)",
+      "answers": [
+        "lookup('x', [['x', 't0']], 't0')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], lam('x', 't0', lam('y', 't1', ref('x'))), C)",
+      "answers": [
+        "type_expr([], lam('x', 't0', lam('y', 't1', ref('x'))), fun('t0', fun('t1', 't0')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([['x', 't0']], lam('y', 't1', ref('x')), F)",
+      "answers": [
+        "type_expr([['x', 't0']], lam('y', 't1', ref('x')), fun('t1', 't0'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([['y', 't1'], ['x', 't0']], ref('x'), G)",
+      "answers": [
+        "type_expr([['y', 't1'], ['x', 't0']], ref('x'), 't0')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lookup('x', [['y', 't1'], ['x', 't0']], H)",
+      "answers": [
+        "lookup('x', [['y', 't1'], ['x', 't0']], 't0')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], app(lam('x', 'int', ref('x')), int_lit(42)), C)",
+      "answers": [
+        "type_expr([], app(lam('x', 'int', ref('x')), int_lit(42)), 'int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], lam('x', 'int', ref('x')), fun(I, J))",
+      "answers": [
+        "type_expr([], lam('x', 'int', ref('x')), fun('int', 'int'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([['x', 'int']], ref('x'), K)",
+      "answers": [
+        "type_expr([['x', 'int']], ref('x'), 'int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lookup('x', [['x', 'int']], L)",
+      "answers": [
+        "lookup('x', [['x', 'int']], 'int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], int_lit(42), 'int')",
+      "answers": [
+        "type_expr([], int_lit(42), 'int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], lam('f', fun('t1', 't2'), lam('g', fun('t0', 't1'), lam('x', 't0', app(ref('f'), app(ref('g'), ref('x')))))), C)",
+      "answers": [
+        "type_expr([], lam('f', fun('t1', 't2'), lam('g', fun('t0', 't1'), lam('x', 't0', app(ref('f'), app(ref('g'), ref('x')))))), fun(fun('t1', 't2'), fun(fun('t0', 't1'), fun('t0', 't2'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([['f', fun('t1', 't2')]], lam('g', fun('t0', 't1'), lam('x', 't0', app(ref('f'), app(ref('g'), ref('x'))))), M)",
+      "answers": [
+        "type_expr([['f', fun('t1', 't2')]], lam('g', fun('t0', 't1'), lam('x', 't0', app(ref('f'), app(ref('g'), ref('x'))))), fun(fun('t0', 't1'), fun('t0', 't2')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], lam('x', 't0', app(ref('f'), app(ref('g'), ref('x')))), N)",
+      "answers": [
+        "type_expr([['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], lam('x', 't0', app(ref('f'), app(ref('g'), ref('x')))), fun('t0', 't2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], app(ref('f'), app(ref('g'), ref('x'))), O)",
+      "answers": [
+        "type_expr([['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], app(ref('f'), app(ref('g'), ref('x'))), 't2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], ref('f'), fun(P, Q))",
+      "answers": [
+        "type_expr([['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], ref('f'), fun('t1', 't2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lookup('f', [['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], fun(R, S))",
+      "answers": [
+        "lookup('f', [['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], fun('t1', 't2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lookup('f', [['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], fun(T, U))",
+      "answers": [
+        "lookup('f', [['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], fun('t1', 't2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lookup('f', [['f', fun('t1', 't2')]], fun(V, W))",
+      "answers": [
+        "lookup('f', [['f', fun('t1', 't2')]], fun('t1', 't2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], app(ref('g'), ref('x')), 't1')",
+      "answers": [
+        "type_expr([['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], app(ref('g'), ref('x')), 't1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], ref('g'), fun(X, 't1'))",
+      "answers": [
+        "type_expr([['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], ref('g'), fun('t0', 't1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lookup('g', [['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], fun(Y, 't1'))",
+      "answers": [
+        "lookup('g', [['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], fun('t0', 't1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lookup('g', [['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], fun(Z, 't1'))",
+      "answers": [
+        "lookup('g', [['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], fun('t0', 't1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], ref('x'), 't0')",
+      "answers": [
+        "type_expr([['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], ref('x'), 't0')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lookup('x', [['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], 't0')",
+      "answers": [
+        "lookup('x', [['x', 't0'], ['g', fun('t0', 't1')], ['f', fun('t1', 't2')]], 't0')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], cond(bool_lit('true'), add(int_lit(20), int_lit(22)), int_lit(0)), C)",
+      "answers": [
+        "type_expr([], cond(bool_lit('true'), add(int_lit(20), int_lit(22)), int_lit(0)), 'int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], bool_lit('true'), 'bool')",
+      "answers": [
+        "type_expr([], bool_lit('true'), 'bool')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], add(int_lit(20), int_lit(22)), A1)",
+      "answers": [
+        "type_expr([], add(int_lit(20), int_lit(22)), 'int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], int_lit(20), 'int')",
+      "answers": [
+        "type_expr([], int_lit(20), 'int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], int_lit(22), 'int')",
+      "answers": [
+        "type_expr([], int_lit(22), 'int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], int_lit(0), 'int')",
+      "answers": [
+        "type_expr([], int_lit(0), 'int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], fst(pair(bool_lit('true'), int_lit(7))), C)",
+      "answers": [
+        "type_expr([], fst(pair(bool_lit('true'), int_lit(7))), 'bool')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], pair(bool_lit('true'), int_lit(7)), pair(B1, _28))",
+      "answers": [
+        "type_expr([], pair(bool_lit('true'), int_lit(7)), pair('bool', 'int'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], bool_lit('true'), D1)",
+      "answers": [
+        "type_expr([], bool_lit('true'), 'bool')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], int_lit(7), E1)",
+      "answers": [
+        "type_expr([], int_lit(7), 'int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_reason(F1, G1)",
+      "answers": [
+        "type_reason('compose', 'application unifies f with t1 -> t2 and g with t0 -> t1')",
+        "type_reason('apply_id', 'the identity function\\'s parameter type is unified with int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_answer('compose', _33)",
+      "answers": [
+        "type_answer('compose', fun(fun('t1', 't2'), fun(fun('t0', 't1'), fun('t0', 't2'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_answer('apply_id', 'int')",
+      "answers": [
+        "type_answer('apply_id', 'int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], app(lam('x', 'int', ref('x')), int_lit(42)), 'int')",
+      "answers": [
+        "type_expr([], app(lam('x', 'int', ref('x')), int_lit(42)), 'int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([], lam('x', 'int', ref('x')), fun(I1, 'int'))",
+      "answers": [
+        "type_expr([], lam('x', 'int', ref('x')), fun('int', 'int'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type_expr([['x', 'int']], ref('x'), 'int')",
+      "answers": [
+        "type_expr([['x', 'int']], ref('x'), 'int')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lookup('x', [['x', 'int']], 'int')",
+      "answers": [
+        "lookup('x', [['x', 'int']], 'int')"
+      ]
+    }
+  ]
+}

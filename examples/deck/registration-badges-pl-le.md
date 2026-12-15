@@ -1,6 +1,6 @@
 # Identyfikatory gości
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-en-le)
 
@@ -32,5 +32,5 @@ Werdykt **checked** potwierdza oba identyfikatory i znajduje Boba na podstawie j
 
 ```sh
 node bin/eyemind.js examples/registration-badges-pl.le
-node bin/eyemind.js --check-proof examples/proof/registration-badges-pl-le.js examples/registration-badges-pl.le
+node bin/eyemind.js --check-proof examples/proof/registration-badges-pl-le.jsonld examples/registration-badges-pl.le
 ```

@@ -2,7 +2,7 @@
 
 *Verandert de teller bij elke klokstap precies één bit?*
 
-[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-nl-le)
+[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-nl-le.jsonld) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-nl-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-en-le)
 
@@ -61,5 +61,5 @@ eigenschap van één bit voldoet.
 
 ```sh
 node bin/eyemind.js examples/gray-code-counter-nl.le
-node bin/eyemind.js --check-proof examples/proof/gray-code-counter-nl-le.js examples/gray-code-counter-nl.le
+node bin/eyemind.js --check-proof examples/proof/gray-code-counter-nl-le.jsonld examples/gray-code-counter-nl.le
 ```

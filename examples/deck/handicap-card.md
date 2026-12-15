@@ -2,7 +2,7 @@
 
 *One Turtle snapshot, an auditable decision and a conflict that remains visible.*
 
-[handicap-card.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/handicap-card.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/handicap-card.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/handicap-card.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/handicap-card.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=handicap-card)
+[handicap-card.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/handicap-card.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/handicap-card.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/handicap-card.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/handicap-card.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=handicap-card)
 
 ---
 
@@ -94,7 +94,7 @@ node bin/eyemind.js --odrl examples/handicap-card.ttl
 node bin/eyemind.js --odrl --program --to jrl examples/handicap-card.ttl > /tmp/handicap-card.jsonld
 node bin/eyemind.js --to eyemind /tmp/handicap-card.jsonld
 node bin/eyemind.js --odrl --proof examples/handicap-card.ttl
-node bin/eyemind.js --odrl --check-proof examples/proof/handicap-card.js examples/handicap-card.ttl
+node bin/eyemind.js --odrl --check-proof examples/proof/handicap-card.jsonld examples/handicap-card.ttl
 ```
 
 Change Bob's hold to `false`: both requests become allowed and the conflict

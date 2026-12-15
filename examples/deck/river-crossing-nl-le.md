@@ -1,6 +1,6 @@
 # Wolf, geit en kool
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le)
 
@@ -31,5 +31,5 @@ Het oordeel **checked** bevestigt twee plannen met zeven overtochten. In beide g
 
 ```sh
 node bin/eyemind.js examples/river-crossing-nl.le
-node bin/eyemind.js --check-proof examples/proof/river-crossing-nl-le.js examples/river-crossing-nl.le
+node bin/eyemind.js --check-proof examples/proof/river-crossing-nl-le.jsonld examples/river-crossing-nl.le
 ```

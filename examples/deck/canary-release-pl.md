@@ -2,7 +2,7 @@
 
 *Float arithmetic and comparisons recommend a rollback when a canary's error rate exceeds its budget.*
 
-[canary-release-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/canary-release-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/canary-release-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/canary-release-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/canary-release-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=canary-release-pl)
+[canary-release-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/canary-release-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/canary-release-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/canary-release-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/canary-release-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=canary-release-pl)
 
 ## The question
 
@@ -74,5 +74,5 @@ with.
 ```sh
 node bin/eyemind.js examples/canary-release-pl.pl
 node bin/eyemind.js --proof examples/canary-release-pl.pl
-node bin/eyemind.js --check-proof examples/proof/canary-release-pl.js examples/canary-release-pl.pl
+node bin/eyemind.js --check-proof examples/proof/canary-release-pl.jsonld examples/canary-release-pl.pl
 ```

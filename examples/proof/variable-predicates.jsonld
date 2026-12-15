@@ -1,0 +1,114 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "t('alice', 'name', 'Alice')"
+    },
+    {
+      "@type": "Claim",
+      "term": "t('alice', 'age', 30)"
+    },
+    {
+      "@type": "Step",
+      "fact": "t('alice', 'name', 'Alice')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'alice'"
+        },
+        {
+          "variable": "Source",
+          "value": "'source_name'"
+        },
+        {
+          "variable": "O",
+          "value": "'Alice'"
+        },
+        {
+          "variable": "Target",
+          "value": "'name'"
+        }
+      ],
+      "uses": [
+        "t('alice', 'source_name', 'Alice')",
+        "maps('source_name', 'name')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "t('alice', 'source_name', 'Alice')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "t('alice', 'age', 30)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'alice'"
+        },
+        {
+          "variable": "Source",
+          "value": "'source_age'"
+        },
+        {
+          "variable": "O",
+          "value": "30"
+        },
+        {
+          "variable": "Target",
+          "value": "'age'"
+        }
+      ],
+      "uses": [
+        "t('alice', 'source_age', 30)",
+        "maps('source_age', 'age')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "t('alice', 'source_age', 30)",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "t(A, B, C)",
+      "facts": [
+        "t('alice', 'name', 'Alice')",
+        "t('alice', 'age', 30)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('alice', 'name', A)",
+      "answers": [
+        "t('alice', 'name', 'Alice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t(B, C, D)",
+      "answers": [
+        "t('alice', 'name', 'Alice')",
+        "t('alice', 'age', 30)",
+        "t('alice', 'source_name', 'Alice')",
+        "t('alice', 'source_age', 30)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('alice', 'age', E)",
+      "answers": [
+        "t('alice', 'age', 30)"
+      ]
+    }
+  ]
+}

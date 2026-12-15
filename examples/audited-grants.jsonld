@@ -9,9 +9,9 @@
     {
       "@type": "FactsFrom",
       "comment": "The policy's proof and its check report, as facts: the proof's claims, and each of its records as proof_record(Record); the report's answers and its verdict.",
-      "document": "proof/grant-policy.js"
+      "document": "proof/grant-policy.jsonld"
     },
-    { "@type": "FactsFrom", "document": "check/grant-policy.js" },
+    { "@type": "FactsFrom", "document": "check/grant-policy.jsonld" },
     {
       "@type": "Fact",
       "comment": "Where each income figure came from.",

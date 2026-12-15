@@ -2,7 +2,7 @@
 
 *A cantilever under an end load bends 3.90625 mm, within its 5 mm limit.*
 
-[beam-deflection-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-deflection-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-deflection-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-deflection-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-deflection-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beam-deflection-pl)
+[beam-deflection-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-deflection-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-deflection-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-deflection-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-deflection-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beam-deflection-pl)
 
 ## The question
 
@@ -63,5 +63,5 @@ from the beam's single fact.
 ```sh
 node bin/eyemind.js examples/beam-deflection-pl.pl
 node bin/eyemind.js --proof examples/beam-deflection-pl.pl
-node bin/eyemind.js --check-proof examples/proof/beam-deflection-pl.js examples/beam-deflection-pl.pl
+node bin/eyemind.js --check-proof examples/proof/beam-deflection-pl.jsonld examples/beam-deflection-pl.pl
 ```

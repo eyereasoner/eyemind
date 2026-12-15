@@ -2,7 +2,7 @@
 
 *Multiplying huge numbers with nothing but halving, doubling and adding — the way ancient scribes did.*
 
-[peasant.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/peasant.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/peasant.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/peasant.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/peasant.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=peasant)
+[peasant.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/peasant.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/peasant.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/peasant.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/peasant.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=peasant)
 
 ---
 
@@ -189,7 +189,7 @@ digits, computed exactly, since eyemind's integers have no size limit.
 `eyemind --proof` writes down how it reached each answer. The full proof has
 246 lines, the ten claims and 233 call tables, and is 386 KB, mostly the
 huge powers
-([proof/peasant.js](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/peasant.js)).
+([proof/peasant.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/peasant.jsonld)).
 Here are its claims, except the 18,781-digit power, and the complete tables
 for 238 × 13:
 

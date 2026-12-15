@@ -1,6 +1,6 @@
 # Wolf, goat and cabbage
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/wolf-goat-cabbage.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/wolf-goat-cabbage.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/wolf-goat-cabbage.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/wolf-goat-cabbage.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=wolf-goat-cabbage)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/wolf-goat-cabbage.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/wolf-goat-cabbage.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/wolf-goat-cabbage.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/wolf-goat-cabbage.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=wolf-goat-cabbage)
 
 ## The question
 
@@ -59,5 +59,5 @@ program, so minimality is checked rather than assumed, and reports
 ```sh
 node bin/eyemind.js examples/wolf-goat-cabbage.jsonld
 node bin/eyemind.js --proof examples/wolf-goat-cabbage.jsonld
-node bin/eyemind.js --check-proof examples/proof/wolf-goat-cabbage.js examples/wolf-goat-cabbage.jsonld
+node bin/eyemind.js --check-proof examples/proof/wolf-goat-cabbage.jsonld examples/wolf-goat-cabbage.jsonld
 ```

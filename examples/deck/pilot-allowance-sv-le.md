@@ -1,6 +1,6 @@
 # Försök med inkomsttillägg
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-nl-le)
 
@@ -33,5 +33,5 @@ Utlåtandet **checked** bekräftar 12345,68 eurocent för testansökan och ett t
 
 ```sh
 node bin/eyemind.js examples/pilot-allowance-sv.le
-node bin/eyemind.js --check-proof examples/proof/pilot-allowance-sv-le.js examples/pilot-allowance-sv.le
+node bin/eyemind.js --check-proof examples/proof/pilot-allowance-sv-le.jsonld examples/pilot-allowance-sv.le
 ```

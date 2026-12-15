@@ -1,0 +1,1059 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'jonctions', 'bifurcation jointe', 'pointe')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamants', 'bifurcation jointe', 'originale', 'vérifiée')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamants', 'bifurcation jointe', 'fermeture réflexive', 'vérifiée')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamants', 'arc isolé', 'fermeture réflexive', 'vérifiée')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamants', 'arc isolé', 'originale', 'échoue')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamants', 'bifurcation ouverte', 'originale', 'échoue')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamants', 'bifurcation ouverte', 'fermeture réflexive', 'échoue')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'diamants', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'diamants', 'bifurcation jointe', 'originale', 'vérifiée')",
+        "struct('le:answer', 'diamants', 'bifurcation jointe', 'fermeture réflexive', 'vérifiée')",
+        "struct('le:answer', 'diamants', 'arc isolé', 'fermeture réflexive', 'vérifiée')",
+        "struct('le:answer', 'diamants', 'arc isolé', 'originale', 'échoue')",
+        "struct('le:answer', 'diamants', 'bifurcation ouverte', 'originale', 'échoue')",
+        "struct('le:answer', 'diamants', 'bifurcation ouverte', 'originale', 'échoue')",
+        "struct('le:answer', 'diamants', 'bifurcation ouverte', 'originale', 'échoue')",
+        "struct('le:answer', 'diamants', 'bifurcation ouverte', 'originale', 'échoue')",
+        "struct('le:answer', 'diamants', 'bifurcation ouverte', 'fermeture réflexive', 'échoue')",
+        "struct('le:answer', 'diamants', 'bifurcation ouverte', 'fermeture réflexive', 'échoue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_le_verdict_de_le_diamant', 'bifurcation jointe', D, E)",
+      "answers": [
+        "struct('reçoit_le_verdict_de_le_diamant', 'bifurcation jointe', 'originale', 'vérifiée')",
+        "struct('reçoit_le_verdict_de_le_diamant', 'bifurcation jointe', 'fermeture réflexive', 'vérifiée')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', F, ['originale', 'fermeture réflexive'])",
+      "answers": [
+        "struct('le:member', 'originale', ['originale', 'fermeture réflexive'])",
+        "struct('le:member', 'fermeture réflexive', ['originale', 'fermeture réflexive'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', G, ['fermeture réflexive'])",
+      "answers": [
+        "struct('le:member', 'fermeture réflexive', ['fermeture réflexive'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', H, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_une_bifurcation_ouverte('bifurcation jointe', 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', I, J, 'originale')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'racine', 'gauche', 'originale')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'droite', 'originale')",
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'pointe', 'originale')",
+        "avance_vers_dans('bifurcation jointe', 'droite', 'pointe', 'originale')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'racine', K, 'originale')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'racine', 'gauche', 'originale')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'droite', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'gauche', _11, 'originale')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'gauche', 'pointe', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'gauche', M, 'originale')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'pointe', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'gauche', 'pointe', 'originale')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'pointe', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'droite', _11, 'originale')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'droite', 'pointe', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'droite', 'pointe', 'originale')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'droite', 'pointe', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'gauche', _11, 'originale')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'gauche', 'pointe', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'droite', N, 'originale')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'droite', 'pointe', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'droite', _11, 'originale')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'droite', 'pointe', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', _11, 'originale')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'pointe', O, 'originale')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'originale')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_une_bifurcation_ouverte('bifurcation jointe', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', P, Q, 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'racine', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'droite', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'droite', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'droite', 'droite', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'droite', 'droite', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_la_relation', 'bifurcation jointe', R)",
+      "answers": [
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'racine')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'racine')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'gauche')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'droite')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'pointe')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'gauche')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'droite')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'pointe')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'pointe')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'pointe')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'racine', S, 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'racine', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'droite', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'racine', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_la_relation', 'bifurcation jointe', 'racine')",
+      "answers": [
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'racine')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'racine')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'gauche', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'gauche', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'gauche', 'gauche', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'gauche', 'gauche', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'gauche', 'gauche', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'gauche', U, 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_la_relation', 'bifurcation jointe', 'gauche')",
+      "answers": [
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'gauche')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'gauche')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'gauche', 'pointe', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'gauche', 'gauche', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'droite', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'droite', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'droite', 'pointe', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'droite', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'droite', 'gauche', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'racine', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'racine', 'gauche', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'racine', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'racine', 'pointe', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'racine', 'gauche', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'racine', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'gauche', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'gauche', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'droite', V, 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'droite', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'droite', 'droite', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'droite', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_la_relation', 'bifurcation jointe', 'droite')",
+      "answers": [
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'droite')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'droite')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'gauche', 'droite', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'droite', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'droite', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'droite', 'droite', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'droite', 'droite', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'droite', 'droite', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'droite', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'droite', 'droite', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'droite', 'droite', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'droite', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'racine', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'racine', 'droite', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'racine', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'racine', 'droite', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'racine', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'pointe', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'pointe', W, 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_la_relation', 'bifurcation jointe', 'pointe')",
+      "answers": [
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'pointe')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'pointe')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'pointe')",
+        "struct('appartient_à_la_relation', 'bifurcation jointe', 'pointe')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'gauche', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'gauche', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'gauche', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'gauche', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'gauche', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'gauche', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'droite', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'droite', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'droite', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'droite', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'droite', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'pointe', 'droite', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'racine', 'gauche', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'racine', 'gauche', 'gauche', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'racine', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'gauche', 'racine', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'racine', 'droite', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'racine', 'droite', 'droite', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'racine', 'droite', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'droite', 'racine', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'racine', 'racine', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'racine', 'racine', 'gauche', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'racine', 'racine', 'droite', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'racine', 'racine', 'racine', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'racine', 'racine', 'racine', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'racine', 'racine', 'racine', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'racine', 'racine', 'racine', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'racine', 'racine', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'racine', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'pointe', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'pointe', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'pointe', 'gauche', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'pointe', _19, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'pointe', 'pointe', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'droite', 'pointe', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', 'pointe', 'droite', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_une_bifurcation_ouverte('bifurcation jointe', X)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation jointe', Y, Z, A1)",
+      "answers": [
+        "avance_vers_dans('bifurcation jointe', 'racine', 'gauche', 'originale')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'droite', 'originale')",
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'pointe', 'originale')",
+        "avance_vers_dans('bifurcation jointe', 'droite', 'pointe', 'originale')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'originale')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'droite', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'droite', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'droite', 'droite', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'gauche', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'droite', 'droite', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation jointe', 'pointe', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_le_verdict_de_le_diamant', 'arc isolé', D, E)",
+      "answers": [
+        "struct('reçoit_le_verdict_de_le_diamant', 'arc isolé', 'fermeture réflexive', 'vérifiée')",
+        "struct('reçoit_le_verdict_de_le_diamant', 'arc isolé', 'originale', 'échoue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_une_bifurcation_ouverte('arc isolé', 'originale')",
+      "answers": [
+        "a_une_bifurcation_ouverte('arc isolé', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('arc isolé', B1, C1, 'originale')",
+      "answers": [
+        "avance_vers_dans('arc isolé', 'racine', 'gauche', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('arc isolé', 'racine', D1, 'originale')",
+      "answers": [
+        "avance_vers_dans('arc isolé', 'racine', 'gauche', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('arc isolé', 'gauche', 'gauche', _30, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('arc isolé', 'gauche', F1, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_une_bifurcation_ouverte('arc isolé', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('arc isolé', G1, H1, 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('arc isolé', 'racine', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('arc isolé', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('arc isolé', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_la_relation', 'arc isolé', I1)",
+      "answers": [
+        "struct('appartient_à_la_relation', 'arc isolé', 'racine')",
+        "struct('appartient_à_la_relation', 'arc isolé', 'gauche')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('arc isolé', 'racine', J1, 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('arc isolé', 'racine', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('arc isolé', 'racine', 'racine', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_la_relation', 'arc isolé', 'racine')",
+      "answers": [
+        "struct('appartient_à_la_relation', 'arc isolé', 'racine')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('arc isolé', 'gauche', 'gauche', _36, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('arc isolé', 'gauche', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('arc isolé', 'gauche', L1, 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('arc isolé', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_la_relation', 'arc isolé', 'gauche')",
+      "answers": [
+        "struct('appartient_à_la_relation', 'arc isolé', 'gauche')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('arc isolé', 'gauche', 'gauche', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('arc isolé', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('arc isolé', 'gauche', 'racine', _36, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('arc isolé', 'gauche', 'racine', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('arc isolé', 'racine', 'gauche', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('arc isolé', 'racine', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('arc isolé', 'racine', 'gauche', _36, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('arc isolé', 'racine', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('arc isolé', 'gauche', 'racine', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('arc isolé', 'racine', 'racine', _36, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('arc isolé', 'racine', 'racine', 'gauche', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('arc isolé', 'racine', 'racine', 'racine', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('arc isolé', 'racine', 'racine', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('arc isolé', 'racine', 'racine', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_une_bifurcation_ouverte('arc isolé', M1)",
+      "answers": [
+        "a_une_bifurcation_ouverte('arc isolé', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('arc isolé', N1, O1, P1)",
+      "answers": [
+        "avance_vers_dans('arc isolé', 'racine', 'gauche', 'originale')",
+        "avance_vers_dans('arc isolé', 'racine', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('arc isolé', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('arc isolé', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_le_verdict_de_le_diamant', 'bifurcation ouverte', D, E)",
+      "answers": [
+        "struct('reçoit_le_verdict_de_le_diamant', 'bifurcation ouverte', 'originale', 'échoue')",
+        "struct('reçoit_le_verdict_de_le_diamant', 'bifurcation ouverte', 'originale', 'échoue')",
+        "struct('reçoit_le_verdict_de_le_diamant', 'bifurcation ouverte', 'originale', 'échoue')",
+        "struct('reçoit_le_verdict_de_le_diamant', 'bifurcation ouverte', 'originale', 'échoue')",
+        "struct('reçoit_le_verdict_de_le_diamant', 'bifurcation ouverte', 'fermeture réflexive', 'échoue')",
+        "struct('reçoit_le_verdict_de_le_diamant', 'bifurcation ouverte', 'fermeture réflexive', 'échoue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_une_bifurcation_ouverte('bifurcation ouverte', 'originale')",
+      "answers": [
+        "a_une_bifurcation_ouverte('bifurcation ouverte', 'originale')",
+        "a_une_bifurcation_ouverte('bifurcation ouverte', 'originale')",
+        "a_une_bifurcation_ouverte('bifurcation ouverte', 'originale')",
+        "a_une_bifurcation_ouverte('bifurcation ouverte', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', Q1, R1, 'originale')",
+      "answers": [
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'gauche', 'originale')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'droite', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'racine', S1, 'originale')",
+      "answers": [
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'gauche', 'originale')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'droite', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'gauche', 'gauche', _45, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'gauche', U1, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'gauche', 'droite', _45, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'droite', 'gauche', _45, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'droite', V1, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'droite', 'droite', _45, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_une_bifurcation_ouverte('bifurcation ouverte', 'fermeture réflexive')",
+      "answers": [
+        "a_une_bifurcation_ouverte('bifurcation ouverte', 'fermeture réflexive')",
+        "a_une_bifurcation_ouverte('bifurcation ouverte', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', W1, X1, 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'droite', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'gauche', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'droite', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_la_relation', 'bifurcation ouverte', Y1)",
+      "answers": [
+        "struct('appartient_à_la_relation', 'bifurcation ouverte', 'racine')",
+        "struct('appartient_à_la_relation', 'bifurcation ouverte', 'racine')",
+        "struct('appartient_à_la_relation', 'bifurcation ouverte', 'gauche')",
+        "struct('appartient_à_la_relation', 'bifurcation ouverte', 'droite')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'racine', Z1, 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'droite', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'racine', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_la_relation', 'bifurcation ouverte', 'racine')",
+      "answers": [
+        "struct('appartient_à_la_relation', 'bifurcation ouverte', 'racine')",
+        "struct('appartient_à_la_relation', 'bifurcation ouverte', 'racine')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'gauche', 'gauche', _52, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'gauche', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'gauche', B2, 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation ouverte', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_la_relation', 'bifurcation ouverte', 'gauche')",
+      "answers": [
+        "struct('appartient_à_la_relation', 'bifurcation ouverte', 'gauche')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'gauche', 'gauche', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation ouverte', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'gauche', 'droite', _52, 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'droite', 'gauche', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'gauche', 'racine', _52, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'gauche', 'racine', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'racine', 'gauche', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'droite', 'gauche', _52, 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'droite', C2, 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation ouverte', 'droite', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('appartient_à_la_relation', 'bifurcation ouverte', 'droite')",
+      "answers": [
+        "struct('appartient_à_la_relation', 'bifurcation ouverte', 'droite')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'gauche', 'droite', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'droite', 'droite', _52, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'droite', 'droite', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'droite', 'droite', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation ouverte', 'droite', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'droite', 'racine', _52, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'droite', 'racine', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'racine', 'droite', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'racine', 'gauche', _52, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'racine', 'gauche', 'gauche', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'gauche', 'racine', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'racine', 'droite', _52, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'racine', 'droite', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'droite', 'racine', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'racine', 'racine', _52, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'racine', 'racine', 'gauche', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'racine', 'racine', 'droite', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'racine', 'racine', 'racine', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'racine', 'racine', 'racine', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'racine', 'racine', 'racine', 'fermeture réflexive')",
+        "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'racine', 'racine', 'racine', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', 'racine', 'racine', 'fermeture réflexive')",
+      "answers": [
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'racine', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_une_bifurcation_ouverte('bifurcation ouverte', D2)",
+      "answers": [
+        "a_une_bifurcation_ouverte('bifurcation ouverte', 'originale')",
+        "a_une_bifurcation_ouverte('bifurcation ouverte', 'originale')",
+        "a_une_bifurcation_ouverte('bifurcation ouverte', 'originale')",
+        "a_une_bifurcation_ouverte('bifurcation ouverte', 'originale')",
+        "a_une_bifurcation_ouverte('bifurcation ouverte', 'fermeture réflexive')",
+        "a_une_bifurcation_ouverte('bifurcation ouverte', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('bifurcation ouverte', E2, F2, G2)",
+      "answers": [
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'gauche', 'originale')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'droite', 'originale')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'droite', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'racine', 'racine', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'gauche', 'gauche', 'fermeture réflexive')",
+        "avance_vers_dans('bifurcation ouverte', 'droite', 'droite', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'jonctions', H2, I2)",
+      "answers": [
+        "struct('le:answer', 'jonctions', 'bifurcation jointe', 'pointe')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'droite', J2, 'fermeture réflexive')",
+      "answers": [
+        "et_se_rejoignent_en_dans_la_relation('bifurcation jointe', 'gauche', 'droite', 'pointe', 'fermeture réflexive')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('arc isolé', 'gauche', 'droite', J2, 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "avance_vers_dans('arc isolé', 'droite', 'gauche', 'fermeture réflexive')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "et_se_rejoignent_en_dans_la_relation('bifurcation ouverte', 'gauche', 'droite', J2, 'fermeture réflexive')",
+      "answers": []
+    }
+  ]
+}

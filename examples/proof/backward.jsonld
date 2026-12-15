@@ -1,0 +1,40 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "indeed_more_interesting(5, 3)"
+    },
+    {
+      "@type": "Step",
+      "fact": "indeed_more_interesting(5, 3)",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": [
+        "more_interesting(5, 3)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "indeed_more_interesting(A, B)",
+      "facts": [
+        "indeed_more_interesting(5, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "indeed_more_interesting(5, 3)",
+      "answers": [
+        "indeed_more_interesting(5, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "more_interesting(5, 3)",
+      "answers": [
+        "more_interesting(5, 3)"
+      ]
+    }
+  ]
+}

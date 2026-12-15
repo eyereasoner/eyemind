@@ -1,0 +1,18 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 6,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'perguntas', 'catálogo de investigação', ['instâncias de', iri('https://example.org/research-catalog#Study')], 'indivíduos')",
+    "struct('le:answer', 'perguntas', 'catálogo de investigação', ['instâncias de', iri('https://example.org/research-catalog#Replication')], 'indivíduos')",
+    "struct('le:answer', 'perguntas', 'catálogo de investigação', ['instâncias de', iri('https://example.org/research-catalog#Dataset')], 'indivíduos')",
+    "struct('le:answer', 'perguntas', 'catálogo de investigação', ['distinguir', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definição')",
+    "struct('le:answer', 'perguntas', 'catálogo de investigação', ['pares ligados', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'pares')",
+    "struct('le:answer', 'perguntas', 'catálogo de investigação', ['ligações inversas', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'pares correspondentes')"
+  ],
+  "halted": false,
+  "failures": []
+}

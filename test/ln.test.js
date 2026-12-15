@@ -303,7 +303,7 @@ ex:cy ex:toestemming "ja" .`;
     const explained = cli(['--explain', demo]);
     assert.equal(explained.code, 0, explained.stderr);
     assert.match(explained.stdout, /oordeel onvolledig\n    omdat dossier-Milan mist voor EU-handicaptenkaart de score voor gebruik van vervoer/);
-    const checked = cli(['--check-proof', 'examples/proof/mobility-dossiers-nl-le.js', demo]);
+    const checked = cli(['--check-proof', 'examples/proof/mobility-dossiers-nl-le.jsonld', demo]);
     assert.equal(checked.code, 0, checked.stderr);
     assert.match(checked.stdout, /verdict\('checked'\)/);
     assert.match(cli(['--to', 'le', 'test/programs/socrates.jsonld']).stderr, /--to le writes the answers of a Logical English run/);

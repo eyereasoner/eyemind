@@ -1,6 +1,6 @@
 # Property boundary in Amsterdam in Logical English
 
-[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-en-le.js) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-en-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-en-le)
+[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-en-le.jsonld) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-en-le.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-en-le)
 
 [All language versions](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le)
 
@@ -41,7 +41,7 @@ The verdict **checked** confirms that the fictional rule fits the first file’s
 
 ```sh
 node bin/eyemind.js examples/amsterdam-property-boundary-en.le
-node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-en-le.js examples/amsterdam-property-boundary-en.le
+node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-en-le.jsonld examples/amsterdam-property-boundary-en.le
 ```
 
 Change the postcode of `outer-tree` from 1019 to 1018. The local distance of one metre then applies to both files.

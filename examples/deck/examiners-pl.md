@@ -2,7 +2,7 @@
 
 *A fresh examiner is introduced only when no known examiner already satisfies the rule.*
 
-[examiners-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/examiners-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/examiners-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/examiners-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/examiners-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=examiners-pl)
+[examiners-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/examiners-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/examiners-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/examiners-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/examiners-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=examiners-pl)
 
 ## The question
 
@@ -66,5 +66,5 @@ closed under the rules, the witness rule included.
 ```sh
 node bin/eyemind.js examples/examiners-pl.pl
 node bin/eyemind.js --proof examples/examiners-pl.pl
-node bin/eyemind.js --check-proof examples/proof/examiners-pl.js examples/examiners-pl.pl
+node bin/eyemind.js --check-proof examples/proof/examiners-pl.jsonld examples/examiners-pl.pl
 ```

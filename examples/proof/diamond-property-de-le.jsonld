@@ -1,0 +1,1059 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Treffen', 'vereinte Verzweigung', 'Spitze')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Diamanten', 'vereinte Verzweigung', 'ursprünglich', 'erfüllt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Diamanten', 'vereinte Verzweigung', 'reflexive Hülle', 'erfüllt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Diamanten', 'einzelne Kante', 'reflexive Hülle', 'erfüllt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Diamanten', 'einzelne Kante', 'ursprünglich', 'verletzt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Diamanten', 'offene Verzweigung', 'ursprünglich', 'verletzt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Diamanten', 'offene Verzweigung', 'reflexive Hülle', 'verletzt')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Diamanten', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'Diamanten', 'vereinte Verzweigung', 'ursprünglich', 'erfüllt')",
+        "struct('le:answer', 'Diamanten', 'vereinte Verzweigung', 'reflexive Hülle', 'erfüllt')",
+        "struct('le:answer', 'Diamanten', 'einzelne Kante', 'reflexive Hülle', 'erfüllt')",
+        "struct('le:answer', 'Diamanten', 'einzelne Kante', 'ursprünglich', 'verletzt')",
+        "struct('le:answer', 'Diamanten', 'offene Verzweigung', 'ursprünglich', 'verletzt')",
+        "struct('le:answer', 'Diamanten', 'offene Verzweigung', 'ursprünglich', 'verletzt')",
+        "struct('le:answer', 'Diamanten', 'offene Verzweigung', 'ursprünglich', 'verletzt')",
+        "struct('le:answer', 'Diamanten', 'offene Verzweigung', 'ursprünglich', 'verletzt')",
+        "struct('le:answer', 'Diamanten', 'offene Verzweigung', 'reflexive Hülle', 'verletzt')",
+        "struct('le:answer', 'Diamanten', 'offene Verzweigung', 'reflexive Hülle', 'verletzt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_das_Diamanturteil('vereinte Verzweigung', D, E)",
+      "answers": [
+        "hat_das_Diamanturteil('vereinte Verzweigung', 'ursprünglich', 'erfüllt')",
+        "hat_das_Diamanturteil('vereinte Verzweigung', 'reflexive Hülle', 'erfüllt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', F, ['ursprünglich', 'reflexive Hülle'])",
+      "answers": [
+        "struct('le:member', 'ursprünglich', ['ursprünglich', 'reflexive Hülle'])",
+        "struct('le:member', 'reflexive Hülle', ['ursprünglich', 'reflexive Hülle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', G, ['reflexive Hülle'])",
+      "answers": [
+        "struct('le:member', 'reflexive Hülle', ['reflexive Hülle'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', H, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_eine_offene_Verzweigung('vereinte Verzweigung', 'ursprünglich')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', I, 'ursprünglich', J)",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'ursprünglich', 'links')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'ursprünglich', 'rechts')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'ursprünglich', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'ursprünglich', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'ursprünglich', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'ursprünglich', K)",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'ursprünglich', 'links')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'ursprünglich', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'links', _11, 'ursprünglich')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'links', 'Spitze', 'ursprünglich')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'ursprünglich', M)",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'ursprünglich', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'ursprünglich', 'Spitze')",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'ursprünglich', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'rechts', _11, 'ursprünglich')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'rechts', 'Spitze', 'ursprünglich')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'ursprünglich', 'Spitze')",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'ursprünglich', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'links', _11, 'ursprünglich')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'links', 'Spitze', 'ursprünglich')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'ursprünglich', N)",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'ursprünglich', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'rechts', _11, 'ursprünglich')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'rechts', 'Spitze', 'ursprünglich')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', _11, 'ursprünglich')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'ursprünglich')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'ursprünglich', O)",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'ursprünglich', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'ursprünglich', 'Spitze')",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'ursprünglich', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_eine_offene_Verzweigung('vereinte Verzweigung', 'reflexive Hülle')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', P, 'reflexive Hülle', Q)",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'rechts')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', R)",
+      "answers": [
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Wurzel')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Wurzel')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'links')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'rechts')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Spitze')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'links')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'rechts')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Spitze')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Spitze')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', S)",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'rechts')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Wurzel')",
+      "answers": [
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Wurzel')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Wurzel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'links', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'links', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'links', 'links', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'links', 'links', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'links', 'links', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'links', 'links', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', U)",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'links')",
+      "answers": [
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'links')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'Spitze')",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'links')",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'rechts', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'rechts', 'Spitze', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'Spitze')",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'links')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'Wurzel', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'Wurzel', 'links', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'Wurzel', 'links', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'Spitze')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'links')",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'links', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'links', 'Spitze', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', V)",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'rechts')",
+      "answers": [
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'rechts')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'rechts')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'rechts', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'rechts', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'rechts', 'rechts', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'rechts', 'rechts', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'rechts', 'rechts', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'rechts', 'rechts', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'Wurzel', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'Wurzel', 'rechts', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'Wurzel', 'rechts', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'rechts')",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'Spitze', 'Spitze', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', W)",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Spitze')",
+      "answers": [
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Spitze')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Spitze')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Spitze')",
+        "struct('gehört_zu_der_Relation', 'vereinte Verzweigung', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'links', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'links', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'links', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'links', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'links', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'links', 'Spitze', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'rechts', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'rechts', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'rechts', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'rechts', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'rechts', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Spitze', 'rechts', 'Spitze', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'Wurzel', 'links', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Wurzel', 'links', 'links', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Wurzel', 'links', 'links', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'Wurzel')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'Wurzel', 'rechts', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Wurzel', 'rechts', 'rechts', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Wurzel', 'rechts', 'rechts', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'Wurzel')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'Wurzel', 'Wurzel', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Wurzel', 'Wurzel', 'links', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Wurzel', 'Wurzel', 'rechts', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Wurzel', 'Wurzel', 'Wurzel', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Wurzel', 'Wurzel', 'Wurzel', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Wurzel', 'Wurzel', 'Wurzel', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'Wurzel', 'Wurzel', 'Wurzel', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'Spitze', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'Spitze', 'Spitze', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'links')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'Spitze', _19, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'Spitze', 'Spitze', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'rechts', 'Spitze', 'Spitze', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'rechts')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_eine_offene_Verzweigung('vereinte Verzweigung', X)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'vereinte Verzweigung', Y, Z, A1)",
+      "answers": [
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'ursprünglich', 'links')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'ursprünglich', 'rechts')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'ursprünglich', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'ursprünglich', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'ursprünglich', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'rechts')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'links', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')",
+        "struct('führt_in_zu', 'vereinte Verzweigung', 'Spitze', 'reflexive Hülle', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_das_Diamanturteil('einzelne Kante', D, E)",
+      "answers": [
+        "hat_das_Diamanturteil('einzelne Kante', 'reflexive Hülle', 'erfüllt')",
+        "hat_das_Diamanturteil('einzelne Kante', 'ursprünglich', 'verletzt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_eine_offene_Verzweigung('einzelne Kante', 'ursprünglich')",
+      "answers": [
+        "hat_eine_offene_Verzweigung('einzelne Kante', 'ursprünglich')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'einzelne Kante', B1, 'ursprünglich', C1)",
+      "answers": [
+        "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'ursprünglich', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'ursprünglich', D1)",
+      "answers": [
+        "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'ursprünglich', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('einzelne Kante', 'links', 'links', _30, 'ursprünglich')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'einzelne Kante', 'links', 'ursprünglich', F1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_eine_offene_Verzweigung('einzelne Kante', 'reflexive Hülle')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'einzelne Kante', G1, 'reflexive Hülle', H1)",
+      "answers": [
+        "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'einzelne Kante', 'links', 'reflexive Hülle', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_der_Relation', 'einzelne Kante', I1)",
+      "answers": [
+        "struct('gehört_zu_der_Relation', 'einzelne Kante', 'Wurzel')",
+        "struct('gehört_zu_der_Relation', 'einzelne Kante', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'reflexive Hülle', J1)",
+      "answers": [
+        "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'reflexive Hülle', 'Wurzel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_der_Relation', 'einzelne Kante', 'Wurzel')",
+      "answers": [
+        "struct('gehört_zu_der_Relation', 'einzelne Kante', 'Wurzel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('einzelne Kante', 'links', 'links', _36, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('einzelne Kante', 'links', 'links', 'links', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'einzelne Kante', 'links', 'reflexive Hülle', L1)",
+      "answers": [
+        "struct('führt_in_zu', 'einzelne Kante', 'links', 'reflexive Hülle', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_der_Relation', 'einzelne Kante', 'links')",
+      "answers": [
+        "struct('gehört_zu_der_Relation', 'einzelne Kante', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'einzelne Kante', 'links', 'reflexive Hülle', 'links')",
+      "answers": [
+        "struct('führt_in_zu', 'einzelne Kante', 'links', 'reflexive Hülle', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('einzelne Kante', 'links', 'Wurzel', _36, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('einzelne Kante', 'links', 'Wurzel', 'links', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'reflexive Hülle', 'links')",
+      "answers": [
+        "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'reflexive Hülle', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('einzelne Kante', 'Wurzel', 'links', _36, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('einzelne Kante', 'Wurzel', 'links', 'links', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'einzelne Kante', 'links', 'reflexive Hülle', 'Wurzel')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('einzelne Kante', 'Wurzel', 'Wurzel', _36, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('einzelne Kante', 'Wurzel', 'Wurzel', 'links', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('einzelne Kante', 'Wurzel', 'Wurzel', 'Wurzel', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+      "answers": [
+        "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'reflexive Hülle', 'Wurzel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_eine_offene_Verzweigung('einzelne Kante', M1)",
+      "answers": [
+        "hat_eine_offene_Verzweigung('einzelne Kante', 'ursprünglich')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'einzelne Kante', N1, O1, P1)",
+      "answers": [
+        "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'ursprünglich', 'links')",
+        "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'einzelne Kante', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'einzelne Kante', 'links', 'reflexive Hülle', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_das_Diamanturteil('offene Verzweigung', D, E)",
+      "answers": [
+        "hat_das_Diamanturteil('offene Verzweigung', 'ursprünglich', 'verletzt')",
+        "hat_das_Diamanturteil('offene Verzweigung', 'ursprünglich', 'verletzt')",
+        "hat_das_Diamanturteil('offene Verzweigung', 'ursprünglich', 'verletzt')",
+        "hat_das_Diamanturteil('offene Verzweigung', 'ursprünglich', 'verletzt')",
+        "hat_das_Diamanturteil('offene Verzweigung', 'reflexive Hülle', 'verletzt')",
+        "hat_das_Diamanturteil('offene Verzweigung', 'reflexive Hülle', 'verletzt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_eine_offene_Verzweigung('offene Verzweigung', 'ursprünglich')",
+      "answers": [
+        "hat_eine_offene_Verzweigung('offene Verzweigung', 'ursprünglich')",
+        "hat_eine_offene_Verzweigung('offene Verzweigung', 'ursprünglich')",
+        "hat_eine_offene_Verzweigung('offene Verzweigung', 'ursprünglich')",
+        "hat_eine_offene_Verzweigung('offene Verzweigung', 'ursprünglich')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', Q1, 'ursprünglich', R1)",
+      "answers": [
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'ursprünglich', 'links')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'ursprünglich', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'ursprünglich', S1)",
+      "answers": [
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'ursprünglich', 'links')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'ursprünglich', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'links', 'links', _45, 'ursprünglich')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'links', 'ursprünglich', U1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'links', 'rechts', _45, 'ursprünglich')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'rechts', 'links', _45, 'ursprünglich')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'rechts', 'ursprünglich', V1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'rechts', 'rechts', _45, 'ursprünglich')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_eine_offene_Verzweigung('offene Verzweigung', 'reflexive Hülle')",
+      "answers": [
+        "hat_eine_offene_Verzweigung('offene Verzweigung', 'reflexive Hülle')",
+        "hat_eine_offene_Verzweigung('offene Verzweigung', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', W1, 'reflexive Hülle', X1)",
+      "answers": [
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'rechts')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'links', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_der_Relation', 'offene Verzweigung', Y1)",
+      "answers": [
+        "struct('gehört_zu_der_Relation', 'offene Verzweigung', 'Wurzel')",
+        "struct('gehört_zu_der_Relation', 'offene Verzweigung', 'Wurzel')",
+        "struct('gehört_zu_der_Relation', 'offene Verzweigung', 'links')",
+        "struct('gehört_zu_der_Relation', 'offene Verzweigung', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', Z1)",
+      "answers": [
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'rechts')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_der_Relation', 'offene Verzweigung', 'Wurzel')",
+      "answers": [
+        "struct('gehört_zu_der_Relation', 'offene Verzweigung', 'Wurzel')",
+        "struct('gehört_zu_der_Relation', 'offene Verzweigung', 'Wurzel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'links', 'links', _52, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('offene Verzweigung', 'links', 'links', 'links', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'links', 'reflexive Hülle', B2)",
+      "answers": [
+        "struct('führt_in_zu', 'offene Verzweigung', 'links', 'reflexive Hülle', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_der_Relation', 'offene Verzweigung', 'links')",
+      "answers": [
+        "struct('gehört_zu_der_Relation', 'offene Verzweigung', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'links', 'reflexive Hülle', 'links')",
+      "answers": [
+        "struct('führt_in_zu', 'offene Verzweigung', 'links', 'reflexive Hülle', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'links', 'rechts', _52, 'reflexive Hülle')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'rechts', 'reflexive Hülle', 'links')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'links', 'Wurzel', _52, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('offene Verzweigung', 'links', 'Wurzel', 'links', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'links')",
+      "answers": [
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'links')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'rechts', 'links', _52, 'reflexive Hülle')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'rechts', 'reflexive Hülle', C2)",
+      "answers": [
+        "struct('führt_in_zu', 'offene Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('gehört_zu_der_Relation', 'offene Verzweigung', 'rechts')",
+      "answers": [
+        "struct('gehört_zu_der_Relation', 'offene Verzweigung', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'links', 'reflexive Hülle', 'rechts')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'rechts', 'rechts', _52, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('offene Verzweigung', 'rechts', 'rechts', 'rechts', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')",
+      "answers": [
+        "struct('führt_in_zu', 'offene Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'rechts', 'Wurzel', _52, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('offene Verzweigung', 'rechts', 'Wurzel', 'rechts', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'rechts')",
+      "answers": [
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'Wurzel', 'links', _52, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('offene Verzweigung', 'Wurzel', 'links', 'links', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'links', 'reflexive Hülle', 'Wurzel')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'Wurzel', 'rechts', _52, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('offene Verzweigung', 'Wurzel', 'rechts', 'rechts', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'rechts', 'reflexive Hülle', 'Wurzel')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'Wurzel', 'Wurzel', _52, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('offene Verzweigung', 'Wurzel', 'Wurzel', 'links', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('offene Verzweigung', 'Wurzel', 'Wurzel', 'rechts', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('offene Verzweigung', 'Wurzel', 'Wurzel', 'Wurzel', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('offene Verzweigung', 'Wurzel', 'Wurzel', 'Wurzel', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('offene Verzweigung', 'Wurzel', 'Wurzel', 'Wurzel', 'reflexive Hülle')",
+        "und_treffen_sich_bei_in('offene Verzweigung', 'Wurzel', 'Wurzel', 'Wurzel', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+      "answers": [
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_eine_offene_Verzweigung('offene Verzweigung', D2)",
+      "answers": [
+        "hat_eine_offene_Verzweigung('offene Verzweigung', 'ursprünglich')",
+        "hat_eine_offene_Verzweigung('offene Verzweigung', 'ursprünglich')",
+        "hat_eine_offene_Verzweigung('offene Verzweigung', 'ursprünglich')",
+        "hat_eine_offene_Verzweigung('offene Verzweigung', 'ursprünglich')",
+        "hat_eine_offene_Verzweigung('offene Verzweigung', 'reflexive Hülle')",
+        "hat_eine_offene_Verzweigung('offene Verzweigung', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'offene Verzweigung', E2, F2, G2)",
+      "answers": [
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'ursprünglich', 'links')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'ursprünglich', 'rechts')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'rechts')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'Wurzel', 'reflexive Hülle', 'Wurzel')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'links', 'reflexive Hülle', 'links')",
+        "struct('führt_in_zu', 'offene Verzweigung', 'rechts', 'reflexive Hülle', 'rechts')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Treffen', H2, I2)",
+      "answers": [
+        "struct('le:answer', 'Treffen', 'vereinte Verzweigung', 'Spitze')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'rechts', J2, 'reflexive Hülle')",
+      "answers": [
+        "und_treffen_sich_bei_in('vereinte Verzweigung', 'links', 'rechts', 'Spitze', 'reflexive Hülle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('einzelne Kante', 'links', 'rechts', J2, 'reflexive Hülle')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('führt_in_zu', 'einzelne Kante', 'rechts', 'reflexive Hülle', 'links')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "und_treffen_sich_bei_in('offene Verzweigung', 'links', 'rechts', J2, 'reflexive Hülle')",
+      "answers": []
+    }
+  ]
+}

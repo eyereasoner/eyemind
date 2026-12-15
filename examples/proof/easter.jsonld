@@ -1,0 +1,1623 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "easter(2021, [4, 4])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2022, [4, 17])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2023, [4, 9])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2024, [3, 31])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2025, [4, 20])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2026, [4, 5])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2027, [3, 28])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2028, [4, 16])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2029, [4, 1])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2030, [4, 21])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2031, [4, 13])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2032, [3, 28])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2033, [4, 17])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2034, [4, 9])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2035, [3, 25])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2036, [4, 13])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2037, [4, 5])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2038, [4, 25])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2039, [4, 10])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2040, [4, 1])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2041, [4, 21])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2042, [4, 6])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2043, [3, 29])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2044, [4, 17])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2045, [4, 9])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2046, [3, 25])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2047, [4, 14])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2048, [4, 5])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2049, [4, 18])"
+    },
+    {
+      "@type": "Claim",
+      "term": "easter(2050, [4, 10])"
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2021, [4, 4])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2021"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 4]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2021)",
+        "computus(2021, [4, 4])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2022, [4, 17])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2022"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 17]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2022)",
+        "computus(2022, [4, 17])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2023, [4, 9])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2023"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 9]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2023)",
+        "computus(2023, [4, 9])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2024, [3, 31])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2024"
+        },
+        {
+          "variable": "Date",
+          "value": "[3, 31]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2024)",
+        "computus(2024, [3, 31])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2025, [4, 20])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2025"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 20]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2025)",
+        "computus(2025, [4, 20])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2026, [4, 5])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2026"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 5]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2026)",
+        "computus(2026, [4, 5])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2027, [3, 28])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2027"
+        },
+        {
+          "variable": "Date",
+          "value": "[3, 28]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2027)",
+        "computus(2027, [3, 28])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2028, [4, 16])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2028"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 16]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2028)",
+        "computus(2028, [4, 16])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2029, [4, 1])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2029"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 1]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2029)",
+        "computus(2029, [4, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2030, [4, 21])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2030"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 21]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2030)",
+        "computus(2030, [4, 21])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2031, [4, 13])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2031"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 13]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2031)",
+        "computus(2031, [4, 13])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2032, [3, 28])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2032"
+        },
+        {
+          "variable": "Date",
+          "value": "[3, 28]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2032)",
+        "computus(2032, [3, 28])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2033, [4, 17])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2033"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 17]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2033)",
+        "computus(2033, [4, 17])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2034, [4, 9])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2034"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 9]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2034)",
+        "computus(2034, [4, 9])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2035, [3, 25])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2035"
+        },
+        {
+          "variable": "Date",
+          "value": "[3, 25]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2035)",
+        "computus(2035, [3, 25])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2036, [4, 13])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2036"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 13]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2036)",
+        "computus(2036, [4, 13])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2037, [4, 5])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2037"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 5]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2037)",
+        "computus(2037, [4, 5])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2038, [4, 25])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2038"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 25]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2038)",
+        "computus(2038, [4, 25])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2039, [4, 10])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2039"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 10]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2039)",
+        "computus(2039, [4, 10])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2040, [4, 1])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2040"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 1]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2040)",
+        "computus(2040, [4, 1])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2041, [4, 21])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2041"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 21]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2041)",
+        "computus(2041, [4, 21])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2042, [4, 6])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2042"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 6]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2042)",
+        "computus(2042, [4, 6])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2043, [3, 29])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2043"
+        },
+        {
+          "variable": "Date",
+          "value": "[3, 29]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2043)",
+        "computus(2043, [3, 29])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2044, [4, 17])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2044"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 17]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2044)",
+        "computus(2044, [4, 17])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2045, [4, 9])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2045"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 9]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2045)",
+        "computus(2045, [4, 9])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2046, [3, 25])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2046"
+        },
+        {
+          "variable": "Date",
+          "value": "[3, 25]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2046)",
+        "computus(2046, [3, 25])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2047, [4, 14])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2047"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 14]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2047)",
+        "computus(2047, [4, 14])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2048, [4, 5])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2048"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 5]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2048)",
+        "computus(2048, [4, 5])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2049, [4, 18])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2049"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 18]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2049)",
+        "computus(2049, [4, 18])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "easter(2050, [4, 10])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Year",
+          "value": "2050"
+        },
+        {
+          "variable": "Date",
+          "value": "[4, 10]"
+        }
+      ],
+      "uses": [
+        "in_range(2021, 2050, 2050)",
+        "computus(2050, [4, 10])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "easter(A, B)",
+      "facts": [
+        "easter(2021, [4, 4])",
+        "easter(2022, [4, 17])",
+        "easter(2023, [4, 9])",
+        "easter(2024, [3, 31])",
+        "easter(2025, [4, 20])",
+        "easter(2026, [4, 5])",
+        "easter(2027, [3, 28])",
+        "easter(2028, [4, 16])",
+        "easter(2029, [4, 1])",
+        "easter(2030, [4, 21])",
+        "easter(2031, [4, 13])",
+        "easter(2032, [3, 28])",
+        "easter(2033, [4, 17])",
+        "easter(2034, [4, 9])",
+        "easter(2035, [3, 25])",
+        "easter(2036, [4, 13])",
+        "easter(2037, [4, 5])",
+        "easter(2038, [4, 25])",
+        "easter(2039, [4, 10])",
+        "easter(2040, [4, 1])",
+        "easter(2041, [4, 21])",
+        "easter(2042, [4, 6])",
+        "easter(2043, [3, 29])",
+        "easter(2044, [4, 17])",
+        "easter(2045, [4, 9])",
+        "easter(2046, [3, 25])",
+        "easter(2047, [4, 14])",
+        "easter(2048, [4, 5])",
+        "easter(2049, [4, 18])",
+        "easter(2050, [4, 10])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "easter(A, B)",
+      "answers": [
+        "easter(2021, [4, 4])",
+        "easter(2022, [4, 17])",
+        "easter(2023, [4, 9])",
+        "easter(2024, [3, 31])",
+        "easter(2025, [4, 20])",
+        "easter(2026, [4, 5])",
+        "easter(2027, [3, 28])",
+        "easter(2028, [4, 16])",
+        "easter(2029, [4, 1])",
+        "easter(2030, [4, 21])",
+        "easter(2031, [4, 13])",
+        "easter(2032, [3, 28])",
+        "easter(2033, [4, 17])",
+        "easter(2034, [4, 9])",
+        "easter(2035, [3, 25])",
+        "easter(2036, [4, 13])",
+        "easter(2037, [4, 5])",
+        "easter(2038, [4, 25])",
+        "easter(2039, [4, 10])",
+        "easter(2040, [4, 1])",
+        "easter(2041, [4, 21])",
+        "easter(2042, [4, 6])",
+        "easter(2043, [3, 29])",
+        "easter(2044, [4, 17])",
+        "easter(2045, [4, 9])",
+        "easter(2046, [3, 25])",
+        "easter(2047, [4, 14])",
+        "easter(2048, [4, 5])",
+        "easter(2049, [4, 18])",
+        "easter(2050, [4, 10])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2021, 2050, C)",
+      "answers": [
+        "in_range(2021, 2050, 2021)",
+        "in_range(2021, 2050, 2022)",
+        "in_range(2021, 2050, 2023)",
+        "in_range(2021, 2050, 2024)",
+        "in_range(2021, 2050, 2025)",
+        "in_range(2021, 2050, 2026)",
+        "in_range(2021, 2050, 2027)",
+        "in_range(2021, 2050, 2028)",
+        "in_range(2021, 2050, 2029)",
+        "in_range(2021, 2050, 2030)",
+        "in_range(2021, 2050, 2031)",
+        "in_range(2021, 2050, 2032)",
+        "in_range(2021, 2050, 2033)",
+        "in_range(2021, 2050, 2034)",
+        "in_range(2021, 2050, 2035)",
+        "in_range(2021, 2050, 2036)",
+        "in_range(2021, 2050, 2037)",
+        "in_range(2021, 2050, 2038)",
+        "in_range(2021, 2050, 2039)",
+        "in_range(2021, 2050, 2040)",
+        "in_range(2021, 2050, 2041)",
+        "in_range(2021, 2050, 2042)",
+        "in_range(2021, 2050, 2043)",
+        "in_range(2021, 2050, 2044)",
+        "in_range(2021, 2050, 2045)",
+        "in_range(2021, 2050, 2046)",
+        "in_range(2021, 2050, 2047)",
+        "in_range(2021, 2050, 2048)",
+        "in_range(2021, 2050, 2049)",
+        "in_range(2021, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2022, 2050, D)",
+      "answers": [
+        "in_range(2022, 2050, 2022)",
+        "in_range(2022, 2050, 2023)",
+        "in_range(2022, 2050, 2024)",
+        "in_range(2022, 2050, 2025)",
+        "in_range(2022, 2050, 2026)",
+        "in_range(2022, 2050, 2027)",
+        "in_range(2022, 2050, 2028)",
+        "in_range(2022, 2050, 2029)",
+        "in_range(2022, 2050, 2030)",
+        "in_range(2022, 2050, 2031)",
+        "in_range(2022, 2050, 2032)",
+        "in_range(2022, 2050, 2033)",
+        "in_range(2022, 2050, 2034)",
+        "in_range(2022, 2050, 2035)",
+        "in_range(2022, 2050, 2036)",
+        "in_range(2022, 2050, 2037)",
+        "in_range(2022, 2050, 2038)",
+        "in_range(2022, 2050, 2039)",
+        "in_range(2022, 2050, 2040)",
+        "in_range(2022, 2050, 2041)",
+        "in_range(2022, 2050, 2042)",
+        "in_range(2022, 2050, 2043)",
+        "in_range(2022, 2050, 2044)",
+        "in_range(2022, 2050, 2045)",
+        "in_range(2022, 2050, 2046)",
+        "in_range(2022, 2050, 2047)",
+        "in_range(2022, 2050, 2048)",
+        "in_range(2022, 2050, 2049)",
+        "in_range(2022, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2023, 2050, E)",
+      "answers": [
+        "in_range(2023, 2050, 2023)",
+        "in_range(2023, 2050, 2024)",
+        "in_range(2023, 2050, 2025)",
+        "in_range(2023, 2050, 2026)",
+        "in_range(2023, 2050, 2027)",
+        "in_range(2023, 2050, 2028)",
+        "in_range(2023, 2050, 2029)",
+        "in_range(2023, 2050, 2030)",
+        "in_range(2023, 2050, 2031)",
+        "in_range(2023, 2050, 2032)",
+        "in_range(2023, 2050, 2033)",
+        "in_range(2023, 2050, 2034)",
+        "in_range(2023, 2050, 2035)",
+        "in_range(2023, 2050, 2036)",
+        "in_range(2023, 2050, 2037)",
+        "in_range(2023, 2050, 2038)",
+        "in_range(2023, 2050, 2039)",
+        "in_range(2023, 2050, 2040)",
+        "in_range(2023, 2050, 2041)",
+        "in_range(2023, 2050, 2042)",
+        "in_range(2023, 2050, 2043)",
+        "in_range(2023, 2050, 2044)",
+        "in_range(2023, 2050, 2045)",
+        "in_range(2023, 2050, 2046)",
+        "in_range(2023, 2050, 2047)",
+        "in_range(2023, 2050, 2048)",
+        "in_range(2023, 2050, 2049)",
+        "in_range(2023, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2024, 2050, F)",
+      "answers": [
+        "in_range(2024, 2050, 2024)",
+        "in_range(2024, 2050, 2025)",
+        "in_range(2024, 2050, 2026)",
+        "in_range(2024, 2050, 2027)",
+        "in_range(2024, 2050, 2028)",
+        "in_range(2024, 2050, 2029)",
+        "in_range(2024, 2050, 2030)",
+        "in_range(2024, 2050, 2031)",
+        "in_range(2024, 2050, 2032)",
+        "in_range(2024, 2050, 2033)",
+        "in_range(2024, 2050, 2034)",
+        "in_range(2024, 2050, 2035)",
+        "in_range(2024, 2050, 2036)",
+        "in_range(2024, 2050, 2037)",
+        "in_range(2024, 2050, 2038)",
+        "in_range(2024, 2050, 2039)",
+        "in_range(2024, 2050, 2040)",
+        "in_range(2024, 2050, 2041)",
+        "in_range(2024, 2050, 2042)",
+        "in_range(2024, 2050, 2043)",
+        "in_range(2024, 2050, 2044)",
+        "in_range(2024, 2050, 2045)",
+        "in_range(2024, 2050, 2046)",
+        "in_range(2024, 2050, 2047)",
+        "in_range(2024, 2050, 2048)",
+        "in_range(2024, 2050, 2049)",
+        "in_range(2024, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2025, 2050, G)",
+      "answers": [
+        "in_range(2025, 2050, 2025)",
+        "in_range(2025, 2050, 2026)",
+        "in_range(2025, 2050, 2027)",
+        "in_range(2025, 2050, 2028)",
+        "in_range(2025, 2050, 2029)",
+        "in_range(2025, 2050, 2030)",
+        "in_range(2025, 2050, 2031)",
+        "in_range(2025, 2050, 2032)",
+        "in_range(2025, 2050, 2033)",
+        "in_range(2025, 2050, 2034)",
+        "in_range(2025, 2050, 2035)",
+        "in_range(2025, 2050, 2036)",
+        "in_range(2025, 2050, 2037)",
+        "in_range(2025, 2050, 2038)",
+        "in_range(2025, 2050, 2039)",
+        "in_range(2025, 2050, 2040)",
+        "in_range(2025, 2050, 2041)",
+        "in_range(2025, 2050, 2042)",
+        "in_range(2025, 2050, 2043)",
+        "in_range(2025, 2050, 2044)",
+        "in_range(2025, 2050, 2045)",
+        "in_range(2025, 2050, 2046)",
+        "in_range(2025, 2050, 2047)",
+        "in_range(2025, 2050, 2048)",
+        "in_range(2025, 2050, 2049)",
+        "in_range(2025, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2026, 2050, H)",
+      "answers": [
+        "in_range(2026, 2050, 2026)",
+        "in_range(2026, 2050, 2027)",
+        "in_range(2026, 2050, 2028)",
+        "in_range(2026, 2050, 2029)",
+        "in_range(2026, 2050, 2030)",
+        "in_range(2026, 2050, 2031)",
+        "in_range(2026, 2050, 2032)",
+        "in_range(2026, 2050, 2033)",
+        "in_range(2026, 2050, 2034)",
+        "in_range(2026, 2050, 2035)",
+        "in_range(2026, 2050, 2036)",
+        "in_range(2026, 2050, 2037)",
+        "in_range(2026, 2050, 2038)",
+        "in_range(2026, 2050, 2039)",
+        "in_range(2026, 2050, 2040)",
+        "in_range(2026, 2050, 2041)",
+        "in_range(2026, 2050, 2042)",
+        "in_range(2026, 2050, 2043)",
+        "in_range(2026, 2050, 2044)",
+        "in_range(2026, 2050, 2045)",
+        "in_range(2026, 2050, 2046)",
+        "in_range(2026, 2050, 2047)",
+        "in_range(2026, 2050, 2048)",
+        "in_range(2026, 2050, 2049)",
+        "in_range(2026, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2027, 2050, I)",
+      "answers": [
+        "in_range(2027, 2050, 2027)",
+        "in_range(2027, 2050, 2028)",
+        "in_range(2027, 2050, 2029)",
+        "in_range(2027, 2050, 2030)",
+        "in_range(2027, 2050, 2031)",
+        "in_range(2027, 2050, 2032)",
+        "in_range(2027, 2050, 2033)",
+        "in_range(2027, 2050, 2034)",
+        "in_range(2027, 2050, 2035)",
+        "in_range(2027, 2050, 2036)",
+        "in_range(2027, 2050, 2037)",
+        "in_range(2027, 2050, 2038)",
+        "in_range(2027, 2050, 2039)",
+        "in_range(2027, 2050, 2040)",
+        "in_range(2027, 2050, 2041)",
+        "in_range(2027, 2050, 2042)",
+        "in_range(2027, 2050, 2043)",
+        "in_range(2027, 2050, 2044)",
+        "in_range(2027, 2050, 2045)",
+        "in_range(2027, 2050, 2046)",
+        "in_range(2027, 2050, 2047)",
+        "in_range(2027, 2050, 2048)",
+        "in_range(2027, 2050, 2049)",
+        "in_range(2027, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2028, 2050, J)",
+      "answers": [
+        "in_range(2028, 2050, 2028)",
+        "in_range(2028, 2050, 2029)",
+        "in_range(2028, 2050, 2030)",
+        "in_range(2028, 2050, 2031)",
+        "in_range(2028, 2050, 2032)",
+        "in_range(2028, 2050, 2033)",
+        "in_range(2028, 2050, 2034)",
+        "in_range(2028, 2050, 2035)",
+        "in_range(2028, 2050, 2036)",
+        "in_range(2028, 2050, 2037)",
+        "in_range(2028, 2050, 2038)",
+        "in_range(2028, 2050, 2039)",
+        "in_range(2028, 2050, 2040)",
+        "in_range(2028, 2050, 2041)",
+        "in_range(2028, 2050, 2042)",
+        "in_range(2028, 2050, 2043)",
+        "in_range(2028, 2050, 2044)",
+        "in_range(2028, 2050, 2045)",
+        "in_range(2028, 2050, 2046)",
+        "in_range(2028, 2050, 2047)",
+        "in_range(2028, 2050, 2048)",
+        "in_range(2028, 2050, 2049)",
+        "in_range(2028, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2029, 2050, K)",
+      "answers": [
+        "in_range(2029, 2050, 2029)",
+        "in_range(2029, 2050, 2030)",
+        "in_range(2029, 2050, 2031)",
+        "in_range(2029, 2050, 2032)",
+        "in_range(2029, 2050, 2033)",
+        "in_range(2029, 2050, 2034)",
+        "in_range(2029, 2050, 2035)",
+        "in_range(2029, 2050, 2036)",
+        "in_range(2029, 2050, 2037)",
+        "in_range(2029, 2050, 2038)",
+        "in_range(2029, 2050, 2039)",
+        "in_range(2029, 2050, 2040)",
+        "in_range(2029, 2050, 2041)",
+        "in_range(2029, 2050, 2042)",
+        "in_range(2029, 2050, 2043)",
+        "in_range(2029, 2050, 2044)",
+        "in_range(2029, 2050, 2045)",
+        "in_range(2029, 2050, 2046)",
+        "in_range(2029, 2050, 2047)",
+        "in_range(2029, 2050, 2048)",
+        "in_range(2029, 2050, 2049)",
+        "in_range(2029, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2030, 2050, L)",
+      "answers": [
+        "in_range(2030, 2050, 2030)",
+        "in_range(2030, 2050, 2031)",
+        "in_range(2030, 2050, 2032)",
+        "in_range(2030, 2050, 2033)",
+        "in_range(2030, 2050, 2034)",
+        "in_range(2030, 2050, 2035)",
+        "in_range(2030, 2050, 2036)",
+        "in_range(2030, 2050, 2037)",
+        "in_range(2030, 2050, 2038)",
+        "in_range(2030, 2050, 2039)",
+        "in_range(2030, 2050, 2040)",
+        "in_range(2030, 2050, 2041)",
+        "in_range(2030, 2050, 2042)",
+        "in_range(2030, 2050, 2043)",
+        "in_range(2030, 2050, 2044)",
+        "in_range(2030, 2050, 2045)",
+        "in_range(2030, 2050, 2046)",
+        "in_range(2030, 2050, 2047)",
+        "in_range(2030, 2050, 2048)",
+        "in_range(2030, 2050, 2049)",
+        "in_range(2030, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2031, 2050, M)",
+      "answers": [
+        "in_range(2031, 2050, 2031)",
+        "in_range(2031, 2050, 2032)",
+        "in_range(2031, 2050, 2033)",
+        "in_range(2031, 2050, 2034)",
+        "in_range(2031, 2050, 2035)",
+        "in_range(2031, 2050, 2036)",
+        "in_range(2031, 2050, 2037)",
+        "in_range(2031, 2050, 2038)",
+        "in_range(2031, 2050, 2039)",
+        "in_range(2031, 2050, 2040)",
+        "in_range(2031, 2050, 2041)",
+        "in_range(2031, 2050, 2042)",
+        "in_range(2031, 2050, 2043)",
+        "in_range(2031, 2050, 2044)",
+        "in_range(2031, 2050, 2045)",
+        "in_range(2031, 2050, 2046)",
+        "in_range(2031, 2050, 2047)",
+        "in_range(2031, 2050, 2048)",
+        "in_range(2031, 2050, 2049)",
+        "in_range(2031, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2032, 2050, N)",
+      "answers": [
+        "in_range(2032, 2050, 2032)",
+        "in_range(2032, 2050, 2033)",
+        "in_range(2032, 2050, 2034)",
+        "in_range(2032, 2050, 2035)",
+        "in_range(2032, 2050, 2036)",
+        "in_range(2032, 2050, 2037)",
+        "in_range(2032, 2050, 2038)",
+        "in_range(2032, 2050, 2039)",
+        "in_range(2032, 2050, 2040)",
+        "in_range(2032, 2050, 2041)",
+        "in_range(2032, 2050, 2042)",
+        "in_range(2032, 2050, 2043)",
+        "in_range(2032, 2050, 2044)",
+        "in_range(2032, 2050, 2045)",
+        "in_range(2032, 2050, 2046)",
+        "in_range(2032, 2050, 2047)",
+        "in_range(2032, 2050, 2048)",
+        "in_range(2032, 2050, 2049)",
+        "in_range(2032, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2033, 2050, O)",
+      "answers": [
+        "in_range(2033, 2050, 2033)",
+        "in_range(2033, 2050, 2034)",
+        "in_range(2033, 2050, 2035)",
+        "in_range(2033, 2050, 2036)",
+        "in_range(2033, 2050, 2037)",
+        "in_range(2033, 2050, 2038)",
+        "in_range(2033, 2050, 2039)",
+        "in_range(2033, 2050, 2040)",
+        "in_range(2033, 2050, 2041)",
+        "in_range(2033, 2050, 2042)",
+        "in_range(2033, 2050, 2043)",
+        "in_range(2033, 2050, 2044)",
+        "in_range(2033, 2050, 2045)",
+        "in_range(2033, 2050, 2046)",
+        "in_range(2033, 2050, 2047)",
+        "in_range(2033, 2050, 2048)",
+        "in_range(2033, 2050, 2049)",
+        "in_range(2033, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2034, 2050, P)",
+      "answers": [
+        "in_range(2034, 2050, 2034)",
+        "in_range(2034, 2050, 2035)",
+        "in_range(2034, 2050, 2036)",
+        "in_range(2034, 2050, 2037)",
+        "in_range(2034, 2050, 2038)",
+        "in_range(2034, 2050, 2039)",
+        "in_range(2034, 2050, 2040)",
+        "in_range(2034, 2050, 2041)",
+        "in_range(2034, 2050, 2042)",
+        "in_range(2034, 2050, 2043)",
+        "in_range(2034, 2050, 2044)",
+        "in_range(2034, 2050, 2045)",
+        "in_range(2034, 2050, 2046)",
+        "in_range(2034, 2050, 2047)",
+        "in_range(2034, 2050, 2048)",
+        "in_range(2034, 2050, 2049)",
+        "in_range(2034, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2035, 2050, Q)",
+      "answers": [
+        "in_range(2035, 2050, 2035)",
+        "in_range(2035, 2050, 2036)",
+        "in_range(2035, 2050, 2037)",
+        "in_range(2035, 2050, 2038)",
+        "in_range(2035, 2050, 2039)",
+        "in_range(2035, 2050, 2040)",
+        "in_range(2035, 2050, 2041)",
+        "in_range(2035, 2050, 2042)",
+        "in_range(2035, 2050, 2043)",
+        "in_range(2035, 2050, 2044)",
+        "in_range(2035, 2050, 2045)",
+        "in_range(2035, 2050, 2046)",
+        "in_range(2035, 2050, 2047)",
+        "in_range(2035, 2050, 2048)",
+        "in_range(2035, 2050, 2049)",
+        "in_range(2035, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2036, 2050, R)",
+      "answers": [
+        "in_range(2036, 2050, 2036)",
+        "in_range(2036, 2050, 2037)",
+        "in_range(2036, 2050, 2038)",
+        "in_range(2036, 2050, 2039)",
+        "in_range(2036, 2050, 2040)",
+        "in_range(2036, 2050, 2041)",
+        "in_range(2036, 2050, 2042)",
+        "in_range(2036, 2050, 2043)",
+        "in_range(2036, 2050, 2044)",
+        "in_range(2036, 2050, 2045)",
+        "in_range(2036, 2050, 2046)",
+        "in_range(2036, 2050, 2047)",
+        "in_range(2036, 2050, 2048)",
+        "in_range(2036, 2050, 2049)",
+        "in_range(2036, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2037, 2050, S)",
+      "answers": [
+        "in_range(2037, 2050, 2037)",
+        "in_range(2037, 2050, 2038)",
+        "in_range(2037, 2050, 2039)",
+        "in_range(2037, 2050, 2040)",
+        "in_range(2037, 2050, 2041)",
+        "in_range(2037, 2050, 2042)",
+        "in_range(2037, 2050, 2043)",
+        "in_range(2037, 2050, 2044)",
+        "in_range(2037, 2050, 2045)",
+        "in_range(2037, 2050, 2046)",
+        "in_range(2037, 2050, 2047)",
+        "in_range(2037, 2050, 2048)",
+        "in_range(2037, 2050, 2049)",
+        "in_range(2037, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2038, 2050, T)",
+      "answers": [
+        "in_range(2038, 2050, 2038)",
+        "in_range(2038, 2050, 2039)",
+        "in_range(2038, 2050, 2040)",
+        "in_range(2038, 2050, 2041)",
+        "in_range(2038, 2050, 2042)",
+        "in_range(2038, 2050, 2043)",
+        "in_range(2038, 2050, 2044)",
+        "in_range(2038, 2050, 2045)",
+        "in_range(2038, 2050, 2046)",
+        "in_range(2038, 2050, 2047)",
+        "in_range(2038, 2050, 2048)",
+        "in_range(2038, 2050, 2049)",
+        "in_range(2038, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2039, 2050, U)",
+      "answers": [
+        "in_range(2039, 2050, 2039)",
+        "in_range(2039, 2050, 2040)",
+        "in_range(2039, 2050, 2041)",
+        "in_range(2039, 2050, 2042)",
+        "in_range(2039, 2050, 2043)",
+        "in_range(2039, 2050, 2044)",
+        "in_range(2039, 2050, 2045)",
+        "in_range(2039, 2050, 2046)",
+        "in_range(2039, 2050, 2047)",
+        "in_range(2039, 2050, 2048)",
+        "in_range(2039, 2050, 2049)",
+        "in_range(2039, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2040, 2050, V)",
+      "answers": [
+        "in_range(2040, 2050, 2040)",
+        "in_range(2040, 2050, 2041)",
+        "in_range(2040, 2050, 2042)",
+        "in_range(2040, 2050, 2043)",
+        "in_range(2040, 2050, 2044)",
+        "in_range(2040, 2050, 2045)",
+        "in_range(2040, 2050, 2046)",
+        "in_range(2040, 2050, 2047)",
+        "in_range(2040, 2050, 2048)",
+        "in_range(2040, 2050, 2049)",
+        "in_range(2040, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2041, 2050, W)",
+      "answers": [
+        "in_range(2041, 2050, 2041)",
+        "in_range(2041, 2050, 2042)",
+        "in_range(2041, 2050, 2043)",
+        "in_range(2041, 2050, 2044)",
+        "in_range(2041, 2050, 2045)",
+        "in_range(2041, 2050, 2046)",
+        "in_range(2041, 2050, 2047)",
+        "in_range(2041, 2050, 2048)",
+        "in_range(2041, 2050, 2049)",
+        "in_range(2041, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2042, 2050, X)",
+      "answers": [
+        "in_range(2042, 2050, 2042)",
+        "in_range(2042, 2050, 2043)",
+        "in_range(2042, 2050, 2044)",
+        "in_range(2042, 2050, 2045)",
+        "in_range(2042, 2050, 2046)",
+        "in_range(2042, 2050, 2047)",
+        "in_range(2042, 2050, 2048)",
+        "in_range(2042, 2050, 2049)",
+        "in_range(2042, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2043, 2050, Y)",
+      "answers": [
+        "in_range(2043, 2050, 2043)",
+        "in_range(2043, 2050, 2044)",
+        "in_range(2043, 2050, 2045)",
+        "in_range(2043, 2050, 2046)",
+        "in_range(2043, 2050, 2047)",
+        "in_range(2043, 2050, 2048)",
+        "in_range(2043, 2050, 2049)",
+        "in_range(2043, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2044, 2050, Z)",
+      "answers": [
+        "in_range(2044, 2050, 2044)",
+        "in_range(2044, 2050, 2045)",
+        "in_range(2044, 2050, 2046)",
+        "in_range(2044, 2050, 2047)",
+        "in_range(2044, 2050, 2048)",
+        "in_range(2044, 2050, 2049)",
+        "in_range(2044, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2045, 2050, A1)",
+      "answers": [
+        "in_range(2045, 2050, 2045)",
+        "in_range(2045, 2050, 2046)",
+        "in_range(2045, 2050, 2047)",
+        "in_range(2045, 2050, 2048)",
+        "in_range(2045, 2050, 2049)",
+        "in_range(2045, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2046, 2050, B1)",
+      "answers": [
+        "in_range(2046, 2050, 2046)",
+        "in_range(2046, 2050, 2047)",
+        "in_range(2046, 2050, 2048)",
+        "in_range(2046, 2050, 2049)",
+        "in_range(2046, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2047, 2050, C1)",
+      "answers": [
+        "in_range(2047, 2050, 2047)",
+        "in_range(2047, 2050, 2048)",
+        "in_range(2047, 2050, 2049)",
+        "in_range(2047, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2048, 2050, D1)",
+      "answers": [
+        "in_range(2048, 2050, 2048)",
+        "in_range(2048, 2050, 2049)",
+        "in_range(2048, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2049, 2050, E1)",
+      "answers": [
+        "in_range(2049, 2050, 2049)",
+        "in_range(2049, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2050, 2050, F1)",
+      "answers": [
+        "in_range(2050, 2050, 2050)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2021, G1)",
+      "answers": [
+        "computus(2021, [4, 4])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2022, G1)",
+      "answers": [
+        "computus(2022, [4, 17])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2023, G1)",
+      "answers": [
+        "computus(2023, [4, 9])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2024, G1)",
+      "answers": [
+        "computus(2024, [3, 31])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2025, G1)",
+      "answers": [
+        "computus(2025, [4, 20])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2026, G1)",
+      "answers": [
+        "computus(2026, [4, 5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2027, G1)",
+      "answers": [
+        "computus(2027, [3, 28])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2028, G1)",
+      "answers": [
+        "computus(2028, [4, 16])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2029, G1)",
+      "answers": [
+        "computus(2029, [4, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2030, G1)",
+      "answers": [
+        "computus(2030, [4, 21])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2031, G1)",
+      "answers": [
+        "computus(2031, [4, 13])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2032, G1)",
+      "answers": [
+        "computus(2032, [3, 28])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2033, G1)",
+      "answers": [
+        "computus(2033, [4, 17])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2034, G1)",
+      "answers": [
+        "computus(2034, [4, 9])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2035, G1)",
+      "answers": [
+        "computus(2035, [3, 25])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2036, G1)",
+      "answers": [
+        "computus(2036, [4, 13])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2037, G1)",
+      "answers": [
+        "computus(2037, [4, 5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2038, G1)",
+      "answers": [
+        "computus(2038, [4, 25])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2039, G1)",
+      "answers": [
+        "computus(2039, [4, 10])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2040, G1)",
+      "answers": [
+        "computus(2040, [4, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2041, G1)",
+      "answers": [
+        "computus(2041, [4, 21])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2042, G1)",
+      "answers": [
+        "computus(2042, [4, 6])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2043, G1)",
+      "answers": [
+        "computus(2043, [3, 29])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2044, G1)",
+      "answers": [
+        "computus(2044, [4, 17])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2045, G1)",
+      "answers": [
+        "computus(2045, [4, 9])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2046, G1)",
+      "answers": [
+        "computus(2046, [3, 25])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2047, G1)",
+      "answers": [
+        "computus(2047, [4, 14])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2048, G1)",
+      "answers": [
+        "computus(2048, [4, 5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2049, G1)",
+      "answers": [
+        "computus(2049, [4, 18])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "computus(2050, G1)",
+      "answers": [
+        "computus(2050, [4, 10])"
+      ]
+    }
+  ]
+}

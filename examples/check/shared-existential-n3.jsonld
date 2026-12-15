@@ -1,0 +1,14 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 2,
+  "steps": 4,
+  "answers": [
+    "rdf(iri('http://example.org/bob'), iri('http://example.org/beloved'), bnode('n3', 'y'))",
+    "rdf(iri('http://example.org/liz'), iri('http://example.org/beloved'), bnode('n3', 'y'))"
+  ],
+  "halted": false,
+  "failures": []
+}

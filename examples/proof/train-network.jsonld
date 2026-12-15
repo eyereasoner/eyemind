@@ -1,0 +1,163 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "reaches('Amsterdam', 'Amsterdam')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reaches('Amsterdam', 'Brussels')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reaches('Amsterdam', 'Lyon')"
+    },
+    {
+      "@type": "Claim",
+      "term": "reaches('Amsterdam', 'Paris')"
+    },
+    {
+      "@type": "Claim",
+      "term": "ls_result(unreachable('Amsterdam', 'London'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "reaches('Amsterdam', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V_from",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "V_to",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "V_via",
+          "value": "'Brussels'"
+        }
+      ],
+      "uses": [
+        "reaches('Amsterdam', 'Brussels')",
+        "train('Brussels', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reaches('Amsterdam', 'Brussels')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "V_from",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "V_to",
+          "value": "'Brussels'"
+        }
+      ],
+      "uses": [
+        "train('Amsterdam', 'Brussels')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reaches('Amsterdam', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V_from",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "V_to",
+          "value": "'Lyon'"
+        },
+        {
+          "variable": "V_via",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "reaches('Amsterdam', 'Paris')",
+        "train('Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reaches('Amsterdam', 'Paris')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V_from",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "V_to",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "V_via",
+          "value": "'Brussels'"
+        }
+      ],
+      "uses": [
+        "reaches('Amsterdam', 'Brussels')",
+        "train('Brussels', 'Paris')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches('Amsterdam', A)",
+      "answers": [
+        "reaches('Amsterdam', 'Amsterdam')",
+        "reaches('Amsterdam', 'Brussels')",
+        "reaches('Amsterdam', 'Lyon')",
+        "reaches('Amsterdam', 'Paris')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_result(B)",
+      "answers": [
+        "ls_result(unreachable('Amsterdam', 'London'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches('Amsterdam', 'Amsterdam')",
+      "answers": [
+        "reaches('Amsterdam', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches('Amsterdam', 'Brussels')",
+      "answers": [
+        "reaches('Amsterdam', 'Brussels')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches('Amsterdam', 'London')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches('Amsterdam', 'Lyon')",
+      "answers": [
+        "reaches('Amsterdam', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches('Amsterdam', 'Paris')",
+      "answers": [
+        "reaches('Amsterdam', 'Paris')"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/bank#account'), iri('http://example.org/bank#balance'), 65, 'default_graph')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('http://example.org/bank#account'), iri('http://example.org/bank#balance'), 65, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "balance(bnode('state-transitions.jsonld#2', 'c14n5'), 100, E)",
+      "answers": [
+        "balance(bnode('state-transitions.jsonld#2', 'c14n5'), 100, 65)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "balance(bnode('state-transitions.jsonld#2', 'c14n2'), 125, F)",
+      "answers": [
+        "balance(bnode('state-transitions.jsonld#2', 'c14n2'), 125, 65)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "balance(bnode('state-transitions.jsonld#2', 'c14n3'), 85, G)",
+      "answers": [
+        "balance(bnode('state-transitions.jsonld#2', 'c14n3'), 85, 65)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "balance(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 65, H)",
+      "answers": [
+        "balance(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 65, 65)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(65)",
+      "answers": [
+        "ls_object(65)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(65)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(65)",
+      "answers": []
+    }
+  ]
+}

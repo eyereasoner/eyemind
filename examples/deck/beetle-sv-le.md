@@ -1,6 +1,6 @@
 # Bubblan
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=beetle-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=beetle-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
 
@@ -30,5 +30,5 @@ Utlåtandet **checked** bekräftar slutsatsen för båda färgerna.
 
 ```sh
 node bin/eyemind.js examples/beetle-sv.le
-node bin/eyemind.js --check-proof examples/proof/beetle-sv-le.js examples/beetle-sv.le
+node bin/eyemind.js --check-proof examples/proof/beetle-sv-le.jsonld examples/beetle-sv.le
 ```

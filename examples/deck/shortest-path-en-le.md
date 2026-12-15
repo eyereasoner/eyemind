@@ -2,7 +2,7 @@
 
 *Two minimum-cost routes, built as lists, survive a cycle.*
 
-[shortest-path-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/shortest-path-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shortest-path-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shortest-path-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shortest-path-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=shortest-path-en-le)
+[shortest-path-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/shortest-path-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shortest-path-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shortest-path-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shortest-path-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=shortest-path-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-pl-le)
 
@@ -62,7 +62,7 @@ unbounded graph or for a different set of roads.
 node bin/eyemind.js examples/shortest-path-en.le
 node bin/eyemind.js --program examples/shortest-path-en.le > /tmp/shortest-path-en-le.js
 node bin/eyemind.js --proof examples/shortest-path-en.le
-node bin/eyemind.js --check-proof examples/proof/shortest-path-en-le.js examples/shortest-path-en.le
+node bin/eyemind.js --check-proof examples/proof/shortest-path-en-le.jsonld examples/shortest-path-en.le
 node bin/eyemind.js --explain examples/shortest-path-en.le
 ```
 

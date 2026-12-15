@@ -1,6 +1,6 @@
 # Herroeping van een onlineaankoop
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le)
 
@@ -44,7 +44,7 @@ Het oordeel **checked** bevestigt elke termijn, uitsluiting en terugbetaling uit
 
 ```sh
 node bin/eyemind.js examples/consumer-withdrawal-nl.le
-node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-nl-le.js examples/consumer-withdrawal-nl.le
+node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-nl-le.jsonld examples/consumer-withdrawal-nl.le
 ```
 
 Voeg toe dat de goederen van `koffiemachinebestelling` op `2026-04-25` zijn teruggezonden: de winkel mag de terugbetaling dan niet meer inhouden.

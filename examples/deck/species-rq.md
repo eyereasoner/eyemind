@@ -2,7 +2,7 @@
 
 *A SPARQL query counts the animals of each class on the graph OWL 2 RL entails from a small taxonomy.*
 
-[species-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/species-rq.rq) · [data/species-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/species-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/species-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/species-rq.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/species-rq.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=species-rq)
+[species-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/species-rq.rq) · [data/species-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/species-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/species-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/species-rq.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/species-rq.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=species-rq)
 
 ---
 
@@ -112,7 +112,7 @@ From the repository root:
 ```sh
 node bin/eyemind.js --owl2rl examples/species-rq.rq examples/data/species-rq.ttl
 node bin/eyemind.js --owl2rl --proof examples/species-rq.rq examples/data/species-rq.ttl
-node bin/eyemind.js --owl2rl --check-proof examples/proof/species-rq.js examples/species-rq.rq examples/data/species-rq.ttl
+node bin/eyemind.js --owl2rl --check-proof examples/proof/species-rq.jsonld examples/species-rq.rq examples/data/species-rq.ttl
 ```
 
 Leave out `--owl2rl` to query the data alone.

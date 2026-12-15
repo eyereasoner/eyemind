@@ -1,6 +1,6 @@
 # An alert belongs to one observation
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/message-alerts.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/message-alerts.nt) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/message-alerts.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/message-alerts.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/message-alerts.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=message-alerts)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/message-alerts.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/message-alerts.nt) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/message-alerts.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/message-alerts.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/message-alerts.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=message-alerts)
 
 ## The question
 
@@ -56,5 +56,5 @@ to the quads of the replayed log. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/message-alerts.jsonld examples/data/message-alerts.nt
 node bin/eyemind.js --proof examples/message-alerts.jsonld examples/data/message-alerts.nt
-node bin/eyemind.js --check-proof examples/proof/message-alerts.js examples/message-alerts.jsonld examples/data/message-alerts.nt
+node bin/eyemind.js --check-proof examples/proof/message-alerts.jsonld examples/message-alerts.jsonld examples/data/message-alerts.nt
 ```

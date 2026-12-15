@@ -55,9 +55,8 @@ claims and using every statement. Tags index the requirements exercised.
 This section defines the harness manifest, case format and pass criteria.
 Case files are data documents in [LS-SPEC Section 9.1](https://eyereasoner.github.io/eyemind/LS-SPEC#91-accepted-document-syntax).
 A `spec` tag names a numbered section of a specification: `LS-SPEC.9.1` of
-the Logic Script specification, and tags beginning `LE-SPEC.`, `PL-SPEC.` and
-`JRL-SPEC.` those of the Logical English, Prolog and JSON-LD Rules
-specifications. Tags beginning `README.` retain their original prefix and
+the Logic Script specification, including its JSON-LD notation. The tags `LE-SPEC.` and `PL-SPEC.` refer
+to the Logical English and Prolog specifications. Tags beginning `README.` retain their original prefix and
 refer to headings of the command-line reference in the book, such as `README.command-line`,
 `README.json-check-reports` and `README.unused-clauses`. These tags
 distinguish the implementation interface from the language and proof

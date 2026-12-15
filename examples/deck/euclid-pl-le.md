@@ -1,6 +1,6 @@
 # Algorytm Euklidesa
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=euclid-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=euclid-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/euclid-en-le)
 
@@ -37,5 +37,5 @@ Werdykt **checked** potwierdza dzielniki, wielokrotności i skrócone ułamki. N
 
 ```sh
 node bin/eyemind.js examples/euclid-pl.le
-node bin/eyemind.js --check-proof examples/proof/euclid-pl-le.js examples/euclid-pl.le
+node bin/eyemind.js --check-proof examples/proof/euclid-pl-le.jsonld examples/euclid-pl.le
 ```

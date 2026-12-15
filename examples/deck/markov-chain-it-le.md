@@ -1,6 +1,6 @@
 # Passi di una catena di Markov
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/markov-chain-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/markov-chain-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/markov-chain-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/markov-chain-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=markov-chain-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/markov-chain-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/markov-chain-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/markov-chain-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/markov-chain-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=markov-chain-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-en-le)
 
@@ -39,5 +39,5 @@ Il verdetto **checked** conferma i tre aggiornamenti con la matrice valida. Con 
 
 ```sh
 node bin/eyemind.js examples/markov-chain-it.le
-node bin/eyemind.js --check-proof examples/proof/markov-chain-it-le.js examples/markov-chain-it.le
+node bin/eyemind.js --check-proof examples/proof/markov-chain-it-le.jsonld examples/markov-chain-it.le
 ```

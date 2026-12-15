@@ -1,0 +1,87 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "type('ind', 'n10')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(A, 'n10')",
+      "answers": [
+        "type('ind', 'n10')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(B, 'n9')",
+      "answers": [
+        "type('ind', 'n9')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(C, 'n8')",
+      "answers": [
+        "type('ind', 'n8')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(D, 'n7')",
+      "answers": [
+        "type('ind', 'n7')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(E, 'n6')",
+      "answers": [
+        "type('ind', 'n6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(F, 'n5')",
+      "answers": [
+        "type('ind', 'n5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(G, 'n4')",
+      "answers": [
+        "type('ind', 'n4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(H, 'n3')",
+      "answers": [
+        "type('ind', 'n3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(I, 'n2')",
+      "answers": [
+        "type('ind', 'n2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(J, 'n1')",
+      "answers": [
+        "type('ind', 'n1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(K, 'n0')",
+      "answers": [
+        "type('ind', 'n0')"
+      ]
+    }
+  ]
+}

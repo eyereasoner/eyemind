@@ -1,6 +1,6 @@
 # Grafi con nome
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/named-graphs-it.le) · [Dati](https://github.com/eyereasoner/eyemind/blob/main/examples/data/named-graphs-it.trig) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/named-graphs-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/named-graphs-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/named-graphs-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=named-graphs-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/named-graphs-it.le) · [Dati](https://github.com/eyereasoner/eyemind/blob/main/examples/data/named-graphs-it.trig) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/named-graphs-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/named-graphs-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/named-graphs-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=named-graphs-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-en-le)
 
@@ -31,5 +31,5 @@ Il verdetto **checked** conferma i due punteggi con i nomi dei rispettivi grafi.
 
 ```sh
 node bin/eyemind.js examples/named-graphs-it.le examples/data/named-graphs-it.trig
-node bin/eyemind.js --check-proof examples/proof/named-graphs-it-le.js examples/named-graphs-it.le examples/data/named-graphs-it.trig
+node bin/eyemind.js --check-proof examples/proof/named-graphs-it-le.jsonld examples/named-graphs-it.le examples/data/named-graphs-it.trig
 ```

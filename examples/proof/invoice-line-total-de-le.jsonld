@@ -1,0 +1,426 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Summe', 'Einkauf', decimal(58, 1))"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Summe', A, B)",
+      "answers": [
+        "struct('le:answer', 'Summe', 'Einkauf', decimal(58, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ergibt_Euro('Einkauf', 'Rechnung-A', C)",
+      "answers": [
+        "ergibt_Euro('Einkauf', 'Rechnung-A', decimal(58, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [decimal(11, 1), decimal(235, 2), decimal(235, 2)], D)",
+      "answers": [
+        "struct('le:sum', [decimal(11, 1), decimal(235, 2), decimal(235, 2)], decimal(58, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [decimal(235, 2), decimal(235, 2)], E)",
+      "answers": [
+        "struct('le:sum', [decimal(235, 2), decimal(235, 2)], decimal(47, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [decimal(235, 2)], F)",
+      "answers": [
+        "struct('le:sum', [decimal(235, 2)], decimal(235, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [], G)",
+      "answers": [
+        "struct('le:sum', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:is', H, add(0, decimal(235, 2)))",
+      "answers": [
+        "struct('le:is', decimal(235, 2), add(0, decimal(235, 2)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:eval', add(0, decimal(235, 2)), I)",
+      "answers": [
+        "struct('le:eval', add(0, decimal(235, 2)), decimal(235, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:eval_args', [0, decimal(235, 2)], J)",
+      "answers": [
+        "struct('le:eval_args', [0, decimal(235, 2)], [0, decimal(235, 2)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:eval', 0, K)",
+      "answers": [
+        "struct('le:eval', 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:eval_args', [decimal(235, 2)], L)",
+      "answers": [
+        "struct('le:eval_args', [decimal(235, 2)], [decimal(235, 2)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:eval', decimal(235, 2), M)",
+      "answers": [
+        "struct('le:eval', decimal(235, 2), decimal(235, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:eval_args', [], N)",
+      "answers": [
+        "struct('le:eval_args', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:numeric_kind', [0, decimal(235, 2)], O)",
+      "answers": [
+        "struct('le:numeric_kind', [0, decimal(235, 2)], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:has_decimal', [0, decimal(235, 2)])",
+      "answers": [
+        "struct('le:has_decimal', [0, decimal(235, 2)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:has_decimal', [decimal(235, 2)])",
+      "answers": [
+        "struct('le:has_decimal', [decimal(235, 2)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:has_decimal', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:has_float', [0, decimal(235, 2)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:has_float', [decimal(235, 2)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:has_float', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:apply', 'decimal', 'add', [0, decimal(235, 2)], P)",
+      "answers": [
+        "struct('le:apply', 'decimal', 'add', [0, decimal(235, 2)], decimal(235, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_value', 0, Q)",
+      "answers": [
+        "struct('le:srl_decimal_value', 0, decimal(0, 0))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_value', decimal(235, 2), R)",
+      "answers": [
+        "struct('le:srl_decimal_value', decimal(235, 2), decimal(235, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:nonzero_divisor', 'add', decimal(235, 2))",
+      "answers": [
+        "struct('le:nonzero_divisor', 'add', decimal(235, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_calculate', 'add', decimal(0, 0), decimal(235, 2), S)",
+      "answers": [
+        "struct('le:srl_calculate', 'add', decimal(0, 0), decimal(235, 2), decimal(235, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_align', decimal(0, 0), decimal(235, 2), T, U, V)",
+      "answers": [
+        "struct('le:srl_decimal_align', decimal(0, 0), decimal(235, 2), 0, 235, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_float_operand', decimal(0, 0))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_normal', decimal(235, 2), W)",
+      "answers": [
+        "struct('le:srl_decimal_normal', decimal(235, 2), decimal(235, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_normal_', 235, 2, X, Y)",
+      "answers": [
+        "struct('le:srl_decimal_normal_', 235, 2, 235, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:is', Z, add(decimal(235, 2), decimal(235, 2)))",
+      "answers": [
+        "struct('le:is', decimal(47, 1), add(decimal(235, 2), decimal(235, 2)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:eval', add(decimal(235, 2), decimal(235, 2)), A1)",
+      "answers": [
+        "struct('le:eval', add(decimal(235, 2), decimal(235, 2)), decimal(47, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:eval_args', [decimal(235, 2), decimal(235, 2)], B1)",
+      "answers": [
+        "struct('le:eval_args', [decimal(235, 2), decimal(235, 2)], [decimal(235, 2), decimal(235, 2)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:numeric_kind', [decimal(235, 2), decimal(235, 2)], C1)",
+      "answers": [
+        "struct('le:numeric_kind', [decimal(235, 2), decimal(235, 2)], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:has_decimal', [decimal(235, 2), decimal(235, 2)])",
+      "answers": [
+        "struct('le:has_decimal', [decimal(235, 2), decimal(235, 2)])",
+        "struct('le:has_decimal', [decimal(235, 2), decimal(235, 2)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:has_float', [decimal(235, 2), decimal(235, 2)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:apply', 'decimal', 'add', [decimal(235, 2), decimal(235, 2)], D1)",
+      "answers": [
+        "struct('le:apply', 'decimal', 'add', [decimal(235, 2), decimal(235, 2)], decimal(47, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_calculate', 'add', decimal(235, 2), decimal(235, 2), E1)",
+      "answers": [
+        "struct('le:srl_calculate', 'add', decimal(235, 2), decimal(235, 2), decimal(470, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_align', decimal(235, 2), decimal(235, 2), F1, G1, H1)",
+      "answers": [
+        "struct('le:srl_decimal_align', decimal(235, 2), decimal(235, 2), 235, 235, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_float_operand', decimal(235, 2))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_normal', decimal(470, 2), I1)",
+      "answers": [
+        "struct('le:srl_decimal_normal', decimal(470, 2), decimal(47, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_normal_', 470, 2, J1, K1)",
+      "answers": [
+        "struct('le:srl_decimal_normal_', 470, 2, 47, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_normal_', 47, 1, L1, M1)",
+      "answers": [
+        "struct('le:srl_decimal_normal_', 47, 1, 47, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:is', N1, add(decimal(47, 1), decimal(11, 1)))",
+      "answers": [
+        "struct('le:is', decimal(58, 1), add(decimal(47, 1), decimal(11, 1)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:eval', add(decimal(47, 1), decimal(11, 1)), O1)",
+      "answers": [
+        "struct('le:eval', add(decimal(47, 1), decimal(11, 1)), decimal(58, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:eval_args', [decimal(47, 1), decimal(11, 1)], P1)",
+      "answers": [
+        "struct('le:eval_args', [decimal(47, 1), decimal(11, 1)], [decimal(47, 1), decimal(11, 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:eval', decimal(47, 1), Q1)",
+      "answers": [
+        "struct('le:eval', decimal(47, 1), decimal(47, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:eval_args', [decimal(11, 1)], R1)",
+      "answers": [
+        "struct('le:eval_args', [decimal(11, 1)], [decimal(11, 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:eval', decimal(11, 1), S1)",
+      "answers": [
+        "struct('le:eval', decimal(11, 1), decimal(11, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:numeric_kind', [decimal(47, 1), decimal(11, 1)], T1)",
+      "answers": [
+        "struct('le:numeric_kind', [decimal(47, 1), decimal(11, 1)], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:has_decimal', [decimal(47, 1), decimal(11, 1)])",
+      "answers": [
+        "struct('le:has_decimal', [decimal(47, 1), decimal(11, 1)])",
+        "struct('le:has_decimal', [decimal(47, 1), decimal(11, 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:has_decimal', [decimal(11, 1)])",
+      "answers": [
+        "struct('le:has_decimal', [decimal(11, 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:has_float', [decimal(47, 1), decimal(11, 1)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:has_float', [decimal(11, 1)])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:apply', 'decimal', 'add', [decimal(47, 1), decimal(11, 1)], U1)",
+      "answers": [
+        "struct('le:apply', 'decimal', 'add', [decimal(47, 1), decimal(11, 1)], decimal(58, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_value', decimal(47, 1), V1)",
+      "answers": [
+        "struct('le:srl_decimal_value', decimal(47, 1), decimal(47, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_value', decimal(11, 1), W1)",
+      "answers": [
+        "struct('le:srl_decimal_value', decimal(11, 1), decimal(11, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:nonzero_divisor', 'add', decimal(11, 1))",
+      "answers": [
+        "struct('le:nonzero_divisor', 'add', decimal(11, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_calculate', 'add', decimal(47, 1), decimal(11, 1), X1)",
+      "answers": [
+        "struct('le:srl_calculate', 'add', decimal(47, 1), decimal(11, 1), decimal(58, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_align', decimal(47, 1), decimal(11, 1), Y1, Z1, A2)",
+      "answers": [
+        "struct('le:srl_decimal_align', decimal(47, 1), decimal(11, 1), 47, 11, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_float_operand', decimal(47, 1))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_normal', decimal(58, 1), B2)",
+      "answers": [
+        "struct('le:srl_decimal_normal', decimal(58, 1), decimal(58, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:srl_decimal_normal_', 58, 1, C2, D2)",
+      "answers": [
+        "struct('le:srl_decimal_normal_', 58, 1, 58, 1)"
+      ]
+    }
+  ]
+}

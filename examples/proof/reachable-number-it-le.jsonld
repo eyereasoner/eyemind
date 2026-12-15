@@ -1,0 +1,88 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'tre')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 3)",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "3"
+        },
+        {
+          "variable": "B",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('è_raggiungibile', 2)",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 2)",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "2"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('è_raggiungibile', 1)",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 1)",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "1"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('è_raggiungibile', 0)",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 0)",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'tre')",
+      "answers": [
+        "struct('le:answer', 'tre')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 3)",
+      "answers": [
+        "struct('è_raggiungibile', 3)"
+      ]
+    }
+  ]
+}

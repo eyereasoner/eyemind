@@ -1,6 +1,6 @@
 # El Escarabajo con alternativas anidadas
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-en-le)
 
@@ -30,5 +30,5 @@ El veredicto **checked** confirma que cada rama, incluida la azul, justifica la 
 
 ```sh
 node bin/eyemind.js examples/beetle12-es.le
-node bin/eyemind.js --check-proof examples/proof/beetle12-es-le.js examples/beetle12-es.le
+node bin/eyemind.js --check-proof examples/proof/beetle12-es-le.jsonld examples/beetle12-es.le
 ```

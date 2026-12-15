@@ -1,0 +1,204 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['cara'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['ben'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, [])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Step",
+      "fact": "reaches('ada', 'ben')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "From",
+          "value": "'ada'"
+        },
+        {
+          "variable": "To",
+          "value": "'ben'"
+        }
+      ],
+      "uses": [
+        "follows('ada', 'ben')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reaches('ben', 'cara')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "From",
+          "value": "'ben'"
+        },
+        {
+          "variable": "To",
+          "value": "'cara'"
+        }
+      ],
+      "uses": [
+        "follows('ben', 'cara')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reaches('cara', 'ada')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "From",
+          "value": "'cara'"
+        },
+        {
+          "variable": "To",
+          "value": "'ada'"
+        }
+      ],
+      "uses": [
+        "follows('cara', 'ada')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "reaches('ben', 'ada')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "From",
+          "value": "'ben'"
+        },
+        {
+          "variable": "Via",
+          "value": "'cara'"
+        }
+      ],
+      "uses": [
+        "reaches('ben', 'cara')",
+        "follows('cara', 'ada')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "reaches(A, B)",
+      "facts": [
+        "reaches('ada', 'ben')",
+        "reaches('ben', 'cara')",
+        "reaches('cara', 'ada')",
+        "reaches('ben', 'ada')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, ['cara'])",
+        "struct('$pl:answer', 1, ['ben'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches(B, 'ada')",
+      "answers": [
+        "reaches('cara', 'ada')",
+        "reaches('ben', 'ada')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches(C, D)",
+      "answers": [
+        "reaches('ada', 'ben')",
+        "reaches('ben', 'cara')",
+        "reaches('cara', 'ada')",
+        "reaches('ben', 'ada')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [])",
+      "answers": [
+        "struct('$pl:answer', 2, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches('ben', 'ada')",
+      "answers": [
+        "reaches('ben', 'ada')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches('ada', 'ada')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches('cara', 'ada')",
+      "answers": [
+        "reaches('cara', 'ada')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches('ben', 'cara')",
+      "answers": [
+        "reaches('ben', 'cara')"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'egenskab', 'grøn')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rar')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'egenskab', 'rar')"
+    },
+    {
+      "@type": "Step",
+      "fact": "har_egenskaben('Boblen', 'grøn')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        },
+        {
+          "variable": "Y",
+          "value": "'grøn'"
+        },
+        {
+          "variable": "Z",
+          "value": "'blå'"
+        }
+      ],
+      "uses": [
+        "har_egenskaben_eller('Boblen', 'grøn', 'blå')",
+        "udelukker_egenskaben('Boblen', 'blå')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "har_egenskaben_eller('Boblen', 'grøn', 'blå')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        }
+      ],
+      "uses": [
+        "er_en_bil('Boblen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "udelukker_egenskaben('Boblen', 'blå')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'blå'"
+        },
+        {
+          "variable": "Z",
+          "value": "'smuk'"
+        },
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        }
+      ],
+      "uses": [
+        "implicerer('blå', 'smuk')",
+        "udelukker_egenskaben('Boblen', 'smuk')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "udelukker_egenskaben('Boblen', 'smuk')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        }
+      ],
+      "uses": [
+        "er_en_bil('Boblen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "har_egenskaben('Boblen', 'rar')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        },
+        {
+          "variable": "Y",
+          "value": "'rar'"
+        },
+        {
+          "variable": "Z",
+          "value": "'nydelig'"
+        }
+      ],
+      "uses": [
+        "har_egenskaben_eller('Boblen', 'rar', 'nydelig')",
+        "udelukker_egenskaben('Boblen', 'nydelig')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "har_egenskaben_eller('Boblen', 'rar', 'nydelig')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        },
+        {
+          "variable": "W",
+          "value": "'grøn'"
+        },
+        {
+          "variable": "Y",
+          "value": "'rar'"
+        },
+        {
+          "variable": "Z",
+          "value": "'nydelig'"
+        }
+      ],
+      "uses": [
+        "har_egenskaben('Boblen', 'grøn')",
+        "implicerer_eller('grøn', 'rar', 'nydelig')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "udelukker_egenskaben('Boblen', 'nydelig')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nydelig'"
+        },
+        {
+          "variable": "Z",
+          "value": "'smuk'"
+        },
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        }
+      ],
+      "uses": [
+        "implicerer('nydelig', 'smuk')",
+        "udelukker_egenskaben('Boblen', 'smuk')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "har_egenskaben(A, B)",
+      "facts": [
+        "har_egenskaben('Boblen', 'grøn')",
+        "har_egenskaben('Boblen', 'rar')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "har_egenskaben_eller(A, B, C)",
+      "facts": [
+        "har_egenskaben_eller('Boblen', 'grøn', 'blå')",
+        "har_egenskaben_eller('Boblen', 'rar', 'nydelig')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "udelukker_egenskaben(A, B)",
+      "facts": [
+        "udelukker_egenskaben('Boblen', 'smuk')",
+        "udelukker_egenskaben('Boblen', 'nydelig')",
+        "udelukker_egenskaben('Boblen', 'blå')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'rar')",
+      "answers": [
+        "struct('le:answer', 'rar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "er_rar('Boblen')",
+      "answers": [
+        "er_rar('Boblen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_egenskaben('Boblen', 'rar')",
+      "answers": [
+        "har_egenskaben('Boblen', 'rar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_egenskaben_eller(A, B, C)",
+      "answers": [
+        "har_egenskaben_eller('Boblen', 'grøn', 'blå')",
+        "har_egenskaben_eller('Boblen', 'rar', 'nydelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "udelukker_egenskaben('Boblen', 'blå')",
+      "answers": [
+        "udelukker_egenskaben('Boblen', 'blå')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "udelukker_egenskaben('Boblen', 'nydelig')",
+      "answers": [
+        "udelukker_egenskaben('Boblen', 'nydelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "udelukker_egenskaben('Boblen', 'grøn')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "udelukker_egenskaben('Boblen', 'rar')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_egenskaben(D, E)",
+      "answers": [
+        "har_egenskaben('Boblen', 'grøn')",
+        "har_egenskaben('Boblen', 'rar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "udelukker_egenskaben(F, 'smuk')",
+      "answers": [
+        "udelukker_egenskaben('Boblen', 'smuk')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'egenskab', G)",
+      "answers": [
+        "struct('le:answer', 'egenskab', 'grøn')",
+        "struct('le:answer', 'egenskab', 'rar')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_egenskaben('Boblen', H)",
+      "answers": [
+        "har_egenskaben('Boblen', 'grøn')",
+        "har_egenskaben('Boblen', 'rar')"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 *Change one cell of an operation table and find where regrouping gives a different result.*
 
-[associativity-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/associativity-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/associativity-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/associativity-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/associativity-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=associativity-pl)
+[associativity-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/associativity-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/associativity-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/associativity-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/associativity-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=associativity-pl)
 
 ## The question
 
@@ -61,7 +61,7 @@ any counterexample for `cyclic`.
 
 ```sh
 node bin/eyemind.js examples/associativity-pl.pl
-node bin/eyemind.js --check-proof examples/proof/associativity-pl.js examples/associativity-pl.pl
+node bin/eyemind.js --check-proof examples/proof/associativity-pl.jsonld examples/associativity-pl.pl
 ```
 
 Remove `row(cyclic, b, [b, e, a]).` and rerun the example. There is now

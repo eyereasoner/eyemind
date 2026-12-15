@@ -1,6 +1,6 @@
 # Tal, der kan nås
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/reachable-number-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachable-number-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachable-number-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachable-number-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=reachable-number-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/reachable-number-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachable-number-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachable-number-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachable-number-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=reachable-number-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-en-le)
 
@@ -30,5 +30,5 @@ Resultatet **checked** bekræfter udledningen af 3 fra 0.
 
 ```sh
 node bin/eyemind.js --tabling examples/reachable-number-da.le
-node bin/eyemind.js --check-proof examples/proof/reachable-number-da-le.js --tabling examples/reachable-number-da.le
+node bin/eyemind.js --check-proof examples/proof/reachable-number-da-le.jsonld --tabling examples/reachable-number-da.le
 ```

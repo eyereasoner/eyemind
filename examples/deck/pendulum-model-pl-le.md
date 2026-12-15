@@ -1,6 +1,6 @@
 # Model wahadła z wielkościami fizycznymi
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-pl.le) · [Wyniki](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-pl-le.js) · [Raport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-pl.le) · [Wyniki](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-pl-le.jsonld) · [Raport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-en-le)
 
@@ -39,5 +39,5 @@ Werdykt **checked** potwierdza przeliczenie, obliczenie i wyniki obu testów prz
 
 ```sh
 node bin/eyemind.js examples/pendulum-model-pl.le
-node bin/eyemind.js --check-proof examples/proof/pendulum-model-pl-le.js examples/pendulum-model-pl.le
+node bin/eyemind.js --check-proof examples/proof/pendulum-model-pl-le.jsonld examples/pendulum-model-pl.le
 ```

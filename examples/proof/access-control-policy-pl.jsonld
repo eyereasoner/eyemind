@@ -1,0 +1,352 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['PolicyX'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['anyOfTest'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['noneOfTest'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['allOfTest'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Step",
+      "fact": "accepted('PolicyX')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Policy",
+          "value": "'PolicyX'"
+        }
+      ],
+      "uses": [
+        "policy('PolicyX')",
+        "pass('PolicyX', 'allOfTest')",
+        "pass('PolicyX', 'anyOfTest')",
+        "pass('PolicyX', 'noneOfTest')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pass('PolicyX', 'allOfTest')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Policy",
+          "value": "'PolicyX'"
+        }
+      ],
+      "uses": [
+        "policy('PolicyX')",
+        "not(missing_all('PolicyX'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pass('PolicyX', 'anyOfTest')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Policy",
+          "value": "'PolicyX'"
+        }
+      ],
+      "uses": [
+        "policy('PolicyX')",
+        "matched_any('PolicyX')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "matched_any('PolicyX')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "Request",
+          "value": "'test1'"
+        },
+        {
+          "variable": "Policy",
+          "value": "'PolicyX'"
+        },
+        {
+          "variable": "Attribute",
+          "value": "'C'"
+        }
+      ],
+      "uses": [
+        "policy('test1', 'PolicyX')",
+        "policy('PolicyX')",
+        "anyOf('PolicyX', 'C')",
+        "has('test1', 'C')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pass('PolicyX', 'noneOfTest')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Policy",
+          "value": "'PolicyX'"
+        }
+      ],
+      "uses": [
+        "policy('PolicyX')",
+        "not(matched_none('PolicyX'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "accepted(A)",
+      "facts": [
+        "accepted('PolicyX')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "pass(A, B)",
+      "facts": [
+        "pass('PolicyX', 'anyOfTest')",
+        "pass('PolicyX', 'noneOfTest')",
+        "pass('PolicyX', 'allOfTest')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "missing_all(A)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "matched_any(A)",
+      "facts": [
+        "matched_any('PolicyX')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "matched_none(A)",
+      "facts": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, ['PolicyX'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "accepted(B)",
+      "answers": [
+        "accepted('PolicyX')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pass('PolicyX', 'allOfTest')",
+      "answers": [
+        "pass('PolicyX', 'allOfTest')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pass('PolicyX', 'anyOfTest')",
+      "answers": [
+        "pass('PolicyX', 'anyOfTest')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pass('PolicyX', 'noneOfTest')",
+      "answers": [
+        "pass('PolicyX', 'noneOfTest')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "missing_all('PolicyX')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "matched_any('PolicyX')",
+      "answers": [
+        "matched_any('PolicyX')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "matched_none('PolicyX')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [C])",
+      "answers": [
+        "struct('$pl:answer', 2, ['anyOfTest'])",
+        "struct('$pl:answer', 2, ['noneOfTest'])",
+        "struct('$pl:answer', 2, ['allOfTest'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pass('PolicyX', D)",
+      "answers": [
+        "pass('PolicyX', 'anyOfTest')",
+        "pass('PolicyX', 'noneOfTest')",
+        "pass('PolicyX', 'allOfTest')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "accepted('PolicyX')",
+      "answers": [
+        "accepted('PolicyX')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['allOfTest'], ['anyOfTest'], ['noneOfTest']], _4)",
+      "answers": [
+        "struct('$pl:distinct', [['allOfTest'], ['anyOfTest'], ['noneOfTest']], [['allOfTest'], ['anyOfTest'], ['noneOfTest']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['anyOfTest'], ['noneOfTest']], F)",
+      "answers": [
+        "struct('$pl:distinct', [['anyOfTest'], ['noneOfTest']], [['anyOfTest'], ['noneOfTest']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['noneOfTest']], G)",
+      "answers": [
+        "struct('$pl:distinct', [['noneOfTest']], [['noneOfTest']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['allOfTest'], ['anyOfTest'], ['noneOfTest']], _7)",
+      "answers": [
+        "struct('$pl:count', [['allOfTest'], ['anyOfTest'], ['noneOfTest']], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['allOfTest'], ['anyOfTest'], ['noneOfTest']], 0, I)",
+      "answers": [
+        "struct('$pl:count', [['allOfTest'], ['anyOfTest'], ['noneOfTest']], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['anyOfTest'], ['noneOfTest']], 1, J)",
+      "answers": [
+        "struct('$pl:count', [['anyOfTest'], ['noneOfTest']], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['noneOfTest']], 2, K)",
+      "answers": [
+        "struct('$pl:count', [['noneOfTest']], 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 3, L)",
+      "answers": [
+        "struct('$pl:count', [], 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    }
+  ]
+}

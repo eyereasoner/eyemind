@@ -1,6 +1,6 @@
 # Trusted reopening reports
 
-[Bulletin](https://github.com/eyereasoner/eyemind/blob/main/examples/trusted-reports.jsonld) · [Policy](https://github.com/eyereasoner/eyemind/blob/main/examples/data/trusted-reports.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/trusted-reports.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/trusted-reports.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/trusted-reports.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=trusted-reports)
+[Bulletin](https://github.com/eyereasoner/eyemind/blob/main/examples/trusted-reports.jsonld) · [Policy](https://github.com/eyereasoner/eyemind/blob/main/examples/data/trusted-reports.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/trusted-reports.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/trusted-reports.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/trusted-reports.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=trusted-reports)
 
 ## The question
 
@@ -43,7 +43,7 @@ The check ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/trusted-reports.jsonld examples/data/trusted-reports.jsonld
 node bin/eyemind.js --proof examples/trusted-reports.jsonld examples/data/trusted-reports.jsonld
-node bin/eyemind.js --check-proof examples/proof/trusted-reports.js examples/trusted-reports.jsonld examples/data/trusted-reports.jsonld
+node bin/eyemind.js --check-proof examples/proof/trusted-reports.jsonld examples/trusted-reports.jsonld examples/data/trusted-reports.jsonld
 ```
 
 Choose `--explain` in the playground. Change the South Station post's

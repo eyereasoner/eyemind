@@ -1,0 +1,1320 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [1, 3, 3, 5])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Step",
+      "fact": "answer(1, 3, 3, 5)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Whole",
+          "value": "1"
+        },
+        {
+          "variable": "Pair",
+          "value": "3"
+        },
+        {
+          "variable": "Base",
+          "value": "3"
+        },
+        {
+          "variable": "Fixed",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "buggy_list_max([1, 5, 3], 1)",
+        "buggy_list_max([5, 3], 3)",
+        "buggy_list_max([3], 3)",
+        "fixed_list_max([1, 5, 3], 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "buggy_list_max([1, 5, 3], 1)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5, 3]"
+        },
+        {
+          "variable": "Before",
+          "value": "3"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 1, [5, 3])",
+        "buggy_list_max([5, 3], 3)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "le(1, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 1, [5, 3])",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5, 3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:buggy_list_max/2:bf', [1, 5, 3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:buggy_list_max/2:bf', [1, 5, 3])",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "buggy_list_max([5, 3], 3)",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        },
+        {
+          "variable": "Before",
+          "value": "3"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        },
+        {
+          "variable": "M",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 5, [3])",
+        "buggy_list_max([3], 3)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "gt(5, 3)",
+        "unify(3, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 5, [3])",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:buggy_list_max/2:bf', [5, 3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:buggy_list_max/2:bf', [5, 3])",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5, 3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 1, [5, 3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 1, [5, 3])",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5, 3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:buggy_list_max/2:bf', [1, 5, 3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "buggy_list_max([3], 3)",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:buggy_list_max/2:bf', [3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:buggy_list_max/2:bf', [3])",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 5, [3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 5, [3])",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:buggy_list_max/2:bf', [5, 3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fixed_list_max([1, 5, 3], 5)",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5, 3]"
+        },
+        {
+          "variable": "Before",
+          "value": "5"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 1, [5, 3])",
+        "fixed_list_max([5, 3], 5)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "le(1, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 1, [5, 3])",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5, 3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bf', [1, 5, 3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fixed_list_max/2:bf', [1, 5, 3])",
+      "by": "clause(13)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "fixed_list_max([5, 3], 5)",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        },
+        {
+          "variable": "Before",
+          "value": "3"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', 5, [3])",
+        "fixed_list_max([3], 3)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "gt(5, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:1', 5, [3])",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bf', [5, 3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fixed_list_max/2:bf', [5, 3])",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5, 3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 1, [5, 3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 1, [5, 3])",
+      "by": "clause(37)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5, 3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bb', [1, 5, 3], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fixed_list_max/2:bb', [1, 5, 3], 1)",
+      "by": "clause(19)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "fixed_list_max([3], 3)",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bb', [3], 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fixed_list_max/2:bb', [3], 3)",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        },
+        {
+          "variable": "Before",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 3, [3], 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 3, [3], 3)",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        },
+        {
+          "variable": "Before",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bb', [3, 3], 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fixed_list_max/2:bb', [3, 3], 3)",
+      "by": "clause(16)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "fixed_list_max([3, 3], 3)",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        },
+        {
+          "variable": "Before",
+          "value": "3"
+        },
+        {
+          "variable": "_2",
+          "value": "3"
+        },
+        {
+          "variable": "_3",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 3, [3], 3)",
+        "fixed_list_max([3], 3)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "le(3, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:buggy_list_max/2:bf', [])",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 3, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 3, [])",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:buggy_list_max/2:bf', [3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 3, [])",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:buggy_list_max/2:bf', [3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fixed_list_max/2:bf', [3])",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 3, [3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 3, [3])",
+      "by": "clause(37)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bb', [3, 3], 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fixed_list_max/2:bf', [])",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:8:1', 3, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:8:1', 3, [])",
+      "by": "clause(37)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bb', [3], 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:1', 3, [])",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bf', [3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:1', 1, [5, 3])",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5, 3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bf', [1, 5, 3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 3, [])",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bf', [3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 5, [3])",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bf', [5, 3])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fixed_list_max/2:bb', [5, 3], 1)",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5, 3]"
+        },
+        {
+          "variable": "Before",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 1, [5, 3], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 1, [5, 3], 1)",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "1"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5, 3]"
+        },
+        {
+          "variable": "Before",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bb', [1, 5, 3], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fixed_list_max/2:bb', [], 3)",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Before",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 3, [], 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 3, [], 3)",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Before",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bb', [3], 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fixed_list_max/2:bb', [3], 1)",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        },
+        {
+          "variable": "Before",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 5, [3], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 5, [3], 1)",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[3]"
+        },
+        {
+          "variable": "Before",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bb', [5, 3], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fixed_list_max/2:bb', [], 1)",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Before",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 3, [], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 3, [], 1)",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "3"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Before",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fixed_list_max/2:bb', [3], 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "answer(A, B, C, D)",
+      "facts": [
+        "answer(1, 3, 3, 5)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "buggy_list_max(A, B)",
+      "facts": [
+        "buggy_list_max([3], 3)",
+        "buggy_list_max([5, 3], 3)",
+        "buggy_list_max([1, 5, 3], 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "fixed_list_max(A, B)",
+      "facts": [
+        "fixed_list_max([3], 3)",
+        "fixed_list_max([5, 3], 5)",
+        "fixed_list_max([1, 5, 3], 5)",
+        "fixed_list_max([3, 3], 3)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:buggy_list_max/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:buggy_list_max/2:bf', [5, 3])",
+        "struct('$pl:call:buggy_list_max/2:bf', [3])",
+        "struct('$pl:call:buggy_list_max/2:bf', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:2:1', 1, [5, 3])",
+        "struct('$pl:sup:2:1', 5, [3])",
+        "struct('$pl:sup:2:1', 3, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:3:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:3:1', 5, [3])",
+        "struct('$pl:sup:3:1', 1, [5, 3])",
+        "struct('$pl:sup:3:1', 3, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:fixed_list_max/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:fixed_list_max/2:bf', [3])",
+        "struct('$pl:call:fixed_list_max/2:bf', [5, 3])",
+        "struct('$pl:call:fixed_list_max/2:bf', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:5:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:5:1', 3, [])",
+        "struct('$pl:sup:5:1', 5, [3])",
+        "struct('$pl:sup:5:1', 1, [5, 3])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:6:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:6:1', 3, [])",
+        "struct('$pl:sup:6:1', 5, [3])",
+        "struct('$pl:sup:6:1', 1, [5, 3])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:fixed_list_max/2:bb', A, B)",
+      "facts": [
+        "struct('$pl:call:fixed_list_max/2:bb', [3], 3)",
+        "struct('$pl:call:fixed_list_max/2:bb', [5, 3], 1)",
+        "struct('$pl:call:fixed_list_max/2:bb', [], 3)",
+        "struct('$pl:call:fixed_list_max/2:bb', [3], 1)",
+        "struct('$pl:call:fixed_list_max/2:bb', [], 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:8:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:8:1', 3, [3])",
+        "struct('$pl:sup:8:1', 1, [5, 3])",
+        "struct('$pl:sup:8:1', 3, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:9:1', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:9:1', 3, [3], 3)",
+        "struct('$pl:sup:9:1', 1, [5, 3], 1)",
+        "struct('$pl:sup:9:1', 3, [], 3)",
+        "struct('$pl:sup:9:1', 5, [3], 1)",
+        "struct('$pl:sup:9:1', 3, [], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B, C, D])",
+      "answers": [
+        "struct('$pl:answer', 1, [1, 3, 3, 5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "answer(E, F, G, H)",
+      "answers": [
+        "answer(1, 3, 3, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "buggy_list_max([1, 5, 3], I)",
+      "answers": [
+        "buggy_list_max([1, 5, 3], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "buggy_list_max([5, 3], J)",
+      "answers": [
+        "buggy_list_max([5, 3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "buggy_list_max([3], K)",
+      "answers": [
+        "buggy_list_max([3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fixed_list_max([1, 5, 3], L)",
+      "answers": [
+        "fixed_list_max([1, 5, 3], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:buggy_list_max/2:bf', [M])",
+      "answers": [
+        "struct('$pl:call:buggy_list_max/2:bf', [3])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:1', N, O)",
+      "answers": [
+        "struct('$pl:sup:2:1', 1, [5, 3])",
+        "struct('$pl:sup:2:1', 5, [3])",
+        "struct('$pl:sup:2:1', 3, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "buggy_list_max([], P)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:3:1', Q, R)",
+      "answers": [
+        "struct('$pl:sup:3:1', 5, [3])",
+        "struct('$pl:sup:3:1', 1, [5, 3])",
+        "struct('$pl:sup:3:1', 3, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:buggy_list_max/2:bf', [S, ...T])",
+      "answers": [
+        "struct('$pl:call:buggy_list_max/2:bf', [5, 3])",
+        "struct('$pl:call:buggy_list_max/2:bf', [3])",
+        "struct('$pl:call:buggy_list_max/2:bf', [1, 5, 3])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:fixed_list_max/2:bf', [U])",
+      "answers": [
+        "struct('$pl:call:fixed_list_max/2:bf', [3])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:5:1', V, W)",
+      "answers": [
+        "struct('$pl:sup:5:1', 3, [])",
+        "struct('$pl:sup:5:1', 5, [3])",
+        "struct('$pl:sup:5:1', 1, [5, 3])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fixed_list_max([], X)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fixed_list_max([3], X)",
+      "answers": [
+        "fixed_list_max([3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fixed_list_max([5, 3], X)",
+      "answers": [
+        "fixed_list_max([5, 3], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:6:1', Y, Z)",
+      "answers": [
+        "struct('$pl:sup:6:1', 3, [])",
+        "struct('$pl:sup:6:1', 5, [3])",
+        "struct('$pl:sup:6:1', 1, [5, 3])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:fixed_list_max/2:bb', [A1], A1)",
+      "answers": [
+        "struct('$pl:call:fixed_list_max/2:bb', [3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:8:1', B1, C1)",
+      "answers": [
+        "struct('$pl:sup:8:1', 3, [3])",
+        "struct('$pl:sup:8:1', 1, [5, 3])",
+        "struct('$pl:sup:8:1', 3, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:9:1', D1, E1, F1)",
+      "answers": [
+        "struct('$pl:sup:9:1', 3, [3], 3)",
+        "struct('$pl:sup:9:1', 1, [5, 3], 1)",
+        "struct('$pl:sup:9:1', 3, [], 3)",
+        "struct('$pl:sup:9:1', 5, [3], 1)",
+        "struct('$pl:sup:9:1', 3, [], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fixed_list_max([3], 3)",
+      "answers": [
+        "fixed_list_max([3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fixed_list_max([5, 3], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fixed_list_max([], 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fixed_list_max([3], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fixed_list_max([], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:fixed_list_max/2:bf', [G1, ...H1])",
+      "answers": [
+        "struct('$pl:call:fixed_list_max/2:bf', [3])",
+        "struct('$pl:call:fixed_list_max/2:bf', [5, 3])",
+        "struct('$pl:call:fixed_list_max/2:bf', [1, 5, 3])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:fixed_list_max/2:bb', [I1, ...J1], I1)",
+      "answers": [
+        "struct('$pl:call:fixed_list_max/2:bb', [3], 3)",
+        "struct('$pl:call:fixed_list_max/2:bb', [3, 3], 3)",
+        "struct('$pl:call:fixed_list_max/2:bb', [1, 5, 3], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:fixed_list_max/2:bb', [K1, ...L1], M1)",
+      "answers": [
+        "struct('$pl:call:fixed_list_max/2:bb', [3], 3)",
+        "struct('$pl:call:fixed_list_max/2:bb', [5, 3], 1)",
+        "struct('$pl:call:fixed_list_max/2:bb', [3], 1)",
+        "struct('$pl:call:fixed_list_max/2:bb', [3, 3], 3)",
+        "struct('$pl:call:fixed_list_max/2:bb', [1, 5, 3], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 2)",
+      "answers": [
+        "struct('$pl:check', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "answer(1, 3, 3, 5)",
+      "answers": [
+        "answer(1, 3, 3, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[1], 1], [[3], 3], [[5], 5]], _39)",
+      "answers": [
+        "struct('$pl:distinct', [[[1], 1], [[3], 3], [[5], 5]], [[[1], 1], [[3], 3], [[5], 5]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[3], 3], [[5], 5]], O1)",
+      "answers": [
+        "struct('$pl:distinct', [[[3], 3], [[5], 5]], [[[3], 3], [[5], 5]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[5], 5]], P1)",
+      "answers": [
+        "struct('$pl:distinct', [[[5], 5]], [[[5], 5]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [[[1], 1], [[3], 3], [[5], 5]], _42)",
+      "answers": [
+        "struct('$pl:max', [[[1], 1], [[3], 3], [[5], 5]], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:eval', 1, R1)",
+      "answers": [
+        "struct('$pl:eval', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [[[3], 3], [[5], 5]], 1, S1)",
+      "answers": [
+        "struct('$pl:max', [[[3], 3], [[5], 5]], 1, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:eval', 3, T1)",
+      "answers": [
+        "struct('$pl:eval', 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [[[5], 5]], 3, U1)",
+      "answers": [
+        "struct('$pl:max', [[[5], 5]], 3, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:eval', 5, V1)",
+      "answers": [
+        "struct('$pl:eval', 5, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:max', [], 5, W1)",
+      "answers": [
+        "struct('$pl:max', [], 5, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fixed_list_max([3, 3], 3)",
+      "answers": [
+        "fixed_list_max([3, 3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fixed_list_max([1, 5, 3], 1)",
+      "answers": []
+    }
+  ]
+}

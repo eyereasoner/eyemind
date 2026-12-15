@@ -1,0 +1,18 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 6,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Study')], 'individer')",
+    "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Replication')], 'individer')",
+    "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Dataset')], 'individer')",
+    "struct('le:answer', 'frågor', 'forskningskatalog', ['skilj åt', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definition')",
+    "struct('le:answer', 'frågor', 'forskningskatalog', ['länkade par', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'par')",
+    "struct('le:answer', 'frågor', 'forskningskatalog', ['omvända länkar', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'matchande par')"
+  ],
+  "halted": false,
+  "failures": []
+}

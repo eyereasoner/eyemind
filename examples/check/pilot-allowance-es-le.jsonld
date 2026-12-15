@@ -1,0 +1,16 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 4,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'veredictos', 'casos de prueba', 'solicitud de prueba', 'concedido')",
+    "struct('le:answer', 'veredictos', 'casos de prueba', 'caso en el límite', 'denegado')",
+    "struct('le:answer', 'importes', 'casos de prueba', 'solicitud de prueba', 1234568)",
+    "struct('le:answer', 'importes', 'casos de prueba', 'caso en el límite', 0)"
+  ],
+  "halted": false,
+  "failures": []
+}

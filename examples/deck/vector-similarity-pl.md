@@ -2,7 +2,7 @@
 
 *Tabled list folds give a dot product, lengths and a cosine similarity.*
 
-[vector-similarity-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/vector-similarity-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/vector-similarity-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/vector-similarity-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/vector-similarity-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=vector-similarity-pl)
+[vector-similarity-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/vector-similarity-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/vector-similarity-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/vector-similarity-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/vector-similarity-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=vector-similarity-pl)
 
 ## The question
 
@@ -67,5 +67,5 @@ may differ in the last place on another implementation.
 ```sh
 node bin/eyemind.js examples/vector-similarity-pl.pl
 node bin/eyemind.js --proof examples/vector-similarity-pl.pl
-node bin/eyemind.js --check-proof examples/proof/vector-similarity-pl.js examples/vector-similarity-pl.pl
+node bin/eyemind.js --check-proof examples/proof/vector-similarity-pl.jsonld examples/vector-similarity-pl.pl
 ```

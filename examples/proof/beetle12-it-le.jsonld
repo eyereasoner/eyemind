@@ -1,0 +1,459 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'bello')"
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('carino11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'carino11'"
+        }
+      ],
+      "uses": [
+        "implica_bello('carino11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('carino12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'carino12'"
+        }
+      ],
+      "uses": [
+        "implica_bello('carino12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('carino21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'carino21'"
+        }
+      ],
+      "uses": [
+        "implica_bello('carino21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('carino22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'carino22'"
+        }
+      ],
+      "uses": [
+        "implica_bello('carino22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('simpatico11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'simpatico11'"
+        }
+      ],
+      "uses": [
+        "implica_bello('simpatico11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('simpatico12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'simpatico12'"
+        }
+      ],
+      "uses": [
+        "implica_bello('simpatico12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('simpatico21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'simpatico21'"
+        }
+      ],
+      "uses": [
+        "implica_bello('simpatico21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('simpatico22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'simpatico22'"
+        }
+      ],
+      "uses": [
+        "implica_bello('simpatico22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('blu')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'blu'"
+        }
+      ],
+      "uses": [
+        "implica_bello('blu')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('carino1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'carino1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'carino11'"
+        },
+        {
+          "variable": "W",
+          "value": "'carino12'"
+        }
+      ],
+      "uses": [
+        "implica_o('carino1', 'carino11', 'carino12')",
+        "garantisce_la_bellezza('carino11')",
+        "garantisce_la_bellezza('carino12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('carino2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'carino2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'carino21'"
+        },
+        {
+          "variable": "W",
+          "value": "'carino22'"
+        }
+      ],
+      "uses": [
+        "implica_o('carino2', 'carino21', 'carino22')",
+        "garantisce_la_bellezza('carino21')",
+        "garantisce_la_bellezza('carino22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('simpatico1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'simpatico1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'simpatico11'"
+        },
+        {
+          "variable": "W",
+          "value": "'simpatico12'"
+        }
+      ],
+      "uses": [
+        "implica_o('simpatico1', 'simpatico11', 'simpatico12')",
+        "garantisce_la_bellezza('simpatico11')",
+        "garantisce_la_bellezza('simpatico12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('simpatico2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'simpatico2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'simpatico21'"
+        },
+        {
+          "variable": "W",
+          "value": "'simpatico22'"
+        }
+      ],
+      "uses": [
+        "implica_o('simpatico2', 'simpatico21', 'simpatico22')",
+        "garantisce_la_bellezza('simpatico21')",
+        "garantisce_la_bellezza('simpatico22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('carino')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'carino'"
+        },
+        {
+          "variable": "Z",
+          "value": "'carino1'"
+        },
+        {
+          "variable": "W",
+          "value": "'carino2'"
+        }
+      ],
+      "uses": [
+        "implica_o('carino', 'carino1', 'carino2')",
+        "garantisce_la_bellezza('carino1')",
+        "garantisce_la_bellezza('carino2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('simpatico')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'simpatico'"
+        },
+        {
+          "variable": "Z",
+          "value": "'simpatico1'"
+        },
+        {
+          "variable": "W",
+          "value": "'simpatico2'"
+        }
+      ],
+      "uses": [
+        "implica_o('simpatico', 'simpatico1', 'simpatico2')",
+        "garantisce_la_bellezza('simpatico1')",
+        "garantisce_la_bellezza('simpatico2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garantisce_la_bellezza('verde')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'verde'"
+        },
+        {
+          "variable": "Z",
+          "value": "'simpatico'"
+        },
+        {
+          "variable": "W",
+          "value": "'carino'"
+        }
+      ],
+      "uses": [
+        "implica_o('verde', 'simpatico', 'carino')",
+        "garantisce_la_bellezza('simpatico')",
+        "garantisce_la_bellezza('carino')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "garantisce_la_bellezza(A)",
+      "facts": [
+        "garantisce_la_bellezza('carino11')",
+        "garantisce_la_bellezza('carino12')",
+        "garantisce_la_bellezza('carino21')",
+        "garantisce_la_bellezza('carino22')",
+        "garantisce_la_bellezza('simpatico11')",
+        "garantisce_la_bellezza('simpatico12')",
+        "garantisce_la_bellezza('simpatico21')",
+        "garantisce_la_bellezza('simpatico22')",
+        "garantisce_la_bellezza('blu')",
+        "garantisce_la_bellezza('carino1')",
+        "garantisce_la_bellezza('carino2')",
+        "garantisce_la_bellezza('simpatico1')",
+        "garantisce_la_bellezza('simpatico2')",
+        "garantisce_la_bellezza('carino')",
+        "garantisce_la_bellezza('simpatico')",
+        "garantisce_la_bellezza('verde')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'bello')",
+      "answers": [
+        "struct('le:answer', 'bello')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_bello', 'il Maggiolino')",
+      "answers": [
+        "struct('è_bello', 'il Maggiolino')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ha_la_proprietà_o', 'il Maggiolino', A, B)",
+      "answers": [
+        "struct('ha_la_proprietà_o', 'il Maggiolino', 'verde', 'blu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('verde')",
+      "answers": [
+        "garantisce_la_bellezza('verde')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('blu')",
+      "answers": [
+        "garantisce_la_bellezza('blu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('simpatico')",
+      "answers": [
+        "garantisce_la_bellezza('simpatico')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('carino')",
+      "answers": [
+        "garantisce_la_bellezza('carino')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('carino1')",
+      "answers": [
+        "garantisce_la_bellezza('carino1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('carino2')",
+      "answers": [
+        "garantisce_la_bellezza('carino2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('carino11')",
+      "answers": [
+        "garantisce_la_bellezza('carino11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('carino12')",
+      "answers": [
+        "garantisce_la_bellezza('carino12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('carino21')",
+      "answers": [
+        "garantisce_la_bellezza('carino21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('carino22')",
+      "answers": [
+        "garantisce_la_bellezza('carino22')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('simpatico1')",
+      "answers": [
+        "garantisce_la_bellezza('simpatico1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('simpatico2')",
+      "answers": [
+        "garantisce_la_bellezza('simpatico2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('simpatico11')",
+      "answers": [
+        "garantisce_la_bellezza('simpatico11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('simpatico12')",
+      "answers": [
+        "garantisce_la_bellezza('simpatico12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('simpatico21')",
+      "answers": [
+        "garantisce_la_bellezza('simpatico21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garantisce_la_bellezza('simpatico22')",
+      "answers": [
+        "garantisce_la_bellezza('simpatico22')"
+      ]
+    }
+  ]
+}

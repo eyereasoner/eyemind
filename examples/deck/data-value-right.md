@@ -2,7 +2,7 @@
 
 *How such a right fits existing EU law, and how it could become a right of its own.*
 
-[data-value-right.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/data-value-right.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/data-value-right.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/data-value-right.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/data-value-right.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=data-value-right)
+[data-value-right.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/data-value-right.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/data-value-right.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/data-value-right.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/data-value-right.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=data-value-right)
 
 ---
 
@@ -316,7 +316,7 @@ expansion, and the check would fail.
 
 `eyemind --proof` writes down how it reached each conclusion. The proof is
 154 lines: the 13 claims, 55 steps, 11 listings and 69 call tables, too long
-to show whole ([full file](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/data-value-right.js)).
+to show whole ([full file](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/data-value-right.jsonld)).
 Below are its claims, the steps of two chains, the analysis of the value
 share and the recommendation of the autonomous right, and a few of the call
 tables. Comment lines starting with `// …` mark what is left out:

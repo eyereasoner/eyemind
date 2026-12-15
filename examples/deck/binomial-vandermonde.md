@@ -2,7 +2,7 @@
 
 *Exact binomial coefficients and a finite check of Vandermonde's identity.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/binomial-vandermonde.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/binomial-vandermonde.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/binomial-vandermonde.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/binomial-vandermonde.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=binomial-vandermonde)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/binomial-vandermonde.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/binomial-vandermonde.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/binomial-vandermonde.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/binomial-vandermonde.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=binomial-vandermonde)
 
 ---
 
@@ -271,7 +271,7 @@ row_sum(12, 0, 4096)
 
 `eyemind --proof` writes down how it reached each answer. The full proof has
 179 lines: the 4 claims and 172 call tables
-([proof/binomial-vandermonde.js](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/binomial-vandermonde.js)).
+([proof/binomial-vandermonde.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/binomial-vandermonde.jsonld)).
 Here are its claims, the complete tables for the first claim, C(24, 12), and
 the start of the Vandermonde check:
 

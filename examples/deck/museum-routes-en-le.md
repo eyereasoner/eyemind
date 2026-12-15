@@ -2,7 +2,7 @@
 
 *A guarantee of access follows from two levels of route alternatives.*
 
-[museum-routes-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-en-le)
+[museum-routes-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-pl-le)
 
@@ -82,7 +82,7 @@ the entrance leads to the courtyard or to the gallery
 node bin/eyemind.js examples/museum-routes-en.le
 node bin/eyemind.js --program examples/museum-routes-en.le > /tmp/museum-routes-en-le.js
 node bin/eyemind.js --proof examples/museum-routes-en.le
-node bin/eyemind.js --check-proof examples/proof/museum-routes-en-le.js examples/museum-routes-en.le
+node bin/eyemind.js --check-proof examples/proof/museum-routes-en-le.jsonld examples/museum-routes-en.le
 node bin/eyemind.js --explain examples/museum-routes-en.le
 ```
 

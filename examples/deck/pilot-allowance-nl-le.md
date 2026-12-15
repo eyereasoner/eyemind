@@ -2,7 +2,7 @@
 
 *Hoeveel ontbreekt er tot de grens, precies tot op een fractie van een eurocent?*
 
-[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-nl-le)
+[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-nl-le.jsonld) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-nl-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-nl-le)
 
 [English](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-en-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-pl-le)
 
@@ -50,7 +50,7 @@ inclusief het deel onder één eurocent.
 ```sh
 node bin/eyemind.js examples/pilot-allowance-nl.le
 node bin/eyemind.js --explain examples/pilot-allowance-nl.le
-node bin/eyemind.js --check-proof examples/proof/pilot-allowance-nl-le.js examples/pilot-allowance-nl.le
+node bin/eyemind.js --check-proof examples/proof/pilot-allowance-nl-le.jsonld examples/pilot-allowance-nl.le
 ```
 
 Verhoog het proefinkomen van 18765432 naar 18765433 honderdsten van een

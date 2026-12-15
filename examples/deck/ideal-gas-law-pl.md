@@ -2,7 +2,7 @@
 
 *Float arithmetic gives a gas cell's pressure from P V = n R T and compares it with a tolerance band.*
 
-[ideal-gas-law-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/ideal-gas-law-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ideal-gas-law-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ideal-gas-law-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ideal-gas-law-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=ideal-gas-law-pl)
+[ideal-gas-law-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/ideal-gas-law-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ideal-gas-law-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ideal-gas-law-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ideal-gas-law-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=ideal-gas-law-pl)
 
 ## The question
 
@@ -60,5 +60,5 @@ on the two comparisons with the band's limits.
 ```sh
 node bin/eyemind.js examples/ideal-gas-law-pl.pl
 node bin/eyemind.js --proof examples/ideal-gas-law-pl.pl
-node bin/eyemind.js --check-proof examples/proof/ideal-gas-law-pl.js examples/ideal-gas-law-pl.pl
+node bin/eyemind.js --check-proof examples/proof/ideal-gas-law-pl.jsonld examples/ideal-gas-law-pl.pl
 ```

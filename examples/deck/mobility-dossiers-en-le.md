@@ -2,7 +2,7 @@
 
 *One assessment model for a reserved parking space and an EU Disability Card.*
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-en-le.js) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-en-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-en-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-en-le.jsonld) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-en-le.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-en-le)
 
 [All language versions](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le)
 
@@ -63,5 +63,5 @@ missing data that follow from the demo criteria and scenarios given.
 
 ```sh
 node bin/eyemind.js examples/mobility-dossiers-en.le
-node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-en-le.js examples/mobility-dossiers-en.le
+node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-en-le.jsonld examples/mobility-dossiers-en.le
 ```

@@ -1,0 +1,1521 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "provisional('ada', 'centrum')"
+    },
+    {
+      "@type": "Claim",
+      "term": "provisional('bjorn', 'centrum')"
+    },
+    {
+      "@type": "Claim",
+      "term": "provisional('clara', 'haga')"
+    },
+    {
+      "@type": "Claim",
+      "term": "provisional('davi', 'centrum')"
+    },
+    {
+      "@type": "Claim",
+      "term": "recommended('ada', 'lindholmen', 1800)"
+    },
+    {
+      "@type": "Claim",
+      "term": "recommended('bjorn', 'backa', 2600)"
+    },
+    {
+      "@type": "Claim",
+      "term": "recommended('clara', 'haga', 800)"
+    },
+    {
+      "@type": "Claim",
+      "term": "recommended('davi', 'haga', 1600)"
+    },
+    {
+      "@type": "Claim",
+      "term": "hidden_detour('ada', 3000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "hidden_detour('bjorn', 2000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "hidden_detour('clara', 150)"
+    },
+    {
+      "@type": "Claim",
+      "term": "hidden_detour('davi', 1800)"
+    },
+    {
+      "@type": "Claim",
+      "term": "audit_flag('ada', 'walking_limit_exceeded')"
+    },
+    {
+      "@type": "Claim",
+      "term": "audit_flag('bjorn', 'walking_limit_exceeded')"
+    },
+    {
+      "@type": "Claim",
+      "term": "audit_flag('davi', 'walking_limit_exceeded')"
+    },
+    {
+      "@type": "Claim",
+      "term": "audit_flag('ada', 'assignment_differs')"
+    },
+    {
+      "@type": "Claim",
+      "term": "audit_flag('bjorn', 'assignment_differs')"
+    },
+    {
+      "@type": "Claim",
+      "term": "audit_flag('davi', 'assignment_differs')"
+    },
+    {
+      "@type": "Step",
+      "fact": "provisional('ada', 'centrum')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'ada'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "_0",
+          "value": "600"
+        },
+        {
+          "variable": "_1",
+          "value": "3600"
+        },
+        {
+          "variable": "_2",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "candidate('ada', 'centrum', 600, 3600, 2)",
+        "not(better_map_option('ada', 'centrum'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "provisional('bjorn', 'centrum')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'bjorn'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "_0",
+          "value": "1100"
+        },
+        {
+          "variable": "_1",
+          "value": "3100"
+        },
+        {
+          "variable": "_2",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "candidate('bjorn', 'centrum', 1100, 3100, 1)",
+        "not(better_map_option('bjorn', 'centrum'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "provisional('clara', 'haga')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'clara'"
+        },
+        {
+          "variable": "School",
+          "value": "'haga'"
+        },
+        {
+          "variable": "_0",
+          "value": "650"
+        },
+        {
+          "variable": "_1",
+          "value": "800"
+        },
+        {
+          "variable": "_2",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "candidate('clara', 'haga', 650, 800, 1)",
+        "not(better_map_option('clara', 'haga'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "provisional('davi', 'centrum')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'davi'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "_0",
+          "value": "1000"
+        },
+        {
+          "variable": "_1",
+          "value": "2800"
+        },
+        {
+          "variable": "_2",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "candidate('davi', 'centrum', 1000, 2800, 2)",
+        "not(better_map_option('davi', 'centrum'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "better_map_option('ada', 'lindholmen')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'ada'"
+        },
+        {
+          "variable": "School",
+          "value": "'lindholmen'"
+        },
+        {
+          "variable": "Straight",
+          "value": "1200"
+        },
+        {
+          "variable": "_0",
+          "value": "1800"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "_2",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "Other",
+          "value": "600"
+        },
+        {
+          "variable": "_3",
+          "value": "3600"
+        },
+        {
+          "variable": "_4",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "candidate('ada', 'lindholmen', 1200, 1800, 1)",
+        "candidate('ada', 'centrum', 600, 3600, 2)",
+        "lt(600, 1200)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "better_map_option('ada', 'haga')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'ada'"
+        },
+        {
+          "variable": "School",
+          "value": "'haga'"
+        },
+        {
+          "variable": "Straight",
+          "value": "1800"
+        },
+        {
+          "variable": "_0",
+          "value": "2200"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        },
+        {
+          "variable": "_2",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "Other",
+          "value": "600"
+        },
+        {
+          "variable": "_3",
+          "value": "3600"
+        },
+        {
+          "variable": "_4",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "candidate('ada', 'haga', 1800, 2200, 3)",
+        "candidate('ada', 'centrum', 600, 3600, 2)",
+        "lt(600, 1800)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "better_map_option('bjorn', 'backa')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'bjorn'"
+        },
+        {
+          "variable": "School",
+          "value": "'backa'"
+        },
+        {
+          "variable": "Straight",
+          "value": "1400"
+        },
+        {
+          "variable": "_0",
+          "value": "2000"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "_2",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "Other",
+          "value": "1100"
+        },
+        {
+          "variable": "_3",
+          "value": "3100"
+        },
+        {
+          "variable": "_4",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "candidate('bjorn', 'backa', 1400, 2000, 2)",
+        "candidate('bjorn', 'centrum', 1100, 3100, 1)",
+        "lt(1100, 1400)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "better_map_option('clara', 'centrum')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'clara'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "Straight",
+          "value": "900"
+        },
+        {
+          "variable": "_0",
+          "value": "1400"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "_2",
+          "value": "'haga'"
+        },
+        {
+          "variable": "Other",
+          "value": "650"
+        },
+        {
+          "variable": "_3",
+          "value": "800"
+        },
+        {
+          "variable": "_4",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "candidate('clara', 'centrum', 900, 1400, 2)",
+        "candidate('clara', 'haga', 650, 800, 1)",
+        "lt(650, 900)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "better_map_option('davi', 'haga')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'davi'"
+        },
+        {
+          "variable": "School",
+          "value": "'haga'"
+        },
+        {
+          "variable": "Straight",
+          "value": "1300"
+        },
+        {
+          "variable": "_0",
+          "value": "1600"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "_2",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "Other",
+          "value": "1000"
+        },
+        {
+          "variable": "_3",
+          "value": "2800"
+        },
+        {
+          "variable": "_4",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "candidate('davi', 'haga', 1300, 1600, 1)",
+        "candidate('davi', 'centrum', 1000, 2800, 2)",
+        "lt(1000, 1300)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "recommended('ada', 'lindholmen', 1800)",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'ada'"
+        },
+        {
+          "variable": "School",
+          "value": "'lindholmen'"
+        },
+        {
+          "variable": "Score",
+          "value": "1800"
+        }
+      ],
+      "uses": [
+        "route_score('ada', 'lindholmen', 1800)",
+        "not(better_route_option('ada', 'lindholmen'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "route_score('ada', 'lindholmen', 1800)",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'ada'"
+        },
+        {
+          "variable": "School",
+          "value": "'lindholmen'"
+        },
+        {
+          "variable": "_0",
+          "value": "1200"
+        },
+        {
+          "variable": "Walking",
+          "value": "1800"
+        },
+        {
+          "variable": "Rank",
+          "value": "1"
+        },
+        {
+          "variable": "Limit",
+          "value": "2500"
+        },
+        {
+          "variable": "Penalty",
+          "value": "600"
+        },
+        {
+          "variable": "Score",
+          "value": "1800"
+        }
+      ],
+      "uses": [
+        "candidate('ada', 'lindholmen', 1200, 1800, 1)",
+        "max_walking_meters(2500)",
+        "le(1800, 2500)",
+        "preference_penalty_meters(600)",
+        "is(1800, add(1800, mul(600, sub(1, 1))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "recommended('bjorn', 'backa', 2600)",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'bjorn'"
+        },
+        {
+          "variable": "School",
+          "value": "'backa'"
+        },
+        {
+          "variable": "Score",
+          "value": "2600"
+        }
+      ],
+      "uses": [
+        "route_score('bjorn', 'backa', 2600)",
+        "not(better_route_option('bjorn', 'backa'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "route_score('bjorn', 'backa', 2600)",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'bjorn'"
+        },
+        {
+          "variable": "School",
+          "value": "'backa'"
+        },
+        {
+          "variable": "_0",
+          "value": "1400"
+        },
+        {
+          "variable": "Walking",
+          "value": "2000"
+        },
+        {
+          "variable": "Rank",
+          "value": "2"
+        },
+        {
+          "variable": "Limit",
+          "value": "2500"
+        },
+        {
+          "variable": "Penalty",
+          "value": "600"
+        },
+        {
+          "variable": "Score",
+          "value": "2600"
+        }
+      ],
+      "uses": [
+        "candidate('bjorn', 'backa', 1400, 2000, 2)",
+        "max_walking_meters(2500)",
+        "le(2000, 2500)",
+        "preference_penalty_meters(600)",
+        "is(2600, add(2000, mul(600, sub(2, 1))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "recommended('clara', 'haga', 800)",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'clara'"
+        },
+        {
+          "variable": "School",
+          "value": "'haga'"
+        },
+        {
+          "variable": "Score",
+          "value": "800"
+        }
+      ],
+      "uses": [
+        "route_score('clara', 'haga', 800)",
+        "not(better_route_option('clara', 'haga'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "route_score('clara', 'haga', 800)",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'clara'"
+        },
+        {
+          "variable": "School",
+          "value": "'haga'"
+        },
+        {
+          "variable": "_0",
+          "value": "650"
+        },
+        {
+          "variable": "Walking",
+          "value": "800"
+        },
+        {
+          "variable": "Rank",
+          "value": "1"
+        },
+        {
+          "variable": "Limit",
+          "value": "2500"
+        },
+        {
+          "variable": "Penalty",
+          "value": "600"
+        },
+        {
+          "variable": "Score",
+          "value": "800"
+        }
+      ],
+      "uses": [
+        "candidate('clara', 'haga', 650, 800, 1)",
+        "max_walking_meters(2500)",
+        "le(800, 2500)",
+        "preference_penalty_meters(600)",
+        "is(800, add(800, mul(600, sub(1, 1))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "recommended('davi', 'haga', 1600)",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'davi'"
+        },
+        {
+          "variable": "School",
+          "value": "'haga'"
+        },
+        {
+          "variable": "Score",
+          "value": "1600"
+        }
+      ],
+      "uses": [
+        "route_score('davi', 'haga', 1600)",
+        "not(better_route_option('davi', 'haga'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "route_score('davi', 'haga', 1600)",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'davi'"
+        },
+        {
+          "variable": "School",
+          "value": "'haga'"
+        },
+        {
+          "variable": "_0",
+          "value": "1300"
+        },
+        {
+          "variable": "Walking",
+          "value": "1600"
+        },
+        {
+          "variable": "Rank",
+          "value": "1"
+        },
+        {
+          "variable": "Limit",
+          "value": "2500"
+        },
+        {
+          "variable": "Penalty",
+          "value": "600"
+        },
+        {
+          "variable": "Score",
+          "value": "1600"
+        }
+      ],
+      "uses": [
+        "candidate('davi', 'haga', 1300, 1600, 1)",
+        "max_walking_meters(2500)",
+        "le(1600, 2500)",
+        "preference_penalty_meters(600)",
+        "is(1600, add(1600, mul(600, sub(1, 1))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "route_score('ada', 'haga', 3400)",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'ada'"
+        },
+        {
+          "variable": "School",
+          "value": "'haga'"
+        },
+        {
+          "variable": "_0",
+          "value": "1800"
+        },
+        {
+          "variable": "Walking",
+          "value": "2200"
+        },
+        {
+          "variable": "Rank",
+          "value": "3"
+        },
+        {
+          "variable": "Limit",
+          "value": "2500"
+        },
+        {
+          "variable": "Penalty",
+          "value": "600"
+        },
+        {
+          "variable": "Score",
+          "value": "3400"
+        }
+      ],
+      "uses": [
+        "candidate('ada', 'haga', 1800, 2200, 3)",
+        "max_walking_meters(2500)",
+        "le(2200, 2500)",
+        "preference_penalty_meters(600)",
+        "is(3400, add(2200, mul(600, sub(3, 1))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "route_score('clara', 'centrum', 2000)",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'clara'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "_0",
+          "value": "900"
+        },
+        {
+          "variable": "Walking",
+          "value": "1400"
+        },
+        {
+          "variable": "Rank",
+          "value": "2"
+        },
+        {
+          "variable": "Limit",
+          "value": "2500"
+        },
+        {
+          "variable": "Penalty",
+          "value": "600"
+        },
+        {
+          "variable": "Score",
+          "value": "2000"
+        }
+      ],
+      "uses": [
+        "candidate('clara', 'centrum', 900, 1400, 2)",
+        "max_walking_meters(2500)",
+        "le(1400, 2500)",
+        "preference_penalty_meters(600)",
+        "is(2000, add(1400, mul(600, sub(2, 1))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "better_route_option('ada', 'haga')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'ada'"
+        },
+        {
+          "variable": "School",
+          "value": "'haga'"
+        },
+        {
+          "variable": "Score",
+          "value": "3400"
+        },
+        {
+          "variable": "_0",
+          "value": "'lindholmen'"
+        },
+        {
+          "variable": "Other",
+          "value": "1800"
+        }
+      ],
+      "uses": [
+        "route_score('ada', 'haga', 3400)",
+        "route_score('ada', 'lindholmen', 1800)",
+        "lt(1800, 3400)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "better_route_option('clara', 'centrum')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'clara'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "Score",
+          "value": "2000"
+        },
+        {
+          "variable": "_0",
+          "value": "'haga'"
+        },
+        {
+          "variable": "Other",
+          "value": "800"
+        }
+      ],
+      "uses": [
+        "route_score('clara', 'centrum', 2000)",
+        "route_score('clara', 'haga', 800)",
+        "lt(800, 2000)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "audit_flag('ada', 'walking_limit_exceeded')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'ada'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "_0",
+          "value": "600"
+        },
+        {
+          "variable": "Walking",
+          "value": "3600"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Limit",
+          "value": "2500"
+        }
+      ],
+      "uses": [
+        "provisional('ada', 'centrum')",
+        "candidate('ada', 'centrum', 600, 3600, 2)",
+        "max_walking_meters(2500)",
+        "gt(3600, 2500)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "audit_flag('bjorn', 'walking_limit_exceeded')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'bjorn'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "_0",
+          "value": "1100"
+        },
+        {
+          "variable": "Walking",
+          "value": "3100"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Limit",
+          "value": "2500"
+        }
+      ],
+      "uses": [
+        "provisional('bjorn', 'centrum')",
+        "candidate('bjorn', 'centrum', 1100, 3100, 1)",
+        "max_walking_meters(2500)",
+        "gt(3100, 2500)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "audit_flag('davi', 'walking_limit_exceeded')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'davi'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "_0",
+          "value": "1000"
+        },
+        {
+          "variable": "Walking",
+          "value": "2800"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Limit",
+          "value": "2500"
+        }
+      ],
+      "uses": [
+        "provisional('davi', 'centrum')",
+        "candidate('davi', 'centrum', 1000, 2800, 2)",
+        "max_walking_meters(2500)",
+        "gt(2800, 2500)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "audit_flag('ada', 'assignment_differs')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'ada'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "_0",
+          "value": "'lindholmen'"
+        },
+        {
+          "variable": "_1",
+          "value": "1800"
+        },
+        {
+          "variable": "_2",
+          "value": "A"
+        }
+      ],
+      "uses": [
+        "provisional('ada', 'centrum')",
+        "recommended('ada', 'lindholmen', 1800)",
+        "not(recommended('ada', 'centrum', A))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "audit_flag('bjorn', 'assignment_differs')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'bjorn'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "_0",
+          "value": "'backa'"
+        },
+        {
+          "variable": "_1",
+          "value": "2600"
+        },
+        {
+          "variable": "_2",
+          "value": "A"
+        }
+      ],
+      "uses": [
+        "provisional('bjorn', 'centrum')",
+        "recommended('bjorn', 'backa', 2600)",
+        "not(recommended('bjorn', 'centrum', A))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "audit_flag('davi', 'assignment_differs')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'davi'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "_0",
+          "value": "'haga'"
+        },
+        {
+          "variable": "_1",
+          "value": "1600"
+        },
+        {
+          "variable": "_2",
+          "value": "A"
+        }
+      ],
+      "uses": [
+        "provisional('davi', 'centrum')",
+        "recommended('davi', 'haga', 1600)",
+        "not(recommended('davi', 'centrum', A))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "hidden_detour('ada', 3000)",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'ada'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "Straight",
+          "value": "600"
+        },
+        {
+          "variable": "Walking",
+          "value": "3600"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "Detour",
+          "value": "3000"
+        }
+      ],
+      "uses": [
+        "provisional('ada', 'centrum')",
+        "candidate('ada', 'centrum', 600, 3600, 2)",
+        "is(3000, sub(3600, 600))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "hidden_detour('bjorn', 2000)",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'bjorn'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "Straight",
+          "value": "1100"
+        },
+        {
+          "variable": "Walking",
+          "value": "3100"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Detour",
+          "value": "2000"
+        }
+      ],
+      "uses": [
+        "provisional('bjorn', 'centrum')",
+        "candidate('bjorn', 'centrum', 1100, 3100, 1)",
+        "is(2000, sub(3100, 1100))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "hidden_detour('clara', 150)",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'clara'"
+        },
+        {
+          "variable": "School",
+          "value": "'haga'"
+        },
+        {
+          "variable": "Straight",
+          "value": "650"
+        },
+        {
+          "variable": "Walking",
+          "value": "800"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "Detour",
+          "value": "150"
+        }
+      ],
+      "uses": [
+        "provisional('clara', 'haga')",
+        "candidate('clara', 'haga', 650, 800, 1)",
+        "is(150, sub(800, 650))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "hidden_detour('davi', 1800)",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Student",
+          "value": "'davi'"
+        },
+        {
+          "variable": "School",
+          "value": "'centrum'"
+        },
+        {
+          "variable": "Straight",
+          "value": "1000"
+        },
+        {
+          "variable": "Walking",
+          "value": "2800"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "Detour",
+          "value": "1800"
+        }
+      ],
+      "uses": [
+        "provisional('davi', 'centrum')",
+        "candidate('davi', 'centrum', 1000, 2800, 2)",
+        "is(1800, sub(2800, 1000))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "provisional(B, C)",
+      "facts": [
+        "provisional('ada', 'centrum')",
+        "provisional('bjorn', 'centrum')",
+        "provisional('clara', 'haga')",
+        "provisional('davi', 'centrum')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "better_map_option(B, C)",
+      "facts": [
+        "better_map_option('ada', 'lindholmen')",
+        "better_map_option('ada', 'haga')",
+        "better_map_option('bjorn', 'backa')",
+        "better_map_option('clara', 'centrum')",
+        "better_map_option('davi', 'haga')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "recommended(B, C, D)",
+      "facts": [
+        "recommended('ada', 'lindholmen', 1800)",
+        "recommended('bjorn', 'backa', 2600)",
+        "recommended('clara', 'haga', 800)",
+        "recommended('davi', 'haga', 1600)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "route_score(B, C, D)",
+      "facts": [
+        "route_score('ada', 'lindholmen', 1800)",
+        "route_score('ada', 'haga', 3400)",
+        "route_score('bjorn', 'backa', 2600)",
+        "route_score('clara', 'haga', 800)",
+        "route_score('clara', 'centrum', 2000)",
+        "route_score('davi', 'haga', 1600)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "better_route_option(B, C)",
+      "facts": [
+        "better_route_option('ada', 'haga')",
+        "better_route_option('clara', 'centrum')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "audit_flag(B, C)",
+      "facts": [
+        "audit_flag('ada', 'walking_limit_exceeded')",
+        "audit_flag('bjorn', 'walking_limit_exceeded')",
+        "audit_flag('davi', 'walking_limit_exceeded')",
+        "audit_flag('ada', 'assignment_differs')",
+        "audit_flag('bjorn', 'assignment_differs')",
+        "audit_flag('davi', 'assignment_differs')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "hidden_detour(B, C)",
+      "facts": [
+        "hidden_detour('ada', 3000)",
+        "hidden_detour('bjorn', 2000)",
+        "hidden_detour('clara', 150)",
+        "hidden_detour('davi', 1800)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "provisional(A, B)",
+      "answers": [
+        "provisional('ada', 'centrum')",
+        "provisional('bjorn', 'centrum')",
+        "provisional('clara', 'haga')",
+        "provisional('davi', 'centrum')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_map_option('ada', 'centrum')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_map_option('ada', 'lindholmen')",
+      "answers": [
+        "better_map_option('ada', 'lindholmen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_map_option('ada', 'haga')",
+      "answers": [
+        "better_map_option('ada', 'haga')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_map_option('bjorn', 'centrum')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_map_option('bjorn', 'backa')",
+      "answers": [
+        "better_map_option('bjorn', 'backa')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_map_option('clara', 'haga')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_map_option('clara', 'centrum')",
+      "answers": [
+        "better_map_option('clara', 'centrum')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_map_option('davi', 'centrum')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_map_option('davi', 'haga')",
+      "answers": [
+        "better_map_option('davi', 'haga')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "recommended(C, D, E)",
+      "answers": [
+        "recommended('ada', 'lindholmen', 1800)",
+        "recommended('bjorn', 'backa', 2600)",
+        "recommended('clara', 'haga', 800)",
+        "recommended('davi', 'haga', 1600)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_score(F, G, H)",
+      "answers": [
+        "route_score('ada', 'lindholmen', 1800)",
+        "route_score('ada', 'haga', 3400)",
+        "route_score('bjorn', 'backa', 2600)",
+        "route_score('clara', 'haga', 800)",
+        "route_score('clara', 'centrum', 2000)",
+        "route_score('davi', 'haga', 1600)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_route_option('ada', 'lindholmen')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_route_option('ada', 'haga')",
+      "answers": [
+        "better_route_option('ada', 'haga')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_route_option('bjorn', 'backa')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_route_option('clara', 'haga')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_route_option('clara', 'centrum')",
+      "answers": [
+        "better_route_option('clara', 'centrum')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "better_route_option('davi', 'haga')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_score('ada', _8, J)",
+      "answers": [
+        "route_score('ada', 'lindholmen', 1800)",
+        "route_score('ada', 'haga', 3400)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_score('bjorn', _8, J)",
+      "answers": [
+        "route_score('bjorn', 'backa', 2600)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_score('clara', _8, J)",
+      "answers": [
+        "route_score('clara', 'haga', 800)",
+        "route_score('clara', 'centrum', 2000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_score('davi', _8, J)",
+      "answers": [
+        "route_score('davi', 'haga', 1600)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "audit_flag(K, L)",
+      "answers": [
+        "audit_flag('ada', 'walking_limit_exceeded')",
+        "audit_flag('bjorn', 'walking_limit_exceeded')",
+        "audit_flag('davi', 'walking_limit_exceeded')",
+        "audit_flag('ada', 'assignment_differs')",
+        "audit_flag('bjorn', 'assignment_differs')",
+        "audit_flag('davi', 'assignment_differs')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "recommended('ada', _12, _13)",
+      "answers": [
+        "recommended('ada', 'lindholmen', 1800)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "recommended('ada', 'centrum', _14)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "recommended('bjorn', _12, _13)",
+      "answers": [
+        "recommended('bjorn', 'backa', 2600)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "recommended('bjorn', 'centrum', _14)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "recommended('clara', _12, _13)",
+      "answers": [
+        "recommended('clara', 'haga', 800)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "recommended('clara', 'haga', _14)",
+      "answers": [
+        "recommended('clara', 'haga', 800)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "recommended('davi', _12, _13)",
+      "answers": [
+        "recommended('davi', 'haga', 1600)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "recommended('davi', 'centrum', _14)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hidden_detour(P, Q)",
+      "answers": [
+        "hidden_detour('ada', 3000)",
+        "hidden_detour('bjorn', 2000)",
+        "hidden_detour('clara', 150)",
+        "hidden_detour('davi', 1800)"
+      ]
+    }
+  ]
+}

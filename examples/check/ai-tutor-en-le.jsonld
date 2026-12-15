@@ -1,0 +1,31 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 19,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'sources', 'observed', 'the preprint', 'class 2026')",
+    "struct('le:answer', 'sources', 'observed', 'the journal article', 'class 2026')",
+    "struct('le:answer', 'sources', 'observed', 'the follow-up', 'class 2026')",
+    "struct('le:answer', 'sources', 'balanced', 'the preprint', 'class 2026')",
+    "struct('le:answer', 'sources', 'balanced', 'the journal article', 'class 2026')",
+    "struct('le:answer', 'sources', 'balanced', 'the follow-up', 'class 2026')",
+    "struct('le:answer', 'evidence', 'observed', 'class 2026')",
+    "struct('le:answer', 'evidence', 'balanced', 'class 2026')",
+    "struct('le:answer', 'totals', 'observed', 'the tutor', 74, 100)",
+    "struct('le:answer', 'totals', 'observed', 'the workbook', 36, 100)",
+    "struct('le:answer', 'totals', 'balanced', 'the tutor', 50, 100)",
+    "struct('le:answer', 'totals', 'balanced', 'the workbook', 60, 100)",
+    "struct('le:answer', 'winners', 'observed', 'the tutor', 'the whole class')",
+    "struct('le:answer', 'winners', 'observed', 'the workbook', 'the higher group')",
+    "struct('le:answer', 'winners', 'observed', 'the workbook', 'the lower group')",
+    "struct('le:answer', 'winners', 'balanced', 'the workbook', 'the whole class')",
+    "struct('le:answer', 'winners', 'balanced', 'the workbook', 'the higher group')",
+    "struct('le:answer', 'winners', 'balanced', 'the workbook', 'the lower group')",
+    "struct('le:answer', 'reversal', 'observed')"
+  ],
+  "halted": false,
+  "failures": []
+}

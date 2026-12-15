@@ -2,7 +2,7 @@
 
 *Die landesweite Norm gibt den Ausgangsbetrag. Diemen legt den Prozentsatz fest.*
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-nl-le)
 
@@ -62,7 +62,7 @@ dann die Multiplikation und die Subtraktion mit ganzen Zahlen.
 
 ```sh
 node bin/eyemind.js examples/diemen-social-assistance-de.le
-node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-de-le.js examples/diemen-social-assistance-de.le
+node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-de-le.jsonld examples/diemen-social-assistance-de.le
 ```
 
 Ändern Sie in Szenario `Diemen` die Verhaltenskategorie 2 in 1. Die

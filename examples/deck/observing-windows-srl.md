@@ -1,6 +1,6 @@
 # When can Mira use the telescope?
 
-[observing-windows-srl.srl](https://github.com/eyereasoner/eyemind/blob/main/examples/observing-windows-srl.srl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/observing-windows-srl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/observing-windows-srl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/observing-windows-srl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=observing-windows-srl)
+[observing-windows-srl.srl](https://github.com/eyereasoner/eyemind/blob/main/examples/observing-windows-srl.srl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/observing-windows-srl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/observing-windows-srl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/observing-windows-srl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=observing-windows-srl)
 
 ## The question
 
@@ -96,5 +96,5 @@ To run the original example and verify its saved proof, use
 ```sh
 node bin/eyemind.js examples/observing-windows-srl.srl
 node bin/eyemind.js --proof examples/observing-windows-srl.srl
-node bin/eyemind.js --check-proof examples/proof/observing-windows-srl.js examples/observing-windows-srl.srl
+node bin/eyemind.js --check-proof examples/proof/observing-windows-srl.jsonld examples/observing-windows-srl.srl
 ```

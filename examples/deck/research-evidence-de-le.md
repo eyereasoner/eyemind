@@ -1,6 +1,6 @@
 # Sich wandelnde Forschungsbelege
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le)
 
@@ -38,7 +38,7 @@ Das Urteil **checked** bestätigt, dass jede Prüfung die richtigen Berichte aus
 
 ```sh
 node bin/eyemind.js examples/research-evidence-de.le
-node bin/eyemind.js --check-proof examples/proof/research-evidence-de-le.js examples/research-evidence-de.le
+node bin/eyemind.js --check-proof examples/proof/research-evidence-de-le.jsonld examples/research-evidence-de.le
 ```
 
 Verschieben Sie die Korrektur auf den `2026-04-11`: die Prüfung vom 10. April bleibt dann bei gemischte-Befunde, und die Ausgabe meldet die Abweichungen.

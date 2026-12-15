@@ -2,7 +2,7 @@
 
 *One tour operator, eight cancellations, and EU holiday rules about to change: who pays, who gets their money back, and what would change?*
 
-[package-holiday.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/package-holiday.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/package-holiday.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/package-holiday.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/package-holiday.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=package-holiday)
+[package-holiday.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/package-holiday.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/package-holiday.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/package-holiday.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/package-holiday.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=package-holiday)
 
 ---
 
@@ -257,7 +257,7 @@ acknowledgement within 7 days and a reasoned reply within 60.
 `eyemind --proof` writes down how it reached each conclusion. The full proof
 is 48 KB: the 24 conclusions, 24 steps (one per conclusion), 3 listings and
 145 call tables; see the
-[proof file](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/package-holiday.js).
+[proof file](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/package-holiday.jsonld).
 Below are the lines behind one answer, r4 under the revision, a free
 cancellation with €2,100 back, and the change it makes: its claim, its two
 steps, and the call tables that decide the terms' two conditions and the

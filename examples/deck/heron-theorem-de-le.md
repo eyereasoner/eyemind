@@ -1,6 +1,6 @@
 # Heronsche Formel
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le)
 
@@ -49,5 +49,5 @@ Das Urteil **checked** bestätigt sechs Flächeninhalte, darunter null im entart
 
 ```sh
 node bin/eyemind.js examples/heron-theorem-de.le
-node bin/eyemind.js --check-proof examples/proof/heron-theorem-de-le.js examples/heron-theorem-de.le
+node bin/eyemind.js --check-proof examples/proof/heron-theorem-de-le.jsonld examples/heron-theorem-de.le
 ```

@@ -1,0 +1,88 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Nachweise', 'Probeanträge', 'Antrag-Ada', 'Ada', 'älter-als-65', 'Geburtsdatum')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Nachweise', 'Probeanträge', 'Antrag-Ada', 'Ada', 'Einkommen-unter-Grenze', 'Einkommensangabe')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Nachweise', 'Probeanträge', 'Antrag-Bo', 'Bo', 'älter-als-65', 'Beweisbestätigung')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Nachweise', 'Probeanträge', 'Antrag-Bo', 'Bo', 'Einkommen-unter-Grenze', 'Beweisbestätigung')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Ermäßigungspass', 'Probeanträge', 'Antrag-Ada', 'Ada')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Ermäßigungspass', 'Probeanträge', 'Antrag-Bo', 'Bo')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Nachweise', A, B, C, D, E)",
+      "answers": [
+        "struct('le:answer', 'Nachweise', 'Probeanträge', 'Antrag-Ada', 'Ada', 'älter-als-65', 'Geburtsdatum')",
+        "struct('le:answer', 'Nachweise', 'Probeanträge', 'Antrag-Ada', 'Ada', 'Einkommen-unter-Grenze', 'Einkommensangabe')",
+        "struct('le:answer', 'Nachweise', 'Probeanträge', 'Antrag-Bo', 'Bo', 'älter-als-65', 'Beweisbestätigung')",
+        "struct('le:answer', 'Nachweise', 'Probeanträge', 'Antrag-Bo', 'Bo', 'Einkommen-unter-Grenze', 'Beweisbestätigung')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "von_belegt_durch('Probeanträge', F, G, H, I)",
+      "answers": [
+        "von_belegt_durch('Probeanträge', 'Antrag-Ada', 'Ada', 'älter-als-65', 'Geburtsdatum')",
+        "von_belegt_durch('Probeanträge', 'Antrag-Ada', 'Ada', 'Einkommen-unter-Grenze', 'Einkommensangabe')",
+        "von_belegt_durch('Probeanträge', 'Antrag-Bo', 'Bo', 'älter-als-65', 'Beweisbestätigung')",
+        "von_belegt_durch('Probeanträge', 'Antrag-Bo', 'Bo', 'Einkommen-unter-Grenze', 'Beweisbestätigung')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Ermäßigungspass', J, K, L)",
+      "answers": [
+        "struct('le:answer', 'Ermäßigungspass', 'Probeanträge', 'Antrag-Ada', 'Ada')",
+        "struct('le:answer', 'Ermäßigungspass', 'Probeanträge', 'Antrag-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('von_erfüllt_die_Bedingungen_für_den_Ermäßigungspass', 'Probeanträge', M, N)",
+      "answers": [
+        "struct('von_erfüllt_die_Bedingungen_für_den_Ermäßigungspass', 'Probeanträge', 'Antrag-Ada', 'Ada')",
+        "struct('von_erfüllt_die_Bedingungen_für_den_Ermäßigungspass', 'Probeanträge', 'Antrag-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "von_belegt_durch('Probeanträge', O, P, 'älter-als-65', Q)",
+      "answers": [
+        "von_belegt_durch('Probeanträge', 'Antrag-Ada', 'Ada', 'älter-als-65', 'Geburtsdatum')",
+        "von_belegt_durch('Probeanträge', 'Antrag-Bo', 'Bo', 'älter-als-65', 'Beweisbestätigung')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "von_belegt_durch('Probeanträge', 'Antrag-Ada', 'Ada', 'Einkommen-unter-Grenze', R)",
+      "answers": [
+        "von_belegt_durch('Probeanträge', 'Antrag-Ada', 'Ada', 'Einkommen-unter-Grenze', 'Einkommensangabe')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "von_belegt_durch('Probeanträge', 'Antrag-Bo', 'Bo', 'Einkommen-unter-Grenze', R)",
+      "answers": [
+        "von_belegt_durch('Probeanträge', 'Antrag-Bo', 'Bo', 'Einkommen-unter-Grenze', 'Beweisbestätigung')"
+      ]
+    }
+  ]
+}

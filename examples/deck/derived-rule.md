@@ -1,6 +1,6 @@
 # A rule that makes a rule
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/derived-rule.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/derived-rule.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/derived-rule.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/derived-rule.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/derived-rule.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=derived-rule)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/derived-rule.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/derived-rule.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/derived-rule.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/derived-rule.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/derived-rule.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=derived-rule)
 
 ## The question
 
@@ -48,5 +48,5 @@ ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/derived-rule.jsonld examples/data/derived-rule.jsonld
 node bin/eyemind.js --proof examples/derived-rule.jsonld examples/data/derived-rule.jsonld
-node bin/eyemind.js --check-proof examples/proof/derived-rule.js examples/derived-rule.jsonld examples/data/derived-rule.jsonld
+node bin/eyemind.js --check-proof examples/proof/derived-rule.jsonld examples/derived-rule.jsonld examples/data/derived-rule.jsonld
 ```

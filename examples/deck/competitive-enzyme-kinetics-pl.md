@@ -2,7 +2,7 @@
 
 *Michaelis-Menten rates with and without a competitive inhibitor, computed with floats.*
 
-[competitive-enzyme-kinetics-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/competitive-enzyme-kinetics-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/competitive-enzyme-kinetics-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/competitive-enzyme-kinetics-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/competitive-enzyme-kinetics-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=competitive-enzyme-kinetics-pl)
+[competitive-enzyme-kinetics-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/competitive-enzyme-kinetics-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/competitive-enzyme-kinetics-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/competitive-enzyme-kinetics-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/competitive-enzyme-kinetics-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=competitive-enzyme-kinetics-pl)
 
 ## The question
 
@@ -70,5 +70,5 @@ rests on the comparison of the fraction with the threshold.
 ```sh
 node bin/eyemind.js examples/competitive-enzyme-kinetics-pl.pl
 node bin/eyemind.js --proof examples/competitive-enzyme-kinetics-pl.pl
-node bin/eyemind.js --check-proof examples/proof/competitive-enzyme-kinetics-pl.js examples/competitive-enzyme-kinetics-pl.pl
+node bin/eyemind.js --check-proof examples/proof/competitive-enzyme-kinetics-pl.jsonld examples/competitive-enzyme-kinetics-pl.pl
 ```

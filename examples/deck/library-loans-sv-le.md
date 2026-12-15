@@ -1,6 +1,6 @@
 # Bibliotekslån i RDF
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-sv.le) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-sv.ttl) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-sv.le) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-sv.ttl) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-en-le)
 
@@ -31,5 +31,5 @@ Utlåtandet **checked** bekräftar att endast lib:loan1 är försenat och att An
 
 ```sh
 node bin/eyemind.js examples/library-loans-sv.le examples/data/library-loans-sv.ttl
-node bin/eyemind.js --check-proof examples/proof/library-loans-sv-le.js examples/library-loans-sv.le examples/data/library-loans-sv.ttl
+node bin/eyemind.js --check-proof examples/proof/library-loans-sv-le.jsonld examples/library-loans-sv.le examples/data/library-loans-sv.ttl
 ```

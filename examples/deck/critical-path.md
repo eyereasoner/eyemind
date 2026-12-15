@@ -1,6 +1,6 @@
 # A release's critical path
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/critical-path.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/critical-path.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/critical-path.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/critical-path.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/critical-path.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=critical-path)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/critical-path.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/critical-path.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/critical-path.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/critical-path.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/critical-path.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=critical-path)
 
 ## The question
 
@@ -54,5 +54,5 @@ cells of the data. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/critical-path.jsonld examples/data/critical-path.jsonld
 node bin/eyemind.js --proof examples/critical-path.jsonld examples/data/critical-path.jsonld
-node bin/eyemind.js --check-proof examples/proof/critical-path.js examples/critical-path.jsonld examples/data/critical-path.jsonld
+node bin/eyemind.js --check-proof examples/proof/critical-path.jsonld examples/critical-path.jsonld examples/data/critical-path.jsonld
 ```

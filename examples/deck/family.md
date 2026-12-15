@@ -1,6 +1,6 @@
 # Ancestry in JSON-LD
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/family.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/family.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=family)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/family.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/family.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=family)
 
 ## The question
 
@@ -45,5 +45,5 @@ Carol. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/family.jsonld examples/data/family.jsonld
 node bin/eyemind.js --proof examples/family.jsonld examples/data/family.jsonld
-node bin/eyemind.js --check-proof examples/proof/family.js examples/family.jsonld examples/data/family.jsonld
+node bin/eyemind.js --check-proof examples/proof/family.jsonld examples/family.jsonld examples/data/family.jsonld
 ```

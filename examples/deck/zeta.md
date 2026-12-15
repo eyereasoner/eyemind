@@ -2,7 +2,7 @@
 
 *Exact values from Bernoulli numbers, and zeros on Riemann's critical line, in Logic Script.*
 
-[zeta.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/zeta.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/zeta.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/zeta.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/zeta.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=zeta)
+[zeta.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/zeta.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/zeta.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/zeta.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/zeta.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=zeta)
 
 ---
 
@@ -171,7 +171,7 @@ proof must cover all of them.
 
 ```sh
 node bin/eyemind.js examples/zeta.jsonld
-node bin/eyemind.js --check-proof examples/proof/zeta.js examples/zeta.jsonld
+node bin/eyemind.js --check-proof examples/proof/zeta.jsonld examples/zeta.jsonld
 ```
 
 Round the first zero's height, the `@value` `"14.134725141734693"` of the

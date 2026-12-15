@@ -1,0 +1,366 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "path_discovery('Ostend-Bruges International Airport', 'Václav Havel Airport Prague', 2, ['Ostend-Bruges International Airport', 'Liège Airport', 'Heraklion International Nikos Kazantzakis Airport', 'Václav Havel Airport Prague'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "path_discovery('Ostend-Bruges International Airport', 'Václav Havel Airport Prague', 2, ['Ostend-Bruges International Airport', 'Liège Airport', 'Diagoras Airport', 'Václav Havel Airport Prague'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "path_discovery('Ostend-Bruges International Airport', 'Václav Havel Airport Prague', 2, ['Ostend-Bruges International Airport', 'Liège Airport', 'Palma De Mallorca Airport', 'Václav Havel Airport Prague'])"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "path_discovery('Ostend-Bruges International Airport', 'Václav Havel Airport Prague', 2, A)",
+      "answers": [
+        "path_discovery('Ostend-Bruges International Airport', 'Václav Havel Airport Prague', 2, ['Ostend-Bruges International Airport', 'Liège Airport', 'Heraklion International Nikos Kazantzakis Airport', 'Václav Havel Airport Prague'])",
+        "path_discovery('Ostend-Bruges International Airport', 'Václav Havel Airport Prague', 2, ['Ostend-Bruges International Airport', 'Liège Airport', 'Diagoras Airport', 'Václav Havel Airport Prague'])",
+        "path_discovery('Ostend-Bruges International Airport', 'Václav Havel Airport Prague', 2, ['Ostend-Bruges International Airport', 'Liège Airport', 'Palma De Mallorca Airport', 'Václav Havel Airport Prague'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_airports('AIRPORT_310', 'AIRPORT_1587', 2, ['AIRPORT_310'], B)",
+      "answers": [
+        "route_airports('AIRPORT_310', 'AIRPORT_1587', 2, ['AIRPORT_310'], ['AIRPORT_310', 'AIRPORT_309', 'AIRPORT_1452', 'AIRPORT_1587'])",
+        "route_airports('AIRPORT_310', 'AIRPORT_1587', 2, ['AIRPORT_310'], ['AIRPORT_310', 'AIRPORT_309', 'AIRPORT_1472', 'AIRPORT_1587'])",
+        "route_airports('AIRPORT_310', 'AIRPORT_1587', 2, ['AIRPORT_310'], ['AIRPORT_310', 'AIRPORT_309', 'AIRPORT_3998', 'AIRPORT_1587'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_309', ['AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_309', ['AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_309', [])",
+      "answers": [
+        "unvisited('AIRPORT_309', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_airports('AIRPORT_309', 'AIRPORT_1587', 1, ['AIRPORT_309', 'AIRPORT_310'], C)",
+      "answers": [
+        "route_airports('AIRPORT_309', 'AIRPORT_1587', 1, ['AIRPORT_309', 'AIRPORT_310'], ['AIRPORT_309', 'AIRPORT_1452', 'AIRPORT_1587'])",
+        "route_airports('AIRPORT_309', 'AIRPORT_1587', 1, ['AIRPORT_309', 'AIRPORT_310'], ['AIRPORT_309', 'AIRPORT_1472', 'AIRPORT_1587'])",
+        "route_airports('AIRPORT_309', 'AIRPORT_1587', 1, ['AIRPORT_309', 'AIRPORT_310'], ['AIRPORT_309', 'AIRPORT_3998', 'AIRPORT_1587'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1064', ['AIRPORT_309', 'AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1064', ['AIRPORT_309', 'AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1064', ['AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1064', ['AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1064', [])",
+      "answers": [
+        "unvisited('AIRPORT_1064', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_airports('AIRPORT_1064', 'AIRPORT_1587', 0, ['AIRPORT_1064', 'AIRPORT_309', 'AIRPORT_310'], D)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1321', ['AIRPORT_309', 'AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1321', ['AIRPORT_309', 'AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1321', ['AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1321', ['AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1321', [])",
+      "answers": [
+        "unvisited('AIRPORT_1321', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_airports('AIRPORT_1321', 'AIRPORT_1587', 0, ['AIRPORT_1321', 'AIRPORT_309', 'AIRPORT_310'], D)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1324', ['AIRPORT_309', 'AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1324', ['AIRPORT_309', 'AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1324', ['AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1324', ['AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1324', [])",
+      "answers": [
+        "unvisited('AIRPORT_1324', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_airports('AIRPORT_1324', 'AIRPORT_1587', 0, ['AIRPORT_1324', 'AIRPORT_309', 'AIRPORT_310'], D)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1399', ['AIRPORT_309', 'AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1399', ['AIRPORT_309', 'AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1399', ['AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1399', ['AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1399', [])",
+      "answers": [
+        "unvisited('AIRPORT_1399', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_airports('AIRPORT_1399', 'AIRPORT_1587', 0, ['AIRPORT_1399', 'AIRPORT_309', 'AIRPORT_310'], D)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1452', ['AIRPORT_309', 'AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1452', ['AIRPORT_309', 'AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1452', ['AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1452', ['AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1452', [])",
+      "answers": [
+        "unvisited('AIRPORT_1452', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_airports('AIRPORT_1452', 'AIRPORT_1587', 0, ['AIRPORT_1452', 'AIRPORT_309', 'AIRPORT_310'], D)",
+      "answers": [
+        "route_airports('AIRPORT_1452', 'AIRPORT_1587', 0, ['AIRPORT_1452', 'AIRPORT_309', 'AIRPORT_310'], ['AIRPORT_1452', 'AIRPORT_1587'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1587', ['AIRPORT_1452', 'AIRPORT_309', 'AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1587', ['AIRPORT_1452', 'AIRPORT_309', 'AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1587', ['AIRPORT_309', 'AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1587', ['AIRPORT_309', 'AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1587', ['AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1587', ['AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1587', [])",
+      "answers": [
+        "unvisited('AIRPORT_1587', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1472', ['AIRPORT_309', 'AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1472', ['AIRPORT_309', 'AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1472', ['AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1472', ['AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1472', [])",
+      "answers": [
+        "unvisited('AIRPORT_1472', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_airports('AIRPORT_1472', 'AIRPORT_1587', 0, ['AIRPORT_1472', 'AIRPORT_309', 'AIRPORT_310'], D)",
+      "answers": [
+        "route_airports('AIRPORT_1472', 'AIRPORT_1587', 0, ['AIRPORT_1472', 'AIRPORT_309', 'AIRPORT_310'], ['AIRPORT_1472', 'AIRPORT_1587'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1587', ['AIRPORT_1472', 'AIRPORT_309', 'AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1587', ['AIRPORT_1472', 'AIRPORT_309', 'AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_3998', ['AIRPORT_309', 'AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_3998', ['AIRPORT_309', 'AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_3998', ['AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_3998', ['AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_3998', [])",
+      "answers": [
+        "unvisited('AIRPORT_3998', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route_airports('AIRPORT_3998', 'AIRPORT_1587', 0, ['AIRPORT_3998', 'AIRPORT_309', 'AIRPORT_310'], D)",
+      "answers": [
+        "route_airports('AIRPORT_3998', 'AIRPORT_1587', 0, ['AIRPORT_3998', 'AIRPORT_309', 'AIRPORT_310'], ['AIRPORT_3998', 'AIRPORT_1587'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unvisited('AIRPORT_1587', ['AIRPORT_3998', 'AIRPORT_309', 'AIRPORT_310'])",
+      "answers": [
+        "unvisited('AIRPORT_1587', ['AIRPORT_3998', 'AIRPORT_309', 'AIRPORT_310'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "airport_names(['AIRPORT_310', 'AIRPORT_309', 'AIRPORT_1452', 'AIRPORT_1587'], E)",
+      "answers": [
+        "airport_names(['AIRPORT_310', 'AIRPORT_309', 'AIRPORT_1452', 'AIRPORT_1587'], ['Ostend-Bruges International Airport', 'Liège Airport', 'Heraklion International Nikos Kazantzakis Airport', 'Václav Havel Airport Prague'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "airport_names(['AIRPORT_309', 'AIRPORT_1452', 'AIRPORT_1587'], F)",
+      "answers": [
+        "airport_names(['AIRPORT_309', 'AIRPORT_1452', 'AIRPORT_1587'], ['Liège Airport', 'Heraklion International Nikos Kazantzakis Airport', 'Václav Havel Airport Prague'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "airport_names(['AIRPORT_1452', 'AIRPORT_1587'], G)",
+      "answers": [
+        "airport_names(['AIRPORT_1452', 'AIRPORT_1587'], ['Heraklion International Nikos Kazantzakis Airport', 'Václav Havel Airport Prague'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "airport_names(['AIRPORT_1587'], H)",
+      "answers": [
+        "airport_names(['AIRPORT_1587'], ['Václav Havel Airport Prague'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "airport_names([], I)",
+      "answers": [
+        "airport_names([], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "airport_names(['AIRPORT_310', 'AIRPORT_309', 'AIRPORT_1472', 'AIRPORT_1587'], E)",
+      "answers": [
+        "airport_names(['AIRPORT_310', 'AIRPORT_309', 'AIRPORT_1472', 'AIRPORT_1587'], ['Ostend-Bruges International Airport', 'Liège Airport', 'Diagoras Airport', 'Václav Havel Airport Prague'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "airport_names(['AIRPORT_309', 'AIRPORT_1472', 'AIRPORT_1587'], J)",
+      "answers": [
+        "airport_names(['AIRPORT_309', 'AIRPORT_1472', 'AIRPORT_1587'], ['Liège Airport', 'Diagoras Airport', 'Václav Havel Airport Prague'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "airport_names(['AIRPORT_1472', 'AIRPORT_1587'], K)",
+      "answers": [
+        "airport_names(['AIRPORT_1472', 'AIRPORT_1587'], ['Diagoras Airport', 'Václav Havel Airport Prague'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "airport_names(['AIRPORT_310', 'AIRPORT_309', 'AIRPORT_3998', 'AIRPORT_1587'], E)",
+      "answers": [
+        "airport_names(['AIRPORT_310', 'AIRPORT_309', 'AIRPORT_3998', 'AIRPORT_1587'], ['Ostend-Bruges International Airport', 'Liège Airport', 'Palma De Mallorca Airport', 'Václav Havel Airport Prague'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "airport_names(['AIRPORT_309', 'AIRPORT_3998', 'AIRPORT_1587'], L)",
+      "answers": [
+        "airport_names(['AIRPORT_309', 'AIRPORT_3998', 'AIRPORT_1587'], ['Liège Airport', 'Palma De Mallorca Airport', 'Václav Havel Airport Prague'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "airport_names(['AIRPORT_3998', 'AIRPORT_1587'], M)",
+      "answers": [
+        "airport_names(['AIRPORT_3998', 'AIRPORT_1587'], ['Palma De Mallorca Airport', 'Václav Havel Airport Prague'])"
+      ]
+    }
+  ]
+}

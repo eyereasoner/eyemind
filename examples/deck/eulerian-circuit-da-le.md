@@ -1,6 +1,6 @@
 # Eulerkreds
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le)
 
@@ -47,5 +47,5 @@ Resultatet **checked** bekræfter kredsen i grafen med seks knuder. Den åbne k�
 
 ```sh
 node bin/eyemind.js examples/eulerian-circuit-da.le
-node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-da-le.js examples/eulerian-circuit-da.le
+node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-da-le.jsonld examples/eulerian-circuit-da.le
 ```

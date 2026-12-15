@@ -1,6 +1,6 @@
 # Partial conditions with proof in Logical English
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-en-le.js) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-en-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-en-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-en-le.jsonld) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-en-le.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-en-le)
 
 [All language versions](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-nl-le)
 
@@ -51,7 +51,7 @@ The cryptographic check belongs to the external verifier.
 
 ```sh
 node bin/eyemind.js examples/partial-conditions-proof-en.le
-node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-en-le.js examples/partial-conditions-proof-en.le
+node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-en-le.jsonld examples/partial-conditions-proof-en.le
 ```
 
 Remove the income confirmation for Bo. Then only Ada still qualifies.

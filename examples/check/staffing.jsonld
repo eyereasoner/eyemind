@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 0,
+  "answers": [
+    "result_rdf(iri('https://example.org/staff#ada'), iri('https://example.org/staff#level'), 3, 'default_graph')",
+    "result_rdf(iri('https://example.org/staff#linus'), iri('https://example.org/staff#level'), 2, 'default_graph')",
+    "result_rdf(iri('https://example.org/staff#ada'), iri('https://example.org/staff#team'), iri('https://example.org/staff#platform'), 'default_graph')",
+    "result_rdf(iri('https://example.org/staff#linus'), iri('https://example.org/staff#team'), iri('https://example.org/staff#tools'), 'default_graph')",
+    "result_rdf(iri('https://example.org/staff#ada'), iri('https://example.org/staff#manager'), iri('https://example.org/staff#grace'), 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

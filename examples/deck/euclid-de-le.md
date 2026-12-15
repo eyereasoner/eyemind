@@ -1,6 +1,6 @@
 # Euklidischer Algorithmus
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=euclid-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=euclid-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/euclid-en-le)
 
@@ -37,5 +37,5 @@ Das Urteil **checked** bestätigt Teiler, Vielfache und gekürzte Brüche. Der g
 
 ```sh
 node bin/eyemind.js examples/euclid-de.le
-node bin/eyemind.js --check-proof examples/proof/euclid-de-le.js examples/euclid-de.le
+node bin/eyemind.js --check-proof examples/proof/euclid-de-le.jsonld examples/euclid-de.le
 ```

@@ -1,0 +1,144 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'), iri('https://example.org/family'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'), iri('https://example.org/family'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'), iri('https://example.org/family'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'), iri('https://example.org/family'))",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_s",
+          "value": "iri('https://example.org/alice')"
+        },
+        {
+          "variable": "V_o",
+          "value": "iri('https://example.org/bob')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('https://example.org/family')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob'), iri('https://example.org/family'))",
+        "not(unify(iri('https://example.org/family'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob'), iri('https://example.org/family'))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'), iri('https://example.org/family'))",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_s",
+          "value": "iri('https://example.org/bob')"
+        },
+        {
+          "variable": "V_o",
+          "value": "iri('https://example.org/carol')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('https://example.org/family')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'), iri('https://example.org/family'))",
+        "not(unify(iri('https://example.org/family'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'), iri('https://example.org/family'))",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'), iri('https://example.org/family'))",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "V_s",
+          "value": "iri('https://example.org/alice')"
+        },
+        {
+          "variable": "B_1",
+          "value": "iri('https://example.org/bob')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('https://example.org/family')"
+        },
+        {
+          "variable": "V_o",
+          "value": "iri('https://example.org/carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob'), iri('https://example.org/family'))",
+        "rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'), iri('https://example.org/family'))",
+        "not(unify(iri('https://example.org/family'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'), iri('https://example.org/family'))",
+        "rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'), iri('https://example.org/family'))",
+        "rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'), iri('https://example.org/family'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('https://example.org/ancestor'), B, C)",
+      "answers": [
+        "rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'), iri('https://example.org/family'))",
+        "rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'), iri('https://example.org/family'))",
+        "rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'), iri('https://example.org/family'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('https://example.org/parent'), E, F)",
+      "answers": [
+        "rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob'), iri('https://example.org/family'))",
+        "rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'), iri('https://example.org/family'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), G, iri('https://example.org/family'))",
+      "answers": [
+        "rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'), iri('https://example.org/family'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/carol'), iri('https://example.org/parent'), G, iri('https://example.org/family'))",
+      "answers": []
+    }
+  ]
+}

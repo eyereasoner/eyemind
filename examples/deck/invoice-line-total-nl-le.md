@@ -1,6 +1,6 @@
 # Factuurbedrag
 
-[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/invoice-line-total-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/invoice-line-total-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/invoice-line-total-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/invoice-line-total-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=invoice-line-total-nl-le)
+[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/invoice-line-total-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/invoice-line-total-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/invoice-line-total-nl-le.jsonld) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/invoice-line-total-nl-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=invoice-line-total-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-en-le)
 
@@ -34,5 +34,5 @@ Voer het programma uit en controleer het opgeslagen bewijs.
 
 ```sh
 node bin/eyemind.js examples/invoice-line-total-nl.le
-node bin/eyemind.js --check-proof examples/proof/invoice-line-total-nl-le.js examples/invoice-line-total-nl.le
+node bin/eyemind.js --check-proof examples/proof/invoice-line-total-nl-le.jsonld examples/invoice-line-total-nl.le
 ```

@@ -1,0 +1,149 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'missing', 'trees', 'centre-tree', 'permissibility', 'neighbour-consent')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'missing', 'trees', 'centre-tree', 'right-to-object', 'higher-than-party-wall')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'missing', 'trees', 'centre-tree', 'damages', 'notice-date')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'missing', 'trees', 'outer-tree', 'permissibility', 'neighbour-consent')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'missing', 'trees', 'outer-tree', 'right-to-object', 'higher-than-party-wall')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'missing', 'trees', 'outer-tree', 'damages', 'notice-date')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centimetres', 'trees', 'centre-tree', 100, 'fictieve APV 2.75')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centimetres', 'trees', 'outer-tree', 200, 'BW 5:42 lid 2')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'metres', 'trees', 'centre-tree', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'metres', 'trees', 'outer-tree', 2)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'centimetres', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'centimetres', 'trees', 'centre-tree', 100, 'fictieve APV 2.75')",
+        "struct('le:answer', 'centimetres', 'trees', 'outer-tree', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gets_a_minimum_distance_of_centimetres_under('trees', E, F, G)",
+      "answers": [
+        "gets_a_minimum_distance_of_centimetres_under('trees', 'centre-tree', 100, 'fictieve APV 2.75')",
+        "gets_a_minimum_distance_of_centimetres_under('trees', 'outer-tree', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gets_locally_a_distance_of_centimetres_under('trees', H, I, J)",
+      "answers": [
+        "gets_locally_a_distance_of_centimetres_under('trees', 'centre-tree', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gets_locally_a_distance_of_centimetres_under('trees', 'centre-tree', _10, _11)",
+      "answers": [
+        "gets_locally_a_distance_of_centimetres_under('trees', 'centre-tree', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gets_locally_a_distance_of_centimetres_under('trees', 'outer-tree', _10, _11)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'metres', M, N, O)",
+      "answers": [
+        "struct('le:answer', 'metres', 'trees', 'centre-tree', 1)",
+        "struct('le:answer', 'metres', 'trees', 'outer-tree', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "gets_a_minimum_distance_in_metres_of('trees', P, Q)",
+      "answers": [
+        "gets_a_minimum_distance_in_metres_of('trees', 'centre-tree', 1)",
+        "gets_a_minimum_distance_in_metres_of('trees', 'outer-tree', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 100, 100, R)",
+      "answers": [
+        "struct('le:divide', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 100, 100, S)",
+      "answers": [
+        "struct('le:quotient', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 200, 100, R)",
+      "answers": [
+        "struct('le:divide', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 200, 100, T)",
+      "answers": [
+        "struct('le:quotient', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'missing', U, V, W, X)",
+      "answers": [
+        "struct('le:answer', 'missing', 'trees', 'centre-tree', 'permissibility', 'neighbour-consent')",
+        "struct('le:answer', 'missing', 'trees', 'centre-tree', 'right-to-object', 'higher-than-party-wall')",
+        "struct('le:answer', 'missing', 'trees', 'centre-tree', 'damages', 'notice-date')",
+        "struct('le:answer', 'missing', 'trees', 'outer-tree', 'permissibility', 'neighbour-consent')",
+        "struct('le:answer', 'missing', 'trees', 'outer-tree', 'right-to-object', 'higher-than-party-wall')",
+        "struct('le:answer', 'missing', 'trees', 'outer-tree', 'damages', 'notice-date')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lacks_for_the_item('trees', Y, Z, A1)",
+      "answers": [
+        "lacks_for_the_item('trees', 'centre-tree', 'permissibility', 'neighbour-consent')",
+        "lacks_for_the_item('trees', 'centre-tree', 'right-to-object', 'higher-than-party-wall')",
+        "lacks_for_the_item('trees', 'centre-tree', 'damages', 'notice-date')",
+        "lacks_for_the_item('trees', 'outer-tree', 'permissibility', 'neighbour-consent')",
+        "lacks_for_the_item('trees', 'outer-tree', 'right-to-object', 'higher-than-party-wall')",
+        "lacks_for_the_item('trees', 'outer-tree', 'damages', 'notice-date')"
+      ]
+    }
+  ]
+}

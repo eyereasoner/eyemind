@@ -1,6 +1,6 @@
 # Itinéraires les plus rapides
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/shortest-path-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shortest-path-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shortest-path-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shortest-path-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=shortest-path-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/shortest-path-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shortest-path-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shortest-path-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shortest-path-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=shortest-path-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-en-le)
 
@@ -31,5 +31,5 @@ Le verdict **checked** confirme deux itinéraires de dix minutes, par la bibliot
 
 ```sh
 node bin/eyemind.js examples/shortest-path-fr.le
-node bin/eyemind.js --check-proof examples/proof/shortest-path-fr-le.js examples/shortest-path-fr.le
+node bin/eyemind.js --check-proof examples/proof/shortest-path-fr-le.jsonld examples/shortest-path-fr.le
 ```

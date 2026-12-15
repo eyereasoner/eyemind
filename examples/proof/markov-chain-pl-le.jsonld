@@ -1,0 +1,206 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wiersze', 'poprawna-macierz', 'alpha', [80, 15, 5])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wiersze', 'poprawna-macierz', 'beta', [10, 70, 20])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wiersze', 'poprawna-macierz', 'gamma', [25, 25, 50])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wiersze', 'niepełny-wiersz', 'alpha', [80, 15, 5])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'wiersze', 'niepełny-wiersz', 'gamma', [25, 25, 50])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kroki', 'poprawna-macierz', 0, [60, 30, 10], 100)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kroki', 'poprawna-macierz', 1, [5350, 3250, 1400], 10000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kroki', 'poprawna-macierz', 2, [495500, 342750, 161750], 1000000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kroki', 'poprawna-macierz', 3, [47111250, 35468750, 17420000], 100000000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kroki', 'niepełny-wiersz', 0, [60, 30, 10], 100)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'wiersze', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'wiersze', 'poprawna-macierz', 'alpha', [80, 15, 5])",
+        "struct('le:answer', 'wiersze', 'poprawna-macierz', 'beta', [10, 70, 20])",
+        "struct('le:answer', 'wiersze', 'poprawna-macierz', 'gamma', [25, 25, 50])",
+        "struct('le:answer', 'wiersze', 'niepełny-wiersz', 'alpha', [80, 15, 5])",
+        "struct('le:answer', 'wiersze', 'niepełny-wiersz', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_poprawny_wiersz('poprawna-macierz', D, E)",
+      "answers": [
+        "ma_poprawny_wiersz('poprawna-macierz', 'alpha', [80, 15, 5])",
+        "ma_poprawny_wiersz('poprawna-macierz', 'beta', [10, 70, 20])",
+        "ma_poprawny_wiersz('poprawna-macierz', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_poprawny_wiersz('niepełny-wiersz', D, E)",
+      "answers": [
+        "ma_poprawny_wiersz('niepełny-wiersz', 'alpha', [80, 15, 5])",
+        "ma_poprawny_wiersz('niepełny-wiersz', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'kroki', F, G, H, I)",
+      "answers": [
+        "struct('le:answer', 'kroki', 'poprawna-macierz', 0, [60, 30, 10], 100)",
+        "struct('le:answer', 'kroki', 'poprawna-macierz', 1, [5350, 3250, 1400], 10000)",
+        "struct('le:answer', 'kroki', 'poprawna-macierz', 2, [495500, 342750, 161750], 1000000)",
+        "struct('le:answer', 'kroki', 'poprawna-macierz', 3, [47111250, 35468750, 17420000], 100000000)",
+        "struct('le:answer', 'kroki', 'niepełny-wiersz', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('w_kroku_wagi_wynoszą_na', 'poprawna-macierz', J, K, L)",
+      "answers": [
+        "struct('w_kroku_wagi_wynoszą_na', 'poprawna-macierz', 0, [60, 30, 10], 100)",
+        "struct('w_kroku_wagi_wynoszą_na', 'poprawna-macierz', 1, [5350, 3250, 1400], 10000)",
+        "struct('w_kroku_wagi_wynoszą_na', 'poprawna-macierz', 2, [495500, 342750, 161750], 1000000)",
+        "struct('w_kroku_wagi_wynoszą_na', 'poprawna-macierz', 3, [47111250, 35468750, 17420000], 100000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 0, M, N)",
+      "answers": [
+        "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 1, M, N)",
+      "answers": [
+        "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 1, [5350, 3250, 1400], 10000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_poprawny_wiersz('poprawna-macierz', 'alpha', [O, P, Q])",
+      "answers": [
+        "ma_poprawny_wiersz('poprawna-macierz', 'alpha', [80, 15, 5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_poprawny_wiersz('poprawna-macierz', 'beta', [R, S, T])",
+      "answers": [
+        "ma_poprawny_wiersz('poprawna-macierz', 'beta', [10, 70, 20])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_poprawny_wiersz('poprawna-macierz', 'gamma', [U, V, W])",
+      "answers": [
+        "ma_poprawny_wiersz('poprawna-macierz', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 0, [X, Y, Z], A1)",
+      "answers": [
+        "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 2, M, N)",
+      "answers": [
+        "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 2, [495500, 342750, 161750], 1000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 1, [B1, C1, D1], E1)",
+      "answers": [
+        "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 1, [5350, 3250, 1400], 10000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 3, M, N)",
+      "answers": [
+        "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 3, [47111250, 35468750, 17420000], 100000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 2, [F1, G1, H1], I1)",
+      "answers": [
+        "struct('rozkład_w_kroku_to_na', 'poprawna-macierz', 2, [495500, 342750, 161750], 1000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('w_kroku_wagi_wynoszą_na', 'niepełny-wiersz', J, K, L)",
+      "answers": [
+        "struct('w_kroku_wagi_wynoszą_na', 'niepełny-wiersz', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('rozkład_w_kroku_to_na', 'niepełny-wiersz', 0, J1, K1)",
+      "answers": [
+        "struct('rozkład_w_kroku_to_na', 'niepełny-wiersz', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('rozkład_w_kroku_to_na', 'niepełny-wiersz', 1, J1, K1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_poprawny_wiersz('niepełny-wiersz', 'alpha', [L1, M1, N1])",
+      "answers": [
+        "ma_poprawny_wiersz('niepełny-wiersz', 'alpha', [80, 15, 5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_poprawny_wiersz('niepełny-wiersz', 'beta', [O1, P1, Q1])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('rozkład_w_kroku_to_na', 'niepełny-wiersz', 2, J1, K1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('rozkład_w_kroku_to_na', 'niepełny-wiersz', 3, J1, K1)",
+      "answers": []
+    }
+  ]
+}

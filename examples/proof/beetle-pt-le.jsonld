@@ -1,0 +1,31 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'belo')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'belo')",
+      "answers": [
+        "struct('le:answer', 'belo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_belo', 'o Carocha')",
+      "answers": [
+        "struct('é_belo', 'o Carocha')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_a_propriedade_ou('o Carocha', A, B)",
+      "answers": [
+        "tem_a_propriedade_ou('o Carocha', 'verde', 'azul')"
+      ]
+    }
+  ]
+}

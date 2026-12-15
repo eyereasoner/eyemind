@@ -1,0 +1,201 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'óptimas', 'ciudad', ['atrio', 'biblioteca', 'puerto'], 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'óptimas', 'ciudad', ['atrio', 'jardín', 'puerto'], 10)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'óptimas', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'óptimas', 'ciudad', ['atrio', 'biblioteca', 'puerto'], 10)",
+        "struct('le:answer', 'óptimas', 'ciudad', ['atrio', 'jardín', 'puerto'], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('es_una_ruta_óptima_de_a_en_minutos', 'ciudad', D, 'atrio', 'puerto', E)",
+      "answers": [
+        "struct('es_una_ruta_óptima_de_a_en_minutos', 'ciudad', ['atrio', 'biblioteca', 'puerto'], 'atrio', 'puerto', 10)",
+        "struct('es_una_ruta_óptima_de_a_en_minutos', 'ciudad', ['atrio', 'jardín', 'puerto'], 'atrio', 'puerto', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', F, 'atrio', 'puerto', G, 4)",
+      "answers": [
+        "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', ['atrio', 'puerto'], 'atrio', 'puerto', 15, 4)",
+        "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', ['atrio', 'biblioteca', 'puerto'], 'atrio', 'puerto', 10, 4)",
+        "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', ['atrio', 'jardín', 'puerto'], 'atrio', 'puerto', 10, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', H, 'biblioteca', 'puerto', I, 3)",
+      "answers": [
+        "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', ['biblioteca', 'puerto'], 'biblioteca', 'puerto', 6, 3)",
+        "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', ['biblioteca', 'atrio', 'puerto'], 'biblioteca', 'puerto', 17, 3)",
+        "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', ['biblioteca', 'atrio', 'jardín', 'puerto'], 'biblioteca', 'puerto', 12, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', J, 'puerto', 'puerto', K, 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', J, 'atrio', 'puerto', K, 2)",
+      "answers": [
+        "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', ['atrio', 'puerto'], 'atrio', 'puerto', 15, 2)",
+        "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', ['atrio', 'biblioteca', 'puerto'], 'atrio', 'puerto', 10, 2)",
+        "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', ['atrio', 'jardín', 'puerto'], 'atrio', 'puerto', 10, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', L, 'biblioteca', 'puerto', M, 1)",
+      "answers": [
+        "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', ['biblioteca', 'puerto'], 'biblioteca', 'puerto', 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrio', ['biblioteca', 'puerto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrio', ['puerto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrio', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', L, 'jardín', 'puerto', M, 1)",
+      "answers": [
+        "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', ['jardín', 'puerto'], 'jardín', 'puerto', 7, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrio', ['jardín', 'puerto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', L, 'puerto', 'puerto', M, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', ['atrio', 'puerto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', ['puerto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', ['atrio', 'biblioteca', 'puerto'])",
+      "answers": [
+        "struct('le:member', 'biblioteca', ['atrio', 'biblioteca', 'puerto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', ['biblioteca', 'puerto'])",
+      "answers": [
+        "struct('le:member', 'biblioteca', ['biblioteca', 'puerto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', ['atrio', 'jardín', 'puerto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteca', ['jardín', 'puerto'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrio', ['biblioteca', 'atrio', 'puerto'])",
+      "answers": [
+        "struct('le:member', 'atrio', ['biblioteca', 'atrio', 'puerto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrio', ['atrio', 'puerto'])",
+      "answers": [
+        "struct('le:member', 'atrio', ['atrio', 'puerto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrio', ['biblioteca', 'atrio', 'jardín', 'puerto'])",
+      "answers": [
+        "struct('le:member', 'atrio', ['biblioteca', 'atrio', 'jardín', 'puerto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrio', ['atrio', 'jardín', 'puerto'])",
+      "answers": [
+        "struct('le:member', 'atrio', ['atrio', 'jardín', 'puerto'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', H, 'jardín', 'puerto', I, 3)",
+      "answers": [
+        "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', ['jardín', 'puerto'], 'jardín', 'puerto', 7, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('va_de_a_en_minutos_con_un_máximo_de_caminos', 'ciudad', H, 'puerto', 'puerto', I, 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 10, 15], N)",
+      "answers": [
+        "struct('le:min', [10, 10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 15], O)",
+      "answers": [
+        "struct('le:min', [10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [15], P)",
+      "answers": [
+        "struct('le:min', [15], 15)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2444 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, [3.14159265358979])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [1.4142135623731])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, [2.71828182845905])"
+    },
+    {
+      "@type": "Step",
+      "fact": "rounded_root([3, 3.0, 1e-15], 3.14159265358979)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "Inputs",
+          "value": "[3, 3.0, 1e-15]"
+        },
+        {
+          "variable": "Raw",
+          "value": "3.141592653589793"
+        },
+        {
+          "variable": "_0",
+          "value": "3.141592653589793"
+        },
+        {
+          "variable": "_1",
+          "value": "314159265358979.3"
+        },
+        {
+          "variable": "_2",
+          "value": "314159265358979"
+        },
+        {
+          "variable": "Root",
+          "value": "3.14159265358979"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', [3, 3.0, 1e-15])",
+        "findRoot([3, 3.0, 1e-15], 3.141592653589793)",
+        "once(or(and(is_number(3.141592653589793), unify(3.141592653589793, 3.141592653589793)), struct('$pl:eval', 3.141592653589793, 3.141592653589793)))",
+        "is(314159265358979.3, mul(3.141592653589793, 100000000000000))",
+        "struct('$pl:round', 314159265358979.3, 314159265358979)",
+        "is(3.14159265358979, div(314159265358979, 100000000000000))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', [3, 3.0, 1e-15])",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "Inputs",
+          "value": "[3, 3.0, 1e-15]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:rounded_root/2:bf', [3, 3.0, 1e-15])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([3, 3.0, 1e-15], 3.141592653589793)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "3"
+        },
+        {
+          "variable": "X",
+          "value": "3.0"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "3.142546543074278"
+        },
+        {
+          "variable": "Root",
+          "value": "3.141592653589793"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 3, 3.0, 1e-15, 3.142546543074278)",
+        "findRoot([3, 3.142546543074278, 1e-15], 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 3, 3.0, 1e-15, 3.142546543074278)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "3"
+        },
+        {
+          "variable": "X",
+          "value": "3.0"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "0.1411200080598672"
+        },
+        {
+          "variable": "_0",
+          "value": "0.1411200080598672"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FDX",
+          "value": "-0.9899924966004454"
+        },
+        {
+          "variable": "_2",
+          "value": "3.0"
+        },
+        {
+          "variable": "_3",
+          "value": "0.1411200080598672"
+        },
+        {
+          "variable": "_4",
+          "value": "-0.9899924966004454"
+        },
+        {
+          "variable": "NewX",
+          "value": "3.142546543074278"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [3, 3.0, 1e-15])",
+        "f(3, 3.0, 0.1411200080598672)",
+        "once(or(and(is_number(0.1411200080598672), unify(0.1411200080598672, 0.1411200080598672)), struct('$pl:eval', 0.1411200080598672, 0.1411200080598672)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "ge(abs(0.1411200080598672), 1e-15)",
+        "fd(3, 3.0, -0.9899924966004454)",
+        "once(or(and(is_number(3.0), unify(3.0, 3.0)), struct('$pl:eval', 3.0, 3.0)))",
+        "once(or(and(is_number(0.1411200080598672), unify(0.1411200080598672, 0.1411200080598672)), struct('$pl:eval', 0.1411200080598672, 0.1411200080598672)))",
+        "once(or(and(is_number(-0.9899924966004454), unify(-0.9899924966004454, -0.9899924966004454)), struct('$pl:eval', -0.9899924966004454, -0.9899924966004454)))",
+        "is(3.142546543074278, sub(3.0, div(0.1411200080598672, -0.9899924966004454)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [3, 3.0, 1e-15])",
+      "by": "clause(22)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([3, 3.142546543074278, 1e-15], 3.141592653589793)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "3"
+        },
+        {
+          "variable": "X",
+          "value": "3.142546543074278"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "3.141592653300477"
+        },
+        {
+          "variable": "Root",
+          "value": "3.141592653589793"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 3, 3.142546543074278, 1e-15, 3.141592653300477)",
+        "findRoot([3, 3.141592653300477, 1e-15], 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 3, 3.142546543074278, 1e-15, 3.141592653300477)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "3"
+        },
+        {
+          "variable": "X",
+          "value": "3.142546543074278"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "-0.0009538893398264409"
+        },
+        {
+          "variable": "_0",
+          "value": "-0.0009538893398264409"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FDX",
+          "value": "-0.9999995450474601"
+        },
+        {
+          "variable": "_2",
+          "value": "3.142546543074278"
+        },
+        {
+          "variable": "_3",
+          "value": "-0.0009538893398264409"
+        },
+        {
+          "variable": "_4",
+          "value": "-0.9999995450474601"
+        },
+        {
+          "variable": "NewX",
+          "value": "3.141592653300477"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [3, 3.142546543074278, 1e-15])",
+        "f(3, 3.142546543074278, -0.0009538893398264409)",
+        "once(or(and(is_number(-0.0009538893398264409), unify(-0.0009538893398264409, -0.0009538893398264409)), struct('$pl:eval', -0.0009538893398264409, -0.0009538893398264409)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "ge(abs(-0.0009538893398264409), 1e-15)",
+        "fd(3, 3.142546543074278, -0.9999995450474601)",
+        "once(or(and(is_number(3.142546543074278), unify(3.142546543074278, 3.142546543074278)), struct('$pl:eval', 3.142546543074278, 3.142546543074278)))",
+        "once(or(and(is_number(-0.0009538893398264409), unify(-0.0009538893398264409, -0.0009538893398264409)), struct('$pl:eval', -0.0009538893398264409, -0.0009538893398264409)))",
+        "once(or(and(is_number(-0.9999995450474601), unify(-0.9999995450474601, -0.9999995450474601)), struct('$pl:eval', -0.9999995450474601, -0.9999995450474601)))",
+        "is(3.141592653300477, sub(3.142546543074278, div(-0.0009538893398264409, -0.9999995450474601)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [3, 3.142546543074278, 1e-15])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "3"
+        },
+        {
+          "variable": "X",
+          "value": "3.0"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "3.142546543074278"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 3, 3.0, 1e-15, 3.142546543074278)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([3, 3.141592653300477, 1e-15], 3.141592653589793)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "3"
+        },
+        {
+          "variable": "X",
+          "value": "3.141592653300477"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "3.141592653589793"
+        },
+        {
+          "variable": "Root",
+          "value": "3.141592653589793"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 3, 3.141592653300477, 1e-15, 3.141592653589793)",
+        "findRoot([3, 3.141592653589793, 1e-15], 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 3, 3.141592653300477, 1e-15, 3.141592653589793)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "3"
+        },
+        {
+          "variable": "X",
+          "value": "3.141592653300477"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "2.8931624907621843e-10"
+        },
+        {
+          "variable": "_0",
+          "value": "2.8931624907621843e-10"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FDX",
+          "value": "-1.0"
+        },
+        {
+          "variable": "_2",
+          "value": "3.141592653300477"
+        },
+        {
+          "variable": "_3",
+          "value": "2.8931624907621843e-10"
+        },
+        {
+          "variable": "_4",
+          "value": "-1.0"
+        },
+        {
+          "variable": "NewX",
+          "value": "3.141592653589793"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [3, 3.141592653300477, 1e-15])",
+        "f(3, 3.141592653300477, 2.8931624907621843e-10)",
+        "once(or(and(is_number(2.8931624907621843e-10), unify(2.8931624907621843e-10, 2.8931624907621843e-10)), struct('$pl:eval', 2.8931624907621843e-10, 2.8931624907621843e-10)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "ge(abs(2.8931624907621843e-10), 1e-15)",
+        "fd(3, 3.141592653300477, -1.0)",
+        "once(or(and(is_number(3.141592653300477), unify(3.141592653300477, 3.141592653300477)), struct('$pl:eval', 3.141592653300477, 3.141592653300477)))",
+        "once(or(and(is_number(2.8931624907621843e-10), unify(2.8931624907621843e-10, 2.8931624907621843e-10)), struct('$pl:eval', 2.8931624907621843e-10, 2.8931624907621843e-10)))",
+        "once(or(and(is_number(-1.0), unify(-1.0, -1.0)), struct('$pl:eval', -1.0, -1.0)))",
+        "is(3.141592653589793, sub(3.141592653300477, div(2.8931624907621843e-10, -1.0)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [3, 3.141592653300477, 1e-15])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "3"
+        },
+        {
+          "variable": "X",
+          "value": "3.142546543074278"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "3.141592653300477"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 3, 3.142546543074278, 1e-15, 3.141592653300477)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([3, 3.141592653589793, 1e-15], 3.141592653589793)",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "3"
+        },
+        {
+          "variable": "X",
+          "value": "3.141592653589793"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "1.2246467991473532e-16"
+        },
+        {
+          "variable": "_0",
+          "value": "1.2246467991473532e-16"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [3, 3.141592653589793, 1e-15])",
+        "f(3, 3.141592653589793, 1.2246467991473532e-16)",
+        "once(or(and(is_number(1.2246467991473532e-16), unify(1.2246467991473532e-16, 1.2246467991473532e-16)), struct('$pl:eval', 1.2246467991473532e-16, 1.2246467991473532e-16)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "lt(abs(1.2246467991473532e-16), 1e-15)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [3, 3.141592653589793, 1e-15])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "3"
+        },
+        {
+          "variable": "X",
+          "value": "3.141592653300477"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "3.141592653589793"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 3, 3.141592653300477, 1e-15, 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rounded_root([1, 1.0, 1e-15], 1.4142135623731)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "Inputs",
+          "value": "[1, 1.0, 1e-15]"
+        },
+        {
+          "variable": "Raw",
+          "value": "1.4142135623730951"
+        },
+        {
+          "variable": "_0",
+          "value": "1.4142135623730951"
+        },
+        {
+          "variable": "_1",
+          "value": "141421356237309.5"
+        },
+        {
+          "variable": "_2",
+          "value": "141421356237310"
+        },
+        {
+          "variable": "Root",
+          "value": "1.4142135623731"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', [1, 1.0, 1e-15])",
+        "findRoot([1, 1.0, 1e-15], 1.4142135623730951)",
+        "once(or(and(is_number(1.4142135623730951), unify(1.4142135623730951, 1.4142135623730951)), struct('$pl:eval', 1.4142135623730951, 1.4142135623730951)))",
+        "is(141421356237309.5, mul(1.4142135623730951, 100000000000000))",
+        "struct('$pl:round', 141421356237309.5, 141421356237310)",
+        "is(1.4142135623731, div(141421356237310, 100000000000000))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', [1, 1.0, 1e-15])",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "Inputs",
+          "value": "[1, 1.0, 1e-15]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:rounded_root/2:bf', [1, 1.0, 1e-15])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([1, 1.0, 1e-15], 1.4142135623730951)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.0"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.5"
+        },
+        {
+          "variable": "Root",
+          "value": "1.4142135623730951"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 1, 1.0, 1e-15, 1.5)",
+        "findRoot([1, 1.5, 1e-15], 1.4142135623730951)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 1, 1.0, 1e-15, 1.5)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.0"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "-1.0"
+        },
+        {
+          "variable": "_0",
+          "value": "-1.0"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FDX",
+          "value": "2.0"
+        },
+        {
+          "variable": "_2",
+          "value": "1.0"
+        },
+        {
+          "variable": "_3",
+          "value": "-1.0"
+        },
+        {
+          "variable": "_4",
+          "value": "2.0"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [1, 1.0, 1e-15])",
+        "f(1, 1.0, -1.0)",
+        "once(or(and(is_number(-1.0), unify(-1.0, -1.0)), struct('$pl:eval', -1.0, -1.0)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "ge(abs(-1.0), 1e-15)",
+        "fd(1, 1.0, 2.0)",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "once(or(and(is_number(-1.0), unify(-1.0, -1.0)), struct('$pl:eval', -1.0, -1.0)))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "is(1.5, sub(1.0, div(-1.0, 2.0)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [1, 1.0, 1e-15])",
+      "by": "clause(16)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([1, 1.5, 1e-15], 1.4142135623730951)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.5"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.4166666666666667"
+        },
+        {
+          "variable": "Root",
+          "value": "1.4142135623730951"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 1, 1.5, 1e-15, 1.4166666666666667)",
+        "findRoot([1, 1.4166666666666667, 1e-15], 1.4142135623730951)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 1, 1.5, 1e-15, 1.4166666666666667)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.5"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "0.25"
+        },
+        {
+          "variable": "_0",
+          "value": "0.25"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FDX",
+          "value": "3.0"
+        },
+        {
+          "variable": "_2",
+          "value": "1.5"
+        },
+        {
+          "variable": "_3",
+          "value": "0.25"
+        },
+        {
+          "variable": "_4",
+          "value": "3.0"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.4166666666666667"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [1, 1.5, 1e-15])",
+        "f(1, 1.5, 0.25)",
+        "once(or(and(is_number(0.25), unify(0.25, 0.25)), struct('$pl:eval', 0.25, 0.25)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "ge(abs(0.25), 1e-15)",
+        "fd(1, 1.5, 3.0)",
+        "once(or(and(is_number(1.5), unify(1.5, 1.5)), struct('$pl:eval', 1.5, 1.5)))",
+        "once(or(and(is_number(0.25), unify(0.25, 0.25)), struct('$pl:eval', 0.25, 0.25)))",
+        "once(or(and(is_number(3.0), unify(3.0, 3.0)), struct('$pl:eval', 3.0, 3.0)))",
+        "is(1.4166666666666667, sub(1.5, div(0.25, 3.0)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [1, 1.5, 1e-15])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.0"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 1, 1.0, 1e-15, 1.5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([1, 1.4166666666666667, 1e-15], 1.4142135623730951)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.4166666666666667"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.4142156862745099"
+        },
+        {
+          "variable": "Root",
+          "value": "1.4142135623730951"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 1, 1.4166666666666667, 1e-15, 1.4142156862745099)",
+        "findRoot([1, 1.4142156862745099, 1e-15], 1.4142135623730951)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 1, 1.4166666666666667, 1e-15, 1.4142156862745099)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.4166666666666667"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "0.006944444444444642"
+        },
+        {
+          "variable": "_0",
+          "value": "0.006944444444444642"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FDX",
+          "value": "2.8333333333333335"
+        },
+        {
+          "variable": "_2",
+          "value": "1.4166666666666667"
+        },
+        {
+          "variable": "_3",
+          "value": "0.006944444444444642"
+        },
+        {
+          "variable": "_4",
+          "value": "2.8333333333333335"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.4142156862745099"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [1, 1.4166666666666667, 1e-15])",
+        "f(1, 1.4166666666666667, 0.006944444444444642)",
+        "once(or(and(is_number(0.006944444444444642), unify(0.006944444444444642, 0.006944444444444642)), struct('$pl:eval', 0.006944444444444642, 0.006944444444444642)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "ge(abs(0.006944444444444642), 1e-15)",
+        "fd(1, 1.4166666666666667, 2.8333333333333335)",
+        "once(or(and(is_number(1.4166666666666667), unify(1.4166666666666667, 1.4166666666666667)), struct('$pl:eval', 1.4166666666666667, 1.4166666666666667)))",
+        "once(or(and(is_number(0.006944444444444642), unify(0.006944444444444642, 0.006944444444444642)), struct('$pl:eval', 0.006944444444444642, 0.006944444444444642)))",
+        "once(or(and(is_number(2.8333333333333335), unify(2.8333333333333335, 2.8333333333333335)), struct('$pl:eval', 2.8333333333333335, 2.8333333333333335)))",
+        "is(1.4142156862745099, sub(1.4166666666666667, div(0.006944444444444642, 2.8333333333333335)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [1, 1.4166666666666667, 1e-15])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.5"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.4166666666666667"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 1, 1.5, 1e-15, 1.4166666666666667)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([1, 1.4142156862745099, 1e-15], 1.4142135623730951)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.4142156862745099"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.4142135623746899"
+        },
+        {
+          "variable": "Root",
+          "value": "1.4142135623730951"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 1, 1.4142156862745099, 1e-15, 1.4142135623746899)",
+        "findRoot([1, 1.4142135623746899, 1e-15], 1.4142135623730951)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 1, 1.4142156862745099, 1e-15, 1.4142135623746899)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.4142156862745099"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "6.007304882871267e-06"
+        },
+        {
+          "variable": "_0",
+          "value": "6.007304882871267e-06"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FDX",
+          "value": "2.8284313725490198"
+        },
+        {
+          "variable": "_2",
+          "value": "1.4142156862745099"
+        },
+        {
+          "variable": "_3",
+          "value": "6.007304882871267e-06"
+        },
+        {
+          "variable": "_4",
+          "value": "2.8284313725490198"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.4142135623746899"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [1, 1.4142156862745099, 1e-15])",
+        "f(1, 1.4142156862745099, 6.007304882871267e-06)",
+        "once(or(and(is_number(6.007304882871267e-06), unify(6.007304882871267e-06, 6.007304882871267e-06)), struct('$pl:eval', 6.007304882871267e-06, 6.007304882871267e-06)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "ge(abs(6.007304882871267e-06), 1e-15)",
+        "fd(1, 1.4142156862745099, 2.8284313725490198)",
+        "once(or(and(is_number(1.4142156862745099), unify(1.4142156862745099, 1.4142156862745099)), struct('$pl:eval', 1.4142156862745099, 1.4142156862745099)))",
+        "once(or(and(is_number(6.007304882871267e-06), unify(6.007304882871267e-06, 6.007304882871267e-06)), struct('$pl:eval', 6.007304882871267e-06, 6.007304882871267e-06)))",
+        "once(or(and(is_number(2.8284313725490198), unify(2.8284313725490198, 2.8284313725490198)), struct('$pl:eval', 2.8284313725490198, 2.8284313725490198)))",
+        "is(1.4142135623746899, sub(1.4142156862745099, div(6.007304882871267e-06, 2.8284313725490198)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [1, 1.4142156862745099, 1e-15])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.4166666666666667"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.4142156862745099"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 1, 1.4166666666666667, 1e-15, 1.4142156862745099)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([1, 1.4142135623746899, 1e-15], 1.4142135623730951)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.4142135623746899"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.4142135623730951"
+        },
+        {
+          "variable": "Root",
+          "value": "1.4142135623730951"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 1, 1.4142135623746899, 1e-15, 1.4142135623730951)",
+        "findRoot([1, 1.4142135623730951, 1e-15], 1.4142135623730951)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 1, 1.4142135623746899, 1e-15, 1.4142135623730951)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.4142135623746899"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "4.510614104447086e-12"
+        },
+        {
+          "variable": "_0",
+          "value": "4.510614104447086e-12"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FDX",
+          "value": "2.8284271247493797"
+        },
+        {
+          "variable": "_2",
+          "value": "1.4142135623746899"
+        },
+        {
+          "variable": "_3",
+          "value": "4.510614104447086e-12"
+        },
+        {
+          "variable": "_4",
+          "value": "2.8284271247493797"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.4142135623730951"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [1, 1.4142135623746899, 1e-15])",
+        "f(1, 1.4142135623746899, 4.510614104447086e-12)",
+        "once(or(and(is_number(4.510614104447086e-12), unify(4.510614104447086e-12, 4.510614104447086e-12)), struct('$pl:eval', 4.510614104447086e-12, 4.510614104447086e-12)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "ge(abs(4.510614104447086e-12), 1e-15)",
+        "fd(1, 1.4142135623746899, 2.8284271247493797)",
+        "once(or(and(is_number(1.4142135623746899), unify(1.4142135623746899, 1.4142135623746899)), struct('$pl:eval', 1.4142135623746899, 1.4142135623746899)))",
+        "once(or(and(is_number(4.510614104447086e-12), unify(4.510614104447086e-12, 4.510614104447086e-12)), struct('$pl:eval', 4.510614104447086e-12, 4.510614104447086e-12)))",
+        "once(or(and(is_number(2.8284271247493797), unify(2.8284271247493797, 2.8284271247493797)), struct('$pl:eval', 2.8284271247493797, 2.8284271247493797)))",
+        "is(1.4142135623730951, sub(1.4142135623746899, div(4.510614104447086e-12, 2.8284271247493797)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [1, 1.4142135623746899, 1e-15])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.4142156862745099"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.4142135623746899"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 1, 1.4142156862745099, 1e-15, 1.4142135623746899)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([1, 1.4142135623730951, 1e-15], 1.4142135623730951)",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.4142135623730951"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "4.440892098500626e-16"
+        },
+        {
+          "variable": "_0",
+          "value": "4.440892098500626e-16"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [1, 1.4142135623730951, 1e-15])",
+        "f(1, 1.4142135623730951, 4.440892098500626e-16)",
+        "once(or(and(is_number(4.440892098500626e-16), unify(4.440892098500626e-16, 4.440892098500626e-16)), struct('$pl:eval', 4.440892098500626e-16, 4.440892098500626e-16)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "lt(abs(4.440892098500626e-16), 1e-15)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [1, 1.4142135623730951, 1e-15])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "1"
+        },
+        {
+          "variable": "X",
+          "value": "1.4142135623746899"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "1.4142135623730951"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 1, 1.4142135623746899, 1e-15, 1.4142135623730951)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rounded_root([2, 2.0, 1e-15], 2.71828182845905)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "Inputs",
+          "value": "[2, 2.0, 1e-15]"
+        },
+        {
+          "variable": "Raw",
+          "value": "2.718281828459045"
+        },
+        {
+          "variable": "_0",
+          "value": "2.718281828459045"
+        },
+        {
+          "variable": "_1",
+          "value": "271828182845904.5"
+        },
+        {
+          "variable": "_2",
+          "value": "271828182845905"
+        },
+        {
+          "variable": "Root",
+          "value": "2.71828182845905"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', [2, 2.0, 1e-15])",
+        "findRoot([2, 2.0, 1e-15], 2.718281828459045)",
+        "once(or(and(is_number(2.718281828459045), unify(2.718281828459045, 2.718281828459045)), struct('$pl:eval', 2.718281828459045, 2.718281828459045)))",
+        "is(271828182845904.5, mul(2.718281828459045, 100000000000000))",
+        "struct('$pl:round', 271828182845904.5, 271828182845905)",
+        "is(2.71828182845905, div(271828182845905, 100000000000000))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', [2, 2.0, 1e-15])",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "Inputs",
+          "value": "[2, 2.0, 1e-15]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:rounded_root/2:bf', [2, 2.0, 1e-15])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([2, 2.0, 1e-15], 2.718281828459045)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.0"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.613705638880109"
+        },
+        {
+          "variable": "Root",
+          "value": "2.718281828459045"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 2, 2.0, 1e-15, 2.613705638880109)",
+        "findRoot([2, 2.613705638880109, 1e-15], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 2, 2.0, 1e-15, 2.613705638880109)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.0"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "-0.3068528194400547"
+        },
+        {
+          "variable": "_0",
+          "value": "-0.3068528194400547"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FDX",
+          "value": "0.5"
+        },
+        {
+          "variable": "_2",
+          "value": "2.0"
+        },
+        {
+          "variable": "_3",
+          "value": "-0.3068528194400547"
+        },
+        {
+          "variable": "_4",
+          "value": "0.5"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.613705638880109"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [2, 2.0, 1e-15])",
+        "f(2, 2.0, -0.3068528194400547)",
+        "once(or(and(is_number(-0.3068528194400547), unify(-0.3068528194400547, -0.3068528194400547)), struct('$pl:eval', -0.3068528194400547, -0.3068528194400547)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "ge(abs(-0.3068528194400547), 1e-15)",
+        "fd(2, 2.0, 0.5)",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "once(or(and(is_number(-0.3068528194400547), unify(-0.3068528194400547, -0.3068528194400547)), struct('$pl:eval', -0.3068528194400547, -0.3068528194400547)))",
+        "once(or(and(is_number(0.5), unify(0.5, 0.5)), struct('$pl:eval', 0.5, 0.5)))",
+        "is(2.613705638880109, sub(2.0, div(-0.3068528194400547, 0.5)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [2, 2.0, 1e-15])",
+      "by": "clause(19)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([2, 2.613705638880109, 1e-15], 2.718281828459045)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.613705638880109"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.7162439263557907"
+        },
+        {
+          "variable": "Root",
+          "value": "2.718281828459045"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 2, 2.613705638880109, 1e-15, 2.7162439263557907)",
+        "findRoot([2, 2.7162439263557907, 1e-15], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 2, 2.613705638880109, 1e-15, 2.7162439263557907)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.613705638880109"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "-0.039231000595620236"
+        },
+        {
+          "variable": "_0",
+          "value": "-0.039231000595620236"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FDX",
+          "value": "0.3825985547586256"
+        },
+        {
+          "variable": "_2",
+          "value": "2.613705638880109"
+        },
+        {
+          "variable": "_3",
+          "value": "-0.039231000595620236"
+        },
+        {
+          "variable": "_4",
+          "value": "0.3825985547586256"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.7162439263557907"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [2, 2.613705638880109, 1e-15])",
+        "f(2, 2.613705638880109, -0.039231000595620236)",
+        "once(or(and(is_number(-0.039231000595620236), unify(-0.039231000595620236, -0.039231000595620236)), struct('$pl:eval', -0.039231000595620236, -0.039231000595620236)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "ge(abs(-0.039231000595620236), 1e-15)",
+        "fd(2, 2.613705638880109, 0.3825985547586256)",
+        "once(or(and(is_number(2.613705638880109), unify(2.613705638880109, 2.613705638880109)), struct('$pl:eval', 2.613705638880109, 2.613705638880109)))",
+        "once(or(and(is_number(-0.039231000595620236), unify(-0.039231000595620236, -0.039231000595620236)), struct('$pl:eval', -0.039231000595620236, -0.039231000595620236)))",
+        "once(or(and(is_number(0.3825985547586256), unify(0.3825985547586256, 0.3825985547586256)), struct('$pl:eval', 0.3825985547586256, 0.3825985547586256)))",
+        "is(2.7162439263557907, sub(2.613705638880109, div(-0.039231000595620236, 0.3825985547586256)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [2, 2.613705638880109, 1e-15])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.0"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.613705638880109"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 2, 2.0, 1e-15, 2.613705638880109)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([2, 2.7162439263557907, 1e-15], 2.718281828459045)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.7162439263557907"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.7182810643581385"
+        },
+        {
+          "variable": "Root",
+          "value": "2.718281828459045"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 2, 2.7162439263557907, 1e-15, 2.7182810643581385)",
+        "findRoot([2, 2.7182810643581385, 1e-15], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 2, 2.7162439263557907, 1e-15, 2.7182810643581385)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.7162439263557907"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "-0.0007499834542035178"
+        },
+        {
+          "variable": "_0",
+          "value": "-0.0007499834542035178"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FDX",
+          "value": "0.36815544815285994"
+        },
+        {
+          "variable": "_2",
+          "value": "2.7162439263557907"
+        },
+        {
+          "variable": "_3",
+          "value": "-0.0007499834542035178"
+        },
+        {
+          "variable": "_4",
+          "value": "0.36815544815285994"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.7182810643581385"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [2, 2.7162439263557907, 1e-15])",
+        "f(2, 2.7162439263557907, -0.0007499834542035178)",
+        "once(or(and(is_number(-0.0007499834542035178), unify(-0.0007499834542035178, -0.0007499834542035178)), struct('$pl:eval', -0.0007499834542035178, -0.0007499834542035178)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "ge(abs(-0.0007499834542035178), 1e-15)",
+        "fd(2, 2.7162439263557907, 0.36815544815285994)",
+        "once(or(and(is_number(2.7162439263557907), unify(2.7162439263557907, 2.7162439263557907)), struct('$pl:eval', 2.7162439263557907, 2.7162439263557907)))",
+        "once(or(and(is_number(-0.0007499834542035178), unify(-0.0007499834542035178, -0.0007499834542035178)), struct('$pl:eval', -0.0007499834542035178, -0.0007499834542035178)))",
+        "once(or(and(is_number(0.36815544815285994), unify(0.36815544815285994, 0.36815544815285994)), struct('$pl:eval', 0.36815544815285994, 0.36815544815285994)))",
+        "is(2.7182810643581385, sub(2.7162439263557907, div(-0.0007499834542035178, 0.36815544815285994)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [2, 2.7162439263557907, 1e-15])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.613705638880109"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.7162439263557907"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 2, 2.613705638880109, 1e-15, 2.7162439263557907)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([2, 2.7182810643581385, 1e-15], 2.718281828459045)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.7182810643581385"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.718281828458938"
+        },
+        {
+          "variable": "Root",
+          "value": "2.718281828459045"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 2, 2.7182810643581385, 1e-15, 2.718281828458938)",
+        "findRoot([2, 2.718281828458938, 1e-15], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 2, 2.7182810643581385, 1e-15, 2.718281828458938)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.7182810643581385"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "-2.8109705407786123e-07"
+        },
+        {
+          "variable": "_0",
+          "value": "-2.8109705407786123e-07"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FDX",
+          "value": "0.367879544581284"
+        },
+        {
+          "variable": "_2",
+          "value": "2.7182810643581385"
+        },
+        {
+          "variable": "_3",
+          "value": "-2.8109705407786123e-07"
+        },
+        {
+          "variable": "_4",
+          "value": "0.367879544581284"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.718281828458938"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [2, 2.7182810643581385, 1e-15])",
+        "f(2, 2.7182810643581385, -2.8109705407786123e-07)",
+        "once(or(and(is_number(-2.8109705407786123e-07), unify(-2.8109705407786123e-07, -2.8109705407786123e-07)), struct('$pl:eval', -2.8109705407786123e-07, -2.8109705407786123e-07)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "ge(abs(-2.8109705407786123e-07), 1e-15)",
+        "fd(2, 2.7182810643581385, 0.367879544581284)",
+        "once(or(and(is_number(2.7182810643581385), unify(2.7182810643581385, 2.7182810643581385)), struct('$pl:eval', 2.7182810643581385, 2.7182810643581385)))",
+        "once(or(and(is_number(-2.8109705407786123e-07), unify(-2.8109705407786123e-07, -2.8109705407786123e-07)), struct('$pl:eval', -2.8109705407786123e-07, -2.8109705407786123e-07)))",
+        "once(or(and(is_number(0.367879544581284), unify(0.367879544581284, 0.367879544581284)), struct('$pl:eval', 0.367879544581284, 0.367879544581284)))",
+        "is(2.718281828458938, sub(2.7182810643581385, div(-2.8109705407786123e-07, 0.367879544581284)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [2, 2.7182810643581385, 1e-15])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.7162439263557907"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.7182810643581385"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 2, 2.7162439263557907, 1e-15, 2.7182810643581385)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([2, 2.718281828458938, 1e-15], 2.718281828459045)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.718281828458938"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.718281828459045"
+        },
+        {
+          "variable": "Root",
+          "value": "2.718281828459045"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 2, 2.718281828458938, 1e-15, 2.718281828459045)",
+        "findRoot([2, 2.718281828459045, 1e-15], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', 2, 2.718281828458938, 1e-15, 2.718281828459045)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.718281828458938"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "-3.941291737419306e-14"
+        },
+        {
+          "variable": "_0",
+          "value": "-3.941291737419306e-14"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FDX",
+          "value": "0.3678794411714568"
+        },
+        {
+          "variable": "_2",
+          "value": "2.718281828458938"
+        },
+        {
+          "variable": "_3",
+          "value": "-3.941291737419306e-14"
+        },
+        {
+          "variable": "_4",
+          "value": "0.3678794411714568"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.718281828459045"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [2, 2.718281828458938, 1e-15])",
+        "f(2, 2.718281828458938, -3.941291737419306e-14)",
+        "once(or(and(is_number(-3.941291737419306e-14), unify(-3.941291737419306e-14, -3.941291737419306e-14)), struct('$pl:eval', -3.941291737419306e-14, -3.941291737419306e-14)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "ge(abs(-3.941291737419306e-14), 1e-15)",
+        "fd(2, 2.718281828458938, 0.3678794411714568)",
+        "once(or(and(is_number(2.718281828458938), unify(2.718281828458938, 2.718281828458938)), struct('$pl:eval', 2.718281828458938, 2.718281828458938)))",
+        "once(or(and(is_number(-3.941291737419306e-14), unify(-3.941291737419306e-14, -3.941291737419306e-14)), struct('$pl:eval', -3.941291737419306e-14, -3.941291737419306e-14)))",
+        "once(or(and(is_number(0.3678794411714568), unify(0.3678794411714568, 0.3678794411714568)), struct('$pl:eval', 0.3678794411714568, 0.3678794411714568)))",
+        "is(2.718281828459045, sub(2.718281828458938, div(-3.941291737419306e-14, 0.3678794411714568)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [2, 2.718281828458938, 1e-15])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.7182810643581385"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.718281828458938"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 2, 2.7182810643581385, 1e-15, 2.718281828458938)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "findRoot([2, 2.718281828459045, 1e-15], 2.718281828459045)",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.718281828459045"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "FX",
+          "value": "0.0"
+        },
+        {
+          "variable": "_0",
+          "value": "0.0"
+        },
+        {
+          "variable": "_1",
+          "value": "1e-15"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:findRoot/2:bf', [2, 2.718281828459045, 1e-15])",
+        "f(2, 2.718281828459045, 0.0)",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "once(or(and(is_number(1e-15), unify(1e-15, 1e-15)), struct('$pl:eval', 1e-15, 1e-15)))",
+        "lt(abs(0.0), 1e-15)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:findRoot/2:bf', [2, 2.718281828459045, 1e-15])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "X",
+          "value": "2.718281828458938"
+        },
+        {
+          "variable": "Tolerance",
+          "value": "1e-15"
+        },
+        {
+          "variable": "NewX",
+          "value": "2.718281828459045"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', 2, 2.718281828458938, 1e-15, 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rounded_root(A, B)",
+      "facts": [
+        "rounded_root([3, 3.0, 1e-15], 3.14159265358979)",
+        "rounded_root([1, 1.0, 1e-15], 1.4142135623731)",
+        "rounded_root([2, 2.0, 1e-15], 2.71828182845905)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:1', A)",
+      "facts": [
+        "struct('$pl:sup:1:1', [1, 1.0, 1e-15])",
+        "struct('$pl:sup:1:1', [2, 2.0, 1e-15])",
+        "struct('$pl:sup:1:1', [3, 3.0, 1e-15])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "findRoot(A, B)",
+      "facts": [
+        "findRoot([3, 3.141592653589793, 1e-15], 3.141592653589793)",
+        "findRoot([3, 3.141592653300477, 1e-15], 3.141592653589793)",
+        "findRoot([3, 3.142546543074278, 1e-15], 3.141592653589793)",
+        "findRoot([1, 1.4142135623730951, 1e-15], 1.4142135623730951)",
+        "findRoot([2, 2.718281828459045, 1e-15], 2.718281828459045)",
+        "findRoot([3, 3.0, 1e-15], 3.141592653589793)",
+        "findRoot([1, 1.4142135623746899, 1e-15], 1.4142135623730951)",
+        "findRoot([2, 2.718281828458938, 1e-15], 2.718281828459045)",
+        "findRoot([1, 1.4142156862745099, 1e-15], 1.4142135623730951)",
+        "findRoot([2, 2.7182810643581385, 1e-15], 2.718281828459045)",
+        "findRoot([1, 1.4166666666666667, 1e-15], 1.4142135623730951)",
+        "findRoot([2, 2.7162439263557907, 1e-15], 2.718281828459045)",
+        "findRoot([1, 1.5, 1e-15], 1.4142135623730951)",
+        "findRoot([2, 2.613705638880109, 1e-15], 2.718281828459045)",
+        "findRoot([1, 1.0, 1e-15], 1.4142135623730951)",
+        "findRoot([2, 2.0, 1e-15], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:findRoot/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:findRoot/2:bf', [1, 1.5, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [2, 2.613705638880109, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [3, 3.142546543074278, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [1, 1.4166666666666667, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [2, 2.7162439263557907, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [3, 3.141592653300477, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [1, 1.4142156862745099, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [2, 2.7182810643581385, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [3, 3.141592653589793, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [1, 1.4142135623746899, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [2, 2.718281828458938, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [1, 1.4142135623730951, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [2, 2.718281828459045, 1e-15])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:3:1', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:3:1', 1, 1.0, 1e-15, 1.5)",
+        "struct('$pl:sup:3:1', 2, 2.0, 1e-15, 2.613705638880109)",
+        "struct('$pl:sup:3:1', 3, 3.0, 1e-15, 3.142546543074278)",
+        "struct('$pl:sup:3:1', 1, 1.5, 1e-15, 1.4166666666666667)",
+        "struct('$pl:sup:3:1', 2, 2.613705638880109, 1e-15, 2.7162439263557907)",
+        "struct('$pl:sup:3:1', 3, 3.142546543074278, 1e-15, 3.141592653300477)",
+        "struct('$pl:sup:3:1', 1, 1.4166666666666667, 1e-15, 1.4142156862745099)",
+        "struct('$pl:sup:3:1', 2, 2.7162439263557907, 1e-15, 2.7182810643581385)",
+        "struct('$pl:sup:3:1', 3, 3.141592653300477, 1e-15, 3.141592653589793)",
+        "struct('$pl:sup:3:1', 1, 1.4142156862745099, 1e-15, 1.4142135623746899)",
+        "struct('$pl:sup:3:1', 2, 2.7182810643581385, 1e-15, 2.718281828458938)",
+        "struct('$pl:sup:3:1', 1, 1.4142135623746899, 1e-15, 1.4142135623730951)",
+        "struct('$pl:sup:3:1', 2, 2.718281828458938, 1e-15, 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, [1.4142135623731])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rounded_root([1, 1.0, 1e-15], B)",
+      "answers": [
+        "rounded_root([1, 1.0, 1e-15], 1.4142135623731)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:1', C)",
+      "answers": [
+        "struct('$pl:sup:1:1', [1, 1.0, 1e-15])",
+        "struct('$pl:sup:1:1', [2, 2.0, 1e-15])",
+        "struct('$pl:sup:1:1', [3, 3.0, 1e-15])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([1, 1.0, 1e-15], D)",
+      "answers": [
+        "findRoot([1, 1.0, 1e-15], 1.4142135623730951)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 141421356237309.5, _4)",
+      "answers": [
+        "struct('$pl:round', 141421356237309.5, 141421356237310)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 141421356237309.5)",
+      "answers": [
+        "struct('$pl:real', 141421356237309.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([2, 2.0, 1e-15], D)",
+      "answers": [
+        "findRoot([2, 2.0, 1e-15], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 271828182845904.5, _4)",
+      "answers": [
+        "struct('$pl:round', 271828182845904.5, 271828182845905)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 271828182845904.5)",
+      "answers": [
+        "struct('$pl:real', 271828182845904.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([3, 3.0, 1e-15], D)",
+      "answers": [
+        "findRoot([3, 3.0, 1e-15], 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 314159265358979.3, _4)",
+      "answers": [
+        "struct('$pl:round', 314159265358979.3, 314159265358979)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 314159265358979.3)",
+      "answers": [
+        "struct('$pl:real', 314159265358979.3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:findRoot/2:bf', [F, G, H])",
+      "answers": [
+        "struct('$pl:call:findRoot/2:bf', [1, 1.5, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [2, 2.613705638880109, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [3, 3.142546543074278, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [1, 1.4166666666666667, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [2, 2.7162439263557907, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [3, 3.141592653300477, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [1, 1.4142156862745099, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [2, 2.7182810643581385, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [3, 3.141592653589793, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [1, 1.4142135623746899, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [2, 2.718281828458938, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [1, 1.4142135623730951, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [2, 2.718281828459045, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [1, 1.0, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [2, 2.0, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [3, 3.0, 1e-15])",
+        "struct('$pl:call:findRoot/2:bf', [1, 1.0, 1e-15])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(1, 1.5, I)",
+      "answers": [
+        "f(1, 1.5, 0.25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(2, 2.613705638880109, I)",
+      "answers": [
+        "f(2, 2.613705638880109, -0.039231000595620236)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(3, 3.142546543074278, I)",
+      "answers": [
+        "f(3, 3.142546543074278, -0.0009538893398264409)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(1, 1.4166666666666667, I)",
+      "answers": [
+        "f(1, 1.4166666666666667, 0.006944444444444642)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(2, 2.7162439263557907, I)",
+      "answers": [
+        "f(2, 2.7162439263557907, -0.0007499834542035178)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(3, 3.141592653300477, I)",
+      "answers": [
+        "f(3, 3.141592653300477, 2.8931624907621843e-10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(1, 1.4142156862745099, I)",
+      "answers": [
+        "f(1, 1.4142156862745099, 6.007304882871267e-06)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(2, 2.7182810643581385, I)",
+      "answers": [
+        "f(2, 2.7182810643581385, -2.8109705407786123e-07)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(3, 3.141592653589793, I)",
+      "answers": [
+        "f(3, 3.141592653589793, 1.2246467991473532e-16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(1, 1.4142135623746899, I)",
+      "answers": [
+        "f(1, 1.4142135623746899, 4.510614104447086e-12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(2, 2.718281828458938, I)",
+      "answers": [
+        "f(2, 2.718281828458938, -3.941291737419306e-14)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(1, 1.4142135623730951, I)",
+      "answers": [
+        "f(1, 1.4142135623730951, 4.440892098500626e-16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(2, 2.718281828459045, I)",
+      "answers": [
+        "f(2, 2.718281828459045, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(1, 1.0, I)",
+      "answers": [
+        "f(1, 1.0, -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(2, 2.0, I)",
+      "answers": [
+        "f(2, 2.0, -0.3068528194400547)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "f(3, 3.0, I)",
+      "answers": [
+        "f(3, 3.0, 0.1411200080598672)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:3:1', J, K, L, M)",
+      "answers": [
+        "struct('$pl:sup:3:1', 1, 1.0, 1e-15, 1.5)",
+        "struct('$pl:sup:3:1', 2, 2.0, 1e-15, 2.613705638880109)",
+        "struct('$pl:sup:3:1', 3, 3.0, 1e-15, 3.142546543074278)",
+        "struct('$pl:sup:3:1', 1, 1.5, 1e-15, 1.4166666666666667)",
+        "struct('$pl:sup:3:1', 2, 2.613705638880109, 1e-15, 2.7162439263557907)",
+        "struct('$pl:sup:3:1', 3, 3.142546543074278, 1e-15, 3.141592653300477)",
+        "struct('$pl:sup:3:1', 1, 1.4166666666666667, 1e-15, 1.4142156862745099)",
+        "struct('$pl:sup:3:1', 2, 2.7162439263557907, 1e-15, 2.7182810643581385)",
+        "struct('$pl:sup:3:1', 3, 3.141592653300477, 1e-15, 3.141592653589793)",
+        "struct('$pl:sup:3:1', 1, 1.4142156862745099, 1e-15, 1.4142135623746899)",
+        "struct('$pl:sup:3:1', 2, 2.7182810643581385, 1e-15, 2.718281828458938)",
+        "struct('$pl:sup:3:1', 1, 1.4142135623746899, 1e-15, 1.4142135623730951)",
+        "struct('$pl:sup:3:1', 2, 2.718281828458938, 1e-15, 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([1, 1.5, 1e-15], N)",
+      "answers": [
+        "findRoot([1, 1.5, 1e-15], 1.4142135623730951)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([2, 2.613705638880109, 1e-15], N)",
+      "answers": [
+        "findRoot([2, 2.613705638880109, 1e-15], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([3, 3.142546543074278, 1e-15], N)",
+      "answers": [
+        "findRoot([3, 3.142546543074278, 1e-15], 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([1, 1.4166666666666667, 1e-15], N)",
+      "answers": [
+        "findRoot([1, 1.4166666666666667, 1e-15], 1.4142135623730951)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([2, 2.7162439263557907, 1e-15], N)",
+      "answers": [
+        "findRoot([2, 2.7162439263557907, 1e-15], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([3, 3.141592653300477, 1e-15], N)",
+      "answers": [
+        "findRoot([3, 3.141592653300477, 1e-15], 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([1, 1.4142156862745099, 1e-15], N)",
+      "answers": [
+        "findRoot([1, 1.4142156862745099, 1e-15], 1.4142135623730951)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([2, 2.7182810643581385, 1e-15], N)",
+      "answers": [
+        "findRoot([2, 2.7182810643581385, 1e-15], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([3, 3.141592653589793, 1e-15], N)",
+      "answers": [
+        "findRoot([3, 3.141592653589793, 1e-15], 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([1, 1.4142135623746899, 1e-15], N)",
+      "answers": [
+        "findRoot([1, 1.4142135623746899, 1e-15], 1.4142135623730951)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([2, 2.718281828458938, 1e-15], N)",
+      "answers": [
+        "findRoot([2, 2.718281828458938, 1e-15], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([1, 1.4142135623730951, 1e-15], N)",
+      "answers": [
+        "findRoot([1, 1.4142135623730951, 1e-15], 1.4142135623730951)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "findRoot([2, 2.718281828459045, 1e-15], N)",
+      "answers": [
+        "findRoot([2, 2.718281828459045, 1e-15], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fd(1, 1.5, O)",
+      "answers": [
+        "fd(1, 1.5, 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fd(2, 2.613705638880109, O)",
+      "answers": [
+        "fd(2, 2.613705638880109, 0.3825985547586256)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fd(3, 3.142546543074278, O)",
+      "answers": [
+        "fd(3, 3.142546543074278, -0.9999995450474601)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fd(1, 1.4166666666666667, O)",
+      "answers": [
+        "fd(1, 1.4166666666666667, 2.8333333333333335)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fd(2, 2.7162439263557907, O)",
+      "answers": [
+        "fd(2, 2.7162439263557907, 0.36815544815285994)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fd(3, 3.141592653300477, O)",
+      "answers": [
+        "fd(3, 3.141592653300477, -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fd(1, 1.4142156862745099, O)",
+      "answers": [
+        "fd(1, 1.4142156862745099, 2.8284313725490198)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fd(2, 2.7182810643581385, O)",
+      "answers": [
+        "fd(2, 2.7182810643581385, 0.367879544581284)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fd(1, 1.4142135623746899, O)",
+      "answers": [
+        "fd(1, 1.4142135623746899, 2.8284271247493797)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fd(2, 2.718281828458938, O)",
+      "answers": [
+        "fd(2, 2.718281828458938, 0.3678794411714568)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fd(1, 1.0, O)",
+      "answers": [
+        "fd(1, 1.0, 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fd(2, 2.0, O)",
+      "answers": [
+        "fd(2, 2.0, 0.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fd(3, 3.0, O)",
+      "answers": [
+        "fd(3, 3.0, -0.9899924966004454)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [P])",
+      "answers": [
+        "struct('$pl:answer', 2, [2.71828182845905])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rounded_root([2, 2.0, 1e-15], Q)",
+      "answers": [
+        "rounded_root([2, 2.0, 1e-15], 2.71828182845905)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [R])",
+      "answers": [
+        "struct('$pl:answer', 3, [3.14159265358979])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rounded_root([3, 3.0, 1e-15], S)",
+      "answers": [
+        "rounded_root([3, 3.0, 1e-15], 3.14159265358979)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    }
+  ]
+}

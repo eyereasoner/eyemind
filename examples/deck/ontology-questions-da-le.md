@@ -1,6 +1,6 @@
 # Kompetencespørgsmål til en ontologi
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/ontology-questions-da.le) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/ontology-questions-da.ttl) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ontology-questions-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ontology-questions-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ontology-questions-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=ontology-questions-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/ontology-questions-da.le) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/ontology-questions-da.ttl) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ontology-questions-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ontology-questions-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ontology-questions-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=ontology-questions-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-en-le)
 
@@ -35,5 +35,5 @@ Resultatet **checked** bekræfter seks spørgsmål og deres forventede svarforme
 
 ```sh
 node bin/eyemind.js examples/ontology-questions-da.le examples/data/ontology-questions-da.ttl
-node bin/eyemind.js --check-proof examples/proof/ontology-questions-da-le.js examples/ontology-questions-da.le examples/data/ontology-questions-da.ttl
+node bin/eyemind.js --check-proof examples/proof/ontology-questions-da-le.jsonld examples/ontology-questions-da.le examples/data/ontology-questions-da.ttl
 ```

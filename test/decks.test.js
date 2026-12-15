@@ -2,7 +2,8 @@
 // independently reproduce those artifacts and check their proofs.
 import { readFileSync } from 'node:fs';
 import { basename, isAbsolute, join } from 'node:path';
-import { checkProof, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
+import { checkProof, jrlToProof, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
+import { documentTerms } from '../src/jrl-proofs.js';
 import { main } from '../src/cli.js';
 import { leLanguage } from '../src/le-languages.js';
 import { RDF_PROFILES, loadInputs } from '../src/formats.js';
@@ -24,7 +25,8 @@ const deck = (name) => read(`deck/${name}.md`);
 const terms = (text) => readTerms(text).map(([term]) => term);
 // The answers of a check report: what comes before its final verdict.
 const before = (text) => text.slice(0, text.lastIndexOf('\nverdict('));
-const output = (name) => terms(before(read(`check/${name}.js`)));
+const report = (name) => documentTerms(read(`check/${name}.jsonld`));
+const output = (name) => terms(before(report(name)));
 // A streamed example's saved output as Turtle, message after message; a
 // Jelly output is decoded first.
 function savedTurtle(entry) {
@@ -495,7 +497,7 @@ for (const entry of MANIFEST) {
     const text = proofCard(deck(name));
     // The report's own verdict is its last fact; a deck states it last, after
     // any verdicts its answers mention, as audited-grants does.
-    const verdict = terms(read(`check/${name}.js`)).findLast((term) => term.name === 'verdict').args[0];
+    const verdict = terms(report(name)).findLast((term) => term.name === 'verdict').args[0];
     const stated = [...text.matchAll(/\*\*(checked(?:_with_obligations| with obligations)?)\*\*/g)].at(-1)?.[1]
       ?? [...text.matchAll(/verdict\('(checked(?:_with_obligations)?)'\)/g)].at(-1)?.[1];
     assert.ok(stated, `${name}: no verdict stated`);
@@ -511,7 +513,7 @@ for (const entry of MANIFEST) {
     const profiles = [...(entry.odrl ? ['--odrl'] : []), ...RDF_PROFILES.filter((p) => entry[p]).map((p) => '--' + p),
       ...(entry.tabling ? ['--tabling'] : [])];
     const standard = new Set([[], ['--stats'], ['--proof'], ['-p'], ['--prove-and-check'], ['-c'],
-      ['--check-proof', `examples/proof/${name}.js`]].map((mode) => commandKey([...mode, ...profiles, ...inputs])));
+      ['--check-proof', `examples/proof/${name}.jsonld`]].map((mode) => commandKey([...mode, ...profiles, ...inputs])));
     const compiled = new Set();
     for (const line of commands) {
       const clean = line.replace(/[ \t]+#.*$/, '').replace(/; echo "exit code: \$\?"$/, '').trim();
@@ -584,7 +586,7 @@ for (const entry of MANIFEST) {
         } else assert.equal(result.stderr, '');
         if (check) {
           assert.equal(result.code, proveAndCheck ? entry.halt_code ?? 0 : 0);
-          assert.equal(result.stdout, read(`check/${name}.js`));
+          assert.equal(result.stdout, report(name));
         } else {
           assert.equal(result.code, args.includes('--unused') ? 0 : entry.halt_code ?? 0, result.stderr);
           if (args.includes('--unused')) assert.equal(result.stdout, '');
@@ -600,11 +602,9 @@ for (const entry of MANIFEST) {
               }
             }
           } else if (proof) {
-            const saved = readFileSync(artifactPath('proof', entry), 'utf8');
-            if (args.some((arg) => compiled.has(arg))) {
-              const records = (text) => readTerms(text).map(([term]) => write(term));
-              assert.deepEqual(records(result.stdout), records(saved));
-            } else assert.equal(result.stdout, saved);
+            const saved = jrlToProof(readFileSync(artifactPath('proof', entry), 'utf8'));
+            const records = (text) => readTerms(text).map(([term]) => write(term));
+            assert.deepEqual(records(result.stdout), records(saved));
           }
           else assert.deepEqual(terms(result.stdout).map((term) => write(term)), answers(name));
         }

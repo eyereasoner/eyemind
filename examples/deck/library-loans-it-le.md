@@ -1,6 +1,6 @@
 # Prestiti di biblioteca in RDF
 
-[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-it.le) · [Dati](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-it.ttl) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-it-le)
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-it.le) · [Dati](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-it.ttl) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-it-le.jsonld) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-it-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-it-le)
 
 [Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-en-le)
 
@@ -31,5 +31,5 @@ Il verdetto **checked** conferma che soltanto lib:loan1 è in ritardo e che Ann 
 
 ```sh
 node bin/eyemind.js examples/library-loans-it.le examples/data/library-loans-it.ttl
-node bin/eyemind.js --check-proof examples/proof/library-loans-it-le.js examples/library-loans-it.le examples/data/library-loans-it.ttl
+node bin/eyemind.js --check-proof examples/proof/library-loans-it-le.jsonld examples/library-loans-it.le examples/data/library-loans-it.ttl
 ```

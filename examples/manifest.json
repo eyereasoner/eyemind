@@ -452,7 +452,7 @@
   },
   {
     "name": "audited-grants",
-    "documents": ["proof/grant-policy.js", "check/grant-policy.js"],
+    "documents": ["proof/grant-policy.jsonld", "check/grant-policy.jsonld"],
     "description": "A grant policy's proof and check report are read back as facts and audited, in the same language"
   },
   {

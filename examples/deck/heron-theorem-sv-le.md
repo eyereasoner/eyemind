@@ -1,6 +1,6 @@
 # Herons formel
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le)
 
@@ -49,5 +49,5 @@ Utlåtandet **checked** bekräftar sex areor, inklusive noll i det degenererade 
 
 ```sh
 node bin/eyemind.js examples/heron-theorem-sv.le
-node bin/eyemind.js --check-proof examples/proof/heron-theorem-sv-le.js examples/heron-theorem-sv.le
+node bin/eyemind.js --check-proof examples/proof/heron-theorem-sv-le.jsonld examples/heron-theorem-sv.le
 ```

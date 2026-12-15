@@ -1,6 +1,6 @@
 # Trois sur cinq
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/three-out-of-five-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/three-out-of-five-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/three-out-of-five-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/three-out-of-five-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=three-out-of-five-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/three-out-of-five-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/three-out-of-five-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/three-out-of-five-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/three-out-of-five-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=three-out-of-five-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-en-le)
 
@@ -35,5 +35,5 @@ Le verdict **checked** confirme les quatre scores et les deux dossiers qui attei
 
 ```sh
 node bin/eyemind.js examples/three-out-of-five-fr.le
-node bin/eyemind.js --check-proof examples/proof/three-out-of-five-fr-le.js examples/three-out-of-five-fr.le
+node bin/eyemind.js --check-proof examples/proof/three-out-of-five-fr-le.jsonld examples/three-out-of-five-fr.le
 ```

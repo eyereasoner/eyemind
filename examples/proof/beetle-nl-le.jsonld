@@ -1,0 +1,31 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mooi')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'mooi')",
+      "answers": [
+        "struct('le:answer', 'mooi')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_mooi('de Kever')",
+      "answers": [
+        "is_mooi('de Kever')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heeft_de_eigenschap_undefined('de Kever', A, B)",
+      "answers": [
+        "heeft_de_eigenschap_undefined('de Kever', 'groen', 'blauw')"
+      ]
+    }
+  ]
+}

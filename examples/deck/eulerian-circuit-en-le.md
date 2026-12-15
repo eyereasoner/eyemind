@@ -1,6 +1,6 @@
 # Eulerian circuit in Logical English
 
-[eulerian-circuit-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-en-le)
+[eulerian-circuit-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-pl-le)
 
@@ -51,7 +51,7 @@ criterion.
 
 ```sh
 node bin/eyemind.js examples/eulerian-circuit-en.le
-node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-en-le.js examples/eulerian-circuit-en.le
+node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-en-le.jsonld examples/eulerian-circuit-en.le
 ```
 
 Add an edge from `v3` to `v1` in the chain. It becomes a triangle and has a circuit.

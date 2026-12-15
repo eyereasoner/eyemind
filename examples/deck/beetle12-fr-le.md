@@ -1,6 +1,6 @@
 # La Coccinelle et les cas emboîtés
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-en-le)
 
@@ -30,5 +30,5 @@ Le verdict **checked** confirme que chaque branche, y compris bleue, conduit à 
 
 ```sh
 node bin/eyemind.js examples/beetle12-fr.le
-node bin/eyemind.js --check-proof examples/proof/beetle12-fr-le.js examples/beetle12-fr.le
+node bin/eyemind.js --check-proof examples/proof/beetle12-fr-le.jsonld examples/beetle12-fr.le
 ```

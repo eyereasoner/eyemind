@@ -1,0 +1,1156 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#names'), literal('Alan, Barbara, Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#names'), literal('Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#names'), literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#names'), literal('Ken', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#people'), 3, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#people'), 1, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#people'), 6, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#people'), 1, 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "V_person",
+          "value": "iri('https://example.org/org#alan')"
+        },
+        {
+          "variable": "V_manager",
+          "value": "iri('https://example.org/org#grace')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#grace'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#grace'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "V_person",
+          "value": "iri('https://example.org/org#barbara')"
+        },
+        {
+          "variable": "V_manager",
+          "value": "iri('https://example.org/org#grace')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#grace'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#grace'), 'default_graph')",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#alan'), 'default_graph')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "V_person",
+          "value": "iri('https://example.org/org#dennis')"
+        },
+        {
+          "variable": "V_manager",
+          "value": "iri('https://example.org/org#alan')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#alan'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#alan'), 'default_graph')",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "V_person",
+          "value": "iri('https://example.org/org#grace')"
+        },
+        {
+          "variable": "V_manager",
+          "value": "iri('https://example.org/org#ada')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#ada'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#ada'), 'default_graph')",
+      "by": "clause(9)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#linus'), 'default_graph')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "V_person",
+          "value": "iri('https://example.org/org#ken')"
+        },
+        {
+          "variable": "V_manager",
+          "value": "iri('https://example.org/org#linus')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#linus'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#linus'), 'default_graph')",
+      "by": "clause(11)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "V_person",
+          "value": "iri('https://example.org/org#linus')"
+        },
+        {
+          "variable": "V_manager",
+          "value": "iri('https://example.org/org#ada')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#ada'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#ada'), 'default_graph')",
+      "by": "clause(13)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V_manager",
+          "value": "iri('https://example.org/org#alan')"
+        },
+        {
+          "variable": "V_top",
+          "value": "iri('https://example.org/org#grace')"
+        },
+        {
+          "variable": "V_person",
+          "value": "iri('https://example.org/org#dennis')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#alan'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V_manager",
+          "value": "iri('https://example.org/org#grace')"
+        },
+        {
+          "variable": "V_top",
+          "value": "iri('https://example.org/org#ada')"
+        },
+        {
+          "variable": "V_person",
+          "value": "iri('https://example.org/org#alan')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#grace'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V_manager",
+          "value": "iri('https://example.org/org#grace')"
+        },
+        {
+          "variable": "V_top",
+          "value": "iri('https://example.org/org#ada')"
+        },
+        {
+          "variable": "V_person",
+          "value": "iri('https://example.org/org#barbara')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#grace'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V_manager",
+          "value": "iri('https://example.org/org#linus')"
+        },
+        {
+          "variable": "V_top",
+          "value": "iri('https://example.org/org#ada')"
+        },
+        {
+          "variable": "V_person",
+          "value": "iri('https://example.org/org#ken')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#linus'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V_manager",
+          "value": "iri('https://example.org/org#alan')"
+        },
+        {
+          "variable": "V_top",
+          "value": "iri('https://example.org/org#ada')"
+        },
+        {
+          "variable": "V_person",
+          "value": "iri('https://example.org/org#dennis')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#alan'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+        "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#alan'), 'default_graph')",
+        "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#linus'), 'default_graph')",
+        "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#names'), literal('Alan, Barbara, Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "result_rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#names'), literal('Alan, Barbara, Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "result_rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#names'), literal('Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#names'), literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "result_rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#names'), literal('Ken', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#names'), literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "result_rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#names'), literal('Alan, Barbara, Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#names'), literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#names'), literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#names'), literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#names'), literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "result_rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#people'), 3, 'default_graph')",
+        "result_rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#people'), 3, 'default_graph')",
+        "result_rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#people'), 1, 'default_graph')",
+        "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#people'), 6, 'default_graph')",
+        "result_rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#people'), 1, 'default_graph')",
+        "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#people'), 6, 'default_graph')",
+        "result_rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#people'), 3, 'default_graph')",
+        "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#people'), 6, 'default_graph')",
+        "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#people'), 6, 'default_graph')",
+        "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#people'), 6, 'default_graph')",
+        "result_rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#people'), 6, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(E, iri('https://example.org/org#under'), F, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+        "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#alan'), 'default_graph')",
+        "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#linus'), 'default_graph')",
+        "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('https://example.org/org#grace'), G)",
+      "answers": [
+        "ls_pattern1(iri('https://example.org/org#grace'), iri('https://example.org/org#alan'))",
+        "ls_pattern1(iri('https://example.org/org#grace'), iri('https://example.org/org#barbara'))",
+        "ls_pattern1(iri('https://example.org/org#grace'), iri('https://example.org/org#dennis'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(H, iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+        "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('https://example.org/org#alan'), iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis')], I)",
+      "answers": [
+        "srl_count([iri('https://example.org/org#alan'), iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis')], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('https://example.org/org#alan'), iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis')], J)",
+      "answers": [
+        "srl_length([iri('https://example.org/org#alan'), iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis')], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('https://example.org/org#alan'), iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis')], 0, K)",
+      "answers": [
+        "srl_length_([iri('https://example.org/org#alan'), iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis')], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis')], 1, L)",
+      "answers": [
+        "srl_length_([iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis')], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('https://example.org/org#dennis')], 2, M)",
+      "answers": [
+        "srl_length_([iri('https://example.org/org#dennis')], 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 3, N)",
+      "answers": [
+        "srl_length_([], 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('https://example.org/org#grace'), O)",
+      "answers": [
+        "ls_pattern2(iri('https://example.org/org#grace'), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "ls_pattern2(iri('https://example.org/org#grace'), literal('Barbara', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "ls_pattern2(iri('https://example.org/org#grace'), literal('Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(P, iri('https://example.org/org#name'), Q, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#name'), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#name'), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#name'), literal('Barbara', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#name'), literal('Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#name'), literal('Grace', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#name'), literal('Ken', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+        "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#name'), literal('Linus', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#under'), iri('https://example.org/org#grace'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joined(['Alan', 'Barbara', 'Dennis'], R)",
+      "answers": [
+        "joined(['Alan', 'Barbara', 'Dennis'], 'Alan, Barbara, Dennis')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joined(['Barbara', 'Dennis'], S)",
+      "answers": [
+        "joined(['Barbara', 'Dennis'], 'Barbara, Dennis')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joined(['Dennis'], T)",
+      "answers": [
+        "joined(['Dennis'], 'Dennis')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/org#grace'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/org#grace'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/org#grace'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/org#grace'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/org#grace'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/org#grace'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/org#grace')",
+      "answers": [
+        "ls_iri_text('https://example.org/org#grace')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(literal('Alan, Barbara, Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": [
+        "ls_object(literal('Alan, Barbara, Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(literal('Alan, Barbara, Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(literal('Alan, Barbara, Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://www.w3.org/2001/XMLSchema#string')",
+      "answers": [
+        "ls_iri_text('http://www.w3.org/2001/XMLSchema#string')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('https://example.org/org#alan'), G)",
+      "answers": [
+        "ls_pattern1(iri('https://example.org/org#alan'), iri('https://example.org/org#dennis'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(U, iri('https://example.org/org#under'), iri('https://example.org/org#alan'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#alan'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('https://example.org/org#dennis')], I)",
+      "answers": [
+        "srl_count([iri('https://example.org/org#dennis')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('https://example.org/org#dennis')], V)",
+      "answers": [
+        "srl_length([iri('https://example.org/org#dennis')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('https://example.org/org#dennis')], 0, W)",
+      "answers": [
+        "srl_length_([iri('https://example.org/org#dennis')], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 1, X)",
+      "answers": [
+        "srl_length_([], 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('https://example.org/org#alan'), O)",
+      "answers": [
+        "ls_pattern2(iri('https://example.org/org#alan'), literal('Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#under'), iri('https://example.org/org#alan'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#alan'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#alan'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#alan'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#alan'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#under'), iri('https://example.org/org#alan'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#alan'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#under'), iri('https://example.org/org#alan'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/org#alan'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/org#alan'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/org#alan'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/org#alan'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/org#alan'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/org#alan'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/org#alan')",
+      "answers": [
+        "ls_iri_text('https://example.org/org#alan')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(literal('Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": [
+        "ls_object(literal('Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(literal('Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(literal('Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('https://example.org/org#ada'), G)",
+      "answers": [
+        "ls_pattern1(iri('https://example.org/org#ada'), iri('https://example.org/org#grace'))",
+        "ls_pattern1(iri('https://example.org/org#ada'), iri('https://example.org/org#linus'))",
+        "ls_pattern1(iri('https://example.org/org#ada'), iri('https://example.org/org#alan'))",
+        "ls_pattern1(iri('https://example.org/org#ada'), iri('https://example.org/org#barbara'))",
+        "ls_pattern1(iri('https://example.org/org#ada'), iri('https://example.org/org#ken'))",
+        "ls_pattern1(iri('https://example.org/org#ada'), iri('https://example.org/org#dennis'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(Y, iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('https://example.org/org#alan'), iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis'), iri('https://example.org/org#grace'), iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], I)",
+      "answers": [
+        "srl_count([iri('https://example.org/org#alan'), iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis'), iri('https://example.org/org#grace'), iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('https://example.org/org#alan'), iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis'), iri('https://example.org/org#grace'), iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], Z)",
+      "answers": [
+        "srl_length([iri('https://example.org/org#alan'), iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis'), iri('https://example.org/org#grace'), iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('https://example.org/org#alan'), iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis'), iri('https://example.org/org#grace'), iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], 0, A1)",
+      "answers": [
+        "srl_length_([iri('https://example.org/org#alan'), iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis'), iri('https://example.org/org#grace'), iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], 0, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis'), iri('https://example.org/org#grace'), iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], 1, B1)",
+      "answers": [
+        "srl_length_([iri('https://example.org/org#barbara'), iri('https://example.org/org#dennis'), iri('https://example.org/org#grace'), iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], 1, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('https://example.org/org#dennis'), iri('https://example.org/org#grace'), iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], 2, C1)",
+      "answers": [
+        "srl_length_([iri('https://example.org/org#dennis'), iri('https://example.org/org#grace'), iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], 2, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('https://example.org/org#grace'), iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], 3, D1)",
+      "answers": [
+        "srl_length_([iri('https://example.org/org#grace'), iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], 3, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], 4, E1)",
+      "answers": [
+        "srl_length_([iri('https://example.org/org#ken'), iri('https://example.org/org#linus')], 4, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('https://example.org/org#linus')], 5, F1)",
+      "answers": [
+        "srl_length_([iri('https://example.org/org#linus')], 5, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 6, G1)",
+      "answers": [
+        "srl_length_([], 6, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('https://example.org/org#ada'), O)",
+      "answers": [
+        "ls_pattern2(iri('https://example.org/org#ada'), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "ls_pattern2(iri('https://example.org/org#ada'), literal('Barbara', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "ls_pattern2(iri('https://example.org/org#ada'), literal('Dennis', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "ls_pattern2(iri('https://example.org/org#ada'), literal('Grace', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "ls_pattern2(iri('https://example.org/org#ada'), literal('Ken', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+        "ls_pattern2(iri('https://example.org/org#ada'), literal('Linus', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#under'), iri('https://example.org/org#ada'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joined(['Alan', 'Barbara', 'Dennis', 'Grace', 'Ken', 'Linus'], R)",
+      "answers": [
+        "joined(['Alan', 'Barbara', 'Dennis', 'Grace', 'Ken', 'Linus'], 'Alan, Barbara, Dennis, Grace, Ken, Linus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joined(['Barbara', 'Dennis', 'Grace', 'Ken', 'Linus'], H1)",
+      "answers": [
+        "joined(['Barbara', 'Dennis', 'Grace', 'Ken', 'Linus'], 'Barbara, Dennis, Grace, Ken, Linus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joined(['Dennis', 'Grace', 'Ken', 'Linus'], I1)",
+      "answers": [
+        "joined(['Dennis', 'Grace', 'Ken', 'Linus'], 'Dennis, Grace, Ken, Linus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joined(['Grace', 'Ken', 'Linus'], J1)",
+      "answers": [
+        "joined(['Grace', 'Ken', 'Linus'], 'Grace, Ken, Linus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joined(['Ken', 'Linus'], K1)",
+      "answers": [
+        "joined(['Ken', 'Linus'], 'Ken, Linus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joined(['Linus'], L1)",
+      "answers": [
+        "joined(['Linus'], 'Linus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/org#ada'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/org#ada'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/org#ada'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/org#ada'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/org#ada'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/org#ada'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/org#ada')",
+      "answers": [
+        "ls_iri_text('https://example.org/org#ada')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": [
+        "ls_object(literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('https://example.org/org#linus'), G)",
+      "answers": [
+        "ls_pattern1(iri('https://example.org/org#linus'), iri('https://example.org/org#ken'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(M1, iri('https://example.org/org#under'), iri('https://example.org/org#linus'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#linus'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('https://example.org/org#ken')], I)",
+      "answers": [
+        "srl_count([iri('https://example.org/org#ken')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('https://example.org/org#ken')], N1)",
+      "answers": [
+        "srl_length([iri('https://example.org/org#ken')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('https://example.org/org#ken')], 0, O1)",
+      "answers": [
+        "srl_length_([iri('https://example.org/org#ken')], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('https://example.org/org#linus'), O)",
+      "answers": [
+        "ls_pattern2(iri('https://example.org/org#linus'), literal('Ken', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#ada'), iri('https://example.org/org#under'), iri('https://example.org/org#linus'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#under'), iri('https://example.org/org#linus'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#under'), iri('https://example.org/org#linus'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#under'), iri('https://example.org/org#linus'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#under'), iri('https://example.org/org#linus'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#linus'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#under'), iri('https://example.org/org#linus'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#under'), iri('https://example.org/org#linus'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joined(['Ken'], R)",
+      "answers": [
+        "joined(['Ken'], 'Ken')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('https://example.org/org#linus'))",
+      "answers": [
+        "ls_subject(iri('https://example.org/org#linus'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/org#linus'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/org#linus'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/org#linus'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/org#linus'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/org#linus')",
+      "answers": [
+        "ls_iri_text('https://example.org/org#linus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(literal('Ken', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": [
+        "ls_object(literal('Ken', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(literal('Ken', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(literal('Ken', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(3)",
+      "answers": [
+        "ls_object(3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(1)",
+      "answers": [
+        "ls_object(1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(6)",
+      "answers": [
+        "ls_object(6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(P1, iri('https://example.org/org#reportsTo'), Q1, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#grace'), 'default_graph')",
+        "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#grace'), 'default_graph')",
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#alan'), 'default_graph')",
+        "rdf(iri('https://example.org/org#grace'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#ada'), 'default_graph')",
+        "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#linus'), 'default_graph')",
+        "rdf(iri('https://example.org/org#linus'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#ada'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(R1, iri('https://example.org/org#reportsTo'), iri('https://example.org/org#alan'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#dennis'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#alan'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(R1, iri('https://example.org/org#reportsTo'), iri('https://example.org/org#barbara'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(R1, iri('https://example.org/org#reportsTo'), iri('https://example.org/org#dennis'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(R1, iri('https://example.org/org#reportsTo'), iri('https://example.org/org#grace'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#alan'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#grace'), 'default_graph')",
+        "rdf(iri('https://example.org/org#barbara'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#grace'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(R1, iri('https://example.org/org#reportsTo'), iri('https://example.org/org#ken'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(R1, iri('https://example.org/org#reportsTo'), iri('https://example.org/org#linus'), 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/org#ken'), iri('https://example.org/org#reportsTo'), iri('https://example.org/org#linus'), 'default_graph')"
+      ]
+    }
+  ]
+}

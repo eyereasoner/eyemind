@@ -2,7 +2,7 @@
 
 *Den nationale norm giver udgangsbeløbet. Diemen fastsætter procentsatsen.*
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-nl-le)
 
@@ -61,7 +61,7 @@ kontrollerer derefter multiplikationen og subtraktionen med hele tal.
 
 ```sh
 node bin/eyemind.js examples/diemen-social-assistance-da.le
-node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-da-le.js examples/diemen-social-assistance-da.le
+node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-da-le.jsonld examples/diemen-social-assistance-da.le
 ```
 
 Ændr i scenarie `Diemen` adfærdskategori 2 til 1. Ydelsen svarer så

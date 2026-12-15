@@ -2,7 +2,7 @@
 
 *Web data, quoted statements and invented names, without any new syntax.*
 
-[terms.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/terms.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/terms.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/terms.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/terms.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=terms)
+[terms.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/terms.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/terms.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/terms.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/terms.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=terms)
 
 ---
 

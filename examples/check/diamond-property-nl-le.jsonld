@@ -1,0 +1,19 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 7,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'samenkomsten', 'gesloten vork', 'top')",
+    "struct('le:answer', 'diamanten', 'gesloten vork', 'oorspronkelijk', 'geldt')",
+    "struct('le:answer', 'diamanten', 'gesloten vork', 'reflexieve afsluiting', 'geldt')",
+    "struct('le:answer', 'diamanten', 'losse pijl', 'reflexieve afsluiting', 'geldt')",
+    "struct('le:answer', 'diamanten', 'losse pijl', 'oorspronkelijk', 'geldt niet')",
+    "struct('le:answer', 'diamanten', 'open vork', 'oorspronkelijk', 'geldt niet')",
+    "struct('le:answer', 'diamanten', 'open vork', 'reflexieve afsluiting', 'geldt niet')"
+  ],
+  "halted": false,
+  "failures": []
+}

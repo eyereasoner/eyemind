@@ -2,7 +2,7 @@
 
 *The original report and its correction each keep their own score.*
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/named-graphs-en.le) · [TriG data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/named-graphs-en.trig) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/named-graphs-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/named-graphs-en-le.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/named-graphs-en-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=named-graphs-en-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/named-graphs-en.le) · [TriG data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/named-graphs-en.trig) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/named-graphs-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/named-graphs-en-le.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/named-graphs-en-le.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=named-graphs-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-pl-le)
 
@@ -44,5 +44,5 @@ name in the compiled program.
 
 ```sh
 node bin/eyemind.js examples/named-graphs-en.le examples/data/named-graphs-en.trig
-node bin/eyemind.js --check-proof examples/proof/named-graphs-en-le.js examples/named-graphs-en.le examples/data/named-graphs-en.trig
+node bin/eyemind.js --check-proof examples/proof/named-graphs-en-le.jsonld examples/named-graphs-en.le examples/data/named-graphs-en.trig
 ```

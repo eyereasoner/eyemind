@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 4,
+  "answers": [
+    "result_rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Nonpacifist'), 'default_graph')",
+    "result_rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Pacifist'), 'default_graph')",
+    "result_rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')",
+    "result_rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')",
+    "result_rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Republican'), 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

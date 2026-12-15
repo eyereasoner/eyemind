@@ -1,0 +1,2703 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "verdict('checked')"
+    },
+    {
+      "@type": "Claim",
+      "term": "at_risk(grant('cara'), income('cara', 1800))"
+    },
+    {
+      "@type": "Claim",
+      "term": "at_risk(grant('dan'), income('dan', 2400))"
+    },
+    {
+      "@type": "Claim",
+      "term": "at_risk(top_up('dan'), income('dan', 2400))"
+    },
+    {
+      "@type": "Claim",
+      "term": "explanation(grant('ann'), [applicant('ann'), income('ann', 2100)], [not(already_received('ann'))])"
+    },
+    {
+      "@type": "Claim",
+      "term": "explanation(grant('cara'), [applicant('cara'), income('cara', 1800)], [not(already_received('cara'))])"
+    },
+    {
+      "@type": "Claim",
+      "term": "explanation(grant('dan'), [applicant('dan'), income('dan', 2400)], [not(already_received('dan'))])"
+    },
+    {
+      "@type": "Claim",
+      "term": "explanation(top_up('ann'), [applicant('ann'), household('ann', 4), income('ann', 2100)], [not(already_received('ann'))])"
+    },
+    {
+      "@type": "Claim",
+      "term": "explanation(top_up('dan'), [applicant('dan'), household('dan', 3), income('dan', 2400)], [not(already_received('dan'))])"
+    },
+    {
+      "@type": "Claim",
+      "term": "explanation(refused('bob', 'income above 2500'), [applicant('bob'), income('bob', 2900)], [])"
+    },
+    {
+      "@type": "Step",
+      "fact": "at_risk(grant('cara'), income('cara', 1800))",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('cara')"
+        },
+        {
+          "variable": "F",
+          "value": "income('cara', 1800)"
+        }
+      ],
+      "uses": [
+        "rests_on(grant('cara'), income('cara', 1800))",
+        "evidence_of(income('cara', 1800), 'self_declared')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(grant('cara'), income('cara', 1800))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('cara')"
+        },
+        {
+          "variable": "F",
+          "value": "income('cara', 1800)"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(grant('cara'))",
+        "depends(grant('cara'), income('cara', 1800))",
+        "not(step_of(income('cara', 1800), A, B))",
+        "not(test(income('cara', 1800)))",
+        "not(unify(income('cara', 1800), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decision(grant('cara'))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('cara')"
+        },
+        {
+          "variable": "_0",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "_1",
+          "value": "[struct('=', 'P', 'cara'), struct('=', 'I', 1800)]"
+        },
+        {
+          "variable": "_2",
+          "value": "[applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))]"
+        }
+      ],
+      "uses": [
+        "proof_record(step(grant('cara'), clause(17), [struct('=', 'P', 'cara'), struct('=', 'I', 1800)], [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(grant('cara'), income('cara', 1800))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('cara')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))]"
+        },
+        {
+          "variable": "U",
+          "value": "income('cara', 1800)"
+        }
+      ],
+      "uses": [
+        "step_of(grant('cara'), clause(17), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+        "member(income('cara', 1800), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "step_of(grant('cara'), clause(17), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('cara')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "_0",
+          "value": "[struct('=', 'P', 'cara'), struct('=', 'I', 1800)]"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))]"
+        }
+      ],
+      "uses": [
+        "proof_record(step(grant('cara'), clause(17), [struct('=', 'P', 'cara'), struct('=', 'I', 1800)], [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "at_risk(grant('dan'), income('dan', 2400))",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "F",
+          "value": "income('dan', 2400)"
+        }
+      ],
+      "uses": [
+        "rests_on(grant('dan'), income('dan', 2400))",
+        "evidence_of(income('dan', 2400), 'self_declared')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(grant('dan'), income('dan', 2400))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "F",
+          "value": "income('dan', 2400)"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(grant('dan'))",
+        "depends(grant('dan'), income('dan', 2400))",
+        "not(step_of(income('dan', 2400), A, B))",
+        "not(test(income('dan', 2400)))",
+        "not(unify(income('dan', 2400), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decision(grant('dan'))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "_0",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "_1",
+          "value": "[struct('=', 'P', 'dan'), struct('=', 'I', 2400)]"
+        },
+        {
+          "variable": "_2",
+          "value": "[applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))]"
+        }
+      ],
+      "uses": [
+        "proof_record(step(grant('dan'), clause(17), [struct('=', 'P', 'dan'), struct('=', 'I', 2400)], [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(grant('dan'), income('dan', 2400))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))]"
+        },
+        {
+          "variable": "U",
+          "value": "income('dan', 2400)"
+        }
+      ],
+      "uses": [
+        "step_of(grant('dan'), clause(17), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+        "member(income('dan', 2400), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "step_of(grant('dan'), clause(17), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "_0",
+          "value": "[struct('=', 'P', 'dan'), struct('=', 'I', 2400)]"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))]"
+        }
+      ],
+      "uses": [
+        "proof_record(step(grant('dan'), clause(17), [struct('=', 'P', 'dan'), struct('=', 'I', 2400)], [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "at_risk(top_up('dan'), income('dan', 2400))",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "F",
+          "value": "income('dan', 2400)"
+        }
+      ],
+      "uses": [
+        "rests_on(top_up('dan'), income('dan', 2400))",
+        "evidence_of(income('dan', 2400), 'self_declared')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(top_up('dan'), income('dan', 2400))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "F",
+          "value": "income('dan', 2400)"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(top_up('dan'))",
+        "depends(top_up('dan'), income('dan', 2400))",
+        "not(step_of(income('dan', 2400), A, B))",
+        "not(test(income('dan', 2400)))",
+        "not(unify(income('dan', 2400), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decision(top_up('dan'))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "_0",
+          "value": "clause(18)"
+        },
+        {
+          "variable": "_1",
+          "value": "[struct('=', 'P', 'dan'), struct('=', 'N', 3)]"
+        },
+        {
+          "variable": "_2",
+          "value": "[grant('dan'), household('dan', 3), ge(3, 3)]"
+        }
+      ],
+      "uses": [
+        "proof_record(step(top_up('dan'), clause(18), [struct('=', 'P', 'dan'), struct('=', 'N', 3)], [grant('dan'), household('dan', 3), ge(3, 3)]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('dan'), income('dan', 2400))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "U",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "W",
+          "value": "income('dan', 2400)"
+        }
+      ],
+      "uses": [
+        "depends(top_up('dan'), grant('dan'))",
+        "depends(grant('dan'), income('dan', 2400))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('dan'), grant('dan'))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(18)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[grant('dan'), household('dan', 3), ge(3, 3)]"
+        },
+        {
+          "variable": "U",
+          "value": "grant('dan')"
+        }
+      ],
+      "uses": [
+        "step_of(top_up('dan'), clause(18), [grant('dan'), household('dan', 3), ge(3, 3)])",
+        "member(grant('dan'), [grant('dan'), household('dan', 3), ge(3, 3)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "step_of(top_up('dan'), clause(18), [grant('dan'), household('dan', 3), ge(3, 3)])",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(18)"
+        },
+        {
+          "variable": "_0",
+          "value": "[struct('=', 'P', 'dan'), struct('=', 'N', 3)]"
+        },
+        {
+          "variable": "Uses",
+          "value": "[grant('dan'), household('dan', 3), ge(3, 3)]"
+        }
+      ],
+      "uses": [
+        "proof_record(step(top_up('dan'), clause(18), [struct('=', 'P', 'dan'), struct('=', 'N', 3)], [grant('dan'), household('dan', 3), ge(3, 3)]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(grant('ann'), applicant('ann'))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "F",
+          "value": "applicant('ann')"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(grant('ann'))",
+        "depends(grant('ann'), applicant('ann'))",
+        "not(step_of(applicant('ann'), A, B))",
+        "not(test(applicant('ann')))",
+        "not(unify(applicant('ann'), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decision(grant('ann'))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "_0",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "_1",
+          "value": "[struct('=', 'P', 'ann'), struct('=', 'I', 2100)]"
+        },
+        {
+          "variable": "_2",
+          "value": "[applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))]"
+        }
+      ],
+      "uses": [
+        "proof_record(step(grant('ann'), clause(17), [struct('=', 'P', 'ann'), struct('=', 'I', 2100)], [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(grant('ann'), applicant('ann'))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))]"
+        },
+        {
+          "variable": "U",
+          "value": "applicant('ann')"
+        }
+      ],
+      "uses": [
+        "step_of(grant('ann'), clause(17), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+        "member(applicant('ann'), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "step_of(grant('ann'), clause(17), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "_0",
+          "value": "[struct('=', 'P', 'ann'), struct('=', 'I', 2100)]"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))]"
+        }
+      ],
+      "uses": [
+        "proof_record(step(grant('ann'), clause(17), [struct('=', 'P', 'ann'), struct('=', 'I', 2100)], [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(grant('ann'), income('ann', 2100))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "F",
+          "value": "income('ann', 2100)"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(grant('ann'))",
+        "depends(grant('ann'), income('ann', 2100))",
+        "not(step_of(income('ann', 2100), A, B))",
+        "not(test(income('ann', 2100)))",
+        "not(unify(income('ann', 2100), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(grant('ann'), income('ann', 2100))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))]"
+        },
+        {
+          "variable": "U",
+          "value": "income('ann', 2100)"
+        }
+      ],
+      "uses": [
+        "step_of(grant('ann'), clause(17), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+        "member(income('ann', 2100), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(grant('cara'), applicant('cara'))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('cara')"
+        },
+        {
+          "variable": "F",
+          "value": "applicant('cara')"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(grant('cara'))",
+        "depends(grant('cara'), applicant('cara'))",
+        "not(step_of(applicant('cara'), A, B))",
+        "not(test(applicant('cara')))",
+        "not(unify(applicant('cara'), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(grant('cara'), applicant('cara'))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('cara')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))]"
+        },
+        {
+          "variable": "U",
+          "value": "applicant('cara')"
+        }
+      ],
+      "uses": [
+        "step_of(grant('cara'), clause(17), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+        "member(applicant('cara'), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(grant('dan'), applicant('dan'))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "F",
+          "value": "applicant('dan')"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(grant('dan'))",
+        "depends(grant('dan'), applicant('dan'))",
+        "not(step_of(applicant('dan'), A, B))",
+        "not(test(applicant('dan')))",
+        "not(unify(applicant('dan'), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(grant('dan'), applicant('dan'))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))]"
+        },
+        {
+          "variable": "U",
+          "value": "applicant('dan')"
+        }
+      ],
+      "uses": [
+        "step_of(grant('dan'), clause(17), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+        "member(applicant('dan'), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(top_up('ann'), household('ann', 4))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "F",
+          "value": "household('ann', 4)"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(top_up('ann'))",
+        "depends(top_up('ann'), household('ann', 4))",
+        "not(step_of(household('ann', 4), A, B))",
+        "not(test(household('ann', 4)))",
+        "not(unify(household('ann', 4), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decision(top_up('ann'))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "_0",
+          "value": "clause(18)"
+        },
+        {
+          "variable": "_1",
+          "value": "[struct('=', 'P', 'ann'), struct('=', 'N', 4)]"
+        },
+        {
+          "variable": "_2",
+          "value": "[grant('ann'), household('ann', 4), ge(4, 3)]"
+        }
+      ],
+      "uses": [
+        "proof_record(step(top_up('ann'), clause(18), [struct('=', 'P', 'ann'), struct('=', 'N', 4)], [grant('ann'), household('ann', 4), ge(4, 3)]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('ann'), household('ann', 4))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(18)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[grant('ann'), household('ann', 4), ge(4, 3)]"
+        },
+        {
+          "variable": "U",
+          "value": "household('ann', 4)"
+        }
+      ],
+      "uses": [
+        "step_of(top_up('ann'), clause(18), [grant('ann'), household('ann', 4), ge(4, 3)])",
+        "member(household('ann', 4), [grant('ann'), household('ann', 4), ge(4, 3)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "step_of(top_up('ann'), clause(18), [grant('ann'), household('ann', 4), ge(4, 3)])",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(18)"
+        },
+        {
+          "variable": "_0",
+          "value": "[struct('=', 'P', 'ann'), struct('=', 'N', 4)]"
+        },
+        {
+          "variable": "Uses",
+          "value": "[grant('ann'), household('ann', 4), ge(4, 3)]"
+        }
+      ],
+      "uses": [
+        "proof_record(step(top_up('ann'), clause(18), [struct('=', 'P', 'ann'), struct('=', 'N', 4)], [grant('ann'), household('ann', 4), ge(4, 3)]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(top_up('ann'), applicant('ann'))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "F",
+          "value": "applicant('ann')"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(top_up('ann'))",
+        "depends(top_up('ann'), applicant('ann'))",
+        "not(step_of(applicant('ann'), A, B))",
+        "not(test(applicant('ann')))",
+        "not(unify(applicant('ann'), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('ann'), applicant('ann'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "U",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "W",
+          "value": "applicant('ann')"
+        }
+      ],
+      "uses": [
+        "depends(top_up('ann'), grant('ann'))",
+        "depends(grant('ann'), applicant('ann'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('ann'), grant('ann'))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(18)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[grant('ann'), household('ann', 4), ge(4, 3)]"
+        },
+        {
+          "variable": "U",
+          "value": "grant('ann')"
+        }
+      ],
+      "uses": [
+        "step_of(top_up('ann'), clause(18), [grant('ann'), household('ann', 4), ge(4, 3)])",
+        "member(grant('ann'), [grant('ann'), household('ann', 4), ge(4, 3)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(top_up('ann'), income('ann', 2100))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "F",
+          "value": "income('ann', 2100)"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(top_up('ann'))",
+        "depends(top_up('ann'), income('ann', 2100))",
+        "not(step_of(income('ann', 2100), A, B))",
+        "not(test(income('ann', 2100)))",
+        "not(unify(income('ann', 2100), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('ann'), income('ann', 2100))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "U",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "W",
+          "value": "income('ann', 2100)"
+        }
+      ],
+      "uses": [
+        "depends(top_up('ann'), grant('ann'))",
+        "depends(grant('ann'), income('ann', 2100))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(top_up('dan'), household('dan', 3))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "F",
+          "value": "household('dan', 3)"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(top_up('dan'))",
+        "depends(top_up('dan'), household('dan', 3))",
+        "not(step_of(household('dan', 3), A, B))",
+        "not(test(household('dan', 3)))",
+        "not(unify(household('dan', 3), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('dan'), household('dan', 3))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(18)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[grant('dan'), household('dan', 3), ge(3, 3)]"
+        },
+        {
+          "variable": "U",
+          "value": "household('dan', 3)"
+        }
+      ],
+      "uses": [
+        "step_of(top_up('dan'), clause(18), [grant('dan'), household('dan', 3), ge(3, 3)])",
+        "member(household('dan', 3), [grant('dan'), household('dan', 3), ge(3, 3)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(top_up('dan'), applicant('dan'))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "F",
+          "value": "applicant('dan')"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(top_up('dan'))",
+        "depends(top_up('dan'), applicant('dan'))",
+        "not(step_of(applicant('dan'), A, B))",
+        "not(test(applicant('dan')))",
+        "not(unify(applicant('dan'), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('dan'), applicant('dan'))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "U",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "W",
+          "value": "applicant('dan')"
+        }
+      ],
+      "uses": [
+        "depends(top_up('dan'), grant('dan'))",
+        "depends(grant('dan'), applicant('dan'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(refused('bob', 'income above 2500'), applicant('bob'))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "refused('bob', 'income above 2500')"
+        },
+        {
+          "variable": "F",
+          "value": "applicant('bob')"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(refused('bob', 'income above 2500'))",
+        "depends(refused('bob', 'income above 2500'), applicant('bob'))",
+        "not(step_of(applicant('bob'), A, B))",
+        "not(test(applicant('bob')))",
+        "not(unify(applicant('bob'), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "decision(refused('bob', 'income above 2500'))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "refused('bob', 'income above 2500')"
+        },
+        {
+          "variable": "_0",
+          "value": "clause(19)"
+        },
+        {
+          "variable": "_1",
+          "value": "[struct('=', 'P', 'bob'), struct('=', 'I', 2900)]"
+        },
+        {
+          "variable": "_2",
+          "value": "[applicant('bob'), income('bob', 2900), ge(2900, 2500)]"
+        }
+      ],
+      "uses": [
+        "proof_record(step(refused('bob', 'income above 2500'), clause(19), [struct('=', 'P', 'bob'), struct('=', 'I', 2900)], [applicant('bob'), income('bob', 2900), ge(2900, 2500)]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(refused('bob', 'income above 2500'), applicant('bob'))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "refused('bob', 'income above 2500')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(19)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('bob'), income('bob', 2900), ge(2900, 2500)]"
+        },
+        {
+          "variable": "U",
+          "value": "applicant('bob')"
+        }
+      ],
+      "uses": [
+        "step_of(refused('bob', 'income above 2500'), clause(19), [applicant('bob'), income('bob', 2900), ge(2900, 2500)])",
+        "member(applicant('bob'), [applicant('bob'), income('bob', 2900), ge(2900, 2500)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "step_of(refused('bob', 'income above 2500'), clause(19), [applicant('bob'), income('bob', 2900), ge(2900, 2500)])",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "refused('bob', 'income above 2500')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(19)"
+        },
+        {
+          "variable": "_0",
+          "value": "[struct('=', 'P', 'bob'), struct('=', 'I', 2900)]"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('bob'), income('bob', 2900), ge(2900, 2500)]"
+        }
+      ],
+      "uses": [
+        "proof_record(step(refused('bob', 'income above 2500'), clause(19), [struct('=', 'P', 'bob'), struct('=', 'I', 2900)], [applicant('bob'), income('bob', 2900), ge(2900, 2500)]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rests_on(refused('bob', 'income above 2500'), income('bob', 2900))",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "refused('bob', 'income above 2500')"
+        },
+        {
+          "variable": "F",
+          "value": "income('bob', 2900)"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "B"
+        },
+        {
+          "variable": "_2",
+          "value": "C"
+        }
+      ],
+      "uses": [
+        "decision(refused('bob', 'income above 2500'))",
+        "depends(refused('bob', 'income above 2500'), income('bob', 2900))",
+        "not(step_of(income('bob', 2900), A, B))",
+        "not(test(income('bob', 2900)))",
+        "not(unify(income('bob', 2900), not(C)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(refused('bob', 'income above 2500'), income('bob', 2900))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "refused('bob', 'income above 2500')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(19)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('bob'), income('bob', 2900), ge(2900, 2500)]"
+        },
+        {
+          "variable": "U",
+          "value": "income('bob', 2900)"
+        }
+      ],
+      "uses": [
+        "step_of(refused('bob', 'income above 2500'), clause(19), [applicant('bob'), income('bob', 2900), ge(2900, 2500)])",
+        "member(income('bob', 2900), [applicant('bob'), income('bob', 2900), ge(2900, 2500)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(grant('ann'), lt(2100, 2500))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))]"
+        },
+        {
+          "variable": "U",
+          "value": "lt(2100, 2500)"
+        }
+      ],
+      "uses": [
+        "step_of(grant('ann'), clause(17), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+        "member(lt(2100, 2500), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(grant('ann'), not(already_received('ann')))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))]"
+        },
+        {
+          "variable": "U",
+          "value": "not(already_received('ann'))"
+        }
+      ],
+      "uses": [
+        "step_of(grant('ann'), clause(17), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+        "member(not(already_received('ann')), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(grant('cara'), lt(1800, 2500))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('cara')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))]"
+        },
+        {
+          "variable": "U",
+          "value": "lt(1800, 2500)"
+        }
+      ],
+      "uses": [
+        "step_of(grant('cara'), clause(17), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+        "member(lt(1800, 2500), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(grant('cara'), not(already_received('cara')))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('cara')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))]"
+        },
+        {
+          "variable": "U",
+          "value": "not(already_received('cara'))"
+        }
+      ],
+      "uses": [
+        "step_of(grant('cara'), clause(17), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+        "member(not(already_received('cara')), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(grant('dan'), lt(2400, 2500))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))]"
+        },
+        {
+          "variable": "U",
+          "value": "lt(2400, 2500)"
+        }
+      ],
+      "uses": [
+        "step_of(grant('dan'), clause(17), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+        "member(lt(2400, 2500), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(grant('dan'), not(already_received('dan')))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(17)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))]"
+        },
+        {
+          "variable": "U",
+          "value": "not(already_received('dan'))"
+        }
+      ],
+      "uses": [
+        "step_of(grant('dan'), clause(17), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+        "member(not(already_received('dan')), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('ann'), ge(4, 3))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(18)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[grant('ann'), household('ann', 4), ge(4, 3)]"
+        },
+        {
+          "variable": "U",
+          "value": "ge(4, 3)"
+        }
+      ],
+      "uses": [
+        "step_of(top_up('ann'), clause(18), [grant('ann'), household('ann', 4), ge(4, 3)])",
+        "member(ge(4, 3), [grant('ann'), household('ann', 4), ge(4, 3)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('dan'), ge(3, 3))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(18)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[grant('dan'), household('dan', 3), ge(3, 3)]"
+        },
+        {
+          "variable": "U",
+          "value": "ge(3, 3)"
+        }
+      ],
+      "uses": [
+        "step_of(top_up('dan'), clause(18), [grant('dan'), household('dan', 3), ge(3, 3)])",
+        "member(ge(3, 3), [grant('dan'), household('dan', 3), ge(3, 3)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(refused('bob', 'income above 2500'), ge(2900, 2500))",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "refused('bob', 'income above 2500')"
+        },
+        {
+          "variable": "By",
+          "value": "clause(19)"
+        },
+        {
+          "variable": "Uses",
+          "value": "[applicant('bob'), income('bob', 2900), ge(2900, 2500)]"
+        },
+        {
+          "variable": "U",
+          "value": "ge(2900, 2500)"
+        }
+      ],
+      "uses": [
+        "step_of(refused('bob', 'income above 2500'), clause(19), [applicant('bob'), income('bob', 2900), ge(2900, 2500)])",
+        "member(ge(2900, 2500), [applicant('bob'), income('bob', 2900), ge(2900, 2500)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('ann'), lt(2100, 2500))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "U",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "W",
+          "value": "lt(2100, 2500)"
+        }
+      ],
+      "uses": [
+        "depends(top_up('ann'), grant('ann'))",
+        "depends(grant('ann'), lt(2100, 2500))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('ann'), not(already_received('ann')))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "U",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "W",
+          "value": "not(already_received('ann'))"
+        }
+      ],
+      "uses": [
+        "depends(top_up('ann'), grant('ann'))",
+        "depends(grant('ann'), not(already_received('ann')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('dan'), lt(2400, 2500))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "U",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "W",
+          "value": "lt(2400, 2500)"
+        }
+      ],
+      "uses": [
+        "depends(top_up('dan'), grant('dan'))",
+        "depends(grant('dan'), lt(2400, 2500))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "depends(top_up('dan'), not(already_received('dan')))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "U",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "W",
+          "value": "not(already_received('dan'))"
+        }
+      ],
+      "uses": [
+        "depends(top_up('dan'), grant('dan'))",
+        "depends(grant('dan'), not(already_received('dan')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "explanation(grant('ann'), [applicant('ann'), income('ann', 2100)], [not(already_received('ann'))])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "F",
+          "value": "D"
+        },
+        {
+          "variable": "Data",
+          "value": "[applicant('ann'), income('ann', 2100)]"
+        },
+        {
+          "variable": "A",
+          "value": "E"
+        },
+        {
+          "variable": "Assumptions",
+          "value": "[not(already_received('ann'))]"
+        }
+      ],
+      "uses": [
+        "decision(grant('ann'))",
+        "findall_sorted(D, rests_on(grant('ann'), D), [applicant('ann'), income('ann', 2100)])",
+        "findall_sorted(E, assumes(grant('ann'), E), [not(already_received('ann'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "explanation(grant('cara'), [applicant('cara'), income('cara', 1800)], [not(already_received('cara'))])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('cara')"
+        },
+        {
+          "variable": "F",
+          "value": "D"
+        },
+        {
+          "variable": "Data",
+          "value": "[applicant('cara'), income('cara', 1800)]"
+        },
+        {
+          "variable": "A",
+          "value": "E"
+        },
+        {
+          "variable": "Assumptions",
+          "value": "[not(already_received('cara'))]"
+        }
+      ],
+      "uses": [
+        "decision(grant('cara'))",
+        "findall_sorted(D, rests_on(grant('cara'), D), [applicant('cara'), income('cara', 1800)])",
+        "findall_sorted(E, assumes(grant('cara'), E), [not(already_received('cara'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "explanation(grant('dan'), [applicant('dan'), income('dan', 2400)], [not(already_received('dan'))])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "F",
+          "value": "D"
+        },
+        {
+          "variable": "Data",
+          "value": "[applicant('dan'), income('dan', 2400)]"
+        },
+        {
+          "variable": "A",
+          "value": "E"
+        },
+        {
+          "variable": "Assumptions",
+          "value": "[not(already_received('dan'))]"
+        }
+      ],
+      "uses": [
+        "decision(grant('dan'))",
+        "findall_sorted(D, rests_on(grant('dan'), D), [applicant('dan'), income('dan', 2400)])",
+        "findall_sorted(E, assumes(grant('dan'), E), [not(already_received('dan'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "explanation(top_up('ann'), [applicant('ann'), household('ann', 4), income('ann', 2100)], [not(already_received('ann'))])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "F",
+          "value": "D"
+        },
+        {
+          "variable": "Data",
+          "value": "[applicant('ann'), household('ann', 4), income('ann', 2100)]"
+        },
+        {
+          "variable": "A",
+          "value": "E"
+        },
+        {
+          "variable": "Assumptions",
+          "value": "[not(already_received('ann'))]"
+        }
+      ],
+      "uses": [
+        "decision(top_up('ann'))",
+        "findall_sorted(D, rests_on(top_up('ann'), D), [applicant('ann'), household('ann', 4), income('ann', 2100)])",
+        "findall_sorted(E, assumes(top_up('ann'), E), [not(already_received('ann'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "explanation(top_up('dan'), [applicant('dan'), household('dan', 3), income('dan', 2400)], [not(already_received('dan'))])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "F",
+          "value": "D"
+        },
+        {
+          "variable": "Data",
+          "value": "[applicant('dan'), household('dan', 3), income('dan', 2400)]"
+        },
+        {
+          "variable": "A",
+          "value": "E"
+        },
+        {
+          "variable": "Assumptions",
+          "value": "[not(already_received('dan'))]"
+        }
+      ],
+      "uses": [
+        "decision(top_up('dan'))",
+        "findall_sorted(D, rests_on(top_up('dan'), D), [applicant('dan'), household('dan', 3), income('dan', 2400)])",
+        "findall_sorted(E, assumes(top_up('dan'), E), [not(already_received('dan'))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "explanation(refused('bob', 'income above 2500'), [applicant('bob'), income('bob', 2900)], [])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "refused('bob', 'income above 2500')"
+        },
+        {
+          "variable": "F",
+          "value": "D"
+        },
+        {
+          "variable": "Data",
+          "value": "[applicant('bob'), income('bob', 2900)]"
+        },
+        {
+          "variable": "A",
+          "value": "E"
+        },
+        {
+          "variable": "Assumptions",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "decision(refused('bob', 'income above 2500'))",
+        "findall_sorted(D, rests_on(refused('bob', 'income above 2500'), D), [applicant('bob'), income('bob', 2900)])",
+        "findall_sorted(E, assumes(refused('bob', 'income above 2500'), E), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assumes(grant('ann'), not(already_received('ann')))",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('ann')"
+        },
+        {
+          "variable": "A",
+          "value": "not(already_received('ann'))"
+        },
+        {
+          "variable": "_0",
+          "value": "already_received('ann')"
+        }
+      ],
+      "uses": [
+        "decision(grant('ann'))",
+        "depends(grant('ann'), not(already_received('ann')))",
+        "unify(not(already_received('ann')), not(already_received('ann')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assumes(grant('cara'), not(already_received('cara')))",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('cara')"
+        },
+        {
+          "variable": "A",
+          "value": "not(already_received('cara'))"
+        },
+        {
+          "variable": "_0",
+          "value": "already_received('cara')"
+        }
+      ],
+      "uses": [
+        "decision(grant('cara'))",
+        "depends(grant('cara'), not(already_received('cara')))",
+        "unify(not(already_received('cara')), not(already_received('cara')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assumes(grant('dan'), not(already_received('dan')))",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "grant('dan')"
+        },
+        {
+          "variable": "A",
+          "value": "not(already_received('dan'))"
+        },
+        {
+          "variable": "_0",
+          "value": "already_received('dan')"
+        }
+      ],
+      "uses": [
+        "decision(grant('dan'))",
+        "depends(grant('dan'), not(already_received('dan')))",
+        "unify(not(already_received('dan')), not(already_received('dan')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assumes(top_up('ann'), not(already_received('ann')))",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "top_up('ann')"
+        },
+        {
+          "variable": "A",
+          "value": "not(already_received('ann'))"
+        },
+        {
+          "variable": "_0",
+          "value": "already_received('ann')"
+        }
+      ],
+      "uses": [
+        "decision(top_up('ann'))",
+        "depends(top_up('ann'), not(already_received('ann')))",
+        "unify(not(already_received('ann')), not(already_received('ann')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assumes(top_up('dan'), not(already_received('dan')))",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "D",
+          "value": "top_up('dan')"
+        },
+        {
+          "variable": "A",
+          "value": "not(already_received('dan'))"
+        },
+        {
+          "variable": "_0",
+          "value": "already_received('dan')"
+        }
+      ],
+      "uses": [
+        "decision(top_up('dan'))",
+        "depends(top_up('dan'), not(already_received('dan')))",
+        "unify(not(already_received('dan')), not(already_received('dan')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "at_risk(F, G)",
+      "facts": [
+        "at_risk(grant('cara'), income('cara', 1800))",
+        "at_risk(grant('dan'), income('dan', 2400))",
+        "at_risk(top_up('dan'), income('dan', 2400))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rests_on(F, G)",
+      "facts": [
+        "rests_on(grant('ann'), applicant('ann'))",
+        "rests_on(grant('ann'), income('ann', 2100))",
+        "rests_on(grant('cara'), applicant('cara'))",
+        "rests_on(grant('cara'), income('cara', 1800))",
+        "rests_on(grant('dan'), applicant('dan'))",
+        "rests_on(grant('dan'), income('dan', 2400))",
+        "rests_on(top_up('ann'), household('ann', 4))",
+        "rests_on(top_up('ann'), applicant('ann'))",
+        "rests_on(top_up('ann'), income('ann', 2100))",
+        "rests_on(top_up('dan'), household('dan', 3))",
+        "rests_on(top_up('dan'), applicant('dan'))",
+        "rests_on(top_up('dan'), income('dan', 2400))",
+        "rests_on(refused('bob', 'income above 2500'), applicant('bob'))",
+        "rests_on(refused('bob', 'income above 2500'), income('bob', 2900))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "decision(F)",
+      "facts": [
+        "decision(grant('ann'))",
+        "decision(grant('cara'))",
+        "decision(grant('dan'))",
+        "decision(top_up('ann'))",
+        "decision(top_up('dan'))",
+        "decision(refused('bob', 'income above 2500'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "depends(F, G)",
+      "facts": [
+        "depends(grant('ann'), applicant('ann'))",
+        "depends(grant('ann'), income('ann', 2100))",
+        "depends(grant('ann'), lt(2100, 2500))",
+        "depends(grant('ann'), not(already_received('ann')))",
+        "depends(grant('cara'), applicant('cara'))",
+        "depends(grant('cara'), income('cara', 1800))",
+        "depends(grant('cara'), lt(1800, 2500))",
+        "depends(grant('cara'), not(already_received('cara')))",
+        "depends(grant('dan'), applicant('dan'))",
+        "depends(grant('dan'), income('dan', 2400))",
+        "depends(grant('dan'), lt(2400, 2500))",
+        "depends(grant('dan'), not(already_received('dan')))",
+        "depends(top_up('ann'), grant('ann'))",
+        "depends(top_up('ann'), household('ann', 4))",
+        "depends(top_up('ann'), ge(4, 3))",
+        "depends(top_up('dan'), grant('dan'))",
+        "depends(top_up('dan'), household('dan', 3))",
+        "depends(top_up('dan'), ge(3, 3))",
+        "depends(refused('bob', 'income above 2500'), applicant('bob'))",
+        "depends(refused('bob', 'income above 2500'), income('bob', 2900))",
+        "depends(refused('bob', 'income above 2500'), ge(2900, 2500))",
+        "depends(top_up('ann'), applicant('ann'))",
+        "depends(top_up('ann'), income('ann', 2100))",
+        "depends(top_up('ann'), lt(2100, 2500))",
+        "depends(top_up('ann'), not(already_received('ann')))",
+        "depends(top_up('dan'), applicant('dan'))",
+        "depends(top_up('dan'), income('dan', 2400))",
+        "depends(top_up('dan'), lt(2400, 2500))",
+        "depends(top_up('dan'), not(already_received('dan')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "step_of(F, G, H)",
+      "facts": [
+        "step_of(grant('ann'), clause(17), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+        "step_of(grant('cara'), clause(17), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+        "step_of(grant('dan'), clause(17), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+        "step_of(top_up('ann'), clause(18), [grant('ann'), household('ann', 4), ge(4, 3)])",
+        "step_of(top_up('dan'), clause(18), [grant('dan'), household('dan', 3), ge(3, 3)])",
+        "step_of(refused('bob', 'income above 2500'), clause(19), [applicant('bob'), income('bob', 2900), ge(2900, 2500)])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "explanation(F, G, H)",
+      "facts": [
+        "explanation(grant('ann'), [applicant('ann'), income('ann', 2100)], [not(already_received('ann'))])",
+        "explanation(grant('cara'), [applicant('cara'), income('cara', 1800)], [not(already_received('cara'))])",
+        "explanation(grant('dan'), [applicant('dan'), income('dan', 2400)], [not(already_received('dan'))])",
+        "explanation(top_up('ann'), [applicant('ann'), household('ann', 4), income('ann', 2100)], [not(already_received('ann'))])",
+        "explanation(top_up('dan'), [applicant('dan'), household('dan', 3), income('dan', 2400)], [not(already_received('dan'))])",
+        "explanation(refused('bob', 'income above 2500'), [applicant('bob'), income('bob', 2900)], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "assumes(F, G)",
+      "facts": [
+        "assumes(grant('ann'), not(already_received('ann')))",
+        "assumes(grant('cara'), not(already_received('cara')))",
+        "assumes(grant('dan'), not(already_received('dan')))",
+        "assumes(top_up('ann'), not(already_received('ann')))",
+        "assumes(top_up('dan'), not(already_received('dan')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "at_risk(A, B)",
+      "answers": [
+        "at_risk(grant('cara'), income('cara', 1800))",
+        "at_risk(grant('dan'), income('dan', 2400))",
+        "at_risk(top_up('dan'), income('dan', 2400))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rests_on(C, D)",
+      "answers": [
+        "rests_on(grant('ann'), applicant('ann'))",
+        "rests_on(grant('ann'), income('ann', 2100))",
+        "rests_on(grant('cara'), applicant('cara'))",
+        "rests_on(grant('cara'), income('cara', 1800))",
+        "rests_on(grant('dan'), applicant('dan'))",
+        "rests_on(grant('dan'), income('dan', 2400))",
+        "rests_on(top_up('ann'), household('ann', 4))",
+        "rests_on(top_up('ann'), applicant('ann'))",
+        "rests_on(top_up('ann'), income('ann', 2100))",
+        "rests_on(top_up('dan'), household('dan', 3))",
+        "rests_on(top_up('dan'), applicant('dan'))",
+        "rests_on(top_up('dan'), income('dan', 2400))",
+        "rests_on(refused('bob', 'income above 2500'), applicant('bob'))",
+        "rests_on(refused('bob', 'income above 2500'), income('bob', 2900))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "decision(E)",
+      "answers": [
+        "decision(grant('ann'))",
+        "decision(grant('cara'))",
+        "decision(grant('dan'))",
+        "decision(top_up('ann'))",
+        "decision(top_up('dan'))",
+        "decision(refused('bob', 'income above 2500'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(grant('ann'), F)",
+      "answers": [
+        "depends(grant('ann'), applicant('ann'))",
+        "depends(grant('ann'), income('ann', 2100))",
+        "depends(grant('ann'), lt(2100, 2500))",
+        "depends(grant('ann'), not(already_received('ann')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(applicant('ann'), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(income('ann', 2100), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(lt(2100, 2500), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(not(already_received('ann')), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(grant('cara'), F)",
+      "answers": [
+        "depends(grant('cara'), applicant('cara'))",
+        "depends(grant('cara'), income('cara', 1800))",
+        "depends(grant('cara'), lt(1800, 2500))",
+        "depends(grant('cara'), not(already_received('cara')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(applicant('cara'), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(income('cara', 1800), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(lt(1800, 2500), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(not(already_received('cara')), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(grant('dan'), F)",
+      "answers": [
+        "depends(grant('dan'), applicant('dan'))",
+        "depends(grant('dan'), income('dan', 2400))",
+        "depends(grant('dan'), lt(2400, 2500))",
+        "depends(grant('dan'), not(already_received('dan')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(applicant('dan'), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(income('dan', 2400), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(lt(2400, 2500), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(not(already_received('dan')), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(top_up('ann'), F)",
+      "answers": [
+        "depends(top_up('ann'), grant('ann'))",
+        "depends(top_up('ann'), household('ann', 4))",
+        "depends(top_up('ann'), ge(4, 3))",
+        "depends(top_up('ann'), applicant('ann'))",
+        "depends(top_up('ann'), income('ann', 2100))",
+        "depends(top_up('ann'), lt(2100, 2500))",
+        "depends(top_up('ann'), not(already_received('ann')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(grant('ann'), _6, _7)",
+      "answers": [
+        "step_of(grant('ann'), clause(17), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(household('ann', 4), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(ge(4, 3), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(top_up('dan'), F)",
+      "answers": [
+        "depends(top_up('dan'), grant('dan'))",
+        "depends(top_up('dan'), household('dan', 3))",
+        "depends(top_up('dan'), ge(3, 3))",
+        "depends(top_up('dan'), applicant('dan'))",
+        "depends(top_up('dan'), income('dan', 2400))",
+        "depends(top_up('dan'), lt(2400, 2500))",
+        "depends(top_up('dan'), not(already_received('dan')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(grant('dan'), _6, _7)",
+      "answers": [
+        "step_of(grant('dan'), clause(17), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(household('dan', 3), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(ge(3, 3), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(refused('bob', 'income above 2500'), F)",
+      "answers": [
+        "depends(refused('bob', 'income above 2500'), applicant('bob'))",
+        "depends(refused('bob', 'income above 2500'), income('bob', 2900))",
+        "depends(refused('bob', 'income above 2500'), ge(2900, 2500))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(applicant('bob'), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(income('bob', 2900), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(ge(2900, 2500), _6, _7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "step_of(I, J, K)",
+      "answers": [
+        "step_of(grant('ann'), clause(17), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+        "step_of(grant('cara'), clause(17), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+        "step_of(grant('dan'), clause(17), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+        "step_of(top_up('ann'), clause(18), [grant('ann'), household('ann', 4), ge(4, 3)])",
+        "step_of(top_up('dan'), clause(18), [grant('dan'), household('dan', 3), ge(3, 3)])",
+        "step_of(refused('bob', 'income above 2500'), clause(19), [applicant('bob'), income('bob', 2900), ge(2900, 2500)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(L, [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+      "answers": [
+        "member(applicant('ann'), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+        "member(income('ann', 2100), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+        "member(lt(2100, 2500), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+        "member(not(already_received('ann')), [applicant('ann'), income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(M, [income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+      "answers": [
+        "member(income('ann', 2100), [income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+        "member(lt(2100, 2500), [income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])",
+        "member(not(already_received('ann')), [income('ann', 2100), lt(2100, 2500), not(already_received('ann'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(N, [lt(2100, 2500), not(already_received('ann'))])",
+      "answers": [
+        "member(lt(2100, 2500), [lt(2100, 2500), not(already_received('ann'))])",
+        "member(not(already_received('ann')), [lt(2100, 2500), not(already_received('ann'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(O, [not(already_received('ann'))])",
+      "answers": [
+        "member(not(already_received('ann')), [not(already_received('ann'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(P, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(L, [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+      "answers": [
+        "member(applicant('cara'), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+        "member(income('cara', 1800), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+        "member(lt(1800, 2500), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+        "member(not(already_received('cara')), [applicant('cara'), income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(Q, [income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+      "answers": [
+        "member(income('cara', 1800), [income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+        "member(lt(1800, 2500), [income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])",
+        "member(not(already_received('cara')), [income('cara', 1800), lt(1800, 2500), not(already_received('cara'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(R, [lt(1800, 2500), not(already_received('cara'))])",
+      "answers": [
+        "member(lt(1800, 2500), [lt(1800, 2500), not(already_received('cara'))])",
+        "member(not(already_received('cara')), [lt(1800, 2500), not(already_received('cara'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(S, [not(already_received('cara'))])",
+      "answers": [
+        "member(not(already_received('cara')), [not(already_received('cara'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(L, [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+      "answers": [
+        "member(applicant('dan'), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+        "member(income('dan', 2400), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+        "member(lt(2400, 2500), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+        "member(not(already_received('dan')), [applicant('dan'), income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(T, [income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+      "answers": [
+        "member(income('dan', 2400), [income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+        "member(lt(2400, 2500), [income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])",
+        "member(not(already_received('dan')), [income('dan', 2400), lt(2400, 2500), not(already_received('dan'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(U, [lt(2400, 2500), not(already_received('dan'))])",
+      "answers": [
+        "member(lt(2400, 2500), [lt(2400, 2500), not(already_received('dan'))])",
+        "member(not(already_received('dan')), [lt(2400, 2500), not(already_received('dan'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(V, [not(already_received('dan'))])",
+      "answers": [
+        "member(not(already_received('dan')), [not(already_received('dan'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(L, [grant('ann'), household('ann', 4), ge(4, 3)])",
+      "answers": [
+        "member(grant('ann'), [grant('ann'), household('ann', 4), ge(4, 3)])",
+        "member(household('ann', 4), [grant('ann'), household('ann', 4), ge(4, 3)])",
+        "member(ge(4, 3), [grant('ann'), household('ann', 4), ge(4, 3)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(W, [household('ann', 4), ge(4, 3)])",
+      "answers": [
+        "member(household('ann', 4), [household('ann', 4), ge(4, 3)])",
+        "member(ge(4, 3), [household('ann', 4), ge(4, 3)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(X, [ge(4, 3)])",
+      "answers": [
+        "member(ge(4, 3), [ge(4, 3)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(L, [grant('dan'), household('dan', 3), ge(3, 3)])",
+      "answers": [
+        "member(grant('dan'), [grant('dan'), household('dan', 3), ge(3, 3)])",
+        "member(household('dan', 3), [grant('dan'), household('dan', 3), ge(3, 3)])",
+        "member(ge(3, 3), [grant('dan'), household('dan', 3), ge(3, 3)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(Y, [household('dan', 3), ge(3, 3)])",
+      "answers": [
+        "member(household('dan', 3), [household('dan', 3), ge(3, 3)])",
+        "member(ge(3, 3), [household('dan', 3), ge(3, 3)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(Z, [ge(3, 3)])",
+      "answers": [
+        "member(ge(3, 3), [ge(3, 3)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(L, [applicant('bob'), income('bob', 2900), ge(2900, 2500)])",
+      "answers": [
+        "member(applicant('bob'), [applicant('bob'), income('bob', 2900), ge(2900, 2500)])",
+        "member(income('bob', 2900), [applicant('bob'), income('bob', 2900), ge(2900, 2500)])",
+        "member(ge(2900, 2500), [applicant('bob'), income('bob', 2900), ge(2900, 2500)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(A1, [income('bob', 2900), ge(2900, 2500)])",
+      "answers": [
+        "member(income('bob', 2900), [income('bob', 2900), ge(2900, 2500)])",
+        "member(ge(2900, 2500), [income('bob', 2900), ge(2900, 2500)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "member(B1, [ge(2900, 2500)])",
+      "answers": [
+        "member(ge(2900, 2500), [ge(2900, 2500)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(C1, D1)",
+      "answers": [
+        "depends(grant('ann'), applicant('ann'))",
+        "depends(grant('ann'), income('ann', 2100))",
+        "depends(grant('ann'), lt(2100, 2500))",
+        "depends(grant('ann'), not(already_received('ann')))",
+        "depends(grant('cara'), applicant('cara'))",
+        "depends(grant('cara'), income('cara', 1800))",
+        "depends(grant('cara'), lt(1800, 2500))",
+        "depends(grant('cara'), not(already_received('cara')))",
+        "depends(grant('dan'), applicant('dan'))",
+        "depends(grant('dan'), income('dan', 2400))",
+        "depends(grant('dan'), lt(2400, 2500))",
+        "depends(grant('dan'), not(already_received('dan')))",
+        "depends(top_up('ann'), grant('ann'))",
+        "depends(top_up('ann'), household('ann', 4))",
+        "depends(top_up('ann'), ge(4, 3))",
+        "depends(top_up('dan'), grant('dan'))",
+        "depends(top_up('dan'), household('dan', 3))",
+        "depends(top_up('dan'), ge(3, 3))",
+        "depends(refused('bob', 'income above 2500'), applicant('bob'))",
+        "depends(refused('bob', 'income above 2500'), income('bob', 2900))",
+        "depends(refused('bob', 'income above 2500'), ge(2900, 2500))",
+        "depends(top_up('ann'), applicant('ann'))",
+        "depends(top_up('ann'), income('ann', 2100))",
+        "depends(top_up('ann'), lt(2100, 2500))",
+        "depends(top_up('ann'), not(already_received('ann')))",
+        "depends(top_up('dan'), applicant('dan'))",
+        "depends(top_up('dan'), income('dan', 2400))",
+        "depends(top_up('dan'), lt(2400, 2500))",
+        "depends(top_up('dan'), not(already_received('dan')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(applicant('ann'), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(income('ann', 2100), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(lt(2100, 2500), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(not(already_received('ann')), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(applicant('cara'), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(income('cara', 1800), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(lt(1800, 2500), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(not(already_received('cara')), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(applicant('dan'), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(income('dan', 2400), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(lt(2400, 2500), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(not(already_received('dan')), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(household('ann', 4), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(ge(4, 3), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(household('dan', 3), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(ge(3, 3), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(applicant('bob'), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(income('bob', 2900), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "depends(ge(2900, 2500), E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "explanation(F1, G1, H1)",
+      "answers": [
+        "explanation(grant('ann'), [applicant('ann'), income('ann', 2100)], [not(already_received('ann'))])",
+        "explanation(grant('cara'), [applicant('cara'), income('cara', 1800)], [not(already_received('cara'))])",
+        "explanation(grant('dan'), [applicant('dan'), income('dan', 2400)], [not(already_received('dan'))])",
+        "explanation(top_up('ann'), [applicant('ann'), household('ann', 4), income('ann', 2100)], [not(already_received('ann'))])",
+        "explanation(top_up('dan'), [applicant('dan'), household('dan', 3), income('dan', 2400)], [not(already_received('dan'))])",
+        "explanation(refused('bob', 'income above 2500'), [applicant('bob'), income('bob', 2900)], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rests_on(grant('ann'), I1)",
+      "answers": [
+        "rests_on(grant('ann'), applicant('ann'))",
+        "rests_on(grant('ann'), income('ann', 2100))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assumes(grant('ann'), J1)",
+      "answers": [
+        "assumes(grant('ann'), not(already_received('ann')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rests_on(grant('cara'), I1)",
+      "answers": [
+        "rests_on(grant('cara'), applicant('cara'))",
+        "rests_on(grant('cara'), income('cara', 1800))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assumes(grant('cara'), J1)",
+      "answers": [
+        "assumes(grant('cara'), not(already_received('cara')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rests_on(grant('dan'), I1)",
+      "answers": [
+        "rests_on(grant('dan'), applicant('dan'))",
+        "rests_on(grant('dan'), income('dan', 2400))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assumes(grant('dan'), J1)",
+      "answers": [
+        "assumes(grant('dan'), not(already_received('dan')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rests_on(top_up('ann'), I1)",
+      "answers": [
+        "rests_on(top_up('ann'), household('ann', 4))",
+        "rests_on(top_up('ann'), applicant('ann'))",
+        "rests_on(top_up('ann'), income('ann', 2100))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assumes(top_up('ann'), J1)",
+      "answers": [
+        "assumes(top_up('ann'), not(already_received('ann')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rests_on(top_up('dan'), I1)",
+      "answers": [
+        "rests_on(top_up('dan'), household('dan', 3))",
+        "rests_on(top_up('dan'), applicant('dan'))",
+        "rests_on(top_up('dan'), income('dan', 2400))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assumes(top_up('dan'), J1)",
+      "answers": [
+        "assumes(top_up('dan'), not(already_received('dan')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rests_on(refused('bob', 'income above 2500'), I1)",
+      "answers": [
+        "rests_on(refused('bob', 'income above 2500'), applicant('bob'))",
+        "rests_on(refused('bob', 'income above 2500'), income('bob', 2900))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assumes(refused('bob', 'income above 2500'), J1)",
+      "answers": []
+    }
+  ]
+}

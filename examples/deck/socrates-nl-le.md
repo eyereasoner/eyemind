@@ -1,6 +1,6 @@
 # Socrates is sterfelijk
 
-[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-nl-le)
+[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-nl-le.jsonld) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-nl-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/socrates-en-le)
 
@@ -36,5 +36,5 @@ Voer het programma uit en controleer het opgeslagen bewijs.
 
 ```sh
 node bin/eyemind.js examples/socrates-nl.le
-node bin/eyemind.js --check-proof examples/proof/socrates-nl-le.js examples/socrates-nl.le
+node bin/eyemind.js --check-proof examples/proof/socrates-nl-le.jsonld examples/socrates-nl.le
 ```

@@ -2,7 +2,7 @@
 
 *Class membership follows the subclass hierarchy in SPARQL RL.*
 
-[socrates-srl.srl](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-srl.srl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-srl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-srl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-srl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-srl)
+[socrates-srl.srl](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-srl.srl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-srl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-srl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-srl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-srl)
 
 ---
 
@@ -92,5 +92,5 @@ From the repository root:
 ```sh
 node bin/eyemind.js examples/socrates-srl.srl
 node bin/eyemind.js --proof examples/socrates-srl.srl
-node bin/eyemind.js --check-proof examples/proof/socrates-srl.js examples/socrates-srl.srl
+node bin/eyemind.js --check-proof examples/proof/socrates-srl.jsonld examples/socrates-srl.srl
 ```

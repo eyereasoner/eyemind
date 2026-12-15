@@ -2,7 +2,7 @@
 
 *Tabled recurrences count the ways to divide a set into groups, with exact integers: B(12) = 4213597.*
 
-[stirling-bell-numbers-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/stirling-bell-numbers-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/stirling-bell-numbers-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/stirling-bell-numbers-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/stirling-bell-numbers-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=stirling-bell-numbers-pl)
+[stirling-bell-numbers-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/stirling-bell-numbers-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/stirling-bell-numbers-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/stirling-bell-numbers-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/stirling-bell-numbers-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=stirling-bell-numbers-pl)
 
 ## The question
 
@@ -64,5 +64,5 @@ calls it demanded, and the integer arithmetic is recomputed exactly.
 ```sh
 node bin/eyemind.js examples/stirling-bell-numbers-pl.pl
 node bin/eyemind.js --proof examples/stirling-bell-numbers-pl.pl
-node bin/eyemind.js --check-proof examples/proof/stirling-bell-numbers-pl.js examples/stirling-bell-numbers-pl.pl
+node bin/eyemind.js --check-proof examples/proof/stirling-bell-numbers-pl.jsonld examples/stirling-bell-numbers-pl.pl
 ```

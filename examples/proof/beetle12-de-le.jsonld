@@ -1,0 +1,459 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'schön')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'hübsch11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'hübsch11'"
+        }
+      ],
+      "uses": [
+        "struct('impliziert_schön', 'hübsch11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'hübsch12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'hübsch12'"
+        }
+      ],
+      "uses": [
+        "struct('impliziert_schön', 'hübsch12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'hübsch21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'hübsch21'"
+        }
+      ],
+      "uses": [
+        "struct('impliziert_schön', 'hübsch21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'hübsch22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'hübsch22'"
+        }
+      ],
+      "uses": [
+        "struct('impliziert_schön', 'hübsch22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'nett11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nett11'"
+        }
+      ],
+      "uses": [
+        "struct('impliziert_schön', 'nett11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'nett12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nett12'"
+        }
+      ],
+      "uses": [
+        "struct('impliziert_schön', 'nett12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'nett21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nett21'"
+        }
+      ],
+      "uses": [
+        "struct('impliziert_schön', 'nett21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'nett22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nett22'"
+        }
+      ],
+      "uses": [
+        "struct('impliziert_schön', 'nett22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'blau')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'blau'"
+        }
+      ],
+      "uses": [
+        "struct('impliziert_schön', 'blau')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'hübsch1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'hübsch1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'hübsch11'"
+        },
+        {
+          "variable": "W",
+          "value": "'hübsch12'"
+        }
+      ],
+      "uses": [
+        "impliziert_oder('hübsch1', 'hübsch11', 'hübsch12')",
+        "struct('garantiert_Schönheit', 'hübsch11')",
+        "struct('garantiert_Schönheit', 'hübsch12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'hübsch2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'hübsch2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'hübsch21'"
+        },
+        {
+          "variable": "W",
+          "value": "'hübsch22'"
+        }
+      ],
+      "uses": [
+        "impliziert_oder('hübsch2', 'hübsch21', 'hübsch22')",
+        "struct('garantiert_Schönheit', 'hübsch21')",
+        "struct('garantiert_Schönheit', 'hübsch22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'nett1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nett1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'nett11'"
+        },
+        {
+          "variable": "W",
+          "value": "'nett12'"
+        }
+      ],
+      "uses": [
+        "impliziert_oder('nett1', 'nett11', 'nett12')",
+        "struct('garantiert_Schönheit', 'nett11')",
+        "struct('garantiert_Schönheit', 'nett12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'nett2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nett2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'nett21'"
+        },
+        {
+          "variable": "W",
+          "value": "'nett22'"
+        }
+      ],
+      "uses": [
+        "impliziert_oder('nett2', 'nett21', 'nett22')",
+        "struct('garantiert_Schönheit', 'nett21')",
+        "struct('garantiert_Schönheit', 'nett22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'hübsch')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'hübsch'"
+        },
+        {
+          "variable": "Z",
+          "value": "'hübsch1'"
+        },
+        {
+          "variable": "W",
+          "value": "'hübsch2'"
+        }
+      ],
+      "uses": [
+        "impliziert_oder('hübsch', 'hübsch1', 'hübsch2')",
+        "struct('garantiert_Schönheit', 'hübsch1')",
+        "struct('garantiert_Schönheit', 'hübsch2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'nett')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'nett'"
+        },
+        {
+          "variable": "Z",
+          "value": "'nett1'"
+        },
+        {
+          "variable": "W",
+          "value": "'nett2'"
+        }
+      ],
+      "uses": [
+        "impliziert_oder('nett', 'nett1', 'nett2')",
+        "struct('garantiert_Schönheit', 'nett1')",
+        "struct('garantiert_Schönheit', 'nett2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantiert_Schönheit', 'grün')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'grün'"
+        },
+        {
+          "variable": "Z",
+          "value": "'nett'"
+        },
+        {
+          "variable": "W",
+          "value": "'hübsch'"
+        }
+      ],
+      "uses": [
+        "impliziert_oder('grün', 'nett', 'hübsch')",
+        "struct('garantiert_Schönheit', 'nett')",
+        "struct('garantiert_Schönheit', 'hübsch')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('garantiert_Schönheit', A)",
+      "facts": [
+        "struct('garantiert_Schönheit', 'hübsch11')",
+        "struct('garantiert_Schönheit', 'hübsch12')",
+        "struct('garantiert_Schönheit', 'hübsch21')",
+        "struct('garantiert_Schönheit', 'hübsch22')",
+        "struct('garantiert_Schönheit', 'nett11')",
+        "struct('garantiert_Schönheit', 'nett12')",
+        "struct('garantiert_Schönheit', 'nett21')",
+        "struct('garantiert_Schönheit', 'nett22')",
+        "struct('garantiert_Schönheit', 'blau')",
+        "struct('garantiert_Schönheit', 'hübsch1')",
+        "struct('garantiert_Schönheit', 'hübsch2')",
+        "struct('garantiert_Schönheit', 'nett1')",
+        "struct('garantiert_Schönheit', 'nett2')",
+        "struct('garantiert_Schönheit', 'hübsch')",
+        "struct('garantiert_Schönheit', 'nett')",
+        "struct('garantiert_Schönheit', 'grün')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'schön')",
+      "answers": [
+        "struct('le:answer', 'schön')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ist_schön', 'der Käfer')",
+      "answers": [
+        "struct('ist_schön', 'der Käfer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_die_Eigenschaft_oder('der Käfer', A, B)",
+      "answers": [
+        "hat_die_Eigenschaft_oder('der Käfer', 'grün', 'blau')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'grün')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'grün')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'blau')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'blau')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'nett')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'nett')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'hübsch')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'hübsch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'hübsch1')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'hübsch1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'hübsch2')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'hübsch2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'hübsch11')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'hübsch11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'hübsch12')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'hübsch12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'hübsch21')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'hübsch21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'hübsch22')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'hübsch22')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'nett1')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'nett1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'nett2')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'nett2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'nett11')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'nett11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'nett12')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'nett12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'nett21')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'nett21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantiert_Schönheit', 'nett22')",
+      "answers": [
+        "struct('garantiert_Schönheit', 'nett22')"
+      ]
+    }
+  ]
+}

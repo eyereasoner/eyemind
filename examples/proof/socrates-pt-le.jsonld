@@ -1,0 +1,67 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mortais', 'Sócrates', 'Mortal')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mortais', 'Sócrates', 'Humano')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_um_tipo_de', 'Sócrates', 'Mortal')",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "Coisa",
+          "value": "'Sócrates'"
+        },
+        {
+          "variable": "Classe",
+          "value": "'Humano'"
+        },
+        {
+          "variable": "Superclasse",
+          "value": "'Mortal'"
+        }
+      ],
+      "uses": [
+        "struct('é_um_tipo_de', 'Sócrates', 'Humano')",
+        "struct('é_uma_subclasse_de', 'Humano', 'Mortal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('é_um_tipo_de', 'Sócrates', 'Humano')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('é_um_tipo_de', A, B)",
+      "facts": [
+        "struct('é_um_tipo_de', 'Sócrates', 'Mortal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'mortais', A, B)",
+      "answers": [
+        "struct('le:answer', 'mortais', 'Sócrates', 'Mortal')",
+        "struct('le:answer', 'mortais', 'Sócrates', 'Humano')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_um_tipo_de', C, D)",
+      "answers": [
+        "struct('é_um_tipo_de', 'Sócrates', 'Mortal')",
+        "struct('é_um_tipo_de', 'Sócrates', 'Humano')"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 *A reported claim stays inside its quotation. The recorded measurement is given separately.*
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/quoted-report-en.le) · [N3 data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/quoted-report-en.n3) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quoted-report-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quoted-report-en-le.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quoted-report-en-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=quoted-report-en-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/quoted-report-en.le) · [N3 data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/quoted-report-en.n3) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quoted-report-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quoted-report-en-le.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quoted-report-en-le.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=quoted-report-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-pl-le)
 
@@ -44,5 +44,5 @@ It finds the recorded score of 6 in the outer data.
 
 ```sh
 node bin/eyemind.js --explain examples/quoted-report-en.le examples/data/quoted-report-en.n3
-node bin/eyemind.js --check-proof examples/proof/quoted-report-en-le.js examples/quoted-report-en.le examples/data/quoted-report-en.n3
+node bin/eyemind.js --check-proof examples/proof/quoted-report-en-le.jsonld examples/quoted-report-en.le examples/data/quoted-report-en.n3
 ```

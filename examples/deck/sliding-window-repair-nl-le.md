@@ -1,6 +1,6 @@
 # Herstel in een schuivend venster
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/sliding-window-repair-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sliding-window-repair-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sliding-window-repair-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sliding-window-repair-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=sliding-window-repair-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/sliding-window-repair-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sliding-window-repair-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sliding-window-repair-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sliding-window-repair-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=sliding-window-repair-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le)
 
@@ -38,5 +38,5 @@ Het oordeel **checked** bevestigt het onbesliste venster 4, een gesloten deur va
 
 ```sh
 node bin/eyemind.js examples/sliding-window-repair-nl.le
-node bin/eyemind.js --check-proof examples/proof/sliding-window-repair-nl-le.js examples/sliding-window-repair-nl.le
+node bin/eyemind.js --check-proof examples/proof/sliding-window-repair-nl-le.jsonld examples/sliding-window-repair-nl.le
 ```

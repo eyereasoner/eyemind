@@ -1,0 +1,15 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 3,
+  "steps": 0,
+  "answers": [
+    "result_rdf(iri('https://example.org/library#loan1'), iri('https://example.org/library#overdueOn'), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), 'default_graph')",
+    "result_rdf(iri('https://example.org/library#ann'), iri('https://example.org/library#name'), literal('Ann', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')",
+    "result_rdf(iri('https://example.org/library#ann'), iri('https://example.org/library#remindOn'), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

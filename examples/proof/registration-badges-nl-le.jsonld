@@ -1,0 +1,58 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'badges', 'Alice', ['badge', 'Alice'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'badges', 'Bob', ['badge', 'Bob'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Bob', 'Bob')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'badges', A, B)",
+      "answers": [
+        "struct('le:answer', 'badges', 'Alice', ['badge', 'Alice'])",
+        "struct('le:answer', 'badges', 'Bob', ['badge', 'Bob'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heeft_badge(C, D)",
+      "answers": [
+        "heeft_badge('Alice', ['badge', 'Alice'])",
+        "heeft_badge('Bob', ['badge', 'Bob'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'blauw')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heeft_badge('Alice', 'blauw')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Bob', E)",
+      "answers": [
+        "struct('le:answer', 'Bob', 'Bob')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heeft_badge(F, ['badge', 'Bob'])",
+      "answers": [
+        "heeft_badge('Bob', ['badge', 'Bob'])"
+      ]
+    }
+  ]
+}

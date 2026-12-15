@@ -1,6 +1,6 @@
 # Masas molares
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-en-le)
 
@@ -41,5 +41,5 @@ El veredicto **checked** confirma que el agua tiene una masa molar de 18 015 mg
 
 ```sh
 node bin/eyemind.js examples/molar-mass-es.le
-node bin/eyemind.js --check-proof examples/proof/molar-mass-es-le.js examples/molar-mass-es.le
+node bin/eyemind.js --check-proof examples/proof/molar-mass-es-le.jsonld examples/molar-mass-es.le
 ```

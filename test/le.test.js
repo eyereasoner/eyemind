@@ -769,7 +769,7 @@ query two is: which thing is an employee.`;
     const command = cli(['examples/socrates-en.le']);
     assert.equal(command.code, 0, command.stderr);
     assert.equal(command.stdout, '% query mortal\nSocrates is a type of Mortal.\nSocrates is a type of Human.\n');
-    assert.equal(cli(['--check-proof', 'examples/proof/socrates-en-le.js', 'examples/socrates-en.le']).code, 0);
+    assert.equal(cli(['--check-proof', 'examples/proof/socrates-en-le.jsonld', 'examples/socrates-en.le']).code, 0);
     assert.equal(cli(['--prove-and-check', 'examples/socrates-en.le']).code, 0);
     assert.equal(cli(['--to', 'eyemind', 'examples/socrates-en.le']).stdout,
       "// Answers: each instance of a query() that holds.\nstruct('le:answer', 'mortal', 'Socrates', 'Mortal')\nstruct('le:answer', 'mortal', 'Socrates', 'Human')\n");

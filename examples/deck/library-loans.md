@@ -1,6 +1,6 @@
 # Library loans
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=library-loans)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=library-loans)
 
 ## The question
 
@@ -53,5 +53,5 @@ return date of loan 1. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/library-loans.jsonld examples/data/library-loans.jsonld
 node bin/eyemind.js --proof examples/library-loans.jsonld examples/data/library-loans.jsonld
-node bin/eyemind.js --check-proof examples/proof/library-loans.js examples/library-loans.jsonld examples/data/library-loans.jsonld
+node bin/eyemind.js --check-proof examples/proof/library-loans.jsonld examples/library-loans.jsonld examples/data/library-loans.jsonld
 ```

@@ -1,0 +1,275 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/ann'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/tim'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/c1'), iri('http://example.org/examiner'), iri('http://example.org/tim'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'), 'default_graph')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "V_c",
+          "value": "iri('http://example.org/c1')"
+        },
+        {
+          "variable": "V_p",
+          "value": "iri('http://example.org/ann')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/participant'), iri('http://example.org/ann'), 'default_graph')",
+        "ls_subject(iri('http://example.org/ann'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/c1'), iri('http://example.org/participant'), iri('http://example.org/ann'), 'default_graph')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/ann'), 'default_graph')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V_p",
+          "value": "iri('http://example.org/teacher')"
+        },
+        {
+          "variable": "V_q",
+          "value": "iri('http://example.org/staff')"
+        },
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/c1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/ann')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/teacher'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/staff'), 'default_graph')",
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/ann'), 'default_graph')",
+        "ls_iri(iri('http://example.org/staff'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/teacher'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/staff'), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/ann'), 'default_graph')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/tim'), 'default_graph')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V_p",
+          "value": "iri('http://example.org/teacher')"
+        },
+        {
+          "variable": "V_q",
+          "value": "iri('http://example.org/staff')"
+        },
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/c1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/tim')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/teacher'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/staff'), 'default_graph')",
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/tim'), 'default_graph')",
+        "ls_iri(iri('http://example.org/staff'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/tim'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/c1'), iri('http://example.org/examiner'), iri('http://example.org/tim'), 'default_graph')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "V_c",
+          "value": "iri('http://example.org/c1')"
+        },
+        {
+          "variable": "V_p",
+          "value": "iri('http://example.org/tim')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/tim'), 'default_graph')",
+        "not(ls_pattern1(iri('http://example.org/tim')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'), 'default_graph')",
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/ann'), 'default_graph')",
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/tim'), 'default_graph')",
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/examiner'), iri('http://example.org/tim'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(B, iri('http://example.org/participant'), C, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/participant'), iri('http://example.org/ann'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/ann'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/ann'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/ann'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/ann'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/ann'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/ann'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/ann')",
+      "answers": [
+        "ls_iri_text('http://example.org/ann')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://example.org/teacher'), E, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/ann'), 'default_graph')",
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/tim'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/ann'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/ann'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/tim'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/tim'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(F, iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), G, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/teacher'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/staff'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/staff'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), H, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/staff'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/staff'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/staff')",
+      "answers": [
+        "ls_iri_text('http://example.org/staff')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(I, iri('http://example.org/examiner'), J, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/examiner'), iri('http://example.org/tim'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(K, L, M, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'), 'default_graph')",
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/ann'), 'default_graph')",
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/tim'), 'default_graph')",
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/examiner'), iri('http://example.org/tim'), 'default_graph')",
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/participant'), iri('http://example.org/ann'), 'default_graph')",
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/ann'), 'default_graph')",
+        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/tim'), 'default_graph')",
+        "rdf(iri('http://example.org/teacher'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/staff'), 'default_graph')"
+      ]
+    }
+  ]
+}

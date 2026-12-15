@@ -2,7 +2,7 @@
 
 *A rule makes both cats animals, and a call with no supporting fact simply fails.*
 
-[animals-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/animals-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/animals-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/animals-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/animals-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=animals-pl)
+[animals-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/animals-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/animals-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/animals-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/animals-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=animals-pl)
 
 ## The question
 
@@ -64,5 +64,5 @@ of `is_a` facts.
 ```sh
 node bin/eyemind.js examples/animals-pl.pl
 node bin/eyemind.js --proof examples/animals-pl.pl
-node bin/eyemind.js --check-proof examples/proof/animals-pl.js examples/animals-pl.pl
+node bin/eyemind.js --check-proof examples/proof/animals-pl.jsonld examples/animals-pl.pl
 ```

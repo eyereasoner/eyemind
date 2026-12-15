@@ -1,9 +1,9 @@
 // The example corpus: every program reproduces its saved output, proof and
 // check report, its saved proof checks from disk, and a tampered one does not.
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
-import { checkProof, checkReport, publicReport, readTerms, run, write } from '../src/index.js';
-import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, cliOutput, exampleLimits, loadExampleInputs, outputExtension, outputText, readManifest, sourceFiles } from '../tools/corpus.js';
+import { checkProof, jrlToProof, publicReport, readTerms, run, write } from '../src/index.js';
+import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, checkText, cliOutput, exampleLimits, loadExampleInputs, outputExtension, outputText, proofText, readManifest, sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
 import { RDF_PROFILES } from '../src/formats.js';
 
@@ -20,7 +20,6 @@ const read = (path) => readFileSync(path, artifactEncoding(path));
 // The property tests exercise proof forgeries. Avoid another check of a
 // megabyte-scale proof just to confirm that an unrelated claim is rejected.
 const LARGE = 1_000_000;
-const large = (entry) => statSync(artifactPath('proof', entry)).size > LARGE;
 
 // Each example is three tests, so their times show where it spends them: its
 // output (loading and a plain run), its proof (a certified run, whose proof
@@ -54,19 +53,19 @@ function checkOutput(entry) {
 }
 
 function checkProofOf(entry) {
-  assert.equal(provedOf(entry).proof, read(artifactPath('proof', entry)), CHANGED('proof'));
+  assert.equal(proofText(provedOf(entry)), read(artifactPath('proof', entry)), CHANGED('proof'));
 }
 
 function checkCheck(entry) {
   try {
     const { program } = stateOf(entry);
     const proved = provedOf(entry);
-    const saved = read(artifactPath('proof', entry));
-    assert.equal(checkReport(proved.proofReport), read(artifactPath('check', entry)), CHANGED('check'));
+    const saved = jrlToProof(read(artifactPath('proof', entry)));
+    assert.equal(checkText(proved.proofReport), read(artifactPath('check', entry)), CHANGED('check'));
     // The saved proof, checked from scratch, gives the same report.
     const again = checkProof(program, saved);
     assert.deepEqual(publicReport(again), publicReport(proved.proofReport));
-    if (!large(entry)) assert.ok(!checkProof(program, `${saved}\nunjustified_example_claim()\n`).valid);
+    if (Buffer.byteLength(saved) <= LARGE) assert.ok(!checkProof(program, `${saved}\nunjustified_example_claim()\n`).valid);
   } finally {
     // The last of the three: what they shared, a large proof among it, goes.
     states.delete(entry.name);
@@ -97,8 +96,8 @@ export const tests = {
       const ran = cli(sources);
       assert.equal(ran.code, entry.halt_code ?? 0, ran.stderr);
       assert.equal(ran.stdout, read(artifactPath('output', entry)));
-      assert.equal(cli(['--proof', ...sources]).stdout, read(artifactPath('proof', entry)));
-      const checked = cli(['--check-proof', relative(ROOT, artifactPath('proof', entry)), ...sources]);
+      assert.equal(cli(['--proof', '--to', 'jrl', ...sources]).stdout, read(artifactPath('proof', entry)));
+      const checked = cli(['--to', 'jrl', '--check-proof', relative(ROOT, artifactPath('proof', entry)), ...sources]);
       assert.equal(checked.code, 0, checked.stderr);
       assert.equal(checked.stdout, read(artifactPath('check', entry)));
     }
@@ -107,7 +106,7 @@ export const tests = {
     for (const name of ['integrity', 'annotation-n3', 'distances-srl', 'socrates-en-le',
       'handicap-card', 'quantities-qudt', 'thesaurus-skos', 'people-shacl']) {
       const entry = MANIFEST.find((item) => item.name === name);
-      const checked = cli(['--prove-and-check', ...inputs(entry)]);
+      const checked = cli(['--prove-and-check', '--to', 'jrl', ...inputs(entry)]);
       assert.equal(checked.code, entry.halt_code ?? 0, checked.stderr);
       assert.equal(checked.stdout, read(artifactPath('check', entry)));
     }
@@ -131,18 +130,17 @@ for (const entry of MANIFEST) {
   const format = outputExtension(entry);
   if (checkedFormats.has(format)) continue;
   checkedFormats.add(format);
-  tests[`examples/check/${entry.name}.js checked answers agree with the proof and conclusions`] = () => {
-    const saved = read(artifactPath('check', entry));
-    const answers = saved.slice(0, saved.lastIndexOf('\nverdict('));
-    const claims = readTerms(read(artifactPath('proof', entry))).map(([term]) => term)
+  tests[`examples/check/${entry.name}.jsonld checked answers agree with the proof and conclusions`] = () => {
+    const { answers } = JSON.parse(read(artifactPath('check', entry)));
+    const claims = readTerms(jrlToProof(read(artifactPath('proof', entry)))).map(([term]) => term)
       .filter((term) => !['step', 'derived', 'called'].includes(term.name));
-    assert.deepEqual(readTerms(answers).map(([term]) => write(term)), claims.map((term) => write(term)));
+    assert.deepEqual(answers, claims.map((term) => write(term)));
     const output = read(artifactPath('output', entry));
     if (artifactPath('output', entry).endsWith('.js')) {
-      assert.deepEqual(readTerms(answers).map(([term]) => write(term)), readTerms(output).map(([term]) => write(term)));
+      assert.deepEqual(answers, readTerms(output).map(([term]) => write(term)));
     } else {
       const loaded = loadExampleInputs(entry);
-      assert.equal(outputText(loaded, { answers: readTerms(answers).map(([term]) => write(term)) }), output);
+      assert.equal(outputText(loaded, { answers }), output);
     }
   };
 }

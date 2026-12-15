@@ -1,6 +1,6 @@
 # Molmassor
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/molar-mass-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molar-mass-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molar-mass-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molar-mass-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=molar-mass-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-en-le)
 
@@ -41,5 +41,5 @@ Utlåtandet **checked** bekräftar 18 015 mg per mol för vatten och en syreand
 
 ```sh
 node bin/eyemind.js examples/molar-mass-sv.le
-node bin/eyemind.js --check-proof examples/proof/molar-mass-sv-le.js examples/molar-mass-sv.le
+node bin/eyemind.js --check-proof examples/proof/molar-mass-sv-le.jsonld examples/molar-mass-sv.le
 ```

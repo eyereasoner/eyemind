@@ -1,0 +1,24 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 12,
+  "steps": 556,
+  "answers": [
+    "struct('$pl:check', 3)",
+    "struct('$pl:check', 7)",
+    "struct('$pl:check', 6)",
+    "struct('$pl:answer', 2, [14])",
+    "struct('$pl:check', 4)",
+    "struct('$pl:check', 5)",
+    "struct('$pl:answer', 1, ['catalan_12', 208012])",
+    "struct('$pl:answer', 1, ['triangulations_14_gon', 208012])",
+    "struct('$pl:answer', 1, ['parenthesizations_13_factors', 208012])",
+    "struct('$pl:answer', 1, ['first_ten_sum', 6918])",
+    "struct('$pl:check', 8)",
+    "struct('$pl:check', 9)"
+  ],
+  "halted": false,
+  "failures": []
+}

@@ -1,0 +1,23 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 11,
+  "steps": 18,
+  "answers": [
+    "rdf(iri('http://example.org/people#ann'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#ann')]), 'default_graph')",
+    "rdf(iri('http://example.org/people#bob'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#bob')]), 'default_graph')",
+    "rdf(iri('http://example.org/people#dan'), iri('http://example.org/people#sibling'), iri('http://example.org/people#fay'), 'default_graph')",
+    "rdf(iri('http://example.org/people#fay'), iri('http://example.org/people#sibling'), iri('http://example.org/people#dan'), 'default_graph')",
+    "rdf(iri('http://example.org/people#carl'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#carl')]), 'default_graph')",
+    "rdf(iri('http://example.org/people#dora'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#dora')]), 'default_graph')",
+    "rdf(skolem(11, 'W_1', [iri('http://example.org/people#carl')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#SentInvoice'), 'default_graph')",
+    "rdf(skolem(11, 'W_1', [iri('http://example.org/people#dora')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#SentInvoice'), 'default_graph')",
+    "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://example.org/people#attendee'), iri('http://example.org/people#ann'), 'default_graph')",
+    "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://example.org/people#attendee'), iri('http://example.org/people#dora'), 'default_graph')",
+    "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Meeting'), 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

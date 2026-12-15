@@ -1,0 +1,333 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['earth_mars', 5.593588, 258.865827])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Step",
+      "fact": "transfer_report('earth_mars', 5.593588, 258.865827)",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'earth_mars'"
+        },
+        {
+          "variable": "Departure",
+          "value": "2.9446911328430403"
+        },
+        {
+          "variable": "Arrival",
+          "value": "2.6488967223855973"
+        },
+        {
+          "variable": "Time",
+          "value": "258.865826767963"
+        },
+        {
+          "variable": "_0",
+          "value": "2.9446911328430403"
+        },
+        {
+          "variable": "_1",
+          "value": "2.6488967223855973"
+        },
+        {
+          "variable": "_2",
+          "value": "5593587.855228637"
+        },
+        {
+          "variable": "_3",
+          "value": "5593588"
+        },
+        {
+          "variable": "TotalDV",
+          "value": "5.593588"
+        },
+        {
+          "variable": "_4",
+          "value": "258.865826767963"
+        },
+        {
+          "variable": "_5",
+          "value": "258865826.76796296"
+        },
+        {
+          "variable": "_6",
+          "value": "258865827"
+        },
+        {
+          "variable": "Days",
+          "value": "258.865827"
+        }
+      ],
+      "uses": [
+        "hohmann('earth_mars', 2.9446911328430403, 2.6488967223855973, 258.865826767963)",
+        "once(or(and(is_number(2.9446911328430403), unify(2.9446911328430403, 2.9446911328430403)), struct('$pl:eval', 2.9446911328430403, 2.9446911328430403)))",
+        "once(or(and(is_number(2.6488967223855973), unify(2.6488967223855973, 2.6488967223855973)), struct('$pl:eval', 2.6488967223855973, 2.6488967223855973)))",
+        "is(5593587.855228637, mul(add(2.9446911328430403, 2.6488967223855973), 1000000))",
+        "struct('$pl:round', 5593587.855228637, 5593588)",
+        "is(5.593588, div(5593588, 1000000))",
+        "once(or(and(is_number(258.865826767963), unify(258.865826767963, 258.865826767963)), struct('$pl:eval', 258.865826767963, 258.865826767963)))",
+        "is(258865826.76796296, mul(258.865826767963, 1000000))",
+        "struct('$pl:round', 258865826.76796296, 258865827)",
+        "is(258.865827, div(258865827, 1000000))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "hohmann('earth_mars', 2.9446911328430403, 2.6488967223855973, 258.865826767963)",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'earth_mars'"
+        },
+        {
+          "variable": "Mu",
+          "value": "132712440018.0"
+        },
+        {
+          "variable": "R1",
+          "value": "149597870.7"
+        },
+        {
+          "variable": "R2",
+          "value": "227939200.0"
+        },
+        {
+          "variable": "_0",
+          "value": "132712440018.0"
+        },
+        {
+          "variable": "_1",
+          "value": "149597870.7"
+        },
+        {
+          "variable": "_2",
+          "value": "227939200.0"
+        },
+        {
+          "variable": "_3",
+          "value": "149597870.7"
+        },
+        {
+          "variable": "_4",
+          "value": "227939200.0"
+        },
+        {
+          "variable": "Axis",
+          "value": "188768535.35"
+        },
+        {
+          "variable": "_5",
+          "value": "132712440018.0"
+        },
+        {
+          "variable": "_6",
+          "value": "149597870.7"
+        },
+        {
+          "variable": "_7",
+          "value": "188768535.35"
+        },
+        {
+          "variable": "_8",
+          "value": "132712440018.0"
+        },
+        {
+          "variable": "_9",
+          "value": "149597870.7"
+        },
+        {
+          "variable": "DepartureDV",
+          "value": "2.9446911328430403"
+        },
+        {
+          "variable": "_10",
+          "value": "132712440018.0"
+        },
+        {
+          "variable": "_11",
+          "value": "227939200.0"
+        },
+        {
+          "variable": "_12",
+          "value": "132712440018.0"
+        },
+        {
+          "variable": "_13",
+          "value": "227939200.0"
+        },
+        {
+          "variable": "_14",
+          "value": "188768535.35"
+        },
+        {
+          "variable": "ArrivalDV",
+          "value": "2.6488967223855973"
+        },
+        {
+          "variable": "_15",
+          "value": "188768535.35"
+        },
+        {
+          "variable": "_16",
+          "value": "6.726494918837467e+24"
+        },
+        {
+          "variable": "_17",
+          "value": "132712440018.0"
+        },
+        {
+          "variable": "Days",
+          "value": "258.865826767963"
+        }
+      ],
+      "uses": [
+        "transfer('earth_mars', 132712440018.0, 149597870.7, 227939200.0)",
+        "once(or(and(is_number(132712440018.0), unify(132712440018.0, 132712440018.0)), struct('$pl:eval', 132712440018.0, 132712440018.0)))",
+        "gt(132712440018.0, 0)",
+        "once(or(and(is_number(149597870.7), unify(149597870.7, 149597870.7)), struct('$pl:eval', 149597870.7, 149597870.7)))",
+        "gt(149597870.7, 0)",
+        "once(or(and(is_number(227939200.0), unify(227939200.0, 227939200.0)), struct('$pl:eval', 227939200.0, 227939200.0)))",
+        "gt(227939200.0, 0)",
+        "once(or(and(is_number(149597870.7), unify(149597870.7, 149597870.7)), struct('$pl:eval', 149597870.7, 149597870.7)))",
+        "once(or(and(is_number(227939200.0), unify(227939200.0, 227939200.0)), struct('$pl:eval', 227939200.0, 227939200.0)))",
+        "is(188768535.35, div(add(149597870.7, 227939200.0), 2))",
+        "once(or(and(is_number(132712440018.0), unify(132712440018.0, 132712440018.0)), struct('$pl:eval', 132712440018.0, 132712440018.0)))",
+        "once(or(and(is_number(149597870.7), unify(149597870.7, 149597870.7)), struct('$pl:eval', 149597870.7, 149597870.7)))",
+        "once(or(and(is_number(188768535.35), unify(188768535.35, 188768535.35)), struct('$pl:eval', 188768535.35, 188768535.35)))",
+        "once(or(and(is_number(132712440018.0), unify(132712440018.0, 132712440018.0)), struct('$pl:eval', 132712440018.0, 132712440018.0)))",
+        "once(or(and(is_number(149597870.7), unify(149597870.7, 149597870.7)), struct('$pl:eval', 149597870.7, 149597870.7)))",
+        "is(2.9446911328430403, abs(sub(sqrt(mul(132712440018.0, sub(div(2, 149597870.7), div(1, 188768535.35)))), sqrt(div(132712440018.0, 149597870.7)))))",
+        "once(or(and(is_number(132712440018.0), unify(132712440018.0, 132712440018.0)), struct('$pl:eval', 132712440018.0, 132712440018.0)))",
+        "once(or(and(is_number(227939200.0), unify(227939200.0, 227939200.0)), struct('$pl:eval', 227939200.0, 227939200.0)))",
+        "once(or(and(is_number(132712440018.0), unify(132712440018.0, 132712440018.0)), struct('$pl:eval', 132712440018.0, 132712440018.0)))",
+        "once(or(and(is_number(227939200.0), unify(227939200.0, 227939200.0)), struct('$pl:eval', 227939200.0, 227939200.0)))",
+        "once(or(and(is_number(188768535.35), unify(188768535.35, 188768535.35)), struct('$pl:eval', 188768535.35, 188768535.35)))",
+        "is(2.6488967223855973, abs(sub(sqrt(div(132712440018.0, 227939200.0)), sqrt(mul(132712440018.0, sub(div(2, 227939200.0), div(1, 188768535.35)))))))",
+        "once(or(and(is_number(188768535.35), unify(188768535.35, 188768535.35)), struct('$pl:eval', 188768535.35, 188768535.35)))",
+        "struct('$pl:real_power', 188768535.35, 3, 6.726494918837467e+24)",
+        "once(or(and(is_number(132712440018.0), unify(132712440018.0, 132712440018.0)), struct('$pl:eval', 132712440018.0, 132712440018.0)))",
+        "is(258.865826767963, div(mul('pi', sqrt(div(6.726494918837467e+24, 132712440018.0))), 86400))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "transfer_report(A, B, C)",
+      "facts": [
+        "transfer_report('earth_mars', 5.593588, 258.865827)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "hohmann(A, B, C, D)",
+      "facts": [
+        "hohmann('earth_mars', 2.9446911328430403, 2.6488967223855973, 258.865826767963)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B, C])",
+      "answers": [
+        "struct('$pl:answer', 1, ['earth_mars', 5.593588, 258.865827])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "transfer_report(D, E, F)",
+      "answers": [
+        "transfer_report('earth_mars', 5.593588, 258.865827)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hohmann(G, H, I, J)",
+      "answers": [
+        "hohmann('earth_mars', 2.9446911328430403, 2.6488967223855973, 258.865826767963)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 5593587.855228637, _10)",
+      "answers": [
+        "struct('$pl:round', 5593587.855228637, 5593588)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 5593587.855228637)",
+      "answers": [
+        "struct('$pl:real', 5593587.855228637)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 258865826.76796296, _11)",
+      "answers": [
+        "struct('$pl:round', 258865826.76796296, 258865827)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 258865826.76796296)",
+      "answers": [
+        "struct('$pl:real', 258865826.76796296)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_power', 188768535.35, 3, _12)",
+      "answers": [
+        "struct('$pl:real_power', 188768535.35, 3, 6.726494918837467e+24)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_pow', float(188768535.35), 3, N)",
+      "answers": [
+        "struct('$pl:real_pow', float(188768535.35), 3, 6.726494918837467e+24)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 2)",
+      "answers": [
+        "struct('$pl:check', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hohmann('earth_mars', O, P, Q)",
+      "answers": [
+        "hohmann('earth_mars', 2.9446911328430403, 2.6488967223855973, 258.865826767963)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hohmann('earth_mars', R, S, _19)",
+      "answers": [
+        "hohmann('earth_mars', 2.9446911328430403, 2.6488967223855973, 258.865826767963)"
+      ]
+    }
+  ]
+}

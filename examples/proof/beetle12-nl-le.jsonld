@@ -1,0 +1,459 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mooi')"
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('aardig11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'aardig11'"
+        }
+      ],
+      "uses": [
+        "impliceert_mooi('aardig11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('aardig12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'aardig12'"
+        }
+      ],
+      "uses": [
+        "impliceert_mooi('aardig12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('aardig21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'aardig21'"
+        }
+      ],
+      "uses": [
+        "impliceert_mooi('aardig21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('aardig22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'aardig22'"
+        }
+      ],
+      "uses": [
+        "impliceert_mooi('aardig22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('leuk11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'leuk11'"
+        }
+      ],
+      "uses": [
+        "impliceert_mooi('leuk11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('leuk12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'leuk12'"
+        }
+      ],
+      "uses": [
+        "impliceert_mooi('leuk12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('leuk21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'leuk21'"
+        }
+      ],
+      "uses": [
+        "impliceert_mooi('leuk21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('leuk22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'leuk22'"
+        }
+      ],
+      "uses": [
+        "impliceert_mooi('leuk22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('blauw')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'blauw'"
+        }
+      ],
+      "uses": [
+        "impliceert_mooi('blauw')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('aardig1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'aardig1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'aardig11'"
+        },
+        {
+          "variable": "W",
+          "value": "'aardig12'"
+        }
+      ],
+      "uses": [
+        "impliceert_undefined('aardig1', 'aardig11', 'aardig12')",
+        "garandeert_dat_iets_mooi_is('aardig11')",
+        "garandeert_dat_iets_mooi_is('aardig12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('aardig2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'aardig2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'aardig21'"
+        },
+        {
+          "variable": "W",
+          "value": "'aardig22'"
+        }
+      ],
+      "uses": [
+        "impliceert_undefined('aardig2', 'aardig21', 'aardig22')",
+        "garandeert_dat_iets_mooi_is('aardig21')",
+        "garandeert_dat_iets_mooi_is('aardig22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('leuk1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'leuk1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'leuk11'"
+        },
+        {
+          "variable": "W",
+          "value": "'leuk12'"
+        }
+      ],
+      "uses": [
+        "impliceert_undefined('leuk1', 'leuk11', 'leuk12')",
+        "garandeert_dat_iets_mooi_is('leuk11')",
+        "garandeert_dat_iets_mooi_is('leuk12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('leuk2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'leuk2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'leuk21'"
+        },
+        {
+          "variable": "W",
+          "value": "'leuk22'"
+        }
+      ],
+      "uses": [
+        "impliceert_undefined('leuk2', 'leuk21', 'leuk22')",
+        "garandeert_dat_iets_mooi_is('leuk21')",
+        "garandeert_dat_iets_mooi_is('leuk22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('aardig')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'aardig'"
+        },
+        {
+          "variable": "Z",
+          "value": "'aardig1'"
+        },
+        {
+          "variable": "W",
+          "value": "'aardig2'"
+        }
+      ],
+      "uses": [
+        "impliceert_undefined('aardig', 'aardig1', 'aardig2')",
+        "garandeert_dat_iets_mooi_is('aardig1')",
+        "garandeert_dat_iets_mooi_is('aardig2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('leuk')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'leuk'"
+        },
+        {
+          "variable": "Z",
+          "value": "'leuk1'"
+        },
+        {
+          "variable": "W",
+          "value": "'leuk2'"
+        }
+      ],
+      "uses": [
+        "impliceert_undefined('leuk', 'leuk1', 'leuk2')",
+        "garandeert_dat_iets_mooi_is('leuk1')",
+        "garandeert_dat_iets_mooi_is('leuk2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "garandeert_dat_iets_mooi_is('groen')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'groen'"
+        },
+        {
+          "variable": "Z",
+          "value": "'leuk'"
+        },
+        {
+          "variable": "W",
+          "value": "'aardig'"
+        }
+      ],
+      "uses": [
+        "impliceert_undefined('groen', 'leuk', 'aardig')",
+        "garandeert_dat_iets_mooi_is('leuk')",
+        "garandeert_dat_iets_mooi_is('aardig')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "garandeert_dat_iets_mooi_is(A)",
+      "facts": [
+        "garandeert_dat_iets_mooi_is('aardig11')",
+        "garandeert_dat_iets_mooi_is('aardig12')",
+        "garandeert_dat_iets_mooi_is('aardig21')",
+        "garandeert_dat_iets_mooi_is('aardig22')",
+        "garandeert_dat_iets_mooi_is('leuk11')",
+        "garandeert_dat_iets_mooi_is('leuk12')",
+        "garandeert_dat_iets_mooi_is('leuk21')",
+        "garandeert_dat_iets_mooi_is('leuk22')",
+        "garandeert_dat_iets_mooi_is('blauw')",
+        "garandeert_dat_iets_mooi_is('aardig1')",
+        "garandeert_dat_iets_mooi_is('aardig2')",
+        "garandeert_dat_iets_mooi_is('leuk1')",
+        "garandeert_dat_iets_mooi_is('leuk2')",
+        "garandeert_dat_iets_mooi_is('aardig')",
+        "garandeert_dat_iets_mooi_is('leuk')",
+        "garandeert_dat_iets_mooi_is('groen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'mooi')",
+      "answers": [
+        "struct('le:answer', 'mooi')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_mooi('de Kever')",
+      "answers": [
+        "is_mooi('de Kever')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heeft_de_eigenschap_undefined('de Kever', A, B)",
+      "answers": [
+        "heeft_de_eigenschap_undefined('de Kever', 'groen', 'blauw')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('groen')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('groen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('blauw')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('blauw')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('leuk')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('leuk')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('aardig')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('aardig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('aardig1')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('aardig1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('aardig2')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('aardig2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('aardig11')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('aardig11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('aardig12')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('aardig12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('aardig21')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('aardig21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('aardig22')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('aardig22')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('leuk1')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('leuk1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('leuk2')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('leuk2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('leuk11')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('leuk11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('leuk12')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('leuk12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('leuk21')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('leuk21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "garandeert_dat_iets_mooi_is('leuk22')",
+      "answers": [
+        "garandeert_dat_iets_mooi_is('leuk22')"
+      ]
+    }
+  ]
+}

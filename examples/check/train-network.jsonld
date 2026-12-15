@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 4,
+  "answers": [
+    "reaches('Amsterdam', 'Amsterdam')",
+    "reaches('Amsterdam', 'Brussels')",
+    "reaches('Amsterdam', 'Lyon')",
+    "reaches('Amsterdam', 'Paris')",
+    "ls_result(unreachable('Amsterdam', 'London'))"
+  ],
+  "halted": false,
+  "failures": []
+}

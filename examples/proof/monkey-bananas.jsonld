@@ -1,0 +1,624 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "plan([go('loc3'), push('loc1'), 'climb_on', 'grab'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "plan([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "plan([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "plan([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])"
+    },
+    {
+      "@type": "Step",
+      "fact": "plan([go('loc3'), push('loc1'), 'climb_on', 'grab'])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "4"
+        },
+        {
+          "variable": "V_moves",
+          "value": "[go('loc3'), push('loc1'), 'climb_on', 'grab']"
+        }
+      ],
+      "uses": [
+        "in_range(1, 5, 4)",
+        "moves(4, [go('loc3'), push('loc1'), 'climb_on', 'grab'])",
+        "reaches_goal([go('loc3'), push('loc1'), 'climb_on', 'grab'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "plan([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "5"
+        },
+        {
+          "variable": "V_moves",
+          "value": "[go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab']"
+        }
+      ],
+      "uses": [
+        "in_range(1, 5, 5)",
+        "moves(5, [go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])",
+        "reaches_goal([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "plan([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "5"
+        },
+        {
+          "variable": "V_moves",
+          "value": "[go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off']"
+        }
+      ],
+      "uses": [
+        "in_range(1, 5, 5)",
+        "moves(5, [go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'])",
+        "reaches_goal([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "plan([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "V_n",
+          "value": "5"
+        },
+        {
+          "variable": "V_moves",
+          "value": "[go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab']"
+        }
+      ],
+      "uses": [
+        "in_range(1, 5, 5)",
+        "moves(5, [go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])",
+        "reaches_goal([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "plan(A)",
+      "facts": [
+        "plan([go('loc3'), push('loc1'), 'climb_on', 'grab'])",
+        "plan([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])",
+        "plan([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'])",
+        "plan([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "plan(A)",
+      "answers": [
+        "plan([go('loc3'), push('loc1'), 'climb_on', 'grab'])",
+        "plan([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])",
+        "plan([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'])",
+        "plan([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(1, 5, B)",
+      "answers": [
+        "in_range(1, 5, 1)",
+        "in_range(1, 5, 2)",
+        "in_range(1, 5, 3)",
+        "in_range(1, 5, 4)",
+        "in_range(1, 5, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(2, 5, C)",
+      "answers": [
+        "in_range(2, 5, 2)",
+        "in_range(2, 5, 3)",
+        "in_range(2, 5, 4)",
+        "in_range(2, 5, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(3, 5, D)",
+      "answers": [
+        "in_range(3, 5, 3)",
+        "in_range(3, 5, 4)",
+        "in_range(3, 5, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(4, 5, E)",
+      "answers": [
+        "in_range(4, 5, 4)",
+        "in_range(4, 5, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "in_range(5, 5, F)",
+      "answers": [
+        "in_range(5, 5, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves(1, G)",
+      "answers": [
+        "moves(1, [_7])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves(0, I)",
+      "answers": [
+        "moves(0, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches_goal([_9])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc3', 'n', 'n'], [_10], [_11, _12, _13, _14, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "legal_move(['loc1', 'loc2', 'loc3', 'n', 'n'], P, Q)",
+      "answers": [
+        "legal_move(['loc1', 'loc2', 'loc3', 'n', 'n'], go('loc1'), ['loc1', 'loc1', 'loc3', 'n', 'n'])",
+        "legal_move(['loc1', 'loc2', 'loc3', 'n', 'n'], go('loc3'), ['loc1', 'loc3', 'loc3', 'n', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc3', 'n', 'n'], [], [_17, _18, _19, _20, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc3', 'n', 'n'], [], [_17, _18, _19, _20, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves(2, G)",
+      "answers": [
+        "moves(2, [_21, _22])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches_goal([_23, _24])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc3', 'n', 'n'], [_25, _26], [_27, _28, _29, _30, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc3', 'n', 'n'], [_31], [_32, _33, _34, _35, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "legal_move(['loc1', 'loc1', 'loc3', 'n', 'n'], K1, L1)",
+      "answers": [
+        "legal_move(['loc1', 'loc1', 'loc3', 'n', 'n'], go('loc2'), ['loc1', 'loc2', 'loc3', 'n', 'n'])",
+        "legal_move(['loc1', 'loc1', 'loc3', 'n', 'n'], go('loc3'), ['loc1', 'loc3', 'loc3', 'n', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc3', 'n', 'n'], [], [_38, _39, _40, _41, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc3', 'n', 'n'], [_31], [_32, _33, _34, _35, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "legal_move(['loc1', 'loc3', 'loc3', 'n', 'n'], Q1, R1)",
+      "answers": [
+        "legal_move(['loc1', 'loc3', 'loc3', 'n', 'n'], 'climb_on', ['loc1', 'loc3', 'loc3', 'y', 'n'])",
+        "legal_move(['loc1', 'loc3', 'loc3', 'n', 'n'], push('loc1'), ['loc1', 'loc1', 'loc1', 'n', 'n'])",
+        "legal_move(['loc1', 'loc3', 'loc3', 'n', 'n'], push('loc2'), ['loc1', 'loc2', 'loc2', 'n', 'n'])",
+        "legal_move(['loc1', 'loc3', 'loc3', 'n', 'n'], go('loc1'), ['loc1', 'loc1', 'loc3', 'n', 'n'])",
+        "legal_move(['loc1', 'loc3', 'loc3', 'n', 'n'], go('loc2'), ['loc1', 'loc2', 'loc3', 'n', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc3', 'y', 'n'], [], [_44, _45, _46, _47, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc1', 'n', 'n'], [], [_44, _45, _46, _47, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc2', 'n', 'n'], [], [_44, _45, _46, _47, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves(3, G)",
+      "answers": [
+        "moves(3, [_48, _49, _50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches_goal([_51, _52, _53])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc3', 'n', 'n'], [_54, _55, _56], [_57, _58, _59, _60, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc3', 'n', 'n'], [_61, _62], [_63, _64, _65, _66, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc3', 'n', 'n'], [_61, _62], [_63, _64, _65, _66, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc3', 'y', 'n'], [_67], [_68, _69, _70, _71, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "legal_move(['loc1', 'loc3', 'loc3', 'y', 'n'], U2, V2)",
+      "answers": [
+        "legal_move(['loc1', 'loc3', 'loc3', 'y', 'n'], 'climb_off', ['loc1', 'loc3', 'loc3', 'n', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc1', 'n', 'n'], [_67], [_68, _69, _70, _71, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "legal_move(['loc1', 'loc1', 'loc1', 'n', 'n'], W2, X2)",
+      "answers": [
+        "legal_move(['loc1', 'loc1', 'loc1', 'n', 'n'], 'climb_on', ['loc1', 'loc1', 'loc1', 'y', 'n'])",
+        "legal_move(['loc1', 'loc1', 'loc1', 'n', 'n'], push('loc2'), ['loc1', 'loc2', 'loc2', 'n', 'n'])",
+        "legal_move(['loc1', 'loc1', 'loc1', 'n', 'n'], push('loc3'), ['loc1', 'loc3', 'loc3', 'n', 'n'])",
+        "legal_move(['loc1', 'loc1', 'loc1', 'n', 'n'], go('loc2'), ['loc1', 'loc2', 'loc1', 'n', 'n'])",
+        "legal_move(['loc1', 'loc1', 'loc1', 'n', 'n'], go('loc3'), ['loc1', 'loc3', 'loc1', 'n', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc1', 'y', 'n'], [], [_76, _77, _78, _79, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc1', 'n', 'n'], [], [_76, _77, _78, _79, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc1', 'n', 'n'], [], [_76, _77, _78, _79, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc2', 'n', 'n'], [_67], [_68, _69, _70, _71, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "legal_move(['loc1', 'loc2', 'loc2', 'n', 'n'], C3, D3)",
+      "answers": [
+        "legal_move(['loc1', 'loc2', 'loc2', 'n', 'n'], 'climb_on', ['loc1', 'loc2', 'loc2', 'y', 'n'])",
+        "legal_move(['loc1', 'loc2', 'loc2', 'n', 'n'], push('loc1'), ['loc1', 'loc1', 'loc1', 'n', 'n'])",
+        "legal_move(['loc1', 'loc2', 'loc2', 'n', 'n'], push('loc3'), ['loc1', 'loc3', 'loc3', 'n', 'n'])",
+        "legal_move(['loc1', 'loc2', 'loc2', 'n', 'n'], go('loc1'), ['loc1', 'loc1', 'loc2', 'n', 'n'])",
+        "legal_move(['loc1', 'loc2', 'loc2', 'n', 'n'], go('loc3'), ['loc1', 'loc3', 'loc2', 'n', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc2', 'y', 'n'], [], [_82, _83, _84, _85, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc2', 'n', 'n'], [], [_82, _83, _84, _85, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc2', 'n', 'n'], [], [_82, _83, _84, _85, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves(4, G)",
+      "answers": [
+        "moves(4, [_86, _87, _88, _89])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches_goal([_90, _91, _92, _93])",
+      "answers": [
+        "reaches_goal([go('loc3'), push('loc1'), 'climb_on', 'grab'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc3', 'n', 'n'], [_94, _95, _96, _97], [_98, _99, _100, _101, 'y'])",
+      "answers": [
+        "reachable(['loc1', 'loc2', 'loc3', 'n', 'n'], [go('loc3'), push('loc1'), 'climb_on', 'grab'], ['loc1', 'loc1', 'loc1', 'y', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc3', 'n', 'n'], [_102, _103, _104], [_105, _106, _107, _108, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc3', 'n', 'n'], [_102, _103, _104], [_105, _106, _107, _108, 'y'])",
+      "answers": [
+        "reachable(['loc1', 'loc3', 'loc3', 'n', 'n'], [push('loc1'), 'climb_on', 'grab'], ['loc1', 'loc1', 'loc1', 'y', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc3', 'y', 'n'], [_109, _110], [_111, _112, _113, _114, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc1', 'n', 'n'], [_109, _110], [_111, _112, _113, _114, 'y'])",
+      "answers": [
+        "reachable(['loc1', 'loc1', 'loc1', 'n', 'n'], ['climb_on', 'grab'], ['loc1', 'loc1', 'loc1', 'y', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc1', 'y', 'n'], [_115], [_116, _117, _118, _119, 'y'])",
+      "answers": [
+        "reachable(['loc1', 'loc1', 'loc1', 'y', 'n'], ['grab'], ['loc1', 'loc1', 'loc1', 'y', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], Q4, R4)",
+      "answers": [
+        "legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], 'grab', ['loc1', 'loc1', 'loc1', 'y', 'y'])",
+        "legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], 'climb_off', ['loc1', 'loc1', 'loc1', 'n', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc1', 'y', 'y'], [], [_122, _123, _124, _125, 'y'])",
+      "answers": [
+        "reachable(['loc1', 'loc1', 'loc1', 'y', 'y'], [], ['loc1', 'loc1', 'loc1', 'y', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc1', 'n', 'n'], [_115], [_116, _117, _118, _119, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "legal_move(['loc1', 'loc2', 'loc1', 'n', 'n'], W4, X4)",
+      "answers": [
+        "legal_move(['loc1', 'loc2', 'loc1', 'n', 'n'], go('loc1'), ['loc1', 'loc1', 'loc1', 'n', 'n'])",
+        "legal_move(['loc1', 'loc2', 'loc1', 'n', 'n'], go('loc3'), ['loc1', 'loc3', 'loc1', 'n', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc1', 'n', 'n'], [_115], [_116, _117, _118, _119, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "legal_move(['loc1', 'loc3', 'loc1', 'n', 'n'], Y4, Z4)",
+      "answers": [
+        "legal_move(['loc1', 'loc3', 'loc1', 'n', 'n'], go('loc1'), ['loc1', 'loc1', 'loc1', 'n', 'n'])",
+        "legal_move(['loc1', 'loc3', 'loc1', 'n', 'n'], go('loc2'), ['loc1', 'loc2', 'loc1', 'n', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc2', 'n', 'n'], [_109, _110], [_111, _112, _113, _114, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc2', 'y', 'n'], [_130], [_131, _132, _133, _134, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "legal_move(['loc1', 'loc2', 'loc2', 'y', 'n'], F5, G5)",
+      "answers": [
+        "legal_move(['loc1', 'loc2', 'loc2', 'y', 'n'], 'climb_off', ['loc1', 'loc2', 'loc2', 'n', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc2', 'n', 'n'], [_130], [_131, _132, _133, _134, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "legal_move(['loc1', 'loc1', 'loc2', 'n', 'n'], H5, I5)",
+      "answers": [
+        "legal_move(['loc1', 'loc1', 'loc2', 'n', 'n'], go('loc2'), ['loc1', 'loc2', 'loc2', 'n', 'n'])",
+        "legal_move(['loc1', 'loc1', 'loc2', 'n', 'n'], go('loc3'), ['loc1', 'loc3', 'loc2', 'n', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc2', 'n', 'n'], [_130], [_131, _132, _133, _134, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "legal_move(['loc1', 'loc3', 'loc2', 'n', 'n'], J5, K5)",
+      "answers": [
+        "legal_move(['loc1', 'loc3', 'loc2', 'n', 'n'], go('loc1'), ['loc1', 'loc1', 'loc2', 'n', 'n'])",
+        "legal_move(['loc1', 'loc3', 'loc2', 'n', 'n'], go('loc2'), ['loc1', 'loc2', 'loc2', 'n', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves(5, G)",
+      "answers": [
+        "moves(5, [_141, _142, _143, _144, _145])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reaches_goal([_146, _147, _148, _149, _150])",
+      "answers": [
+        "reaches_goal([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])",
+        "reaches_goal([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'])",
+        "reaches_goal([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc3', 'n', 'n'], [_151, _152, _153, _154, _155], [_156, _157, _158, _159, 'y'])",
+      "answers": [
+        "reachable(['loc1', 'loc2', 'loc3', 'n', 'n'], [go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'], ['loc1', 'loc1', 'loc1', 'y', 'y'])",
+        "reachable(['loc1', 'loc2', 'loc3', 'n', 'n'], [go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'], ['loc1', 'loc1', 'loc1', 'n', 'y'])",
+        "reachable(['loc1', 'loc2', 'loc3', 'n', 'n'], [go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'], ['loc1', 'loc1', 'loc1', 'y', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc3', 'n', 'n'], [_160, _161, _162, _163], [_164, _165, _166, _167, 'y'])",
+      "answers": [
+        "reachable(['loc1', 'loc1', 'loc3', 'n', 'n'], [go('loc3'), push('loc1'), 'climb_on', 'grab'], ['loc1', 'loc1', 'loc1', 'y', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc3', 'n', 'n'], [_160, _161, _162, _163], [_164, _165, _166, _167, 'y'])",
+      "answers": [
+        "reachable(['loc1', 'loc3', 'loc3', 'n', 'n'], [push('loc1'), 'climb_on', 'grab', 'climb_off'], ['loc1', 'loc1', 'loc1', 'n', 'y'])",
+        "reachable(['loc1', 'loc3', 'loc3', 'n', 'n'], [push('loc2'), push('loc1'), 'climb_on', 'grab'], ['loc1', 'loc1', 'loc1', 'y', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc3', 'y', 'n'], [_168, _169, _170], [_171, _172, _173, _174, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc1', 'n', 'n'], [_168, _169, _170], [_171, _172, _173, _174, 'y'])",
+      "answers": [
+        "reachable(['loc1', 'loc1', 'loc1', 'n', 'n'], ['climb_on', 'grab', 'climb_off'], ['loc1', 'loc1', 'loc1', 'n', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc1', 'y', 'n'], [_175, _176], [_177, _178, _179, _180, 'y'])",
+      "answers": [
+        "reachable(['loc1', 'loc1', 'loc1', 'y', 'n'], ['grab', 'climb_off'], ['loc1', 'loc1', 'loc1', 'n', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc1', 'y', 'y'], [_181], [_182, _183, _184, _185, 'y'])",
+      "answers": [
+        "reachable(['loc1', 'loc1', 'loc1', 'y', 'y'], ['climb_off'], ['loc1', 'loc1', 'loc1', 'n', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "legal_move(['loc1', 'loc1', 'loc1', 'y', 'y'], E7, F7)",
+      "answers": [
+        "legal_move(['loc1', 'loc1', 'loc1', 'y', 'y'], 'climb_off', ['loc1', 'loc1', 'loc1', 'n', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc1', 'n', 'y'], [], [_188, _189, _190, _191, 'y'])",
+      "answers": [
+        "reachable(['loc1', 'loc1', 'loc1', 'n', 'y'], [], ['loc1', 'loc1', 'loc1', 'n', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc1', 'n', 'n'], [_175, _176], [_177, _178, _179, _180, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc1', 'n', 'n'], [_175, _176], [_177, _178, _179, _180, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc2', 'n', 'n'], [_168, _169, _170], [_171, _172, _173, _174, 'y'])",
+      "answers": [
+        "reachable(['loc1', 'loc2', 'loc2', 'n', 'n'], [push('loc1'), 'climb_on', 'grab'], ['loc1', 'loc1', 'loc1', 'y', 'y'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc2', 'loc2', 'y', 'n'], [_192, _193], [_194, _195, _196, _197, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc1', 'loc2', 'n', 'n'], [_192, _193], [_194, _195, _196, _197, 'y'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "reachable(['loc1', 'loc3', 'loc2', 'n', 'n'], [_192, _193], [_194, _195, _196, _197, 'y'])",
+      "answers": []
+    }
+  ]
+}

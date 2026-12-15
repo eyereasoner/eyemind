@@ -1,6 +1,6 @@
 # Testfall zum Einkommenszuschuss
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-nl-le)
 
@@ -33,5 +33,5 @@ Das Urteil **checked** bestätigt 12345,68 Eurocent für den Testantrag und eine
 
 ```sh
 node bin/eyemind.js examples/pilot-allowance-de.le
-node bin/eyemind.js --check-proof examples/proof/pilot-allowance-de-le.js examples/pilot-allowance-de.le
+node bin/eyemind.js --check-proof examples/proof/pilot-allowance-de-le.jsonld examples/pilot-allowance-de.le
 ```

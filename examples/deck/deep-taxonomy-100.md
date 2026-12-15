@@ -2,7 +2,7 @@
 
 *A hundred-step chain of "every A is a B", with dead ends at every turn.*
 
-[deep-taxonomy-100.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-100.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-100.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-100.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-100.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-100)
+[deep-taxonomy-100.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-100.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-100.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-100.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-100.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-100)
 
 ---
 
@@ -101,7 +101,7 @@ how deep goal-directed search, and its proof, can go.
 
 `eyemind --proof` writes down how it reached the answer. This is the complete
 proof, 105 lines: the claim, then one call table per level. See the
-[proof file](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-100.js)
+[proof file](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-100.jsonld)
 for the same lines.
 
 ```js
@@ -287,7 +287,7 @@ eyemind examples/deep-taxonomy-100.jsonld
 eyemind --stats examples/deep-taxonomy-100.jsonld
 eyemind --proof examples/deep-taxonomy-100.jsonld
 eyemind -c examples/deep-taxonomy-100.jsonld
-eyemind --check-proof examples/proof/deep-taxonomy-100.js examples/deep-taxonomy-100.jsonld
+eyemind --check-proof examples/proof/deep-taxonomy-100.jsonld examples/deep-taxonomy-100.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-100).

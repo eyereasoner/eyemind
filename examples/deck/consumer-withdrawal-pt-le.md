@@ -1,6 +1,6 @@
 # Retratação de uma compra online
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-pt-le.js) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-pt-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-pt-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/consumer-withdrawal-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/consumer-withdrawal-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/consumer-withdrawal-pt-le.jsonld) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/consumer-withdrawal-pt-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-pt-le)
 
 [Todas as versões linguísticas](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le)
 
@@ -44,7 +44,7 @@ O veredicto **checked** confirma cada prazo, exclusão e reembolso a partir dos 
 
 ```sh
 node bin/eyemind.js examples/consumer-withdrawal-pt.le
-node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-pt-le.js examples/consumer-withdrawal-pt.le
+node bin/eyemind.js --check-proof examples/proof/consumer-withdrawal-pt-le.jsonld examples/consumer-withdrawal-pt.le
 ```
 
 Acrescente que os bens de `encomenda-máquina-de-café` foram devolvidos em `2026-04-25`: a loja deixa então de poder reter o reembolso.

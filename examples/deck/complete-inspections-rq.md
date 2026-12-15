@@ -2,7 +2,7 @@
 
 *ASK finds that the workshop records lack a passing inspection for one machine.*
 
-[complete-inspections-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/complete-inspections-rq.rq) · [data/complete-inspections-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/complete-inspections-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/complete-inspections-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/complete-inspections-rq.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/complete-inspections-rq.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=complete-inspections-rq)
+[complete-inspections-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/complete-inspections-rq.rq) · [data/complete-inspections-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/complete-inspections-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/complete-inspections-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/complete-inspections-rq.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/complete-inspections-rq.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=complete-inspections-rq)
 
 ---
 
@@ -73,7 +73,7 @@ Run these commands from the repository root.
 ```sh
 node bin/eyemind.js examples/complete-inspections-rq.rq examples/data/complete-inspections-rq.ttl
 node bin/eyemind.js --proof examples/complete-inspections-rq.rq examples/data/complete-inspections-rq.ttl
-node bin/eyemind.js --check-proof examples/proof/complete-inspections-rq.js examples/complete-inspections-rq.rq examples/data/complete-inspections-rq.ttl
+node bin/eyemind.js --check-proof examples/proof/complete-inspections-rq.jsonld examples/complete-inspections-rq.rq examples/data/complete-inspections-rq.ttl
 ```
 
 Record a new passing inspection for the lift in the playground to see the

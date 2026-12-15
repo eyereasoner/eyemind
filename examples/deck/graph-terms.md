@@ -1,6 +1,6 @@
 # Graph terms
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/graph-terms.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/graph-terms.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/graph-terms.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/graph-terms.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=graph-terms)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/graph-terms.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/graph-terms.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/graph-terms.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/graph-terms.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=graph-terms)
 
 ## The question
 
@@ -37,7 +37,7 @@ each graph term Bob says. A second rule gives pasta lovers spaghetti. Two
 rules ask whether Lois Lane's knowledge is about Clark Kent or about
 Superman, two ask whether G1 matches G2 or G3, and the last repeats what
 Tom says.
-[JSON-LD Rules specification, Section 3.6](https://eyereasoner.github.io/eyemind/JRL-SPEC#36-graph-terms)
+[Logic Script specification, Section 17.6](https://eyereasoner.github.io/eyemind/LS-SPEC#176-graph-terms)
 
 ## What eyemind concludes
 
@@ -67,5 +67,5 @@ their own blank nodes one to one. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/graph-terms.jsonld
 node bin/eyemind.js --proof examples/graph-terms.jsonld
-node bin/eyemind.js --check-proof examples/proof/graph-terms.js examples/graph-terms.jsonld
+node bin/eyemind.js --check-proof examples/proof/graph-terms.jsonld examples/graph-terms.jsonld
 ```

@@ -1,0 +1,54 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'veredictos', 'casos de prueba', 'solicitud de prueba', 'concedido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'veredictos', 'casos de prueba', 'caso en el límite', 'denegado')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'importes', 'casos de prueba', 'solicitud de prueba', 1234568)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'importes', 'casos de prueba', 'caso en el límite', 0)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'veredictos', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'veredictos', 'casos de prueba', 'solicitud de prueba', 'concedido')",
+        "struct('le:answer', 'veredictos', 'casos de prueba', 'caso en el límite', 'denegado')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "recibe_el_veredicto('casos de prueba', D, E)",
+      "answers": [
+        "recibe_el_veredicto('casos de prueba', 'solicitud de prueba', 'concedido')",
+        "recibe_el_veredicto('casos de prueba', 'caso en el límite', 'denegado')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'importes', F, G, H)",
+      "answers": [
+        "struct('le:answer', 'importes', 'casos de prueba', 'solicitud de prueba', 1234568)",
+        "struct('le:answer', 'importes', 'casos de prueba', 'caso en el límite', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('recibe_un_complemento_de_centésimas_de_céntimo_de_euro', 'casos de prueba', I, J)",
+      "answers": [
+        "struct('recibe_un_complemento_de_centésimas_de_céntimo_de_euro', 'casos de prueba', 'solicitud de prueba', 1234568)",
+        "struct('recibe_un_complemento_de_centésimas_de_céntimo_de_euro', 'casos de prueba', 'caso en el límite', 0)"
+      ]
+    }
+  ]
+}

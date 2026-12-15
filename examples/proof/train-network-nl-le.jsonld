@@ -1,0 +1,475 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'bereikbaar', 'brussel')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'bereikbaar', 'amsterdam')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'bereikbaar', 'parijs')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'bereikbaar', 'lyon')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'onbereikbaar', 'londen')"
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('amsterdam', 'brussel')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'amsterdam'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'brussel'"
+        }
+      ],
+      "uses": [
+        "heeft_een_trein_naar('amsterdam', 'brussel')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('brussel', 'amsterdam')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'brussel'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'amsterdam'"
+        }
+      ],
+      "uses": [
+        "heeft_een_trein_naar('brussel', 'amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('brussel', 'parijs')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'brussel'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'parijs'"
+        }
+      ],
+      "uses": [
+        "heeft_een_trein_naar('brussel', 'parijs')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('parijs', 'brussel')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'parijs'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'brussel'"
+        }
+      ],
+      "uses": [
+        "heeft_een_trein_naar('parijs', 'brussel')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('parijs', 'lyon')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'parijs'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'lyon'"
+        }
+      ],
+      "uses": [
+        "heeft_een_trein_naar('parijs', 'lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('londen', 'parijs')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'londen'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'parijs'"
+        }
+      ],
+      "uses": [
+        "heeft_een_trein_naar('londen', 'parijs')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('amsterdam', 'amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'amsterdam'"
+        },
+        {
+          "variable": "Tussenstad",
+          "value": "'brussel'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'amsterdam'"
+        }
+      ],
+      "uses": [
+        "bereikt('amsterdam', 'brussel')",
+        "heeft_een_trein_naar('brussel', 'amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('amsterdam', 'parijs')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'amsterdam'"
+        },
+        {
+          "variable": "Tussenstad",
+          "value": "'brussel'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'parijs'"
+        }
+      ],
+      "uses": [
+        "bereikt('amsterdam', 'brussel')",
+        "heeft_een_trein_naar('brussel', 'parijs')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('brussel', 'brussel')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'brussel'"
+        },
+        {
+          "variable": "Tussenstad",
+          "value": "'amsterdam'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'brussel'"
+        }
+      ],
+      "uses": [
+        "bereikt('brussel', 'amsterdam')",
+        "heeft_een_trein_naar('amsterdam', 'brussel')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('brussel', 'lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'brussel'"
+        },
+        {
+          "variable": "Tussenstad",
+          "value": "'parijs'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'lyon'"
+        }
+      ],
+      "uses": [
+        "bereikt('brussel', 'parijs')",
+        "heeft_een_trein_naar('parijs', 'lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('parijs', 'amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'parijs'"
+        },
+        {
+          "variable": "Tussenstad",
+          "value": "'brussel'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'amsterdam'"
+        }
+      ],
+      "uses": [
+        "bereikt('parijs', 'brussel')",
+        "heeft_een_trein_naar('brussel', 'amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('parijs', 'parijs')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'parijs'"
+        },
+        {
+          "variable": "Tussenstad",
+          "value": "'brussel'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'parijs'"
+        }
+      ],
+      "uses": [
+        "bereikt('parijs', 'brussel')",
+        "heeft_een_trein_naar('brussel', 'parijs')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('londen', 'brussel')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'londen'"
+        },
+        {
+          "variable": "Tussenstad",
+          "value": "'parijs'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'brussel'"
+        }
+      ],
+      "uses": [
+        "bereikt('londen', 'parijs')",
+        "heeft_een_trein_naar('parijs', 'brussel')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('londen', 'lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'londen'"
+        },
+        {
+          "variable": "Tussenstad",
+          "value": "'parijs'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'lyon'"
+        }
+      ],
+      "uses": [
+        "bereikt('londen', 'parijs')",
+        "heeft_een_trein_naar('parijs', 'lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('amsterdam', 'lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'amsterdam'"
+        },
+        {
+          "variable": "Tussenstad",
+          "value": "'parijs'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'lyon'"
+        }
+      ],
+      "uses": [
+        "bereikt('amsterdam', 'parijs')",
+        "heeft_een_trein_naar('parijs', 'lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bereikt('londen', 'amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Stad",
+          "value": "'londen'"
+        },
+        {
+          "variable": "Tussenstad",
+          "value": "'brussel'"
+        },
+        {
+          "variable": "AndereStad",
+          "value": "'amsterdam'"
+        }
+      ],
+      "uses": [
+        "bereikt('londen', 'brussel')",
+        "heeft_een_trein_naar('brussel', 'amsterdam')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "bereikt(A, B)",
+      "facts": [
+        "bereikt('amsterdam', 'brussel')",
+        "bereikt('brussel', 'amsterdam')",
+        "bereikt('brussel', 'parijs')",
+        "bereikt('parijs', 'brussel')",
+        "bereikt('parijs', 'lyon')",
+        "bereikt('londen', 'parijs')",
+        "bereikt('amsterdam', 'amsterdam')",
+        "bereikt('amsterdam', 'parijs')",
+        "bereikt('brussel', 'brussel')",
+        "bereikt('brussel', 'lyon')",
+        "bereikt('parijs', 'amsterdam')",
+        "bereikt('parijs', 'parijs')",
+        "bereikt('londen', 'brussel')",
+        "bereikt('londen', 'lyon')",
+        "bereikt('amsterdam', 'lyon')",
+        "bereikt('londen', 'amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'bereikbaar', A)",
+      "answers": [
+        "struct('le:answer', 'bereikbaar', 'brussel')",
+        "struct('le:answer', 'bereikbaar', 'amsterdam')",
+        "struct('le:answer', 'bereikbaar', 'parijs')",
+        "struct('le:answer', 'bereikbaar', 'lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bereikt('amsterdam', B)",
+      "answers": [
+        "bereikt('amsterdam', 'brussel')",
+        "bereikt('amsterdam', 'amsterdam')",
+        "bereikt('amsterdam', 'parijs')",
+        "bereikt('amsterdam', 'lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bereikt(C, D)",
+      "answers": [
+        "bereikt('amsterdam', 'brussel')",
+        "bereikt('brussel', 'amsterdam')",
+        "bereikt('brussel', 'parijs')",
+        "bereikt('parijs', 'brussel')",
+        "bereikt('parijs', 'lyon')",
+        "bereikt('londen', 'parijs')",
+        "bereikt('amsterdam', 'amsterdam')",
+        "bereikt('amsterdam', 'parijs')",
+        "bereikt('brussel', 'brussel')",
+        "bereikt('brussel', 'lyon')",
+        "bereikt('parijs', 'amsterdam')",
+        "bereikt('parijs', 'parijs')",
+        "bereikt('londen', 'brussel')",
+        "bereikt('londen', 'lyon')",
+        "bereikt('amsterdam', 'lyon')",
+        "bereikt('londen', 'amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'onbereikbaar', E)",
+      "answers": [
+        "struct('le:answer', 'onbereikbaar', 'londen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_onbereikbaar_vanuit_amsterdam(F)",
+      "answers": [
+        "is_onbereikbaar_vanuit_amsterdam('londen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bereikt('amsterdam', 'amsterdam')",
+      "answers": [
+        "bereikt('amsterdam', 'amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bereikt('amsterdam', 'brussel')",
+      "answers": [
+        "bereikt('amsterdam', 'brussel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bereikt('amsterdam', 'parijs')",
+      "answers": [
+        "bereikt('amsterdam', 'parijs')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bereikt('amsterdam', 'lyon')",
+      "answers": [
+        "bereikt('amsterdam', 'lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bereikt('amsterdam', 'londen')",
+      "answers": []
+    }
+  ]
+}

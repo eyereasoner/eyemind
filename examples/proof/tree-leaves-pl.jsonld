@@ -1,0 +1,2568 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, [['pear', 'packed']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, [['plum', 'plum'], ['plum', 'plum']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [['pear', 'quince', 'plum'], ['pear', 'quince', 'plum']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Step",
+      "fact": "comparison('repeated', ['plum', 'plum'], ['plum', 'plum'])",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'repeated'"
+        },
+        {
+          "variable": "Tree",
+          "value": "branch('empty', branch(leaf('plum'), leaf('plum')))"
+        },
+        {
+          "variable": "ByAppend",
+          "value": "['plum', 'plum']"
+        },
+        {
+          "variable": "ByTail",
+          "value": "['plum', 'plum']"
+        }
+      ],
+      "uses": [
+        "orchard('repeated', branch('empty', branch(leaf('plum'), leaf('plum'))))",
+        "leaves_by_append(branch('empty', branch(leaf('plum'), leaf('plum'))), ['plum', 'plum'])",
+        "leaves(branch('empty', branch(leaf('plum'), leaf('plum'))), ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaves_by_append(branch('empty', branch(leaf('plum'), leaf('plum'))), ['plum', 'plum'])",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Right",
+          "value": "branch(leaf('plum'), leaf('plum'))"
+        },
+        {
+          "variable": "First",
+          "value": "[]"
+        },
+        {
+          "variable": "Second",
+          "value": "['plum', 'plum']"
+        },
+        {
+          "variable": "Fruits",
+          "value": "['plum', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 'empty', branch(leaf('plum'), leaf('plum')), [], ['plum', 'plum'])",
+        "append([], ['plum', 'plum'], ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:3', 'empty', branch(leaf('plum'), leaf('plum')), [], ['plum', 'plum'])",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Right",
+          "value": "branch(leaf('plum'), leaf('plum'))"
+        },
+        {
+          "variable": "First",
+          "value": "[]"
+        },
+        {
+          "variable": "Second",
+          "value": "['plum', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'empty', branch(leaf('plum'), leaf('plum')), [])",
+        "leaves_by_append(branch(leaf('plum'), leaf('plum')), ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 'empty', branch(leaf('plum'), leaf('plum')), [])",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Right",
+          "value": "branch(leaf('plum'), leaf('plum'))"
+        },
+        {
+          "variable": "First",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'empty', branch(leaf('plum'), leaf('plum')))",
+        "leaves_by_append('empty', [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 'empty', branch(leaf('plum'), leaf('plum')))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Right",
+          "value": "branch(leaf('plum'), leaf('plum'))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaves_by_append/2:bf', branch('empty', branch(leaf('plum'), leaf('plum'))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaves_by_append/2:bf', branch('empty', branch(leaf('plum'), leaf('plum'))))",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'repeated'"
+        },
+        {
+          "variable": "Tree",
+          "value": "branch('empty', branch(leaf('plum'), leaf('plum')))"
+        }
+      ],
+      "uses": [
+        "orchard('repeated', branch('empty', branch(leaf('plum'), leaf('plum'))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaves_by_append('empty', [])",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "leaves_by_append(branch(leaf('plum'), leaf('plum')), ['plum', 'plum'])",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "First",
+          "value": "['plum']"
+        },
+        {
+          "variable": "Second",
+          "value": "['plum']"
+        },
+        {
+          "variable": "Fruits",
+          "value": "['plum', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', leaf('plum'), leaf('plum'), ['plum'], ['plum'])",
+        "append(['plum'], ['plum'], ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:3', leaf('plum'), leaf('plum'), ['plum'], ['plum'])",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "First",
+          "value": "['plum']"
+        },
+        {
+          "variable": "Second",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', leaf('plum'), leaf('plum'), ['plum'])",
+        "leaves_by_append(leaf('plum'), ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', leaf('plum'), leaf('plum'), ['plum'])",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "First",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', leaf('plum'), leaf('plum'))",
+        "leaves_by_append(leaf('plum'), ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', leaf('plum'), leaf('plum'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaves_by_append/2:bf', branch(leaf('plum'), leaf('plum')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaves_by_append/2:bf', branch(leaf('plum'), leaf('plum')))",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Right",
+          "value": "branch(leaf('plum'), leaf('plum'))"
+        },
+        {
+          "variable": "First",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'empty', branch(leaf('plum'), leaf('plum')), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaves_by_append(leaf('plum'), ['plum'])",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "Fruit",
+          "value": "'plum'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaves_by_append/2:bf', leaf('plum'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaves_by_append/2:bf', leaf('plum'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', leaf('plum'), leaf('plum'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append(['plum'], ['plum'], ['plum', 'plum'])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "H",
+          "value": "'plum'"
+        },
+        {
+          "variable": "T",
+          "value": "[]"
+        },
+        {
+          "variable": "L",
+          "value": "['plum']"
+        },
+        {
+          "variable": "R",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'plum', [], ['plum'])",
+        "append([], ['plum'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'plum', [], ['plum'])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "H",
+          "value": "'plum'"
+        },
+        {
+          "variable": "T",
+          "value": "[]"
+        },
+        {
+          "variable": "L",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', ['plum'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', ['plum'], ['plum'])",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "First",
+          "value": "['plum']"
+        },
+        {
+          "variable": "Second",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', leaf('plum'), leaf('plum'), ['plum'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([], ['plum'], ['plum'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "L",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [], ['plum'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "H",
+          "value": "'plum'"
+        },
+        {
+          "variable": "T",
+          "value": "[]"
+        },
+        {
+          "variable": "L",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'plum', [], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([], ['plum', 'plum'], ['plum', 'plum'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "L",
+          "value": "['plum', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [], ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [], ['plum', 'plum'])",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Right",
+          "value": "branch(leaf('plum'), leaf('plum'))"
+        },
+        {
+          "variable": "First",
+          "value": "[]"
+        },
+        {
+          "variable": "Second",
+          "value": "['plum', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 'empty', branch(leaf('plum'), leaf('plum')), [], ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaves(branch('empty', branch(leaf('plum'), leaf('plum'))), ['plum', 'plum'])",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Tree",
+          "value": "branch('empty', branch(leaf('plum'), leaf('plum')))"
+        },
+        {
+          "variable": "Fruits",
+          "value": "['plum', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', branch('empty', branch(leaf('plum'), leaf('plum'))))",
+        "leaf_prefix(branch('empty', branch(leaf('plum'), leaf('plum'))), ['plum', 'plum'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', branch('empty', branch(leaf('plum'), leaf('plum'))))",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "Tree",
+          "value": "branch('empty', branch(leaf('plum'), leaf('plum')))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaves/2:bf', branch('empty', branch(leaf('plum'), leaf('plum'))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaves/2:bf', branch('empty', branch(leaf('plum'), leaf('plum'))))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'repeated'"
+        },
+        {
+          "variable": "Tree",
+          "value": "branch('empty', branch(leaf('plum'), leaf('plum')))"
+        },
+        {
+          "variable": "ByAppend",
+          "value": "['plum', 'plum']"
+        }
+      ],
+      "uses": [
+        "orchard('repeated', branch('empty', branch(leaf('plum'), leaf('plum'))))",
+        "leaves_by_append(branch('empty', branch(leaf('plum'), leaf('plum'))), ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaf_prefix(branch('empty', branch(leaf('plum'), leaf('plum'))), ['plum', 'plum'], [])",
+      "by": "clause(38)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Right",
+          "value": "branch(leaf('plum'), leaf('plum'))"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Middle",
+          "value": "['plum', 'plum']"
+        },
+        {
+          "variable": "Whole",
+          "value": "['plum', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:2', 'empty', branch(leaf('plum'), leaf('plum')), [], ['plum', 'plum'])",
+        "leaf_prefix('empty', ['plum', 'plum'], ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:2', 'empty', branch(leaf('plum'), leaf('plum')), [], ['plum', 'plum'])",
+      "by": "clause(37)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Right",
+          "value": "branch(leaf('plum'), leaf('plum'))"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Middle",
+          "value": "['plum', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 'empty', branch(leaf('plum'), leaf('plum')), [])",
+        "leaf_prefix(branch(leaf('plum'), leaf('plum')), ['plum', 'plum'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 'empty', branch(leaf('plum'), leaf('plum')), [])",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Right",
+          "value": "branch(leaf('plum'), leaf('plum'))"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaf_prefix/3:bfb', branch('empty', branch(leaf('plum'), leaf('plum'))), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaf_prefix/3:bfb', branch('empty', branch(leaf('plum'), leaf('plum'))), [])",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Tree",
+          "value": "branch('empty', branch(leaf('plum'), leaf('plum')))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', branch('empty', branch(leaf('plum'), leaf('plum'))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaf_prefix(branch(leaf('plum'), leaf('plum')), ['plum', 'plum'], [])",
+      "by": "clause(38)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Middle",
+          "value": "['plum']"
+        },
+        {
+          "variable": "Whole",
+          "value": "['plum', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:2', leaf('plum'), leaf('plum'), [], ['plum'])",
+        "leaf_prefix(leaf('plum'), ['plum', 'plum'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:2', leaf('plum'), leaf('plum'), [], ['plum'])",
+      "by": "clause(37)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Middle",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', leaf('plum'), leaf('plum'), [])",
+        "leaf_prefix(leaf('plum'), ['plum'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', leaf('plum'), leaf('plum'), [])",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaf_prefix/3:bfb', branch(leaf('plum'), leaf('plum')), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaf_prefix/3:bfb', branch(leaf('plum'), leaf('plum')), [])",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Right",
+          "value": "branch(leaf('plum'), leaf('plum'))"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 'empty', branch(leaf('plum'), leaf('plum')), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaf_prefix(leaf('plum'), ['plum'], [])",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Fruit",
+          "value": "'plum'"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('plum'), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaf_prefix/3:bfb', leaf('plum'), [])",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', leaf('plum'), leaf('plum'), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaf_prefix(leaf('plum'), ['plum', 'plum'], ['plum'])",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Fruit",
+          "value": "'plum'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('plum'), ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaf_prefix/3:bfb', leaf('plum'), ['plum'])",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Middle",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:2', leaf('plum'), leaf('plum'), [], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaf_prefix('empty', ['plum', 'plum'], ['plum', 'plum'])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "Tail",
+          "value": "['plum', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaf_prefix/3:bfb', 'empty', ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaf_prefix/3:bfb', 'empty', ['plum', 'plum'])",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Right",
+          "value": "branch(leaf('plum'), leaf('plum'))"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Middle",
+          "value": "['plum', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:2', 'empty', branch(leaf('plum'), leaf('plum')), [], ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "comparison('mixed', ['pear', 'quince', 'plum'], ['pear', 'quince', 'plum'])",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Tree",
+          "value": "branch(branch(leaf('pear'), leaf('quince')), leaf('plum'))"
+        },
+        {
+          "variable": "ByAppend",
+          "value": "['pear', 'quince', 'plum']"
+        },
+        {
+          "variable": "ByTail",
+          "value": "['pear', 'quince', 'plum']"
+        }
+      ],
+      "uses": [
+        "orchard('mixed', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))",
+        "leaves_by_append(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), ['pear', 'quince', 'plum'])",
+        "leaves(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), ['pear', 'quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaves_by_append(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), ['pear', 'quince', 'plum'])",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "branch(leaf('pear'), leaf('quince'))"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "First",
+          "value": "['pear', 'quince']"
+        },
+        {
+          "variable": "Second",
+          "value": "['plum']"
+        },
+        {
+          "variable": "Fruits",
+          "value": "['pear', 'quince', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', branch(leaf('pear'), leaf('quince')), leaf('plum'), ['pear', 'quince'], ['plum'])",
+        "append(['pear', 'quince'], ['plum'], ['pear', 'quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:3', branch(leaf('pear'), leaf('quince')), leaf('plum'), ['pear', 'quince'], ['plum'])",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "branch(leaf('pear'), leaf('quince'))"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "First",
+          "value": "['pear', 'quince']"
+        },
+        {
+          "variable": "Second",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', branch(leaf('pear'), leaf('quince')), leaf('plum'), ['pear', 'quince'])",
+        "leaves_by_append(leaf('plum'), ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', branch(leaf('pear'), leaf('quince')), leaf('plum'), ['pear', 'quince'])",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "branch(leaf('pear'), leaf('quince'))"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "First",
+          "value": "['pear', 'quince']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', branch(leaf('pear'), leaf('quince')), leaf('plum'))",
+        "leaves_by_append(branch(leaf('pear'), leaf('quince')), ['pear', 'quince'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', branch(leaf('pear'), leaf('quince')), leaf('plum'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "branch(leaf('pear'), leaf('quince'))"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaves_by_append/2:bf', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaves_by_append/2:bf', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Tree",
+          "value": "branch(branch(leaf('pear'), leaf('quince')), leaf('plum'))"
+        }
+      ],
+      "uses": [
+        "orchard('mixed', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaves_by_append(branch(leaf('pear'), leaf('quince')), ['pear', 'quince'])",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('pear')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('quince')"
+        },
+        {
+          "variable": "First",
+          "value": "['pear']"
+        },
+        {
+          "variable": "Second",
+          "value": "['quince']"
+        },
+        {
+          "variable": "Fruits",
+          "value": "['pear', 'quince']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', leaf('pear'), leaf('quince'), ['pear'], ['quince'])",
+        "append(['pear'], ['quince'], ['pear', 'quince'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:3', leaf('pear'), leaf('quince'), ['pear'], ['quince'])",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('pear')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('quince')"
+        },
+        {
+          "variable": "First",
+          "value": "['pear']"
+        },
+        {
+          "variable": "Second",
+          "value": "['quince']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', leaf('pear'), leaf('quince'), ['pear'])",
+        "leaves_by_append(leaf('quince'), ['quince'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', leaf('pear'), leaf('quince'), ['pear'])",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('pear')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('quince')"
+        },
+        {
+          "variable": "First",
+          "value": "['pear']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', leaf('pear'), leaf('quince'))",
+        "leaves_by_append(leaf('pear'), ['pear'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', leaf('pear'), leaf('quince'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('pear')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('quince')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaves_by_append/2:bf', branch(leaf('pear'), leaf('quince')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaves_by_append/2:bf', branch(leaf('pear'), leaf('quince')))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "branch(leaf('pear'), leaf('quince'))"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', branch(leaf('pear'), leaf('quince')), leaf('plum'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaves_by_append(leaf('pear'), ['pear'])",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "Fruit",
+          "value": "'pear'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaves_by_append/2:bf', leaf('pear'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaves_by_append/2:bf', leaf('pear'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('pear')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('quince')"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', leaf('pear'), leaf('quince'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaves_by_append(leaf('quince'), ['quince'])",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "Fruit",
+          "value": "'quince'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaves_by_append/2:bf', leaf('quince'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaves_by_append/2:bf', leaf('quince'))",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('pear')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('quince')"
+        },
+        {
+          "variable": "First",
+          "value": "['pear']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', leaf('pear'), leaf('quince'), ['pear'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append(['pear'], ['quince'], ['pear', 'quince'])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "H",
+          "value": "'pear'"
+        },
+        {
+          "variable": "T",
+          "value": "[]"
+        },
+        {
+          "variable": "L",
+          "value": "['quince']"
+        },
+        {
+          "variable": "R",
+          "value": "['quince']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'pear', [], ['quince'])",
+        "append([], ['quince'], ['quince'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'pear', [], ['quince'])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "H",
+          "value": "'pear'"
+        },
+        {
+          "variable": "T",
+          "value": "[]"
+        },
+        {
+          "variable": "L",
+          "value": "['quince']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', ['pear'], ['quince'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', ['pear'], ['quince'])",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('pear')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('quince')"
+        },
+        {
+          "variable": "First",
+          "value": "['pear']"
+        },
+        {
+          "variable": "Second",
+          "value": "['quince']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', leaf('pear'), leaf('quince'), ['pear'], ['quince'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append([], ['quince'], ['quince'])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "L",
+          "value": "['quince']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', [], ['quince'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', [], ['quince'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "H",
+          "value": "'pear'"
+        },
+        {
+          "variable": "T",
+          "value": "[]"
+        },
+        {
+          "variable": "L",
+          "value": "['quince']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'pear', [], ['quince'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append(['pear', 'quince'], ['plum'], ['pear', 'quince', 'plum'])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "H",
+          "value": "'pear'"
+        },
+        {
+          "variable": "T",
+          "value": "['quince']"
+        },
+        {
+          "variable": "L",
+          "value": "['plum']"
+        },
+        {
+          "variable": "R",
+          "value": "['quince', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'pear', ['quince'], ['plum'])",
+        "append(['quince'], ['plum'], ['quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'pear', ['quince'], ['plum'])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "H",
+          "value": "'pear'"
+        },
+        {
+          "variable": "T",
+          "value": "['quince']"
+        },
+        {
+          "variable": "L",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', ['pear', 'quince'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', ['pear', 'quince'], ['plum'])",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "branch(leaf('pear'), leaf('quince'))"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "First",
+          "value": "['pear', 'quince']"
+        },
+        {
+          "variable": "Second",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', branch(leaf('pear'), leaf('quince')), leaf('plum'), ['pear', 'quince'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "append(['quince'], ['plum'], ['quince', 'plum'])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "H",
+          "value": "'quince'"
+        },
+        {
+          "variable": "T",
+          "value": "[]"
+        },
+        {
+          "variable": "L",
+          "value": "['plum']"
+        },
+        {
+          "variable": "R",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'quince', [], ['plum'])",
+        "append([], ['plum'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'quince', [], ['plum'])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "H",
+          "value": "'quince'"
+        },
+        {
+          "variable": "T",
+          "value": "[]"
+        },
+        {
+          "variable": "L",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:append/3:bbf', ['quince'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:append/3:bbf', ['quince'], ['plum'])",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "H",
+          "value": "'pear'"
+        },
+        {
+          "variable": "T",
+          "value": "['quince']"
+        },
+        {
+          "variable": "L",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'pear', ['quince'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaves(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), ['pear', 'quince', 'plum'])",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Tree",
+          "value": "branch(branch(leaf('pear'), leaf('quince')), leaf('plum'))"
+        },
+        {
+          "variable": "Fruits",
+          "value": "['pear', 'quince', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))",
+        "leaf_prefix(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), ['pear', 'quince', 'plum'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "Tree",
+          "value": "branch(branch(leaf('pear'), leaf('quince')), leaf('plum'))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaves/2:bf', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaves/2:bf', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Tree",
+          "value": "branch(branch(leaf('pear'), leaf('quince')), leaf('plum'))"
+        },
+        {
+          "variable": "ByAppend",
+          "value": "['pear', 'quince', 'plum']"
+        }
+      ],
+      "uses": [
+        "orchard('mixed', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))",
+        "leaves_by_append(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), ['pear', 'quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaf_prefix(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), ['pear', 'quince', 'plum'], [])",
+      "by": "clause(38)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "branch(leaf('pear'), leaf('quince'))"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Middle",
+          "value": "['plum']"
+        },
+        {
+          "variable": "Whole",
+          "value": "['pear', 'quince', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:2', branch(leaf('pear'), leaf('quince')), leaf('plum'), [], ['plum'])",
+        "leaf_prefix(branch(leaf('pear'), leaf('quince')), ['pear', 'quince', 'plum'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:2', branch(leaf('pear'), leaf('quince')), leaf('plum'), [], ['plum'])",
+      "by": "clause(37)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "branch(leaf('pear'), leaf('quince'))"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Middle",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', branch(leaf('pear'), leaf('quince')), leaf('plum'), [])",
+        "leaf_prefix(leaf('plum'), ['plum'], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', branch(leaf('pear'), leaf('quince')), leaf('plum'), [])",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "branch(leaf('pear'), leaf('quince'))"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaf_prefix/3:bfb', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaf_prefix/3:bfb', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), [])",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Tree",
+          "value": "branch(branch(leaf('pear'), leaf('quince')), leaf('plum'))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaf_prefix(branch(leaf('pear'), leaf('quince')), ['pear', 'quince', 'plum'], ['plum'])",
+      "by": "clause(38)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('pear')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('quince')"
+        },
+        {
+          "variable": "Tail",
+          "value": "['plum']"
+        },
+        {
+          "variable": "Middle",
+          "value": "['quince', 'plum']"
+        },
+        {
+          "variable": "Whole",
+          "value": "['pear', 'quince', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:2', leaf('pear'), leaf('quince'), ['plum'], ['quince', 'plum'])",
+        "leaf_prefix(leaf('pear'), ['pear', 'quince', 'plum'], ['quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:2', leaf('pear'), leaf('quince'), ['plum'], ['quince', 'plum'])",
+      "by": "clause(37)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('pear')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('quince')"
+        },
+        {
+          "variable": "Tail",
+          "value": "['plum']"
+        },
+        {
+          "variable": "Middle",
+          "value": "['quince', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', leaf('pear'), leaf('quince'), ['plum'])",
+        "leaf_prefix(leaf('quince'), ['quince', 'plum'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', leaf('pear'), leaf('quince'), ['plum'])",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('pear')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('quince')"
+        },
+        {
+          "variable": "Tail",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaf_prefix/3:bfb', branch(leaf('pear'), leaf('quince')), ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaf_prefix/3:bfb', branch(leaf('pear'), leaf('quince')), ['plum'])",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "branch(leaf('pear'), leaf('quince'))"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('plum')"
+        },
+        {
+          "variable": "Tail",
+          "value": "[]"
+        },
+        {
+          "variable": "Middle",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:2', branch(leaf('pear'), leaf('quince')), leaf('plum'), [], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaf_prefix(leaf('quince'), ['quince', 'plum'], ['plum'])",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Fruit",
+          "value": "'quince'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('quince'), ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaf_prefix/3:bfb', leaf('quince'), ['plum'])",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('pear')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('quince')"
+        },
+        {
+          "variable": "Tail",
+          "value": "['plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', leaf('pear'), leaf('quince'), ['plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaf_prefix(leaf('pear'), ['pear', 'quince', 'plum'], ['quince', 'plum'])",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Fruit",
+          "value": "'pear'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['quince', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('pear'), ['quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaf_prefix/3:bfb', leaf('pear'), ['quince', 'plum'])",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "leaf('pear')"
+        },
+        {
+          "variable": "Right",
+          "value": "leaf('quince')"
+        },
+        {
+          "variable": "Tail",
+          "value": "['plum']"
+        },
+        {
+          "variable": "Middle",
+          "value": "['quince', 'plum']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:2', leaf('pear'), leaf('quince'), ['plum'], ['quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaves('empty', [])",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Tree",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Fruits",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'empty', [])",
+        "leaf_prefix('empty', [], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 'empty', [])",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "Tree",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Fruits",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaves/2:bb', 'empty', [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaf_prefix('empty', [], [])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Tail",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaf_prefix/3:bbb', 'empty', [], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaf_prefix/3:bbb', 'empty', [], [])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Tree",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Fruits",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 'empty', [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaves_by_append/2:bf', 'empty')",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "Left",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Right",
+          "value": "branch(leaf('plum'), leaf('plum'))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'empty', branch(leaf('plum'), leaf('plum')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leaf_prefix(leaf('pear'), ['pear', 'packed'], ['packed'])",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Fruit",
+          "value": "'pear'"
+        },
+        {
+          "variable": "Tail",
+          "value": "['packed']"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('pear'), ['packed'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:leaf_prefix/3:bfb', leaf('pear'), ['packed'])",
+      "by": "clause(11)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "comparison(A, B, C)",
+      "facts": [
+        "comparison('repeated', ['plum', 'plum'], ['plum', 'plum'])",
+        "comparison('mixed', ['pear', 'quince', 'plum'], ['pear', 'quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "leaves_by_append(A, B)",
+      "facts": [
+        "leaves_by_append(leaf('pear'), ['pear'])",
+        "leaves_by_append(leaf('plum'), ['plum'])",
+        "leaves_by_append(leaf('quince'), ['quince'])",
+        "leaves_by_append(branch(leaf('plum'), leaf('plum')), ['plum', 'plum'])",
+        "leaves_by_append(branch(leaf('pear'), leaf('quince')), ['pear', 'quince'])",
+        "leaves_by_append(branch('empty', branch(leaf('plum'), leaf('plum'))), ['plum', 'plum'])",
+        "leaves_by_append(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), ['pear', 'quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "leaves(A, B)",
+      "facts": [
+        "leaves('empty', [])",
+        "leaves(branch('empty', branch(leaf('plum'), leaf('plum'))), ['plum', 'plum'])",
+        "leaves(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), ['pear', 'quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:leaves_by_append/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:leaves_by_append/2:bf', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))",
+        "struct('$pl:call:leaves_by_append/2:bf', branch('empty', branch(leaf('plum'), leaf('plum'))))",
+        "struct('$pl:call:leaves_by_append/2:bf', branch(leaf('pear'), leaf('quince')))",
+        "struct('$pl:call:leaves_by_append/2:bf', 'empty')",
+        "struct('$pl:call:leaves_by_append/2:bf', branch(leaf('plum'), leaf('plum')))",
+        "struct('$pl:call:leaves_by_append/2:bf', leaf('pear'))",
+        "struct('$pl:call:leaves_by_append/2:bf', leaf('plum'))",
+        "struct('$pl:call:leaves_by_append/2:bf', leaf('quince'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:3', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:2:3', leaf('plum'), leaf('plum'), ['plum'], ['plum'])",
+        "struct('$pl:sup:2:3', leaf('pear'), leaf('quince'), ['pear'], ['quince'])",
+        "struct('$pl:sup:2:3', 'empty', branch(leaf('plum'), leaf('plum')), [], ['plum', 'plum'])",
+        "struct('$pl:sup:2:3', branch(leaf('pear'), leaf('quince')), leaf('plum'), ['pear', 'quince'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "append(A, B, C)",
+      "facts": [
+        "append([], ['plum'], ['plum'])",
+        "append(['plum'], ['plum'], ['plum', 'plum'])",
+        "append([], ['quince'], ['quince'])",
+        "append(['pear'], ['quince'], ['pear', 'quince'])",
+        "append([], ['plum', 'plum'], ['plum', 'plum'])",
+        "append(['quince'], ['plum'], ['quince', 'plum'])",
+        "append(['pear', 'quince'], ['plum'], ['pear', 'quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:2:1', branch(leaf('pear'), leaf('quince')), leaf('plum'))",
+        "struct('$pl:sup:2:1', 'empty', branch(leaf('plum'), leaf('plum')))",
+        "struct('$pl:sup:2:1', leaf('pear'), leaf('quince'))",
+        "struct('$pl:sup:2:1', leaf('plum'), leaf('plum'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:2', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:2:2', 'empty', branch(leaf('plum'), leaf('plum')), [])",
+        "struct('$pl:sup:2:2', leaf('pear'), leaf('quince'), ['pear'])",
+        "struct('$pl:sup:2:2', leaf('plum'), leaf('plum'), ['plum'])",
+        "struct('$pl:sup:2:2', branch(leaf('pear'), leaf('quince')), leaf('plum'), ['pear', 'quince'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:append/3:bbf', A, B)",
+      "facts": [
+        "struct('$pl:call:append/3:bbf', ['plum'], ['plum'])",
+        "struct('$pl:call:append/3:bbf', [], ['plum'])",
+        "struct('$pl:call:append/3:bbf', ['pear'], ['quince'])",
+        "struct('$pl:call:append/3:bbf', [], ['quince'])",
+        "struct('$pl:call:append/3:bbf', [], ['plum', 'plum'])",
+        "struct('$pl:call:append/3:bbf', ['pear', 'quince'], ['plum'])",
+        "struct('$pl:call:append/3:bbf', ['quince'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:9:1', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:9:1', 'plum', [], ['plum'])",
+        "struct('$pl:sup:9:1', 'pear', [], ['quince'])",
+        "struct('$pl:sup:9:1', 'pear', ['quince'], ['plum'])",
+        "struct('$pl:sup:9:1', 'quince', [], ['plum'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:3:1', A)",
+      "facts": [
+        "struct('$pl:sup:3:1', branch('empty', branch(leaf('plum'), leaf('plum'))))",
+        "struct('$pl:sup:3:1', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "leaf_prefix(A, B, C)",
+      "facts": [
+        "leaf_prefix(leaf('pear'), ['pear', 'packed'], ['packed'])",
+        "leaf_prefix('empty', [], [])",
+        "leaf_prefix(leaf('plum'), ['plum'], [])",
+        "leaf_prefix(leaf('plum'), ['plum', 'plum'], ['plum'])",
+        "leaf_prefix(branch(leaf('plum'), leaf('plum')), ['plum', 'plum'], [])",
+        "leaf_prefix('empty', ['plum', 'plum'], ['plum', 'plum'])",
+        "leaf_prefix(leaf('quince'), ['quince', 'plum'], ['plum'])",
+        "leaf_prefix(branch('empty', branch(leaf('plum'), leaf('plum'))), ['plum', 'plum'], [])",
+        "leaf_prefix(leaf('pear'), ['pear', 'quince', 'plum'], ['quince', 'plum'])",
+        "leaf_prefix(branch(leaf('pear'), leaf('quince')), ['pear', 'quince', 'plum'], ['plum'])",
+        "leaf_prefix(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), ['pear', 'quince', 'plum'], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:7:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:7:1', 'empty', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:leaves/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:leaves/2:bf', branch('empty', branch(leaf('plum'), leaf('plum'))))",
+        "struct('$pl:call:leaves/2:bf', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:leaf_prefix/3:bfb', A, B)",
+      "facts": [
+        "struct('$pl:call:leaf_prefix/3:bfb', branch('empty', branch(leaf('plum'), leaf('plum'))), [])",
+        "struct('$pl:call:leaf_prefix/3:bfb', branch(leaf('plum'), leaf('plum')), [])",
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('plum'), [])",
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('plum'), ['plum'])",
+        "struct('$pl:call:leaf_prefix/3:bfb', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), [])",
+        "struct('$pl:call:leaf_prefix/3:bfb', branch(leaf('pear'), leaf('quince')), ['plum'])",
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('quince'), ['plum'])",
+        "struct('$pl:call:leaf_prefix/3:bfb', 'empty', ['plum', 'plum'])",
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('pear'), ['quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:6:2', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:6:2', leaf('plum'), leaf('plum'), [], ['plum'])",
+        "struct('$pl:sup:6:2', branch(leaf('pear'), leaf('quince')), leaf('plum'), [], ['plum'])",
+        "struct('$pl:sup:6:2', 'empty', branch(leaf('plum'), leaf('plum')), [], ['plum', 'plum'])",
+        "struct('$pl:sup:6:2', leaf('pear'), leaf('quince'), ['plum'], ['quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:leaf_prefix/3:bbb', A, B, C)",
+      "facts": [
+        "struct('$pl:call:leaf_prefix/3:bbb', 'empty', [], [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:12:2', A, B, C, D, E)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:6:1', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:6:1', 'empty', branch(leaf('plum'), leaf('plum')), [])",
+        "struct('$pl:sup:6:1', leaf('plum'), leaf('plum'), [])",
+        "struct('$pl:sup:6:1', branch(leaf('pear'), leaf('quince')), leaf('plum'), [])",
+        "struct('$pl:sup:6:1', leaf('pear'), leaf('quince'), ['plum'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:12:1', A, B, C, D)",
+      "facts": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, [['pear', 'quince', 'plum'], ['pear', 'quince', 'plum']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "comparison('mixed', C, D)",
+      "answers": [
+        "comparison('mixed', ['pear', 'quince', 'plum'], ['pear', 'quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaves_by_append(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), E)",
+      "answers": [
+        "leaves_by_append(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), ['pear', 'quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaves(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), F)",
+      "answers": [
+        "leaves(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), ['pear', 'quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaves_by_append(branch('empty', branch(leaf('plum'), leaf('plum'))), E)",
+      "answers": [
+        "leaves_by_append(branch('empty', branch(leaf('plum'), leaf('plum'))), ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaves(branch('empty', branch(leaf('plum'), leaf('plum'))), F)",
+      "answers": [
+        "leaves(branch('empty', branch(leaf('plum'), leaf('plum'))), ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:leaves_by_append/2:bf', leaf(G))",
+      "answers": [
+        "struct('$pl:call:leaves_by_append/2:bf', leaf('pear'))",
+        "struct('$pl:call:leaves_by_append/2:bf', leaf('plum'))",
+        "struct('$pl:call:leaves_by_append/2:bf', leaf('quince'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:3', H, I, J, K)",
+      "answers": [
+        "struct('$pl:sup:2:3', leaf('plum'), leaf('plum'), ['plum'], ['plum'])",
+        "struct('$pl:sup:2:3', leaf('pear'), leaf('quince'), ['pear'], ['quince'])",
+        "struct('$pl:sup:2:3', 'empty', branch(leaf('plum'), leaf('plum')), [], ['plum', 'plum'])",
+        "struct('$pl:sup:2:3', branch(leaf('pear'), leaf('quince')), leaf('plum'), ['pear', 'quince'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['plum'], ['plum'], L)",
+      "answers": [
+        "append(['plum'], ['plum'], ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['pear'], ['quince'], L)",
+      "answers": [
+        "append(['pear'], ['quince'], ['pear', 'quince'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], ['plum', 'plum'], L)",
+      "answers": [
+        "append([], ['plum', 'plum'], ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['pear', 'quince'], ['plum'], L)",
+      "answers": [
+        "append(['pear', 'quince'], ['plum'], ['pear', 'quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:1', M, N)",
+      "answers": [
+        "struct('$pl:sup:2:1', branch(leaf('pear'), leaf('quince')), leaf('plum'))",
+        "struct('$pl:sup:2:1', 'empty', branch(leaf('plum'), leaf('plum')))",
+        "struct('$pl:sup:2:1', leaf('pear'), leaf('quince'))",
+        "struct('$pl:sup:2:1', leaf('plum'), leaf('plum'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:2', O, P, Q)",
+      "answers": [
+        "struct('$pl:sup:2:2', 'empty', branch(leaf('plum'), leaf('plum')), [])",
+        "struct('$pl:sup:2:2', leaf('pear'), leaf('quince'), ['pear'])",
+        "struct('$pl:sup:2:2', leaf('plum'), leaf('plum'), ['plum'])",
+        "struct('$pl:sup:2:2', branch(leaf('pear'), leaf('quince')), leaf('plum'), ['pear', 'quince'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:leaves_by_append/2:bf', branch(R, S))",
+      "answers": [
+        "struct('$pl:call:leaves_by_append/2:bf', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))",
+        "struct('$pl:call:leaves_by_append/2:bf', branch('empty', branch(leaf('plum'), leaf('plum'))))",
+        "struct('$pl:call:leaves_by_append/2:bf', branch(leaf('pear'), leaf('quince')))",
+        "struct('$pl:call:leaves_by_append/2:bf', branch(leaf('plum'), leaf('plum')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaves_by_append(branch(leaf('pear'), leaf('quince')), T)",
+      "answers": [
+        "leaves_by_append(branch(leaf('pear'), leaf('quince')), ['pear', 'quince'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaves_by_append('empty', T)",
+      "answers": [
+        "leaves_by_append('empty', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaves_by_append(leaf('pear'), T)",
+      "answers": [
+        "leaves_by_append(leaf('pear'), ['pear'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaves_by_append(leaf('plum'), T)",
+      "answers": [
+        "leaves_by_append(leaf('plum'), ['plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaves_by_append(branch(leaf('plum'), leaf('plum')), U)",
+      "answers": [
+        "leaves_by_append(branch(leaf('plum'), leaf('plum')), ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaves_by_append(leaf('quince'), U)",
+      "answers": [
+        "leaves_by_append(leaf('quince'), ['quince'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:append/3:bbf', [], V)",
+      "answers": [
+        "struct('$pl:call:append/3:bbf', [], ['plum'])",
+        "struct('$pl:call:append/3:bbf', [], ['quince'])",
+        "struct('$pl:call:append/3:bbf', [], ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:9:1', W, X, Y)",
+      "answers": [
+        "struct('$pl:sup:9:1', 'plum', [], ['plum'])",
+        "struct('$pl:sup:9:1', 'pear', [], ['quince'])",
+        "struct('$pl:sup:9:1', 'pear', ['quince'], ['plum'])",
+        "struct('$pl:sup:9:1', 'quince', [], ['plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], ['plum'], Z)",
+      "answers": [
+        "append([], ['plum'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append([], ['quince'], Z)",
+      "answers": [
+        "append([], ['quince'], ['quince'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "append(['quince'], ['plum'], Z)",
+      "answers": [
+        "append(['quince'], ['plum'], ['quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:append/3:bbf', [A1, ...B1], C1)",
+      "answers": [
+        "struct('$pl:call:append/3:bbf', ['plum'], ['plum'])",
+        "struct('$pl:call:append/3:bbf', ['pear'], ['quince'])",
+        "struct('$pl:call:append/3:bbf', ['pear', 'quince'], ['plum'])",
+        "struct('$pl:call:append/3:bbf', ['quince'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:3:1', D1)",
+      "answers": [
+        "struct('$pl:sup:3:1', branch('empty', branch(leaf('plum'), leaf('plum'))))",
+        "struct('$pl:sup:3:1', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaf_prefix(branch('empty', branch(leaf('plum'), leaf('plum'))), E1, [])",
+      "answers": [
+        "leaf_prefix(branch('empty', branch(leaf('plum'), leaf('plum'))), ['plum', 'plum'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaf_prefix(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), E1, [])",
+      "answers": [
+        "leaf_prefix(branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), ['pear', 'quince', 'plum'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:7:1', F1, G1)",
+      "answers": [
+        "struct('$pl:sup:7:1', 'empty', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaf_prefix('empty', [], [])",
+      "answers": [
+        "leaf_prefix('empty', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:leaves/2:bf', H1)",
+      "answers": [
+        "struct('$pl:call:leaves/2:bf', branch('empty', branch(leaf('plum'), leaf('plum'))))",
+        "struct('$pl:call:leaves/2:bf', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:leaf_prefix/3:bfb', 'empty', I1)",
+      "answers": [
+        "struct('$pl:call:leaf_prefix/3:bfb', 'empty', ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:leaf_prefix/3:bfb', leaf(J1), K1)",
+      "answers": [
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('plum'), [])",
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('plum'), ['plum'])",
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('quince'), ['plum'])",
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('pear'), ['quince', 'plum'])",
+        "struct('$pl:call:leaf_prefix/3:bfb', leaf('pear'), ['packed'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:6:2', L1, M1, N1, O1)",
+      "answers": [
+        "struct('$pl:sup:6:2', leaf('plum'), leaf('plum'), [], ['plum'])",
+        "struct('$pl:sup:6:2', branch(leaf('pear'), leaf('quince')), leaf('plum'), [], ['plum'])",
+        "struct('$pl:sup:6:2', 'empty', branch(leaf('plum'), leaf('plum')), [], ['plum', 'plum'])",
+        "struct('$pl:sup:6:2', leaf('pear'), leaf('quince'), ['plum'], ['quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaf_prefix(leaf('plum'), P1, ['plum'])",
+      "answers": [
+        "leaf_prefix(leaf('plum'), ['plum', 'plum'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaf_prefix(branch(leaf('pear'), leaf('quince')), P1, ['plum'])",
+      "answers": [
+        "leaf_prefix(branch(leaf('pear'), leaf('quince')), ['pear', 'quince', 'plum'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaf_prefix('empty', P1, ['plum', 'plum'])",
+      "answers": [
+        "leaf_prefix('empty', ['plum', 'plum'], ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaf_prefix(leaf('pear'), P1, ['quince', 'plum'])",
+      "answers": [
+        "leaf_prefix(leaf('pear'), ['pear', 'quince', 'plum'], ['quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:leaf_prefix/3:bbb', 'empty', Q1, Q1)",
+      "answers": [
+        "struct('$pl:call:leaf_prefix/3:bbb', 'empty', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:leaf_prefix/3:bbb', leaf(R1), [R1, ...S1], S1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:12:2', T1, U1, V1, W1, X1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:6:1', Y1, Z1, A2)",
+      "answers": [
+        "struct('$pl:sup:6:1', 'empty', branch(leaf('plum'), leaf('plum')), [])",
+        "struct('$pl:sup:6:1', leaf('plum'), leaf('plum'), [])",
+        "struct('$pl:sup:6:1', branch(leaf('pear'), leaf('quince')), leaf('plum'), [])",
+        "struct('$pl:sup:6:1', leaf('pear'), leaf('quince'), ['plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:12:1', B2, C2, D2, E2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:leaf_prefix/3:bfb', branch(F2, G2), H2)",
+      "answers": [
+        "struct('$pl:call:leaf_prefix/3:bfb', branch('empty', branch(leaf('plum'), leaf('plum'))), [])",
+        "struct('$pl:call:leaf_prefix/3:bfb', branch(leaf('plum'), leaf('plum')), [])",
+        "struct('$pl:call:leaf_prefix/3:bfb', branch(branch(leaf('pear'), leaf('quince')), leaf('plum')), [])",
+        "struct('$pl:call:leaf_prefix/3:bfb', branch(leaf('pear'), leaf('quince')), ['plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:leaf_prefix/3:bbb', branch(I2, J2), K2, L2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaf_prefix(branch(leaf('plum'), leaf('plum')), M2, [])",
+      "answers": [
+        "leaf_prefix(branch(leaf('plum'), leaf('plum')), ['plum', 'plum'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaf_prefix(leaf('plum'), M2, [])",
+      "answers": [
+        "leaf_prefix(leaf('plum'), ['plum'], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaf_prefix(leaf('quince'), M2, ['plum'])",
+      "answers": [
+        "leaf_prefix(leaf('quince'), ['quince', 'plum'], ['plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [N2, O2])",
+      "answers": [
+        "struct('$pl:answer', 2, [['plum', 'plum'], ['plum', 'plum']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "comparison('repeated', P2, Q2)",
+      "answers": [
+        "comparison('repeated', ['plum', 'plum'], ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [R2])",
+      "answers": [
+        "struct('$pl:answer', 3, [['pear', 'packed']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaf_prefix(leaf('pear'), S2, ['packed'])",
+      "answers": [
+        "leaf_prefix(leaf('pear'), ['pear', 'packed'], ['packed'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "comparison('mixed', ['pear', 'quince', 'plum'], ['pear', 'quince', 'plum'])",
+      "answers": [
+        "comparison('mixed', ['pear', 'quince', 'plum'], ['pear', 'quince', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "comparison('repeated', ['plum', 'plum'], ['plum', 'plum'])",
+      "answers": [
+        "comparison('repeated', ['plum', 'plum'], ['plum', 'plum'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leaves('empty', [])",
+      "answers": [
+        "leaves('empty', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "comparison('mixed', ['pear', 'quince', 'plum'], ['plum', 'quince', 'pear'])",
+      "answers": []
+    }
+  ]
+}

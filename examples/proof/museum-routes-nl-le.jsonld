@@ -1,0 +1,390 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'routes', 'deuren open', 'ingang', 'binnenplaats', 'galerij')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'routes', 'deuren open', 'binnenplaats', 'oostzaal', 'westzaal')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'routes', 'deuren open', 'galerij', 'westzaal', 'atrium')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'routes', 'atrium gesloten', 'ingang', 'binnenplaats', 'galerij')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'routes', 'atrium gesloten', 'binnenplaats', 'oostzaal', 'westzaal')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'routes', 'atrium gesloten', 'galerij', 'westzaal', 'atrium')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'toegang', 'deuren open')"
+    },
+    {
+      "@type": "Step",
+      "fact": "geeft_toegang_tot_de_tentoonstelling('deuren open', 'oostzaal')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'deuren open'"
+        },
+        {
+          "variable": "X",
+          "value": "'oostzaal'"
+        }
+      ],
+      "uses": [
+        "heeft_een_open_deur_naar_de_tentoonstelling('deuren open', 'oostzaal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'oostzaal')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'atrium gesloten'"
+        },
+        {
+          "variable": "X",
+          "value": "'oostzaal'"
+        }
+      ],
+      "uses": [
+        "heeft_een_open_deur_naar_de_tentoonstelling('atrium gesloten', 'oostzaal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "geeft_toegang_tot_de_tentoonstelling('deuren open', 'westzaal')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'deuren open'"
+        },
+        {
+          "variable": "X",
+          "value": "'westzaal'"
+        }
+      ],
+      "uses": [
+        "heeft_een_open_deur_naar_de_tentoonstelling('deuren open', 'westzaal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'westzaal')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'atrium gesloten'"
+        },
+        {
+          "variable": "X",
+          "value": "'westzaal'"
+        }
+      ],
+      "uses": [
+        "heeft_een_open_deur_naar_de_tentoonstelling('atrium gesloten', 'westzaal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "geeft_toegang_tot_de_tentoonstelling('deuren open', 'atrium')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'deuren open'"
+        },
+        {
+          "variable": "X",
+          "value": "'atrium'"
+        }
+      ],
+      "uses": [
+        "heeft_een_open_deur_naar_de_tentoonstelling('deuren open', 'atrium')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "geeft_toegang_tot_de_tentoonstelling('deuren open', 'binnenplaats')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'deuren open'"
+        },
+        {
+          "variable": "X",
+          "value": "'binnenplaats'"
+        },
+        {
+          "variable": "Y",
+          "value": "'oostzaal'"
+        },
+        {
+          "variable": "Z",
+          "value": "'westzaal'"
+        }
+      ],
+      "uses": [
+        "leidt_naar_of_naar('deuren open', 'binnenplaats', 'oostzaal', 'westzaal')",
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'oostzaal')",
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'westzaal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'binnenplaats')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'atrium gesloten'"
+        },
+        {
+          "variable": "X",
+          "value": "'binnenplaats'"
+        },
+        {
+          "variable": "Y",
+          "value": "'oostzaal'"
+        },
+        {
+          "variable": "Z",
+          "value": "'westzaal'"
+        }
+      ],
+      "uses": [
+        "leidt_naar_of_naar('atrium gesloten', 'binnenplaats', 'oostzaal', 'westzaal')",
+        "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'oostzaal')",
+        "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'westzaal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "geeft_toegang_tot_de_tentoonstelling('deuren open', 'galerij')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'deuren open'"
+        },
+        {
+          "variable": "X",
+          "value": "'galerij'"
+        },
+        {
+          "variable": "Y",
+          "value": "'westzaal'"
+        },
+        {
+          "variable": "Z",
+          "value": "'atrium'"
+        }
+      ],
+      "uses": [
+        "leidt_naar_of_naar('deuren open', 'galerij', 'westzaal', 'atrium')",
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'westzaal')",
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'atrium')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "geeft_toegang_tot_de_tentoonstelling('deuren open', 'ingang')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'deuren open'"
+        },
+        {
+          "variable": "X",
+          "value": "'ingang'"
+        },
+        {
+          "variable": "Y",
+          "value": "'binnenplaats'"
+        },
+        {
+          "variable": "Z",
+          "value": "'galerij'"
+        }
+      ],
+      "uses": [
+        "leidt_naar_of_naar('deuren open', 'ingang', 'binnenplaats', 'galerij')",
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'binnenplaats')",
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'galerij')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "geeft_toegang_tot_de_tentoonstelling(A, B)",
+      "facts": [
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'oostzaal')",
+        "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'oostzaal')",
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'westzaal')",
+        "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'westzaal')",
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'atrium')",
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'binnenplaats')",
+        "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'binnenplaats')",
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'galerij')",
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'ingang')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'routes', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'routes', 'deuren open', 'ingang', 'binnenplaats', 'galerij')",
+        "struct('le:answer', 'routes', 'deuren open', 'binnenplaats', 'oostzaal', 'westzaal')",
+        "struct('le:answer', 'routes', 'deuren open', 'galerij', 'westzaal', 'atrium')",
+        "struct('le:answer', 'routes', 'atrium gesloten', 'ingang', 'binnenplaats', 'galerij')",
+        "struct('le:answer', 'routes', 'atrium gesloten', 'binnenplaats', 'oostzaal', 'westzaal')",
+        "struct('le:answer', 'routes', 'atrium gesloten', 'galerij', 'westzaal', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leidt_naar_of_naar('deuren open', E, F, G)",
+      "answers": [
+        "leidt_naar_of_naar('deuren open', 'ingang', 'binnenplaats', 'galerij')",
+        "leidt_naar_of_naar('deuren open', 'binnenplaats', 'oostzaal', 'westzaal')",
+        "leidt_naar_of_naar('deuren open', 'galerij', 'westzaal', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leidt_naar_of_naar('atrium gesloten', E, F, G)",
+      "answers": [
+        "leidt_naar_of_naar('atrium gesloten', 'ingang', 'binnenplaats', 'galerij')",
+        "leidt_naar_of_naar('atrium gesloten', 'binnenplaats', 'oostzaal', 'westzaal')",
+        "leidt_naar_of_naar('atrium gesloten', 'galerij', 'westzaal', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'toegang', H)",
+      "answers": [
+        "struct('le:answer', 'toegang', 'deuren open')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bereikt_gegarandeerd_de_tentoonstelling('deuren open', 'alex')",
+      "answers": [
+        "bereikt_gegarandeerd_de_tentoonstelling('deuren open', 'alex')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "geeft_toegang_tot_de_tentoonstelling('deuren open', 'ingang')",
+      "answers": [
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'ingang')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bereikt_gegarandeerd_de_tentoonstelling('atrium gesloten', 'alex')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'ingang')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leidt_naar_of_naar(I, J, K, L)",
+      "answers": [
+        "leidt_naar_of_naar('deuren open', 'ingang', 'binnenplaats', 'galerij')",
+        "leidt_naar_of_naar('atrium gesloten', 'ingang', 'binnenplaats', 'galerij')",
+        "leidt_naar_of_naar('deuren open', 'binnenplaats', 'oostzaal', 'westzaal')",
+        "leidt_naar_of_naar('atrium gesloten', 'binnenplaats', 'oostzaal', 'westzaal')",
+        "leidt_naar_of_naar('deuren open', 'galerij', 'westzaal', 'atrium')",
+        "leidt_naar_of_naar('atrium gesloten', 'galerij', 'westzaal', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "geeft_toegang_tot_de_tentoonstelling('deuren open', 'binnenplaats')",
+      "answers": [
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'binnenplaats')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "geeft_toegang_tot_de_tentoonstelling('deuren open', 'galerij')",
+      "answers": [
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'galerij')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'binnenplaats')",
+      "answers": [
+        "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'binnenplaats')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'galerij')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "geeft_toegang_tot_de_tentoonstelling('deuren open', 'oostzaal')",
+      "answers": [
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'oostzaal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "geeft_toegang_tot_de_tentoonstelling('deuren open', 'westzaal')",
+      "answers": [
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'westzaal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'oostzaal')",
+      "answers": [
+        "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'oostzaal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'westzaal')",
+      "answers": [
+        "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'westzaal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "geeft_toegang_tot_de_tentoonstelling('deuren open', 'atrium')",
+      "answers": [
+        "geeft_toegang_tot_de_tentoonstelling('deuren open', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "geeft_toegang_tot_de_tentoonstelling('atrium gesloten', 'atrium')",
+      "answers": []
+    }
+  ]
+}

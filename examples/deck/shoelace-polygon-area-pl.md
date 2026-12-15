@@ -2,7 +2,7 @@
 
 *Tabled recursion over a list of points sums the cross products of neighbouring points into an oriented area.*
 
-[shoelace-polygon-area-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/shoelace-polygon-area-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shoelace-polygon-area-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shoelace-polygon-area-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shoelace-polygon-area-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=shoelace-polygon-area-pl)
+[shoelace-polygon-area-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/shoelace-polygon-area-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/shoelace-polygon-area-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/shoelace-polygon-area-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/shoelace-polygon-area-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=shoelace-polygon-area-pl)
 
 ## The question
 
@@ -69,5 +69,5 @@ step, which the checker evaluates again.
 ```sh
 node bin/eyemind.js examples/shoelace-polygon-area-pl.pl
 node bin/eyemind.js --proof examples/shoelace-polygon-area-pl.pl
-node bin/eyemind.js --check-proof examples/proof/shoelace-polygon-area-pl.js examples/shoelace-polygon-area-pl.pl
+node bin/eyemind.js --check-proof examples/proof/shoelace-polygon-area-pl.jsonld examples/shoelace-polygon-area-pl.pl
 ```

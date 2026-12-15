@@ -1,0 +1,31 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vacker')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'vacker')",
+      "answers": [
+        "struct('le:answer', 'vacker')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_vacker', 'Bubblan')",
+      "answers": [
+        "struct('är_vacker', 'Bubblan')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_egenskapen_eller('Bubblan', A, B)",
+      "answers": [
+        "har_egenskapen_eller('Bubblan', 'grön', 'blå')"
+      ]
+    }
+  ]
+}

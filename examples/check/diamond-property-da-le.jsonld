@@ -1,0 +1,19 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 7,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'møder', 'samlet forgrening', 'spids')",
+    "struct('le:answer', 'diamanter', 'samlet forgrening', 'oprindelig', 'opfyldt')",
+    "struct('le:answer', 'diamanter', 'samlet forgrening', 'refleksiv lukning', 'opfyldt')",
+    "struct('le:answer', 'diamanter', 'enlig kant', 'refleksiv lukning', 'opfyldt')",
+    "struct('le:answer', 'diamanter', 'enlig kant', 'oprindelig', 'brudt')",
+    "struct('le:answer', 'diamanter', 'åben forgrening', 'oprindelig', 'brudt')",
+    "struct('le:answer', 'diamanter', 'åben forgrening', 'refleksiv lukning', 'brudt')"
+  ],
+  "halted": false,
+  "failures": []
+}

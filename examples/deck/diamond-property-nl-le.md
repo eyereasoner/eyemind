@@ -1,6 +1,6 @@
 # Diamanteigenschap
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-en-le)
 
@@ -36,5 +36,5 @@ Het oordeel **checked** bevestigt dat de afsluiting een losse pijl herstelt, de 
 
 ```sh
 node bin/eyemind.js examples/diamond-property-nl.le
-node bin/eyemind.js --check-proof examples/proof/diamond-property-nl-le.js examples/diamond-property-nl.le
+node bin/eyemind.js --check-proof examples/proof/diamond-property-nl-le.jsonld examples/diamond-property-nl.le
 ```

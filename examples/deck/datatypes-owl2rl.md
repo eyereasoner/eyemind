@@ -1,6 +1,6 @@
 # Exact OWL numeric values
 
-[source](https://github.com/eyereasoner/eyemind/blob/main/examples/datatypes-owl2rl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/datatypes-owl2rl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/datatypes-owl2rl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/datatypes-owl2rl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=datatypes-owl2rl)
+[source](https://github.com/eyereasoner/eyemind/blob/main/examples/datatypes-owl2rl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/datatypes-owl2rl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/datatypes-owl2rl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/datatypes-owl2rl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=datatypes-owl2rl)
 
 ---
 
@@ -42,7 +42,7 @@ conflict reports are conclusions too; exit code 0 means evaluation completed.
 node bin/eyemind.js --owl2rl examples/datatypes-owl2rl.ttl
 node bin/eyemind.js --owl2rl --program --to jrl examples/datatypes-owl2rl.ttl > /tmp/datatypes-owl2rl.jsonld
 node bin/eyemind.js --to turtle /tmp/datatypes-owl2rl.jsonld
-node bin/eyemind.js --owl2rl --check-proof examples/proof/datatypes-owl2rl.js examples/datatypes-owl2rl.ttl
+node bin/eyemind.js --owl2rl --check-proof examples/proof/datatypes-owl2rl.jsonld examples/datatypes-owl2rl.ttl
 ```
 
 Change 129 to 127: the byte range conflict disappears. This example demonstrates the documented datatype subset; it does not establish complete OWL datatype support.

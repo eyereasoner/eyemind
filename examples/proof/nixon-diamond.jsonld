@@ -1,0 +1,138 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Nonpacifist'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Pacifist'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Republican'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Nonpacifist'), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "V_person",
+          "value": "iri('http://example.org/defaults#nixon')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Republican'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Republican'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Pacifist'), 'default_graph')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "V_person",
+          "value": "iri('http://example.org/defaults#ada')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')",
+        "not(ls_pattern1(iri('http://example.org/defaults#ada')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Nonpacifist'), 'default_graph')",
+        "rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Pacifist'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Nonpacifist'), 'default_graph')",
+        "result_rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Pacifist'), 'default_graph')",
+        "result_rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')",
+        "result_rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')",
+        "result_rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Republican'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(E, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), F, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Nonpacifist'), 'default_graph')",
+        "rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Pacifist'), 'default_graph')",
+        "rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')",
+        "rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')",
+        "rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Republican'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(G, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Republican'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Republican'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(H, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')",
+        "rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/defaults#ada'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Nonpacifist'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/defaults#nixon'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/defaults#nixon'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Nonpacifist'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Nonpacifist'), 'default_graph')"
+      ]
+    }
+  ]
+}

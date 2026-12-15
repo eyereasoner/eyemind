@@ -1,6 +1,6 @@
 # O Carocha
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-pt-le.js) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-pt-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle-pt-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-pt-le.jsonld) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-pt-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle-pt-le)
 
 [Todas as versões linguísticas](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
 
@@ -30,5 +30,5 @@ O veredicto **checked** confirma que a conclusão vale para ambas as cores.
 
 ```sh
 node bin/eyemind.js examples/beetle-pt.le
-node bin/eyemind.js --check-proof examples/proof/beetle-pt-le.js examples/beetle-pt.le
+node bin/eyemind.js --check-proof examples/proof/beetle-pt-le.jsonld examples/beetle-pt.le
 ```

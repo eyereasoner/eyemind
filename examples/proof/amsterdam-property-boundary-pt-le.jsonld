@@ -1,0 +1,149 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'árvores', 'árvore-centro', 'licitude', 'consentimento-vizinho')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'árvores', 'árvore-centro', 'direito-de-oposição', 'mais-alta-que-muro-divisório')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'árvores', 'árvore-centro', 'indemnização', 'data-interpelação')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'árvores', 'árvore-exterior', 'licitude', 'consentimento-vizinho')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'árvores', 'árvore-exterior', 'direito-de-oposição', 'mais-alta-que-muro-divisório')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'em-falta', 'árvores', 'árvore-exterior', 'indemnização', 'data-interpelação')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centímetros', 'árvores', 'árvore-centro', 100, 'fictieve APV 2.75')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centímetros', 'árvores', 'árvore-exterior', 200, 'BW 5:42 lid 2')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'metros', 'árvores', 'árvore-centro', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'metros', 'árvores', 'árvore-exterior', 2)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'centímetros', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'centímetros', 'árvores', 'árvore-centro', 100, 'fictieve APV 2.75')",
+        "struct('le:answer', 'centímetros', 'árvores', 'árvore-exterior', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('recebe_uma_distância_mínima_de_centímetros_com_base_em', 'árvores', E, F, G)",
+      "answers": [
+        "struct('recebe_uma_distância_mínima_de_centímetros_com_base_em', 'árvores', 'árvore-centro', 100, 'fictieve APV 2.75')",
+        "struct('recebe_uma_distância_mínima_de_centímetros_com_base_em', 'árvores', 'árvore-exterior', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('recebe_localmente_uma_distância_de_centímetros_com_base_em', 'árvores', H, I, J)",
+      "answers": [
+        "struct('recebe_localmente_uma_distância_de_centímetros_com_base_em', 'árvores', 'árvore-centro', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('recebe_localmente_uma_distância_de_centímetros_com_base_em', 'árvores', 'árvore-centro', _10, _11)",
+      "answers": [
+        "struct('recebe_localmente_uma_distância_de_centímetros_com_base_em', 'árvores', 'árvore-centro', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('recebe_localmente_uma_distância_de_centímetros_com_base_em', 'árvores', 'árvore-exterior', _10, _11)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'metros', M, N, O)",
+      "answers": [
+        "struct('le:answer', 'metros', 'árvores', 'árvore-centro', 1)",
+        "struct('le:answer', 'metros', 'árvores', 'árvore-exterior', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('recebe_uma_distância_mínima_em_metros_de', 'árvores', P, Q)",
+      "answers": [
+        "struct('recebe_uma_distância_mínima_em_metros_de', 'árvores', 'árvore-centro', 1)",
+        "struct('recebe_uma_distância_mínima_em_metros_de', 'árvores', 'árvore-exterior', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 100, 100, R)",
+      "answers": [
+        "struct('le:divide', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 100, 100, S)",
+      "answers": [
+        "struct('le:quotient', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 200, 100, R)",
+      "answers": [
+        "struct('le:divide', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 200, 100, T)",
+      "answers": [
+        "struct('le:quotient', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'em-falta', U, V, W, X)",
+      "answers": [
+        "struct('le:answer', 'em-falta', 'árvores', 'árvore-centro', 'licitude', 'consentimento-vizinho')",
+        "struct('le:answer', 'em-falta', 'árvores', 'árvore-centro', 'direito-de-oposição', 'mais-alta-que-muro-divisório')",
+        "struct('le:answer', 'em-falta', 'árvores', 'árvore-centro', 'indemnização', 'data-interpelação')",
+        "struct('le:answer', 'em-falta', 'árvores', 'árvore-exterior', 'licitude', 'consentimento-vizinho')",
+        "struct('le:answer', 'em-falta', 'árvores', 'árvore-exterior', 'direito-de-oposição', 'mais-alta-que-muro-divisório')",
+        "struct('le:answer', 'em-falta', 'árvores', 'árvore-exterior', 'indemnização', 'data-interpelação')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_em_falta_para_o_dado('árvores', Y, Z, A1)",
+      "answers": [
+        "tem_em_falta_para_o_dado('árvores', 'árvore-centro', 'licitude', 'consentimento-vizinho')",
+        "tem_em_falta_para_o_dado('árvores', 'árvore-centro', 'direito-de-oposição', 'mais-alta-que-muro-divisório')",
+        "tem_em_falta_para_o_dado('árvores', 'árvore-centro', 'indemnização', 'data-interpelação')",
+        "tem_em_falta_para_o_dado('árvores', 'árvore-exterior', 'licitude', 'consentimento-vizinho')",
+        "tem_em_falta_para_o_dado('árvores', 'árvore-exterior', 'direito-de-oposição', 'mais-alta-que-muro-divisório')",
+        "tem_em_falta_para_o_dado('árvores', 'árvore-exterior', 'indemnização', 'data-interpelação')"
+      ]
+    }
+  ]
+}

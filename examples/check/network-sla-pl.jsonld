@@ -1,0 +1,20 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 8,
+  "steps": 20,
+  "answers": [
+    "struct('$pl:check', 4)",
+    "struct('$pl:answer', 1, ['edge_path', 47.0])",
+    "struct('$pl:answer', 2, ['edge_path', 'sla_compliant'])",
+    "struct('$pl:answer', 3, ['edge_path', struct('$string', 'path latency including jitter is below the SLA limit')])",
+    "struct('$pl:check', 5)",
+    "struct('$pl:check', 6)",
+    "struct('$pl:check', 7)",
+    "struct('$pl:check', 8)"
+  ],
+  "halted": false,
+  "failures": []
+}

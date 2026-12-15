@@ -1,0 +1,22 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 10,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'linhas', 'matriz-válida', 'alpha', [80, 15, 5])",
+    "struct('le:answer', 'linhas', 'matriz-válida', 'beta', [10, 70, 20])",
+    "struct('le:answer', 'linhas', 'matriz-válida', 'gamma', [25, 25, 50])",
+    "struct('le:answer', 'linhas', 'linha-incompleta', 'alpha', [80, 15, 5])",
+    "struct('le:answer', 'linhas', 'linha-incompleta', 'gamma', [25, 25, 50])",
+    "struct('le:answer', 'passos', 'matriz-válida', 0, [60, 30, 10], 100)",
+    "struct('le:answer', 'passos', 'matriz-válida', 1, [5350, 3250, 1400], 10000)",
+    "struct('le:answer', 'passos', 'matriz-válida', 2, [495500, 342750, 161750], 1000000)",
+    "struct('le:answer', 'passos', 'matriz-válida', 3, [47111250, 35468750, 17420000], 100000000)",
+    "struct('le:answer', 'passos', 'linha-incompleta', 0, [60, 30, 10], 100)"
+  ],
+  "halted": false,
+  "failures": []
+}

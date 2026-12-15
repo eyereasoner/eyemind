@@ -2,7 +2,7 @@
 
 *Generate and test over start times finds the minimum makespan of three jobs on two machines.*
 
-[job-shop-scheduling-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/job-shop-scheduling-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/job-shop-scheduling-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/job-shop-scheduling-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/job-shop-scheduling-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=job-shop-scheduling-pl)
+[job-shop-scheduling-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/job-shop-scheduling-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/job-shop-scheduling-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/job-shop-scheduling-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/job-shop-scheduling-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=job-shop-scheduling-pl)
 
 ## The question
 
@@ -79,5 +79,5 @@ firing, recomputing the end times and comparisons.
 ```sh
 node bin/eyemind.js examples/job-shop-scheduling-pl.pl
 node bin/eyemind.js --proof examples/job-shop-scheduling-pl.pl
-node bin/eyemind.js --check-proof examples/proof/job-shop-scheduling-pl.js examples/job-shop-scheduling-pl.pl
+node bin/eyemind.js --check-proof examples/proof/job-shop-scheduling-pl.jsonld examples/job-shop-scheduling-pl.pl
 ```

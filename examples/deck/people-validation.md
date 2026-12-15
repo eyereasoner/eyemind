@@ -1,6 +1,6 @@
 # Validating a directory with SHACL shapes
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/people-validation.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/people-validation.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/people-validation.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/people-validation.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/people-validation.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=people-validation)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/people-validation.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/people-validation.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/people-validation.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/people-validation.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/people-validation.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=people-validation)
 
 ## The question
 
@@ -54,5 +54,5 @@ rests on the data. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/people-validation.jsonld examples/data/people-validation.jsonld
 node bin/eyemind.js --proof examples/people-validation.jsonld examples/data/people-validation.jsonld
-node bin/eyemind.js --check-proof examples/proof/people-validation.js examples/people-validation.jsonld examples/data/people-validation.jsonld
+node bin/eyemind.js --check-proof examples/proof/people-validation.jsonld examples/people-validation.jsonld examples/data/people-validation.jsonld
 ```

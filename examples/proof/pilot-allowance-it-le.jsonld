@@ -1,0 +1,54 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'esiti', 'casi di prova', 'domanda di prova', 'accolta')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'esiti', 'casi di prova', 'caso alla soglia', 'respinta')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'importi', 'casi di prova', 'domanda di prova', 1234568)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'importi', 'casi di prova', 'caso alla soglia', 0)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'esiti', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'esiti', 'casi di prova', 'domanda di prova', 'accolta')",
+        "struct('le:answer', 'esiti', 'casi di prova', 'caso alla soglia', 'respinta')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('riceve_l’_esito', 'casi di prova', D, E)",
+      "answers": [
+        "struct('riceve_l’_esito', 'casi di prova', 'domanda di prova', 'accolta')",
+        "struct('riceve_l’_esito', 'casi di prova', 'caso alla soglia', 'respinta')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'importi', F, G, H)",
+      "answers": [
+        "struct('le:answer', 'importi', 'casi di prova', 'domanda di prova', 1234568)",
+        "struct('le:answer', 'importi', 'casi di prova', 'caso alla soglia', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('riceve_un’_integrazione_di_centesimi_di_un_centesimo_di_euro', 'casi di prova', I, J)",
+      "answers": [
+        "struct('riceve_un’_integrazione_di_centesimi_di_un_centesimo_di_euro', 'casi di prova', 'domanda di prova', 1234568)",
+        "struct('riceve_un’_integrazione_di_centesimi_di_un_centesimo_di_euro', 'casi di prova', 'caso alla soglia', 0)"
+      ]
+    }
+  ]
+}

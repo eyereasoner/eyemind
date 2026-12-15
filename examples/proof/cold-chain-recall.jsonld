@@ -1,0 +1,587 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "conflicting_sample('handover_a', 'batch_a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "selected_reading('logger_a', 'batch_a', 94)"
+    },
+    {
+      "@type": "Claim",
+      "term": "selected_reading('logger_b', 'batch_b', 75)"
+    },
+    {
+      "@type": "Claim",
+      "term": "quarantine('batch_a', 'logger_a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "notify('north_depot', 'batch_a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "notify('station_shop', 'batch_a')"
+    },
+    {
+      "@type": "Claim",
+      "term": "inspection_task('batch_a', 'logger_a', skolem(18, 'Task', ['batch_a', 'logger_a']))"
+    },
+    {
+      "@type": "Step",
+      "fact": "selected_reading('logger_a', 'batch_a', 94)",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Id",
+          "value": "'logger_a'"
+        },
+        {
+          "variable": "_0",
+          "value": "'handover_a'"
+        },
+        {
+          "variable": "Batch",
+          "value": "'batch_a'"
+        },
+        {
+          "variable": "_1",
+          "value": "'calibrated_logger'"
+        },
+        {
+          "variable": "Temperature",
+          "value": "94"
+        }
+      ],
+      "uses": [
+        "current_reading('logger_a', 'handover_a', 'batch_a', 'calibrated_logger', 94)",
+        "not(superseded('logger_a'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "current_reading('logger_a', 'handover_a', 'batch_a', 'calibrated_logger', 94)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Id",
+          "value": "'logger_a'"
+        },
+        {
+          "variable": "Sample",
+          "value": "'handover_a'"
+        },
+        {
+          "variable": "Batch",
+          "value": "'batch_a'"
+        },
+        {
+          "variable": "Sequence",
+          "value": "44"
+        },
+        {
+          "variable": "Sensor",
+          "value": "'calibrated_logger'"
+        },
+        {
+          "variable": "Temperature",
+          "value": "94"
+        },
+        {
+          "variable": "Committed",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "observation('logger_a', 'handover_a', 'batch_a', 44, 'calibrated_logger', 94)",
+        "checkpoint(42)",
+        "gt(44, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "selected_reading('logger_b', 'batch_b', 75)",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Id",
+          "value": "'logger_b'"
+        },
+        {
+          "variable": "_0",
+          "value": "'handover_b'"
+        },
+        {
+          "variable": "Batch",
+          "value": "'batch_b'"
+        },
+        {
+          "variable": "_1",
+          "value": "'calibrated_logger'"
+        },
+        {
+          "variable": "Temperature",
+          "value": "75"
+        }
+      ],
+      "uses": [
+        "current_reading('logger_b', 'handover_b', 'batch_b', 'calibrated_logger', 75)",
+        "not(superseded('logger_b'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "current_reading('logger_b', 'handover_b', 'batch_b', 'calibrated_logger', 75)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Id",
+          "value": "'logger_b'"
+        },
+        {
+          "variable": "Sample",
+          "value": "'handover_b'"
+        },
+        {
+          "variable": "Batch",
+          "value": "'batch_b'"
+        },
+        {
+          "variable": "Sequence",
+          "value": "45"
+        },
+        {
+          "variable": "Sensor",
+          "value": "'calibrated_logger'"
+        },
+        {
+          "variable": "Temperature",
+          "value": "75"
+        },
+        {
+          "variable": "Committed",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "observation('logger_b', 'handover_b', 'batch_b', 45, 'calibrated_logger', 75)",
+        "checkpoint(42)",
+        "gt(45, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "current_reading('handheld_a', 'handover_a', 'batch_a', 'handheld', 72)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Id",
+          "value": "'handheld_a'"
+        },
+        {
+          "variable": "Sample",
+          "value": "'handover_a'"
+        },
+        {
+          "variable": "Batch",
+          "value": "'batch_a'"
+        },
+        {
+          "variable": "Sequence",
+          "value": "43"
+        },
+        {
+          "variable": "Sensor",
+          "value": "'handheld'"
+        },
+        {
+          "variable": "Temperature",
+          "value": "72"
+        },
+        {
+          "variable": "Committed",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "observation('handheld_a', 'handover_a', 'batch_a', 43, 'handheld', 72)",
+        "checkpoint(42)",
+        "gt(43, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "superseded('handheld_a')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Id",
+          "value": "'handheld_a'"
+        },
+        {
+          "variable": "Sample",
+          "value": "'handover_a'"
+        },
+        {
+          "variable": "Batch",
+          "value": "'batch_a'"
+        },
+        {
+          "variable": "Sensor",
+          "value": "'handheld'"
+        },
+        {
+          "variable": "_0",
+          "value": "72"
+        },
+        {
+          "variable": "_1",
+          "value": "'logger_a'"
+        },
+        {
+          "variable": "OtherSensor",
+          "value": "'calibrated_logger'"
+        },
+        {
+          "variable": "_2",
+          "value": "94"
+        },
+        {
+          "variable": "Priority",
+          "value": "1"
+        },
+        {
+          "variable": "OtherPriority",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "current_reading('handheld_a', 'handover_a', 'batch_a', 'handheld', 72)",
+        "current_reading('logger_a', 'handover_a', 'batch_a', 'calibrated_logger', 94)",
+        "sensor_priority('handheld', 1)",
+        "sensor_priority('calibrated_logger', 2)",
+        "gt(2, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "conflicting_sample('handover_a', 'batch_a')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'handheld_a'"
+        },
+        {
+          "variable": "Sample",
+          "value": "'handover_a'"
+        },
+        {
+          "variable": "Batch",
+          "value": "'batch_a'"
+        },
+        {
+          "variable": "_1",
+          "value": "'handheld'"
+        },
+        {
+          "variable": "Low",
+          "value": "72"
+        },
+        {
+          "variable": "_2",
+          "value": "'logger_a'"
+        },
+        {
+          "variable": "_3",
+          "value": "'calibrated_logger'"
+        },
+        {
+          "variable": "High",
+          "value": "94"
+        },
+        {
+          "variable": "Limit",
+          "value": "80"
+        }
+      ],
+      "uses": [
+        "current_reading('handheld_a', 'handover_a', 'batch_a', 'handheld', 72)",
+        "current_reading('logger_a', 'handover_a', 'batch_a', 'calibrated_logger', 94)",
+        "temperature_limit(80)",
+        "le(72, 80)",
+        "gt(94, 80)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "quarantine('batch_a', 'logger_a')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Id",
+          "value": "'logger_a'"
+        },
+        {
+          "variable": "Batch",
+          "value": "'batch_a'"
+        },
+        {
+          "variable": "Temperature",
+          "value": "94"
+        },
+        {
+          "variable": "Limit",
+          "value": "80"
+        }
+      ],
+      "uses": [
+        "selected_reading('logger_a', 'batch_a', 94)",
+        "temperature_limit(80)",
+        "gt(94, 80)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "notify('north_depot', 'batch_a')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Batch",
+          "value": "'batch_a'"
+        },
+        {
+          "variable": "_0",
+          "value": "'logger_a'"
+        },
+        {
+          "variable": "Site",
+          "value": "'north_depot'"
+        }
+      ],
+      "uses": [
+        "quarantine('batch_a', 'logger_a')",
+        "destination('batch_a', 'north_depot')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "notify('station_shop', 'batch_a')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Batch",
+          "value": "'batch_a'"
+        },
+        {
+          "variable": "_0",
+          "value": "'logger_a'"
+        },
+        {
+          "variable": "Site",
+          "value": "'station_shop'"
+        }
+      ],
+      "uses": [
+        "quarantine('batch_a', 'logger_a')",
+        "destination('batch_a', 'station_shop')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inspection_task('batch_a', 'logger_a', skolem(18, 'Task', ['batch_a', 'logger_a']))",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Batch",
+          "value": "'batch_a'"
+        },
+        {
+          "variable": "Evidence",
+          "value": "'logger_a'"
+        },
+        {
+          "variable": "Task",
+          "value": "skolem(18, 'Task', ['batch_a', 'logger_a'])"
+        }
+      ],
+      "uses": [
+        "quarantine('batch_a', 'logger_a')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "selected_reading(A, B, C)",
+      "facts": [
+        "selected_reading('logger_a', 'batch_a', 94)",
+        "selected_reading('logger_b', 'batch_b', 75)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "current_reading(A, B, C, D, E)",
+      "facts": [
+        "current_reading('handheld_a', 'handover_a', 'batch_a', 'handheld', 72)",
+        "current_reading('logger_a', 'handover_a', 'batch_a', 'calibrated_logger', 94)",
+        "current_reading('logger_b', 'handover_b', 'batch_b', 'calibrated_logger', 75)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "superseded(A)",
+      "facts": [
+        "superseded('handheld_a')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "conflicting_sample(A, B)",
+      "facts": [
+        "conflicting_sample('handover_a', 'batch_a')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "quarantine(A, B)",
+      "facts": [
+        "quarantine('batch_a', 'logger_a')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "notify(A, B)",
+      "facts": [
+        "notify('north_depot', 'batch_a')",
+        "notify('station_shop', 'batch_a')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inspection_task(A, B, C)",
+      "facts": [
+        "inspection_task('batch_a', 'logger_a', skolem(18, 'Task', ['batch_a', 'logger_a']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "selected_reading(A, B, C)",
+      "answers": [
+        "selected_reading('logger_a', 'batch_a', 94)",
+        "selected_reading('logger_b', 'batch_b', 75)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "current_reading(D, _4, F, _6, H)",
+      "answers": [
+        "current_reading('handheld_a', 'handover_a', 'batch_a', 'handheld', 72)",
+        "current_reading('logger_a', 'handover_a', 'batch_a', 'calibrated_logger', 94)",
+        "current_reading('logger_b', 'handover_b', 'batch_b', 'calibrated_logger', 75)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "superseded('handheld_a')",
+      "answers": [
+        "superseded('handheld_a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "superseded('logger_a')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "superseded('logger_b')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "current_reading(I, J, K, L, _12)",
+      "answers": [
+        "current_reading('handheld_a', 'handover_a', 'batch_a', 'handheld', 72)",
+        "current_reading('logger_a', 'handover_a', 'batch_a', 'calibrated_logger', 94)",
+        "current_reading('logger_b', 'handover_b', 'batch_b', 'calibrated_logger', 75)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "current_reading(_13, 'handover_a', 'batch_a', O, _15)",
+      "answers": [
+        "current_reading('handheld_a', 'handover_a', 'batch_a', 'handheld', 72)",
+        "current_reading('logger_a', 'handover_a', 'batch_a', 'calibrated_logger', 94)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "current_reading(_13, 'handover_b', 'batch_b', O, _15)",
+      "answers": [
+        "current_reading('logger_b', 'handover_b', 'batch_b', 'calibrated_logger', 75)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "conflicting_sample(Q, R)",
+      "answers": [
+        "conflicting_sample('handover_a', 'batch_a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "current_reading(_18, T, U, _21, W)",
+      "answers": [
+        "current_reading('handheld_a', 'handover_a', 'batch_a', 'handheld', 72)",
+        "current_reading('logger_a', 'handover_a', 'batch_a', 'calibrated_logger', 94)",
+        "current_reading('logger_b', 'handover_b', 'batch_b', 'calibrated_logger', 75)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "current_reading(_23, 'handover_a', 'batch_a', _24, Z)",
+      "answers": [
+        "current_reading('handheld_a', 'handover_a', 'batch_a', 'handheld', 72)",
+        "current_reading('logger_a', 'handover_a', 'batch_a', 'calibrated_logger', 94)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "current_reading(_23, 'handover_b', 'batch_b', _24, Z)",
+      "answers": [
+        "current_reading('logger_b', 'handover_b', 'batch_b', 'calibrated_logger', 75)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "quarantine(A1, B1)",
+      "answers": [
+        "quarantine('batch_a', 'logger_a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "notify(C1, D1)",
+      "answers": [
+        "notify('north_depot', 'batch_a')",
+        "notify('station_shop', 'batch_a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "quarantine(E1, _31)",
+      "answers": [
+        "quarantine('batch_a', 'logger_a')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inspection_task(G1, H1, I1)",
+      "answers": [
+        "inspection_task('batch_a', 'logger_a', skolem(18, 'Task', ['batch_a', 'logger_a']))"
+      ]
+    }
+  ]
+}

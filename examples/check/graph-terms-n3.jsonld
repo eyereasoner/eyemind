@@ -1,0 +1,21 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 9,
+  "steps": 14,
+  "answers": [
+    "n3_unquote(graph([rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]))",
+    "n3_unquote(graph([rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))]))",
+    "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knowsAbout'), iri('http://example.org/superman'))",
+    "rdf(iri('http://example.org/g1'), iri('http://example.org/isomorphicTo'), iri('http://example.org/g2'))",
+    "rdf(iri('http://example.org/tom'), iri('http://example.org/said'), graph([rdf(iri('http://example.org/tom'), iri('http://example.org/is'), iri('http://example.org/wise'))]))",
+    "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza'))",
+    "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))",
+    "rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))",
+    "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/spaghetti'))"
+  ],
+  "halted": false,
+  "failures": []
+}

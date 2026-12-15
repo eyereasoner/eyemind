@@ -2,7 +2,7 @@
 
 *Norma krajowa daje kwotę wyjściową. Diemen ustala odsetek.*
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-nl-le)
 
@@ -61,7 +61,7 @@ mnożenie i odejmowanie na liczbach całkowitych.
 
 ```sh
 node bin/eyemind.js examples/diemen-social-assistance-pl.le
-node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-pl-le.js examples/diemen-social-assistance-pl.le
+node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-pl-le.jsonld examples/diemen-social-assistance-pl.le
 ```
 
 W scenariuszu `Diemen` zmień kategorię zachowania 2 na 1. Świadczenie

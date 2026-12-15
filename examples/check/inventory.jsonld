@@ -1,0 +1,20 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 8,
+  "steps": 10,
+  "answers": [
+    "rdf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#largest'), 120, 'default_graph')",
+    "rdf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#largest'), 500, 'default_graph')",
+    "rdf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#locations'), 2, 'default_graph')",
+    "rdf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#locations'), 1, 'default_graph')",
+    "rdf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#smallest'), 80, 'default_graph')",
+    "rdf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#smallest'), 500, 'default_graph')",
+    "rdf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#total'), 200, 'default_graph')",
+    "rdf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#total'), 500, 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

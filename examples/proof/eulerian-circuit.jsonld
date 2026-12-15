@@ -1,0 +1,3586 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#openChain'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#sixVertices'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 1, iri('http://example.org/euler#openChain'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 1, iri('http://example.org/euler#openChain'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#disconnected'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#oddDegree'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#circuitExists'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#openChain'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#openChain')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+        "not(unify(iri('http://example.org/euler#openChain'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v5'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v6'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(6)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#openChain')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#openChain'))",
+        "not(unify(iri('http://example.org/euler#openChain'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#openChain'))",
+      "by": "clause(10)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(11)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(12)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v4'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(13)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v6'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(14)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v1'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(15)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v4'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(16)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v6'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(17)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v5'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(18)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v5'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(19)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v6'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(20)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v6'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(21)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v4'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(22)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#openChain')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+        "not(unify(iri('http://example.org/euler#openChain'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#openChain'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#openChain')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#openChain'))",
+        "not(unify(iri('http://example.org/euler#openChain'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#openChain')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#openChain'))",
+        "not(unify(iri('http://example.org/euler#openChain'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#openChain'))",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(8)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(9)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#openChain')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))",
+        "not(unify(iri('http://example.org/euler#openChain'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v5'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v6'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v6'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v4'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#openChain')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))",
+        "not(unify(iri('http://example.org/euler#openChain'), 'default_graph'))",
+        "ls_subject(iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#openChain'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#openChain')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#openChain'))",
+        "not(unify(iri('http://example.org/euler#openChain'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#openChain'), A, iri('http://example.org/euler#v2')), [iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3')])",
+        "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3')], 2)",
+        "is_ground(2)",
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#sixVertices'), A, iri('http://example.org/euler#v2')), [iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')])",
+        "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 4)",
+        "is_ground(4)",
+        "ls_object(4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#twoTriangles'), A, iri('http://example.org/euler#v2')), [iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3')])",
+        "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3')], 2)",
+        "is_ground(2)",
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#sixVertices'), A, iri('http://example.org/euler#v3')), [iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')])",
+        "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 4)",
+        "is_ground(4)",
+        "ls_object(4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v1'), iri('http://example.org/euler#v4')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#sixVertices'), A, iri('http://example.org/euler#v5')), [iri('http://example.org/euler#v1'), iri('http://example.org/euler#v4')])",
+        "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v4')], 2)",
+        "is_ground(2)",
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#sixVertices'), A, iri('http://example.org/euler#v6')), [iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4')])",
+        "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4')], 4)",
+        "is_ground(4)",
+        "ls_object(4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 1, iri('http://example.org/euler#openChain'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#openChain')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v2')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+        "not(unify(iri('http://example.org/euler#openChain'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#openChain'), A, iri('http://example.org/euler#v3')), [iri('http://example.org/euler#v2')])",
+        "srl_count([iri('http://example.org/euler#v2')], 1)",
+        "is_ground(1)",
+        "ls_object(1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#twoTriangles'), A, iri('http://example.org/euler#v3')), [iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2')])",
+        "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2')], 2)",
+        "is_ground(2)",
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#sixVertices'), A, iri('http://example.org/euler#v4')), [iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')])",
+        "srl_count([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 4)",
+        "is_ground(4)",
+        "ls_object(4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#twoTriangles'), A, iri('http://example.org/euler#v1')), [iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3')])",
+        "srl_count([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3')], 2)",
+        "is_ground(2)",
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#twoTriangles'), A, iri('http://example.org/euler#v5')), [iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')])",
+        "srl_count([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 2)",
+        "is_ground(2)",
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v4'), iri('http://example.org/euler#v5')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#twoTriangles'), A, iri('http://example.org/euler#v6')), [iri('http://example.org/euler#v4'), iri('http://example.org/euler#v5')])",
+        "srl_count([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v5')], 2)",
+        "is_ground(2)",
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v6')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#twoTriangles'), A, iri('http://example.org/euler#v4')), [iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')])",
+        "srl_count([iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 2)",
+        "is_ground(2)",
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 1, iri('http://example.org/euler#openChain'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#openChain')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v2')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+        "not(unify(iri('http://example.org/euler#openChain'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#openChain'), A, iri('http://example.org/euler#v1')), [iri('http://example.org/euler#v2')])",
+        "srl_count([iri('http://example.org/euler#v2')], 1)",
+        "is_ground(1)",
+        "ls_object(1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        },
+        {
+          "variable": "V_neighbour",
+          "value": "A"
+        },
+        {
+          "variable": "V_neighbours",
+          "value": "[iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')]"
+        },
+        {
+          "variable": "V_d",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "findall_sorted(A, ls_pattern1(iri('http://example.org/euler#sixVertices'), A, iri('http://example.org/euler#v1')), [iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')])",
+        "srl_count([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 4)",
+        "is_ground(4)",
+        "ls_object(4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#disconnected'), 'default_graph')",
+      "by": "clause(30)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v5')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v4')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#twoTriangles')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))",
+        "not(unify(iri('http://example.org/euler#twoTriangles'), 'default_graph'))",
+        "not(ls_pattern2(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v5')))",
+        "ls_subject(iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#oddDegree'), 'default_graph')",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v3')"
+        },
+        {
+          "variable": "V_d",
+          "value": "1"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#openChain')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 1, iri('http://example.org/euler#openChain'))",
+        "not(unify(iri('http://example.org/euler#openChain'), 'default_graph'))",
+        "eq(mod(1, 2), 1)",
+        "ls_subject(iri('http://example.org/euler#openChain'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#circuitExists'), 'default_graph')",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/euler#v1')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/euler#v2')"
+        },
+        {
+          "variable": "V_g",
+          "value": "iri('http://example.org/euler#sixVertices')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#sixVertices'))",
+        "not(unify(iri('http://example.org/euler#sixVertices'), 'default_graph'))",
+        "not(ls_pattern3(iri('http://example.org/euler#sixVertices')))",
+        "not(ls_pattern4(iri('http://example.org/euler#sixVertices')))",
+        "ls_subject(iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(B, C, D, E)",
+      "facts": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 1, iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 1, iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#disconnected'), 'default_graph')",
+        "rdf(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#oddDegree'), 'default_graph')",
+        "rdf(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#circuitExists'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#openChain'))",
+        "result_rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "result_rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "result_rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "result_rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#sixVertices'))",
+        "result_rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "result_rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 1, iri('http://example.org/euler#openChain'))",
+        "result_rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "result_rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "result_rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "result_rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "result_rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "result_rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "result_rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 1, iri('http://example.org/euler#openChain'))",
+        "result_rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "result_rdf(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#disconnected'), 'default_graph')",
+        "result_rdf(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#oddDegree'), 'default_graph')",
+        "result_rdf(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#circuitExists'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(E, iri('http://example.org/euler#degree'), F, G)",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 1, iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#degree'), 2, iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 1, iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#degree'), 4, iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(H, iri('http://example.org/euler#verdict'), I, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#disconnected'), 'default_graph')",
+        "rdf(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#oddDegree'), 'default_graph')",
+        "rdf(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#circuitExists'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(J, iri('http://example.org/euler#edge'), K, L)",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#edge'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/euler#v2'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/euler#v2'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/euler#v2'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/euler#v2')",
+      "answers": [
+        "ls_iri_text('http://example.org/euler#v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/euler#v3'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/euler#v3'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/euler#v3'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/euler#v3')",
+      "answers": [
+        "ls_iri_text('http://example.org/euler#v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/euler#v5'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/euler#v5'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/euler#v5'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/euler#v5'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/euler#v5'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/euler#v5'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/euler#v5')",
+      "answers": [
+        "ls_iri_text('http://example.org/euler#v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/euler#v6'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/euler#v6'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/euler#v6'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/euler#v6'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/euler#v6'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/euler#v6'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/euler#v6')",
+      "answers": [
+        "ls_iri_text('http://example.org/euler#v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/euler#v4'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/euler#v4'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/euler#v4'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/euler#v4'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/euler#v4'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/euler#v4'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/euler#v4')",
+      "answers": [
+        "ls_iri_text('http://example.org/euler#v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/euler#v1'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/euler#v1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/euler#v1'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/euler#v1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/euler#v1'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/euler#v1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/euler#v1')",
+      "answers": [
+        "ls_iri_text('http://example.org/euler#v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(M, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), N)",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(O, iri('http://example.org/euler#adjacent'), P, Q)",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v6'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v6'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v6'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#twoTriangles'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#openChain'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#Reachable'), iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(R, iri('http://example.org/euler#adjacent'), _18, T)",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#openChain'), U, iri('http://example.org/euler#v2'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'))",
+        "ls_pattern1(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), V, iri('http://example.org/euler#openChain'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#openChain'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#openChain'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3')], W)",
+      "answers": [
+        "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3')], X)",
+      "answers": [
+        "srl_length([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3')], 0, Y)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3')], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v3')], 1, Z)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v3')], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 2, A1)",
+      "answers": [
+        "srl_length_([], 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(2)",
+      "answers": [
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#sixVertices'), U, iri('http://example.org/euler#v2'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v2'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v2'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), B1, iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], W)",
+      "answers": [
+        "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], C1)",
+      "answers": [
+        "srl_length([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 0, D1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 0, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 1, E1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 1, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 2, F1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 2, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v6')], 3, G1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v6')], 3, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 4, H1)",
+      "answers": [
+        "srl_length_([], 4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(4)",
+      "answers": [
+        "ls_object(4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#twoTriangles'), U, iri('http://example.org/euler#v2'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'))",
+        "ls_pattern1(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), I1, iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v2'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#sixVertices'), U, iri('http://example.org/euler#v3'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v3'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), J1, iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], W)",
+      "answers": [
+        "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], K1)",
+      "answers": [
+        "srl_length([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 0, L1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 0, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 1, M1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 1, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#sixVertices'), U, iri('http://example.org/euler#v5'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#v5'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v5'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), N1, iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v4')], W)",
+      "answers": [
+        "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v4')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v4')], O1)",
+      "answers": [
+        "srl_length([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v4')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v4')], 0, P1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v4')], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v4')], 1, Q1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v4')], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#sixVertices'), U, iri('http://example.org/euler#v6'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#v6'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v6'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v6'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), R1, iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4')], W)",
+      "answers": [
+        "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4')], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4')], S1)",
+      "answers": [
+        "srl_length([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4')], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4')], 0, T1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4')], 0, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4')], 1, U1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4')], 1, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4')], 2, V1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4')], 2, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v4')], 3, W1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v4')], 3, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#openChain'), U, iri('http://example.org/euler#v3'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), X1, iri('http://example.org/euler#openChain'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/euler#v2')], W)",
+      "answers": [
+        "srl_count([iri('http://example.org/euler#v2')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/euler#v2')], Y1)",
+      "answers": [
+        "srl_length([iri('http://example.org/euler#v2')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v2')], 0, Z1)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v2')], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 1, A2)",
+      "answers": [
+        "srl_length_([], 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(1)",
+      "answers": [
+        "ls_object(1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#twoTriangles'), U, iri('http://example.org/euler#v3'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'))",
+        "ls_pattern1(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), B2, iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v3'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v1'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2')], W)",
+      "answers": [
+        "srl_count([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2')], C2)",
+      "answers": [
+        "srl_length([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2')], 0, D2)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v1'), iri('http://example.org/euler#v2')], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v2')], 1, E2)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v2')], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#sixVertices'), U, iri('http://example.org/euler#v4'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v4'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v4'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v4'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#v4'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), F2, iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], W)",
+      "answers": [
+        "srl_count([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], G2)",
+      "answers": [
+        "srl_length([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 0, H2)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 0, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 1, I2)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v3'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 1, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 2, J2)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 2, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#twoTriangles'), U, iri('http://example.org/euler#v1'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v1'))",
+        "ls_pattern1(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), K2, iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3')], W)",
+      "answers": [
+        "srl_count([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3')], L2)",
+      "answers": [
+        "srl_length([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3')], 0, M2)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v2'), iri('http://example.org/euler#v3')], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#twoTriangles'), U, iri('http://example.org/euler#v5'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v5'))",
+        "ls_pattern1(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#v5'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), N2, iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v5'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], W)",
+      "answers": [
+        "srl_count([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], O2)",
+      "answers": [
+        "srl_length([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 0, P2)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6')], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v6')], 1, Q2)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v6')], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#twoTriangles'), U, iri('http://example.org/euler#v6'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6'))",
+        "ls_pattern1(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#v6'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), R2, iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v6'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v4'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v5')], W)",
+      "answers": [
+        "srl_count([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v5')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v5')], S2)",
+      "answers": [
+        "srl_length([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v5')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v5')], 0, T2)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v4'), iri('http://example.org/euler#v5')], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v5')], 1, U2)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v5')], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#twoTriangles'), U, iri('http://example.org/euler#v4'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#v4'))",
+        "ls_pattern1(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v4'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), V2, iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#twoTriangles'))",
+        "rdf(iri('http://example.org/euler#v4'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], W)",
+      "answers": [
+        "srl_count([iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], W2)",
+      "answers": [
+        "srl_length([iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 0, X2)",
+      "answers": [
+        "srl_length_([iri('http://example.org/euler#v5'), iri('http://example.org/euler#v6')], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#openChain'), U, iri('http://example.org/euler#v1'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), Y2, iri('http://example.org/euler#openChain'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#openChain'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(iri('http://example.org/euler#sixVertices'), U, iri('http://example.org/euler#v1'))",
+      "answers": [
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#v1'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#v1'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#v1'))",
+        "ls_pattern1(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#v1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), Z2, iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v2'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v3'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v5'), iri('http://example.org/euler#sixVertices'))",
+        "rdf(iri('http://example.org/euler#v1'), iri('http://example.org/euler#adjacent'), iri('http://example.org/euler#v6'), iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#v2'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v2'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v2'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v3'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v5'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v5'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v6'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v6'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#v3'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v3'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v3'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v4'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v4'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v1'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v5'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/euler#twoTriangles')",
+      "answers": [
+        "ls_iri_text('http://example.org/euler#twoTriangles')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v6'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#v4'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#v1'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#v1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern2(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v1'))",
+      "answers": [
+        "ls_pattern2(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#v1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/euler#openChain'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/euler#openChain'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/euler#openChain'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/euler#openChain'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/euler#openChain'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/euler#openChain'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/euler#openChain')",
+      "answers": [
+        "ls_iri_text('http://example.org/euler#openChain')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#openChain'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#sixVertices'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#twoTriangles'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#sixVertices'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#sixVertices'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v6'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#sixVertices'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#openChain'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#twoTriangles'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#sixVertices'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern3(iri('http://example.org/euler#twoTriangles'))",
+      "answers": [
+        "ls_pattern3(iri('http://example.org/euler#twoTriangles'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#disconnected'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/euler#twoTriangles'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#disconnected'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#twoTriangles'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v6'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#twoTriangles'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#twoTriangles'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#openChain'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#openChain'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern3(iri('http://example.org/euler#openChain'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#disconnected'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern4(iri('http://example.org/euler#openChain'))",
+      "answers": [
+        "ls_pattern4(iri('http://example.org/euler#openChain'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#oddDegree'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/euler#openChain'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#oddDegree'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "rdf(iri('http://example.org/euler#v1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/euler#StartingVertex'), iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern3(iri('http://example.org/euler#sixVertices'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#disconnected'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern4(iri('http://example.org/euler#sixVertices'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/euler#sixVertices'), iri('http://example.org/euler#verdict'), iri('http://example.org/euler#oddDegree'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/euler#sixVertices'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/euler#sixVertices'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/euler#sixVertices')",
+      "answers": [
+        "ls_iri_text('http://example.org/euler#sixVertices')"
+      ]
+    }
+  ]
+}

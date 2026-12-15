@@ -1,0 +1,324 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'følger', 'kørsler', 'hel cyklus', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'følger', 'kørsler', 'skiftende ur', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'ændringer', 'kørsler', 'hel cyklus')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'følger', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'følger', 'kørsler', 'hel cyklus', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])",
+        "struct('le:answer', 'følger', 'kørsler', 'skiftende ur', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('giver_følgen', 'kørsler', D, E)",
+      "answers": [
+        "struct('giver_følgen', 'kørsler', 'hel cyklus', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])",
+        "struct('giver_følgen', 'kørsler', 'skiftende ur', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], F)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [0, 0, 0], 1, G)",
+      "answers": [
+        "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [0, 0, 0], 1, [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 1], [1, 1, 1, 1, 1, 1, 1, 1], H)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 1], [1, 1, 1, 1, 1, 1, 1, 1], [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [0, 0, 1], 1, I)",
+      "answers": [
+        "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [0, 0, 1], 1, [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 1, 1], [1, 1, 1, 1, 1, 1, 1], J)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 1, 1], [1, 1, 1, 1, 1, 1, 1], [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [0, 1, 1], 1, K)",
+      "answers": [
+        "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [0, 1, 1], 1, [0, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 1, 0], [1, 1, 1, 1, 1, 1], L)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 1, 0], [1, 1, 1, 1, 1, 1], [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [0, 1, 0], 1, M)",
+      "answers": [
+        "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [0, 1, 0], 1, [1, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [1, 1, 0], [1, 1, 1, 1, 1], N)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [1, 1, 0], [1, 1, 1, 1, 1], [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [1, 1, 0], 1, O)",
+      "answers": [
+        "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [1, 1, 0], 1, [1, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [1, 1, 1], [1, 1, 1, 1], P)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [1, 1, 1], [1, 1, 1, 1], [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [1, 1, 1], 1, Q)",
+      "answers": [
+        "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [1, 1, 1], 1, [1, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [1, 0, 1], [1, 1, 1], R)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [1, 0, 1], [1, 1, 1], [[1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [1, 0, 1], 1, S)",
+      "answers": [
+        "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [1, 0, 1], 1, [1, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [1, 0, 0], [1, 1], T)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [1, 0, 0], [1, 1], [[0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [1, 0, 0], 1, U)",
+      "answers": [
+        "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [1, 0, 0], 1, [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 0], [1], V)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 0], [1], [[0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 1], [], W)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 1], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 0], [1, 0, 1, 0, 1], F)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 0], [1, 0, 1, 0, 1], [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 1], [0, 1, 0, 1], X)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 1], [0, 1, 0, 1], [[0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [0, 0, 1], 0, Y)",
+      "answers": [
+        "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [0, 0, 1], 0, [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 1], [1, 0, 1], Z)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 0, 1], [1, 0, 1], [[0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 1, 1], [0, 1], A1)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 1, 1], [0, 1], [[0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [0, 1, 1], 0, B1)",
+      "answers": [
+        "struct('næste_tilstand_fra_med_signal_er', 'kørsler', [0, 1, 1], 0, [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 1, 1], [1], C1)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 1, 1], [1], [[0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 1, 0], [], D1)",
+      "answers": [
+        "struct('tilstandsfølgen_fra_med_signaler_er', 'kørsler', [0, 1, 0], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'ændringer', E1, F1)",
+      "answers": [
+        "struct('le:answer', 'ændringer', 'kørsler', 'hel cyklus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ændrer_én_bit_per_trin', 'kørsler', G1)",
+      "answers": [
+        "struct('ændrer_én_bit_per_trin', 'kørsler', 'hel cyklus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('giver_følgen', 'kørsler', 'hel cyklus', H1)",
+      "answers": [
+        "struct('giver_følgen', 'kørsler', 'hel cyklus', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 0])",
+      "answers": [
+        "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 1])",
+      "answers": [
+        "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 1])",
+      "answers": [
+        "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 0])",
+      "answers": [
+        "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 0])",
+      "answers": [
+        "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 1])",
+      "answers": [
+        "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 0, 1])",
+      "answers": [
+        "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[0, 0, 0], [0, 0, 1]], [1, 0, 0])",
+      "answers": [
+        "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[0, 0, 0], [0, 0, 1]], [1, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[0, 0, 1]], [0, 0, 0])",
+      "answers": [
+        "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[0, 0, 1]], [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [], [0, 0, 1])",
+      "answers": [
+        "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [], [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('giver_følgen', 'kørsler', 'skiftende ur', H1)",
+      "answers": [
+        "struct('giver_følgen', 'kørsler', 'skiftende ur', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]], [0, 0, 0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ændrer_én_bit_per_trin_fra', 'kørsler', [[0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]], [0, 0, 1])",
+      "answers": []
+    }
+  ]
+}

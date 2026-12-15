@@ -1,0 +1,15 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 3,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'sporen', 'tellerdoorlopen', 'volledige cyclus', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])",
+    "struct('le:answer', 'sporen', 'tellerdoorlopen', 'haperende klok', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])",
+    "struct('le:answer', 'één bit', 'tellerdoorlopen', 'volledige cyclus')"
+  ],
+  "halted": false,
+  "failures": []
+}

@@ -1,0 +1,67 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mortal', 'Socrates', 'Mortal')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mortal', 'Socrates', 'Human')"
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a_type_of('Socrates', 'Mortal')",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "Thing",
+          "value": "'Socrates'"
+        },
+        {
+          "variable": "Class",
+          "value": "'Human'"
+        },
+        {
+          "variable": "OtherClass",
+          "value": "'Mortal'"
+        }
+      ],
+      "uses": [
+        "is_a_type_of('Socrates', 'Human')",
+        "is_a_subclass_of('Human', 'Mortal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "is_a_type_of('Socrates', 'Human')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_a_type_of(A, B)",
+      "facts": [
+        "is_a_type_of('Socrates', 'Mortal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'mortal', A, B)",
+      "answers": [
+        "struct('le:answer', 'mortal', 'Socrates', 'Mortal')",
+        "struct('le:answer', 'mortal', 'Socrates', 'Human')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_a_type_of(C, D)",
+      "answers": [
+        "is_a_type_of('Socrates', 'Mortal')",
+        "is_a_type_of('Socrates', 'Human')"
+      ]
+    }
+  ]
+}

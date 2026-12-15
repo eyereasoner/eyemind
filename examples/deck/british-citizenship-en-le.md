@@ -2,7 +2,7 @@
 
 *Section 1 of the British Nationality Act 1981, with alternatives and a rebuttable presumption.*
 
-[british-citizenship-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/british-citizenship-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/british-citizenship-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/british-citizenship-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/british-citizenship-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-en-le)
+[british-citizenship-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/british-citizenship-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/british-citizenship-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/british-citizenship-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/british-citizenship-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-pl-le)
 
@@ -103,7 +103,7 @@ Act is a matter of reading the program.
 node bin/eyemind.js examples/british-citizenship-en.le
 node bin/eyemind.js --program examples/british-citizenship-en.le > /tmp/british-citizenship-en-le.js
 node bin/eyemind.js --proof examples/british-citizenship-en.le
-node bin/eyemind.js --check-proof examples/proof/british-citizenship-en-le.js examples/british-citizenship-en.le
+node bin/eyemind.js --check-proof examples/proof/british-citizenship-en-le.jsonld examples/british-citizenship-en.le
 node bin/eyemind.js --explain examples/british-citizenship-en.le
 ```
 

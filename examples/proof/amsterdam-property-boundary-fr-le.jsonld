@@ -1,0 +1,149 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquantes', 'arbres', 'arbre-centre', 'licéité', 'accord-voisin')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquantes', 'arbres', 'arbre-centre', 'droit-opposition', 'plus-haut-que-mur-mitoyen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquantes', 'arbres', 'arbre-centre', 'indemnisation', 'date-mise-en-demeure')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquantes', 'arbres', 'arbre-extérieur', 'licéité', 'accord-voisin')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquantes', 'arbres', 'arbre-extérieur', 'droit-opposition', 'plus-haut-que-mur-mitoyen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquantes', 'arbres', 'arbre-extérieur', 'indemnisation', 'date-mise-en-demeure')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centimètres', 'arbres', 'arbre-centre', 100, 'fictieve APV 2.75')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centimètres', 'arbres', 'arbre-extérieur', 200, 'BW 5:42 lid 2')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mètres', 'arbres', 'arbre-centre', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'mètres', 'arbres', 'arbre-extérieur', 2)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'centimètres', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'centimètres', 'arbres', 'arbre-centre', 100, 'fictieve APV 2.75')",
+        "struct('le:answer', 'centimètres', 'arbres', 'arbre-extérieur', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_une_distance_minimale_de_centimètres_en_vertu_de', 'arbres', E, F, G)",
+      "answers": [
+        "struct('reçoit_une_distance_minimale_de_centimètres_en_vertu_de', 'arbres', 'arbre-centre', 100, 'fictieve APV 2.75')",
+        "struct('reçoit_une_distance_minimale_de_centimètres_en_vertu_de', 'arbres', 'arbre-extérieur', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_localement_une_distance_de_centimètres_en_vertu_de', 'arbres', H, I, J)",
+      "answers": [
+        "struct('reçoit_localement_une_distance_de_centimètres_en_vertu_de', 'arbres', 'arbre-centre', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_localement_une_distance_de_centimètres_en_vertu_de', 'arbres', 'arbre-centre', _10, _11)",
+      "answers": [
+        "struct('reçoit_localement_une_distance_de_centimètres_en_vertu_de', 'arbres', 'arbre-centre', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_localement_une_distance_de_centimètres_en_vertu_de', 'arbres', 'arbre-extérieur', _10, _11)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'mètres', M, N, O)",
+      "answers": [
+        "struct('le:answer', 'mètres', 'arbres', 'arbre-centre', 1)",
+        "struct('le:answer', 'mètres', 'arbres', 'arbre-extérieur', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('reçoit_une_distance_minimale_en_mètres_de', 'arbres', P, Q)",
+      "answers": [
+        "struct('reçoit_une_distance_minimale_en_mètres_de', 'arbres', 'arbre-centre', 1)",
+        "struct('reçoit_une_distance_minimale_en_mètres_de', 'arbres', 'arbre-extérieur', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 100, 100, R)",
+      "answers": [
+        "struct('le:divide', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 100, 100, S)",
+      "answers": [
+        "struct('le:quotient', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 200, 100, R)",
+      "answers": [
+        "struct('le:divide', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 200, 100, T)",
+      "answers": [
+        "struct('le:quotient', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'manquantes', U, V, W, X)",
+      "answers": [
+        "struct('le:answer', 'manquantes', 'arbres', 'arbre-centre', 'licéité', 'accord-voisin')",
+        "struct('le:answer', 'manquantes', 'arbres', 'arbre-centre', 'droit-opposition', 'plus-haut-que-mur-mitoyen')",
+        "struct('le:answer', 'manquantes', 'arbres', 'arbre-centre', 'indemnisation', 'date-mise-en-demeure')",
+        "struct('le:answer', 'manquantes', 'arbres', 'arbre-extérieur', 'licéité', 'accord-voisin')",
+        "struct('le:answer', 'manquantes', 'arbres', 'arbre-extérieur', 'droit-opposition', 'plus-haut-que-mur-mitoyen')",
+        "struct('le:answer', 'manquantes', 'arbres', 'arbre-extérieur', 'indemnisation', 'date-mise-en-demeure')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('requiert_encore_pour_la_donnée', 'arbres', Y, Z, A1)",
+      "answers": [
+        "struct('requiert_encore_pour_la_donnée', 'arbres', 'arbre-centre', 'licéité', 'accord-voisin')",
+        "struct('requiert_encore_pour_la_donnée', 'arbres', 'arbre-centre', 'droit-opposition', 'plus-haut-que-mur-mitoyen')",
+        "struct('requiert_encore_pour_la_donnée', 'arbres', 'arbre-centre', 'indemnisation', 'date-mise-en-demeure')",
+        "struct('requiert_encore_pour_la_donnée', 'arbres', 'arbre-extérieur', 'licéité', 'accord-voisin')",
+        "struct('requiert_encore_pour_la_donnée', 'arbres', 'arbre-extérieur', 'droit-opposition', 'plus-haut-que-mur-mitoyen')",
+        "struct('requiert_encore_pour_la_donnée', 'arbres', 'arbre-extérieur', 'indemnisation', 'date-mise-en-demeure')"
+      ]
+    }
+  ]
+}

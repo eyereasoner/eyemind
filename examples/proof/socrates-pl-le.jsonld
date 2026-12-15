@@ -1,0 +1,67 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Śmiertelni', 'Sokrates', 'Śmiertelnik')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Śmiertelni', 'Sokrates', 'Człowiek')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('jest_instancją_klasy', 'Sokrates', 'Śmiertelnik')",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "Rzecz",
+          "value": "'Sokrates'"
+        },
+        {
+          "variable": "Klasa",
+          "value": "'Człowiek'"
+        },
+        {
+          "variable": "Nadklasa",
+          "value": "'Śmiertelnik'"
+        }
+      ],
+      "uses": [
+        "struct('jest_instancją_klasy', 'Sokrates', 'Człowiek')",
+        "struct('jest_podklasą_klasy', 'Człowiek', 'Śmiertelnik')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('jest_instancją_klasy', 'Sokrates', 'Człowiek')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('jest_instancją_klasy', A, B)",
+      "facts": [
+        "struct('jest_instancją_klasy', 'Sokrates', 'Śmiertelnik')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Śmiertelni', A, B)",
+      "answers": [
+        "struct('le:answer', 'Śmiertelni', 'Sokrates', 'Śmiertelnik')",
+        "struct('le:answer', 'Śmiertelni', 'Sokrates', 'Człowiek')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('jest_instancją_klasy', C, D)",
+      "answers": [
+        "struct('jest_instancją_klasy', 'Sokrates', 'Śmiertelnik')",
+        "struct('jest_instancją_klasy', 'Sokrates', 'Człowiek')"
+      ]
+    }
+  ]
+}

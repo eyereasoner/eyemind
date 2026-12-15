@@ -1,0 +1,27 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 15,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'wyłączone', 'sklep-internetowy', 'naprawa-kotła', 'artykuł 16(a)')",
+    "struct('le:answer', 'wyłączone', 'sklep-internetowy', 'zamówienie-grawerowanego-pierścionka', 'artykuł 16(c)')",
+    "struct('le:answer', 'wyłączone', 'sklep-internetowy', 'zamówienie-kremu-do-twarzy', 'artykuł 16(e)')",
+    "struct('le:answer', 'terminy', 'sklep-internetowy', 'zamówienie-słuchawek', date(2026, 3, 18))",
+    "struct('le:answer', 'terminy', 'sklep-internetowy', 'zamówienie-kurtki', date(2026, 3, 18))",
+    "struct('le:answer', 'terminy', 'sklep-internetowy', 'zamówienie-kursu-językowego', date(2026, 3, 16))",
+    "struct('le:answer', 'terminy', 'sklep-internetowy', 'zamówienie-ekspresu-do-kawy', date(2026, 4, 24))",
+    "struct('le:answer', 'skuteczne', 'sklep-internetowy', 'zamówienie-słuchawek')",
+    "struct('le:answer', 'skuteczne', 'sklep-internetowy', 'zamówienie-ekspresu-do-kawy')",
+    "struct('le:answer', 'skuteczne', 'sklep-internetowy', 'zamówienie-kursu-językowego')",
+    "struct('le:answer', 'spóźnione', 'sklep-internetowy', 'zamówienie-kurtki')",
+    "struct('le:answer', 'zwroty', 'sklep-internetowy', 125, 'zamówienie-słuchawek', date(2026, 3, 29))",
+    "struct('le:answer', 'zwroty', 'sklep-internetowy', 210, 'zamówienie-ekspresu-do-kawy', date(2026, 5, 4))",
+    "struct('le:answer', 'zwroty', 'sklep-internetowy', 300, 'zamówienie-kursu-językowego', date(2026, 3, 24))",
+    "struct('le:answer', 'wstrzymane', 'sklep-internetowy', 'zamówienie-ekspresu-do-kawy')"
+  ],
+  "halted": false,
+  "failures": []
+}

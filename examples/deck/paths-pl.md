@@ -2,7 +2,7 @@
 
 *A recursive rule that extends routes only by a link to Ada finds who reaches her, but not every path through the cycle.*
 
-[paths-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/paths-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/paths-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/paths-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/paths-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=paths-pl)
+[paths-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/paths-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/paths-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/paths-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/paths-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=paths-pl)
 
 ## The question
 
@@ -63,5 +63,5 @@ of `reaches/2`, which has no `reaches(ada, ada)`.
 ```sh
 node bin/eyemind.js examples/paths-pl.pl
 node bin/eyemind.js --proof examples/paths-pl.pl
-node bin/eyemind.js --check-proof examples/proof/paths-pl.js examples/paths-pl.pl
+node bin/eyemind.js --check-proof examples/proof/paths-pl.jsonld examples/paths-pl.pl
 ```

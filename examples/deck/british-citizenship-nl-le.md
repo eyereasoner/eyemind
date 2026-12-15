@@ -1,6 +1,6 @@
 # Britse nationaliteit
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/british-citizenship-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/british-citizenship-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/british-citizenship-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/british-citizenship-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/british-citizenship-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/british-citizenship-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/british-citizenship-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/british-citizenship-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-en-le)
 
@@ -37,7 +37,7 @@ Het oordeel **checked** bevestigt dat elke staatsburger volgt uit een van de twe
 
 ```sh
 node bin/eyemind.js examples/british-citizenship-nl.le
-node bin/eyemind.js --check-proof examples/proof/british-citizenship-nl-le.js examples/british-citizenship-nl.le
+node bin/eyemind.js --check-proof examples/proof/british-citizenship-nl-le.jsonld examples/british-citizenship-nl.le
 ```
 
 Verander de vestigingsdatum van Ivan in `1999-01-01`: Dara wordt dan staatsburger, en de uitvoer meldt een afwijking van de verwachte antwoorden.

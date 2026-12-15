@@ -2,7 +2,7 @@
 
 *Follow the longest prerequisite chain, including ties.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/critical-path-schedule.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/critical-path-schedule.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/critical-path-schedule.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/critical-path-schedule.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=critical-path-schedule)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/critical-path-schedule.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/critical-path-schedule.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/critical-path-schedule.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/critical-path-schedule.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=critical-path-schedule)
 
 ---
 
@@ -286,7 +286,7 @@ unchanged, provided frontend still finishes by 15. The same holds for auth
 
 `eyemind --proof` writes down how it reached each answer. The whole proof is
 99 lines: the 19 claims, 8 steps, 2 listings and 64 call tables; see the
-[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/critical-path-schedule.js).
+[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/critical-path-schedule.jsonld).
 Here are its steps and listings, and the call tables behind
 `schedule('backend', 9, 15)` and behind integration's critical predecessor:
 

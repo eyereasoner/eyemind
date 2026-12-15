@@ -1,0 +1,246 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "triple('alice', 'grandparent', 'carol')"
+    },
+    {
+      "@type": "Claim",
+      "term": "triple('bob', 'grandparent', 'dave')"
+    },
+    {
+      "@type": "Step",
+      "fact": "triple('alice', 'grandparent', 'carol')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'grandparent'"
+        },
+        {
+          "variable": "First",
+          "value": "'parent'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['parent']"
+        },
+        {
+          "variable": "S",
+          "value": "'alice'"
+        },
+        {
+          "variable": "M",
+          "value": "'bob'"
+        },
+        {
+          "variable": "E",
+          "value": "'carol'"
+        }
+      ],
+      "uses": [
+        "property_chain('grandparent', ['parent', 'parent'])",
+        "triple('alice', 'parent', 'bob')",
+        "follow_chain(['parent'], 'bob', 'carol')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "triple('alice', 'parent', 'bob')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "follow_chain(['parent'], 'bob', 'carol')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'parent'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "S",
+          "value": "'bob'"
+        },
+        {
+          "variable": "E",
+          "value": "'carol'"
+        },
+        {
+          "variable": "M",
+          "value": "'carol'"
+        }
+      ],
+      "uses": [
+        "triple('bob', 'parent', 'carol')",
+        "follow_chain([], 'carol', 'carol')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "triple('bob', 'parent', 'carol')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "triple('bob', 'grandparent', 'dave')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'grandparent'"
+        },
+        {
+          "variable": "First",
+          "value": "'parent'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['parent']"
+        },
+        {
+          "variable": "S",
+          "value": "'bob'"
+        },
+        {
+          "variable": "M",
+          "value": "'carol'"
+        },
+        {
+          "variable": "E",
+          "value": "'dave'"
+        }
+      ],
+      "uses": [
+        "property_chain('grandparent', ['parent', 'parent'])",
+        "triple('bob', 'parent', 'carol')",
+        "follow_chain(['parent'], 'carol', 'dave')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "follow_chain(['parent'], 'carol', 'dave')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'parent'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "S",
+          "value": "'carol'"
+        },
+        {
+          "variable": "E",
+          "value": "'dave'"
+        },
+        {
+          "variable": "M",
+          "value": "'dave'"
+        }
+      ],
+      "uses": [
+        "triple('carol', 'parent', 'dave')",
+        "follow_chain([], 'dave', 'dave')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "triple('carol', 'parent', 'dave')",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "triple(A, B, C)",
+      "facts": [
+        "triple('alice', 'grandparent', 'carol')",
+        "triple('bob', 'grandparent', 'dave')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "triple(A, 'grandparent', B)",
+      "answers": [
+        "triple('alice', 'grandparent', 'carol')",
+        "triple('bob', 'grandparent', 'dave')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "triple(C, 'parent', D)",
+      "answers": [
+        "triple('alice', 'parent', 'bob')",
+        "triple('bob', 'parent', 'carol')",
+        "triple('carol', 'parent', 'dave')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "follow_chain(['parent'], 'bob', E)",
+      "answers": [
+        "follow_chain(['parent'], 'bob', 'carol')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "triple('bob', 'parent', F)",
+      "answers": [
+        "triple('bob', 'parent', 'carol')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "follow_chain([], 'carol', G)",
+      "answers": [
+        "follow_chain([], 'carol', 'carol')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "follow_chain(['parent'], 'carol', E)",
+      "answers": [
+        "follow_chain(['parent'], 'carol', 'dave')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "triple('carol', 'parent', H)",
+      "answers": [
+        "triple('carol', 'parent', 'dave')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "follow_chain([], 'dave', I)",
+      "answers": [
+        "follow_chain([], 'dave', 'dave')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "follow_chain(['parent'], 'dave', E)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "triple('dave', 'parent', J)",
+      "answers": []
+    }
+  ]
+}

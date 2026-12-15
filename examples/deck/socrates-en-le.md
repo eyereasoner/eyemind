@@ -2,7 +2,7 @@
 
 *Class membership follows the subclass hierarchy, in Logical English compiled to LS.*
 
-[socrates-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-en-le)
+[socrates-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/socrates-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/socrates-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/socrates-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/socrates-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/socrates-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/socrates-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/socrates-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pl-le)
 
@@ -74,7 +74,7 @@ answers under the rule and facts.
 node bin/eyemind.js examples/socrates-en.le
 node bin/eyemind.js --program examples/socrates-en.le > /tmp/socrates-en-le.js
 node bin/eyemind.js --proof examples/socrates-en.le
-node bin/eyemind.js --check-proof examples/proof/socrates-en-le.js examples/socrates-en.le
+node bin/eyemind.js --check-proof examples/proof/socrates-en-le.jsonld examples/socrates-en.le
 node bin/eyemind.js --explain examples/socrates-en.le
 ```
 

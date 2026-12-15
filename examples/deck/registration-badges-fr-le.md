@@ -1,6 +1,6 @@
 # Badges de visiteurs
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-en-le)
 
@@ -32,5 +32,5 @@ Le verdict **checked** confirme les deux badges et retrouve Bob à partir du sie
 
 ```sh
 node bin/eyemind.js examples/registration-badges-fr.le
-node bin/eyemind.js --check-proof examples/proof/registration-badges-fr-le.js examples/registration-badges-fr.le
+node bin/eyemind.js --check-proof examples/proof/registration-badges-fr-le.jsonld examples/registration-badges-fr.le
 ```

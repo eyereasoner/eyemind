@@ -1,6 +1,6 @@
 # Ein Pendelmodell mit Größen
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-de-le.js) · [Spielwiese](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-de-le.jsonld) · [Spielwiese](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-en-le)
 
@@ -39,5 +39,5 @@ Das Urteil **checked** bestätigt die Umrechnung, die Berechnung und die beiden 
 
 ```sh
 node bin/eyemind.js examples/pendulum-model-de.le
-node bin/eyemind.js --check-proof examples/proof/pendulum-model-de-le.js examples/pendulum-model-de.le
+node bin/eyemind.js --check-proof examples/proof/pendulum-model-de-le.jsonld examples/pendulum-model-de.le
 ```

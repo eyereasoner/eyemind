@@ -1,6 +1,6 @@
 # Le loup, la chèvre et le chou
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le)
 
@@ -31,5 +31,5 @@ Le verdict **checked** confirme deux plans de sept traversées. La chèvre accom
 
 ```sh
 node bin/eyemind.js examples/river-crossing-fr.le
-node bin/eyemind.js --check-proof examples/proof/river-crossing-fr-le.js examples/river-crossing-fr.le
+node bin/eyemind.js --check-proof examples/proof/river-crossing-fr-le.jsonld examples/river-crossing-fr.le
 ```

@@ -1,6 +1,6 @@
 # Circuit eulérien
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le)
 
@@ -47,5 +47,5 @@ Le verdict **checked** confirme le circuit du graphe à six sommets. La chaîne 
 
 ```sh
 node bin/eyemind.js examples/eulerian-circuit-fr.le
-node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-fr-le.js examples/eulerian-circuit-fr.le
+node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-fr-le.jsonld examples/eulerian-circuit-fr.le
 ```

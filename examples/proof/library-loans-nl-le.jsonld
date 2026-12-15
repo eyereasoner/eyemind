@@ -1,0 +1,42 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'te-laat', iri('https://example.org/library#loan1'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'herinneringen', 'Ann')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'te-laat', A)",
+      "answers": [
+        "struct('le:answer', 'te-laat', iri('https://example.org/library#loan1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_te_laat_op(B, date(2026, 11, 28))",
+      "answers": [
+        "is_te_laat_op(iri('https://example.org/library#loan1'), date(2026, 11, 28))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'herinneringen', C)",
+      "answers": [
+        "struct('le:answer', 'herinneringen', 'Ann')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "krijgt_een_herinnering_op(D, date(2026, 11, 28))",
+      "answers": [
+        "krijgt_een_herinnering_op('Ann', date(2026, 11, 28))"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'eigenschap', 'groen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'leuk')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'eigenschap', 'leuk')"
+    },
+    {
+      "@type": "Step",
+      "fact": "heeft_de_eigenschap('de Kever', 'groen')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'de Kever'"
+        },
+        {
+          "variable": "Y",
+          "value": "'groen'"
+        },
+        {
+          "variable": "Z",
+          "value": "'blauw'"
+        }
+      ],
+      "uses": [
+        "heeft_de_eigenschap_undefined('de Kever', 'groen', 'blauw')",
+        "sluit_de_eigenschap_uit('de Kever', 'blauw')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "heeft_de_eigenschap_undefined('de Kever', 'groen', 'blauw')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'de Kever'"
+        }
+      ],
+      "uses": [
+        "is_een_auto('de Kever')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sluit_de_eigenschap_uit('de Kever', 'blauw')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'blauw'"
+        },
+        {
+          "variable": "Z",
+          "value": "'mooi'"
+        },
+        {
+          "variable": "X",
+          "value": "'de Kever'"
+        }
+      ],
+      "uses": [
+        "impliceert('blauw', 'mooi')",
+        "sluit_de_eigenschap_uit('de Kever', 'mooi')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sluit_de_eigenschap_uit('de Kever', 'mooi')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'de Kever'"
+        }
+      ],
+      "uses": [
+        "is_een_auto('de Kever')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "heeft_de_eigenschap('de Kever', 'leuk')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'de Kever'"
+        },
+        {
+          "variable": "Y",
+          "value": "'leuk'"
+        },
+        {
+          "variable": "Z",
+          "value": "'aardig'"
+        }
+      ],
+      "uses": [
+        "heeft_de_eigenschap_undefined('de Kever', 'leuk', 'aardig')",
+        "sluit_de_eigenschap_uit('de Kever', 'aardig')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "heeft_de_eigenschap_undefined('de Kever', 'leuk', 'aardig')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'de Kever'"
+        },
+        {
+          "variable": "W",
+          "value": "'groen'"
+        },
+        {
+          "variable": "Y",
+          "value": "'leuk'"
+        },
+        {
+          "variable": "Z",
+          "value": "'aardig'"
+        }
+      ],
+      "uses": [
+        "heeft_de_eigenschap('de Kever', 'groen')",
+        "impliceert_undefined('groen', 'leuk', 'aardig')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sluit_de_eigenschap_uit('de Kever', 'aardig')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'aardig'"
+        },
+        {
+          "variable": "Z",
+          "value": "'mooi'"
+        },
+        {
+          "variable": "X",
+          "value": "'de Kever'"
+        }
+      ],
+      "uses": [
+        "impliceert('aardig', 'mooi')",
+        "sluit_de_eigenschap_uit('de Kever', 'mooi')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "heeft_de_eigenschap(A, B)",
+      "facts": [
+        "heeft_de_eigenschap('de Kever', 'groen')",
+        "heeft_de_eigenschap('de Kever', 'leuk')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "heeft_de_eigenschap_undefined(A, B, C)",
+      "facts": [
+        "heeft_de_eigenschap_undefined('de Kever', 'groen', 'blauw')",
+        "heeft_de_eigenschap_undefined('de Kever', 'leuk', 'aardig')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sluit_de_eigenschap_uit(A, B)",
+      "facts": [
+        "sluit_de_eigenschap_uit('de Kever', 'mooi')",
+        "sluit_de_eigenschap_uit('de Kever', 'aardig')",
+        "sluit_de_eigenschap_uit('de Kever', 'blauw')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'leuk')",
+      "answers": [
+        "struct('le:answer', 'leuk')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_leuk('de Kever')",
+      "answers": [
+        "is_leuk('de Kever')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heeft_de_eigenschap('de Kever', 'leuk')",
+      "answers": [
+        "heeft_de_eigenschap('de Kever', 'leuk')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heeft_de_eigenschap_undefined(A, B, C)",
+      "answers": [
+        "heeft_de_eigenschap_undefined('de Kever', 'groen', 'blauw')",
+        "heeft_de_eigenschap_undefined('de Kever', 'leuk', 'aardig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sluit_de_eigenschap_uit('de Kever', 'blauw')",
+      "answers": [
+        "sluit_de_eigenschap_uit('de Kever', 'blauw')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sluit_de_eigenschap_uit('de Kever', 'aardig')",
+      "answers": [
+        "sluit_de_eigenschap_uit('de Kever', 'aardig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sluit_de_eigenschap_uit('de Kever', 'groen')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sluit_de_eigenschap_uit('de Kever', 'leuk')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heeft_de_eigenschap(D, E)",
+      "answers": [
+        "heeft_de_eigenschap('de Kever', 'groen')",
+        "heeft_de_eigenschap('de Kever', 'leuk')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sluit_de_eigenschap_uit(F, 'mooi')",
+      "answers": [
+        "sluit_de_eigenschap_uit('de Kever', 'mooi')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'eigenschap', G)",
+      "answers": [
+        "struct('le:answer', 'eigenschap', 'groen')",
+        "struct('le:answer', 'eigenschap', 'leuk')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "heeft_de_eigenschap('de Kever', H)",
+      "answers": [
+        "heeft_de_eigenschap('de Kever', 'groen')",
+        "heeft_de_eigenschap('de Kever', 'leuk')"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['demo', 0.20833333, 0.35984848, 0.00191409])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['demo'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Step",
+      "fact": "ripple_report('demo', 0.20833333, 0.35984848, 0.00191409)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'demo'"
+        },
+        {
+          "variable": "D",
+          "value": "0.20833333333333334"
+        },
+        {
+          "variable": "I",
+          "value": "0.35984848484848486"
+        },
+        {
+          "variable": "_0",
+          "value": "0.17992424242424243"
+        },
+        {
+          "variable": "V",
+          "value": "0.0019140876853642812"
+        },
+        {
+          "variable": "_1",
+          "value": "0.20833333333333334"
+        },
+        {
+          "variable": "_2",
+          "value": "20833333.333333336"
+        },
+        {
+          "variable": "_3",
+          "value": "20833333"
+        },
+        {
+          "variable": "Duty",
+          "value": "0.20833333"
+        },
+        {
+          "variable": "_4",
+          "value": "0.35984848484848486"
+        },
+        {
+          "variable": "_5",
+          "value": "35984848.484848484"
+        },
+        {
+          "variable": "_6",
+          "value": "35984848"
+        },
+        {
+          "variable": "CurrentPP",
+          "value": "0.35984848"
+        },
+        {
+          "variable": "_7",
+          "value": "0.0019140876853642812"
+        },
+        {
+          "variable": "_8",
+          "value": "191408.76853642814"
+        },
+        {
+          "variable": "_9",
+          "value": "191409"
+        },
+        {
+          "variable": "VoltagePP",
+          "value": "0.00191409"
+        }
+      ],
+      "uses": [
+        "ripple('demo', 0.20833333333333334, 0.35984848484848486, 0.17992424242424243, 0.0019140876853642812)",
+        "once(or(and(is_number(0.20833333333333334), unify(0.20833333333333334, 0.20833333333333334)), struct('$pl:eval', 0.20833333333333334, 0.20833333333333334)))",
+        "is(20833333.333333336, mul(0.20833333333333334, 100000000))",
+        "struct('$pl:round', 20833333.333333336, 20833333)",
+        "is(0.20833333, div(20833333, 100000000))",
+        "once(or(and(is_number(0.35984848484848486), unify(0.35984848484848486, 0.35984848484848486)), struct('$pl:eval', 0.35984848484848486, 0.35984848484848486)))",
+        "is(35984848.484848484, mul(0.35984848484848486, 100000000))",
+        "struct('$pl:round', 35984848.484848484, 35984848)",
+        "is(0.35984848, div(35984848, 100000000))",
+        "once(or(and(is_number(0.0019140876853642812), unify(0.0019140876853642812, 0.0019140876853642812)), struct('$pl:eval', 0.0019140876853642812, 0.0019140876853642812)))",
+        "is(191408.76853642814, mul(0.0019140876853642812, 100000000))",
+        "struct('$pl:round', 191408.76853642814, 191409)",
+        "is(0.00191409, div(191409, 100000000))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "ripple('demo', 0.20833333333333334, 0.35984848484848486, 0.17992424242424243, 0.0019140876853642812)",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'demo'"
+        },
+        {
+          "variable": "Vin",
+          "value": "24.0"
+        },
+        {
+          "variable": "Vout",
+          "value": "5.0"
+        },
+        {
+          "variable": "Load",
+          "value": "2.0"
+        },
+        {
+          "variable": "Frequency",
+          "value": "500000.0"
+        },
+        {
+          "variable": "L",
+          "value": "2.2e-05"
+        },
+        {
+          "variable": "C",
+          "value": "4.7e-05"
+        },
+        {
+          "variable": "_0",
+          "value": "24.0"
+        },
+        {
+          "variable": "_1",
+          "value": "5.0"
+        },
+        {
+          "variable": "_2",
+          "value": "5.0"
+        },
+        {
+          "variable": "_3",
+          "value": "2.0"
+        },
+        {
+          "variable": "_4",
+          "value": "500000.0"
+        },
+        {
+          "variable": "_5",
+          "value": "2.2e-05"
+        },
+        {
+          "variable": "_6",
+          "value": "4.7e-05"
+        },
+        {
+          "variable": "_7",
+          "value": "5.0"
+        },
+        {
+          "variable": "_8",
+          "value": "24.0"
+        },
+        {
+          "variable": "Duty",
+          "value": "0.20833333333333334"
+        },
+        {
+          "variable": "_9",
+          "value": "24.0"
+        },
+        {
+          "variable": "_10",
+          "value": "5.0"
+        },
+        {
+          "variable": "_11",
+          "value": "0.20833333333333334"
+        },
+        {
+          "variable": "_12",
+          "value": "2.2e-05"
+        },
+        {
+          "variable": "_13",
+          "value": "500000.0"
+        },
+        {
+          "variable": "CurrentPP",
+          "value": "0.35984848484848486"
+        },
+        {
+          "variable": "_14",
+          "value": "0.35984848484848486"
+        },
+        {
+          "variable": "_15",
+          "value": "2.0"
+        },
+        {
+          "variable": "_16",
+          "value": "0.35984848484848486"
+        },
+        {
+          "variable": "_17",
+          "value": "2.0"
+        },
+        {
+          "variable": "Ratio",
+          "value": "0.17992424242424243"
+        },
+        {
+          "variable": "_18",
+          "value": "0.35984848484848486"
+        },
+        {
+          "variable": "_19",
+          "value": "500000.0"
+        },
+        {
+          "variable": "_20",
+          "value": "4.7e-05"
+        },
+        {
+          "variable": "VoltagePP",
+          "value": "0.0019140876853642812"
+        }
+      ],
+      "uses": [
+        "converter('demo', 24.0, 5.0, 2.0, 500000.0, 2.2e-05, 4.7e-05)",
+        "once(or(and(is_number(24.0), unify(24.0, 24.0)), struct('$pl:eval', 24.0, 24.0)))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "gt(24.0, 5.0)",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "gt(5.0, 0)",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "gt(2.0, 0)",
+        "once(or(and(is_number(500000.0), unify(500000.0, 500000.0)), struct('$pl:eval', 500000.0, 500000.0)))",
+        "gt(500000.0, 0)",
+        "once(or(and(is_number(2.2e-05), unify(2.2e-05, 2.2e-05)), struct('$pl:eval', 2.2e-05, 2.2e-05)))",
+        "gt(2.2e-05, 0)",
+        "once(or(and(is_number(4.7e-05), unify(4.7e-05, 4.7e-05)), struct('$pl:eval', 4.7e-05, 4.7e-05)))",
+        "gt(4.7e-05, 0)",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "once(or(and(is_number(24.0), unify(24.0, 24.0)), struct('$pl:eval', 24.0, 24.0)))",
+        "is(0.20833333333333334, div(5.0, 24.0))",
+        "once(or(and(is_number(24.0), unify(24.0, 24.0)), struct('$pl:eval', 24.0, 24.0)))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "once(or(and(is_number(0.20833333333333334), unify(0.20833333333333334, 0.20833333333333334)), struct('$pl:eval', 0.20833333333333334, 0.20833333333333334)))",
+        "once(or(and(is_number(2.2e-05), unify(2.2e-05, 2.2e-05)), struct('$pl:eval', 2.2e-05, 2.2e-05)))",
+        "once(or(and(is_number(500000.0), unify(500000.0, 500000.0)), struct('$pl:eval', 500000.0, 500000.0)))",
+        "is(0.35984848484848486, div(mul(sub(24.0, 5.0), 0.20833333333333334), mul(2.2e-05, 500000.0)))",
+        "once(or(and(is_number(0.35984848484848486), unify(0.35984848484848486, 0.35984848484848486)), struct('$pl:eval', 0.35984848484848486, 0.35984848484848486)))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "lt(0.35984848484848486, mul(2, 2.0))",
+        "once(or(and(is_number(0.35984848484848486), unify(0.35984848484848486, 0.35984848484848486)), struct('$pl:eval', 0.35984848484848486, 0.35984848484848486)))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "is(0.17992424242424243, div(0.35984848484848486, 2.0))",
+        "once(or(and(is_number(0.35984848484848486), unify(0.35984848484848486, 0.35984848484848486)), struct('$pl:eval', 0.35984848484848486, 0.35984848484848486)))",
+        "once(or(and(is_number(500000.0), unify(500000.0, 500000.0)), struct('$pl:eval', 500000.0, 500000.0)))",
+        "once(or(and(is_number(4.7e-05), unify(4.7e-05, 4.7e-05)), struct('$pl:eval', 4.7e-05, 4.7e-05)))",
+        "is(0.0019140876853642812, div(0.35984848484848486, mul(mul(8, 500000.0), 4.7e-05)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "within_ripple_limits('demo')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'demo'"
+        },
+        {
+          "variable": "_0",
+          "value": "0.20833333333333334"
+        },
+        {
+          "variable": "_1",
+          "value": "0.35984848484848486"
+        },
+        {
+          "variable": "Ratio",
+          "value": "0.17992424242424243"
+        },
+        {
+          "variable": "Voltage",
+          "value": "0.0019140876853642812"
+        },
+        {
+          "variable": "MaxRatio",
+          "value": "0.3"
+        },
+        {
+          "variable": "MaxVoltage",
+          "value": "0.05"
+        },
+        {
+          "variable": "_2",
+          "value": "0.17992424242424243"
+        },
+        {
+          "variable": "_3",
+          "value": "0.3"
+        },
+        {
+          "variable": "_4",
+          "value": "0.0019140876853642812"
+        },
+        {
+          "variable": "_5",
+          "value": "0.05"
+        }
+      ],
+      "uses": [
+        "ripple('demo', 0.20833333333333334, 0.35984848484848486, 0.17992424242424243, 0.0019140876853642812)",
+        "limits('demo', 0.3, 0.05)",
+        "once(or(and(is_number(0.17992424242424243), unify(0.17992424242424243, 0.17992424242424243)), struct('$pl:eval', 0.17992424242424243, 0.17992424242424243)))",
+        "once(or(and(is_number(0.3), unify(0.3, 0.3)), struct('$pl:eval', 0.3, 0.3)))",
+        "le(0.17992424242424243, 0.3)",
+        "once(or(and(is_number(0.0019140876853642812), unify(0.0019140876853642812, 0.0019140876853642812)), struct('$pl:eval', 0.0019140876853642812, 0.0019140876853642812)))",
+        "once(or(and(is_number(0.05), unify(0.05, 0.05)), struct('$pl:eval', 0.05, 0.05)))",
+        "le(0.0019140876853642812, 0.05)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "ripple_report(A, B, C, D)",
+      "facts": [
+        "ripple_report('demo', 0.20833333, 0.35984848, 0.00191409)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "ripple(A, B, C, D, E)",
+      "facts": [
+        "ripple('demo', 0.20833333333333334, 0.35984848484848486, 0.17992424242424243, 0.0019140876853642812)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "within_ripple_limits(A)",
+      "facts": [
+        "within_ripple_limits('demo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B, C, D])",
+      "answers": [
+        "struct('$pl:answer', 1, ['demo', 0.20833333, 0.35984848, 0.00191409])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ripple_report(E, F, G, H)",
+      "answers": [
+        "ripple_report('demo', 0.20833333, 0.35984848, 0.00191409)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ripple(I, J, K, _11, M)",
+      "answers": [
+        "ripple('demo', 0.20833333333333334, 0.35984848484848486, 0.17992424242424243, 0.0019140876853642812)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 20833333.333333336, _13)",
+      "answers": [
+        "struct('$pl:round', 20833333.333333336, 20833333)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 20833333.333333336)",
+      "answers": [
+        "struct('$pl:real', 20833333.333333336)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 35984848.484848484, _14)",
+      "answers": [
+        "struct('$pl:round', 35984848.484848484, 35984848)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 35984848.484848484)",
+      "answers": [
+        "struct('$pl:real', 35984848.484848484)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 191408.76853642814, _15)",
+      "answers": [
+        "struct('$pl:round', 191408.76853642814, 191409)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 191408.76853642814)",
+      "answers": [
+        "struct('$pl:real', 191408.76853642814)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [Q])",
+      "answers": [
+        "struct('$pl:answer', 2, ['demo'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "within_ripple_limits(R)",
+      "answers": [
+        "within_ripple_limits('demo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ripple(S, _19, _20, V, W)",
+      "answers": [
+        "ripple('demo', 0.20833333333333334, 0.35984848484848486, 0.17992424242424243, 0.0019140876853642812)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "within_ripple_limits('demo')",
+      "answers": [
+        "within_ripple_limits('demo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ripple('demo', X, Y, Z, A1)",
+      "answers": [
+        "ripple('demo', 0.20833333333333334, 0.35984848484848486, 0.17992424242424243, 0.0019140876853642812)"
+      ]
+    }
+  ]
+}

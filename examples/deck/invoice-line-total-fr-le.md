@@ -1,6 +1,6 @@
 # Total de la facture
 
-[programme](https://github.com/eyereasoner/eyemind/blob/main/examples/invoice-line-total-fr.le) · [réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/invoice-line-total-fr.le) · [preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/invoice-line-total-fr-le.js) · [rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/invoice-line-total-fr-le.js) · [éditeur](https://eyereasoner.github.io/eyemind/playground/#example=invoice-line-total-fr-le)
+[programme](https://github.com/eyereasoner/eyemind/blob/main/examples/invoice-line-total-fr.le) · [réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/invoice-line-total-fr.le) · [preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/invoice-line-total-fr-le.jsonld) · [rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/invoice-line-total-fr-le.jsonld) · [éditeur](https://eyereasoner.github.io/eyemind/playground/#example=invoice-line-total-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-en-le)
 
@@ -34,5 +34,5 @@ Exécutez le programme et vérifiez la preuve enregistrée.
 
 ```sh
 node bin/eyemind.js examples/invoice-line-total-fr.le
-node bin/eyemind.js --check-proof examples/proof/invoice-line-total-fr-le.js examples/invoice-line-total-fr.le
+node bin/eyemind.js --check-proof examples/proof/invoice-line-total-fr-le.jsonld examples/invoice-line-total-fr.le
 ```

@@ -1,6 +1,6 @@
 # Grundstücksgrenze in Amsterdam in Logischem Deutsch
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le)
 
@@ -41,7 +41,7 @@ Das Urteil **checked** bestätigt, dass die fiktive Regel zu Gemeinde, Stichtag 
 
 ```sh
 node bin/eyemind.js examples/amsterdam-property-boundary-de.le
-node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-de-le.js examples/amsterdam-property-boundary-de.le
+node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-de-le.jsonld examples/amsterdam-property-boundary-de.le
 ```
 
 Ändern Sie die Postleitzahl von `Außenbaum` von 1019 in 1018. Der örtliche Abstand von einem Meter gilt dann in beiden Dossiers.

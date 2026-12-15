@@ -21,13 +21,11 @@ open [Socrates in the Playground](https://eyereasoner.github.io/eyemind/playgrou
   [A program is a little theory](https://eyereasoner.github.io/eyemind/BOOK#1-a-program-is-a-little-theory) ·
   [Proofs you can check](https://eyereasoner.github.io/eyemind/BOOK#3-proofs-you-can-check)
 - **Language references** · [Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC) ·
-  [JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC) ·
   [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC) ·
   [Prolog](https://eyereasoner.github.io/eyemind/PL-SPEC)
 - **RDF and interoperability** · [Data with names](https://eyereasoner.github.io/eyemind/BOOK#9-data-with-names) ·
   [RDF profiles](https://eyereasoner.github.io/eyemind/BOOK#11-vocabularies-that-promise-more)
 - **Browser conformance** · [Logic Script](https://eyereasoner.github.io/eyemind/playground/conformance) ·
-  [JSON-LD Rules](https://eyereasoner.github.io/eyemind/playground/conformance?suite=jrl) ·
   [Logical English](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le) ·
   [Prolog](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl)
 - **Development** · [Testing and releases](https://eyereasoner.github.io/eyemind/BOOK#testing-and-releasing)

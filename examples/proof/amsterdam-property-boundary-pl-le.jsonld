@@ -1,0 +1,149 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'drzewa', 'drzewo-centrum', 'dopuszczalność', 'zgoda-sąsiada')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'drzewa', 'drzewo-centrum', 'prawo-sprzeciwu', 'wyższe-niż-mur-graniczny')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'drzewa', 'drzewo-centrum', 'odszkodowanie', 'data-wezwania')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'drzewa', 'drzewo-zewnętrzne', 'dopuszczalność', 'zgoda-sąsiada')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'drzewa', 'drzewo-zewnętrzne', 'prawo-sprzeciwu', 'wyższe-niż-mur-graniczny')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'braki', 'drzewa', 'drzewo-zewnętrzne', 'odszkodowanie', 'data-wezwania')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centymetry', 'drzewa', 'drzewo-centrum', 100, 'fictieve APV 2.75')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'centymetry', 'drzewa', 'drzewo-zewnętrzne', 200, 'BW 5:42 lid 2')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'metry', 'drzewa', 'drzewo-centrum', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'metry', 'drzewa', 'drzewo-zewnętrzne', 2)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'centymetry', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'centymetry', 'drzewa', 'drzewo-centrum', 100, 'fictieve APV 2.75')",
+        "struct('le:answer', 'centymetry', 'drzewa', 'drzewo-zewnętrzne', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_minimalną_odległość_centymetrów_na_podstawie', 'drzewa', E, F, G)",
+      "answers": [
+        "struct('otrzymuje_minimalną_odległość_centymetrów_na_podstawie', 'drzewa', 'drzewo-centrum', 100, 'fictieve APV 2.75')",
+        "struct('otrzymuje_minimalną_odległość_centymetrów_na_podstawie', 'drzewa', 'drzewo-zewnętrzne', 200, 'BW 5:42 lid 2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_lokalnie_odległość_centymetrów_na_podstawie', 'drzewa', H, I, J)",
+      "answers": [
+        "struct('otrzymuje_lokalnie_odległość_centymetrów_na_podstawie', 'drzewa', 'drzewo-centrum', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_lokalnie_odległość_centymetrów_na_podstawie', 'drzewa', 'drzewo-centrum', _10, _11)",
+      "answers": [
+        "struct('otrzymuje_lokalnie_odległość_centymetrów_na_podstawie', 'drzewa', 'drzewo-centrum', 100, 'fictieve APV 2.75')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_lokalnie_odległość_centymetrów_na_podstawie', 'drzewa', 'drzewo-zewnętrzne', _10, _11)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'metry', M, N, O)",
+      "answers": [
+        "struct('le:answer', 'metry', 'drzewa', 'drzewo-centrum', 1)",
+        "struct('le:answer', 'metry', 'drzewa', 'drzewo-zewnętrzne', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('otrzymuje_minimalną_odległość_w_metrach', 'drzewa', P, Q)",
+      "answers": [
+        "struct('otrzymuje_minimalną_odległość_w_metrach', 'drzewa', 'drzewo-centrum', 1)",
+        "struct('otrzymuje_minimalną_odległość_w_metrach', 'drzewa', 'drzewo-zewnętrzne', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 100, 100, R)",
+      "answers": [
+        "struct('le:divide', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 100, 100, S)",
+      "answers": [
+        "struct('le:quotient', 100, 100, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', 200, 100, R)",
+      "answers": [
+        "struct('le:divide', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 200, 100, T)",
+      "answers": [
+        "struct('le:quotient', 200, 100, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'braki', U, V, W, X)",
+      "answers": [
+        "struct('le:answer', 'braki', 'drzewa', 'drzewo-centrum', 'dopuszczalność', 'zgoda-sąsiada')",
+        "struct('le:answer', 'braki', 'drzewa', 'drzewo-centrum', 'prawo-sprzeciwu', 'wyższe-niż-mur-graniczny')",
+        "struct('le:answer', 'braki', 'drzewa', 'drzewo-centrum', 'odszkodowanie', 'data-wezwania')",
+        "struct('le:answer', 'braki', 'drzewa', 'drzewo-zewnętrzne', 'dopuszczalność', 'zgoda-sąsiada')",
+        "struct('le:answer', 'braki', 'drzewa', 'drzewo-zewnętrzne', 'prawo-sprzeciwu', 'wyższe-niż-mur-graniczny')",
+        "struct('le:answer', 'braki', 'drzewa', 'drzewo-zewnętrzne', 'odszkodowanie', 'data-wezwania')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "wymaga_dla_jeszcze_informacji('drzewa', Y, Z, A1)",
+      "answers": [
+        "wymaga_dla_jeszcze_informacji('drzewa', 'drzewo-centrum', 'dopuszczalność', 'zgoda-sąsiada')",
+        "wymaga_dla_jeszcze_informacji('drzewa', 'drzewo-centrum', 'prawo-sprzeciwu', 'wyższe-niż-mur-graniczny')",
+        "wymaga_dla_jeszcze_informacji('drzewa', 'drzewo-centrum', 'odszkodowanie', 'data-wezwania')",
+        "wymaga_dla_jeszcze_informacji('drzewa', 'drzewo-zewnętrzne', 'dopuszczalność', 'zgoda-sąsiada')",
+        "wymaga_dla_jeszcze_informacji('drzewa', 'drzewo-zewnętrzne', 'prawo-sprzeciwu', 'wyższe-niż-mur-graniczny')",
+        "wymaga_dla_jeszcze_informacji('drzewa', 'drzewo-zewnętrzne', 'odszkodowanie', 'data-wezwania')"
+      ]
+    }
+  ]
+}

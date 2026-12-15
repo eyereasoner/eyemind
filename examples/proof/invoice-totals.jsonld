@@ -1,0 +1,749 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#total'), 245, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#total'), 25, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/invoice#inv1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/invoice#LargeInvoice'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#total'), 245, 'default_graph')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "V_invoice",
+          "value": "iri('http://example.org/invoice#inv1')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('invoice-totals.jsonld#2', 'c14n0')"
+        },
+        {
+          "variable": "V_amount",
+          "value": "A"
+        },
+        {
+          "variable": "V_amounts",
+          "value": "[45, 80, 120]"
+        },
+        {
+          "variable": "V_total",
+          "value": "245"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n0'), 'default_graph')",
+        "findall_sorted(A, ls_pattern1(A, iri('http://example.org/invoice#inv1')), [45, 80, 120])",
+        "srl_sum([45, 80, 120], 245)",
+        "is_ground(245)",
+        "ls_object(245)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n0'), 'default_graph')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#total'), 25, 'default_graph')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "V_invoice",
+          "value": "iri('http://example.org/invoice#inv2')"
+        },
+        {
+          "variable": "B_1",
+          "value": "bnode('invoice-totals.jsonld#2', 'c14n1')"
+        },
+        {
+          "variable": "V_amount",
+          "value": "A"
+        },
+        {
+          "variable": "V_amounts",
+          "value": "[10, 15]"
+        },
+        {
+          "variable": "V_total",
+          "value": "25"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n1'), 'default_graph')",
+        "findall_sorted(A, ls_pattern1(A, iri('http://example.org/invoice#inv2')), [10, 15])",
+        "srl_sum([10, 15], 25)",
+        "is_ground(25)",
+        "ls_object(25)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n1'), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/invoice#inv1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/invoice#LargeInvoice'), 'default_graph')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V_invoice",
+          "value": "iri('http://example.org/invoice#inv1')"
+        },
+        {
+          "variable": "V_total",
+          "value": "245"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#total'), 245, 'default_graph')",
+        "srl_order(245, 200, '>')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(B, C, D, E)",
+      "facts": [
+        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#total'), 245, 'default_graph')",
+        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#total'), 25, 'default_graph')",
+        "rdf(iri('http://example.org/invoice#inv1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/invoice#LargeInvoice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('http://example.org/invoice#total'), B, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#total'), 245, 'default_graph')",
+        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#total'), 25, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(C, iri('http://example.org/invoice#line'), D, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n0'), 'default_graph')",
+        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n3'), 'default_graph')",
+        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n4'), 'default_graph')",
+        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n2'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(E, iri('http://example.org/invoice#inv1'))",
+      "answers": [
+        "ls_pattern1(45, iri('http://example.org/invoice#inv1'))",
+        "ls_pattern1(120, iri('http://example.org/invoice#inv1'))",
+        "ls_pattern1(80, iri('http://example.org/invoice#inv1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), F, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n0'), 'default_graph')",
+        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n3'), 'default_graph')",
+        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n4'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('invoice-totals.jsonld#2', 'c14n0'), iri('http://example.org/invoice#amount'), G, 'default_graph')",
+      "answers": [
+        "rdf(bnode('invoice-totals.jsonld#2', 'c14n0'), iri('http://example.org/invoice#amount'), 45, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('invoice-totals.jsonld#2', 'c14n3'), iri('http://example.org/invoice#amount'), G, 'default_graph')",
+      "answers": [
+        "rdf(bnode('invoice-totals.jsonld#2', 'c14n3'), iri('http://example.org/invoice#amount'), 120, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('invoice-totals.jsonld#2', 'c14n4'), iri('http://example.org/invoice#amount'), G, 'default_graph')",
+      "answers": [
+        "rdf(bnode('invoice-totals.jsonld#2', 'c14n4'), iri('http://example.org/invoice#amount'), 80, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum([45, 80, 120], H)",
+      "answers": [
+        "srl_sum([45, 80, 120], 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([45, 80, 120], 0, I)",
+      "answers": [
+        "srl_sum_([45, 80, 120], 0, 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(0, 45, J)",
+      "answers": [
+        "srl_add(0, 45, 45)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(0, 45, K, L, M)",
+      "answers": [
+        "srl_pair(0, 45, 'integer', 0, 45)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(0, N, O)",
+      "answers": [
+        "srl_num(0, 'integer', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(45, P, Q)",
+      "answers": [
+        "srl_num(45, 'integer', 45)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_promote('integer', 'integer', R)",
+      "answers": [
+        "srl_promote('integer', 'integer', 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 0, S)",
+      "answers": [
+        "srl_numeric_value('integer', 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 45, T)",
+      "answers": [
+        "srl_numeric_value('integer', 45, 45)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 0, 45, U)",
+      "answers": [
+        "srl_calculate('add', 0, 45, 45)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(0)",
+      "answers": [
+        "srl_float_operand(0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(45)",
+      "answers": [
+        "srl_float_operand(45)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 45, V)",
+      "answers": [
+        "srl_make('integer', 45, 45)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([80, 120], 45, W)",
+      "answers": [
+        "srl_sum_([80, 120], 45, 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(45, 80, X)",
+      "answers": [
+        "srl_add(45, 80, 125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(45, 80, Y, Z, A1)",
+      "answers": [
+        "srl_pair(45, 80, 'integer', 45, 80)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(80, B1, C1)",
+      "answers": [
+        "srl_num(80, 'integer', 80)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 80, D1)",
+      "answers": [
+        "srl_numeric_value('integer', 80, 80)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 45, 80, E1)",
+      "answers": [
+        "srl_calculate('add', 45, 80, 125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(80)",
+      "answers": [
+        "srl_float_operand(80)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 125, F1)",
+      "answers": [
+        "srl_make('integer', 125, 125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([120], 125, G1)",
+      "answers": [
+        "srl_sum_([120], 125, 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(125, 120, H1)",
+      "answers": [
+        "srl_add(125, 120, 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(125, 120, I1, J1, K1)",
+      "answers": [
+        "srl_pair(125, 120, 'integer', 125, 120)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(125, L1, M1)",
+      "answers": [
+        "srl_num(125, 'integer', 125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(120, N1, O1)",
+      "answers": [
+        "srl_num(120, 'integer', 120)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 125, P1)",
+      "answers": [
+        "srl_numeric_value('integer', 125, 125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 120, Q1)",
+      "answers": [
+        "srl_numeric_value('integer', 120, 120)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 125, 120, R1)",
+      "answers": [
+        "srl_calculate('add', 125, 120, 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(125)",
+      "answers": [
+        "srl_float_operand(125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(120)",
+      "answers": [
+        "srl_float_operand(120)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 245, S1)",
+      "answers": [
+        "srl_make('integer', 245, 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([], 245, T1)",
+      "answers": [
+        "srl_sum_([], 245, 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(245)",
+      "answers": [
+        "ls_object(245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(245)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(245)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(E, iri('http://example.org/invoice#inv2'))",
+      "answers": [
+        "ls_pattern1(10, iri('http://example.org/invoice#inv2'))",
+        "ls_pattern1(15, iri('http://example.org/invoice#inv2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), U1, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n1'), 'default_graph')",
+        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), bnode('invoice-totals.jsonld#2', 'c14n2'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('invoice-totals.jsonld#2', 'c14n1'), iri('http://example.org/invoice#amount'), V1, 'default_graph')",
+      "answers": [
+        "rdf(bnode('invoice-totals.jsonld#2', 'c14n1'), iri('http://example.org/invoice#amount'), 10, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('invoice-totals.jsonld#2', 'c14n2'), iri('http://example.org/invoice#amount'), V1, 'default_graph')",
+      "answers": [
+        "rdf(bnode('invoice-totals.jsonld#2', 'c14n2'), iri('http://example.org/invoice#amount'), 15, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum([10, 15], H)",
+      "answers": [
+        "srl_sum([10, 15], 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([10, 15], 0, W1)",
+      "answers": [
+        "srl_sum_([10, 15], 0, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(0, 10, X1)",
+      "answers": [
+        "srl_add(0, 10, 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(0, 10, Y1, Z1, A2)",
+      "answers": [
+        "srl_pair(0, 10, 'integer', 0, 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(10, B2, C2)",
+      "answers": [
+        "srl_num(10, 'integer', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 10, D2)",
+      "answers": [
+        "srl_numeric_value('integer', 10, 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 0, 10, E2)",
+      "answers": [
+        "srl_calculate('add', 0, 10, 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(10)",
+      "answers": [
+        "srl_float_operand(10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 10, F2)",
+      "answers": [
+        "srl_make('integer', 10, 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([15], 10, G2)",
+      "answers": [
+        "srl_sum_([15], 10, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(10, 15, H2)",
+      "answers": [
+        "srl_add(10, 15, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(10, 15, I2, J2, K2)",
+      "answers": [
+        "srl_pair(10, 15, 'integer', 10, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(15, L2, M2)",
+      "answers": [
+        "srl_num(15, 'integer', 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 15, N2)",
+      "answers": [
+        "srl_numeric_value('integer', 15, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 10, 15, O2)",
+      "answers": [
+        "srl_calculate('add', 10, 15, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(15)",
+      "answers": [
+        "srl_float_operand(15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('integer', 25, P2)",
+      "answers": [
+        "srl_make('integer', 25, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_sum_([], 25, Q2)",
+      "answers": [
+        "srl_sum_([], 25, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(25)",
+      "answers": [
+        "ls_object(25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(245, 200, '>')",
+      "answers": [
+        "srl_order(245, 200, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(245, 200, '>')",
+      "answers": [
+        "srl_order_(245, 200, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(245, 200, _69, S2, T2)",
+      "answers": [
+        "srl_pair(245, 200, 'integer', 245, 200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(245, U2, V2)",
+      "answers": [
+        "srl_num(245, 'integer', 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(200, W2, X2)",
+      "answers": [
+        "srl_num(200, 'integer', 200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 245, Y2)",
+      "answers": [
+        "srl_numeric_value('integer', 245, 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 200, Z2)",
+      "answers": [
+        "srl_numeric_value('integer', 200, 200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(245, 200, '>')",
+      "answers": [
+        "srl_value_compare(245, 200, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(245, 200, '>')",
+      "answers": [
+        "srl_compare(245, 200, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(245)",
+      "answers": [
+        "srl_float_operand(245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(200)",
+      "answers": [
+        "srl_float_operand(200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_boolean(245, A3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(25, 200, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(25, 200, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(25, 200, _79, C3, D3)",
+      "answers": [
+        "srl_pair(25, 200, 'integer', 25, 200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(25, E3, F3)",
+      "answers": [
+        "srl_num(25, 'integer', 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 25, G3)",
+      "answers": [
+        "srl_numeric_value('integer', 25, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(25, 200, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(25, 200, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(25)",
+      "answers": [
+        "srl_float_operand(25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_boolean(25, H3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(I3, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/invoice#LargeInvoice'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/invoice#inv1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/invoice#LargeInvoice'), 'default_graph')"
+      ]
+    }
+  ]
+}

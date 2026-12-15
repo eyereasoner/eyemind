@@ -1,0 +1,211 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [command('open', 'door')])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, [command('close', 'window'), ['please']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, [command('open', 'door')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sentence(['open', 'door'], B, [])",
+      "answers": [
+        "sentence(['open', 'door'], command('open', 'door'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "verb(['open', 'door'], C, D)",
+      "answers": [
+        "verb(['open', 'door'], 'open', ['door'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(['door'], E, [])",
+      "answers": [
+        "noun(['door'], 'door', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [F, G])",
+      "answers": [
+        "struct('$pl:answer', 2, [command('close', 'window'), ['please']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sentence(['close', 'window', 'please'], H, I)",
+      "answers": [
+        "sentence(['close', 'window', 'please'], command('close', 'window'), ['please'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "verb(['close', 'window', 'please'], J, K)",
+      "answers": [
+        "verb(['close', 'window', 'please'], 'close', ['window', 'please'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(['window', 'please'], L, M)",
+      "answers": [
+        "noun(['window', 'please'], 'window', ['please'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sentence(['close', 'door'], command('close', 'door'), [])",
+      "answers": [
+        "sentence(['close', 'door'], command('close', 'door'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "verb(['close', 'door'], 'close', N)",
+      "answers": [
+        "verb(['close', 'door'], 'close', ['door'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(['door'], 'door', [])",
+      "answers": [
+        "noun(['door'], 'door', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sentence(['open', 'window'], command('open', 'window'), [])",
+      "answers": [
+        "sentence(['open', 'window'], command('open', 'window'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "verb(['open', 'window'], 'open', O)",
+      "answers": [
+        "verb(['open', 'window'], 'open', ['window'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(['window'], 'window', [])",
+      "answers": [
+        "noun(['window'], 'window', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sentence(['open', 'door', 'please'], command('open', 'door'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "verb(['open', 'door', 'please'], 'open', P)",
+      "answers": [
+        "verb(['open', 'door', 'please'], 'open', ['door', 'please'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun(['door', 'please'], 'door', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sentence(['paint', 'door'], command('paint', 'door'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "verb(['paint', 'door'], 'paint', Q)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sentence(['open'], command('open', 'door'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "verb(['open'], 'open', R)",
+      "answers": [
+        "verb(['open'], 'open', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "noun([], 'door', [])",
+      "answers": []
+    }
+  ]
+}

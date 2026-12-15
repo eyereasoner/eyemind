@@ -1,0 +1,5328 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, [lit(20), 20, 20])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, [expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Step",
+      "fact": "comparison('constant', 0, lit(20), 20, 20)",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        },
+        {
+          "variable": "Before",
+          "value": "20"
+        },
+        {
+          "variable": "After",
+          "value": "20"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:4', 'constant', 0, lit(20), 20)",
+        "evaluate(lit(20), 0, 20)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:4', 'constant', 0, lit(20), 20)",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('mul', expr('add', lit(2), lit(3)), lit(4))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        },
+        {
+          "variable": "Before",
+          "value": "20"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:3', 'constant', 0, expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))",
+        "evaluate(expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0, 20)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:3', 'constant', 0, expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('mul', expr('add', lit(2), lit(3)), lit(4))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:2', 'constant', 0, expr('mul', expr('add', lit(2), lit(3)), lit(4)))",
+        "fold(expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:2', 'constant', 0, expr('mul', expr('add', lit(2), lit(3)), lit(4)))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('mul', expr('add', lit(2), lit(3)), lit(4))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'constant', 0)",
+        "formula('constant', expr('mul', expr('add', lit(2), lit(3)), lit(4)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'constant', 0)",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:comparison/5:bbfff', 'constant', 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fold(expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "A",
+          "value": "lit(5)"
+        },
+        {
+          "variable": "B",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:2', 'mul', expr('add', lit(2), lit(3)), lit(4), lit(5))",
+        "fold(lit(4), lit(4))",
+        "combine('mul', lit(5), lit(4), lit(20))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:2', 'mul', expr('add', lit(2), lit(3)), lit(4), lit(5))",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "A",
+          "value": "lit(5)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 'mul', expr('add', lit(2), lit(3)), lit(4))",
+        "fold(expr('add', lit(2), lit(3)), lit(5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 'mul', expr('add', lit(2), lit(3)), lit(4))",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fold/2:bf', expr('mul', expr('add', lit(2), lit(3)), lit(4)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fold/2:bf', expr('mul', expr('add', lit(2), lit(3)), lit(4)))",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('mul', expr('add', lit(2), lit(3)), lit(4))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:2', 'constant', 0, expr('mul', expr('add', lit(2), lit(3)), lit(4)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fold(expr('add', lit(2), lit(3)), lit(5))",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "A",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "B",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(5)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:2', 'add', lit(2), lit(3), lit(2))",
+        "fold(lit(3), lit(3))",
+        "combine('add', lit(2), lit(3), lit(5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:2', 'add', lit(2), lit(3), lit(2))",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "A",
+          "value": "lit(2)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 'add', lit(2), lit(3))",
+        "fold(lit(2), lit(2))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 'add', lit(2), lit(3))",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fold/2:bf', expr('add', lit(2), lit(3)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fold/2:bf', expr('add', lit(2), lit(3)))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 'mul', expr('add', lit(2), lit(3)), lit(4))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fold(lit(2), lit(2))",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fold/2:bf', lit(2))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fold/2:bf', lit(2))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 'mul', lit(2), lit(3))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 'mul', lit(2), lit(3))",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fold/2:bf', expr('mul', lit(2), lit(3)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fold/2:bf', expr('mul', lit(2), lit(3)))",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fold/2:bf', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fold/2:bf', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "formula('mixed', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fold(lit(3), lit(3))",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fold/2:bf', lit(3))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fold/2:bf', lit(3))",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "A",
+          "value": "lit(2)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:2', 'mul', lit(2), lit(3), lit(2))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:2', 'mul', lit(2), lit(3), lit(2))",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "A",
+          "value": "lit(2)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 'mul', lit(2), lit(3))",
+        "fold(lit(2), lit(2))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fold(lit(4), lit(4))",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fold/2:bf', lit(4))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fold/2:bf', lit(4))",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        },
+        {
+          "variable": "A",
+          "value": "lit(5)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:2', 'mul', expr('add', lit(2), lit(3)), lit(4), lit(20), lit(5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:2', 'mul', expr('add', lit(2), lit(3)), lit(4), lit(20), lit(5))",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        },
+        {
+          "variable": "A",
+          "value": "lit(5)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 'mul', expr('add', lit(2), lit(3)), lit(4), lit(20))",
+        "fold(expr('add', lit(2), lit(3)), lit(5))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 'mul', expr('add', lit(2), lit(3)), lit(4), lit(20))",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fold/2:bb', expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fold/2:bb', expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        },
+        {
+          "variable": "Before",
+          "value": "20"
+        },
+        {
+          "variable": "After",
+          "value": "20"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('mul', expr('add', lit(2), lit(3)), lit(4))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'constant', 0, lit(20), 20, 20, expr('mul', expr('add', lit(2), lit(3)), lit(4)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 'constant', 0, lit(20), 20, 20, expr('mul', expr('add', lit(2), lit(3)), lit(4)))",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        },
+        {
+          "variable": "Before",
+          "value": "20"
+        },
+        {
+          "variable": "After",
+          "value": "20"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('mul', expr('add', lit(2), lit(3)), lit(4))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'constant', 0, lit(20), 20, 20)",
+        "formula('constant', expr('mul', expr('add', lit(2), lit(3)), lit(4)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 'constant', 0, lit(20), 20, 20)",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        },
+        {
+          "variable": "Before",
+          "value": "20"
+        },
+        {
+          "variable": "After",
+          "value": "20"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:comparison/5:bbbbb', 'constant', 0, lit(20), 20, 20)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0, 20)",
+      "by": "clause(63)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "4"
+        },
+        {
+          "variable": "Value",
+          "value": "20"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'mul', expr('add', lit(2), lit(3)), lit(4), 0, 5)",
+        "evaluate(lit(4), 0, 4)",
+        "operation('mul', 5, 4, 20)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:2', 'mul', expr('add', lit(2), lit(3)), lit(4), 0, 5)",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "A",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'mul', expr('add', lit(2), lit(3)), lit(4), 0)",
+        "evaluate(expr('add', lit(2), lit(3)), 0, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'mul', expr('add', lit(2), lit(3)), lit(4), 0)",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0)",
+      "by": "clause(37)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('mul', expr('add', lit(2), lit(3)), lit(4))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:3', 'constant', 0, expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(expr('add', lit(2), lit(3)), 0, 5)",
+      "by": "clause(63)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "A",
+          "value": "2"
+        },
+        {
+          "variable": "B",
+          "value": "3"
+        },
+        {
+          "variable": "Value",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'add', lit(2), lit(3), 0, 2)",
+        "evaluate(lit(3), 0, 3)",
+        "operation('add', 2, 3, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:2', 'add', lit(2), lit(3), 0, 2)",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "A",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'add', lit(2), lit(3), 0)",
+        "evaluate(lit(2), 0, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'add', lit(2), lit(3), 0)",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', expr('add', lit(2), lit(3)), 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', expr('add', lit(2), lit(3)), 0)",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'mul', expr('add', lit(2), lit(3)), lit(4), 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(lit(2), 0, 2)",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "2"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', lit(2), 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', lit(2), 0)",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'add', lit(2), lit(3), 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(lit(3), 0, 3)",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "3"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', lit(3), 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', lit(3), 0)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "A",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'add', lit(2), lit(3), 0, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(lit(4), 0, 4)",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "4"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', lit(4), 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', lit(4), 0)",
+      "by": "clause(72)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "20"
+        },
+        {
+          "variable": "A",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:2', 'mul', expr('add', lit(2), lit(3)), lit(4), 0, 20, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:2', 'mul', expr('add', lit(2), lit(3)), lit(4), 0, 20, 5)",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "20"
+        },
+        {
+          "variable": "A",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'mul', expr('add', lit(2), lit(3)), lit(4), 0, 20)",
+        "evaluate(expr('add', lit(2), lit(3)), 0, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'mul', expr('add', lit(2), lit(3)), lit(4), 0, 20)",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('add', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Value",
+          "value": "20"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbb', expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0, 20)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbb', expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0, 20)",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        },
+        {
+          "variable": "Before",
+          "value": "20"
+        },
+        {
+          "variable": "After",
+          "value": "20"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('mul', expr('add', lit(2), lit(3)), lit(4))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 'constant', 0, lit(20), 20, 20, expr('mul', expr('add', lit(2), lit(3)), lit(4)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:3', 'constant', 0, lit(20), 20, 20, expr('mul', expr('add', lit(2), lit(3)), lit(4)))",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        },
+        {
+          "variable": "Before",
+          "value": "20"
+        },
+        {
+          "variable": "After",
+          "value": "20"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('mul', expr('add', lit(2), lit(3)), lit(4))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'constant', 0, lit(20), 20, 20, expr('mul', expr('add', lit(2), lit(3)), lit(4)))",
+        "fold(expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(lit(20), 0, 20)",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "20"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', lit(20), 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', lit(20), 0)",
+      "by": "clause(38)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        },
+        {
+          "variable": "Before",
+          "value": "20"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:4', 'constant', 0, lit(20), 20)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "comparison('mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "26"
+        },
+        {
+          "variable": "After",
+          "value": "26"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:4', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26)",
+        "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 5, 26)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:4', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26)",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "26"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:3', 'mixed', 5, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+        "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5, 26)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:3', 'mixed', 5, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:2', 'mixed', 5, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "fold(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:2', 'mixed', 5, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'mixed', 5)",
+        "formula('mixed', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'mixed', 5)",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:comparison/5:bbfff', 'mixed', 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fold(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "A",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "B",
+          "value": "expr('mul', 'reading', lit(4))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))), lit(6))",
+        "fold(expr('mul', 'reading', lit(4)), expr('mul', 'reading', lit(4)))",
+        "combine('add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))), lit(6))",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "A",
+          "value": "lit(6)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+        "fold(expr('mul', lit(2), lit(3)), lit(6))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fold/2:bb', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fold/2:bb', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "26"
+        },
+        {
+          "variable": "After",
+          "value": "26"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "26"
+        },
+        {
+          "variable": "After",
+          "value": "26"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)",
+        "formula('mixed', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "26"
+        },
+        {
+          "variable": "After",
+          "value": "26"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:comparison/5:bbbbb', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fold(expr('mul', lit(2), lit(3)), lit(6))",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "A",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "B",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(6)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:2', 'mul', lit(2), lit(3), lit(2))",
+        "fold(lit(3), lit(3))",
+        "combine('mul', lit(2), lit(3), lit(6))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fold(expr('mul', 'reading', lit(4)), expr('mul', 'reading', lit(4)))",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "A",
+          "value": "'reading'"
+        },
+        {
+          "variable": "B",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('mul', 'reading', lit(4))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:2', 'mul', 'reading', lit(4), 'reading')",
+        "fold(lit(4), lit(4))",
+        "combine('mul', 'reading', lit(4), expr('mul', 'reading', lit(4)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:2', 'mul', 'reading', lit(4), 'reading')",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "A",
+          "value": "'reading'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 'mul', 'reading', lit(4))",
+        "fold('reading', 'reading')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 'mul', 'reading', lit(4))",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fold/2:bf', expr('mul', 'reading', lit(4)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fold/2:bf', expr('mul', 'reading', lit(4)))",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "A",
+          "value": "lit(6)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))), lit(6))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fold('reading', 'reading')",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5, 26)",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Value",
+          "value": "26"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        },
+        {
+          "variable": "B",
+          "value": "20"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5, 26, 6)",
+        "evaluate(expr('mul', 'reading', lit(4)), 5, 20)",
+        "operation('add', 6, 20, 26)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5, 26, 6)",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Value",
+          "value": "26"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5, 26)",
+        "evaluate(expr('mul', lit(2), lit(3)), 5, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5, 26)",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Value",
+          "value": "26"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbb', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5, 26)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbb', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5, 26)",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "26"
+        },
+        {
+          "variable": "After",
+          "value": "26"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:3', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "26"
+        },
+        {
+          "variable": "After",
+          "value": "26"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "fold(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(expr('mul', lit(2), lit(3)), 5, 6)",
+      "by": "clause(63)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "A",
+          "value": "2"
+        },
+        {
+          "variable": "B",
+          "value": "3"
+        },
+        {
+          "variable": "Value",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'mul', lit(2), lit(3), 5, 2)",
+        "evaluate(lit(3), 5, 3)",
+        "operation('mul', 2, 3, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:2', 'mul', lit(2), lit(3), 5, 2)",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "A",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'mul', lit(2), lit(3), 5)",
+        "evaluate(lit(2), 5, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'mul', lit(2), lit(3), 5)",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', lit(2), lit(3)), 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', expr('mul', lit(2), lit(3)), 5)",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5)",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5)",
+      "by": "clause(37)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:3', 'mixed', 5, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(lit(2), 5, 2)",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "2"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', lit(2), 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', lit(2), 5)",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'mul', lit(2), lit(3), 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(lit(3), 5, 3)",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "3"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', lit(3), 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', lit(3), 5)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "A",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'mul', lit(2), lit(3), 5, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(expr('mul', 'reading', lit(4)), 5, 20)",
+      "by": "clause(63)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "A",
+          "value": "5"
+        },
+        {
+          "variable": "B",
+          "value": "4"
+        },
+        {
+          "variable": "Value",
+          "value": "20"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'mul', 'reading', lit(4), 5, 5)",
+        "evaluate(lit(4), 5, 4)",
+        "operation('mul', 5, 4, 20)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:2', 'mul', 'reading', lit(4), 5, 5)",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "A",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'mul', 'reading', lit(4), 5)",
+        "evaluate('reading', 5, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'mul', 'reading', lit(4), 5)",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', 'reading', lit(4)), 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', expr('mul', 'reading', lit(4)), 5)",
+      "by": "clause(72)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Value",
+          "value": "26"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5, 26, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate('reading', 5, 5)",
+      "by": "clause(60)",
+      "bindings": [
+        {
+          "variable": "Reading",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', 'reading', 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', 'reading', 5)",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'mul', 'reading', lit(4), 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(lit(4), 5, 4)",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "4"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', lit(4), 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', lit(4), 5)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "A",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'mul', 'reading', lit(4), 5, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 5, 26)",
+      "by": "clause(63)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        },
+        {
+          "variable": "B",
+          "value": "20"
+        },
+        {
+          "variable": "Value",
+          "value": "26"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 5, 6)",
+        "evaluate(expr('mul', 'reading', lit(4)), 5, 20)",
+        "operation('add', 6, 20, 26)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 5, 6)",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 5)",
+        "evaluate(lit(6), 5, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 5)",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', expr('add', lit(6), expr('mul', 'reading', lit(4))), 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', expr('add', lit(6), expr('mul', 'reading', lit(4))), 5)",
+      "by": "clause(38)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "26"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:4', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(lit(6), 5, 6)",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "6"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', lit(6), 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', lit(6), 5)",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "comparison('mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "42"
+        },
+        {
+          "variable": "After",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:4', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42)",
+        "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 9, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:4', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42)",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:3', 'mixed', 9, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+        "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:3', 'mixed', 9, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:2', 'mixed', 9, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "fold(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:2', 'mixed', 9, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'mixed', 9)",
+        "formula('mixed', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'mixed', 9)",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:comparison/5:bbfff', 'mixed', 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9, 42)",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        },
+        {
+          "variable": "B",
+          "value": "36"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9, 42, 6)",
+        "evaluate(expr('mul', 'reading', lit(4)), 9, 36)",
+        "operation('add', 6, 36, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9, 42, 6)",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9, 42)",
+        "evaluate(expr('mul', lit(2), lit(3)), 9, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9, 42)",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbb', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbb', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9, 42)",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "42"
+        },
+        {
+          "variable": "After",
+          "value": "42"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:3', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "42"
+        },
+        {
+          "variable": "After",
+          "value": "42"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:2', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "fold(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:2', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "42"
+        },
+        {
+          "variable": "After",
+          "value": "42"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)",
+        "formula('mixed', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "42"
+        },
+        {
+          "variable": "After",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:comparison/5:bbbbb', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(expr('mul', lit(2), lit(3)), 9, 6)",
+      "by": "clause(63)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "A",
+          "value": "2"
+        },
+        {
+          "variable": "B",
+          "value": "3"
+        },
+        {
+          "variable": "Value",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'mul', lit(2), lit(3), 9, 2)",
+        "evaluate(lit(3), 9, 3)",
+        "operation('mul', 2, 3, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:2', 'mul', lit(2), lit(3), 9, 2)",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "A",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'mul', lit(2), lit(3), 9)",
+        "evaluate(lit(2), 9, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'mul', lit(2), lit(3), 9)",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', lit(2), lit(3)), 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', expr('mul', lit(2), lit(3)), 9)",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9)",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9)",
+      "by": "clause(37)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:3', 'mixed', 9, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(lit(2), 9, 2)",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "2"
+        },
+        {
+          "variable": "_0",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', lit(2), 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', lit(2), 9)",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'mul', lit(2), lit(3), 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(lit(3), 9, 3)",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "3"
+        },
+        {
+          "variable": "_0",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', lit(3), 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', lit(3), 9)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(2)"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(3)"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "A",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'mul', lit(2), lit(3), 9, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(expr('mul', 'reading', lit(4)), 9, 36)",
+      "by": "clause(63)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "A",
+          "value": "9"
+        },
+        {
+          "variable": "B",
+          "value": "4"
+        },
+        {
+          "variable": "Value",
+          "value": "36"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'mul', 'reading', lit(4), 9, 9)",
+        "evaluate(lit(4), 9, 4)",
+        "operation('mul', 9, 4, 36)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:2', 'mul', 'reading', lit(4), 9, 9)",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "A",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'mul', 'reading', lit(4), 9)",
+        "evaluate('reading', 9, 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'mul', 'reading', lit(4), 9)",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', 'reading', lit(4)), 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', expr('mul', 'reading', lit(4)), 9)",
+      "by": "clause(72)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9, 42, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate('reading', 9, 9)",
+      "by": "clause(60)",
+      "bindings": [
+        {
+          "variable": "Reading",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', 'reading', 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', 'reading', 9)",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'mul', 'reading', lit(4), 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(lit(4), 9, 4)",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "4"
+        },
+        {
+          "variable": "_0",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', lit(4), 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', lit(4), 9)",
+      "by": "clause(65)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "A",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'mul', 'reading', lit(4), 9, 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 9, 42)",
+      "by": "clause(63)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        },
+        {
+          "variable": "B",
+          "value": "36"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 9, 6)",
+        "evaluate(expr('mul', 'reading', lit(4)), 9, 36)",
+        "operation('add', 6, 36, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 9, 6)",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 9)",
+        "evaluate(lit(6), 9, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 9)",
+      "by": "clause(61)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', expr('add', lit(6), expr('mul', 'reading', lit(4))), 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', expr('add', lit(6), expr('mul', 'reading', lit(4))), 9)",
+      "by": "clause(38)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:4', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "evaluate(lit(6), 9, 6)",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "6"
+        },
+        {
+          "variable": "_0",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbf', lit(6), 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbf', lit(6), 9)",
+      "by": "clause(64)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:4', 'constant', 0, lit(20), 20, 20)",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        },
+        {
+          "variable": "Before",
+          "value": "20"
+        },
+        {
+          "variable": "After",
+          "value": "20"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('mul', expr('add', lit(2), lit(3)), lit(4))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 'constant', 0, lit(20), 20, 20, expr('mul', expr('add', lit(2), lit(3)), lit(4)))",
+        "evaluate(expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0, 20)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:4', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "26"
+        },
+        {
+          "variable": "After",
+          "value": "26"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5, 26)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:4', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "42"
+        },
+        {
+          "variable": "After",
+          "value": "42"
+        },
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:3', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fold(lit(6), lit(6))",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "Number",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fold/2:bf', lit(6))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fold/2:bf', lit(6))",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 'add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', 'add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:fold/2:bb', expr('add', lit(6), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fold/2:bb', expr('add', lit(6), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "Original",
+          "value": "expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        }
+      ],
+      "uses": [
+        "formula('mixed', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "fold(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "fold(expr('add', lit(6), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "A",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "B",
+          "value": "expr('mul', 'reading', lit(4))"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:2', 'add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))), lit(6))",
+        "fold(expr('mul', 'reading', lit(4)), expr('mul', 'reading', lit(4)))",
+        "combine('add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:2', 'add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))), lit(6))",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "A",
+          "value": "lit(6)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', 'add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+        "fold(lit(6), lit(6))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:fold/2:bf', 'reading')",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'mul'"
+        },
+        {
+          "variable": "Left",
+          "value": "'reading'"
+        },
+        {
+          "variable": "Right",
+          "value": "lit(4)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 'mul', 'reading', lit(4))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), lit(6))",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "A",
+          "value": "lit(6)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))",
+        "fold(expr('mul', lit(2), lit(3)), lit(6))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5, 6)",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5)",
+        "evaluate(expr('mul', lit(2), lit(3)), 5, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:9:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9, 6)",
+      "by": "clause(62)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "expr('mul', lit(2), lit(3))"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:9:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9)",
+        "evaluate(expr('mul', lit(2), lit(3)), 9, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbb', lit(20), 0, 20)",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'constant'"
+        },
+        {
+          "variable": "Reading",
+          "value": "0"
+        },
+        {
+          "variable": "Reduced",
+          "value": "lit(20)"
+        },
+        {
+          "variable": "Before",
+          "value": "20"
+        },
+        {
+          "variable": "After",
+          "value": "20"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:4', 'constant', 0, lit(20), 20, 20)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbb', expr('add', lit(6), expr('mul', 'reading', lit(4))), 5, 26)",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "26"
+        },
+        {
+          "variable": "After",
+          "value": "26"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:4', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:evaluate/3:bbb', expr('add', lit(6), expr('mul', 'reading', lit(4))), 9, 42)",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'mixed'"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Reduced",
+          "value": "expr('add', lit(6), expr('mul', 'reading', lit(4)))"
+        },
+        {
+          "variable": "Before",
+          "value": "42"
+        },
+        {
+          "variable": "After",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:4', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 5, 26, 6)",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Value",
+          "value": "26"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 5, 26)",
+        "evaluate(lit(6), 5, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 5, 26)",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "5"
+        },
+        {
+          "variable": "Value",
+          "value": "26"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbb', expr('add', lit(6), expr('mul', 'reading', lit(4))), 5, 26)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 9, 42, 6)",
+      "by": "clause(69)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        },
+        {
+          "variable": "A",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:12:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 9, 42)",
+        "evaluate(lit(6), 9, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:12:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 9, 42)",
+      "by": "clause(68)",
+      "bindings": [
+        {
+          "variable": "Op",
+          "value": "'add'"
+        },
+        {
+          "variable": "Left",
+          "value": "lit(6)"
+        },
+        {
+          "variable": "Right",
+          "value": "expr('mul', 'reading', lit(4))"
+        },
+        {
+          "variable": "Reading",
+          "value": "9"
+        },
+        {
+          "variable": "Value",
+          "value": "42"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:evaluate/3:bbb', expr('add', lit(6), expr('mul', 'reading', lit(4))), 9, 42)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "comparison(A, B, C, D, E)",
+      "facts": [
+        "comparison('constant', 0, lit(20), 20, 20)",
+        "comparison('mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)",
+        "comparison('mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:4', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:1:4', 'constant', 0, lit(20), 20)",
+        "struct('$pl:sup:1:4', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26)",
+        "struct('$pl:sup:1:4', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "evaluate(A, B, C)",
+      "facts": [
+        "evaluate(lit(2), 5, 2)",
+        "evaluate(lit(2), 9, 2)",
+        "evaluate(lit(2), 0, 2)",
+        "evaluate(lit(3), 5, 3)",
+        "evaluate(lit(3), 9, 3)",
+        "evaluate(lit(3), 0, 3)",
+        "evaluate(expr('mul', lit(2), lit(3)), 5, 6)",
+        "evaluate(expr('mul', lit(2), lit(3)), 9, 6)",
+        "evaluate(expr('add', lit(2), lit(3)), 0, 5)",
+        "evaluate(lit(4), 0, 4)",
+        "evaluate(expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0, 20)",
+        "evaluate(lit(20), 0, 20)",
+        "evaluate('reading', 5, 5)",
+        "evaluate('reading', 9, 9)",
+        "evaluate(lit(4), 5, 4)",
+        "evaluate(lit(4), 9, 4)",
+        "evaluate(expr('mul', 'reading', lit(4)), 5, 20)",
+        "evaluate(expr('mul', 'reading', lit(4)), 9, 36)",
+        "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5, 26)",
+        "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9, 42)",
+        "evaluate(lit(6), 5, 6)",
+        "evaluate(lit(6), 9, 6)",
+        "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 5, 26)",
+        "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 9, 42)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:4', A, B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:2:4', 'constant', 0, lit(20), 20, 20)",
+        "struct('$pl:sup:2:4', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)",
+        "struct('$pl:sup:2:4', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:3', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:1:3', 'mixed', 5, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:1:3', 'mixed', 9, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:1:3', 'constant', 0, expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:2', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:1:2', 'mixed', 5, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:1:2', 'mixed', 9, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:1:2', 'constant', 0, expr('mul', expr('add', lit(2), lit(3)), lit(4)))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "fold(A, B)",
+      "facts": [
+        "fold(lit(2), lit(2))",
+        "fold(lit(3), lit(3))",
+        "fold(expr('mul', lit(2), lit(3)), lit(6))",
+        "fold(expr('add', lit(2), lit(3)), lit(5))",
+        "fold(lit(4), lit(4))",
+        "fold(expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))",
+        "fold(expr('mul', 'reading', lit(4)), expr('mul', 'reading', lit(4)))",
+        "fold(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+        "fold(lit(6), lit(6))",
+        "fold(expr('add', lit(6), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:1:1', 'mixed', 5)",
+        "struct('$pl:sup:1:1', 'mixed', 9)",
+        "struct('$pl:sup:1:1', 'constant', 0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:fold/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:fold/2:bf', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:call:fold/2:bf', expr('mul', expr('add', lit(2), lit(3)), lit(4)))",
+        "struct('$pl:call:fold/2:bf', expr('mul', lit(2), lit(3)))",
+        "struct('$pl:call:fold/2:bf', expr('add', lit(2), lit(3)))",
+        "struct('$pl:call:fold/2:bf', lit(2))",
+        "struct('$pl:call:fold/2:bf', lit(3))",
+        "struct('$pl:call:fold/2:bf', expr('mul', 'reading', lit(4)))",
+        "struct('$pl:call:fold/2:bf', lit(4))",
+        "struct('$pl:call:fold/2:bf', 'reading')",
+        "struct('$pl:call:fold/2:bf', lit(6))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:4:2', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:4:2', 'mul', lit(2), lit(3), lit(2))",
+        "struct('$pl:sup:4:2', 'add', lit(2), lit(3), lit(2))",
+        "struct('$pl:sup:4:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), lit(6))",
+        "struct('$pl:sup:4:2', 'mul', expr('add', lit(2), lit(3)), lit(4), lit(5))",
+        "struct('$pl:sup:4:2', 'mul', 'reading', lit(4), 'reading')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:fold/2:bb', A, B)",
+      "facts": [
+        "struct('$pl:call:fold/2:bb', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:call:fold/2:bb', expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))",
+        "struct('$pl:call:fold/2:bb', expr('add', lit(6), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:6:2', A, B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:6:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))), lit(6))",
+        "struct('$pl:sup:6:2', 'mul', expr('add', lit(2), lit(3)), lit(4), lit(20), lit(5))",
+        "struct('$pl:sup:6:2', 'add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))), lit(6))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:4:1', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:4:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))",
+        "struct('$pl:sup:4:1', 'mul', expr('add', lit(2), lit(3)), lit(4))",
+        "struct('$pl:sup:4:1', 'mul', lit(2), lit(3))",
+        "struct('$pl:sup:4:1', 'add', lit(2), lit(3))",
+        "struct('$pl:sup:4:1', 'mul', 'reading', lit(4))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:6:1', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:6:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:6:1', 'mul', expr('add', lit(2), lit(3)), lit(4), lit(20))",
+        "struct('$pl:sup:6:1', 'add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:2', A, B, C, D, E, F)",
+      "facts": [
+        "struct('$pl:sup:2:2', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:2:2', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:2:2', 'constant', 0, lit(20), 20, 20, expr('mul', expr('add', lit(2), lit(3)), lit(4)))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:1', A, B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:2:1', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)",
+        "struct('$pl:sup:2:1', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)",
+        "struct('$pl:sup:2:1', 'constant', 0, lit(20), 20, 20)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:evaluate/3:bbf', A, B)",
+      "facts": [
+        "struct('$pl:call:evaluate/3:bbf', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5)",
+        "struct('$pl:call:evaluate/3:bbf', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9)",
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0)",
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', lit(2), lit(3)), 5)",
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', lit(2), lit(3)), 9)",
+        "struct('$pl:call:evaluate/3:bbf', expr('add', lit(2), lit(3)), 0)",
+        "struct('$pl:call:evaluate/3:bbf', lit(2), 5)",
+        "struct('$pl:call:evaluate/3:bbf', lit(2), 9)",
+        "struct('$pl:call:evaluate/3:bbf', lit(2), 0)",
+        "struct('$pl:call:evaluate/3:bbf', lit(3), 5)",
+        "struct('$pl:call:evaluate/3:bbf', lit(3), 9)",
+        "struct('$pl:call:evaluate/3:bbf', lit(3), 0)",
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', 'reading', lit(4)), 5)",
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', 'reading', lit(4)), 9)",
+        "struct('$pl:call:evaluate/3:bbf', lit(4), 0)",
+        "struct('$pl:call:evaluate/3:bbf', 'reading', 5)",
+        "struct('$pl:call:evaluate/3:bbf', 'reading', 9)",
+        "struct('$pl:call:evaluate/3:bbf', lit(20), 0)",
+        "struct('$pl:call:evaluate/3:bbf', lit(4), 5)",
+        "struct('$pl:call:evaluate/3:bbf', lit(4), 9)",
+        "struct('$pl:call:evaluate/3:bbf', expr('add', lit(6), expr('mul', 'reading', lit(4))), 5)",
+        "struct('$pl:call:evaluate/3:bbf', expr('add', lit(6), expr('mul', 'reading', lit(4))), 9)",
+        "struct('$pl:call:evaluate/3:bbf', lit(6), 5)",
+        "struct('$pl:call:evaluate/3:bbf', lit(6), 9)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:9:2', A, B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:9:2', 'mul', lit(2), lit(3), 5, 2)",
+        "struct('$pl:sup:9:2', 'mul', lit(2), lit(3), 9, 2)",
+        "struct('$pl:sup:9:2', 'add', lit(2), lit(3), 0, 2)",
+        "struct('$pl:sup:9:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5, 6)",
+        "struct('$pl:sup:9:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9, 6)",
+        "struct('$pl:sup:9:2', 'mul', expr('add', lit(2), lit(3)), lit(4), 0, 5)",
+        "struct('$pl:sup:9:2', 'mul', 'reading', lit(4), 5, 5)",
+        "struct('$pl:sup:9:2', 'mul', 'reading', lit(4), 9, 9)",
+        "struct('$pl:sup:9:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 5, 6)",
+        "struct('$pl:sup:9:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 9, 6)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:evaluate/3:bbb', A, B, C)",
+      "facts": [
+        "struct('$pl:call:evaluate/3:bbb', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5, 26)",
+        "struct('$pl:call:evaluate/3:bbb', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9, 42)",
+        "struct('$pl:call:evaluate/3:bbb', expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0, 20)",
+        "struct('$pl:call:evaluate/3:bbb', lit(20), 0, 20)",
+        "struct('$pl:call:evaluate/3:bbb', expr('add', lit(6), expr('mul', 'reading', lit(4))), 5, 26)",
+        "struct('$pl:call:evaluate/3:bbb', expr('add', lit(6), expr('mul', 'reading', lit(4))), 9, 42)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:12:2', A, B, C, D, E, F)",
+      "facts": [
+        "struct('$pl:sup:12:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5, 26, 6)",
+        "struct('$pl:sup:12:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9, 42, 6)",
+        "struct('$pl:sup:12:2', 'mul', expr('add', lit(2), lit(3)), lit(4), 0, 20, 5)",
+        "struct('$pl:sup:12:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 5, 26, 6)",
+        "struct('$pl:sup:12:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 9, 42, 6)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:9:1', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:9:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5)",
+        "struct('$pl:sup:9:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9)",
+        "struct('$pl:sup:9:1', 'mul', expr('add', lit(2), lit(3)), lit(4), 0)",
+        "struct('$pl:sup:9:1', 'mul', lit(2), lit(3), 5)",
+        "struct('$pl:sup:9:1', 'mul', lit(2), lit(3), 9)",
+        "struct('$pl:sup:9:1', 'add', lit(2), lit(3), 0)",
+        "struct('$pl:sup:9:1', 'mul', 'reading', lit(4), 5)",
+        "struct('$pl:sup:9:1', 'mul', 'reading', lit(4), 9)",
+        "struct('$pl:sup:9:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 5)",
+        "struct('$pl:sup:9:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 9)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:12:1', A, B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:12:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5, 26)",
+        "struct('$pl:sup:12:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9, 42)",
+        "struct('$pl:sup:12:1', 'mul', expr('add', lit(2), lit(3)), lit(4), 0, 20)",
+        "struct('$pl:sup:12:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 5, 26)",
+        "struct('$pl:sup:12:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 9, 42)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:3', A, B, C, D, E, F)",
+      "facts": [
+        "struct('$pl:sup:2:3', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:2:3', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:2:3', 'constant', 0, lit(20), 20, 20, expr('mul', expr('add', lit(2), lit(3)), lit(4)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B, C])",
+      "answers": [
+        "struct('$pl:answer', 1, [expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "comparison('mixed', 5, D, E, F)",
+      "answers": [
+        "comparison('mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:4', G, H, I, J)",
+      "answers": [
+        "struct('$pl:sup:1:4', 'constant', 0, lit(20), 20)",
+        "struct('$pl:sup:1:4', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26)",
+        "struct('$pl:sup:1:4', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(lit(20), 0, K)",
+      "answers": [
+        "evaluate(lit(20), 0, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 5, K)",
+      "answers": [
+        "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 5, 26)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 9, K)",
+      "answers": [
+        "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 9, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:4', L, M, N, O, P)",
+      "answers": [
+        "struct('$pl:sup:2:4', 'constant', 0, lit(20), 20, 20)",
+        "struct('$pl:sup:2:4', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)",
+        "struct('$pl:sup:2:4', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(lit(20), 0, 20)",
+      "answers": [
+        "evaluate(lit(20), 0, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 5, 26)",
+      "answers": [
+        "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 5, 26)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 9, 42)",
+      "answers": [
+        "evaluate(expr('add', lit(6), expr('mul', 'reading', lit(4))), 9, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:3', Q, R, S, T)",
+      "answers": [
+        "struct('$pl:sup:1:3', 'mixed', 5, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:1:3', 'mixed', 9, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:1:3', 'constant', 0, expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5, U)",
+      "answers": [
+        "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5, 26)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9, U)",
+      "answers": [
+        "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0, U)",
+      "answers": [
+        "evaluate(expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:2', V, W, X)",
+      "answers": [
+        "struct('$pl:sup:1:2', 'mixed', 5, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:1:2', 'mixed', 9, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:1:2', 'constant', 0, expr('mul', expr('add', lit(2), lit(3)), lit(4)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fold(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), Y)",
+      "answers": [
+        "fold(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fold(expr('mul', expr('add', lit(2), lit(3)), lit(4)), Y)",
+      "answers": [
+        "fold(expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:1', Z, A1)",
+      "answers": [
+        "struct('$pl:sup:1:1', 'mixed', 5)",
+        "struct('$pl:sup:1:1', 'mixed', 9)",
+        "struct('$pl:sup:1:1', 'constant', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:fold/2:bf', lit(B1))",
+      "answers": [
+        "struct('$pl:call:fold/2:bf', lit(2))",
+        "struct('$pl:call:fold/2:bf', lit(3))",
+        "struct('$pl:call:fold/2:bf', lit(4))",
+        "struct('$pl:call:fold/2:bf', lit(6))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:4:2', C1, D1, E1, F1)",
+      "answers": [
+        "struct('$pl:sup:4:2', 'mul', lit(2), lit(3), lit(2))",
+        "struct('$pl:sup:4:2', 'add', lit(2), lit(3), lit(2))",
+        "struct('$pl:sup:4:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), lit(6))",
+        "struct('$pl:sup:4:2', 'mul', expr('add', lit(2), lit(3)), lit(4), lit(5))",
+        "struct('$pl:sup:4:2', 'mul', 'reading', lit(4), 'reading')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fold(lit(3), G1)",
+      "answers": [
+        "fold(lit(3), lit(3))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "combine('mul', lit(2), lit(3), H1)",
+      "answers": [
+        "combine('mul', lit(2), lit(3), lit(6))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "operation('mul', 2, 3, I1)",
+      "answers": [
+        "operation('mul', 2, 3, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:1', lit(2), lit(3))",
+      "answers": [
+        "struct('$pl:not:1', lit(2), lit(3))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "combine('add', lit(2), lit(3), H1)",
+      "answers": [
+        "combine('add', lit(2), lit(3), lit(5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "operation('add', 2, 3, J1)",
+      "answers": [
+        "operation('add', 2, 3, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fold(expr('mul', 'reading', lit(4)), G1)",
+      "answers": [
+        "fold(expr('mul', 'reading', lit(4)), expr('mul', 'reading', lit(4)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "combine('add', lit(6), expr('mul', 'reading', lit(4)), H1)",
+      "answers": [
+        "combine('add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:1', lit(6), expr('mul', 'reading', lit(4)))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fold(lit(4), G1)",
+      "answers": [
+        "fold(lit(4), lit(4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "combine('mul', lit(5), lit(4), H1)",
+      "answers": [
+        "combine('mul', lit(5), lit(4), lit(20))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "operation('mul', 5, 4, K1)",
+      "answers": [
+        "operation('mul', 5, 4, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:1', lit(5), lit(4))",
+      "answers": [
+        "struct('$pl:not:1', lit(5), lit(4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "combine('mul', 'reading', lit(4), H1)",
+      "answers": [
+        "combine('mul', 'reading', lit(4), expr('mul', 'reading', lit(4)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:1', 'reading', lit(4))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:fold/2:bb', lit(L1), lit(L1))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:6:2', M1, N1, O1, P1, Q1)",
+      "answers": [
+        "struct('$pl:sup:6:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))), lit(6))",
+        "struct('$pl:sup:6:2', 'mul', expr('add', lit(2), lit(3)), lit(4), lit(20), lit(5))",
+        "struct('$pl:sup:6:2', 'add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))), lit(6))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "combine('add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+      "answers": [
+        "combine('add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "combine('mul', lit(5), lit(4), lit(20))",
+      "answers": [
+        "combine('mul', lit(5), lit(4), lit(20))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "operation('mul', 5, 4, 20)",
+      "answers": [
+        "operation('mul', 5, 4, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:4:1', R1, S1, T1)",
+      "answers": [
+        "struct('$pl:sup:4:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)))",
+        "struct('$pl:sup:4:1', 'mul', expr('add', lit(2), lit(3)), lit(4))",
+        "struct('$pl:sup:4:1', 'mul', lit(2), lit(3))",
+        "struct('$pl:sup:4:1', 'add', lit(2), lit(3))",
+        "struct('$pl:sup:4:1', 'mul', 'reading', lit(4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:6:1', U1, V1, W1, X1)",
+      "answers": [
+        "struct('$pl:sup:6:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:6:1', 'mul', expr('add', lit(2), lit(3)), lit(4), lit(20))",
+        "struct('$pl:sup:6:1', 'add', lit(6), expr('mul', 'reading', lit(4)), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:fold/2:bf', expr(Y1, Z1, A2))",
+      "answers": [
+        "struct('$pl:call:fold/2:bf', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:call:fold/2:bf', expr('mul', expr('add', lit(2), lit(3)), lit(4)))",
+        "struct('$pl:call:fold/2:bf', expr('mul', lit(2), lit(3)))",
+        "struct('$pl:call:fold/2:bf', expr('add', lit(2), lit(3)))",
+        "struct('$pl:call:fold/2:bf', expr('mul', 'reading', lit(4)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:fold/2:bb', expr(B2, C2, D2), E2)",
+      "answers": [
+        "struct('$pl:call:fold/2:bb', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:call:fold/2:bb', expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))",
+        "struct('$pl:call:fold/2:bb', expr('add', lit(6), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:2', F2, G2, H2, I2, J2, K2)",
+      "answers": [
+        "struct('$pl:sup:2:2', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:2:2', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:2:2', 'constant', 0, lit(20), 20, 20, expr('mul', expr('add', lit(2), lit(3)), lit(4)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:1', L2, M2, N2, O2, P2)",
+      "answers": [
+        "struct('$pl:sup:2:1', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)",
+        "struct('$pl:sup:2:1', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)",
+        "struct('$pl:sup:2:1', 'constant', 0, lit(20), 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fold(expr('mul', lit(2), lit(3)), Q2)",
+      "answers": [
+        "fold(expr('mul', lit(2), lit(3)), lit(6))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fold(expr('add', lit(2), lit(3)), Q2)",
+      "answers": [
+        "fold(expr('add', lit(2), lit(3)), lit(5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fold(lit(2), Q2)",
+      "answers": [
+        "fold(lit(2), lit(2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fold('reading', Q2)",
+      "answers": [
+        "fold('reading', 'reading')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fold(lit(6), R2)",
+      "answers": [
+        "fold(lit(6), lit(6))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:evaluate/3:bbf', lit(S2), _71)",
+      "answers": [
+        "struct('$pl:call:evaluate/3:bbf', lit(2), 5)",
+        "struct('$pl:call:evaluate/3:bbf', lit(2), 9)",
+        "struct('$pl:call:evaluate/3:bbf', lit(2), 0)",
+        "struct('$pl:call:evaluate/3:bbf', lit(3), 5)",
+        "struct('$pl:call:evaluate/3:bbf', lit(3), 9)",
+        "struct('$pl:call:evaluate/3:bbf', lit(3), 0)",
+        "struct('$pl:call:evaluate/3:bbf', lit(4), 0)",
+        "struct('$pl:call:evaluate/3:bbf', lit(20), 0)",
+        "struct('$pl:call:evaluate/3:bbf', lit(4), 5)",
+        "struct('$pl:call:evaluate/3:bbf', lit(4), 9)",
+        "struct('$pl:call:evaluate/3:bbf', lit(6), 5)",
+        "struct('$pl:call:evaluate/3:bbf', lit(6), 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:evaluate/3:bbf', 'reading', U2)",
+      "answers": [
+        "struct('$pl:call:evaluate/3:bbf', 'reading', 5)",
+        "struct('$pl:call:evaluate/3:bbf', 'reading', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:9:2', V2, W2, X2, Y2, Z2)",
+      "answers": [
+        "struct('$pl:sup:9:2', 'mul', lit(2), lit(3), 5, 2)",
+        "struct('$pl:sup:9:2', 'mul', lit(2), lit(3), 9, 2)",
+        "struct('$pl:sup:9:2', 'add', lit(2), lit(3), 0, 2)",
+        "struct('$pl:sup:9:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5, 6)",
+        "struct('$pl:sup:9:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9, 6)",
+        "struct('$pl:sup:9:2', 'mul', expr('add', lit(2), lit(3)), lit(4), 0, 5)",
+        "struct('$pl:sup:9:2', 'mul', 'reading', lit(4), 5, 5)",
+        "struct('$pl:sup:9:2', 'mul', 'reading', lit(4), 9, 9)",
+        "struct('$pl:sup:9:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 5, 6)",
+        "struct('$pl:sup:9:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 9, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(lit(3), 5, A3)",
+      "answers": [
+        "evaluate(lit(3), 5, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(lit(3), 9, A3)",
+      "answers": [
+        "evaluate(lit(3), 9, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(lit(3), 0, A3)",
+      "answers": [
+        "evaluate(lit(3), 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('mul', 'reading', lit(4)), 5, A3)",
+      "answers": [
+        "evaluate(expr('mul', 'reading', lit(4)), 5, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "operation('add', 6, 20, B3)",
+      "answers": [
+        "operation('add', 6, 20, 26)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('mul', 'reading', lit(4)), 9, A3)",
+      "answers": [
+        "evaluate(expr('mul', 'reading', lit(4)), 9, 36)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "operation('add', 6, 36, B3)",
+      "answers": [
+        "operation('add', 6, 36, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(lit(4), 0, A3)",
+      "answers": [
+        "evaluate(lit(4), 0, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(lit(4), 5, A3)",
+      "answers": [
+        "evaluate(lit(4), 5, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(lit(4), 9, A3)",
+      "answers": [
+        "evaluate(lit(4), 9, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "operation('mul', 9, 4, B3)",
+      "answers": [
+        "operation('mul', 9, 4, 36)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:evaluate/3:bbb', lit(C3), _81, C3)",
+      "answers": [
+        "struct('$pl:call:evaluate/3:bbb', lit(20), 0, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:evaluate/3:bbb', 'reading', E3, E3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:12:2', F3, G3, H3, I3, J3, K3)",
+      "answers": [
+        "struct('$pl:sup:12:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5, 26, 6)",
+        "struct('$pl:sup:12:2', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9, 42, 6)",
+        "struct('$pl:sup:12:2', 'mul', expr('add', lit(2), lit(3)), lit(4), 0, 20, 5)",
+        "struct('$pl:sup:12:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 5, 26, 6)",
+        "struct('$pl:sup:12:2', 'add', lit(6), expr('mul', 'reading', lit(4)), 9, 42, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "operation('add', 6, 20, 26)",
+      "answers": [
+        "operation('add', 6, 20, 26)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "operation('add', 6, 36, 42)",
+      "answers": [
+        "operation('add', 6, 36, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:9:1', L3, M3, N3, O3)",
+      "answers": [
+        "struct('$pl:sup:9:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5)",
+        "struct('$pl:sup:9:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9)",
+        "struct('$pl:sup:9:1', 'mul', expr('add', lit(2), lit(3)), lit(4), 0)",
+        "struct('$pl:sup:9:1', 'mul', lit(2), lit(3), 5)",
+        "struct('$pl:sup:9:1', 'mul', lit(2), lit(3), 9)",
+        "struct('$pl:sup:9:1', 'add', lit(2), lit(3), 0)",
+        "struct('$pl:sup:9:1', 'mul', 'reading', lit(4), 5)",
+        "struct('$pl:sup:9:1', 'mul', 'reading', lit(4), 9)",
+        "struct('$pl:sup:9:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 5)",
+        "struct('$pl:sup:9:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:12:1', P3, Q3, R3, S3, T3)",
+      "answers": [
+        "struct('$pl:sup:12:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 5, 26)",
+        "struct('$pl:sup:12:1', 'add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4)), 9, 42)",
+        "struct('$pl:sup:12:1', 'mul', expr('add', lit(2), lit(3)), lit(4), 0, 20)",
+        "struct('$pl:sup:12:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 5, 26)",
+        "struct('$pl:sup:12:1', 'add', lit(6), expr('mul', 'reading', lit(4)), 9, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:evaluate/3:bbf', expr(U3, V3, W3), X3)",
+      "answers": [
+        "struct('$pl:call:evaluate/3:bbf', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5)",
+        "struct('$pl:call:evaluate/3:bbf', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9)",
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0)",
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', lit(2), lit(3)), 5)",
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', lit(2), lit(3)), 9)",
+        "struct('$pl:call:evaluate/3:bbf', expr('add', lit(2), lit(3)), 0)",
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', 'reading', lit(4)), 5)",
+        "struct('$pl:call:evaluate/3:bbf', expr('mul', 'reading', lit(4)), 9)",
+        "struct('$pl:call:evaluate/3:bbf', expr('add', lit(6), expr('mul', 'reading', lit(4))), 5)",
+        "struct('$pl:call:evaluate/3:bbf', expr('add', lit(6), expr('mul', 'reading', lit(4))), 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:evaluate/3:bbb', expr(Y3, Z3, A4), B4, C4)",
+      "answers": [
+        "struct('$pl:call:evaluate/3:bbb', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5, 26)",
+        "struct('$pl:call:evaluate/3:bbb', expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9, 42)",
+        "struct('$pl:call:evaluate/3:bbb', expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0, 20)",
+        "struct('$pl:call:evaluate/3:bbb', expr('add', lit(6), expr('mul', 'reading', lit(4))), 5, 26)",
+        "struct('$pl:call:evaluate/3:bbb', expr('add', lit(6), expr('mul', 'reading', lit(4))), 9, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:3', D4, E4, F4, G4, H4, I4)",
+      "answers": [
+        "struct('$pl:sup:2:3', 'mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:2:3', 'mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42, expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))))",
+        "struct('$pl:sup:2:3', 'constant', 0, lit(20), 20, 20, expr('mul', expr('add', lit(2), lit(3)), lit(4)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fold(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+      "answers": [
+        "fold(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fold(expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))",
+      "answers": [
+        "fold(expr('mul', expr('add', lit(2), lit(3)), lit(4)), lit(20))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('mul', lit(2), lit(3)), 5, J4)",
+      "answers": [
+        "evaluate(expr('mul', lit(2), lit(3)), 5, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('mul', lit(2), lit(3)), 9, J4)",
+      "answers": [
+        "evaluate(expr('mul', lit(2), lit(3)), 9, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('add', lit(2), lit(3)), 0, J4)",
+      "answers": [
+        "evaluate(expr('add', lit(2), lit(3)), 0, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(lit(2), 5, J4)",
+      "answers": [
+        "evaluate(lit(2), 5, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(lit(2), 9, J4)",
+      "answers": [
+        "evaluate(lit(2), 9, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(lit(2), 0, J4)",
+      "answers": [
+        "evaluate(lit(2), 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('reading', 5, J4)",
+      "answers": [
+        "evaluate('reading', 5, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate('reading', 9, J4)",
+      "answers": [
+        "evaluate('reading', 9, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(lit(6), 5, J4)",
+      "answers": [
+        "evaluate(lit(6), 5, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(lit(6), 9, J4)",
+      "answers": [
+        "evaluate(lit(6), 9, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5, 26)",
+      "answers": [
+        "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 5, 26)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9, 42)",
+      "answers": [
+        "evaluate(expr('add', expr('mul', lit(2), lit(3)), expr('mul', 'reading', lit(4))), 9, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "evaluate(expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0, 20)",
+      "answers": [
+        "evaluate(expr('mul', expr('add', lit(2), lit(3)), lit(4)), 0, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [K4, L4, M4])",
+      "answers": [
+        "struct('$pl:answer', 2, [expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "comparison('mixed', 9, N4, O4, P4)",
+      "answers": [
+        "comparison('mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [Q4, R4, S4])",
+      "answers": [
+        "struct('$pl:answer', 3, [lit(20), 20, 20])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "comparison('constant', 0, T4, U4, V4)",
+      "answers": [
+        "comparison('constant', 0, lit(20), 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "comparison('mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)",
+      "answers": [
+        "comparison('mixed', 5, expr('add', lit(6), expr('mul', 'reading', lit(4))), 26, 26)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "comparison('mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)",
+      "answers": [
+        "comparison('mixed', 9, expr('add', lit(6), expr('mul', 'reading', lit(4))), 42, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "comparison('constant', 0, lit(20), 20, 20)",
+      "answers": [
+        "comparison('constant', 0, lit(20), 20, 20)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "fold(expr('add', lit(6), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))",
+      "answers": [
+        "fold(expr('add', lit(6), expr('mul', 'reading', lit(4))), expr('add', lit(6), expr('mul', 'reading', lit(4))))"
+      ]
+    }
+  ]
+}

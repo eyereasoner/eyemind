@@ -1,0 +1,368 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'plans', ['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'plans', ['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'])"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'plans', A)",
+      "answers": [
+        "struct('le:answer', 'plans', ['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'])",
+        "struct('le:answer', 'plans', ['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'])",
+        "struct('le:answer', 'plans', ['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'])",
+        "struct('le:answer', 'plans', ['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'])",
+        "struct('le:answer', 'plans', ['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'])",
+        "struct('le:answer', 'plans', ['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'])",
+        "struct('le:answer', 'plans', ['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'])",
+        "struct('le:answer', 'plans', ['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(B, ['right', 'right', 'right', 'right'], 7)",
+      "answers": [
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'], ['right', 'right', 'right', 'right'], 7)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'], ['right', 'right', 'right', 'right'], 7)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'], ['right', 'right', 'right', 'right'], 7)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'], ['right', 'right', 'right', 'right'], 7)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'], ['right', 'right', 'right', 'right'], 7)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'], ['right', 'right', 'right', 'right'], 7)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'], ['right', 'right', 'right', 'right'], 7)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'], ['right', 'right', 'right', 'right'], 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves_to_carrying(['right', 'right', 'right', 'right'], C, D)",
+      "answers": [
+        "moves_to_carrying(['right', 'right', 'right', 'right'], ['left', 'right', 'right', 'right'], 'nothing')",
+        "moves_to_carrying(['right', 'right', 'right', 'right'], ['left', 'left', 'right', 'right'], 'wolf')",
+        "moves_to_carrying(['right', 'right', 'right', 'right'], ['left', 'right', 'left', 'right'], 'goat')",
+        "moves_to_carrying(['right', 'right', 'right', 'right'], ['left', 'right', 'right', 'left'], 'cabbage')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['left', 'right', 'right', 'right'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['left', 'left', 'right', 'right'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['left', 'right', 'left', 'right'])",
+      "answers": [
+        "is_safe(['left', 'right', 'left', 'right'])",
+        "is_safe(['left', 'right', 'left', 'right'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(E, ['left', 'right', 'left', 'right'], 6)",
+      "answers": [
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'], ['left', 'right', 'left', 'right'], 6)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'], ['left', 'right', 'left', 'right'], 6)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'], ['left', 'right', 'left', 'right'], 6)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'], ['left', 'right', 'left', 'right'], 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves_to_carrying(['left', 'right', 'left', 'right'], F, G)",
+      "answers": [
+        "moves_to_carrying(['left', 'right', 'left', 'right'], ['right', 'right', 'left', 'right'], 'nothing')",
+        "moves_to_carrying(['left', 'right', 'left', 'right'], ['right', 'right', 'right', 'right'], 'goat')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['right', 'right', 'left', 'right'])",
+      "answers": [
+        "is_safe(['right', 'right', 'left', 'right'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(H, ['right', 'right', 'left', 'right'], 5)",
+      "answers": [
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['wolf', 'goat', 'cabbage', 'nothing', 'goat'], ['right', 'right', 'left', 'right'], 5)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['wolf', 'goat', 'cabbage', 'nothing', 'goat'], ['right', 'right', 'left', 'right'], 5)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['cabbage', 'goat', 'wolf', 'nothing', 'goat'], ['right', 'right', 'left', 'right'], 5)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['cabbage', 'goat', 'wolf', 'nothing', 'goat'], ['right', 'right', 'left', 'right'], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves_to_carrying(['right', 'right', 'left', 'right'], I, J)",
+      "answers": [
+        "moves_to_carrying(['right', 'right', 'left', 'right'], ['left', 'right', 'left', 'right'], 'nothing')",
+        "moves_to_carrying(['right', 'right', 'left', 'right'], ['left', 'left', 'left', 'right'], 'wolf')",
+        "moves_to_carrying(['right', 'right', 'left', 'right'], ['left', 'right', 'left', 'left'], 'cabbage')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(K, ['left', 'right', 'left', 'right'], 4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(L, ['right', 'right', 'left', 'right'], 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(M, ['left', 'right', 'left', 'right'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(N, ['right', 'right', 'left', 'right'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(O, ['left', 'right', 'left', 'right'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['left', 'left', 'left', 'right'])",
+      "answers": [
+        "is_safe(['left', 'left', 'left', 'right'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(O, ['left', 'left', 'left', 'right'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['left', 'right', 'left', 'left'])",
+      "answers": [
+        "is_safe(['left', 'right', 'left', 'left'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(O, ['left', 'right', 'left', 'left'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['right', 'right', 'right', 'right'])",
+      "answers": [
+        "is_safe(['right', 'right', 'right', 'right'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(N, ['right', 'right', 'right', 'right'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['left', 'right', 'right', 'left'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(M, ['left', 'left', 'left', 'right'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves_to_carrying(['left', 'left', 'left', 'right'], P, Q)",
+      "answers": [
+        "moves_to_carrying(['left', 'left', 'left', 'right'], ['right', 'left', 'left', 'right'], 'nothing')",
+        "moves_to_carrying(['left', 'left', 'left', 'right'], ['right', 'right', 'left', 'right'], 'wolf')",
+        "moves_to_carrying(['left', 'left', 'left', 'right'], ['right', 'left', 'right', 'right'], 'goat')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['right', 'left', 'left', 'right'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['right', 'left', 'right', 'right'])",
+      "answers": [
+        "is_safe(['right', 'left', 'right', 'right'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(R, ['right', 'left', 'right', 'right'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves_to_carrying(['right', 'left', 'right', 'right'], S, T)",
+      "answers": [
+        "moves_to_carrying(['right', 'left', 'right', 'right'], ['left', 'left', 'right', 'right'], 'nothing')",
+        "moves_to_carrying(['right', 'left', 'right', 'right'], ['left', 'left', 'left', 'right'], 'goat')",
+        "moves_to_carrying(['right', 'left', 'right', 'right'], ['left', 'left', 'right', 'left'], 'cabbage')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['left', 'left', 'right', 'left'])",
+      "answers": [
+        "is_safe(['left', 'left', 'right', 'left'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(U, ['left', 'left', 'right', 'left'], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(M, ['left', 'right', 'left', 'left'], 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves_to_carrying(['left', 'right', 'left', 'left'], V, W)",
+      "answers": [
+        "moves_to_carrying(['left', 'right', 'left', 'left'], ['right', 'right', 'left', 'left'], 'nothing')",
+        "moves_to_carrying(['left', 'right', 'left', 'left'], ['right', 'right', 'right', 'left'], 'goat')",
+        "moves_to_carrying(['left', 'right', 'left', 'left'], ['right', 'right', 'left', 'right'], 'cabbage')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['right', 'right', 'left', 'left'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['right', 'right', 'right', 'left'])",
+      "answers": [
+        "is_safe(['right', 'right', 'right', 'left'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(X, ['right', 'right', 'right', 'left'], 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves_to_carrying(['right', 'right', 'right', 'left'], Y, Z)",
+      "answers": [
+        "moves_to_carrying(['right', 'right', 'right', 'left'], ['left', 'right', 'right', 'left'], 'nothing')",
+        "moves_to_carrying(['right', 'right', 'right', 'left'], ['left', 'left', 'right', 'left'], 'wolf')",
+        "moves_to_carrying(['right', 'right', 'right', 'left'], ['left', 'right', 'left', 'left'], 'goat')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(L, ['right', 'right', 'right', 'right'], 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(K, ['left', 'left', 'left', 'right'], 4)",
+      "answers": [
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['goat', 'cabbage', 'nothing', 'goat'], ['left', 'left', 'left', 'right'], 4)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['goat', 'cabbage', 'nothing', 'goat'], ['left', 'left', 'left', 'right'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(A1, ['right', 'left', 'right', 'right'], 3)",
+      "answers": [
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['cabbage', 'nothing', 'goat'], ['right', 'left', 'right', 'right'], 3)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['cabbage', 'nothing', 'goat'], ['right', 'left', 'right', 'right'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(B1, ['left', 'left', 'right', 'left'], 2)",
+      "answers": [
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['nothing', 'goat'], ['left', 'left', 'right', 'left'], 2)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['nothing', 'goat'], ['left', 'left', 'right', 'left'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves_to_carrying(['left', 'left', 'right', 'left'], C1, D1)",
+      "answers": [
+        "moves_to_carrying(['left', 'left', 'right', 'left'], ['right', 'left', 'right', 'left'], 'nothing')",
+        "moves_to_carrying(['left', 'left', 'right', 'left'], ['right', 'right', 'right', 'left'], 'wolf')",
+        "moves_to_carrying(['left', 'left', 'right', 'left'], ['right', 'left', 'right', 'right'], 'cabbage')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['right', 'left', 'right', 'left'])",
+      "answers": [
+        "is_safe(['right', 'left', 'right', 'left'])",
+        "is_safe(['right', 'left', 'right', 'left'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(E1, ['right', 'left', 'right', 'left'], 1)",
+      "answers": [
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['goat'], ['right', 'left', 'right', 'left'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "moves_to_carrying(['right', 'left', 'right', 'left'], F1, G1)",
+      "answers": [
+        "moves_to_carrying(['right', 'left', 'right', 'left'], ['left', 'left', 'right', 'left'], 'nothing')",
+        "moves_to_carrying(['right', 'left', 'right', 'left'], ['left', 'left', 'left', 'left'], 'goat')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_safe(['left', 'left', 'left', 'left'])",
+      "answers": [
+        "is_safe(['left', 'left', 'left', 'left'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(H1, ['left', 'left', 'left', 'left'], 0)",
+      "answers": [
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings([], ['left', 'left', 'left', 'left'], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(K, ['left', 'right', 'left', 'left'], 4)",
+      "answers": [
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['goat', 'wolf', 'nothing', 'goat'], ['left', 'right', 'left', 'left'], 4)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['goat', 'wolf', 'nothing', 'goat'], ['left', 'right', 'left', 'left'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(I1, ['right', 'right', 'right', 'left'], 3)",
+      "answers": [
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['wolf', 'nothing', 'goat'], ['right', 'right', 'right', 'left'], 3)",
+        "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(['wolf', 'nothing', 'goat'], ['right', 'right', 'right', 'left'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "takes_the_crew_from_to_the_left_bank_in_at_most_crossings(H, ['right', 'right', 'right', 'right'], 5)",
+      "answers": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Sokrates er dødelig
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=socrates-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=socrates-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/socrates-en-le)
 
@@ -35,5 +35,5 @@ Kør programmet, og kontrollér det gemte bevis.
 
 ```sh
 node bin/eyemind.js examples/socrates-da.le
-node bin/eyemind.js --check-proof examples/proof/socrates-da-le.js examples/socrates-da.le
+node bin/eyemind.js --check-proof examples/proof/socrates-da-le.jsonld examples/socrates-da.le
 ```

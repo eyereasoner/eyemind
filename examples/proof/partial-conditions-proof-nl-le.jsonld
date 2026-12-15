@@ -1,0 +1,88 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'onderbouwing', 'proefaanvragen', 'aanvraag-Ada', 'Ada', 'ouder-dan-65', 'geboortedatum')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'onderbouwing', 'proefaanvragen', 'aanvraag-Ada', 'Ada', 'inkomen-onder-grens', 'inkomensgegeven')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'onderbouwing', 'proefaanvragen', 'aanvraag-Bo', 'Bo', 'ouder-dan-65', 'bewijsbevestiging')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'onderbouwing', 'proefaanvragen', 'aanvraag-Bo', 'Bo', 'inkomen-onder-grens', 'bewijsbevestiging')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kortingspas', 'proefaanvragen', 'aanvraag-Ada', 'Ada')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'kortingspas', 'proefaanvragen', 'aanvraag-Bo', 'Bo')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'onderbouwing', A, B, C, D, E)",
+      "answers": [
+        "struct('le:answer', 'onderbouwing', 'proefaanvragen', 'aanvraag-Ada', 'Ada', 'ouder-dan-65', 'geboortedatum')",
+        "struct('le:answer', 'onderbouwing', 'proefaanvragen', 'aanvraag-Ada', 'Ada', 'inkomen-onder-grens', 'inkomensgegeven')",
+        "struct('le:answer', 'onderbouwing', 'proefaanvragen', 'aanvraag-Bo', 'Bo', 'ouder-dan-65', 'bewijsbevestiging')",
+        "struct('le:answer', 'onderbouwing', 'proefaanvragen', 'aanvraag-Bo', 'Bo', 'inkomen-onder-grens', 'bewijsbevestiging')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "van_toont_aan_via('proefaanvragen', F, G, H, I)",
+      "answers": [
+        "van_toont_aan_via('proefaanvragen', 'aanvraag-Ada', 'Ada', 'ouder-dan-65', 'geboortedatum')",
+        "van_toont_aan_via('proefaanvragen', 'aanvraag-Ada', 'Ada', 'inkomen-onder-grens', 'inkomensgegeven')",
+        "van_toont_aan_via('proefaanvragen', 'aanvraag-Bo', 'Bo', 'ouder-dan-65', 'bewijsbevestiging')",
+        "van_toont_aan_via('proefaanvragen', 'aanvraag-Bo', 'Bo', 'inkomen-onder-grens', 'bewijsbevestiging')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'kortingspas', J, K, L)",
+      "answers": [
+        "struct('le:answer', 'kortingspas', 'proefaanvragen', 'aanvraag-Ada', 'Ada')",
+        "struct('le:answer', 'kortingspas', 'proefaanvragen', 'aanvraag-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "van_voldoet_aan_de_voorwaarden_voor_de_kortingspas('proefaanvragen', M, N)",
+      "answers": [
+        "van_voldoet_aan_de_voorwaarden_voor_de_kortingspas('proefaanvragen', 'aanvraag-Ada', 'Ada')",
+        "van_voldoet_aan_de_voorwaarden_voor_de_kortingspas('proefaanvragen', 'aanvraag-Bo', 'Bo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "van_toont_aan_via('proefaanvragen', O, P, 'ouder-dan-65', Q)",
+      "answers": [
+        "van_toont_aan_via('proefaanvragen', 'aanvraag-Ada', 'Ada', 'ouder-dan-65', 'geboortedatum')",
+        "van_toont_aan_via('proefaanvragen', 'aanvraag-Bo', 'Bo', 'ouder-dan-65', 'bewijsbevestiging')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "van_toont_aan_via('proefaanvragen', 'aanvraag-Ada', 'Ada', 'inkomen-onder-grens', R)",
+      "answers": [
+        "van_toont_aan_via('proefaanvragen', 'aanvraag-Ada', 'Ada', 'inkomen-onder-grens', 'inkomensgegeven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "van_toont_aan_via('proefaanvragen', 'aanvraag-Bo', 'Bo', 'inkomen-onder-grens', R)",
+      "answers": [
+        "van_toont_aan_via('proefaanvragen', 'aanvraag-Bo', 'Bo', 'inkomen-onder-grens', 'bewijsbevestiging')"
+      ]
+    }
+  ]
+}

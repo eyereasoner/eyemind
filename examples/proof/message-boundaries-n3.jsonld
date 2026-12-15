@@ -1,0 +1,582 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#position'), 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#temperature'), 22)"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#position'), 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#temperature'), 23)"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('https://example.org/messages#heartbeat'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/messages#log'), iri('https://example.org/messages#messages'), 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/messages#scope'), iri('https://example.org/messages#reusedLabelIsDistinct'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#position'), 1)",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "Envelope",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1')"
+        },
+        {
+          "variable": "Offset",
+          "value": "1"
+        },
+        {
+          "variable": "Payload",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload')"
+        },
+        {
+          "variable": "Reading",
+          "value": "bnode('n3', 's1.message-boundaries-n3.trig#message1.reading')"
+        },
+        {
+          "variable": "Temperature",
+          "value": "22"
+        }
+      ],
+      "uses": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), 1)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload'))",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'), iri('https://example.org/messages#temperature'), 22))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), 1)",
+      "by": "clause(8)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload'))",
+      "by": "clause(11)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'), iri('https://example.org/messages#temperature'), 22))",
+      "by": "clause(22)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'))",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "Envelope",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1')"
+        },
+        {
+          "variable": "Offset",
+          "value": "1"
+        },
+        {
+          "variable": "Payload",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload')"
+        },
+        {
+          "variable": "Reading",
+          "value": "bnode('n3', 's1.message-boundaries-n3.trig#message1.reading')"
+        },
+        {
+          "variable": "Temperature",
+          "value": "22"
+        }
+      ],
+      "uses": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), 1)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload'))",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'), iri('https://example.org/messages#temperature'), 22))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#temperature'), 22)",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "Envelope",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1')"
+        },
+        {
+          "variable": "Offset",
+          "value": "1"
+        },
+        {
+          "variable": "Payload",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload')"
+        },
+        {
+          "variable": "Reading",
+          "value": "bnode('n3', 's1.message-boundaries-n3.trig#message1.reading')"
+        },
+        {
+          "variable": "Temperature",
+          "value": "22"
+        }
+      ],
+      "uses": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), 1)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload'))",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'), iri('https://example.org/messages#temperature'), 22))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#position'), 3)",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "Envelope",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')"
+        },
+        {
+          "variable": "Offset",
+          "value": "3"
+        },
+        {
+          "variable": "Payload",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload')"
+        },
+        {
+          "variable": "Reading",
+          "value": "bnode('n3', 's1.message-boundaries-n3.trig#message3.reading')"
+        },
+        {
+          "variable": "Temperature",
+          "value": "23"
+        }
+      ],
+      "uses": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), 3)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload'))",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'), iri('https://example.org/messages#temperature'), 23))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), 3)",
+      "by": "clause(19)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload'))",
+      "by": "clause(21)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'), iri('https://example.org/messages#temperature'), 23))",
+      "by": "clause(23)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'))",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "Envelope",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')"
+        },
+        {
+          "variable": "Offset",
+          "value": "3"
+        },
+        {
+          "variable": "Payload",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload')"
+        },
+        {
+          "variable": "Reading",
+          "value": "bnode('n3', 's1.message-boundaries-n3.trig#message3.reading')"
+        },
+        {
+          "variable": "Temperature",
+          "value": "23"
+        }
+      ],
+      "uses": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), 3)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload'))",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'), iri('https://example.org/messages#temperature'), 23))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#temperature'), 23)",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "Envelope",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')"
+        },
+        {
+          "variable": "Offset",
+          "value": "3"
+        },
+        {
+          "variable": "Payload",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload')"
+        },
+        {
+          "variable": "Reading",
+          "value": "bnode('n3', 's1.message-boundaries-n3.trig#message3.reading')"
+        },
+        {
+          "variable": "Temperature",
+          "value": "23"
+        }
+      ],
+      "uses": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), 3)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload'))",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'), iri('https://example.org/messages#temperature'), 23))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('https://example.org/messages#heartbeat'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "Envelope",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payloadKind'), iri('https://eyereasoner.github.io/eyemind/vocab/message#empty'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payloadKind'), iri('https://eyereasoner.github.io/eyemind/vocab/message#empty'))",
+      "by": "clause(15)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/messages#log'), iri('https://example.org/messages#messages'), 3)",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "Stream",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#stream')"
+        },
+        {
+          "variable": "Envelopes",
+          "value": "[iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')]"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#stream'), iri('https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes'), [iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')])",
+        "n3_list_length([iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')], 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#stream'), iri('https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes'), [iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')])",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/messages#scope'), iri('https://example.org/messages#reusedLabelIsDistinct'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "Stream",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#stream')"
+        },
+        {
+          "variable": "First",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1')"
+        },
+        {
+          "variable": "Last",
+          "value": "iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')"
+        },
+        {
+          "variable": "FirstReading",
+          "value": "bnode('n3', 's1.message-boundaries-n3.trig#message1.reading')"
+        },
+        {
+          "variable": "LastReading",
+          "value": "bnode('n3', 's1.message-boundaries-n3.trig#message3.reading')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#stream'), iri('https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'))",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#stream'), iri('https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'))",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'))",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'))",
+        "n3_log_notEqualTo(bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#stream'), iri('https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'))",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#stream'), iri('https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'))",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#position'), 1)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'))",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#temperature'), 22)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#position'), 3)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'))",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#temperature'), 23)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('https://example.org/messages#heartbeat'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "rdf(iri('https://example.org/messages#log'), iri('https://example.org/messages#messages'), 3)",
+        "rdf(iri('https://example.org/messages#scope'), iri('https://example.org/messages#reusedLabelIsDistinct'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/messages#log'), iri('https://example.org/messages#messages'), A)",
+      "answers": [
+        "rdf(iri('https://example.org/messages#log'), iri('https://example.org/messages#messages'), 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(B, iri('https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes'), C)",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#stream'), iri('https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes'), [iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_list_length([iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')], D)",
+      "answers": [
+        "n3_list_length([iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length([iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')], E)",
+      "answers": [
+        "n3_length([iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length([iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')], F)",
+      "answers": [
+        "n3_length([iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length([iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')], G)",
+      "answers": [
+        "n3_length([iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_length([], H)",
+      "answers": [
+        "n3_length([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integer_result(3, I)",
+      "answers": [
+        "n3_integer_result(3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(J, iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), K)",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), 1)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), 2)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), L)",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(M, iri('https://example.org/messages#temperature'), N))",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'), iri('https://example.org/messages#temperature'), 22))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), L)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), L)",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(M, iri('https://example.org/messages#temperature'), N))",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'), iri('https://example.org/messages#temperature'), 23))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(O, iri('https://eyereasoner.github.io/eyemind/vocab/message#payloadKind'), iri('https://eyereasoner.github.io/eyemind/vocab/message#empty'))",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payloadKind'), iri('https://eyereasoner.github.io/eyemind/vocab/message#empty'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(P, iri('https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope'), Q)",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#stream'), iri('https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#stream'), iri('https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope'), R)",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#stream'), iri('https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope'), iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#observation'), S)",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#observation'), T)",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_log_notEqualTo(bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'))",
+      "answers": [
+        "n3_log_notEqualTo(bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_formulas(bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'), U)",
+      "answers": [
+        "n3_formulas(bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'), 'no')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_not_equal('no', bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'))",
+      "answers": [
+        "n3_not_equal('no', bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(V, iri('https://example.org/messages#position'), W)",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#position'), 1)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#position'), 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(X, iri('https://example.org/messages#observation'), Y)",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'))",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(Z, iri('https://example.org/messages#temperature'), A1)",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#temperature'), 22)",
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#temperature'), 23)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(B1, iri('https://example.org/messages#heartbeat'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": [
+        "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('https://example.org/messages#heartbeat'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/messages#scope'), iri('https://example.org/messages#reusedLabelIsDistinct'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": [
+        "rdf(iri('https://example.org/messages#scope'), iri('https://example.org/messages#reusedLabelIsDistinct'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    }
+  ]
+}

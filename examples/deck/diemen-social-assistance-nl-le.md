@@ -2,7 +2,7 @@
 
 *De landelijke norm geeft het beginbedrag. Diemen vult het percentage in.*
 
-[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-nl-le)
+[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-nl-le.jsonld) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-nl-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-nl-le)
 
 [English](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-en-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-pl-le)
 
@@ -52,7 +52,7 @@ de aftrekking met gehele getallen.
 ```sh
 node bin/eyemind.js examples/diemen-social-assistance-nl.le
 node bin/eyemind.js --explain examples/diemen-social-assistance-nl.le
-node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-nl-le.js examples/diemen-social-assistance-nl.le
+node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-nl-le.jsonld examples/diemen-social-assistance-nl.le
 ```
 
 Verander in scenario `Diemen` gedragscategorie 2 in 1. De uitkering komt

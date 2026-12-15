@@ -1,0 +1,264 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/people/alice'), iri('http://example.org/people/record'), iri('http://example.org/people/alice/record'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/people/bob'), iri('http://example.org/people/record'), iri('http://example.org/people/bob/record'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/people/alice/record'), iri('http://example.org/people/owner'), iri('http://example.org/people/alice'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/people/bob/record'), iri('http://example.org/people/owner'), iri('http://example.org/people/bob'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people/alice'), iri('http://example.org/people/record'), iri('http://example.org/people/alice/record'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_person",
+          "value": "iri('http://example.org/people/alice')"
+        },
+        {
+          "variable": "V_text",
+          "value": "'http://example.org/people/alice'"
+        },
+        {
+          "variable": "V_recordText",
+          "value": "'http://example.org/people/alice/record'"
+        },
+        {
+          "variable": "V_record",
+          "value": "iri('http://example.org/people/alice/record')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people/alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people/Person'), 'default_graph')",
+        "unify(iri('http://example.org/people/alice'), iri('http://example.org/people/alice'))",
+        "atom_concat('http://example.org/people/alice', '/record', 'http://example.org/people/alice/record')",
+        "unify(iri('http://example.org/people/alice/record'), iri('http://example.org/people/alice/record'))",
+        "is_ground(iri('http://example.org/people/alice/record'))",
+        "ls_object(iri('http://example.org/people/alice/record'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people/alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people/Person'), 'default_graph')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people/bob'), iri('http://example.org/people/record'), iri('http://example.org/people/bob/record'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_person",
+          "value": "iri('http://example.org/people/bob')"
+        },
+        {
+          "variable": "V_text",
+          "value": "'http://example.org/people/bob'"
+        },
+        {
+          "variable": "V_recordText",
+          "value": "'http://example.org/people/bob/record'"
+        },
+        {
+          "variable": "V_record",
+          "value": "iri('http://example.org/people/bob/record')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people/bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people/Person'), 'default_graph')",
+        "unify(iri('http://example.org/people/bob'), iri('http://example.org/people/bob'))",
+        "atom_concat('http://example.org/people/bob', '/record', 'http://example.org/people/bob/record')",
+        "unify(iri('http://example.org/people/bob/record'), iri('http://example.org/people/bob/record'))",
+        "is_ground(iri('http://example.org/people/bob/record'))",
+        "ls_object(iri('http://example.org/people/bob/record'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people/bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people/Person'), 'default_graph')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people/alice/record'), iri('http://example.org/people/owner'), iri('http://example.org/people/alice'), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "V_person",
+          "value": "iri('http://example.org/people/alice')"
+        },
+        {
+          "variable": "V_text",
+          "value": "'http://example.org/people/alice'"
+        },
+        {
+          "variable": "V_recordText",
+          "value": "'http://example.org/people/alice/record'"
+        },
+        {
+          "variable": "V_record",
+          "value": "iri('http://example.org/people/alice/record')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people/alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people/Person'), 'default_graph')",
+        "unify(iri('http://example.org/people/alice'), iri('http://example.org/people/alice'))",
+        "atom_concat('http://example.org/people/alice', '/record', 'http://example.org/people/alice/record')",
+        "unify(iri('http://example.org/people/alice/record'), iri('http://example.org/people/alice/record'))",
+        "is_ground(iri('http://example.org/people/alice/record'))",
+        "ls_subject(iri('http://example.org/people/alice/record'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people/bob/record'), iri('http://example.org/people/owner'), iri('http://example.org/people/bob'), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "V_person",
+          "value": "iri('http://example.org/people/bob')"
+        },
+        {
+          "variable": "V_text",
+          "value": "'http://example.org/people/bob'"
+        },
+        {
+          "variable": "V_recordText",
+          "value": "'http://example.org/people/bob/record'"
+        },
+        {
+          "variable": "V_record",
+          "value": "iri('http://example.org/people/bob/record')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people/bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people/Person'), 'default_graph')",
+        "unify(iri('http://example.org/people/bob'), iri('http://example.org/people/bob'))",
+        "atom_concat('http://example.org/people/bob', '/record', 'http://example.org/people/bob/record')",
+        "unify(iri('http://example.org/people/bob/record'), iri('http://example.org/people/bob/record'))",
+        "is_ground(iri('http://example.org/people/bob/record'))",
+        "ls_subject(iri('http://example.org/people/bob/record'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('http://example.org/people/alice'), iri('http://example.org/people/record'), iri('http://example.org/people/alice/record'), 'default_graph')",
+        "rdf(iri('http://example.org/people/bob'), iri('http://example.org/people/record'), iri('http://example.org/people/bob/record'), 'default_graph')",
+        "rdf(iri('http://example.org/people/alice/record'), iri('http://example.org/people/owner'), iri('http://example.org/people/alice'), 'default_graph')",
+        "rdf(iri('http://example.org/people/bob/record'), iri('http://example.org/people/owner'), iri('http://example.org/people/bob'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('http://example.org/people/record'), B, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/people/alice'), iri('http://example.org/people/record'), iri('http://example.org/people/alice/record'), 'default_graph')",
+        "rdf(iri('http://example.org/people/bob'), iri('http://example.org/people/record'), iri('http://example.org/people/bob/record'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(C, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people/Person'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/people/alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people/Person'), 'default_graph')",
+        "rdf(iri('http://example.org/people/bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people/Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('http://example.org/people/alice/record'))",
+      "answers": [
+        "ls_object(iri('http://example.org/people/alice/record'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/people/alice/record'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/people/alice/record'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/people/alice/record'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/people/alice/record'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/people/alice/record')",
+      "answers": [
+        "ls_iri_text('http://example.org/people/alice/record')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('http://example.org/people/bob/record'))",
+      "answers": [
+        "ls_object(iri('http://example.org/people/bob/record'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/people/bob/record'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/people/bob/record'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/people/bob/record'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/people/bob/record'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/people/bob/record')",
+      "answers": [
+        "ls_iri_text('http://example.org/people/bob/record')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/people/alice/record'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/people/alice/record'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/people/bob/record'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/people/bob/record'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://example.org/people/owner'), E, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/people/alice/record'), iri('http://example.org/people/owner'), iri('http://example.org/people/alice'), 'default_graph')",
+        "rdf(iri('http://example.org/people/bob/record'), iri('http://example.org/people/owner'), iri('http://example.org/people/bob'), 'default_graph')"
+      ]
+    }
+  ]
+}

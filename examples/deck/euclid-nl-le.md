@@ -2,7 +2,7 @@
 
 *Welke grootste gemene deler hebben 1071 en 462?*
 
-[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=euclid-nl-le)
+[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-nl-le.jsonld) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-nl-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=euclid-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/euclid-en-le)
 
@@ -66,6 +66,6 @@ deling opnieuw uit.
 
 ```sh
 node bin/eyemind.js examples/euclid-nl.le
-node bin/eyemind.js --check-proof examples/proof/euclid-nl-le.js examples/euclid-nl.le
+node bin/eyemind.js --check-proof examples/proof/euclid-nl-le.jsonld examples/euclid-nl.le
 node bin/eyemind.js --explain examples/euclid-nl.le
 ```

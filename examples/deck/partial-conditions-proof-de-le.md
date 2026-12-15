@@ -1,6 +1,6 @@
 # Teilbedingungen mit Beweis in Logischem Deutsch
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-nl-le)
 
@@ -51,7 +51,7 @@ passen. Die kryptografische Prüfung gehört zum externen Prüfer.
 
 ```sh
 node bin/eyemind.js examples/partial-conditions-proof-de.le
-node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-de-le.js examples/partial-conditions-proof-de.le
+node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-de-le.jsonld examples/partial-conditions-proof-de.le
 ```
 
 Entfernen Sie die Einkommensbestätigung für Bo. Dann erfüllt nur noch Ada

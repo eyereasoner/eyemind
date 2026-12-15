@@ -10,32 +10,27 @@ import { ROOT, assert, cli } from './helpers.js';
 
 const CONTEXT = 'https://eyereasoner.github.io/eyemind/logic-script.jsonld';
 
-// A proof document without its comments and blank lines: what a JRL proof
-// gives back.
-const statementsOf = (document) => `${document.split('\n').filter((line) => line.trim() && !line.startsWith('//')).join('\n')}\n`;
-
-// The command line arguments of an example, for those run without switches.
 function exampleFiles(name) {
   const entry = readManifest().find((example) => example.name === name);
   return sourceFiles(entry).map((file) => `examples/${file}`);
 }
 
 export const tests = {
-  'every saved example proof reads back from its JRL proof as the same proof'() {
+  'every saved JSON-LD example proof round-trips through canonical proof terms'() {
     const proofs = readdirSync(join(ROOT, 'examples', 'proof'));
     assert.ok(proofs.length > 100);
     for (const name of proofs) {
       const document = readFileSync(join(ROOT, 'examples', 'proof', name), 'utf8');
-      const jrl = proofToJrl(document);
+      const jrl = JSON.parse(document);
       assert.equal(jrl['@context'], CONTEXT, name);
-      assert.ok(isJrlProof(JSON.stringify(jrl)), name);
-      assert.equal(jrlToProof(JSON.stringify(jrl)), statementsOf(document), name);
+      assert.ok(isJrlProof(document), name);
+      assert.deepEqual(proofToJrl(jrlToProof(jrl)), jrl, name);
     }
   },
 
   'the JRL proof in the specification is the proof eyemind writes for Socrates'() {
-    const spec = readFileSync(join(ROOT, 'JRL-SPEC.md'), 'utf8');
-    const example = spec.split('Appendix B is:\n\n```json\n')[1].split('```')[0];
+    const spec = readFileSync(join(ROOT, 'LS-SPEC.md'), 'utf8');
+    const example = spec.split('[Appendix B](#appendix-b-example) is:\n\n```json\n')[1].split('```')[0];
     assert.deepEqual(JSON.parse(example), proofToJrl(readFileSync(join(ROOT, 'test', 'programs', 'socrates-proof.js'), 'utf8')));
   },
 
@@ -49,7 +44,7 @@ export const tests = {
       writeFileSync(path, proof.stdout);
       const viaJrl = cli(['--check-proof', path, ...files]);
       assert.equal(viaJrl.code, 0, viaJrl.stderr);
-      assert.equal(viaJrl.stdout, cli(['--check-proof', `examples/proof/${name}.js`, ...files]).stdout, name);
+      assert.equal(viaJrl.stdout, cli(['--prove-and-check', ...files]).stdout, name);
     }
   },
 

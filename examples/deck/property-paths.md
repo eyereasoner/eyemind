@@ -1,6 +1,6 @@
 # Property paths
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/property-paths.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/property-paths.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/property-paths.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/property-paths.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/property-paths.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=property-paths)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/property-paths.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/property-paths.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/property-paths.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/property-paths.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/property-paths.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=property-paths)
 
 ## The question
 
@@ -48,5 +48,5 @@ with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/property-paths.jsonld examples/data/property-paths.jsonld
 node bin/eyemind.js --proof examples/property-paths.jsonld examples/data/property-paths.jsonld
-node bin/eyemind.js --check-proof examples/proof/property-paths.js examples/property-paths.jsonld examples/data/property-paths.jsonld
+node bin/eyemind.js --check-proof examples/proof/property-paths.jsonld examples/property-paths.jsonld examples/data/property-paths.jsonld
 ```

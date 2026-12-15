@@ -2,7 +2,7 @@
 
 *A rule over a relation of triples carries Socrates's class along a subclass link.*
 
-[rdf-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/rdf-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/rdf-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/rdf-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/rdf-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=rdf-pl)
+[rdf-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/rdf-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/rdf-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/rdf-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/rdf-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=rdf-pl)
 
 ## The question
 
@@ -56,5 +56,5 @@ from the two facts.
 ```sh
 node bin/eyemind.js examples/rdf-pl.pl
 node bin/eyemind.js --proof examples/rdf-pl.pl
-node bin/eyemind.js --check-proof examples/proof/rdf-pl.js examples/rdf-pl.pl
+node bin/eyemind.js --check-proof examples/proof/rdf-pl.jsonld examples/rdf-pl.pl
 ```

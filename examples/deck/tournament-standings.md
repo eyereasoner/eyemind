@@ -1,6 +1,6 @@
 # A round-robin league table
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/tournament-standings.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/tournament-standings.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/tournament-standings.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/tournament-standings.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/tournament-standings.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=tournament-standings)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/tournament-standings.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/tournament-standings.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/tournament-standings.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/tournament-standings.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/tournament-standings.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=tournament-standings)
 
 ## The question
 
@@ -62,5 +62,5 @@ club, including the empty one under the leader's negation, and reports
 ```sh
 node bin/eyemind.js examples/tournament-standings.jsonld examples/data/tournament-standings.jsonld
 node bin/eyemind.js --proof examples/tournament-standings.jsonld examples/data/tournament-standings.jsonld
-node bin/eyemind.js --check-proof examples/proof/tournament-standings.js examples/tournament-standings.jsonld examples/data/tournament-standings.jsonld
+node bin/eyemind.js --check-proof examples/proof/tournament-standings.jsonld examples/tournament-standings.jsonld examples/data/tournament-standings.jsonld
 ```

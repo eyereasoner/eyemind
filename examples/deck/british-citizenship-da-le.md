@@ -1,6 +1,6 @@
 # Britisk statsborgerskab
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/british-citizenship-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/british-citizenship-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/british-citizenship-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/british-citizenship-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/british-citizenship-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/british-citizenship-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/british-citizenship-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/british-citizenship-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-en-le)
 
@@ -37,7 +37,7 @@ Resultatet **checked** bekræfter, at hvert statsborgerskab følger af en af de 
 
 ```sh
 node bin/eyemind.js examples/british-citizenship-da.le
-node bin/eyemind.js --check-proof examples/proof/british-citizenship-da-le.js examples/british-citizenship-da.le
+node bin/eyemind.js --check-proof examples/proof/british-citizenship-da-le.jsonld examples/british-citizenship-da.le
 ```
 
 Ændr Ivans bosættelsesdato til `1999-01-01`: Dara bliver da statsborger, og outputtet viser en afvigelse fra de forventede svar.

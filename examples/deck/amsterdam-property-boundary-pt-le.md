@@ -1,6 +1,6 @@
 # Estrema de terreno em Amesterdão em Português Lógico
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-pt-le.js) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-pt-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-pt-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-pt-le.jsonld) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-pt-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-pt-le)
 
 [Todas as versões linguísticas](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le)
 
@@ -34,7 +34,7 @@ O veredicto **checked** confirma que a regra fictícia se aplica ao município, 
 
 ```sh
 node bin/eyemind.js examples/amsterdam-property-boundary-pt.le
-node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-pt-le.js examples/amsterdam-property-boundary-pt.le
+node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-pt-le.jsonld examples/amsterdam-property-boundary-pt.le
 ```
 
 Altere o código postal de `árvore-exterior` de 1019 para 1018. A distância local de um metro passa então a valer para os dois processos.

@@ -2,7 +2,7 @@
 
 *A norma nacional dá o montante inicial. Diemen preenche a percentagem.*
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-pt-le.js) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-pt-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-pt-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/diemen-social-assistance-pt.le) · [Respostas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diemen-social-assistance-pt.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diemen-social-assistance-pt-le.jsonld) · [Relatório de verificação](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diemen-social-assistance-pt-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=diemen-social-assistance-pt-le)
 
 [Todas as versões linguísticas](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-nl-le)
 
@@ -61,7 +61,7 @@ verifica depois a multiplicação e a subtração com números inteiros.
 
 ```sh
 node bin/eyemind.js examples/diemen-social-assistance-pt.le
-node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-pt-le.js examples/diemen-social-assistance-pt.le
+node bin/eyemind.js --check-proof examples/proof/diemen-social-assistance-pt-le.jsonld examples/diemen-social-assistance-pt.le
 ```
 
 No cenário `Diemen`, mude a categoria de conduta 2 para 1. A prestação

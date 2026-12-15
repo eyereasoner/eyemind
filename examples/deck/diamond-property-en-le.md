@@ -1,6 +1,6 @@
 # Diamond property under reflexive closure in Logical English
 
-[diamond-property-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-en-le)
+[diamond-property-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-pl-le)
 
@@ -54,7 +54,7 @@ The general preservation argument above applies to arbitrary relations.
 
 ```sh
 node bin/eyemind.js examples/diamond-property-en.le
-node bin/eyemind.js --check-proof examples/proof/diamond-property-en-le.js examples/diamond-property-en.le
+node bin/eyemind.js --check-proof examples/proof/diamond-property-en-le.jsonld examples/diamond-property-en.le
 ```
 
 Add `left has an edge to right.` to the open fork. In the reflexive

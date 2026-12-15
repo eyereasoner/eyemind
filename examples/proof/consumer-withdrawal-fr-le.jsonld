@@ -1,0 +1,503 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'exclus', 'boutique en ligne', 'réparation-chaudière', 'article 16(a)')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'exclus', 'boutique en ligne', 'commande-bague-gravée', 'article 16(c)')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'exclus', 'boutique en ligne', 'commande-crème-visage', 'article 16(e)')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'délais', 'boutique en ligne', 'commande-casque', date(2026, 3, 18))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'délais', 'boutique en ligne', 'commande-veste', date(2026, 3, 18))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'délais', 'boutique en ligne', 'commande-cours-de-langue', date(2026, 3, 16))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'délais', 'boutique en ligne', 'commande-machine-à-café', date(2026, 4, 24))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valables', 'boutique en ligne', 'commande-casque')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valables', 'boutique en ligne', 'commande-machine-à-café')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valables', 'boutique en ligne', 'commande-cours-de-langue')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'tardives', 'boutique en ligne', 'commande-veste')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'remboursements', 'boutique en ligne', 125, 'commande-casque', date(2026, 3, 29))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'remboursements', 'boutique en ligne', 210, 'commande-machine-à-café', date(2026, 5, 4))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'remboursements', 'boutique en ligne', 300, 'commande-cours-de-langue', date(2026, 3, 24))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'différés', 'boutique en ligne', 'commande-machine-à-café')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'délais', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'délais', 'boutique en ligne', 'commande-casque', date(2026, 3, 18))",
+        "struct('le:answer', 'délais', 'boutique en ligne', 'commande-veste', date(2026, 3, 18))",
+        "struct('le:answer', 'délais', 'boutique en ligne', 'commande-cours-de-langue', date(2026, 3, 16))",
+        "struct('le:answer', 'délais', 'boutique en ligne', 'commande-machine-à-café', date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', D, E)",
+      "answers": [
+        "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-casque', date(2026, 3, 18))",
+        "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-veste', date(2026, 3, 18))",
+        "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-cours-de-langue', date(2026, 3, 16))",
+        "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-machine-à-café', date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', F, G)",
+      "answers": [
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-casque', date(2026, 3, 4))",
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-veste', date(2026, 3, 4))",
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-bague-gravée', date(2026, 3, 5))",
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-crème-visage', date(2026, 3, 5))",
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-machine-à-café', date(2026, 3, 4))",
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-cours-de-langue', date(2026, 3, 2))",
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'réparation-chaudière', date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', H, 14, date(2026, 3, 4))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 18), 14, date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 4), I)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 4), 20516)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20530, J)",
+      "answers": [
+        "struct('le:date_of', 20530, date(2026, 3, 18))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', 'commande-casque', _10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', 'commande-veste', _10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', H, 14, date(2026, 3, 5))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 19), 14, date(2026, 3, 5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 5), L)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 5), 20517)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20531, M)",
+      "answers": [
+        "struct('le:date_of', 20531, date(2026, 3, 19))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', 'commande-bague-gravée', _10)",
+      "answers": [
+        "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', 'commande-bague-gravée', 'article 16(c)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', 'commande-crème-visage', _10)",
+      "answers": [
+        "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', 'commande-crème-visage', 'article 16(e)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', H, 14, date(2026, 3, 2))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 16), 14, date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 2), N)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 2), 20514)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20528, O)",
+      "answers": [
+        "struct('le:date_of', 20528, date(2026, 3, 16))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', 'commande-cours-de-langue', _10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', 'réparation-chaudière', _10)",
+      "answers": [
+        "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', 'réparation-chaudière', 'article 16(a)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', P, 14, date(2026, 4, 10))",
+      "answers": [
+        "struct('le:days_after', date(2026, 4, 24), 14, date(2026, 4, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 4, 10), Q)",
+      "answers": [
+        "struct('le:day_number', date(2026, 4, 10), 20553)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20567, R)",
+      "answers": [
+        "struct('le:date_of', 20567, date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', 'commande-machine-à-café', _18)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'exclus', T, U, V)",
+      "answers": [
+        "struct('le:answer', 'exclus', 'boutique en ligne', 'réparation-chaudière', 'article 16(a)')",
+        "struct('le:answer', 'exclus', 'boutique en ligne', 'commande-bague-gravée', 'article 16(c)')",
+        "struct('le:answer', 'exclus', 'boutique en ligne', 'commande-crème-visage', 'article 16(e)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', W, X)",
+      "answers": [
+        "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', 'réparation-chaudière', 'article 16(a)')",
+        "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', 'commande-bague-gravée', 'article 16(c)')",
+        "struct('le_droit_de_rétractation_pour_est_exclu_par', 'boutique en ligne', 'commande-crème-visage', 'article 16(e)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'valables', Y, Z)",
+      "answers": [
+        "struct('le:answer', 'valables', 'boutique en ligne', 'commande-casque')",
+        "struct('le:answer', 'valables', 'boutique en ligne', 'commande-machine-à-café')",
+        "struct('le:answer', 'valables', 'boutique en ligne', 'commande-cours-de-langue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_rétractation_de_est_valable', 'boutique en ligne', A1)",
+      "answers": [
+        "struct('la_rétractation_de_est_valable', 'boutique en ligne', 'commande-casque')",
+        "struct('la_rétractation_de_est_valable', 'boutique en ligne', 'commande-machine-à-café')",
+        "struct('la_rétractation_de_est_valable', 'boutique en ligne', 'commande-cours-de-langue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-casque', B1)",
+      "answers": [
+        "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-casque', date(2026, 3, 18))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-casque', C1)",
+      "answers": [
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-casque', date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-veste', B1)",
+      "answers": [
+        "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-veste', date(2026, 3, 18))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-veste', D1)",
+      "answers": [
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-veste', date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-bague-gravée', B1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-bague-gravée', E1)",
+      "answers": [
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-bague-gravée', date(2026, 3, 5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-crème-visage', B1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-crème-visage', F1)",
+      "answers": [
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-crème-visage', date(2026, 3, 5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-machine-à-café', B1)",
+      "answers": [
+        "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-machine-à-café', date(2026, 4, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-machine-à-café', G1)",
+      "answers": [
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-machine-à-café', date(2026, 3, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-cours-de-langue', B1)",
+      "answers": [
+        "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'commande-cours-de-langue', date(2026, 3, 16))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-cours-de-langue', H1)",
+      "answers": [
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'commande-cours-de-langue', date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_se_termine_en_date_de_le', 'boutique en ligne', 'réparation-chaudière', B1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'réparation-chaudière', I1)",
+      "answers": [
+        "struct('le_délai_de_rétractation_de_commence_en_date_de_le', 'boutique en ligne', 'réparation-chaudière', date(2026, 3, 2))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'tardives', J1, K1)",
+      "answers": [
+        "struct('le:answer', 'tardives', 'boutique en ligne', 'commande-veste')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_rétractation_de_est_tardive', 'boutique en ligne', L1)",
+      "answers": [
+        "struct('la_rétractation_de_est_tardive', 'boutique en ligne', 'commande-veste')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'remboursements', M1, N1, O1, P1)",
+      "answers": [
+        "struct('le:answer', 'remboursements', 'boutique en ligne', 125, 'commande-casque', date(2026, 3, 29))",
+        "struct('le:answer', 'remboursements', 'boutique en ligne', 210, 'commande-machine-à-café', date(2026, 5, 4))",
+        "struct('le:answer', 'remboursements', 'boutique en ligne', 300, 'commande-cours-de-langue', date(2026, 3, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_professionnel_doit_rembourser_pour_à_le_plus_tard_en_date_de_le', 'boutique en ligne', Q1, R1, S1)",
+      "answers": [
+        "struct('le_professionnel_doit_rembourser_pour_à_le_plus_tard_en_date_de_le', 'boutique en ligne', 125, 'commande-casque', date(2026, 3, 29))",
+        "struct('le_professionnel_doit_rembourser_pour_à_le_plus_tard_en_date_de_le', 'boutique en ligne', 210, 'commande-machine-à-café', date(2026, 5, 4))",
+        "struct('le_professionnel_doit_rembourser_pour_à_le_plus_tard_en_date_de_le', 'boutique en ligne', 300, 'commande-cours-de-langue', date(2026, 3, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', T1, 14, date(2026, 3, 15))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 29), 14, date(2026, 3, 15))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 15), U1)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 15), 20527)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20541, V1)",
+      "answers": [
+        "struct('le:date_of', 20541, date(2026, 3, 29))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [5, 120], W1)",
+      "answers": [
+        "struct('le:sum', [5, 120], 125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [120], X1)",
+      "answers": [
+        "struct('le:sum', [120], 120)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [], Y1)",
+      "answers": [
+        "struct('le:sum', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', T1, 14, date(2026, 4, 20))",
+      "answers": [
+        "struct('le:days_after', date(2026, 5, 4), 14, date(2026, 4, 20))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 4, 20), Z1)",
+      "answers": [
+        "struct('le:day_number', date(2026, 4, 20), 20563)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20577, A2)",
+      "answers": [
+        "struct('le:date_of', 20577, date(2026, 5, 4))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [10, 200], W1)",
+      "answers": [
+        "struct('le:sum', [10, 200], 210)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [200], B2)",
+      "answers": [
+        "struct('le:sum', [200], 200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:days_after', T1, 14, date(2026, 3, 10))",
+      "answers": [
+        "struct('le:days_after', date(2026, 3, 24), 14, date(2026, 3, 10))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:day_number', date(2026, 3, 10), C2)",
+      "answers": [
+        "struct('le:day_number', date(2026, 3, 10), 20522)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:date_of', 20536, D2)",
+      "answers": [
+        "struct('le:date_of', 20536, date(2026, 3, 24))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [300], W1)",
+      "answers": [
+        "struct('le:sum', [300], 300)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'différés', E2, F2)",
+      "answers": [
+        "struct('le:answer', 'différés', 'boutique en ligne', 'commande-machine-à-café')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le_professionnel_peut_différer_le_remboursement_pour', 'boutique en ligne', G2)",
+      "answers": [
+        "struct('le_professionnel_peut_différer_le_remboursement_pour', 'boutique en ligne', 'commande-machine-à-café')"
+      ]
+    }
+  ]
+}

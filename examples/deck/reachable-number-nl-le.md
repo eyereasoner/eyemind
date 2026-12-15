@@ -1,6 +1,6 @@
 # Bereikbare getallen
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/reachable-number-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachable-number-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachable-number-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachable-number-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=reachable-number-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/reachable-number-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachable-number-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachable-number-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachable-number-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=reachable-number-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-en-le)
 
@@ -30,5 +30,5 @@ Het oordeel **checked** bevestigt de afleiding van 3 vanaf 0.
 
 ```sh
 node bin/eyemind.js --tabling examples/reachable-number-nl.le
-node bin/eyemind.js --check-proof examples/proof/reachable-number-nl-le.js --tabling examples/reachable-number-nl.le
+node bin/eyemind.js --check-proof examples/proof/reachable-number-nl-le.jsonld --tabling examples/reachable-number-nl.le
 ```

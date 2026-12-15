@@ -1,0 +1,1059 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'połączenia', 'połączone rozgałęzienie', 'szczyt')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamenty', 'połączone rozgałęzienie', 'pierwotna', 'zachodzi')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamenty', 'połączone rozgałęzienie', 'domknięcie zwrotne', 'zachodzi')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamenty', 'pojedyncza krawędź', 'domknięcie zwrotne', 'zachodzi')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamenty', 'pojedyncza krawędź', 'pierwotna', 'nie zachodzi')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamenty', 'otwarte rozgałęzienie', 'pierwotna', 'nie zachodzi')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamenty', 'otwarte rozgałęzienie', 'domknięcie zwrotne', 'nie zachodzi')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'diamenty', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'diamenty', 'połączone rozgałęzienie', 'pierwotna', 'zachodzi')",
+        "struct('le:answer', 'diamenty', 'połączone rozgałęzienie', 'domknięcie zwrotne', 'zachodzi')",
+        "struct('le:answer', 'diamenty', 'pojedyncza krawędź', 'domknięcie zwrotne', 'zachodzi')",
+        "struct('le:answer', 'diamenty', 'pojedyncza krawędź', 'pierwotna', 'nie zachodzi')",
+        "struct('le:answer', 'diamenty', 'otwarte rozgałęzienie', 'pierwotna', 'nie zachodzi')",
+        "struct('le:answer', 'diamenty', 'otwarte rozgałęzienie', 'pierwotna', 'nie zachodzi')",
+        "struct('le:answer', 'diamenty', 'otwarte rozgałęzienie', 'pierwotna', 'nie zachodzi')",
+        "struct('le:answer', 'diamenty', 'otwarte rozgałęzienie', 'pierwotna', 'nie zachodzi')",
+        "struct('le:answer', 'diamenty', 'otwarte rozgałęzienie', 'domknięcie zwrotne', 'nie zachodzi')",
+        "struct('le:answer', 'diamenty', 'otwarte rozgałęzienie', 'domknięcie zwrotne', 'nie zachodzi')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_werdykt_diamentu('połączone rozgałęzienie', D, E)",
+      "answers": [
+        "ma_werdykt_diamentu('połączone rozgałęzienie', 'pierwotna', 'zachodzi')",
+        "ma_werdykt_diamentu('połączone rozgałęzienie', 'domknięcie zwrotne', 'zachodzi')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', F, ['pierwotna', 'domknięcie zwrotne'])",
+      "answers": [
+        "struct('le:member', 'pierwotna', ['pierwotna', 'domknięcie zwrotne'])",
+        "struct('le:member', 'domknięcie zwrotne', ['pierwotna', 'domknięcie zwrotne'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', G, ['domknięcie zwrotne'])",
+      "answers": [
+        "struct('le:member', 'domknięcie zwrotne', ['domknięcie zwrotne'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', H, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_otwarte_rozgałęzienie', 'połączone rozgałęzienie', 'pierwotna')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', I, J, 'pierwotna')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'lewy', 'pierwotna')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'prawy', 'pierwotna')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'szczyt', 'pierwotna')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'szczyt', 'pierwotna')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', K, 'pierwotna')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'lewy', 'pierwotna')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'prawy', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'lewy', _11, 'pierwotna')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'lewy', 'szczyt', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', M, 'pierwotna')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'szczyt', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'szczyt', 'pierwotna')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'szczyt', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'prawy', _11, 'pierwotna')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'prawy', 'szczyt', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'szczyt', 'pierwotna')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'szczyt', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'lewy', _11, 'pierwotna')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'lewy', 'szczyt', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', N, 'pierwotna')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'szczyt', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'prawy', _11, 'pierwotna')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'prawy', 'szczyt', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', _11, 'pierwotna')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', O, 'pierwotna')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'pierwotna')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_otwarte_rozgałęzienie', 'połączone rozgałęzienie', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', P, Q, 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'prawy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('należy_do_relacji', 'połączone rozgałęzienie', R)",
+      "answers": [
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'korzeń')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'korzeń')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'lewy')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'prawy')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'szczyt')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'lewy')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'prawy')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'szczyt')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'szczyt')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'szczyt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', S, 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'prawy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('należy_do_relacji', 'połączone rozgałęzienie', 'korzeń')",
+      "answers": [
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'korzeń')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'korzeń')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'lewy', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'lewy', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'lewy', 'lewy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'lewy', 'lewy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'lewy', 'lewy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', U, 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('należy_do_relacji', 'połączone rozgałęzienie', 'lewy')",
+      "answers": [
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'lewy')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'lewy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'szczyt', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'prawy', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'prawy', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'szczyt', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'lewy', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'korzeń', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'korzeń', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'szczyt', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'lewy', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'lewy', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', V, 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('należy_do_relacji', 'połączone rozgałęzienie', 'prawy')",
+      "answers": [
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'prawy')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'prawy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'prawy', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'prawy', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'prawy', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'prawy', 'prawy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'prawy', 'prawy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'prawy', 'prawy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'prawy', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'korzeń', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'korzeń', 'prawy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'korzeń', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'prawy', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'szczyt', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', W, 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('należy_do_relacji', 'połączone rozgałęzienie', 'szczyt')",
+      "answers": [
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'szczyt')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'szczyt')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'szczyt')",
+        "struct('należy_do_relacji', 'połączone rozgałęzienie', 'szczyt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'lewy', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'lewy', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'lewy', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'lewy', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'lewy', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'lewy', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'prawy', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'prawy', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'prawy', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'prawy', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'prawy', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'szczyt', 'prawy', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'korzeń', 'lewy', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'korzeń', 'lewy', 'lewy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'korzeń', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'korzeń', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'korzeń', 'prawy', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'korzeń', 'prawy', 'prawy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'korzeń', 'prawy', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'korzeń', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'korzeń', 'korzeń', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'korzeń', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'korzeń', 'korzeń', 'prawy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'korzeń', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'korzeń', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'korzeń', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'korzeń', 'korzeń', 'korzeń', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'szczyt', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'szczyt', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'lewy', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'szczyt', _19, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'prawy', 'szczyt', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'prawy', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_otwarte_rozgałęzienie', 'połączone rozgałęzienie', X)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('połączone rozgałęzienie', Y, Z, A1)",
+      "answers": [
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'lewy', 'pierwotna')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'prawy', 'pierwotna')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'szczyt', 'pierwotna')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'szczyt', 'pierwotna')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'pierwotna')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'prawy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('połączone rozgałęzienie', 'szczyt', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_werdykt_diamentu('pojedyncza krawędź', D, E)",
+      "answers": [
+        "ma_werdykt_diamentu('pojedyncza krawędź', 'domknięcie zwrotne', 'zachodzi')",
+        "ma_werdykt_diamentu('pojedyncza krawędź', 'pierwotna', 'nie zachodzi')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_otwarte_rozgałęzienie', 'pojedyncza krawędź', 'pierwotna')",
+      "answers": [
+        "struct('ma_otwarte_rozgałęzienie', 'pojedyncza krawędź', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('pojedyncza krawędź', B1, C1, 'pierwotna')",
+      "answers": [
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', 'lewy', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', D1, 'pierwotna')",
+      "answers": [
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', 'lewy', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'pojedyncza krawędź', 'lewy', 'lewy', _30, 'pierwotna')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('pojedyncza krawędź', 'lewy', F1, 'pierwotna')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_otwarte_rozgałęzienie', 'pojedyncza krawędź', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('pojedyncza krawędź', G1, H1, 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('należy_do_relacji', 'pojedyncza krawędź', I1)",
+      "answers": [
+        "struct('należy_do_relacji', 'pojedyncza krawędź', 'korzeń')",
+        "struct('należy_do_relacji', 'pojedyncza krawędź', 'lewy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', J1, 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', 'korzeń', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('należy_do_relacji', 'pojedyncza krawędź', 'korzeń')",
+      "answers": [
+        "struct('należy_do_relacji', 'pojedyncza krawędź', 'korzeń')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'pojedyncza krawędź', 'lewy', 'lewy', _36, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'pojedyncza krawędź', 'lewy', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('pojedyncza krawędź', 'lewy', L1, 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('należy_do_relacji', 'pojedyncza krawędź', 'lewy')",
+      "answers": [
+        "struct('należy_do_relacji', 'pojedyncza krawędź', 'lewy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('pojedyncza krawędź', 'lewy', 'lewy', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'pojedyncza krawędź', 'lewy', 'korzeń', _36, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'pojedyncza krawędź', 'lewy', 'korzeń', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'pojedyncza krawędź', 'korzeń', 'lewy', _36, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'pojedyncza krawędź', 'korzeń', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('pojedyncza krawędź', 'lewy', 'korzeń', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'pojedyncza krawędź', 'korzeń', 'korzeń', _36, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'pojedyncza krawędź', 'korzeń', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'pojedyncza krawędź', 'korzeń', 'korzeń', 'korzeń', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', 'korzeń', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_otwarte_rozgałęzienie', 'pojedyncza krawędź', M1)",
+      "answers": [
+        "struct('ma_otwarte_rozgałęzienie', 'pojedyncza krawędź', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('pojedyncza krawędź', N1, O1, P1)",
+      "answers": [
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', 'lewy', 'pierwotna')",
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('pojedyncza krawędź', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_werdykt_diamentu('otwarte rozgałęzienie', D, E)",
+      "answers": [
+        "ma_werdykt_diamentu('otwarte rozgałęzienie', 'pierwotna', 'nie zachodzi')",
+        "ma_werdykt_diamentu('otwarte rozgałęzienie', 'pierwotna', 'nie zachodzi')",
+        "ma_werdykt_diamentu('otwarte rozgałęzienie', 'pierwotna', 'nie zachodzi')",
+        "ma_werdykt_diamentu('otwarte rozgałęzienie', 'pierwotna', 'nie zachodzi')",
+        "ma_werdykt_diamentu('otwarte rozgałęzienie', 'domknięcie zwrotne', 'nie zachodzi')",
+        "ma_werdykt_diamentu('otwarte rozgałęzienie', 'domknięcie zwrotne', 'nie zachodzi')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'pierwotna')",
+      "answers": [
+        "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'pierwotna')",
+        "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'pierwotna')",
+        "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'pierwotna')",
+        "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', Q1, R1, 'pierwotna')",
+      "answers": [
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'lewy', 'pierwotna')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'prawy', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', S1, 'pierwotna')",
+      "answers": [
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'lewy', 'pierwotna')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'prawy', 'pierwotna')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'lewy', 'lewy', _45, 'pierwotna')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'lewy', U1, 'pierwotna')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'lewy', 'prawy', _45, 'pierwotna')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'prawy', 'lewy', _45, 'pierwotna')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'prawy', V1, 'pierwotna')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'prawy', 'prawy', _45, 'pierwotna')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'domknięcie zwrotne')",
+      "answers": [
+        "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'domknięcie zwrotne')",
+        "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', W1, X1, 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'prawy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('należy_do_relacji', 'otwarte rozgałęzienie', Y1)",
+      "answers": [
+        "struct('należy_do_relacji', 'otwarte rozgałęzienie', 'korzeń')",
+        "struct('należy_do_relacji', 'otwarte rozgałęzienie', 'korzeń')",
+        "struct('należy_do_relacji', 'otwarte rozgałęzienie', 'lewy')",
+        "struct('należy_do_relacji', 'otwarte rozgałęzienie', 'prawy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', Z1, 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'prawy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('należy_do_relacji', 'otwarte rozgałęzienie', 'korzeń')",
+      "answers": [
+        "struct('należy_do_relacji', 'otwarte rozgałęzienie', 'korzeń')",
+        "struct('należy_do_relacji', 'otwarte rozgałęzienie', 'korzeń')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'lewy', 'lewy', _52, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'lewy', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'lewy', B2, 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('należy_do_relacji', 'otwarte rozgałęzienie', 'lewy')",
+      "answers": [
+        "struct('należy_do_relacji', 'otwarte rozgałęzienie', 'lewy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'lewy', 'prawy', _52, 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'prawy', 'lewy', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'lewy', 'korzeń', _52, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'lewy', 'korzeń', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'prawy', 'lewy', _52, 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'prawy', C2, 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('należy_do_relacji', 'otwarte rozgałęzienie', 'prawy')",
+      "answers": [
+        "struct('należy_do_relacji', 'otwarte rozgałęzienie', 'prawy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'lewy', 'prawy', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'prawy', 'prawy', _52, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'prawy', 'prawy', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'prawy', 'korzeń', _52, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'prawy', 'korzeń', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'prawy', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'korzeń', 'lewy', _52, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'korzeń', 'lewy', 'lewy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'lewy', 'korzeń', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'korzeń', 'prawy', _52, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'korzeń', 'prawy', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'prawy', 'korzeń', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'korzeń', 'korzeń', _52, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'korzeń', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'korzeń', 'korzeń', 'prawy', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'korzeń', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'korzeń', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'korzeń', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'korzeń', 'korzeń', 'korzeń', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+      "answers": [
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', D2)",
+      "answers": [
+        "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'pierwotna')",
+        "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'pierwotna')",
+        "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'pierwotna')",
+        "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'pierwotna')",
+        "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'domknięcie zwrotne')",
+        "struct('ma_otwarte_rozgałęzienie', 'otwarte rozgałęzienie', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('otwarte rozgałęzienie', E2, F2, G2)",
+      "answers": [
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'lewy', 'pierwotna')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'prawy', 'pierwotna')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'prawy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'korzeń', 'korzeń', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'lewy', 'lewy', 'domknięcie zwrotne')",
+        "przechodzi_do_w_relacji('otwarte rozgałęzienie', 'prawy', 'prawy', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'połączenia', H2, I2)",
+      "answers": [
+        "struct('le:answer', 'połączenia', 'połączone rozgałęzienie', 'szczyt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'prawy', J2, 'domknięcie zwrotne')",
+      "answers": [
+        "struct('oraz_spotykają_się_w_w_relacji', 'połączone rozgałęzienie', 'lewy', 'prawy', 'szczyt', 'domknięcie zwrotne')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'pojedyncza krawędź', 'lewy', 'prawy', J2, 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "przechodzi_do_w_relacji('pojedyncza krawędź', 'prawy', 'lewy', 'domknięcie zwrotne')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('oraz_spotykają_się_w_w_relacji', 'otwarte rozgałęzienie', 'lewy', 'prawy', J2, 'domknięcie zwrotne')",
+      "answers": []
+    }
+  ]
+}

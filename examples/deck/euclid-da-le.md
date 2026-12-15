@@ -1,6 +1,6 @@
 # Euklids algoritme
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=euclid-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/euclid-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclid-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclid-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclid-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=euclid-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/euclid-en-le)
 
@@ -37,5 +37,5 @@ Resultatet **checked** bekræfter divisorer, multipla og forkortede brøker. Den
 
 ```sh
 node bin/eyemind.js examples/euclid-da.le
-node bin/eyemind.js --check-proof examples/proof/euclid-da-le.js examples/euclid-da.le
+node bin/eyemind.js --check-proof examples/proof/euclid-da-le.jsonld examples/euclid-da.le
 ```

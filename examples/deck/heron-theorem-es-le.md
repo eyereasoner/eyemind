@@ -1,6 +1,6 @@
 # Fórmula de Herón
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le)
 
@@ -49,5 +49,5 @@ El veredicto **checked** confirma seis áreas, incluido cero en el caso degenera
 
 ```sh
 node bin/eyemind.js examples/heron-theorem-es.le
-node bin/eyemind.js --check-proof examples/proof/heron-theorem-es-le.js examples/heron-theorem-es.le
+node bin/eyemind.js --check-proof examples/proof/heron-theorem-es-le.jsonld examples/heron-theorem-es.le
 ```

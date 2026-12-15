@@ -1,6 +1,6 @@
 # Un modèle de pendule avec des grandeurs
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-fr-le.js) · [Rapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-fr-le.jsonld) · [Rapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-fr-le)
 
 [Toutes les versions](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-en-le)
 
@@ -39,5 +39,5 @@ Le verdict **checked** confirme la conversion, le calcul et les deux tests sous 
 
 ```sh
 node bin/eyemind.js examples/pendulum-model-fr.le
-node bin/eyemind.js --check-proof examples/proof/pendulum-model-fr-le.js examples/pendulum-model-fr.le
+node bin/eyemind.js --check-proof examples/proof/pendulum-model-fr-le.jsonld examples/pendulum-model-fr.le
 ```

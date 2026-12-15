@@ -2,7 +2,7 @@
 
 *Exact integer arithmetic shows that matrix multiplication depends on order.*
 
-[matrix-multiplication-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/matrix-multiplication-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/matrix-multiplication-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/matrix-multiplication-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/matrix-multiplication-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=matrix-multiplication-pl)
+[matrix-multiplication-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/matrix-multiplication-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/matrix-multiplication-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/matrix-multiplication-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/matrix-multiplication-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=matrix-multiplication-pl)
 
 ## The question
 
@@ -68,5 +68,5 @@ recomputed from the matrices with the same integer arithmetic.
 ```sh
 node bin/eyemind.js examples/matrix-multiplication-pl.pl
 node bin/eyemind.js --proof examples/matrix-multiplication-pl.pl
-node bin/eyemind.js --check-proof examples/proof/matrix-multiplication-pl.js examples/matrix-multiplication-pl.pl
+node bin/eyemind.js --check-proof examples/proof/matrix-multiplication-pl.jsonld examples/matrix-multiplication-pl.pl
 ```

@@ -1,0 +1,5292 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [3, 3.145238095238])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [7, 3.142071817072])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [11, 3.141736099261])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Step",
+      "fact": "approximation(3, 3.145238095238)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "3"
+        },
+        {
+          "variable": "Raw",
+          "value": "3.145238095238095"
+        },
+        {
+          "variable": "_0",
+          "value": "3.145238095238095"
+        },
+        {
+          "variable": "_1",
+          "value": "3145238095238.095"
+        },
+        {
+          "variable": "_2",
+          "value": "3145238095238"
+        },
+        {
+          "variable": "Rounded",
+          "value": "3.145238095238"
+        }
+      ],
+      "uses": [
+        "terms(3)",
+        "pi_approximation(3, 3.145238095238095)",
+        "once(or(and(is_number(3.145238095238095), unify(3.145238095238095, 3.145238095238095)), struct('$pl:eval', 3.145238095238095, 3.145238095238095)))",
+        "is(3145238095238.095, mul(3.145238095238095, 1000000000000))",
+        "struct('$pl:round', 3145238095238.095, 3145238095238)",
+        "is(3.145238095238, div(3145238095238, 1000000000000))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pi_approximation(3, 3.145238095238095)",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "3"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "_1",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "Pi",
+          "value": "3.145238095238095"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 3)",
+        "series(1, 3, 0.0, 1, 0.036309523809523805)",
+        "once(or(and(is_number(0.036309523809523805), unify(0.036309523809523805, 0.036309523809523805)), struct('$pl:eval', 0.036309523809523805, 0.036309523809523805)))",
+        "is(3.145238095238095, add(3, mul(4, 0.036309523809523805)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 3)",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "3"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:pi_approximation/2:bf', 3)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "ge(3, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:pi_approximation/2:bf', 3)",
+      "by": "clause(15)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "series(1, 3, 0.0, 1, 0.036309523809523805)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "1"
+        },
+        {
+          "variable": "Last",
+          "value": "3"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.0"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "2"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.036309523809523805"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 1, 3, 0.0, 1, 0.041666666666666664, -1, 2)",
+        "series(2, 3, 0.041666666666666664, -1, 0.036309523809523805)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 1, 3, 0.0, 1, 0.041666666666666664, -1, 2)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "1"
+        },
+        {
+          "variable": "Last",
+          "value": "3"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.0"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        },
+        {
+          "variable": "_2",
+          "value": "1"
+        },
+        {
+          "variable": "Twice",
+          "value": "2"
+        },
+        {
+          "variable": "_3",
+          "value": "2"
+        },
+        {
+          "variable": "_4",
+          "value": "2"
+        },
+        {
+          "variable": "_5",
+          "value": "2"
+        },
+        {
+          "variable": "Denominator",
+          "value": "24"
+        },
+        {
+          "variable": "_6",
+          "value": "0.0"
+        },
+        {
+          "variable": "_7",
+          "value": "1"
+        },
+        {
+          "variable": "_8",
+          "value": "24"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "_9",
+          "value": "1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "_10",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 1, 3, 0.0, 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "le(1, 3)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, mul(2, 1))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(24, mul(mul(2, add(2, 1)), add(2, 2)))",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(24), unify(24, 24)), struct('$pl:eval', 24, 24)))",
+        "is(0.041666666666666664, add(0.0, div(1, 24)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(-1, neg(1))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 1, 3, 0.0, 1)",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(2, 3, 0.041666666666666664, -1, 0.036309523809523805)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "2"
+        },
+        {
+          "variable": "Last",
+          "value": "3"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "3"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.036309523809523805"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 2, 3, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)",
+        "series(3, 3, 0.03333333333333333, 1, 0.036309523809523805)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 2, 3, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "2"
+        },
+        {
+          "variable": "Last",
+          "value": "3"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        },
+        {
+          "variable": "_2",
+          "value": "2"
+        },
+        {
+          "variable": "Twice",
+          "value": "4"
+        },
+        {
+          "variable": "_3",
+          "value": "4"
+        },
+        {
+          "variable": "_4",
+          "value": "4"
+        },
+        {
+          "variable": "_5",
+          "value": "4"
+        },
+        {
+          "variable": "Denominator",
+          "value": "120"
+        },
+        {
+          "variable": "_6",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "_7",
+          "value": "-1"
+        },
+        {
+          "variable": "_8",
+          "value": "120"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "_9",
+          "value": "-1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "_10",
+          "value": "2"
+        },
+        {
+          "variable": "Next",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 2, 3, 0.041666666666666664, -1)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "le(2, 3)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(4, mul(2, 2))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "is(120, mul(mul(4, add(4, 1)), add(4, 2)))",
+        "once(or(and(is_number(0.041666666666666664), unify(0.041666666666666664, 0.041666666666666664)), struct('$pl:eval', 0.041666666666666664, 0.041666666666666664)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "once(or(and(is_number(120), unify(120, 120)), struct('$pl:eval', 120, 120)))",
+        "is(0.03333333333333333, add(0.041666666666666664, div(-1, 120)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "is(1, neg(-1))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 2, 3, 0.041666666666666664, -1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "1"
+        },
+        {
+          "variable": "Last",
+          "value": "3"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.0"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 1, 3, 0.0, 1, 0.041666666666666664, -1, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(3, 3, 0.03333333333333333, 1, 0.036309523809523805)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "3"
+        },
+        {
+          "variable": "Last",
+          "value": "3"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.036309523809523805"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 3, 3, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)",
+        "series(4, 3, 0.036309523809523805, -1, 0.036309523809523805)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 3, 3, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "3"
+        },
+        {
+          "variable": "Last",
+          "value": "3"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        },
+        {
+          "variable": "_2",
+          "value": "3"
+        },
+        {
+          "variable": "Twice",
+          "value": "6"
+        },
+        {
+          "variable": "_3",
+          "value": "6"
+        },
+        {
+          "variable": "_4",
+          "value": "6"
+        },
+        {
+          "variable": "_5",
+          "value": "6"
+        },
+        {
+          "variable": "Denominator",
+          "value": "336"
+        },
+        {
+          "variable": "_6",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "_7",
+          "value": "1"
+        },
+        {
+          "variable": "_8",
+          "value": "336"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "_9",
+          "value": "1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "_10",
+          "value": "3"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 3, 3, 0.03333333333333333, 1)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "le(3, 3)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(6, mul(2, 3))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(336, mul(mul(6, add(6, 1)), add(6, 2)))",
+        "once(or(and(is_number(0.03333333333333333), unify(0.03333333333333333, 0.03333333333333333)), struct('$pl:eval', 0.03333333333333333, 0.03333333333333333)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(336), unify(336, 336)), struct('$pl:eval', 336, 336)))",
+        "is(0.036309523809523805, add(0.03333333333333333, div(1, 336)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(-1, neg(1))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(4, add(3, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 3, 3, 0.03333333333333333, 1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "2"
+        },
+        {
+          "variable": "Last",
+          "value": "3"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 2, 3, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(4, 3, 0.036309523809523805, -1, 0.036309523809523805)",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "4"
+        },
+        {
+          "variable": "Last",
+          "value": "3"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "_0",
+          "value": "-1"
+        },
+        {
+          "variable": "_1",
+          "value": "4"
+        },
+        {
+          "variable": "_2",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 4, 3, 0.036309523809523805, -1)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "gt(4, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 4, 3, 0.036309523809523805, -1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "3"
+        },
+        {
+          "variable": "Last",
+          "value": "3"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 3, 3, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "approximation(7, 3.142071817072)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "7"
+        },
+        {
+          "variable": "Raw",
+          "value": "3.142071817071817"
+        },
+        {
+          "variable": "_0",
+          "value": "3.142071817071817"
+        },
+        {
+          "variable": "_1",
+          "value": "3142071817071.817"
+        },
+        {
+          "variable": "_2",
+          "value": "3142071817072"
+        },
+        {
+          "variable": "Rounded",
+          "value": "3.142071817072"
+        }
+      ],
+      "uses": [
+        "terms(7)",
+        "pi_approximation(7, 3.142071817071817)",
+        "once(or(and(is_number(3.142071817071817), unify(3.142071817071817, 3.142071817071817)), struct('$pl:eval', 3.142071817071817, 3.142071817071817)))",
+        "is(3142071817071.817, mul(3.142071817071817, 1000000000000))",
+        "struct('$pl:round', 3142071817071.817, 3142071817072)",
+        "is(3.142071817072, div(3142071817072, 1000000000000))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pi_approximation(7, 3.142071817071817)",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "7"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03551795426795426"
+        },
+        {
+          "variable": "_1",
+          "value": "0.03551795426795426"
+        },
+        {
+          "variable": "Pi",
+          "value": "3.142071817071817"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 7)",
+        "series(1, 7, 0.0, 1, 0.03551795426795426)",
+        "once(or(and(is_number(0.03551795426795426), unify(0.03551795426795426, 0.03551795426795426)), struct('$pl:eval', 0.03551795426795426, 0.03551795426795426)))",
+        "is(3.142071817071817, add(3, mul(4, 0.03551795426795426)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 7)",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "7"
+        },
+        {
+          "variable": "_0",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:pi_approximation/2:bf', 7)",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "ge(7, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:pi_approximation/2:bf', 7)",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "terms(7)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(1, 7, 0.0, 1, 0.03551795426795426)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "1"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.0"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "2"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03551795426795426"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 1, 7, 0.0, 1, 0.041666666666666664, -1, 2)",
+        "series(2, 7, 0.041666666666666664, -1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 1, 7, 0.0, 1, 0.041666666666666664, -1, 2)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "1"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.0"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "7"
+        },
+        {
+          "variable": "_2",
+          "value": "1"
+        },
+        {
+          "variable": "Twice",
+          "value": "2"
+        },
+        {
+          "variable": "_3",
+          "value": "2"
+        },
+        {
+          "variable": "_4",
+          "value": "2"
+        },
+        {
+          "variable": "_5",
+          "value": "2"
+        },
+        {
+          "variable": "Denominator",
+          "value": "24"
+        },
+        {
+          "variable": "_6",
+          "value": "0.0"
+        },
+        {
+          "variable": "_7",
+          "value": "1"
+        },
+        {
+          "variable": "_8",
+          "value": "24"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "_9",
+          "value": "1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "_10",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 1, 7, 0.0, 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "le(1, 7)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, mul(2, 1))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(24, mul(mul(2, add(2, 1)), add(2, 2)))",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(24), unify(24, 24)), struct('$pl:eval', 24, 24)))",
+        "is(0.041666666666666664, add(0.0, div(1, 24)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(-1, neg(1))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 1, 7, 0.0, 1)",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 7)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(2, 7, 0.041666666666666664, -1, 0.03551795426795426)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "2"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "3"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03551795426795426"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 2, 7, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)",
+        "series(3, 7, 0.03333333333333333, 1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 2, 7, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "2"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "7"
+        },
+        {
+          "variable": "_2",
+          "value": "2"
+        },
+        {
+          "variable": "Twice",
+          "value": "4"
+        },
+        {
+          "variable": "_3",
+          "value": "4"
+        },
+        {
+          "variable": "_4",
+          "value": "4"
+        },
+        {
+          "variable": "_5",
+          "value": "4"
+        },
+        {
+          "variable": "Denominator",
+          "value": "120"
+        },
+        {
+          "variable": "_6",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "_7",
+          "value": "-1"
+        },
+        {
+          "variable": "_8",
+          "value": "120"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "_9",
+          "value": "-1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "_10",
+          "value": "2"
+        },
+        {
+          "variable": "Next",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 2, 7, 0.041666666666666664, -1)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "le(2, 7)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(4, mul(2, 2))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "is(120, mul(mul(4, add(4, 1)), add(4, 2)))",
+        "once(or(and(is_number(0.041666666666666664), unify(0.041666666666666664, 0.041666666666666664)), struct('$pl:eval', 0.041666666666666664, 0.041666666666666664)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "once(or(and(is_number(120), unify(120, 120)), struct('$pl:eval', 120, 120)))",
+        "is(0.03333333333333333, add(0.041666666666666664, div(-1, 120)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "is(1, neg(-1))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 2, 7, 0.041666666666666664, -1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "1"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.0"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 1, 7, 0.0, 1, 0.041666666666666664, -1, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(3, 7, 0.03333333333333333, 1, 0.03551795426795426)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "3"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03551795426795426"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 3, 7, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)",
+        "series(4, 7, 0.036309523809523805, -1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 3, 7, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "3"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        },
+        {
+          "variable": "_1",
+          "value": "7"
+        },
+        {
+          "variable": "_2",
+          "value": "3"
+        },
+        {
+          "variable": "Twice",
+          "value": "6"
+        },
+        {
+          "variable": "_3",
+          "value": "6"
+        },
+        {
+          "variable": "_4",
+          "value": "6"
+        },
+        {
+          "variable": "_5",
+          "value": "6"
+        },
+        {
+          "variable": "Denominator",
+          "value": "336"
+        },
+        {
+          "variable": "_6",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "_7",
+          "value": "1"
+        },
+        {
+          "variable": "_8",
+          "value": "336"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "_9",
+          "value": "1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "_10",
+          "value": "3"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 3, 7, 0.03333333333333333, 1)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "le(3, 7)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(6, mul(2, 3))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(336, mul(mul(6, add(6, 1)), add(6, 2)))",
+        "once(or(and(is_number(0.03333333333333333), unify(0.03333333333333333, 0.03333333333333333)), struct('$pl:eval', 0.03333333333333333, 0.03333333333333333)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(336), unify(336, 336)), struct('$pl:eval', 336, 336)))",
+        "is(0.036309523809523805, add(0.03333333333333333, div(1, 336)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(-1, neg(1))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(4, add(3, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 3, 7, 0.03333333333333333, 1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "2"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 2, 7, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(4, 7, 0.036309523809523805, -1, 0.03551795426795426)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "4"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "5"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03551795426795426"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 4, 7, 0.036309523809523805, -1, 0.034920634920634915, 1, 5)",
+        "series(5, 7, 0.034920634920634915, 1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 4, 7, 0.036309523809523805, -1, 0.034920634920634915, 1, 5)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "4"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "_0",
+          "value": "4"
+        },
+        {
+          "variable": "_1",
+          "value": "7"
+        },
+        {
+          "variable": "_2",
+          "value": "4"
+        },
+        {
+          "variable": "Twice",
+          "value": "8"
+        },
+        {
+          "variable": "_3",
+          "value": "8"
+        },
+        {
+          "variable": "_4",
+          "value": "8"
+        },
+        {
+          "variable": "_5",
+          "value": "8"
+        },
+        {
+          "variable": "Denominator",
+          "value": "720"
+        },
+        {
+          "variable": "_6",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "_7",
+          "value": "-1"
+        },
+        {
+          "variable": "_8",
+          "value": "720"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "_9",
+          "value": "-1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "_10",
+          "value": "4"
+        },
+        {
+          "variable": "Next",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 4, 7, 0.036309523809523805, -1)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "le(4, 7)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "is(8, mul(2, 4))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "is(720, mul(mul(8, add(8, 1)), add(8, 2)))",
+        "once(or(and(is_number(0.036309523809523805), unify(0.036309523809523805, 0.036309523809523805)), struct('$pl:eval', 0.036309523809523805, 0.036309523809523805)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "once(or(and(is_number(720), unify(720, 720)), struct('$pl:eval', 720, 720)))",
+        "is(0.034920634920634915, add(0.036309523809523805, div(-1, 720)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "is(1, neg(-1))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "is(5, add(4, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 4, 7, 0.036309523809523805, -1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "3"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 3, 7, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(5, 7, 0.034920634920634915, 1, 0.03551795426795426)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "5"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "6"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03551795426795426"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 5, 7, 0.034920634920634915, 1, 0.03567821067821067, -1, 6)",
+        "series(6, 7, 0.03567821067821067, -1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 5, 7, 0.034920634920634915, 1, 0.03567821067821067, -1, 6)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "5"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        },
+        {
+          "variable": "_1",
+          "value": "7"
+        },
+        {
+          "variable": "_2",
+          "value": "5"
+        },
+        {
+          "variable": "Twice",
+          "value": "10"
+        },
+        {
+          "variable": "_3",
+          "value": "10"
+        },
+        {
+          "variable": "_4",
+          "value": "10"
+        },
+        {
+          "variable": "_5",
+          "value": "10"
+        },
+        {
+          "variable": "Denominator",
+          "value": "1320"
+        },
+        {
+          "variable": "_6",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "_7",
+          "value": "1"
+        },
+        {
+          "variable": "_8",
+          "value": "1320"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "_9",
+          "value": "1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "_10",
+          "value": "5"
+        },
+        {
+          "variable": "Next",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 5, 7, 0.034920634920634915, 1)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "le(5, 7)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(10, mul(2, 5))",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "is(1320, mul(mul(10, add(10, 1)), add(10, 2)))",
+        "once(or(and(is_number(0.034920634920634915), unify(0.034920634920634915, 0.034920634920634915)), struct('$pl:eval', 0.034920634920634915, 0.034920634920634915)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(1320), unify(1320, 1320)), struct('$pl:eval', 1320, 1320)))",
+        "is(0.03567821067821067, add(0.034920634920634915, div(1, 1320)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(-1, neg(1))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(6, add(5, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 5, 7, 0.034920634920634915, 1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "4"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 4, 7, 0.036309523809523805, -1, 0.034920634920634915, 1, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(6, 7, 0.03567821067821067, -1, 0.03551795426795426)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "6"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "7"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03551795426795426"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 6, 7, 0.03567821067821067, -1, 0.035220335220335214, 1, 7)",
+        "series(7, 7, 0.035220335220335214, 1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 6, 7, 0.03567821067821067, -1, 0.035220335220335214, 1, 7)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "6"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "_0",
+          "value": "6"
+        },
+        {
+          "variable": "_1",
+          "value": "7"
+        },
+        {
+          "variable": "_2",
+          "value": "6"
+        },
+        {
+          "variable": "Twice",
+          "value": "12"
+        },
+        {
+          "variable": "_3",
+          "value": "12"
+        },
+        {
+          "variable": "_4",
+          "value": "12"
+        },
+        {
+          "variable": "_5",
+          "value": "12"
+        },
+        {
+          "variable": "Denominator",
+          "value": "2184"
+        },
+        {
+          "variable": "_6",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "_7",
+          "value": "-1"
+        },
+        {
+          "variable": "_8",
+          "value": "2184"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "_9",
+          "value": "-1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "_10",
+          "value": "6"
+        },
+        {
+          "variable": "Next",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 6, 7, 0.03567821067821067, -1)",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "le(6, 7)",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(12, mul(2, 6))",
+        "once(or(and(is_number(12), unify(12, 12)), struct('$pl:eval', 12, 12)))",
+        "once(or(and(is_number(12), unify(12, 12)), struct('$pl:eval', 12, 12)))",
+        "once(or(and(is_number(12), unify(12, 12)), struct('$pl:eval', 12, 12)))",
+        "is(2184, mul(mul(12, add(12, 1)), add(12, 2)))",
+        "once(or(and(is_number(0.03567821067821067), unify(0.03567821067821067, 0.03567821067821067)), struct('$pl:eval', 0.03567821067821067, 0.03567821067821067)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "once(or(and(is_number(2184), unify(2184, 2184)), struct('$pl:eval', 2184, 2184)))",
+        "is(0.035220335220335214, add(0.03567821067821067, div(-1, 2184)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "is(1, neg(-1))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(7, add(6, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 6, 7, 0.03567821067821067, -1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "5"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 5, 7, 0.034920634920634915, 1, 0.03567821067821067, -1, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(7, 7, 0.035220335220335214, 1, 0.03551795426795426)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "7"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03551795426795426"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "8"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03551795426795426"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 7, 7, 0.035220335220335214, 1, 0.03551795426795426, -1, 8)",
+        "series(8, 7, 0.03551795426795426, -1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 7, 7, 0.035220335220335214, 1, 0.03551795426795426, -1, 8)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "7"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "7"
+        },
+        {
+          "variable": "_1",
+          "value": "7"
+        },
+        {
+          "variable": "_2",
+          "value": "7"
+        },
+        {
+          "variable": "Twice",
+          "value": "14"
+        },
+        {
+          "variable": "_3",
+          "value": "14"
+        },
+        {
+          "variable": "_4",
+          "value": "14"
+        },
+        {
+          "variable": "_5",
+          "value": "14"
+        },
+        {
+          "variable": "Denominator",
+          "value": "3360"
+        },
+        {
+          "variable": "_6",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "_7",
+          "value": "1"
+        },
+        {
+          "variable": "_8",
+          "value": "3360"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03551795426795426"
+        },
+        {
+          "variable": "_9",
+          "value": "1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "_10",
+          "value": "7"
+        },
+        {
+          "variable": "Next",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 7, 7, 0.035220335220335214, 1)",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "le(7, 7)",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "is(14, mul(2, 7))",
+        "once(or(and(is_number(14), unify(14, 14)), struct('$pl:eval', 14, 14)))",
+        "once(or(and(is_number(14), unify(14, 14)), struct('$pl:eval', 14, 14)))",
+        "once(or(and(is_number(14), unify(14, 14)), struct('$pl:eval', 14, 14)))",
+        "is(3360, mul(mul(14, add(14, 1)), add(14, 2)))",
+        "once(or(and(is_number(0.035220335220335214), unify(0.035220335220335214, 0.035220335220335214)), struct('$pl:eval', 0.035220335220335214, 0.035220335220335214)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(3360), unify(3360, 3360)), struct('$pl:eval', 3360, 3360)))",
+        "is(0.03551795426795426, add(0.035220335220335214, div(1, 3360)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(-1, neg(1))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "is(8, add(7, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 7, 7, 0.035220335220335214, 1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "6"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 6, 7, 0.03567821067821067, -1, 0.035220335220335214, 1, 7)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(8, 7, 0.03551795426795426, -1, 0.03551795426795426)",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "8"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03551795426795426"
+        },
+        {
+          "variable": "_0",
+          "value": "-1"
+        },
+        {
+          "variable": "_1",
+          "value": "8"
+        },
+        {
+          "variable": "_2",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 8, 7, 0.03551795426795426, -1)",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "gt(8, 7)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 8, 7, 0.03551795426795426, -1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "7"
+        },
+        {
+          "variable": "Last",
+          "value": "7"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03551795426795426"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 7, 7, 0.035220335220335214, 1, 0.03551795426795426, -1, 8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "approximation(11, 3.141736099261)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "11"
+        },
+        {
+          "variable": "Raw",
+          "value": "3.1417360992606653"
+        },
+        {
+          "variable": "_0",
+          "value": "3.1417360992606653"
+        },
+        {
+          "variable": "_1",
+          "value": "3141736099260.6655"
+        },
+        {
+          "variable": "_2",
+          "value": "3141736099261"
+        },
+        {
+          "variable": "Rounded",
+          "value": "3.141736099261"
+        }
+      ],
+      "uses": [
+        "terms(11)",
+        "pi_approximation(11, 3.1417360992606653)",
+        "once(or(and(is_number(3.1417360992606653), unify(3.1417360992606653, 3.1417360992606653)), struct('$pl:eval', 3.1417360992606653, 3.1417360992606653)))",
+        "is(3141736099260.6655, mul(3.1417360992606653, 1000000000000))",
+        "struct('$pl:round', 3141736099260.6655, 3141736099261)",
+        "is(3.141736099261, div(3141736099261, 1000000000000))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pi_approximation(11, 3.1417360992606653)",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "11"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03543402481516628"
+        },
+        {
+          "variable": "_1",
+          "value": "0.03543402481516628"
+        },
+        {
+          "variable": "Pi",
+          "value": "3.1417360992606653"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 11)",
+        "series(1, 11, 0.0, 1, 0.03543402481516628)",
+        "once(or(and(is_number(0.03543402481516628), unify(0.03543402481516628, 0.03543402481516628)), struct('$pl:eval', 0.03543402481516628, 0.03543402481516628)))",
+        "is(3.1417360992606653, add(3, mul(4, 0.03543402481516628)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 11)",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "11"
+        },
+        {
+          "variable": "_0",
+          "value": "11"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:pi_approximation/2:bf', 11)",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "ge(11, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:pi_approximation/2:bf', 11)",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "11"
+        }
+      ],
+      "uses": [
+        "terms(11)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(1, 11, 0.0, 1, 0.03543402481516628)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "1"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.0"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "2"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03543402481516628"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 1, 11, 0.0, 1, 0.041666666666666664, -1, 2)",
+        "series(2, 11, 0.041666666666666664, -1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 1, 11, 0.0, 1, 0.041666666666666664, -1, 2)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "1"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.0"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "11"
+        },
+        {
+          "variable": "_2",
+          "value": "1"
+        },
+        {
+          "variable": "Twice",
+          "value": "2"
+        },
+        {
+          "variable": "_3",
+          "value": "2"
+        },
+        {
+          "variable": "_4",
+          "value": "2"
+        },
+        {
+          "variable": "_5",
+          "value": "2"
+        },
+        {
+          "variable": "Denominator",
+          "value": "24"
+        },
+        {
+          "variable": "_6",
+          "value": "0.0"
+        },
+        {
+          "variable": "_7",
+          "value": "1"
+        },
+        {
+          "variable": "_8",
+          "value": "24"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "_9",
+          "value": "1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "_10",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 1, 11, 0.0, 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "le(1, 11)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, mul(2, 1))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(24, mul(mul(2, add(2, 1)), add(2, 2)))",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(24), unify(24, 24)), struct('$pl:eval', 24, 24)))",
+        "is(0.041666666666666664, add(0.0, div(1, 24)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(-1, neg(1))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 1, 11, 0.0, 1)",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "11"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 11)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(2, 11, 0.041666666666666664, -1, 0.03543402481516628)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "2"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "3"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03543402481516628"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 2, 11, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)",
+        "series(3, 11, 0.03333333333333333, 1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 2, 11, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "2"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "11"
+        },
+        {
+          "variable": "_2",
+          "value": "2"
+        },
+        {
+          "variable": "Twice",
+          "value": "4"
+        },
+        {
+          "variable": "_3",
+          "value": "4"
+        },
+        {
+          "variable": "_4",
+          "value": "4"
+        },
+        {
+          "variable": "_5",
+          "value": "4"
+        },
+        {
+          "variable": "Denominator",
+          "value": "120"
+        },
+        {
+          "variable": "_6",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "_7",
+          "value": "-1"
+        },
+        {
+          "variable": "_8",
+          "value": "120"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "_9",
+          "value": "-1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "_10",
+          "value": "2"
+        },
+        {
+          "variable": "Next",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 2, 11, 0.041666666666666664, -1)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "le(2, 11)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(4, mul(2, 2))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "is(120, mul(mul(4, add(4, 1)), add(4, 2)))",
+        "once(or(and(is_number(0.041666666666666664), unify(0.041666666666666664, 0.041666666666666664)), struct('$pl:eval', 0.041666666666666664, 0.041666666666666664)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "once(or(and(is_number(120), unify(120, 120)), struct('$pl:eval', 120, 120)))",
+        "is(0.03333333333333333, add(0.041666666666666664, div(-1, 120)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "is(1, neg(-1))",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 2, 11, 0.041666666666666664, -1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "1"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.0"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 1, 11, 0.0, 1, 0.041666666666666664, -1, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(3, 11, 0.03333333333333333, 1, 0.03543402481516628)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "3"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03543402481516628"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 3, 11, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)",
+        "series(4, 11, 0.036309523809523805, -1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 3, 11, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "3"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        },
+        {
+          "variable": "_1",
+          "value": "11"
+        },
+        {
+          "variable": "_2",
+          "value": "3"
+        },
+        {
+          "variable": "Twice",
+          "value": "6"
+        },
+        {
+          "variable": "_3",
+          "value": "6"
+        },
+        {
+          "variable": "_4",
+          "value": "6"
+        },
+        {
+          "variable": "_5",
+          "value": "6"
+        },
+        {
+          "variable": "Denominator",
+          "value": "336"
+        },
+        {
+          "variable": "_6",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "_7",
+          "value": "1"
+        },
+        {
+          "variable": "_8",
+          "value": "336"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "_9",
+          "value": "1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "_10",
+          "value": "3"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 3, 11, 0.03333333333333333, 1)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "le(3, 11)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(6, mul(2, 3))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(336, mul(mul(6, add(6, 1)), add(6, 2)))",
+        "once(or(and(is_number(0.03333333333333333), unify(0.03333333333333333, 0.03333333333333333)), struct('$pl:eval', 0.03333333333333333, 0.03333333333333333)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(336), unify(336, 336)), struct('$pl:eval', 336, 336)))",
+        "is(0.036309523809523805, add(0.03333333333333333, div(1, 336)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(-1, neg(1))",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(4, add(3, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 3, 11, 0.03333333333333333, 1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "2"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.041666666666666664"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 2, 11, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(4, 11, 0.036309523809523805, -1, 0.03543402481516628)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "4"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "5"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03543402481516628"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 4, 11, 0.036309523809523805, -1, 0.034920634920634915, 1, 5)",
+        "series(5, 11, 0.034920634920634915, 1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 4, 11, 0.036309523809523805, -1, 0.034920634920634915, 1, 5)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "4"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "_0",
+          "value": "4"
+        },
+        {
+          "variable": "_1",
+          "value": "11"
+        },
+        {
+          "variable": "_2",
+          "value": "4"
+        },
+        {
+          "variable": "Twice",
+          "value": "8"
+        },
+        {
+          "variable": "_3",
+          "value": "8"
+        },
+        {
+          "variable": "_4",
+          "value": "8"
+        },
+        {
+          "variable": "_5",
+          "value": "8"
+        },
+        {
+          "variable": "Denominator",
+          "value": "720"
+        },
+        {
+          "variable": "_6",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "_7",
+          "value": "-1"
+        },
+        {
+          "variable": "_8",
+          "value": "720"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "_9",
+          "value": "-1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "_10",
+          "value": "4"
+        },
+        {
+          "variable": "Next",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 4, 11, 0.036309523809523805, -1)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "le(4, 11)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "is(8, mul(2, 4))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "is(720, mul(mul(8, add(8, 1)), add(8, 2)))",
+        "once(or(and(is_number(0.036309523809523805), unify(0.036309523809523805, 0.036309523809523805)), struct('$pl:eval', 0.036309523809523805, 0.036309523809523805)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "once(or(and(is_number(720), unify(720, 720)), struct('$pl:eval', 720, 720)))",
+        "is(0.034920634920634915, add(0.036309523809523805, div(-1, 720)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "is(1, neg(-1))",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "is(5, add(4, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 4, 11, 0.036309523809523805, -1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "3"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03333333333333333"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 3, 11, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(5, 11, 0.034920634920634915, 1, 0.03543402481516628)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "5"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "6"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03543402481516628"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 5, 11, 0.034920634920634915, 1, 0.03567821067821067, -1, 6)",
+        "series(6, 11, 0.03567821067821067, -1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 5, 11, 0.034920634920634915, 1, 0.03567821067821067, -1, 6)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "5"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "5"
+        },
+        {
+          "variable": "_1",
+          "value": "11"
+        },
+        {
+          "variable": "_2",
+          "value": "5"
+        },
+        {
+          "variable": "Twice",
+          "value": "10"
+        },
+        {
+          "variable": "_3",
+          "value": "10"
+        },
+        {
+          "variable": "_4",
+          "value": "10"
+        },
+        {
+          "variable": "_5",
+          "value": "10"
+        },
+        {
+          "variable": "Denominator",
+          "value": "1320"
+        },
+        {
+          "variable": "_6",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "_7",
+          "value": "1"
+        },
+        {
+          "variable": "_8",
+          "value": "1320"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "_9",
+          "value": "1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "_10",
+          "value": "5"
+        },
+        {
+          "variable": "Next",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 5, 11, 0.034920634920634915, 1)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "le(5, 11)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(10, mul(2, 5))",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "is(1320, mul(mul(10, add(10, 1)), add(10, 2)))",
+        "once(or(and(is_number(0.034920634920634915), unify(0.034920634920634915, 0.034920634920634915)), struct('$pl:eval', 0.034920634920634915, 0.034920634920634915)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(1320), unify(1320, 1320)), struct('$pl:eval', 1320, 1320)))",
+        "is(0.03567821067821067, add(0.034920634920634915, div(1, 1320)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(-1, neg(1))",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(6, add(5, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 5, 11, 0.034920634920634915, 1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "4"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.036309523809523805"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 4, 11, 0.036309523809523805, -1, 0.034920634920634915, 1, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(6, 11, 0.03567821067821067, -1, 0.03543402481516628)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "6"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "7"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03543402481516628"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 6, 11, 0.03567821067821067, -1, 0.035220335220335214, 1, 7)",
+        "series(7, 11, 0.035220335220335214, 1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 6, 11, 0.03567821067821067, -1, 0.035220335220335214, 1, 7)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "6"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "_0",
+          "value": "6"
+        },
+        {
+          "variable": "_1",
+          "value": "11"
+        },
+        {
+          "variable": "_2",
+          "value": "6"
+        },
+        {
+          "variable": "Twice",
+          "value": "12"
+        },
+        {
+          "variable": "_3",
+          "value": "12"
+        },
+        {
+          "variable": "_4",
+          "value": "12"
+        },
+        {
+          "variable": "_5",
+          "value": "12"
+        },
+        {
+          "variable": "Denominator",
+          "value": "2184"
+        },
+        {
+          "variable": "_6",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "_7",
+          "value": "-1"
+        },
+        {
+          "variable": "_8",
+          "value": "2184"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "_9",
+          "value": "-1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "_10",
+          "value": "6"
+        },
+        {
+          "variable": "Next",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 6, 11, 0.03567821067821067, -1)",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "le(6, 11)",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(12, mul(2, 6))",
+        "once(or(and(is_number(12), unify(12, 12)), struct('$pl:eval', 12, 12)))",
+        "once(or(and(is_number(12), unify(12, 12)), struct('$pl:eval', 12, 12)))",
+        "once(or(and(is_number(12), unify(12, 12)), struct('$pl:eval', 12, 12)))",
+        "is(2184, mul(mul(12, add(12, 1)), add(12, 2)))",
+        "once(or(and(is_number(0.03567821067821067), unify(0.03567821067821067, 0.03567821067821067)), struct('$pl:eval', 0.03567821067821067, 0.03567821067821067)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "once(or(and(is_number(2184), unify(2184, 2184)), struct('$pl:eval', 2184, 2184)))",
+        "is(0.035220335220335214, add(0.03567821067821067, div(-1, 2184)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "is(1, neg(-1))",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(7, add(6, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 6, 11, 0.03567821067821067, -1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "5"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.034920634920634915"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 5, 11, 0.034920634920634915, 1, 0.03567821067821067, -1, 6)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(7, 11, 0.035220335220335214, 1, 0.03543402481516628)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "7"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03551795426795426"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "8"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03543402481516628"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 7, 11, 0.035220335220335214, 1, 0.03551795426795426, -1, 8)",
+        "series(8, 11, 0.03551795426795426, -1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 7, 11, 0.035220335220335214, 1, 0.03551795426795426, -1, 8)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "7"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "7"
+        },
+        {
+          "variable": "_1",
+          "value": "11"
+        },
+        {
+          "variable": "_2",
+          "value": "7"
+        },
+        {
+          "variable": "Twice",
+          "value": "14"
+        },
+        {
+          "variable": "_3",
+          "value": "14"
+        },
+        {
+          "variable": "_4",
+          "value": "14"
+        },
+        {
+          "variable": "_5",
+          "value": "14"
+        },
+        {
+          "variable": "Denominator",
+          "value": "3360"
+        },
+        {
+          "variable": "_6",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "_7",
+          "value": "1"
+        },
+        {
+          "variable": "_8",
+          "value": "3360"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03551795426795426"
+        },
+        {
+          "variable": "_9",
+          "value": "1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "_10",
+          "value": "7"
+        },
+        {
+          "variable": "Next",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 7, 11, 0.035220335220335214, 1)",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "le(7, 11)",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "is(14, mul(2, 7))",
+        "once(or(and(is_number(14), unify(14, 14)), struct('$pl:eval', 14, 14)))",
+        "once(or(and(is_number(14), unify(14, 14)), struct('$pl:eval', 14, 14)))",
+        "once(or(and(is_number(14), unify(14, 14)), struct('$pl:eval', 14, 14)))",
+        "is(3360, mul(mul(14, add(14, 1)), add(14, 2)))",
+        "once(or(and(is_number(0.035220335220335214), unify(0.035220335220335214, 0.035220335220335214)), struct('$pl:eval', 0.035220335220335214, 0.035220335220335214)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(3360), unify(3360, 3360)), struct('$pl:eval', 3360, 3360)))",
+        "is(0.03551795426795426, add(0.035220335220335214, div(1, 3360)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(-1, neg(1))",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "is(8, add(7, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 7, 11, 0.035220335220335214, 1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "6"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03567821067821067"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 6, 11, 0.03567821067821067, -1, 0.035220335220335214, 1, 7)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(8, 11, 0.03551795426795426, -1, 0.03543402481516628)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "8"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03551795426795426"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03531370590194119"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "9"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03543402481516628"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 8, 11, 0.03551795426795426, -1, 0.03531370590194119, 1, 9)",
+        "series(9, 11, 0.03531370590194119, 1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 8, 11, 0.03551795426795426, -1, 0.03531370590194119, 1, 9)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "8"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03551795426795426"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "_0",
+          "value": "8"
+        },
+        {
+          "variable": "_1",
+          "value": "11"
+        },
+        {
+          "variable": "_2",
+          "value": "8"
+        },
+        {
+          "variable": "Twice",
+          "value": "16"
+        },
+        {
+          "variable": "_3",
+          "value": "16"
+        },
+        {
+          "variable": "_4",
+          "value": "16"
+        },
+        {
+          "variable": "_5",
+          "value": "16"
+        },
+        {
+          "variable": "Denominator",
+          "value": "4896"
+        },
+        {
+          "variable": "_6",
+          "value": "0.03551795426795426"
+        },
+        {
+          "variable": "_7",
+          "value": "-1"
+        },
+        {
+          "variable": "_8",
+          "value": "4896"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03531370590194119"
+        },
+        {
+          "variable": "_9",
+          "value": "-1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "_10",
+          "value": "8"
+        },
+        {
+          "variable": "Next",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 8, 11, 0.03551795426795426, -1)",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "le(8, 11)",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "is(16, mul(2, 8))",
+        "once(or(and(is_number(16), unify(16, 16)), struct('$pl:eval', 16, 16)))",
+        "once(or(and(is_number(16), unify(16, 16)), struct('$pl:eval', 16, 16)))",
+        "once(or(and(is_number(16), unify(16, 16)), struct('$pl:eval', 16, 16)))",
+        "is(4896, mul(mul(16, add(16, 1)), add(16, 2)))",
+        "once(or(and(is_number(0.03551795426795426), unify(0.03551795426795426, 0.03551795426795426)), struct('$pl:eval', 0.03551795426795426, 0.03551795426795426)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "once(or(and(is_number(4896), unify(4896, 4896)), struct('$pl:eval', 4896, 4896)))",
+        "is(0.03531370590194119, add(0.03551795426795426, div(-1, 4896)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "is(1, neg(-1))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "is(9, add(8, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 8, 11, 0.03551795426795426, -1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "7"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.035220335220335214"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03551795426795426"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 7, 11, 0.035220335220335214, 1, 0.03551795426795426, -1, 8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(9, 11, 0.03531370590194119, 1, 0.03543402481516628)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "9"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03531370590194119"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03545990473235055"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "10"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03543402481516628"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 9, 11, 0.03531370590194119, 1, 0.03545990473235055, -1, 10)",
+        "series(10, 11, 0.03545990473235055, -1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 9, 11, 0.03531370590194119, 1, 0.03545990473235055, -1, 10)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "9"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03531370590194119"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "9"
+        },
+        {
+          "variable": "_1",
+          "value": "11"
+        },
+        {
+          "variable": "_2",
+          "value": "9"
+        },
+        {
+          "variable": "Twice",
+          "value": "18"
+        },
+        {
+          "variable": "_3",
+          "value": "18"
+        },
+        {
+          "variable": "_4",
+          "value": "18"
+        },
+        {
+          "variable": "_5",
+          "value": "18"
+        },
+        {
+          "variable": "Denominator",
+          "value": "6840"
+        },
+        {
+          "variable": "_6",
+          "value": "0.03531370590194119"
+        },
+        {
+          "variable": "_7",
+          "value": "1"
+        },
+        {
+          "variable": "_8",
+          "value": "6840"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03545990473235055"
+        },
+        {
+          "variable": "_9",
+          "value": "1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "_10",
+          "value": "9"
+        },
+        {
+          "variable": "Next",
+          "value": "10"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 9, 11, 0.03531370590194119, 1)",
+        "once(or(and(is_number(9), unify(9, 9)), struct('$pl:eval', 9, 9)))",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "le(9, 11)",
+        "once(or(and(is_number(9), unify(9, 9)), struct('$pl:eval', 9, 9)))",
+        "is(18, mul(2, 9))",
+        "once(or(and(is_number(18), unify(18, 18)), struct('$pl:eval', 18, 18)))",
+        "once(or(and(is_number(18), unify(18, 18)), struct('$pl:eval', 18, 18)))",
+        "once(or(and(is_number(18), unify(18, 18)), struct('$pl:eval', 18, 18)))",
+        "is(6840, mul(mul(18, add(18, 1)), add(18, 2)))",
+        "once(or(and(is_number(0.03531370590194119), unify(0.03531370590194119, 0.03531370590194119)), struct('$pl:eval', 0.03531370590194119, 0.03531370590194119)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(6840), unify(6840, 6840)), struct('$pl:eval', 6840, 6840)))",
+        "is(0.03545990473235055, add(0.03531370590194119, div(1, 6840)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(-1, neg(1))",
+        "once(or(and(is_number(9), unify(9, 9)), struct('$pl:eval', 9, 9)))",
+        "is(10, add(9, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 9, 11, 0.03531370590194119, 1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "8"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03551795426795426"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03531370590194119"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 8, 11, 0.03551795426795426, -1, 0.03531370590194119, 1, 9)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(10, 11, 0.03545990473235055, -1, 0.03543402481516628)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "10"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03545990473235055"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03535167962412544"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "11"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03543402481516628"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 10, 11, 0.03545990473235055, -1, 0.03535167962412544, 1, 11)",
+        "series(11, 11, 0.03535167962412544, 1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 10, 11, 0.03545990473235055, -1, 0.03535167962412544, 1, 11)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "10"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03545990473235055"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "_0",
+          "value": "10"
+        },
+        {
+          "variable": "_1",
+          "value": "11"
+        },
+        {
+          "variable": "_2",
+          "value": "10"
+        },
+        {
+          "variable": "Twice",
+          "value": "20"
+        },
+        {
+          "variable": "_3",
+          "value": "20"
+        },
+        {
+          "variable": "_4",
+          "value": "20"
+        },
+        {
+          "variable": "_5",
+          "value": "20"
+        },
+        {
+          "variable": "Denominator",
+          "value": "9240"
+        },
+        {
+          "variable": "_6",
+          "value": "0.03545990473235055"
+        },
+        {
+          "variable": "_7",
+          "value": "-1"
+        },
+        {
+          "variable": "_8",
+          "value": "9240"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03535167962412544"
+        },
+        {
+          "variable": "_9",
+          "value": "-1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "_10",
+          "value": "10"
+        },
+        {
+          "variable": "Next",
+          "value": "11"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 10, 11, 0.03545990473235055, -1)",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "le(10, 11)",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "is(20, mul(2, 10))",
+        "once(or(and(is_number(20), unify(20, 20)), struct('$pl:eval', 20, 20)))",
+        "once(or(and(is_number(20), unify(20, 20)), struct('$pl:eval', 20, 20)))",
+        "once(or(and(is_number(20), unify(20, 20)), struct('$pl:eval', 20, 20)))",
+        "is(9240, mul(mul(20, add(20, 1)), add(20, 2)))",
+        "once(or(and(is_number(0.03545990473235055), unify(0.03545990473235055, 0.03545990473235055)), struct('$pl:eval', 0.03545990473235055, 0.03545990473235055)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "once(or(and(is_number(9240), unify(9240, 9240)), struct('$pl:eval', 9240, 9240)))",
+        "is(0.03535167962412544, add(0.03545990473235055, div(-1, 9240)))",
+        "once(or(and(is_number(-1), unify(-1, -1)), struct('$pl:eval', -1, -1)))",
+        "is(1, neg(-1))",
+        "once(or(and(is_number(10), unify(10, 10)), struct('$pl:eval', 10, 10)))",
+        "is(11, add(10, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 10, 11, 0.03545990473235055, -1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "9"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03531370590194119"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03545990473235055"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "10"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 9, 11, 0.03531370590194119, 1, 0.03545990473235055, -1, 10)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(11, 11, 0.03535167962412544, 1, 0.03543402481516628)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "11"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03535167962412544"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03543402481516628"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "12"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03543402481516628"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 11, 11, 0.03535167962412544, 1, 0.03543402481516628, -1, 12)",
+        "series(12, 11, 0.03543402481516628, -1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 11, 11, 0.03535167962412544, 1, 0.03543402481516628, -1, 12)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "11"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03535167962412544"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "11"
+        },
+        {
+          "variable": "_1",
+          "value": "11"
+        },
+        {
+          "variable": "_2",
+          "value": "11"
+        },
+        {
+          "variable": "Twice",
+          "value": "22"
+        },
+        {
+          "variable": "_3",
+          "value": "22"
+        },
+        {
+          "variable": "_4",
+          "value": "22"
+        },
+        {
+          "variable": "_5",
+          "value": "22"
+        },
+        {
+          "variable": "Denominator",
+          "value": "12144"
+        },
+        {
+          "variable": "_6",
+          "value": "0.03535167962412544"
+        },
+        {
+          "variable": "_7",
+          "value": "1"
+        },
+        {
+          "variable": "_8",
+          "value": "12144"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03543402481516628"
+        },
+        {
+          "variable": "_9",
+          "value": "1"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "_10",
+          "value": "11"
+        },
+        {
+          "variable": "Next",
+          "value": "12"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 11, 11, 0.03535167962412544, 1)",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "le(11, 11)",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "is(22, mul(2, 11))",
+        "once(or(and(is_number(22), unify(22, 22)), struct('$pl:eval', 22, 22)))",
+        "once(or(and(is_number(22), unify(22, 22)), struct('$pl:eval', 22, 22)))",
+        "once(or(and(is_number(22), unify(22, 22)), struct('$pl:eval', 22, 22)))",
+        "is(12144, mul(mul(22, add(22, 1)), add(22, 2)))",
+        "once(or(and(is_number(0.03535167962412544), unify(0.03535167962412544, 0.03535167962412544)), struct('$pl:eval', 0.03535167962412544, 0.03535167962412544)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(12144), unify(12144, 12144)), struct('$pl:eval', 12144, 12144)))",
+        "is(0.03543402481516628, add(0.03535167962412544, div(1, 12144)))",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(-1, neg(1))",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "is(12, add(11, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 11, 11, 0.03535167962412544, 1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "10"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03545990473235055"
+        },
+        {
+          "variable": "Sign",
+          "value": "-1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03535167962412544"
+        },
+        {
+          "variable": "Opposite",
+          "value": "1"
+        },
+        {
+          "variable": "Next",
+          "value": "11"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 10, 11, 0.03545990473235055, -1, 0.03535167962412544, 1, 11)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(12, 11, 0.03543402481516628, -1, 0.03543402481516628)",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "12"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.03543402481516628"
+        },
+        {
+          "variable": "_0",
+          "value": "-1"
+        },
+        {
+          "variable": "_1",
+          "value": "12"
+        },
+        {
+          "variable": "_2",
+          "value": "11"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 12, 11, 0.03543402481516628, -1)",
+        "once(or(and(is_number(12), unify(12, 12)), struct('$pl:eval', 12, 12)))",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "gt(12, 11)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 12, 11, 0.03543402481516628, -1)",
+      "by": "clause(29)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "11"
+        },
+        {
+          "variable": "Last",
+          "value": "11"
+        },
+        {
+          "variable": "Accumulated",
+          "value": "0.03535167962412544"
+        },
+        {
+          "variable": "Sign",
+          "value": "1"
+        },
+        {
+          "variable": "Updated",
+          "value": "0.03543402481516628"
+        },
+        {
+          "variable": "Opposite",
+          "value": "-1"
+        },
+        {
+          "variable": "Next",
+          "value": "12"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 11, 11, 0.03535167962412544, 1, 0.03543402481516628, -1, 12)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pi_approximation(0, 3.0)",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "0"
+        },
+        {
+          "variable": "Pi",
+          "value": "3.0"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.0"
+        },
+        {
+          "variable": "_3",
+          "value": "0.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 0, 3.0)",
+        "series(1, 0, 0.0, 1, 0.0)",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "is(3.0, add(3, mul(4, 0.0)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 0, 3.0)",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "0"
+        },
+        {
+          "variable": "Pi",
+          "value": "3.0"
+        },
+        {
+          "variable": "_2",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:pi_approximation/2:bb', 0, 3.0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "ge(0, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "series(1, 0, 0.0, 1, 0.0)",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "K",
+          "value": "1"
+        },
+        {
+          "variable": "Last",
+          "value": "0"
+        },
+        {
+          "variable": "Sum",
+          "value": "0.0"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "_2",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:series/5:bbbbf', 1, 0, 0.0, 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "gt(1, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:series/5:bbbbf', 1, 0, 0.0, 1)",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "0"
+        },
+        {
+          "variable": "Pi",
+          "value": "3.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 0, 3.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "within_next_term(3)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "3"
+        },
+        {
+          "variable": "Value",
+          "value": "3.145238095238095"
+        },
+        {
+          "variable": "_0",
+          "value": "3"
+        },
+        {
+          "variable": "Next",
+          "value": "8"
+        },
+        {
+          "variable": "_1",
+          "value": "3.145238095238095"
+        },
+        {
+          "variable": "_2",
+          "value": "8"
+        },
+        {
+          "variable": "_3",
+          "value": "8"
+        },
+        {
+          "variable": "_4",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "terms(3)",
+        "pi_approximation(3, 3.145238095238095)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(8, mul(2, add(3, 1)))",
+        "once(or(and(is_number(3.145238095238095), unify(3.145238095238095, 3.145238095238095)), struct('$pl:eval', 3.145238095238095, 3.145238095238095)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "lt(abs(sub(3.145238095238095, 'pi')), div(4, mul(mul(8, add(8, 1)), add(8, 2))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "within_next_term(7)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "7"
+        },
+        {
+          "variable": "Value",
+          "value": "3.142071817071817"
+        },
+        {
+          "variable": "_0",
+          "value": "7"
+        },
+        {
+          "variable": "Next",
+          "value": "16"
+        },
+        {
+          "variable": "_1",
+          "value": "3.142071817071817"
+        },
+        {
+          "variable": "_2",
+          "value": "16"
+        },
+        {
+          "variable": "_3",
+          "value": "16"
+        },
+        {
+          "variable": "_4",
+          "value": "16"
+        }
+      ],
+      "uses": [
+        "terms(7)",
+        "pi_approximation(7, 3.142071817071817)",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "is(16, mul(2, add(7, 1)))",
+        "once(or(and(is_number(3.142071817071817), unify(3.142071817071817, 3.142071817071817)), struct('$pl:eval', 3.142071817071817, 3.142071817071817)))",
+        "once(or(and(is_number(16), unify(16, 16)), struct('$pl:eval', 16, 16)))",
+        "once(or(and(is_number(16), unify(16, 16)), struct('$pl:eval', 16, 16)))",
+        "once(or(and(is_number(16), unify(16, 16)), struct('$pl:eval', 16, 16)))",
+        "lt(abs(sub(3.142071817071817, 'pi')), div(4, mul(mul(16, add(16, 1)), add(16, 2))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "within_next_term(11)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Terms",
+          "value": "11"
+        },
+        {
+          "variable": "Value",
+          "value": "3.1417360992606653"
+        },
+        {
+          "variable": "_0",
+          "value": "11"
+        },
+        {
+          "variable": "Next",
+          "value": "24"
+        },
+        {
+          "variable": "_1",
+          "value": "3.1417360992606653"
+        },
+        {
+          "variable": "_2",
+          "value": "24"
+        },
+        {
+          "variable": "_3",
+          "value": "24"
+        },
+        {
+          "variable": "_4",
+          "value": "24"
+        }
+      ],
+      "uses": [
+        "terms(11)",
+        "pi_approximation(11, 3.1417360992606653)",
+        "once(or(and(is_number(11), unify(11, 11)), struct('$pl:eval', 11, 11)))",
+        "is(24, mul(2, add(11, 1)))",
+        "once(or(and(is_number(3.1417360992606653), unify(3.1417360992606653, 3.1417360992606653)), struct('$pl:eval', 3.1417360992606653, 3.1417360992606653)))",
+        "once(or(and(is_number(24), unify(24, 24)), struct('$pl:eval', 24, 24)))",
+        "once(or(and(is_number(24), unify(24, 24)), struct('$pl:eval', 24, 24)))",
+        "once(or(and(is_number(24), unify(24, 24)), struct('$pl:eval', 24, 24)))",
+        "lt(abs(sub(3.1417360992606653, 'pi')), div(4, mul(mul(24, add(24, 1)), add(24, 2))))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "approximation(A, B)",
+      "facts": [
+        "approximation(3, 3.145238095238)",
+        "approximation(7, 3.142071817072)",
+        "approximation(11, 3.141736099261)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "pi_approximation(A, B)",
+      "facts": [
+        "pi_approximation(0, 3.0)",
+        "pi_approximation(3, 3.145238095238095)",
+        "pi_approximation(7, 3.142071817071817)",
+        "pi_approximation(11, 3.1417360992606653)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:1', A)",
+      "facts": [
+        "struct('$pl:sup:1:1', 7)",
+        "struct('$pl:sup:1:1', 11)",
+        "struct('$pl:sup:1:1', 3)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "series(A, B, C, D, E)",
+      "facts": [
+        "series(1, 0, 0.0, 1, 0.0)",
+        "series(4, 3, 0.036309523809523805, -1, 0.036309523809523805)",
+        "series(3, 3, 0.03333333333333333, 1, 0.036309523809523805)",
+        "series(2, 3, 0.041666666666666664, -1, 0.036309523809523805)",
+        "series(1, 3, 0.0, 1, 0.036309523809523805)",
+        "series(8, 7, 0.03551795426795426, -1, 0.03551795426795426)",
+        "series(7, 7, 0.035220335220335214, 1, 0.03551795426795426)",
+        "series(6, 7, 0.03567821067821067, -1, 0.03551795426795426)",
+        "series(5, 7, 0.034920634920634915, 1, 0.03551795426795426)",
+        "series(4, 7, 0.036309523809523805, -1, 0.03551795426795426)",
+        "series(12, 11, 0.03543402481516628, -1, 0.03543402481516628)",
+        "series(3, 7, 0.03333333333333333, 1, 0.03551795426795426)",
+        "series(11, 11, 0.03535167962412544, 1, 0.03543402481516628)",
+        "series(2, 7, 0.041666666666666664, -1, 0.03551795426795426)",
+        "series(10, 11, 0.03545990473235055, -1, 0.03543402481516628)",
+        "series(1, 7, 0.0, 1, 0.03551795426795426)",
+        "series(9, 11, 0.03531370590194119, 1, 0.03543402481516628)",
+        "series(8, 11, 0.03551795426795426, -1, 0.03543402481516628)",
+        "series(7, 11, 0.035220335220335214, 1, 0.03543402481516628)",
+        "series(6, 11, 0.03567821067821067, -1, 0.03543402481516628)",
+        "series(5, 11, 0.034920634920634915, 1, 0.03543402481516628)",
+        "series(4, 11, 0.036309523809523805, -1, 0.03543402481516628)",
+        "series(3, 11, 0.03333333333333333, 1, 0.03543402481516628)",
+        "series(2, 11, 0.041666666666666664, -1, 0.03543402481516628)",
+        "series(1, 11, 0.0, 1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:2:1', 0, 3.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:pi_approximation/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:pi_approximation/2:bf', 7)",
+        "struct('$pl:call:pi_approximation/2:bf', 11)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:series/5:bbbbf', A, B, C, D)",
+      "facts": [
+        "struct('$pl:call:series/5:bbbbf', 1, 7, 0.0, 1)",
+        "struct('$pl:call:series/5:bbbbf', 1, 11, 0.0, 1)",
+        "struct('$pl:call:series/5:bbbbf', 1, 3, 0.0, 1)",
+        "struct('$pl:call:series/5:bbbbf', 1, 0, 0.0, 1)",
+        "struct('$pl:call:series/5:bbbbf', 2, 7, 0.041666666666666664, -1)",
+        "struct('$pl:call:series/5:bbbbf', 2, 11, 0.041666666666666664, -1)",
+        "struct('$pl:call:series/5:bbbbf', 2, 3, 0.041666666666666664, -1)",
+        "struct('$pl:call:series/5:bbbbf', 3, 7, 0.03333333333333333, 1)",
+        "struct('$pl:call:series/5:bbbbf', 3, 11, 0.03333333333333333, 1)",
+        "struct('$pl:call:series/5:bbbbf', 3, 3, 0.03333333333333333, 1)",
+        "struct('$pl:call:series/5:bbbbf', 4, 7, 0.036309523809523805, -1)",
+        "struct('$pl:call:series/5:bbbbf', 4, 11, 0.036309523809523805, -1)",
+        "struct('$pl:call:series/5:bbbbf', 4, 3, 0.036309523809523805, -1)",
+        "struct('$pl:call:series/5:bbbbf', 5, 7, 0.034920634920634915, 1)",
+        "struct('$pl:call:series/5:bbbbf', 5, 11, 0.034920634920634915, 1)",
+        "struct('$pl:call:series/5:bbbbf', 6, 7, 0.03567821067821067, -1)",
+        "struct('$pl:call:series/5:bbbbf', 6, 11, 0.03567821067821067, -1)",
+        "struct('$pl:call:series/5:bbbbf', 7, 7, 0.035220335220335214, 1)",
+        "struct('$pl:call:series/5:bbbbf', 7, 11, 0.035220335220335214, 1)",
+        "struct('$pl:call:series/5:bbbbf', 8, 7, 0.03551795426795426, -1)",
+        "struct('$pl:call:series/5:bbbbf', 8, 11, 0.03551795426795426, -1)",
+        "struct('$pl:call:series/5:bbbbf', 9, 11, 0.03531370590194119, 1)",
+        "struct('$pl:call:series/5:bbbbf', 10, 11, 0.03545990473235055, -1)",
+        "struct('$pl:call:series/5:bbbbf', 11, 11, 0.03535167962412544, 1)",
+        "struct('$pl:call:series/5:bbbbf', 12, 11, 0.03543402481516628, -1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:4:1', A, B, C, D, E, F, G)",
+      "facts": [
+        "struct('$pl:sup:4:1', 1, 7, 0.0, 1, 0.041666666666666664, -1, 2)",
+        "struct('$pl:sup:4:1', 1, 11, 0.0, 1, 0.041666666666666664, -1, 2)",
+        "struct('$pl:sup:4:1', 1, 3, 0.0, 1, 0.041666666666666664, -1, 2)",
+        "struct('$pl:sup:4:1', 2, 7, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)",
+        "struct('$pl:sup:4:1', 2, 11, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)",
+        "struct('$pl:sup:4:1', 2, 3, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)",
+        "struct('$pl:sup:4:1', 3, 7, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)",
+        "struct('$pl:sup:4:1', 3, 11, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)",
+        "struct('$pl:sup:4:1', 3, 3, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)",
+        "struct('$pl:sup:4:1', 4, 7, 0.036309523809523805, -1, 0.034920634920634915, 1, 5)",
+        "struct('$pl:sup:4:1', 4, 11, 0.036309523809523805, -1, 0.034920634920634915, 1, 5)",
+        "struct('$pl:sup:4:1', 5, 7, 0.034920634920634915, 1, 0.03567821067821067, -1, 6)",
+        "struct('$pl:sup:4:1', 5, 11, 0.034920634920634915, 1, 0.03567821067821067, -1, 6)",
+        "struct('$pl:sup:4:1', 6, 7, 0.03567821067821067, -1, 0.035220335220335214, 1, 7)",
+        "struct('$pl:sup:4:1', 6, 11, 0.03567821067821067, -1, 0.035220335220335214, 1, 7)",
+        "struct('$pl:sup:4:1', 7, 7, 0.035220335220335214, 1, 0.03551795426795426, -1, 8)",
+        "struct('$pl:sup:4:1', 7, 11, 0.035220335220335214, 1, 0.03551795426795426, -1, 8)",
+        "struct('$pl:sup:4:1', 8, 11, 0.03551795426795426, -1, 0.03531370590194119, 1, 9)",
+        "struct('$pl:sup:4:1', 9, 11, 0.03531370590194119, 1, 0.03545990473235055, -1, 10)",
+        "struct('$pl:sup:4:1', 10, 11, 0.03545990473235055, -1, 0.03535167962412544, 1, 11)",
+        "struct('$pl:sup:4:1', 11, 11, 0.03535167962412544, 1, 0.03543402481516628, -1, 12)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "within_next_term(A)",
+      "facts": [
+        "within_next_term(3)",
+        "within_next_term(7)",
+        "within_next_term(11)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, [3, 3.145238095238])",
+        "struct('$pl:answer', 1, [7, 3.142071817072])",
+        "struct('$pl:answer', 1, [11, 3.141736099261])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "approximation(C, D)",
+      "answers": [
+        "approximation(3, 3.145238095238)",
+        "approximation(7, 3.142071817072)",
+        "approximation(11, 3.141736099261)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pi_approximation(3, E)",
+      "answers": [
+        "pi_approximation(3, 3.145238095238095)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 3145238095238.095, _5)",
+      "answers": [
+        "struct('$pl:round', 3145238095238.095, 3145238095238)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 3145238095238.095)",
+      "answers": [
+        "struct('$pl:real', 3145238095238.095)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pi_approximation(7, E)",
+      "answers": [
+        "pi_approximation(7, 3.142071817071817)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 3142071817071.817, _5)",
+      "answers": [
+        "struct('$pl:round', 3142071817071.817, 3142071817072)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 3142071817071.817)",
+      "answers": [
+        "struct('$pl:real', 3142071817071.817)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pi_approximation(11, E)",
+      "answers": [
+        "pi_approximation(11, 3.1417360992606653)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:round', 3141736099260.6655, _5)",
+      "answers": [
+        "struct('$pl:round', 3141736099260.6655, 3141736099261)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real', 3141736099260.6655)",
+      "answers": [
+        "struct('$pl:real', 3141736099260.6655)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:1', G)",
+      "answers": [
+        "struct('$pl:sup:1:1', 7)",
+        "struct('$pl:sup:1:1', 11)",
+        "struct('$pl:sup:1:1', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(1, 7, 0.0, 1, H)",
+      "answers": [
+        "series(1, 7, 0.0, 1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(1, 11, 0.0, 1, H)",
+      "answers": [
+        "series(1, 11, 0.0, 1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(1, 3, 0.0, 1, H)",
+      "answers": [
+        "series(1, 3, 0.0, 1, 0.036309523809523805)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:1', I, J)",
+      "answers": [
+        "struct('$pl:sup:2:1', 0, 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(1, 0, 0.0, 1, K)",
+      "answers": [
+        "series(1, 0, 0.0, 1, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:pi_approximation/2:bf', L)",
+      "answers": [
+        "struct('$pl:call:pi_approximation/2:bf', 7)",
+        "struct('$pl:call:pi_approximation/2:bf', 11)",
+        "struct('$pl:call:pi_approximation/2:bf', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:series/5:bbbbf', M, N, O, _15)",
+      "answers": [
+        "struct('$pl:call:series/5:bbbbf', 1, 7, 0.0, 1)",
+        "struct('$pl:call:series/5:bbbbf', 1, 11, 0.0, 1)",
+        "struct('$pl:call:series/5:bbbbf', 1, 3, 0.0, 1)",
+        "struct('$pl:call:series/5:bbbbf', 1, 0, 0.0, 1)",
+        "struct('$pl:call:series/5:bbbbf', 2, 7, 0.041666666666666664, -1)",
+        "struct('$pl:call:series/5:bbbbf', 2, 11, 0.041666666666666664, -1)",
+        "struct('$pl:call:series/5:bbbbf', 2, 3, 0.041666666666666664, -1)",
+        "struct('$pl:call:series/5:bbbbf', 3, 7, 0.03333333333333333, 1)",
+        "struct('$pl:call:series/5:bbbbf', 3, 11, 0.03333333333333333, 1)",
+        "struct('$pl:call:series/5:bbbbf', 3, 3, 0.03333333333333333, 1)",
+        "struct('$pl:call:series/5:bbbbf', 4, 7, 0.036309523809523805, -1)",
+        "struct('$pl:call:series/5:bbbbf', 4, 11, 0.036309523809523805, -1)",
+        "struct('$pl:call:series/5:bbbbf', 4, 3, 0.036309523809523805, -1)",
+        "struct('$pl:call:series/5:bbbbf', 5, 7, 0.034920634920634915, 1)",
+        "struct('$pl:call:series/5:bbbbf', 5, 11, 0.034920634920634915, 1)",
+        "struct('$pl:call:series/5:bbbbf', 6, 7, 0.03567821067821067, -1)",
+        "struct('$pl:call:series/5:bbbbf', 6, 11, 0.03567821067821067, -1)",
+        "struct('$pl:call:series/5:bbbbf', 7, 7, 0.035220335220335214, 1)",
+        "struct('$pl:call:series/5:bbbbf', 7, 11, 0.035220335220335214, 1)",
+        "struct('$pl:call:series/5:bbbbf', 8, 7, 0.03551795426795426, -1)",
+        "struct('$pl:call:series/5:bbbbf', 8, 11, 0.03551795426795426, -1)",
+        "struct('$pl:call:series/5:bbbbf', 9, 11, 0.03531370590194119, 1)",
+        "struct('$pl:call:series/5:bbbbf', 10, 11, 0.03545990473235055, -1)",
+        "struct('$pl:call:series/5:bbbbf', 11, 11, 0.03535167962412544, 1)",
+        "struct('$pl:call:series/5:bbbbf', 12, 11, 0.03543402481516628, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:4:1', Q, R, S, T, U, V, W)",
+      "answers": [
+        "struct('$pl:sup:4:1', 1, 7, 0.0, 1, 0.041666666666666664, -1, 2)",
+        "struct('$pl:sup:4:1', 1, 11, 0.0, 1, 0.041666666666666664, -1, 2)",
+        "struct('$pl:sup:4:1', 1, 3, 0.0, 1, 0.041666666666666664, -1, 2)",
+        "struct('$pl:sup:4:1', 2, 7, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)",
+        "struct('$pl:sup:4:1', 2, 11, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)",
+        "struct('$pl:sup:4:1', 2, 3, 0.041666666666666664, -1, 0.03333333333333333, 1, 3)",
+        "struct('$pl:sup:4:1', 3, 7, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)",
+        "struct('$pl:sup:4:1', 3, 11, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)",
+        "struct('$pl:sup:4:1', 3, 3, 0.03333333333333333, 1, 0.036309523809523805, -1, 4)",
+        "struct('$pl:sup:4:1', 4, 7, 0.036309523809523805, -1, 0.034920634920634915, 1, 5)",
+        "struct('$pl:sup:4:1', 4, 11, 0.036309523809523805, -1, 0.034920634920634915, 1, 5)",
+        "struct('$pl:sup:4:1', 5, 7, 0.034920634920634915, 1, 0.03567821067821067, -1, 6)",
+        "struct('$pl:sup:4:1', 5, 11, 0.034920634920634915, 1, 0.03567821067821067, -1, 6)",
+        "struct('$pl:sup:4:1', 6, 7, 0.03567821067821067, -1, 0.035220335220335214, 1, 7)",
+        "struct('$pl:sup:4:1', 6, 11, 0.03567821067821067, -1, 0.035220335220335214, 1, 7)",
+        "struct('$pl:sup:4:1', 7, 7, 0.035220335220335214, 1, 0.03551795426795426, -1, 8)",
+        "struct('$pl:sup:4:1', 7, 11, 0.035220335220335214, 1, 0.03551795426795426, -1, 8)",
+        "struct('$pl:sup:4:1', 8, 11, 0.03551795426795426, -1, 0.03531370590194119, 1, 9)",
+        "struct('$pl:sup:4:1', 9, 11, 0.03531370590194119, 1, 0.03545990473235055, -1, 10)",
+        "struct('$pl:sup:4:1', 10, 11, 0.03545990473235055, -1, 0.03535167962412544, 1, 11)",
+        "struct('$pl:sup:4:1', 11, 11, 0.03535167962412544, 1, 0.03543402481516628, -1, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(2, 7, 0.041666666666666664, -1, X)",
+      "answers": [
+        "series(2, 7, 0.041666666666666664, -1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(2, 11, 0.041666666666666664, -1, X)",
+      "answers": [
+        "series(2, 11, 0.041666666666666664, -1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(2, 3, 0.041666666666666664, -1, X)",
+      "answers": [
+        "series(2, 3, 0.041666666666666664, -1, 0.036309523809523805)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(3, 7, 0.03333333333333333, 1, X)",
+      "answers": [
+        "series(3, 7, 0.03333333333333333, 1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(3, 11, 0.03333333333333333, 1, X)",
+      "answers": [
+        "series(3, 11, 0.03333333333333333, 1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(3, 3, 0.03333333333333333, 1, X)",
+      "answers": [
+        "series(3, 3, 0.03333333333333333, 1, 0.036309523809523805)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(4, 7, 0.036309523809523805, -1, X)",
+      "answers": [
+        "series(4, 7, 0.036309523809523805, -1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(4, 11, 0.036309523809523805, -1, X)",
+      "answers": [
+        "series(4, 11, 0.036309523809523805, -1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(4, 3, 0.036309523809523805, -1, X)",
+      "answers": [
+        "series(4, 3, 0.036309523809523805, -1, 0.036309523809523805)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(5, 7, 0.034920634920634915, 1, X)",
+      "answers": [
+        "series(5, 7, 0.034920634920634915, 1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(5, 11, 0.034920634920634915, 1, X)",
+      "answers": [
+        "series(5, 11, 0.034920634920634915, 1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(6, 7, 0.03567821067821067, -1, X)",
+      "answers": [
+        "series(6, 7, 0.03567821067821067, -1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(6, 11, 0.03567821067821067, -1, X)",
+      "answers": [
+        "series(6, 11, 0.03567821067821067, -1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(7, 7, 0.035220335220335214, 1, X)",
+      "answers": [
+        "series(7, 7, 0.035220335220335214, 1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(7, 11, 0.035220335220335214, 1, X)",
+      "answers": [
+        "series(7, 11, 0.035220335220335214, 1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(8, 7, 0.03551795426795426, -1, X)",
+      "answers": [
+        "series(8, 7, 0.03551795426795426, -1, 0.03551795426795426)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(8, 11, 0.03551795426795426, -1, X)",
+      "answers": [
+        "series(8, 11, 0.03551795426795426, -1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(9, 11, 0.03531370590194119, 1, X)",
+      "answers": [
+        "series(9, 11, 0.03531370590194119, 1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(10, 11, 0.03545990473235055, -1, X)",
+      "answers": [
+        "series(10, 11, 0.03545990473235055, -1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(11, 11, 0.03535167962412544, 1, X)",
+      "answers": [
+        "series(11, 11, 0.03535167962412544, 1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "series(12, 11, 0.03543402481516628, -1, X)",
+      "answers": [
+        "series(12, 11, 0.03543402481516628, -1, 0.03543402481516628)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:series/5:bbbbf', Y, Z, A1, B1)",
+      "answers": [
+        "struct('$pl:call:series/5:bbbbf', 1, 7, 0.0, 1)",
+        "struct('$pl:call:series/5:bbbbf', 1, 11, 0.0, 1)",
+        "struct('$pl:call:series/5:bbbbf', 1, 3, 0.0, 1)",
+        "struct('$pl:call:series/5:bbbbf', 1, 0, 0.0, 1)",
+        "struct('$pl:call:series/5:bbbbf', 2, 7, 0.041666666666666664, -1)",
+        "struct('$pl:call:series/5:bbbbf', 2, 11, 0.041666666666666664, -1)",
+        "struct('$pl:call:series/5:bbbbf', 2, 3, 0.041666666666666664, -1)",
+        "struct('$pl:call:series/5:bbbbf', 3, 7, 0.03333333333333333, 1)",
+        "struct('$pl:call:series/5:bbbbf', 3, 11, 0.03333333333333333, 1)",
+        "struct('$pl:call:series/5:bbbbf', 3, 3, 0.03333333333333333, 1)",
+        "struct('$pl:call:series/5:bbbbf', 4, 7, 0.036309523809523805, -1)",
+        "struct('$pl:call:series/5:bbbbf', 4, 11, 0.036309523809523805, -1)",
+        "struct('$pl:call:series/5:bbbbf', 4, 3, 0.036309523809523805, -1)",
+        "struct('$pl:call:series/5:bbbbf', 5, 7, 0.034920634920634915, 1)",
+        "struct('$pl:call:series/5:bbbbf', 5, 11, 0.034920634920634915, 1)",
+        "struct('$pl:call:series/5:bbbbf', 6, 7, 0.03567821067821067, -1)",
+        "struct('$pl:call:series/5:bbbbf', 6, 11, 0.03567821067821067, -1)",
+        "struct('$pl:call:series/5:bbbbf', 7, 7, 0.035220335220335214, 1)",
+        "struct('$pl:call:series/5:bbbbf', 7, 11, 0.035220335220335214, 1)",
+        "struct('$pl:call:series/5:bbbbf', 8, 7, 0.03551795426795426, -1)",
+        "struct('$pl:call:series/5:bbbbf', 8, 11, 0.03551795426795426, -1)",
+        "struct('$pl:call:series/5:bbbbf', 9, 11, 0.03531370590194119, 1)",
+        "struct('$pl:call:series/5:bbbbf', 10, 11, 0.03545990473235055, -1)",
+        "struct('$pl:call:series/5:bbbbf', 11, 11, 0.03535167962412544, 1)",
+        "struct('$pl:call:series/5:bbbbf', 12, 11, 0.03543402481516628, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 2)",
+      "answers": [
+        "struct('$pl:check', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pi_approximation(0, 3.0)",
+      "answers": [
+        "pi_approximation(0, 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "within_next_term(C1)",
+      "answers": [
+        "within_next_term(3)",
+        "within_next_term(7)",
+        "within_next_term(11)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[3], [7], [11]], _29)",
+      "answers": [
+        "struct('$pl:distinct', [[3], [7], [11]], [[3], [7], [11]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[7], [11]], E1)",
+      "answers": [
+        "struct('$pl:distinct', [[7], [11]], [[7], [11]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[11]], F1)",
+      "answers": [
+        "struct('$pl:distinct', [[11]], [[11]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[3], [7], [11]], _32)",
+      "answers": [
+        "struct('$pl:count', [[3], [7], [11]], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[3], [7], [11]], 0, H1)",
+      "answers": [
+        "struct('$pl:count', [[3], [7], [11]], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[7], [11]], 1, I1)",
+      "answers": [
+        "struct('$pl:count', [[7], [11]], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[11]], 2, J1)",
+      "answers": [
+        "struct('$pl:count', [[11]], 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 3, K1)",
+      "answers": [
+        "struct('$pl:count', [], 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    }
+  ]
+}

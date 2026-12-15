@@ -1,0 +1,31 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'smuk')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'smuk')",
+      "answers": [
+        "struct('le:answer', 'smuk')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "er_smuk('Boblen')",
+      "answers": [
+        "er_smuk('Boblen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_egenskaben_eller('Boblen', A, B)",
+      "answers": [
+        "har_egenskaben_eller('Boblen', 'grøn', 'blå')"
+      ]
+    }
+  ]
+}

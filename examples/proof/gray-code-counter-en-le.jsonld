@@ -1,0 +1,324 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'traces', 'counter runs', 'full cycle', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'traces', 'counter runs', 'intermittent clock', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'one bit', 'counter runs', 'full cycle')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'traces', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'traces', 'counter runs', 'full cycle', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])",
+        "struct('le:answer', 'traces', 'counter runs', 'intermittent clock', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "produces('counter runs', D, E)",
+      "answers": [
+        "produces('counter runs', 'full cycle', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])",
+        "produces('counter runs', 'intermittent clock', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], F)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_next_state_from_with_clock_is('counter runs', [0, 0, 0], 1, G)",
+      "answers": [
+        "the_next_state_from_with_clock_is('counter runs', [0, 0, 0], 1, [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 1], [1, 1, 1, 1, 1, 1, 1, 1], H)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 1], [1, 1, 1, 1, 1, 1, 1, 1], [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_next_state_from_with_clock_is('counter runs', [0, 0, 1], 1, I)",
+      "answers": [
+        "the_next_state_from_with_clock_is('counter runs', [0, 0, 1], 1, [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [0, 1, 1], [1, 1, 1, 1, 1, 1, 1], J)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [0, 1, 1], [1, 1, 1, 1, 1, 1, 1], [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_next_state_from_with_clock_is('counter runs', [0, 1, 1], 1, K)",
+      "answers": [
+        "the_next_state_from_with_clock_is('counter runs', [0, 1, 1], 1, [0, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [0, 1, 0], [1, 1, 1, 1, 1, 1], L)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [0, 1, 0], [1, 1, 1, 1, 1, 1], [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_next_state_from_with_clock_is('counter runs', [0, 1, 0], 1, M)",
+      "answers": [
+        "the_next_state_from_with_clock_is('counter runs', [0, 1, 0], 1, [1, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [1, 1, 0], [1, 1, 1, 1, 1], N)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [1, 1, 0], [1, 1, 1, 1, 1], [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_next_state_from_with_clock_is('counter runs', [1, 1, 0], 1, O)",
+      "answers": [
+        "the_next_state_from_with_clock_is('counter runs', [1, 1, 0], 1, [1, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [1, 1, 1], [1, 1, 1, 1], P)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [1, 1, 1], [1, 1, 1, 1], [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_next_state_from_with_clock_is('counter runs', [1, 1, 1], 1, Q)",
+      "answers": [
+        "the_next_state_from_with_clock_is('counter runs', [1, 1, 1], 1, [1, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [1, 0, 1], [1, 1, 1], R)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [1, 0, 1], [1, 1, 1], [[1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_next_state_from_with_clock_is('counter runs', [1, 0, 1], 1, S)",
+      "answers": [
+        "the_next_state_from_with_clock_is('counter runs', [1, 0, 1], 1, [1, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [1, 0, 0], [1, 1], T)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [1, 0, 0], [1, 1], [[0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_next_state_from_with_clock_is('counter runs', [1, 0, 0], 1, U)",
+      "answers": [
+        "the_next_state_from_with_clock_is('counter runs', [1, 0, 0], 1, [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 0], [1], V)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 0], [1], [[0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 1], [], W)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 1], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 0], [1, 0, 1, 0, 1], F)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 0], [1, 0, 1, 0, 1], [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 1], [0, 1, 0, 1], X)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 1], [0, 1, 0, 1], [[0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_next_state_from_with_clock_is('counter runs', [0, 0, 1], 0, Y)",
+      "answers": [
+        "the_next_state_from_with_clock_is('counter runs', [0, 0, 1], 0, [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 1], [1, 0, 1], Z)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [0, 0, 1], [1, 0, 1], [[0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [0, 1, 1], [0, 1], A1)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [0, 1, 1], [0, 1], [[0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_next_state_from_with_clock_is('counter runs', [0, 1, 1], 0, B1)",
+      "answers": [
+        "the_next_state_from_with_clock_is('counter runs', [0, 1, 1], 0, [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [0, 1, 1], [1], C1)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [0, 1, 1], [1], [[0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_state_trace_from_with_clocks_is('counter runs', [0, 1, 0], [], D1)",
+      "answers": [
+        "the_state_trace_from_with_clocks_is('counter runs', [0, 1, 0], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'one bit', E1, F1)",
+      "answers": [
+        "struct('le:answer', 'one bit', 'counter runs', 'full cycle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changes_one_bit_per_step('counter runs', G1)",
+      "answers": [
+        "changes_one_bit_per_step('counter runs', 'full cycle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "produces('counter runs', 'full cycle', H1)",
+      "answers": [
+        "produces('counter runs', 'full cycle', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changes_one_bit_at_each_step_from('counter runs', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 0])",
+      "answers": [
+        "changes_one_bit_at_each_step_from('counter runs', [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changes_one_bit_at_each_step_from('counter runs', [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 1])",
+      "answers": [
+        "changes_one_bit_at_each_step_from('counter runs', [[0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changes_one_bit_at_each_step_from('counter runs', [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 1])",
+      "answers": [
+        "changes_one_bit_at_each_step_from('counter runs', [[0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changes_one_bit_at_each_step_from('counter runs', [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 0])",
+      "answers": [
+        "changes_one_bit_at_each_step_from('counter runs', [[1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [0, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changes_one_bit_at_each_step_from('counter runs', [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 0])",
+      "answers": [
+        "changes_one_bit_at_each_step_from('counter runs', [[1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changes_one_bit_at_each_step_from('counter runs', [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 1])",
+      "answers": [
+        "changes_one_bit_at_each_step_from('counter runs', [[1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changes_one_bit_at_each_step_from('counter runs', [[1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 0, 1])",
+      "answers": [
+        "changes_one_bit_at_each_step_from('counter runs', [[1, 0, 0], [0, 0, 0], [0, 0, 1]], [1, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changes_one_bit_at_each_step_from('counter runs', [[0, 0, 0], [0, 0, 1]], [1, 0, 0])",
+      "answers": [
+        "changes_one_bit_at_each_step_from('counter runs', [[0, 0, 0], [0, 0, 1]], [1, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changes_one_bit_at_each_step_from('counter runs', [[0, 0, 1]], [0, 0, 0])",
+      "answers": [
+        "changes_one_bit_at_each_step_from('counter runs', [[0, 0, 1]], [0, 0, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changes_one_bit_at_each_step_from('counter runs', [], [0, 0, 1])",
+      "answers": [
+        "changes_one_bit_at_each_step_from('counter runs', [], [0, 0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "produces('counter runs', 'intermittent clock', H1)",
+      "answers": [
+        "produces('counter runs', 'intermittent clock', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changes_one_bit_at_each_step_from('counter runs', [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]], [0, 0, 0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changes_one_bit_at_each_step_from('counter runs', [[0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]], [0, 0, 1])",
+      "answers": []
+    }
+  ]
+}

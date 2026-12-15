@@ -1,6 +1,6 @@
 # Beam bending in Logical English
 
-[beam-bending-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-en-le)
+[beam-bending-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/beam-bending-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beam-bending-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beam-bending-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beam-bending-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beam-bending-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-pl-le)
 
@@ -53,7 +53,7 @@ and central-load model.
 
 ```sh
 node bin/eyemind.js examples/beam-bending-en.le
-node bin/eyemind.js --check-proof examples/proof/beam-bending-en-le.js examples/beam-bending-en.le
+node bin/eyemind.js --check-proof examples/proof/beam-bending-en-le.jsonld examples/beam-bending-en.le
 ```
 
 Set the base floor's limit to exactly 11250 kPa. The inclusive

@@ -1,6 +1,6 @@
 # Własność diamentu
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-en-le)
 
@@ -36,5 +36,5 @@ Werdykt **checked** potwierdza, że domknięcie naprawia pojedynczą krawędź i
 
 ```sh
 node bin/eyemind.js examples/diamond-property-pl.le
-node bin/eyemind.js --check-proof examples/proof/diamond-property-pl-le.js examples/diamond-property-pl.le
+node bin/eyemind.js --check-proof examples/proof/diamond-property-pl-le.jsonld examples/diamond-property-pl.le
 ```

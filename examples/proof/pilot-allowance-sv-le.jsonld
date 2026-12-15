@@ -1,0 +1,54 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'beslut', 'testfall', 'testansökan', 'beviljad')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'beslut', 'testfall', 'gränsfall', 'avslagen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'belopp', 'testfall', 'testansökan', 1234568)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'belopp', 'testfall', 'gränsfall', 0)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'beslut', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'beslut', 'testfall', 'testansökan', 'beviljad')",
+        "struct('le:answer', 'beslut', 'testfall', 'gränsfall', 'avslagen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('får_beslutet', 'testfall', D, E)",
+      "answers": [
+        "struct('får_beslutet', 'testfall', 'testansökan', 'beviljad')",
+        "struct('får_beslutet', 'testfall', 'gränsfall', 'avslagen')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'belopp', F, G, H)",
+      "answers": [
+        "struct('le:answer', 'belopp', 'testfall', 'testansökan', 1234568)",
+        "struct('le:answer', 'belopp', 'testfall', 'gränsfall', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('får_ett_tillägg_på_hundradelar_av_en_eurocent', 'testfall', I, J)",
+      "answers": [
+        "struct('får_ett_tillägg_på_hundradelar_av_en_eurocent', 'testfall', 'testansökan', 1234568)",
+        "struct('får_ett_tillägg_på_hundradelar_av_en_eurocent', 'testfall', 'gränsfall', 0)"
+      ]
+    }
+  ]
+}

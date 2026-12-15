@@ -1,0 +1,387 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'pairs', 'numbers', 1071, 462, 21, 23562)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'pairs', 'numbers', 35, 64, 1, 2240)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'pairs', 'numbers', 48, 180, 12, 720)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'coprime', 'numbers', 35, 64)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fractions', 'numbers', 84, 126, 2, 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fractions', 'numbers', 1071, 462, 51, 22)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fractions', 'numbers', 17, 51, 1, 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'fractions', 'numbers', 10, 7, 10, 7)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'pairs', A, B, C, D, E)",
+      "answers": [
+        "struct('le:answer', 'pairs', 'numbers', 1071, 462, 21, 23562)",
+        "struct('le:answer', 'pairs', 'numbers', 35, 64, 1, 2240)",
+        "struct('le:answer', 'pairs', 'numbers', 48, 180, 12, 720)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_pair_and_has_greatest_common_divisor_and_least_common_multiple('numbers', F, G, H, I)",
+      "answers": [
+        "the_pair_and_has_greatest_common_divisor_and_least_common_multiple('numbers', 1071, 462, 21, 23562)",
+        "the_pair_and_has_greatest_common_divisor_and_least_common_multiple('numbers', 35, 64, 1, 2240)",
+        "the_pair_and_has_greatest_common_divisor_and_least_common_multiple('numbers', 48, 180, 12, 720)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 1071, 462, J)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 1071, 462, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 462, 147, K)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 462, 147, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 147, 21, L)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 147, 21, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 21, 0, M)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 21, 0, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_least_common_multiple_of_and_is('numbers', 1071, 462, N)",
+      "answers": [
+        "the_least_common_multiple_of_and_is('numbers', 1071, 462, 23562)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 35, 64, J)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 35, 64, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 64, 35, O)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 64, 35, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 35, 29, P)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 35, 29, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 29, 6, Q)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 29, 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 6, 5, R)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 6, 5, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 5, 1, S)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 5, 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 1, 0, T)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 1, 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_least_common_multiple_of_and_is('numbers', 35, 64, N)",
+      "answers": [
+        "the_least_common_multiple_of_and_is('numbers', 35, 64, 2240)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 48, 180, J)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 48, 180, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 180, 48, U)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 180, 48, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 48, 36, V)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 48, 36, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 36, 12, W)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 36, 12, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 12, 0, X)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 12, 0, 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_least_common_multiple_of_and_is('numbers', 48, 180, N)",
+      "answers": [
+        "the_least_common_multiple_of_and_is('numbers', 48, 180, 720)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'coprime', Y, Z, A1)",
+      "answers": [
+        "struct('le:answer', 'coprime', 'numbers', 35, 64)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "and_are_coprime('numbers', B1, C1)",
+      "answers": [
+        "and_are_coprime('numbers', 35, 64)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 1071, 462, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 462, 147, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 147, 21, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 21, 0, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 35, 64, 1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 35, 64, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 64, 35, 1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 64, 35, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 35, 29, 1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 35, 29, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 29, 6, 1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 29, 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 6, 5, 1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 6, 5, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 5, 1, 1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 5, 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 1, 0, 1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 1, 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 48, 180, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 180, 48, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 48, 36, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 36, 12, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 12, 0, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'fractions', D1, E1, F1, G1, H1)",
+      "answers": [
+        "struct('le:answer', 'fractions', 'numbers', 84, 126, 2, 3)",
+        "struct('le:answer', 'fractions', 'numbers', 1071, 462, 51, 22)",
+        "struct('le:answer', 'fractions', 'numbers', 17, 51, 1, 3)",
+        "struct('le:answer', 'fractions', 'numbers', 10, 7, 10, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "over_reduces_to_over('numbers', I1, J1, K1, L1)",
+      "answers": [
+        "over_reduces_to_over('numbers', 84, 126, 2, 3)",
+        "over_reduces_to_over('numbers', 1071, 462, 51, 22)",
+        "over_reduces_to_over('numbers', 17, 51, 1, 3)",
+        "over_reduces_to_over('numbers', 10, 7, 10, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 84, 126, M1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 84, 126, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 126, 84, N1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 126, 84, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 84, 42, O1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 84, 42, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 42, 0, P1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 42, 0, 42)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 17, 51, M1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 17, 51, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 51, 17, Q1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 51, 17, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 17, 0, R1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 17, 0, 17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 10, 7, M1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 10, 7, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 7, 3, S1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 7, 3, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_greatest_common_divisor_of_and_is('numbers', 3, 1, T1)",
+      "answers": [
+        "the_greatest_common_divisor_of_and_is('numbers', 3, 1, 1)"
+      ]
+    }
+  ]
+}

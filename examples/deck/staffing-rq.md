@@ -2,7 +2,7 @@
 
 *A SPARQL query finds the Rust developers available for a project, with their manager when recorded and their team.*
 
-[staffing-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/staffing-rq.rq) · [data/staffing-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/staffing-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/staffing-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/staffing-rq.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/staffing-rq.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=staffing-rq)
+[staffing-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/staffing-rq.rq) · [data/staffing-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/staffing-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/staffing-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/staffing-rq.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/staffing-rq.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=staffing-rq)
 
 ---
 
@@ -111,7 +111,7 @@ From the repository root:
 ```sh
 node bin/eyemind.js examples/staffing-rq.rq examples/data/staffing-rq.ttl
 node bin/eyemind.js --proof examples/staffing-rq.rq examples/data/staffing-rq.ttl
-node bin/eyemind.js --check-proof examples/proof/staffing-rq.js examples/staffing-rq.rq examples/data/staffing-rq.ttl
+node bin/eyemind.js --check-proof examples/proof/staffing-rq.jsonld examples/staffing-rq.rq examples/data/staffing-rq.ttl
 ```
 
 Add `--to tsv`, `--to csv` or `--to sparql-xml` for the other result formats.

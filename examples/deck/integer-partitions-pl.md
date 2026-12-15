@@ -2,7 +2,7 @@
 
 *A tabled recurrence counts unordered sums without listing them: p(12) = 77 and p(15) = 176.*
 
-[integer-partitions-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/integer-partitions-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/integer-partitions-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/integer-partitions-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/integer-partitions-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=integer-partitions-pl)
+[integer-partitions-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/integer-partitions-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/integer-partitions-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/integer-partitions-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/integer-partitions-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=integer-partitions-pl)
 
 ## The question
 
@@ -69,5 +69,5 @@ the counts for 1 through 8.
 ```sh
 node bin/eyemind.js examples/integer-partitions-pl.pl
 node bin/eyemind.js --proof examples/integer-partitions-pl.pl
-node bin/eyemind.js --check-proof examples/proof/integer-partitions-pl.js examples/integer-partitions-pl.pl
+node bin/eyemind.js --check-proof examples/proof/integer-partitions-pl.jsonld examples/integer-partitions-pl.pl
 ```

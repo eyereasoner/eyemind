@@ -1,0 +1,16 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 4,
+  "steps": 6,
+  "answers": [
+    "rdf(iri('http://example.org/graphs#bob'), iri('http://example.org/graphs#childOf'), iri('http://example.org/graphs#alice'), 'default_graph')",
+    "rdf(iri('http://example.org/graphs#carol'), iri('http://example.org/graphs#childOf'), iri('http://example.org/graphs#alice'), 'default_graph')",
+    "rdf(iri('http://example.org/graphs#carol'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graphs#Allowed'), 'default_graph')",
+    "children(iri('http://example.org/graphs#alice'), [iri('http://example.org/graphs#bob'), iri('http://example.org/graphs#carol')])"
+  ],
+  "halted": false,
+  "failures": []
+}

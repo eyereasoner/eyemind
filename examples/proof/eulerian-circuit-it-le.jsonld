@@ -1,0 +1,1076 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'sei vertici', 'v1', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'sei vertici', 'v2', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'sei vertici', 'v3', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'sei vertici', 'v4', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'sei vertici', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'sei vertici', 'v6', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'catena aperta', 'v1', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'catena aperta', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'catena aperta', 'v3', 1)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'due triangoli', 'v1', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'due triangoli', 'v2', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'due triangoli', 'v3', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'due triangoli', 'v4', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'due triangoli', 'v5', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'gradi', 'due triangoli', 'v6', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuiti', 'sei vertici', 'circuito presente')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuiti', 'catena aperta', 'grado dispari')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'circuiti', 'due triangoli', 'non connesso')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 'sei vertici', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sei vertici'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "struct('è_il_vertice_iniziale', 'sei vertici', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 'catena aperta', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'catena aperta'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "struct('è_il_vertice_iniziale', 'catena aperta', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 'due triangoli', 'v1')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'due triangoli'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        }
+      ],
+      "uses": [
+        "struct('è_il_vertice_iniziale', 'due triangoli', 'v1')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 'sei vertici', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sei vertici'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "struct('è_raggiungibile', 'sei vertici', 'v1')",
+        "struct('è_adiacente_a', 'sei vertici', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 'sei vertici', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sei vertici'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "struct('è_raggiungibile', 'sei vertici', 'v1')",
+        "struct('è_adiacente_a', 'sei vertici', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 'sei vertici', 'v5')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sei vertici'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v5'"
+        }
+      ],
+      "uses": [
+        "struct('è_raggiungibile', 'sei vertici', 'v1')",
+        "struct('è_adiacente_a', 'sei vertici', 'v1', 'v5')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 'sei vertici', 'v6')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sei vertici'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v6'"
+        }
+      ],
+      "uses": [
+        "struct('è_raggiungibile', 'sei vertici', 'v1')",
+        "struct('è_adiacente_a', 'sei vertici', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 'catena aperta', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'catena aperta'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "struct('è_raggiungibile', 'catena aperta', 'v1')",
+        "struct('è_adiacente_a', 'catena aperta', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 'due triangoli', 'v2')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'due triangoli'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v2'"
+        }
+      ],
+      "uses": [
+        "struct('è_raggiungibile', 'due triangoli', 'v1')",
+        "struct('è_adiacente_a', 'due triangoli', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 'due triangoli', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'due triangoli'"
+        },
+        {
+          "variable": "X",
+          "value": "'v1'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "struct('è_raggiungibile', 'due triangoli', 'v1')",
+        "struct('è_adiacente_a', 'due triangoli', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 'sei vertici', 'v4')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'sei vertici'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v4'"
+        }
+      ],
+      "uses": [
+        "struct('è_raggiungibile', 'sei vertici', 'v2')",
+        "struct('è_adiacente_a', 'sei vertici', 'v2', 'v4')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('è_raggiungibile', 'catena aperta', 'v3')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'catena aperta'"
+        },
+        {
+          "variable": "X",
+          "value": "'v2'"
+        },
+        {
+          "variable": "Y",
+          "value": "'v3'"
+        }
+      ],
+      "uses": [
+        "struct('è_raggiungibile', 'catena aperta', 'v2')",
+        "struct('è_adiacente_a', 'catena aperta', 'v2', 'v3')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('è_raggiungibile', A, B)",
+      "facts": [
+        "struct('è_raggiungibile', 'sei vertici', 'v1')",
+        "struct('è_raggiungibile', 'catena aperta', 'v1')",
+        "struct('è_raggiungibile', 'due triangoli', 'v1')",
+        "struct('è_raggiungibile', 'sei vertici', 'v2')",
+        "struct('è_raggiungibile', 'sei vertici', 'v3')",
+        "struct('è_raggiungibile', 'sei vertici', 'v5')",
+        "struct('è_raggiungibile', 'sei vertici', 'v6')",
+        "struct('è_raggiungibile', 'catena aperta', 'v2')",
+        "struct('è_raggiungibile', 'due triangoli', 'v2')",
+        "struct('è_raggiungibile', 'due triangoli', 'v3')",
+        "struct('è_raggiungibile', 'sei vertici', 'v4')",
+        "struct('è_raggiungibile', 'catena aperta', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'gradi', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'gradi', 'sei vertici', 'v1', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v1', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v1', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v1', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v2', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v2', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v2', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v3', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v3', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v4', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v4', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v2', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v3', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v5', 2)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v6', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v3', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v4', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v6', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v4', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v6', 4)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v5', 2)",
+        "struct('le:answer', 'gradi', 'sei vertici', 'v6', 4)",
+        "struct('le:answer', 'gradi', 'catena aperta', 'v1', 1)",
+        "struct('le:answer', 'gradi', 'catena aperta', 'v2', 2)",
+        "struct('le:answer', 'gradi', 'catena aperta', 'v2', 2)",
+        "struct('le:answer', 'gradi', 'catena aperta', 'v3', 1)",
+        "struct('le:answer', 'gradi', 'due triangoli', 'v1', 2)",
+        "struct('le:answer', 'gradi', 'due triangoli', 'v2', 2)",
+        "struct('le:answer', 'gradi', 'due triangoli', 'v3', 2)",
+        "struct('le:answer', 'gradi', 'due triangoli', 'v4', 2)",
+        "struct('le:answer', 'gradi', 'due triangoli', 'v5', 2)",
+        "struct('le:answer', 'gradi', 'due triangoli', 'v6', 2)",
+        "struct('le:answer', 'gradi', 'due triangoli', 'v2', 2)",
+        "struct('le:answer', 'gradi', 'due triangoli', 'v3', 2)",
+        "struct('le:answer', 'gradi', 'due triangoli', 'v1', 2)",
+        "struct('le:answer', 'gradi', 'due triangoli', 'v5', 2)",
+        "struct('le:answer', 'gradi', 'due triangoli', 'v6', 2)",
+        "struct('le:answer', 'gradi', 'due triangoli', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_grado('sei vertici', D, E)",
+      "answers": [
+        "ha_grado('sei vertici', 'v1', 4)",
+        "ha_grado('sei vertici', 'v1', 4)",
+        "ha_grado('sei vertici', 'v1', 4)",
+        "ha_grado('sei vertici', 'v1', 4)",
+        "ha_grado('sei vertici', 'v2', 4)",
+        "ha_grado('sei vertici', 'v2', 4)",
+        "ha_grado('sei vertici', 'v2', 4)",
+        "ha_grado('sei vertici', 'v3', 4)",
+        "ha_grado('sei vertici', 'v3', 4)",
+        "ha_grado('sei vertici', 'v4', 4)",
+        "ha_grado('sei vertici', 'v4', 4)",
+        "ha_grado('sei vertici', 'v2', 4)",
+        "ha_grado('sei vertici', 'v3', 4)",
+        "ha_grado('sei vertici', 'v5', 2)",
+        "ha_grado('sei vertici', 'v6', 4)",
+        "ha_grado('sei vertici', 'v3', 4)",
+        "ha_grado('sei vertici', 'v4', 4)",
+        "ha_grado('sei vertici', 'v6', 4)",
+        "ha_grado('sei vertici', 'v4', 4)",
+        "ha_grado('sei vertici', 'v6', 4)",
+        "ha_grado('sei vertici', 'v5', 2)",
+        "ha_grado('sei vertici', 'v6', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_al_grafo('sei vertici', F)",
+      "answers": [
+        "appartiene_al_grafo('sei vertici', 'v1')",
+        "appartiene_al_grafo('sei vertici', 'v1')",
+        "appartiene_al_grafo('sei vertici', 'v1')",
+        "appartiene_al_grafo('sei vertici', 'v1')",
+        "appartiene_al_grafo('sei vertici', 'v2')",
+        "appartiene_al_grafo('sei vertici', 'v2')",
+        "appartiene_al_grafo('sei vertici', 'v2')",
+        "appartiene_al_grafo('sei vertici', 'v3')",
+        "appartiene_al_grafo('sei vertici', 'v3')",
+        "appartiene_al_grafo('sei vertici', 'v4')",
+        "appartiene_al_grafo('sei vertici', 'v4')",
+        "appartiene_al_grafo('sei vertici', 'v2')",
+        "appartiene_al_grafo('sei vertici', 'v3')",
+        "appartiene_al_grafo('sei vertici', 'v5')",
+        "appartiene_al_grafo('sei vertici', 'v6')",
+        "appartiene_al_grafo('sei vertici', 'v3')",
+        "appartiene_al_grafo('sei vertici', 'v4')",
+        "appartiene_al_grafo('sei vertici', 'v6')",
+        "appartiene_al_grafo('sei vertici', 'v4')",
+        "appartiene_al_grafo('sei vertici', 'v6')",
+        "appartiene_al_grafo('sei vertici', 'v5')",
+        "appartiene_al_grafo('sei vertici', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'sei vertici', G, H)",
+      "answers": [
+        "struct('è_adiacente_a', 'sei vertici', 'v1', 'v2')",
+        "struct('è_adiacente_a', 'sei vertici', 'v1', 'v3')",
+        "struct('è_adiacente_a', 'sei vertici', 'v1', 'v5')",
+        "struct('è_adiacente_a', 'sei vertici', 'v1', 'v6')",
+        "struct('è_adiacente_a', 'sei vertici', 'v2', 'v3')",
+        "struct('è_adiacente_a', 'sei vertici', 'v2', 'v4')",
+        "struct('è_adiacente_a', 'sei vertici', 'v2', 'v6')",
+        "struct('è_adiacente_a', 'sei vertici', 'v3', 'v4')",
+        "struct('è_adiacente_a', 'sei vertici', 'v3', 'v6')",
+        "struct('è_adiacente_a', 'sei vertici', 'v4', 'v5')",
+        "struct('è_adiacente_a', 'sei vertici', 'v4', 'v6')",
+        "struct('è_adiacente_a', 'sei vertici', 'v2', 'v1')",
+        "struct('è_adiacente_a', 'sei vertici', 'v3', 'v1')",
+        "struct('è_adiacente_a', 'sei vertici', 'v5', 'v1')",
+        "struct('è_adiacente_a', 'sei vertici', 'v6', 'v1')",
+        "struct('è_adiacente_a', 'sei vertici', 'v3', 'v2')",
+        "struct('è_adiacente_a', 'sei vertici', 'v4', 'v2')",
+        "struct('è_adiacente_a', 'sei vertici', 'v6', 'v2')",
+        "struct('è_adiacente_a', 'sei vertici', 'v4', 'v3')",
+        "struct('è_adiacente_a', 'sei vertici', 'v6', 'v3')",
+        "struct('è_adiacente_a', 'sei vertici', 'v5', 'v4')",
+        "struct('è_adiacente_a', 'sei vertici', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'sei vertici', 'v1', I)",
+      "answers": [
+        "struct('è_adiacente_a', 'sei vertici', 'v1', 'v2')",
+        "struct('è_adiacente_a', 'sei vertici', 'v1', 'v3')",
+        "struct('è_adiacente_a', 'sei vertici', 'v1', 'v5')",
+        "struct('è_adiacente_a', 'sei vertici', 'v1', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v5', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v5', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v5', 'v6'], K)",
+      "answers": [
+        "struct('le:count', ['v3', 'v5', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5', 'v6'], L)",
+      "answers": [
+        "struct('le:count', ['v5', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v6'], M)",
+      "answers": [
+        "struct('le:count', ['v6'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', [], N)",
+      "answers": [
+        "struct('le:count', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'sei vertici', 'v2', I)",
+      "answers": [
+        "struct('è_adiacente_a', 'sei vertici', 'v2', 'v3')",
+        "struct('è_adiacente_a', 'sei vertici', 'v2', 'v4')",
+        "struct('è_adiacente_a', 'sei vertici', 'v2', 'v6')",
+        "struct('è_adiacente_a', 'sei vertici', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4', 'v6'], O)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v6'], P)",
+      "answers": [
+        "struct('le:count', ['v4', 'v6'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'sei vertici', 'v3', I)",
+      "answers": [
+        "struct('è_adiacente_a', 'sei vertici', 'v3', 'v4')",
+        "struct('è_adiacente_a', 'sei vertici', 'v3', 'v6')",
+        "struct('è_adiacente_a', 'sei vertici', 'v3', 'v1')",
+        "struct('è_adiacente_a', 'sei vertici', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v4', 'v6'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v4', 'v6'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v4', 'v6'], Q)",
+      "answers": [
+        "struct('le:count', ['v2', 'v4', 'v6'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'sei vertici', 'v4', I)",
+      "answers": [
+        "struct('è_adiacente_a', 'sei vertici', 'v4', 'v5')",
+        "struct('è_adiacente_a', 'sei vertici', 'v4', 'v6')",
+        "struct('è_adiacente_a', 'sei vertici', 'v4', 'v2')",
+        "struct('è_adiacente_a', 'sei vertici', 'v4', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'sei vertici', 'v5', I)",
+      "answers": [
+        "struct('è_adiacente_a', 'sei vertici', 'v5', 'v1')",
+        "struct('è_adiacente_a', 'sei vertici', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4'], R)",
+      "answers": [
+        "struct('le:count', ['v4'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'sei vertici', 'v6', I)",
+      "answers": [
+        "struct('è_adiacente_a', 'sei vertici', 'v6', 'v1')",
+        "struct('è_adiacente_a', 'sei vertici', 'v6', 'v2')",
+        "struct('è_adiacente_a', 'sei vertici', 'v6', 'v3')",
+        "struct('è_adiacente_a', 'sei vertici', 'v6', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2', 'v3', 'v4'], J)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2', 'v3', 'v4'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3', 'v4'], S)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3', 'v4'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3', 'v4'], T)",
+      "answers": [
+        "struct('le:count', ['v3', 'v4'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_grado('catena aperta', D, E)",
+      "answers": [
+        "ha_grado('catena aperta', 'v1', 1)",
+        "ha_grado('catena aperta', 'v2', 2)",
+        "ha_grado('catena aperta', 'v2', 2)",
+        "ha_grado('catena aperta', 'v3', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_al_grafo('catena aperta', U)",
+      "answers": [
+        "appartiene_al_grafo('catena aperta', 'v1')",
+        "appartiene_al_grafo('catena aperta', 'v2')",
+        "appartiene_al_grafo('catena aperta', 'v2')",
+        "appartiene_al_grafo('catena aperta', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'catena aperta', V, W)",
+      "answers": [
+        "struct('è_adiacente_a', 'catena aperta', 'v1', 'v2')",
+        "struct('è_adiacente_a', 'catena aperta', 'v2', 'v3')",
+        "struct('è_adiacente_a', 'catena aperta', 'v2', 'v1')",
+        "struct('è_adiacente_a', 'catena aperta', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'catena aperta', 'v1', X)",
+      "answers": [
+        "struct('è_adiacente_a', 'catena aperta', 'v1', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2'], Y)",
+      "answers": [
+        "struct('le:count', ['v2'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'catena aperta', 'v2', X)",
+      "answers": [
+        "struct('è_adiacente_a', 'catena aperta', 'v2', 'v3')",
+        "struct('è_adiacente_a', 'catena aperta', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v3'], Y)",
+      "answers": [
+        "struct('le:count', ['v1', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v3'], Z)",
+      "answers": [
+        "struct('le:count', ['v3'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'catena aperta', 'v3', X)",
+      "answers": [
+        "struct('è_adiacente_a', 'catena aperta', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_grado('due triangoli', D, E)",
+      "answers": [
+        "ha_grado('due triangoli', 'v1', 2)",
+        "ha_grado('due triangoli', 'v2', 2)",
+        "ha_grado('due triangoli', 'v3', 2)",
+        "ha_grado('due triangoli', 'v4', 2)",
+        "ha_grado('due triangoli', 'v5', 2)",
+        "ha_grado('due triangoli', 'v6', 2)",
+        "ha_grado('due triangoli', 'v2', 2)",
+        "ha_grado('due triangoli', 'v3', 2)",
+        "ha_grado('due triangoli', 'v1', 2)",
+        "ha_grado('due triangoli', 'v5', 2)",
+        "ha_grado('due triangoli', 'v6', 2)",
+        "ha_grado('due triangoli', 'v4', 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_al_grafo('due triangoli', A1)",
+      "answers": [
+        "appartiene_al_grafo('due triangoli', 'v1')",
+        "appartiene_al_grafo('due triangoli', 'v2')",
+        "appartiene_al_grafo('due triangoli', 'v3')",
+        "appartiene_al_grafo('due triangoli', 'v4')",
+        "appartiene_al_grafo('due triangoli', 'v5')",
+        "appartiene_al_grafo('due triangoli', 'v6')",
+        "appartiene_al_grafo('due triangoli', 'v2')",
+        "appartiene_al_grafo('due triangoli', 'v3')",
+        "appartiene_al_grafo('due triangoli', 'v1')",
+        "appartiene_al_grafo('due triangoli', 'v5')",
+        "appartiene_al_grafo('due triangoli', 'v6')",
+        "appartiene_al_grafo('due triangoli', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'due triangoli', B1, C1)",
+      "answers": [
+        "struct('è_adiacente_a', 'due triangoli', 'v1', 'v2')",
+        "struct('è_adiacente_a', 'due triangoli', 'v2', 'v3')",
+        "struct('è_adiacente_a', 'due triangoli', 'v3', 'v1')",
+        "struct('è_adiacente_a', 'due triangoli', 'v4', 'v5')",
+        "struct('è_adiacente_a', 'due triangoli', 'v5', 'v6')",
+        "struct('è_adiacente_a', 'due triangoli', 'v6', 'v4')",
+        "struct('è_adiacente_a', 'due triangoli', 'v2', 'v1')",
+        "struct('è_adiacente_a', 'due triangoli', 'v3', 'v2')",
+        "struct('è_adiacente_a', 'due triangoli', 'v1', 'v3')",
+        "struct('è_adiacente_a', 'due triangoli', 'v5', 'v4')",
+        "struct('è_adiacente_a', 'due triangoli', 'v6', 'v5')",
+        "struct('è_adiacente_a', 'due triangoli', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'due triangoli', 'v1', D1)",
+      "answers": [
+        "struct('è_adiacente_a', 'due triangoli', 'v1', 'v2')",
+        "struct('è_adiacente_a', 'due triangoli', 'v1', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v2', 'v3'], E1)",
+      "answers": [
+        "struct('le:count', ['v2', 'v3'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'due triangoli', 'v2', D1)",
+      "answers": [
+        "struct('è_adiacente_a', 'due triangoli', 'v2', 'v3')",
+        "struct('è_adiacente_a', 'due triangoli', 'v2', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'due triangoli', 'v3', D1)",
+      "answers": [
+        "struct('è_adiacente_a', 'due triangoli', 'v3', 'v1')",
+        "struct('è_adiacente_a', 'due triangoli', 'v3', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v1', 'v2'], E1)",
+      "answers": [
+        "struct('le:count', ['v1', 'v2'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'due triangoli', 'v4', D1)",
+      "answers": [
+        "struct('è_adiacente_a', 'due triangoli', 'v4', 'v5')",
+        "struct('è_adiacente_a', 'due triangoli', 'v4', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'due triangoli', 'v5', D1)",
+      "answers": [
+        "struct('è_adiacente_a', 'due triangoli', 'v5', 'v6')",
+        "struct('è_adiacente_a', 'due triangoli', 'v5', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_adiacente_a', 'due triangoli', 'v6', D1)",
+      "answers": [
+        "struct('è_adiacente_a', 'due triangoli', 'v6', 'v4')",
+        "struct('è_adiacente_a', 'due triangoli', 'v6', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v4', 'v5'], E1)",
+      "answers": [
+        "struct('le:count', ['v4', 'v5'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:count', ['v5'], F1)",
+      "answers": [
+        "struct('le:count', ['v5'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'circuiti', G1, H1)",
+      "answers": [
+        "struct('le:answer', 'circuiti', 'sei vertici', 'circuito presente')",
+        "struct('le:answer', 'circuiti', 'sei vertici', 'circuito presente')",
+        "struct('le:answer', 'circuiti', 'sei vertici', 'circuito presente')",
+        "struct('le:answer', 'circuiti', 'sei vertici', 'circuito presente')",
+        "struct('le:answer', 'circuiti', 'catena aperta', 'grado dispari')",
+        "struct('le:answer', 'circuiti', 'catena aperta', 'grado dispari')",
+        "struct('le:answer', 'circuiti', 'due triangoli', 'non connesso')",
+        "struct('le:answer', 'circuiti', 'due triangoli', 'non connesso')",
+        "struct('le:answer', 'circuiti', 'due triangoli', 'non connesso')",
+        "struct('le:answer', 'circuiti', 'due triangoli', 'non connesso')",
+        "struct('le:answer', 'circuiti', 'due triangoli', 'non connesso')",
+        "struct('le:answer', 'circuiti', 'due triangoli', 'non connesso')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "il_grafo_riceve_il_verdetto('sei vertici', I1)",
+      "answers": [
+        "il_grafo_riceve_il_verdetto('sei vertici', 'circuito presente')",
+        "il_grafo_riceve_il_verdetto('sei vertici', 'circuito presente')",
+        "il_grafo_riceve_il_verdetto('sei vertici', 'circuito presente')",
+        "il_grafo_riceve_il_verdetto('sei vertici', 'circuito presente')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'sei vertici', 'v1')",
+      "answers": [
+        "struct('è_raggiungibile', 'sei vertici', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'sei vertici', 'v2')",
+      "answers": [
+        "struct('è_raggiungibile', 'sei vertici', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'sei vertici', 'v3')",
+      "answers": [
+        "struct('è_raggiungibile', 'sei vertici', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'sei vertici', 'v4')",
+      "answers": [
+        "struct('è_raggiungibile', 'sei vertici', 'v4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'sei vertici', 'v5')",
+      "answers": [
+        "struct('è_raggiungibile', 'sei vertici', 'v5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'sei vertici', 'v6')",
+      "answers": [
+        "struct('è_raggiungibile', 'sei vertici', 'v6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_al_grafo('sei vertici', 'v1')",
+      "answers": [
+        "appartiene_al_grafo('sei vertici', 'v1')",
+        "appartiene_al_grafo('sei vertici', 'v1')",
+        "appartiene_al_grafo('sei vertici', 'v1')",
+        "appartiene_al_grafo('sei vertici', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('il_grafo_riceve_il_verdetto#1', 'sei vertici', 'non connesso')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('il_grafo_riceve_il_verdetto#1', 'sei vertici', 'grado dispari')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "il_grafo_riceve_il_verdetto('catena aperta', I1)",
+      "answers": [
+        "il_grafo_riceve_il_verdetto('catena aperta', 'grado dispari')",
+        "il_grafo_riceve_il_verdetto('catena aperta', 'grado dispari')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'catena aperta', 'v1')",
+      "answers": [
+        "struct('è_raggiungibile', 'catena aperta', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'catena aperta', 'v2')",
+      "answers": [
+        "struct('è_raggiungibile', 'catena aperta', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'catena aperta', 'v3')",
+      "answers": [
+        "struct('è_raggiungibile', 'catena aperta', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_al_grafo('catena aperta', 'v1')",
+      "answers": [
+        "appartiene_al_grafo('catena aperta', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('il_grafo_riceve_il_verdetto#1', 'catena aperta', 'non connesso')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('il_grafo_riceve_il_verdetto#1', 'catena aperta', 'grado dispari')",
+      "answers": [
+        "struct('il_grafo_riceve_il_verdetto#1', 'catena aperta', 'grado dispari')",
+        "struct('il_grafo_riceve_il_verdetto#1', 'catena aperta', 'grado dispari')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "il_grafo_riceve_il_verdetto('due triangoli', I1)",
+      "answers": [
+        "il_grafo_riceve_il_verdetto('due triangoli', 'non connesso')",
+        "il_grafo_riceve_il_verdetto('due triangoli', 'non connesso')",
+        "il_grafo_riceve_il_verdetto('due triangoli', 'non connesso')",
+        "il_grafo_riceve_il_verdetto('due triangoli', 'non connesso')",
+        "il_grafo_riceve_il_verdetto('due triangoli', 'non connesso')",
+        "il_grafo_riceve_il_verdetto('due triangoli', 'non connesso')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'due triangoli', 'v1')",
+      "answers": [
+        "struct('è_raggiungibile', 'due triangoli', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'due triangoli', 'v2')",
+      "answers": [
+        "struct('è_raggiungibile', 'due triangoli', 'v2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'due triangoli', 'v3')",
+      "answers": [
+        "struct('è_raggiungibile', 'due triangoli', 'v3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'due triangoli', 'v4')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'due triangoli', 'v5')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', 'due triangoli', 'v6')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_al_grafo('due triangoli', 'v1')",
+      "answers": [
+        "appartiene_al_grafo('due triangoli', 'v1')",
+        "appartiene_al_grafo('due triangoli', 'v1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('il_grafo_riceve_il_verdetto#1', 'due triangoli', 'non connesso')",
+      "answers": [
+        "struct('il_grafo_riceve_il_verdetto#1', 'due triangoli', 'non connesso')",
+        "struct('il_grafo_riceve_il_verdetto#1', 'due triangoli', 'non connesso')",
+        "struct('il_grafo_riceve_il_verdetto#1', 'due triangoli', 'non connesso')",
+        "struct('il_grafo_riceve_il_verdetto#1', 'due triangoli', 'non connesso')",
+        "struct('il_grafo_riceve_il_verdetto#1', 'due triangoli', 'non connesso')",
+        "struct('il_grafo_riceve_il_verdetto#1', 'due triangoli', 'non connesso')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('è_raggiungibile', J1, K1)",
+      "answers": [
+        "struct('è_raggiungibile', 'sei vertici', 'v1')",
+        "struct('è_raggiungibile', 'catena aperta', 'v1')",
+        "struct('è_raggiungibile', 'due triangoli', 'v1')",
+        "struct('è_raggiungibile', 'sei vertici', 'v2')",
+        "struct('è_raggiungibile', 'sei vertici', 'v3')",
+        "struct('è_raggiungibile', 'sei vertici', 'v5')",
+        "struct('è_raggiungibile', 'sei vertici', 'v6')",
+        "struct('è_raggiungibile', 'catena aperta', 'v2')",
+        "struct('è_raggiungibile', 'due triangoli', 'v2')",
+        "struct('è_raggiungibile', 'due triangoli', 'v3')",
+        "struct('è_raggiungibile', 'sei vertici', 'v4')",
+        "struct('è_raggiungibile', 'catena aperta', 'v3')"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 *Float arithmetic with a power gives the activity left after two half-lives.*
 
-[radioactive-decay-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/radioactive-decay-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/radioactive-decay-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/radioactive-decay-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/radioactive-decay-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=radioactive-decay-pl)
+[radioactive-decay-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/radioactive-decay-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/radioactive-decay-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/radioactive-decay-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/radioactive-decay-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=radioactive-decay-pl)
 
 ## The question
 
@@ -62,5 +62,5 @@ with the same float operations.
 ```sh
 node bin/eyemind.js examples/radioactive-decay-pl.pl
 node bin/eyemind.js --proof examples/radioactive-decay-pl.pl
-node bin/eyemind.js --check-proof examples/proof/radioactive-decay-pl.js examples/radioactive-decay-pl.pl
+node bin/eyemind.js --check-proof examples/proof/radioactive-decay-pl.jsonld examples/radioactive-decay-pl.pl
 ```

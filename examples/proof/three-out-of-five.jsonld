@@ -1,0 +1,556 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/review#complete_submission'), iri('http://example.org/review#score'), 5, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/review#empty_submission'), iri('http://example.org/review#score'), 0, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/review#near_miss'), iri('http://example.org/review#score'), 2, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/review#sample'), iri('http://example.org/review#score'), 3, 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/review#complete_submission'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/review#Qualified'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('http://example.org/review#sample'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/review#Qualified'), 'default_graph')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('http://example.org/review#complete_submission'), iri('http://example.org/review#score'), 5, 'default_graph')",
+        "result_rdf(iri('http://example.org/review#empty_submission'), iri('http://example.org/review#score'), 0, 'default_graph')",
+        "result_rdf(iri('http://example.org/review#near_miss'), iri('http://example.org/review#score'), 2, 'default_graph')",
+        "result_rdf(iri('http://example.org/review#sample'), iri('http://example.org/review#score'), 3, 'default_graph')",
+        "result_rdf(iri('http://example.org/review#complete_submission'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/review#Qualified'), 'default_graph')",
+        "result_rdf(iri('http://example.org/review#sample'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/review#Qualified'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "checklist_score(E, F)",
+      "answers": [
+        "checklist_score(iri('http://example.org/review#complete_submission'), 5)",
+        "checklist_score(iri('http://example.org/review#empty_submission'), 0)",
+        "checklist_score(iri('http://example.org/review#near_miss'), 2)",
+        "checklist_score(iri('http://example.org/review#sample'), 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "on(bnode('three-out-of-five.jsonld#2', 'c14n3'), G)",
+      "answers": [
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n3'), 1)",
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n3'), 2)",
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n3'), 3)",
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n3'), 4)",
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n3'), 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "on(bnode('three-out-of-five.jsonld#2', 'c14n4'), H)",
+      "answers": [
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n4'), 2)",
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n4'), 3)",
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n4'), 4)",
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n4'), 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "on(bnode('three-out-of-five.jsonld#2', 'c14n2'), I)",
+      "answers": [
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n2'), 3)",
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n2'), 4)",
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n2'), 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "on(bnode('three-out-of-five.jsonld#2', 'c14n0'), J)",
+      "answers": [
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n0'), 4)",
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n0'), 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "on(bnode('three-out-of-five.jsonld#2', 'c14n1'), K)",
+      "answers": [
+        "on(bnode('three-out-of-five.jsonld#2', 'c14n1'), 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "on(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), L)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(1, iri('http://example.org/review#complete_submission'))",
+      "answers": [
+        "ls_pattern1(1, iri('http://example.org/review#complete_submission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(2, iri('http://example.org/review#complete_submission'))",
+      "answers": [
+        "ls_pattern1(2, iri('http://example.org/review#complete_submission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(3, iri('http://example.org/review#complete_submission'))",
+      "answers": [
+        "ls_pattern1(3, iri('http://example.org/review#complete_submission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(4, iri('http://example.org/review#complete_submission'))",
+      "answers": [
+        "ls_pattern1(4, iri('http://example.org/review#complete_submission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(5, iri('http://example.org/review#complete_submission'))",
+      "answers": [
+        "ls_pattern1(5, iri('http://example.org/review#complete_submission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([1, 2, 3, 4, 5], M)",
+      "answers": [
+        "srl_count([1, 2, 3, 4, 5], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([1, 2, 3, 4, 5], N)",
+      "answers": [
+        "srl_length([1, 2, 3, 4, 5], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([1, 2, 3, 4, 5], 0, O)",
+      "answers": [
+        "srl_length_([1, 2, 3, 4, 5], 0, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([2, 3, 4, 5], 1, P)",
+      "answers": [
+        "srl_length_([2, 3, 4, 5], 1, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([3, 4, 5], 2, Q)",
+      "answers": [
+        "srl_length_([3, 4, 5], 2, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([4, 5], 3, R)",
+      "answers": [
+        "srl_length_([4, 5], 3, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([5], 4, S)",
+      "answers": [
+        "srl_length_([5], 4, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 5, T)",
+      "answers": [
+        "srl_length_([], 5, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(1, iri('http://example.org/review#empty_submission'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(2, iri('http://example.org/review#empty_submission'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(3, iri('http://example.org/review#empty_submission'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(4, iri('http://example.org/review#empty_submission'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(5, iri('http://example.org/review#empty_submission'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([], M)",
+      "answers": [
+        "srl_count([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([], U)",
+      "answers": [
+        "srl_length([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 0, V)",
+      "answers": [
+        "srl_length_([], 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(1, iri('http://example.org/review#near_miss'))",
+      "answers": [
+        "ls_pattern1(1, iri('http://example.org/review#near_miss'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(2, iri('http://example.org/review#near_miss'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(3, iri('http://example.org/review#near_miss'))",
+      "answers": [
+        "ls_pattern1(3, iri('http://example.org/review#near_miss'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(4, iri('http://example.org/review#near_miss'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(5, iri('http://example.org/review#near_miss'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([1, 3], M)",
+      "answers": [
+        "srl_count([1, 3], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([1, 3], W)",
+      "answers": [
+        "srl_length([1, 3], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([1, 3], 0, X)",
+      "answers": [
+        "srl_length_([1, 3], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([3], 1, Y)",
+      "answers": [
+        "srl_length_([3], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 2, Z)",
+      "answers": [
+        "srl_length_([], 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(1, iri('http://example.org/review#sample'))",
+      "answers": [
+        "ls_pattern1(1, iri('http://example.org/review#sample'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(2, iri('http://example.org/review#sample'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(3, iri('http://example.org/review#sample'))",
+      "answers": [
+        "ls_pattern1(3, iri('http://example.org/review#sample'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(4, iri('http://example.org/review#sample'))",
+      "answers": [
+        "ls_pattern1(4, iri('http://example.org/review#sample'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_pattern1(5, iri('http://example.org/review#sample'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_count([1, 3, 4], M)",
+      "answers": [
+        "srl_count([1, 3, 4], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length([1, 3, 4], A1)",
+      "answers": [
+        "srl_length([1, 3, 4], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([1, 3, 4], 0, B1)",
+      "answers": [
+        "srl_length_([1, 3, 4], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([3, 4], 1, C1)",
+      "answers": [
+        "srl_length_([3, 4], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([4], 2, D1)",
+      "answers": [
+        "srl_length_([4], 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 3, E1)",
+      "answers": [
+        "srl_length_([], 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/review#complete_submission'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/review#complete_submission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/review#complete_submission'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/review#complete_submission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/review#complete_submission'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/review#complete_submission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/review#complete_submission')",
+      "answers": [
+        "ls_iri_text('http://example.org/review#complete_submission')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(5)",
+      "answers": [
+        "ls_object(5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/review#empty_submission'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/review#empty_submission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/review#empty_submission'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/review#empty_submission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/review#empty_submission'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/review#empty_submission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/review#empty_submission')",
+      "answers": [
+        "ls_iri_text('http://example.org/review#empty_submission')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(0)",
+      "answers": [
+        "ls_object(0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/review#near_miss'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/review#near_miss'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/review#near_miss'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/review#near_miss'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/review#near_miss'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/review#near_miss'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/review#near_miss')",
+      "answers": [
+        "ls_iri_text('http://example.org/review#near_miss')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(2)",
+      "answers": [
+        "ls_object(2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(iri('http://example.org/review#sample'))",
+      "answers": [
+        "ls_subject(iri('http://example.org/review#sample'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('http://example.org/review#sample'))",
+      "answers": [
+        "ls_resource(iri('http://example.org/review#sample'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('http://example.org/review#sample'))",
+      "answers": [
+        "ls_iri(iri('http://example.org/review#sample'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('http://example.org/review#sample')",
+      "answers": [
+        "ls_iri_text('http://example.org/review#sample')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(3)",
+      "answers": [
+        "ls_object(3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(3)",
+      "answers": []
+    }
+  ]
+}

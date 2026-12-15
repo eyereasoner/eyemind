@@ -1,0 +1,54 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'preguntas', 'catálogo de investigación', ['instancias de', iri('https://example.org/research-catalog#Study')], 'individuos')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'preguntas', 'catálogo de investigación', ['instancias de', iri('https://example.org/research-catalog#Replication')], 'individuos')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'preguntas', 'catálogo de investigación', ['instancias de', iri('https://example.org/research-catalog#Dataset')], 'individuos')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'preguntas', 'catálogo de investigación', ['distinguir', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definición')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'preguntas', 'catálogo de investigación', ['pares relacionados', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'pares')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'preguntas', 'catálogo de investigación', ['enlaces inversos', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'pares correspondientes')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'preguntas', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'preguntas', 'catálogo de investigación', ['instancias de', iri('https://example.org/research-catalog#Study')], 'individuos')",
+        "struct('le:answer', 'preguntas', 'catálogo de investigación', ['instancias de', iri('https://example.org/research-catalog#Replication')], 'individuos')",
+        "struct('le:answer', 'preguntas', 'catálogo de investigación', ['instancias de', iri('https://example.org/research-catalog#Dataset')], 'individuos')",
+        "struct('le:answer', 'preguntas', 'catálogo de investigación', ['distinguir', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definición')",
+        "struct('le:answer', 'preguntas', 'catálogo de investigación', ['pares relacionados', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'pares')",
+        "struct('le:answer', 'preguntas', 'catálogo de investigación', ['enlaces inversos', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'pares correspondientes')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('la_ontología_propone_la_pregunta_con_forma_de_respuesta', 'catálogo de investigación', D, E)",
+      "answers": [
+        "struct('la_ontología_propone_la_pregunta_con_forma_de_respuesta', 'catálogo de investigación', ['instancias de', iri('https://example.org/research-catalog#Study')], 'individuos')",
+        "struct('la_ontología_propone_la_pregunta_con_forma_de_respuesta', 'catálogo de investigación', ['instancias de', iri('https://example.org/research-catalog#Replication')], 'individuos')",
+        "struct('la_ontología_propone_la_pregunta_con_forma_de_respuesta', 'catálogo de investigación', ['instancias de', iri('https://example.org/research-catalog#Dataset')], 'individuos')",
+        "struct('la_ontología_propone_la_pregunta_con_forma_de_respuesta', 'catálogo de investigación', ['distinguir', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definición')",
+        "struct('la_ontología_propone_la_pregunta_con_forma_de_respuesta', 'catálogo de investigación', ['pares relacionados', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'pares')",
+        "struct('la_ontología_propone_la_pregunta_con_forma_de_respuesta', 'catálogo de investigación', ['enlaces inversos', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'pares correspondientes')"
+      ]
+    }
+  ]
+}

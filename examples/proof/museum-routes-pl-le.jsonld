@@ -1,0 +1,390 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'trasy', 'otwarte drzwi', 'wejście', 'dziedziniec', 'galeria')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'trasy', 'otwarte drzwi', 'dziedziniec', 'sala wschodnia', 'sala zachodnia')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'trasy', 'otwarte drzwi', 'galeria', 'sala zachodnia', 'atrium')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'trasy', 'zamknięte atrium', 'wejście', 'dziedziniec', 'galeria')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'trasy', 'zamknięte atrium', 'dziedziniec', 'sala wschodnia', 'sala zachodnia')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'trasy', 'zamknięte atrium', 'galeria', 'sala zachodnia', 'atrium')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'dostęp', 'otwarte drzwi')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'sala wschodnia')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'otwarte drzwi'"
+        },
+        {
+          "variable": "X",
+          "value": "'sala wschodnia'"
+        }
+      ],
+      "uses": [
+        "ma_otwarte_drzwi_do_wystawy('otwarte drzwi', 'sala wschodnia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'sala wschodnia')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'zamknięte atrium'"
+        },
+        {
+          "variable": "X",
+          "value": "'sala wschodnia'"
+        }
+      ],
+      "uses": [
+        "ma_otwarte_drzwi_do_wystawy('zamknięte atrium', 'sala wschodnia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'sala zachodnia')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'otwarte drzwi'"
+        },
+        {
+          "variable": "X",
+          "value": "'sala zachodnia'"
+        }
+      ],
+      "uses": [
+        "ma_otwarte_drzwi_do_wystawy('otwarte drzwi', 'sala zachodnia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'sala zachodnia')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'zamknięte atrium'"
+        },
+        {
+          "variable": "X",
+          "value": "'sala zachodnia'"
+        }
+      ],
+      "uses": [
+        "ma_otwarte_drzwi_do_wystawy('zamknięte atrium', 'sala zachodnia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'atrium')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'otwarte drzwi'"
+        },
+        {
+          "variable": "X",
+          "value": "'atrium'"
+        }
+      ],
+      "uses": [
+        "ma_otwarte_drzwi_do_wystawy('otwarte drzwi', 'atrium')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'dziedziniec')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'otwarte drzwi'"
+        },
+        {
+          "variable": "X",
+          "value": "'dziedziniec'"
+        },
+        {
+          "variable": "Y",
+          "value": "'sala wschodnia'"
+        },
+        {
+          "variable": "Z",
+          "value": "'sala zachodnia'"
+        }
+      ],
+      "uses": [
+        "prowadzi_do_lub_do('otwarte drzwi', 'dziedziniec', 'sala wschodnia', 'sala zachodnia')",
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'sala wschodnia')",
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'sala zachodnia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'dziedziniec')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'zamknięte atrium'"
+        },
+        {
+          "variable": "X",
+          "value": "'dziedziniec'"
+        },
+        {
+          "variable": "Y",
+          "value": "'sala wschodnia'"
+        },
+        {
+          "variable": "Z",
+          "value": "'sala zachodnia'"
+        }
+      ],
+      "uses": [
+        "prowadzi_do_lub_do('zamknięte atrium', 'dziedziniec', 'sala wschodnia', 'sala zachodnia')",
+        "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'sala wschodnia')",
+        "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'sala zachodnia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'galeria')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'otwarte drzwi'"
+        },
+        {
+          "variable": "X",
+          "value": "'galeria'"
+        },
+        {
+          "variable": "Y",
+          "value": "'sala zachodnia'"
+        },
+        {
+          "variable": "Z",
+          "value": "'atrium'"
+        }
+      ],
+      "uses": [
+        "prowadzi_do_lub_do('otwarte drzwi', 'galeria', 'sala zachodnia', 'atrium')",
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'sala zachodnia')",
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'atrium')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'wejście')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Scenario",
+          "value": "'otwarte drzwi'"
+        },
+        {
+          "variable": "X",
+          "value": "'wejście'"
+        },
+        {
+          "variable": "Y",
+          "value": "'dziedziniec'"
+        },
+        {
+          "variable": "Z",
+          "value": "'galeria'"
+        }
+      ],
+      "uses": [
+        "prowadzi_do_lub_do('otwarte drzwi', 'wejście', 'dziedziniec', 'galeria')",
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'dziedziniec')",
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'galeria')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('daje_dostęp_do_wystawy', A, B)",
+      "facts": [
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'sala wschodnia')",
+        "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'sala wschodnia')",
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'sala zachodnia')",
+        "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'sala zachodnia')",
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'atrium')",
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'dziedziniec')",
+        "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'dziedziniec')",
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'galeria')",
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'wejście')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'trasy', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'trasy', 'otwarte drzwi', 'wejście', 'dziedziniec', 'galeria')",
+        "struct('le:answer', 'trasy', 'otwarte drzwi', 'dziedziniec', 'sala wschodnia', 'sala zachodnia')",
+        "struct('le:answer', 'trasy', 'otwarte drzwi', 'galeria', 'sala zachodnia', 'atrium')",
+        "struct('le:answer', 'trasy', 'zamknięte atrium', 'wejście', 'dziedziniec', 'galeria')",
+        "struct('le:answer', 'trasy', 'zamknięte atrium', 'dziedziniec', 'sala wschodnia', 'sala zachodnia')",
+        "struct('le:answer', 'trasy', 'zamknięte atrium', 'galeria', 'sala zachodnia', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prowadzi_do_lub_do('otwarte drzwi', E, F, G)",
+      "answers": [
+        "prowadzi_do_lub_do('otwarte drzwi', 'wejście', 'dziedziniec', 'galeria')",
+        "prowadzi_do_lub_do('otwarte drzwi', 'dziedziniec', 'sala wschodnia', 'sala zachodnia')",
+        "prowadzi_do_lub_do('otwarte drzwi', 'galeria', 'sala zachodnia', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prowadzi_do_lub_do('zamknięte atrium', E, F, G)",
+      "answers": [
+        "prowadzi_do_lub_do('zamknięte atrium', 'wejście', 'dziedziniec', 'galeria')",
+        "prowadzi_do_lub_do('zamknięte atrium', 'dziedziniec', 'sala wschodnia', 'sala zachodnia')",
+        "prowadzi_do_lub_do('zamknięte atrium', 'galeria', 'sala zachodnia', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'dostęp', H)",
+      "answers": [
+        "struct('le:answer', 'dostęp', 'otwarte drzwi')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dociera_do_wystawy_każdą_trasą', 'otwarte drzwi', 'alex')",
+      "answers": [
+        "struct('dociera_do_wystawy_każdą_trasą', 'otwarte drzwi', 'alex')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'wejście')",
+      "answers": [
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'wejście')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('dociera_do_wystawy_każdą_trasą', 'zamknięte atrium', 'alex')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'wejście')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prowadzi_do_lub_do(I, J, K, L)",
+      "answers": [
+        "prowadzi_do_lub_do('otwarte drzwi', 'wejście', 'dziedziniec', 'galeria')",
+        "prowadzi_do_lub_do('zamknięte atrium', 'wejście', 'dziedziniec', 'galeria')",
+        "prowadzi_do_lub_do('otwarte drzwi', 'dziedziniec', 'sala wschodnia', 'sala zachodnia')",
+        "prowadzi_do_lub_do('zamknięte atrium', 'dziedziniec', 'sala wschodnia', 'sala zachodnia')",
+        "prowadzi_do_lub_do('otwarte drzwi', 'galeria', 'sala zachodnia', 'atrium')",
+        "prowadzi_do_lub_do('zamknięte atrium', 'galeria', 'sala zachodnia', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'dziedziniec')",
+      "answers": [
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'dziedziniec')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'galeria')",
+      "answers": [
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'galeria')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'dziedziniec')",
+      "answers": [
+        "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'dziedziniec')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'galeria')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'sala wschodnia')",
+      "answers": [
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'sala wschodnia')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'sala zachodnia')",
+      "answers": [
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'sala zachodnia')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'sala wschodnia')",
+      "answers": [
+        "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'sala wschodnia')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'sala zachodnia')",
+      "answers": [
+        "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'sala zachodnia')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'atrium')",
+      "answers": [
+        "struct('daje_dostęp_do_wystawy', 'otwarte drzwi', 'atrium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('daje_dostęp_do_wystawy', 'zamknięte atrium', 'atrium')",
+      "answers": []
+    }
+  ]
+}

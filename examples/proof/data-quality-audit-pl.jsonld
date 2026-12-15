@@ -1,0 +1,3608 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [customer('c2'), 'empty_email'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [order('o3'), duplicate_key('r09', 'r10')])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [customer('c3'), 'missing_email'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [order('o2'), unknown_customer('c9')])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [order('o3'), invalid_amount(-5)])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [record('r11'), unsupported_shape('shipment', 1)])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['customer_count', 3])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['finding_count', 7])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 11)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 12)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 13)"
+    },
+    {
+      "@type": "Step",
+      "fact": "finding(customer('c2'), 'empty_email')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'r06'"
+        },
+        {
+          "variable": "Id",
+          "value": "'c2'"
+        }
+      ],
+      "uses": [
+        "record('r06', email('c2', struct('$string', '')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "finding(customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org')))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r04'"
+        },
+        {
+          "variable": "Id",
+          "value": "'c1'"
+        },
+        {
+          "variable": "Left",
+          "value": "struct('$string', 'ada@example.org')"
+        },
+        {
+          "variable": "Other",
+          "value": "'r05'"
+        },
+        {
+          "variable": "Right",
+          "value": "struct('$string', 'ada.new@example.org')"
+        }
+      ],
+      "uses": [
+        "record('r04', email('c1', struct('$string', 'ada@example.org')))",
+        "record('r05', email('c1', struct('$string', 'ada.new@example.org')))",
+        "struct('$pl:lex', 'r04', 'r05', '<')",
+        "not_unify(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "finding(order('o3'), duplicate_key('r09', 'r10'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r09'"
+        },
+        {
+          "variable": "Id",
+          "value": "'o3'"
+        },
+        {
+          "variable": "_0",
+          "value": "'c2'"
+        },
+        {
+          "variable": "_1",
+          "value": "-5"
+        },
+        {
+          "variable": "Other",
+          "value": "'r10'"
+        },
+        {
+          "variable": "_2",
+          "value": "'c2'"
+        },
+        {
+          "variable": "_3",
+          "value": "9"
+        }
+      ],
+      "uses": [
+        "record('r09', order('o3', 'c2', -5))",
+        "record('r10', order('o3', 'c2', 9))",
+        "struct('$pl:lex', 'r09', 'r10', '<')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "finding(customer('c3'), 'missing_email')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "Id",
+          "value": "'c3'"
+        }
+      ],
+      "uses": [
+        "customer('c3')",
+        "not(has_email('c3'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "customer('c3')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'r03'"
+        },
+        {
+          "variable": "Id",
+          "value": "'c3'"
+        },
+        {
+          "variable": "_1",
+          "value": "struct('$string', 'Mira')"
+        }
+      ],
+      "uses": [
+        "record('r03', customer('c3', struct('$string', 'Mira')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "finding(order('o2'), unknown_customer('c9'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'r08'"
+        },
+        {
+          "variable": "Id",
+          "value": "'o2'"
+        },
+        {
+          "variable": "Customer",
+          "value": "'c9'"
+        },
+        {
+          "variable": "_1",
+          "value": "45"
+        }
+      ],
+      "uses": [
+        "record('r08', order('o2', 'c9', 45))",
+        "not(customer('c9'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "finding(order('o3'), invalid_amount(-5))",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'r09'"
+        },
+        {
+          "variable": "Id",
+          "value": "'o3'"
+        },
+        {
+          "variable": "_1",
+          "value": "'c2'"
+        },
+        {
+          "variable": "Amount",
+          "value": "-5"
+        },
+        {
+          "variable": "_2",
+          "value": "-5"
+        }
+      ],
+      "uses": [
+        "record('r09', order('o3', 'c2', -5))",
+        "once(or(and(is_number(-5), unify(-5, -5)), struct('$pl:eval', -5, -5)))",
+        "lt(-5, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "finding(record('r11'), unsupported_shape('shipment', 1))",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r11'"
+        },
+        {
+          "variable": "Name",
+          "value": "'shipment'"
+        },
+        {
+          "variable": "Arity",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "record_shape('r11', 'shipment', 1)",
+        "not(allowed_shape('shipment', 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "record_shape('r11', 'shipment', 1)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r11'"
+        },
+        {
+          "variable": "Term",
+          "value": "shipment('o1')"
+        },
+        {
+          "variable": "Name",
+          "value": "'shipment'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['o1']"
+        },
+        {
+          "variable": "Arity",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "record('r11', shipment('o1'))",
+        "struct('$pl:univ', shipment('o1'), ['shipment', 'o1'])",
+        "length(['o1'], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['o1'], 1)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'o1', [])",
+        "length([], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'o1', [])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['o1'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['o1'])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r11'"
+        },
+        {
+          "variable": "Term",
+          "value": "shipment('o1')"
+        },
+        {
+          "variable": "Name",
+          "value": "'shipment'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['o1']"
+        }
+      ],
+      "uses": [
+        "record('r11', shipment('o1'))",
+        "struct('$pl:univ', shipment('o1'), ['shipment', 'o1'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([], 0)",
+      "by": "clause(15)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "record_shape('r01', 'customer', 2)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r01'"
+        },
+        {
+          "variable": "Term",
+          "value": "customer('c1', struct('$string', 'Ada'))"
+        },
+        {
+          "variable": "Name",
+          "value": "'customer'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['c1', struct('$string', 'Ada')]"
+        },
+        {
+          "variable": "Arity",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "record('r01', customer('c1', struct('$string', 'Ada')))",
+        "struct('$pl:univ', customer('c1', struct('$string', 'Ada')), ['customer', 'c1', struct('$string', 'Ada')])",
+        "length(['c1', struct('$string', 'Ada')], 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['c1', struct('$string', 'Ada')], 2)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'Ada')]"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c1', [struct('$string', 'Ada')])",
+        "length([struct('$string', 'Ada')], 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'c1', [struct('$string', 'Ada')])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'Ada')]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['c1', struct('$string', 'Ada')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['c1', struct('$string', 'Ada')])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r01'"
+        },
+        {
+          "variable": "Term",
+          "value": "customer('c1', struct('$string', 'Ada'))"
+        },
+        {
+          "variable": "Name",
+          "value": "'customer'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['c1', struct('$string', 'Ada')]"
+        }
+      ],
+      "uses": [
+        "record('r01', customer('c1', struct('$string', 'Ada')))",
+        "struct('$pl:univ', customer('c1', struct('$string', 'Ada')), ['customer', 'c1', struct('$string', 'Ada')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([struct('$string', 'Ada')], 1)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "struct('$string', 'Ada')"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', struct('$string', 'Ada'), [])",
+        "length([], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', struct('$string', 'Ada'), [])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "struct('$string', 'Ada')"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [struct('$string', 'Ada')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [struct('$string', 'Ada')])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'Ada')]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c1', [struct('$string', 'Ada')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "record_shape('r02', 'customer', 2)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r02'"
+        },
+        {
+          "variable": "Term",
+          "value": "customer('c2', struct('$string', 'Lin'))"
+        },
+        {
+          "variable": "Name",
+          "value": "'customer'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['c2', struct('$string', 'Lin')]"
+        },
+        {
+          "variable": "Arity",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "record('r02', customer('c2', struct('$string', 'Lin')))",
+        "struct('$pl:univ', customer('c2', struct('$string', 'Lin')), ['customer', 'c2', struct('$string', 'Lin')])",
+        "length(['c2', struct('$string', 'Lin')], 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['c2', struct('$string', 'Lin')], 2)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'Lin')]"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c2', [struct('$string', 'Lin')])",
+        "length([struct('$string', 'Lin')], 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'c2', [struct('$string', 'Lin')])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'Lin')]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['c2', struct('$string', 'Lin')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['c2', struct('$string', 'Lin')])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r02'"
+        },
+        {
+          "variable": "Term",
+          "value": "customer('c2', struct('$string', 'Lin'))"
+        },
+        {
+          "variable": "Name",
+          "value": "'customer'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['c2', struct('$string', 'Lin')]"
+        }
+      ],
+      "uses": [
+        "record('r02', customer('c2', struct('$string', 'Lin')))",
+        "struct('$pl:univ', customer('c2', struct('$string', 'Lin')), ['customer', 'c2', struct('$string', 'Lin')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([struct('$string', 'Lin')], 1)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "struct('$string', 'Lin')"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', struct('$string', 'Lin'), [])",
+        "length([], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', struct('$string', 'Lin'), [])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "struct('$string', 'Lin')"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [struct('$string', 'Lin')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [struct('$string', 'Lin')])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'Lin')]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c2', [struct('$string', 'Lin')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "record_shape('r03', 'customer', 2)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r03'"
+        },
+        {
+          "variable": "Term",
+          "value": "customer('c3', struct('$string', 'Mira'))"
+        },
+        {
+          "variable": "Name",
+          "value": "'customer'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['c3', struct('$string', 'Mira')]"
+        },
+        {
+          "variable": "Arity",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "record('r03', customer('c3', struct('$string', 'Mira')))",
+        "struct('$pl:univ', customer('c3', struct('$string', 'Mira')), ['customer', 'c3', struct('$string', 'Mira')])",
+        "length(['c3', struct('$string', 'Mira')], 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['c3', struct('$string', 'Mira')], 2)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'Mira')]"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c3', [struct('$string', 'Mira')])",
+        "length([struct('$string', 'Mira')], 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'c3', [struct('$string', 'Mira')])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'Mira')]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['c3', struct('$string', 'Mira')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['c3', struct('$string', 'Mira')])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r03'"
+        },
+        {
+          "variable": "Term",
+          "value": "customer('c3', struct('$string', 'Mira'))"
+        },
+        {
+          "variable": "Name",
+          "value": "'customer'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['c3', struct('$string', 'Mira')]"
+        }
+      ],
+      "uses": [
+        "record('r03', customer('c3', struct('$string', 'Mira')))",
+        "struct('$pl:univ', customer('c3', struct('$string', 'Mira')), ['customer', 'c3', struct('$string', 'Mira')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([struct('$string', 'Mira')], 1)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "struct('$string', 'Mira')"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', struct('$string', 'Mira'), [])",
+        "length([], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', struct('$string', 'Mira'), [])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "struct('$string', 'Mira')"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [struct('$string', 'Mira')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [struct('$string', 'Mira')])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'Mira')]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c3', [struct('$string', 'Mira')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "record_shape('r04', 'email', 2)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r04'"
+        },
+        {
+          "variable": "Term",
+          "value": "email('c1', struct('$string', 'ada@example.org'))"
+        },
+        {
+          "variable": "Name",
+          "value": "'email'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['c1', struct('$string', 'ada@example.org')]"
+        },
+        {
+          "variable": "Arity",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "record('r04', email('c1', struct('$string', 'ada@example.org')))",
+        "struct('$pl:univ', email('c1', struct('$string', 'ada@example.org')), ['email', 'c1', struct('$string', 'ada@example.org')])",
+        "length(['c1', struct('$string', 'ada@example.org')], 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['c1', struct('$string', 'ada@example.org')], 2)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'ada@example.org')]"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c1', [struct('$string', 'ada@example.org')])",
+        "length([struct('$string', 'ada@example.org')], 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'c1', [struct('$string', 'ada@example.org')])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'ada@example.org')]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['c1', struct('$string', 'ada@example.org')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['c1', struct('$string', 'ada@example.org')])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r04'"
+        },
+        {
+          "variable": "Term",
+          "value": "email('c1', struct('$string', 'ada@example.org'))"
+        },
+        {
+          "variable": "Name",
+          "value": "'email'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['c1', struct('$string', 'ada@example.org')]"
+        }
+      ],
+      "uses": [
+        "record('r04', email('c1', struct('$string', 'ada@example.org')))",
+        "struct('$pl:univ', email('c1', struct('$string', 'ada@example.org')), ['email', 'c1', struct('$string', 'ada@example.org')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([struct('$string', 'ada@example.org')], 1)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "struct('$string', 'ada@example.org')"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', struct('$string', 'ada@example.org'), [])",
+        "length([], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', struct('$string', 'ada@example.org'), [])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "struct('$string', 'ada@example.org')"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [struct('$string', 'ada@example.org')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [struct('$string', 'ada@example.org')])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'ada@example.org')]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c1', [struct('$string', 'ada@example.org')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "record_shape('r05', 'email', 2)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r05'"
+        },
+        {
+          "variable": "Term",
+          "value": "email('c1', struct('$string', 'ada.new@example.org'))"
+        },
+        {
+          "variable": "Name",
+          "value": "'email'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['c1', struct('$string', 'ada.new@example.org')]"
+        },
+        {
+          "variable": "Arity",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "record('r05', email('c1', struct('$string', 'ada.new@example.org')))",
+        "struct('$pl:univ', email('c1', struct('$string', 'ada.new@example.org')), ['email', 'c1', struct('$string', 'ada.new@example.org')])",
+        "length(['c1', struct('$string', 'ada.new@example.org')], 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['c1', struct('$string', 'ada.new@example.org')], 2)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'ada.new@example.org')]"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c1', [struct('$string', 'ada.new@example.org')])",
+        "length([struct('$string', 'ada.new@example.org')], 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'c1', [struct('$string', 'ada.new@example.org')])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'ada.new@example.org')]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['c1', struct('$string', 'ada.new@example.org')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['c1', struct('$string', 'ada.new@example.org')])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r05'"
+        },
+        {
+          "variable": "Term",
+          "value": "email('c1', struct('$string', 'ada.new@example.org'))"
+        },
+        {
+          "variable": "Name",
+          "value": "'email'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['c1', struct('$string', 'ada.new@example.org')]"
+        }
+      ],
+      "uses": [
+        "record('r05', email('c1', struct('$string', 'ada.new@example.org')))",
+        "struct('$pl:univ', email('c1', struct('$string', 'ada.new@example.org')), ['email', 'c1', struct('$string', 'ada.new@example.org')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([struct('$string', 'ada.new@example.org')], 1)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "struct('$string', 'ada.new@example.org')"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', struct('$string', 'ada.new@example.org'), [])",
+        "length([], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', struct('$string', 'ada.new@example.org'), [])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "struct('$string', 'ada.new@example.org')"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [struct('$string', 'ada.new@example.org')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [struct('$string', 'ada.new@example.org')])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', 'ada.new@example.org')]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c1', [struct('$string', 'ada.new@example.org')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "record_shape('r06', 'email', 2)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r06'"
+        },
+        {
+          "variable": "Term",
+          "value": "email('c2', struct('$string', ''))"
+        },
+        {
+          "variable": "Name",
+          "value": "'email'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['c2', struct('$string', '')]"
+        },
+        {
+          "variable": "Arity",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "record('r06', email('c2', struct('$string', '')))",
+        "struct('$pl:univ', email('c2', struct('$string', '')), ['email', 'c2', struct('$string', '')])",
+        "length(['c2', struct('$string', '')], 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['c2', struct('$string', '')], 2)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', '')]"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c2', [struct('$string', '')])",
+        "length([struct('$string', '')], 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'c2', [struct('$string', '')])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', '')]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['c2', struct('$string', '')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['c2', struct('$string', '')])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r06'"
+        },
+        {
+          "variable": "Term",
+          "value": "email('c2', struct('$string', ''))"
+        },
+        {
+          "variable": "Name",
+          "value": "'email'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['c2', struct('$string', '')]"
+        }
+      ],
+      "uses": [
+        "record('r06', email('c2', struct('$string', '')))",
+        "struct('$pl:univ', email('c2', struct('$string', '')), ['email', 'c2', struct('$string', '')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([struct('$string', '')], 1)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "struct('$string', '')"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', struct('$string', ''), [])",
+        "length([], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', struct('$string', ''), [])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "struct('$string', '')"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [struct('$string', '')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [struct('$string', '')])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[struct('$string', '')]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c2', [struct('$string', '')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "record_shape('r07', 'order', 3)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r07'"
+        },
+        {
+          "variable": "Term",
+          "value": "order('o1', 'c1', 120)"
+        },
+        {
+          "variable": "Name",
+          "value": "'order'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['o1', 'c1', 120]"
+        },
+        {
+          "variable": "Arity",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "record('r07', order('o1', 'c1', 120))",
+        "struct('$pl:univ', order('o1', 'c1', 120), ['order', 'o1', 'c1', 120])",
+        "length(['o1', 'c1', 120], 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['o1', 'c1', 120], 3)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['c1', 120]"
+        },
+        {
+          "variable": "Previous",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'o1', ['c1', 120])",
+        "length(['c1', 120], 2)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'o1', ['c1', 120])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['c1', 120]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['o1', 'c1', 120])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['o1', 'c1', 120])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r07'"
+        },
+        {
+          "variable": "Term",
+          "value": "order('o1', 'c1', 120)"
+        },
+        {
+          "variable": "Name",
+          "value": "'order'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['o1', 'c1', 120]"
+        }
+      ],
+      "uses": [
+        "record('r07', order('o1', 'c1', 120))",
+        "struct('$pl:univ', order('o1', 'c1', 120), ['order', 'o1', 'c1', 120])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['c1', 120], 2)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[120]"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c1', [120])",
+        "length([120], 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'c1', [120])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[120]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['c1', 120])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['c1', 120])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['c1', 120]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'o1', ['c1', 120])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([120], 1)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "120"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 120, [])",
+        "length([], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 120, [])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "120"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [120])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [120])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[120]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c1', [120])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "record_shape('r08', 'order', 3)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r08'"
+        },
+        {
+          "variable": "Term",
+          "value": "order('o2', 'c9', 45)"
+        },
+        {
+          "variable": "Name",
+          "value": "'order'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['o2', 'c9', 45]"
+        },
+        {
+          "variable": "Arity",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "record('r08', order('o2', 'c9', 45))",
+        "struct('$pl:univ', order('o2', 'c9', 45), ['order', 'o2', 'c9', 45])",
+        "length(['o2', 'c9', 45], 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['o2', 'c9', 45], 3)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['c9', 45]"
+        },
+        {
+          "variable": "Previous",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'o2', ['c9', 45])",
+        "length(['c9', 45], 2)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'o2', ['c9', 45])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['c9', 45]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['o2', 'c9', 45])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['o2', 'c9', 45])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r08'"
+        },
+        {
+          "variable": "Term",
+          "value": "order('o2', 'c9', 45)"
+        },
+        {
+          "variable": "Name",
+          "value": "'order'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['o2', 'c9', 45]"
+        }
+      ],
+      "uses": [
+        "record('r08', order('o2', 'c9', 45))",
+        "struct('$pl:univ', order('o2', 'c9', 45), ['order', 'o2', 'c9', 45])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['c9', 45], 2)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c9'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[45]"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c9', [45])",
+        "length([45], 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'c9', [45])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c9'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[45]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['c9', 45])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['c9', 45])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['c9', 45]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'o2', ['c9', 45])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([45], 1)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "45"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 45, [])",
+        "length([], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 45, [])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "45"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [45])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [45])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c9'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[45]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c9', [45])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "record_shape('r09', 'order', 3)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r09'"
+        },
+        {
+          "variable": "Term",
+          "value": "order('o3', 'c2', -5)"
+        },
+        {
+          "variable": "Name",
+          "value": "'order'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['o3', 'c2', -5]"
+        },
+        {
+          "variable": "Arity",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "record('r09', order('o3', 'c2', -5))",
+        "struct('$pl:univ', order('o3', 'c2', -5), ['order', 'o3', 'c2', -5])",
+        "length(['o3', 'c2', -5], 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['o3', 'c2', -5], 3)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['c2', -5]"
+        },
+        {
+          "variable": "Previous",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'o3', ['c2', -5])",
+        "length(['c2', -5], 2)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'o3', ['c2', -5])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['c2', -5]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['o3', 'c2', -5])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['o3', 'c2', -5])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r09'"
+        },
+        {
+          "variable": "Term",
+          "value": "order('o3', 'c2', -5)"
+        },
+        {
+          "variable": "Name",
+          "value": "'order'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['o3', 'c2', -5]"
+        }
+      ],
+      "uses": [
+        "record('r09', order('o3', 'c2', -5))",
+        "struct('$pl:univ', order('o3', 'c2', -5), ['order', 'o3', 'c2', -5])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['c2', -5], 2)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[-5]"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c2', [-5])",
+        "length([-5], 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'c2', [-5])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[-5]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['c2', -5])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['c2', -5])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['c2', -5]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'o3', ['c2', -5])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([-5], 1)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "-5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', -5, [])",
+        "length([], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', -5, [])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "-5"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [-5])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [-5])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[-5]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c2', [-5])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "record_shape('r10', 'order', 3)",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r10'"
+        },
+        {
+          "variable": "Term",
+          "value": "order('o3', 'c2', 9)"
+        },
+        {
+          "variable": "Name",
+          "value": "'order'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['o3', 'c2', 9]"
+        },
+        {
+          "variable": "Arity",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "record('r10', order('o3', 'c2', 9))",
+        "struct('$pl:univ', order('o3', 'c2', 9), ['order', 'o3', 'c2', 9])",
+        "length(['o3', 'c2', 9], 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['o3', 'c2', 9], 3)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['c2', 9]"
+        },
+        {
+          "variable": "Previous",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'o3', ['c2', 9])",
+        "length(['c2', 9], 2)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'o3', ['c2', 9])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['c2', 9]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['o3', 'c2', 9])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['o3', 'c2', 9])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Row",
+          "value": "'r10'"
+        },
+        {
+          "variable": "Term",
+          "value": "order('o3', 'c2', 9)"
+        },
+        {
+          "variable": "Name",
+          "value": "'order'"
+        },
+        {
+          "variable": "Arguments",
+          "value": "['o3', 'c2', 9]"
+        }
+      ],
+      "uses": [
+        "record('r10', order('o3', 'c2', 9))",
+        "struct('$pl:univ', order('o3', 'c2', 9), ['order', 'o3', 'c2', 9])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length(['c2', 9], 2)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[9]"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c2', [9])",
+        "length([9], 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 'c2', [9])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[9]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', ['c2', 9])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', ['c2', 9])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o3'"
+        },
+        {
+          "variable": "Rest",
+          "value": "['c2', 9]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'o3', ['c2', 9])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([9], 1)",
+      "by": "clause(56)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "9"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 9, [])",
+        "length([], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 9, [])",
+      "by": "clause(55)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "9"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [9])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [9])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'c2'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[9]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'c2', [9])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "customer('c1')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'r01'"
+        },
+        {
+          "variable": "Id",
+          "value": "'c1'"
+        },
+        {
+          "variable": "_1",
+          "value": "struct('$string', 'Ada')"
+        }
+      ],
+      "uses": [
+        "record('r01', customer('c1', struct('$string', 'Ada')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "customer('c2')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'r02'"
+        },
+        {
+          "variable": "Id",
+          "value": "'c2'"
+        },
+        {
+          "variable": "_1",
+          "value": "struct('$string', 'Lin')"
+        }
+      ],
+      "uses": [
+        "record('r02', customer('c2', struct('$string', 'Lin')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "has_email('c1')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'r04'"
+        },
+        {
+          "variable": "Id",
+          "value": "'c1'"
+        },
+        {
+          "variable": "_1",
+          "value": "struct('$string', 'ada@example.org')"
+        }
+      ],
+      "uses": [
+        "record('r04', email('c1', struct('$string', 'ada@example.org')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "has_email('c2')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'r06'"
+        },
+        {
+          "variable": "Id",
+          "value": "'c2'"
+        },
+        {
+          "variable": "_1",
+          "value": "struct('$string', '')"
+        }
+      ],
+      "uses": [
+        "record('r06', email('c2', struct('$string', '')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [])",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "'o1'"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 'o1', [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "audit_summary('customer_count', 3)",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "Id__0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "[['c1'], ['c2'], ['c3']]"
+        },
+        {
+          "variable": "_2",
+          "value": "[['c1'], ['c2'], ['c3']]"
+        },
+        {
+          "variable": "_3",
+          "value": "3"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "findall_sorted([A], customer(A), [['c1'], ['c2'], ['c3']])",
+        "struct('$pl:distinct', [['c1'], ['c2'], ['c3']], [['c1'], ['c2'], ['c3']])",
+        "struct('$pl:count', [['c1'], ['c2'], ['c3']], 3)",
+        "unify(3, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "audit_summary('finding_count', 7)",
+      "by": "clause(28)",
+      "bindings": [
+        {
+          "variable": "Subject__0",
+          "value": "B"
+        },
+        {
+          "variable": "Reason__1",
+          "value": "C"
+        },
+        {
+          "variable": "_2",
+          "value": "[[customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))], [customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]]"
+        },
+        {
+          "variable": "_3",
+          "value": "[[customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))], [customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]]"
+        },
+        {
+          "variable": "_4",
+          "value": "7"
+        },
+        {
+          "variable": "Count",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "findall_sorted([B, C], finding(B, C), [[customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))], [customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]])",
+        "struct('$pl:distinct', [[customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))], [customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], [[customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))], [customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]])",
+        "struct('$pl:count', [[customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))], [customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 7)",
+        "unify(7, 7)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "finding(D, E)",
+      "facts": [
+        "finding(customer('c2'), 'empty_email')",
+        "finding(customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org')))",
+        "finding(order('o3'), duplicate_key('r09', 'r10'))",
+        "finding(customer('c3'), 'missing_email')",
+        "finding(order('o2'), unknown_customer('c9'))",
+        "finding(order('o3'), invalid_amount(-5))",
+        "finding(record('r11'), unsupported_shape('shipment', 1))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "record_shape(D, E, F)",
+      "facts": [
+        "record_shape('r11', 'shipment', 1)",
+        "record_shape('r01', 'customer', 2)",
+        "record_shape('r02', 'customer', 2)",
+        "record_shape('r03', 'customer', 2)",
+        "record_shape('r04', 'email', 2)",
+        "record_shape('r05', 'email', 2)",
+        "record_shape('r06', 'email', 2)",
+        "record_shape('r07', 'order', 3)",
+        "record_shape('r08', 'order', 3)",
+        "record_shape('r09', 'order', 3)",
+        "record_shape('r10', 'order', 3)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "customer(D)",
+      "facts": [
+        "customer('c1')",
+        "customer('c2')",
+        "customer('c3')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "has_email(D)",
+      "facts": [
+        "has_email('c1')",
+        "has_email('c2')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "length(D, E)",
+      "facts": [
+        "length(['o1'], 1)",
+        "length([struct('$string', 'Ada')], 1)",
+        "length([struct('$string', 'Lin')], 1)",
+        "length([struct('$string', 'Mira')], 1)",
+        "length([struct('$string', 'ada@example.org')], 1)",
+        "length([struct('$string', 'ada.new@example.org')], 1)",
+        "length([struct('$string', '')], 1)",
+        "length([120], 1)",
+        "length([45], 1)",
+        "length([-5], 1)",
+        "length([9], 1)",
+        "length(['c1', struct('$string', 'Ada')], 2)",
+        "length(['c2', struct('$string', 'Lin')], 2)",
+        "length(['c3', struct('$string', 'Mira')], 2)",
+        "length(['c1', struct('$string', 'ada@example.org')], 2)",
+        "length(['c1', struct('$string', 'ada.new@example.org')], 2)",
+        "length(['c2', struct('$string', '')], 2)",
+        "length(['c1', 120], 2)",
+        "length(['c9', 45], 2)",
+        "length(['c2', -5], 2)",
+        "length(['c2', 9], 2)",
+        "length(['o1', 'c1', 120], 3)",
+        "length(['o2', 'c9', 45], 3)",
+        "length(['o3', 'c2', -5], 3)",
+        "length(['o3', 'c2', 9], 3)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:1', D, E)",
+      "facts": [
+        "struct('$pl:sup:1:1', 'c1', [struct('$string', 'Ada')])",
+        "struct('$pl:sup:1:1', 'c2', [struct('$string', 'Lin')])",
+        "struct('$pl:sup:1:1', 'c3', [struct('$string', 'Mira')])",
+        "struct('$pl:sup:1:1', 'c1', [struct('$string', 'ada@example.org')])",
+        "struct('$pl:sup:1:1', 'c1', [struct('$string', 'ada.new@example.org')])",
+        "struct('$pl:sup:1:1', 'c2', [struct('$string', '')])",
+        "struct('$pl:sup:1:1', 'o1', ['c1', 120])",
+        "struct('$pl:sup:1:1', 'o2', ['c9', 45])",
+        "struct('$pl:sup:1:1', 'o3', ['c2', -5])",
+        "struct('$pl:sup:1:1', 'o3', ['c2', 9])",
+        "struct('$pl:sup:1:1', 'o1', [])",
+        "struct('$pl:sup:1:1', struct('$string', 'Ada'), [])",
+        "struct('$pl:sup:1:1', struct('$string', 'Lin'), [])",
+        "struct('$pl:sup:1:1', struct('$string', 'Mira'), [])",
+        "struct('$pl:sup:1:1', struct('$string', 'ada@example.org'), [])",
+        "struct('$pl:sup:1:1', struct('$string', 'ada.new@example.org'), [])",
+        "struct('$pl:sup:1:1', struct('$string', ''), [])",
+        "struct('$pl:sup:1:1', 'c1', [120])",
+        "struct('$pl:sup:1:1', 'c9', [45])",
+        "struct('$pl:sup:1:1', 'c2', [-5])",
+        "struct('$pl:sup:1:1', 'c2', [9])",
+        "struct('$pl:sup:1:1', 120, [])",
+        "struct('$pl:sup:1:1', 45, [])",
+        "struct('$pl:sup:1:1', -5, [])",
+        "struct('$pl:sup:1:1', 9, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:length/2:bf', D)",
+      "facts": [
+        "struct('$pl:call:length/2:bf', ['c1', struct('$string', 'Ada')])",
+        "struct('$pl:call:length/2:bf', ['c2', struct('$string', 'Lin')])",
+        "struct('$pl:call:length/2:bf', ['c3', struct('$string', 'Mira')])",
+        "struct('$pl:call:length/2:bf', ['c1', struct('$string', 'ada@example.org')])",
+        "struct('$pl:call:length/2:bf', ['c1', struct('$string', 'ada.new@example.org')])",
+        "struct('$pl:call:length/2:bf', ['c2', struct('$string', '')])",
+        "struct('$pl:call:length/2:bf', ['o1', 'c1', 120])",
+        "struct('$pl:call:length/2:bf', ['o2', 'c9', 45])",
+        "struct('$pl:call:length/2:bf', ['o3', 'c2', -5])",
+        "struct('$pl:call:length/2:bf', ['o3', 'c2', 9])",
+        "struct('$pl:call:length/2:bf', ['o1'])",
+        "struct('$pl:call:length/2:bf', [struct('$string', 'Ada')])",
+        "struct('$pl:call:length/2:bf', [struct('$string', 'Lin')])",
+        "struct('$pl:call:length/2:bf', [struct('$string', 'Mira')])",
+        "struct('$pl:call:length/2:bf', [struct('$string', 'ada@example.org')])",
+        "struct('$pl:call:length/2:bf', [struct('$string', 'ada.new@example.org')])",
+        "struct('$pl:call:length/2:bf', [struct('$string', '')])",
+        "struct('$pl:call:length/2:bf', ['c1', 120])",
+        "struct('$pl:call:length/2:bf', ['c9', 45])",
+        "struct('$pl:call:length/2:bf', ['c2', -5])",
+        "struct('$pl:call:length/2:bf', ['c2', 9])",
+        "struct('$pl:call:length/2:bf', [])",
+        "struct('$pl:call:length/2:bf', [120])",
+        "struct('$pl:call:length/2:bf', [45])",
+        "struct('$pl:call:length/2:bf', [-5])",
+        "struct('$pl:call:length/2:bf', [9])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "audit_summary(D, E)",
+      "facts": [
+        "audit_summary('customer_count', 3)",
+        "audit_summary('finding_count', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, [customer('c2'), 'empty_email'])",
+        "struct('$pl:answer', 1, [customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))])",
+        "struct('$pl:answer', 1, [order('o3'), duplicate_key('r09', 'r10')])",
+        "struct('$pl:answer', 1, [customer('c3'), 'missing_email'])",
+        "struct('$pl:answer', 1, [order('o2'), unknown_customer('c9')])",
+        "struct('$pl:answer', 1, [order('o3'), invalid_amount(-5)])",
+        "struct('$pl:answer', 1, [record('r11'), unsupported_shape('shipment', 1)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "finding(C, D)",
+      "answers": [
+        "finding(customer('c2'), 'empty_email')",
+        "finding(customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org')))",
+        "finding(order('o3'), duplicate_key('r09', 'r10'))",
+        "finding(customer('c3'), 'missing_email')",
+        "finding(order('o2'), unknown_customer('c9'))",
+        "finding(order('o3'), invalid_amount(-5))",
+        "finding(record('r11'), unsupported_shape('shipment', 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "record_shape(E, F, G)",
+      "answers": [
+        "record_shape('r11', 'shipment', 1)",
+        "record_shape('r01', 'customer', 2)",
+        "record_shape('r02', 'customer', 2)",
+        "record_shape('r03', 'customer', 2)",
+        "record_shape('r04', 'email', 2)",
+        "record_shape('r05', 'email', 2)",
+        "record_shape('r06', 'email', 2)",
+        "record_shape('r07', 'order', 3)",
+        "record_shape('r08', 'order', 3)",
+        "record_shape('r09', 'order', 3)",
+        "record_shape('r10', 'order', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "customer(H)",
+      "answers": [
+        "customer('c1')",
+        "customer('c2')",
+        "customer('c3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_email('c1')",
+      "answers": [
+        "has_email('c1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_email('c2')",
+      "answers": [
+        "has_email('c2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_email('c3')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:lex', 'r04', 'r04', '<')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:lex', 'r04', 'r05', '<')",
+      "answers": [
+        "struct('$pl:lex', 'r04', 'r05', '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:lex', 'r05', 'r04', '<')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:lex', 'r05', 'r05', '<')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:lex', 'r06', 'r06', '<')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "customer('c1')",
+      "answers": [
+        "customer('c1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "customer('c9')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "customer('c2')",
+      "answers": [
+        "customer('c2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:lex', 'r07', 'r07', '<')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:lex', 'r08', 'r08', '<')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:lex', 'r09', 'r09', '<')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:lex', 'r09', 'r10', '<')",
+      "answers": [
+        "struct('$pl:lex', 'r09', 'r10', '<')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:lex', 'r10', 'r09', '<')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:lex', 'r10', 'r10', '<')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:univ', customer('c1', struct('$string', 'Ada')), [I, ...J])",
+      "answers": [
+        "struct('$pl:univ', customer('c1', struct('$string', 'Ada')), ['customer', 'c1', struct('$string', 'Ada')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['c1', struct('$string', 'Ada')], K)",
+      "answers": [
+        "length(['c1', struct('$string', 'Ada')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:univ', customer('c2', struct('$string', 'Lin')), [I, ...J])",
+      "answers": [
+        "struct('$pl:univ', customer('c2', struct('$string', 'Lin')), ['customer', 'c2', struct('$string', 'Lin')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['c2', struct('$string', 'Lin')], K)",
+      "answers": [
+        "length(['c2', struct('$string', 'Lin')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:univ', customer('c3', struct('$string', 'Mira')), [I, ...J])",
+      "answers": [
+        "struct('$pl:univ', customer('c3', struct('$string', 'Mira')), ['customer', 'c3', struct('$string', 'Mira')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['c3', struct('$string', 'Mira')], K)",
+      "answers": [
+        "length(['c3', struct('$string', 'Mira')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:univ', email('c1', struct('$string', 'ada@example.org')), [I, ...J])",
+      "answers": [
+        "struct('$pl:univ', email('c1', struct('$string', 'ada@example.org')), ['email', 'c1', struct('$string', 'ada@example.org')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['c1', struct('$string', 'ada@example.org')], K)",
+      "answers": [
+        "length(['c1', struct('$string', 'ada@example.org')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:univ', email('c1', struct('$string', 'ada.new@example.org')), [I, ...J])",
+      "answers": [
+        "struct('$pl:univ', email('c1', struct('$string', 'ada.new@example.org')), ['email', 'c1', struct('$string', 'ada.new@example.org')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['c1', struct('$string', 'ada.new@example.org')], K)",
+      "answers": [
+        "length(['c1', struct('$string', 'ada.new@example.org')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:univ', email('c2', struct('$string', '')), [I, ...J])",
+      "answers": [
+        "struct('$pl:univ', email('c2', struct('$string', '')), ['email', 'c2', struct('$string', '')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['c2', struct('$string', '')], K)",
+      "answers": [
+        "length(['c2', struct('$string', '')], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:univ', order('o1', 'c1', 120), [I, ...J])",
+      "answers": [
+        "struct('$pl:univ', order('o1', 'c1', 120), ['order', 'o1', 'c1', 120])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['o1', 'c1', 120], K)",
+      "answers": [
+        "length(['o1', 'c1', 120], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:univ', order('o2', 'c9', 45), [I, ...J])",
+      "answers": [
+        "struct('$pl:univ', order('o2', 'c9', 45), ['order', 'o2', 'c9', 45])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['o2', 'c9', 45], K)",
+      "answers": [
+        "length(['o2', 'c9', 45], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:univ', order('o3', 'c2', -5), [I, ...J])",
+      "answers": [
+        "struct('$pl:univ', order('o3', 'c2', -5), ['order', 'o3', 'c2', -5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['o3', 'c2', -5], K)",
+      "answers": [
+        "length(['o3', 'c2', -5], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:univ', order('o3', 'c2', 9), [I, ...J])",
+      "answers": [
+        "struct('$pl:univ', order('o3', 'c2', 9), ['order', 'o3', 'c2', 9])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['o3', 'c2', 9], K)",
+      "answers": [
+        "length(['o3', 'c2', 9], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:univ', shipment('o1'), [I, ...J])",
+      "answers": [
+        "struct('$pl:univ', shipment('o1'), ['shipment', 'o1'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['o1'], K)",
+      "answers": [
+        "length(['o1'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:1', _11, M)",
+      "answers": [
+        "struct('$pl:sup:1:1', 'c1', [struct('$string', 'Ada')])",
+        "struct('$pl:sup:1:1', 'c2', [struct('$string', 'Lin')])",
+        "struct('$pl:sup:1:1', 'c3', [struct('$string', 'Mira')])",
+        "struct('$pl:sup:1:1', 'c1', [struct('$string', 'ada@example.org')])",
+        "struct('$pl:sup:1:1', 'c1', [struct('$string', 'ada.new@example.org')])",
+        "struct('$pl:sup:1:1', 'c2', [struct('$string', '')])",
+        "struct('$pl:sup:1:1', 'o1', ['c1', 120])",
+        "struct('$pl:sup:1:1', 'o2', ['c9', 45])",
+        "struct('$pl:sup:1:1', 'o3', ['c2', -5])",
+        "struct('$pl:sup:1:1', 'o3', ['c2', 9])",
+        "struct('$pl:sup:1:1', 'o1', [])",
+        "struct('$pl:sup:1:1', struct('$string', 'Ada'), [])",
+        "struct('$pl:sup:1:1', struct('$string', 'Lin'), [])",
+        "struct('$pl:sup:1:1', struct('$string', 'Mira'), [])",
+        "struct('$pl:sup:1:1', struct('$string', 'ada@example.org'), [])",
+        "struct('$pl:sup:1:1', struct('$string', 'ada.new@example.org'), [])",
+        "struct('$pl:sup:1:1', struct('$string', ''), [])",
+        "struct('$pl:sup:1:1', 'c1', [120])",
+        "struct('$pl:sup:1:1', 'c9', [45])",
+        "struct('$pl:sup:1:1', 'c2', [-5])",
+        "struct('$pl:sup:1:1', 'c2', [9])",
+        "struct('$pl:sup:1:1', 120, [])",
+        "struct('$pl:sup:1:1', 45, [])",
+        "struct('$pl:sup:1:1', -5, [])",
+        "struct('$pl:sup:1:1', 9, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([struct('$string', 'Ada')], N)",
+      "answers": [
+        "length([struct('$string', 'Ada')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([struct('$string', 'Lin')], N)",
+      "answers": [
+        "length([struct('$string', 'Lin')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([struct('$string', 'Mira')], N)",
+      "answers": [
+        "length([struct('$string', 'Mira')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([struct('$string', 'ada@example.org')], N)",
+      "answers": [
+        "length([struct('$string', 'ada@example.org')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([struct('$string', 'ada.new@example.org')], N)",
+      "answers": [
+        "length([struct('$string', 'ada.new@example.org')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([struct('$string', '')], N)",
+      "answers": [
+        "length([struct('$string', '')], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['c1', 120], N)",
+      "answers": [
+        "length(['c1', 120], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['c9', 45], N)",
+      "answers": [
+        "length(['c9', 45], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['c2', -5], N)",
+      "answers": [
+        "length(['c2', -5], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length(['c2', 9], N)",
+      "answers": [
+        "length(['c2', 9], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([], N)",
+      "answers": [
+        "length([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([120], N)",
+      "answers": [
+        "length([120], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([45], N)",
+      "answers": [
+        "length([45], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([-5], N)",
+      "answers": [
+        "length([-5], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([9], N)",
+      "answers": [
+        "length([9], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:length/2:bf', [_14, ...P])",
+      "answers": [
+        "struct('$pl:call:length/2:bf', ['c1', struct('$string', 'Ada')])",
+        "struct('$pl:call:length/2:bf', ['c2', struct('$string', 'Lin')])",
+        "struct('$pl:call:length/2:bf', ['c3', struct('$string', 'Mira')])",
+        "struct('$pl:call:length/2:bf', ['c1', struct('$string', 'ada@example.org')])",
+        "struct('$pl:call:length/2:bf', ['c1', struct('$string', 'ada.new@example.org')])",
+        "struct('$pl:call:length/2:bf', ['c2', struct('$string', '')])",
+        "struct('$pl:call:length/2:bf', ['o1', 'c1', 120])",
+        "struct('$pl:call:length/2:bf', ['o2', 'c9', 45])",
+        "struct('$pl:call:length/2:bf', ['o3', 'c2', -5])",
+        "struct('$pl:call:length/2:bf', ['o3', 'c2', 9])",
+        "struct('$pl:call:length/2:bf', ['o1'])",
+        "struct('$pl:call:length/2:bf', [struct('$string', 'Ada')])",
+        "struct('$pl:call:length/2:bf', [struct('$string', 'Lin')])",
+        "struct('$pl:call:length/2:bf', [struct('$string', 'Mira')])",
+        "struct('$pl:call:length/2:bf', [struct('$string', 'ada@example.org')])",
+        "struct('$pl:call:length/2:bf', [struct('$string', 'ada.new@example.org')])",
+        "struct('$pl:call:length/2:bf', [struct('$string', '')])",
+        "struct('$pl:call:length/2:bf', ['c1', 120])",
+        "struct('$pl:call:length/2:bf', ['c9', 45])",
+        "struct('$pl:call:length/2:bf', ['c2', -5])",
+        "struct('$pl:call:length/2:bf', ['c2', 9])",
+        "struct('$pl:call:length/2:bf', [120])",
+        "struct('$pl:call:length/2:bf', [45])",
+        "struct('$pl:call:length/2:bf', [-5])",
+        "struct('$pl:call:length/2:bf', [9])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [Q, R])",
+      "answers": [
+        "struct('$pl:answer', 2, ['customer_count', 3])",
+        "struct('$pl:answer', 2, ['finding_count', 7])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "audit_summary(S, T)",
+      "answers": [
+        "audit_summary('customer_count', 3)",
+        "audit_summary('finding_count', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['c1'], ['c2'], ['c3']], _20)",
+      "answers": [
+        "struct('$pl:distinct', [['c1'], ['c2'], ['c3']], [['c1'], ['c2'], ['c3']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['c2'], ['c3']], V)",
+      "answers": [
+        "struct('$pl:distinct', [['c2'], ['c3']], [['c2'], ['c3']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['c3']], W)",
+      "answers": [
+        "struct('$pl:distinct', [['c3']], [['c3']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['c1'], ['c2'], ['c3']], _23)",
+      "answers": [
+        "struct('$pl:count', [['c1'], ['c2'], ['c3']], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['c1'], ['c2'], ['c3']], 0, Y)",
+      "answers": [
+        "struct('$pl:count', [['c1'], ['c2'], ['c3']], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['c2'], ['c3']], 1, Z)",
+      "answers": [
+        "struct('$pl:count', [['c2'], ['c3']], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['c3']], 2, A1)",
+      "answers": [
+        "struct('$pl:count', [['c3']], 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 3, B1)",
+      "answers": [
+        "struct('$pl:count', [], 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))], [customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], _28)",
+      "answers": [
+        "struct('$pl:distinct', [[customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))], [customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], [[customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))], [customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], D1)",
+      "answers": [
+        "struct('$pl:distinct', [[customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], [[customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], E1)",
+      "answers": [
+        "struct('$pl:distinct', [[customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], [[customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], F1)",
+      "answers": [
+        "struct('$pl:distinct', [[order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], [[order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], G1)",
+      "answers": [
+        "struct('$pl:distinct', [[order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], [[order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], H1)",
+      "answers": [
+        "struct('$pl:distinct', [[order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], [[order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[record('r11'), unsupported_shape('shipment', 1)]], I1)",
+      "answers": [
+        "struct('$pl:distinct', [[record('r11'), unsupported_shape('shipment', 1)]], [[record('r11'), unsupported_shape('shipment', 1)]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))], [customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], _35)",
+      "answers": [
+        "struct('$pl:count', [[customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))], [customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))], [customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 0, K1)",
+      "answers": [
+        "struct('$pl:count', [[customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org'))], [customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 0, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 1, L1)",
+      "answers": [
+        "struct('$pl:count', [[customer('c2'), 'empty_email'], [customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 1, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 2, M1)",
+      "answers": [
+        "struct('$pl:count', [[customer('c3'), 'missing_email'], [order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 2, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 3, N1)",
+      "answers": [
+        "struct('$pl:count', [[order('o2'), unknown_customer('c9')], [order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 3, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 4, O1)",
+      "answers": [
+        "struct('$pl:count', [[order('o3'), invalid_amount(-5)], [order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 4, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 5, P1)",
+      "answers": [
+        "struct('$pl:count', [[order('o3'), duplicate_key('r09', 'r10')], [record('r11'), unsupported_shape('shipment', 1)]], 5, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [[record('r11'), unsupported_shape('shipment', 1)]], 6, Q1)",
+      "answers": [
+        "struct('$pl:count', [[record('r11'), unsupported_shape('shipment', 1)]], 6, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 7, R1)",
+      "answers": [
+        "struct('$pl:count', [], 7, 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 3)",
+      "answers": [
+        "struct('$pl:check', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "finding(customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org')))",
+      "answers": [
+        "finding(customer('c1'), conflicting_email(struct('$string', 'ada@example.org'), struct('$string', 'ada.new@example.org')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "finding(customer('c2'), 'empty_email')",
+      "answers": [
+        "finding(customer('c2'), 'empty_email')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "finding(customer('c3'), 'missing_email')",
+      "answers": [
+        "finding(customer('c3'), 'missing_email')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "finding(order('o2'), unknown_customer('c9'))",
+      "answers": [
+        "finding(order('o2'), unknown_customer('c9'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "finding(order('o3'), invalid_amount(-5))",
+      "answers": [
+        "finding(order('o3'), invalid_amount(-5))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "finding(order('o3'), duplicate_key('r09', 'r10'))",
+      "answers": [
+        "finding(order('o3'), duplicate_key('r09', 'r10'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "finding(record('r11'), unsupported_shape('shipment', 1))",
+      "answers": [
+        "finding(record('r11'), unsupported_shape('shipment', 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 10)",
+      "answers": [
+        "struct('$pl:check', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "audit_summary('customer_count', 3)",
+      "answers": [
+        "audit_summary('customer_count', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 11)",
+      "answers": [
+        "struct('$pl:check', 11)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "audit_summary('finding_count', 7)",
+      "answers": [
+        "audit_summary('finding_count', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 12)",
+      "answers": [
+        "struct('$pl:check', 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "finding(order('o1'), invalid_amount(120))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 13)",
+      "answers": [
+        "struct('$pl:check', 13)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "finding(customer('c1'), 'missing_email')",
+      "answers": []
+    }
+  ]
+}

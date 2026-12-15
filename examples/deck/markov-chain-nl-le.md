@@ -1,6 +1,6 @@
 # Stappen van een Markovketen
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/markov-chain-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/markov-chain-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/markov-chain-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/markov-chain-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=markov-chain-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/markov-chain-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/markov-chain-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/markov-chain-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/markov-chain-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=markov-chain-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-en-le)
 
@@ -39,5 +39,5 @@ Het oordeel **checked** bevestigt de drie updates voor de geldige matrix. Met de
 
 ```sh
 node bin/eyemind.js examples/markov-chain-nl.le
-node bin/eyemind.js --check-proof examples/proof/markov-chain-nl-le.js examples/markov-chain-nl.le
+node bin/eyemind.js --check-proof examples/proof/markov-chain-nl-le.jsonld examples/markov-chain-nl.le
 ```

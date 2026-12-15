@@ -1,6 +1,6 @@
 # Trin i en Markovkæde
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/markov-chain-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/markov-chain-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/markov-chain-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/markov-chain-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=markov-chain-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/markov-chain-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/markov-chain-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/markov-chain-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/markov-chain-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=markov-chain-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-en-le)
 
@@ -39,5 +39,5 @@ Resultatet **checked** bekræfter de tre opdateringer for den gyldige matrix. Me
 
 ```sh
 node bin/eyemind.js examples/markov-chain-da.le
-node bin/eyemind.js --check-proof examples/proof/markov-chain-da-le.js examples/markov-chain-da.le
+node bin/eyemind.js --check-proof examples/proof/markov-chain-da-le.jsonld examples/markov-chain-da.le
 ```

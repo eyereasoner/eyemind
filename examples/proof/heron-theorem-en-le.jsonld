@@ -1,0 +1,374 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'areas', 'side lengths', 'right triangle', 6.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'areas', 'side lengths', 'equilateral triangle', 0.4330127018922193)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'areas', 'side lengths', 'isosceles triangle', 12.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'areas', 'side lengths', 'scalene triangle', 26.832815729997478)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'areas', 'side lengths', 'collinear case', 0.0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'areas', 'side lengths', 'fractional sides', 5.84605155211618)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'checks', 'side lengths', 'right triangle')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'checks', 'side lengths', 'equilateral triangle')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'checks', 'side lengths', 'isosceles triangle')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'checks', 'side lengths', 'scalene triangle')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'checks', 'side lengths', 'collinear case')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'checks', 'side lengths', 'fractional sides')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statuses', 'side lengths', 'right triangle', 'proper')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statuses', 'side lengths', 'equilateral triangle', 'proper')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statuses', 'side lengths', 'isosceles triangle', 'proper')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statuses', 'side lengths', 'scalene triangle', 'proper')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statuses', 'side lengths', 'fractional sides', 'proper')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statuses', 'side lengths', 'collinear case', 'degenerate')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statuses', 'side lengths', 'too long', 'invalid')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statuses', 'side lengths', 'zero side', 'invalid')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'statuses', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'statuses', 'side lengths', 'right triangle', 'proper')",
+        "struct('le:answer', 'statuses', 'side lengths', 'equilateral triangle', 'proper')",
+        "struct('le:answer', 'statuses', 'side lengths', 'isosceles triangle', 'proper')",
+        "struct('le:answer', 'statuses', 'side lengths', 'scalene triangle', 'proper')",
+        "struct('le:answer', 'statuses', 'side lengths', 'fractional sides', 'proper')",
+        "struct('le:answer', 'statuses', 'side lengths', 'collinear case', 'degenerate')",
+        "struct('le:answer', 'statuses', 'side lengths', 'too long', 'invalid')",
+        "struct('le:answer', 'statuses', 'side lengths', 'zero side', 'invalid')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_status('side lengths', D, E)",
+      "answers": [
+        "has_status('side lengths', 'right triangle', 'proper')",
+        "has_status('side lengths', 'equilateral triangle', 'proper')",
+        "has_status('side lengths', 'isosceles triangle', 'proper')",
+        "has_status('side lengths', 'scalene triangle', 'proper')",
+        "has_status('side lengths', 'fractional sides', 'proper')",
+        "has_status('side lengths', 'collinear case', 'degenerate')",
+        "has_status('side lengths', 'too long', 'invalid')",
+        "has_status('side lengths', 'zero side', 'invalid')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', F, G)",
+      "answers": [
+        "has_area_product('side lengths', 'right triangle', 5760000)",
+        "has_area_product('side lengths', 'equilateral triangle', 30000)",
+        "has_area_product('side lengths', 'isosceles triangle', 23040000)",
+        "has_area_product('side lengths', 'scalene triangle', 115200000)",
+        "has_area_product('side lengths', 'collinear case', 0)",
+        "has_area_product('side lengths', 'fractional sides', 5468211)",
+        "has_area_product('side lengths', 'too long', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', H, 0)",
+      "answers": [
+        "has_area_product('side lengths', 'collinear case', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'right triangle', _8)",
+      "answers": [
+        "has_area_product('side lengths', 'right triangle', 5760000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'equilateral triangle', _8)",
+      "answers": [
+        "has_area_product('side lengths', 'equilateral triangle', 30000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'isosceles triangle', _8)",
+      "answers": [
+        "has_area_product('side lengths', 'isosceles triangle', 23040000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'scalene triangle', _8)",
+      "answers": [
+        "has_area_product('side lengths', 'scalene triangle', 115200000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'collinear case', _8)",
+      "answers": [
+        "has_area_product('side lengths', 'collinear case', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'fractional sides', _8)",
+      "answers": [
+        "has_area_product('side lengths', 'fractional sides', 5468211)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'too long', _8)",
+      "answers": [
+        "has_area_product('side lengths', 'too long', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'zero side', _8)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'areas', J, K, L)",
+      "answers": [
+        "struct('le:answer', 'areas', 'side lengths', 'right triangle', 6.0)",
+        "struct('le:answer', 'areas', 'side lengths', 'equilateral triangle', 0.4330127018922193)",
+        "struct('le:answer', 'areas', 'side lengths', 'isosceles triangle', 12.0)",
+        "struct('le:answer', 'areas', 'side lengths', 'scalene triangle', 26.832815729997478)",
+        "struct('le:answer', 'areas', 'side lengths', 'collinear case', 0.0)",
+        "struct('le:answer', 'areas', 'side lengths', 'fractional sides', 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_square_units('side lengths', M, N)",
+      "answers": [
+        "has_area_square_units('side lengths', 'right triangle', 6.0)",
+        "has_area_square_units('side lengths', 'equilateral triangle', 0.4330127018922193)",
+        "has_area_square_units('side lengths', 'isosceles triangle', 12.0)",
+        "has_area_square_units('side lengths', 'scalene triangle', 26.832815729997478)",
+        "has_area_square_units('side lengths', 'collinear case', 0.0)",
+        "has_area_square_units('side lengths', 'fractional sides', 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(5760000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(5760000), 400, 6.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 2400.0, 400, P)",
+      "answers": [
+        "struct('le:quotient', 2400.0, 400, 6.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(30000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(30000), 400, 0.4330127018922193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 173.20508075688772, 400, Q)",
+      "answers": [
+        "struct('le:quotient', 173.20508075688772, 400, 0.4330127018922193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(23040000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(23040000), 400, 12.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 4800.0, 400, R)",
+      "answers": [
+        "struct('le:quotient', 4800.0, 400, 12.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(115200000), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(115200000), 400, 26.832815729997478)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 10733.126291998991, 400, S)",
+      "answers": [
+        "struct('le:quotient', 10733.126291998991, 400, 26.832815729997478)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(0), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(0), 400, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 0.0, 400, T)",
+      "answers": [
+        "struct('le:quotient', 0.0, 400, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:divide', sqrt(5468211), 400, O)",
+      "answers": [
+        "struct('le:divide', sqrt(5468211), 400, 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:quotient', 2338.420620846472, 400, U)",
+      "answers": [
+        "struct('le:quotient', 2338.420620846472, 400, 5.84605155211618)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'checks', V, W)",
+      "answers": [
+        "struct('le:answer', 'checks', 'side lengths', 'right triangle')",
+        "struct('le:answer', 'checks', 'side lengths', 'equilateral triangle')",
+        "struct('le:answer', 'checks', 'side lengths', 'isosceles triangle')",
+        "struct('le:answer', 'checks', 'side lengths', 'scalene triangle')",
+        "struct('le:answer', 'checks', 'side lengths', 'collinear case')",
+        "struct('le:answer', 'checks', 'side lengths', 'fractional sides')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passes_the_squared_area_check('side lengths', X)",
+      "answers": [
+        "passes_the_squared_area_check('side lengths', 'right triangle')",
+        "passes_the_squared_area_check('side lengths', 'equilateral triangle')",
+        "passes_the_squared_area_check('side lengths', 'isosceles triangle')",
+        "passes_the_squared_area_check('side lengths', 'scalene triangle')",
+        "passes_the_squared_area_check('side lengths', 'collinear case')",
+        "passes_the_squared_area_check('side lengths', 'fractional sides')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'right triangle', Y)",
+      "answers": [
+        "has_area_product('side lengths', 'right triangle', 5760000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'equilateral triangle', Y)",
+      "answers": [
+        "has_area_product('side lengths', 'equilateral triangle', 30000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'isosceles triangle', Y)",
+      "answers": [
+        "has_area_product('side lengths', 'isosceles triangle', 23040000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'scalene triangle', Y)",
+      "answers": [
+        "has_area_product('side lengths', 'scalene triangle', 115200000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'collinear case', Y)",
+      "answers": [
+        "has_area_product('side lengths', 'collinear case', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'fractional sides', Y)",
+      "answers": [
+        "has_area_product('side lengths', 'fractional sides', 5468211)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'too long', Y)",
+      "answers": [
+        "has_area_product('side lengths', 'too long', -1050000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_area_product('side lengths', 'zero side', Y)",
+      "answers": []
+    }
+  ]
+}

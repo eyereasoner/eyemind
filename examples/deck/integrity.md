@@ -1,6 +1,6 @@
 # An integrity constraint
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/integrity.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/integrity.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/integrity.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/integrity.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/integrity.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=integrity)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/integrity.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/integrity.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/integrity.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/integrity.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/integrity.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=integrity)
 
 ## The question
 
@@ -47,5 +47,5 @@ The contradiction replays from Bob's account triples and the comparison
 ```sh
 node bin/eyemind.js examples/integrity.jsonld examples/data/integrity.jsonld
 node bin/eyemind.js --proof examples/integrity.jsonld examples/data/integrity.jsonld
-node bin/eyemind.js --check-proof examples/proof/integrity.js examples/integrity.jsonld examples/data/integrity.jsonld
+node bin/eyemind.js --check-proof examples/proof/integrity.jsonld examples/integrity.jsonld examples/data/integrity.jsonld
 ```

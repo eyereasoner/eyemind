@@ -1,6 +1,6 @@
 # Delfour phone
 
-[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/delfour-phone.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/delfour-phone.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/delfour-phone.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/delfour-phone.js) · [Try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=delfour-phone)
+[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/delfour-phone.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/delfour-phone.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/delfour-phone.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/delfour-phone.jsonld) · [Try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=delfour-phone)
 
 ## The question
 
@@ -34,5 +34,5 @@ The phone’s proof establishes how the private facts support the shared conclus
 
 ```sh
 eyemind examples/delfour-phone.jsonld
-eyemind --check-proof examples/proof/delfour-phone.js examples/delfour-phone.jsonld
+eyemind --check-proof examples/proof/delfour-phone.jsonld examples/delfour-phone.jsonld
 ```

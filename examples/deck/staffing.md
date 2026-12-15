@@ -1,6 +1,6 @@
 # Staffing a Rust project
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/staffing.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/staffing.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/staffing.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/staffing.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/staffing.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=staffing)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/staffing.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/staffing.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/staffing.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/staffing.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/staffing.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=staffing)
 
 ## The question
 
@@ -51,5 +51,5 @@ answer took. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/staffing.jsonld examples/data/staffing.jsonld
 node bin/eyemind.js --proof examples/staffing.jsonld examples/data/staffing.jsonld
-node bin/eyemind.js --check-proof examples/proof/staffing.js examples/staffing.jsonld examples/data/staffing.jsonld
+node bin/eyemind.js --check-proof examples/proof/staffing.jsonld examples/staffing.jsonld examples/data/staffing.jsonld
 ```

@@ -1,0 +1,475 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'dostępne', 'Bruksela')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'dostępne', 'Amsterdam')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'dostępne', 'Paryż')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'dostępne', 'Lyon')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'niedostępne', 'Londyn')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Amsterdam', 'Bruksela')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruksela'"
+        }
+      ],
+      "uses": [
+        "struct('ma_pociąg_do', 'Amsterdam', 'Bruksela')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Bruksela', 'Amsterdam')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruksela'"
+        },
+        {
+          "variable": "B",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "struct('ma_pociąg_do', 'Bruksela', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Bruksela', 'Paryż')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruksela'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paryż'"
+        }
+      ],
+      "uses": [
+        "struct('ma_pociąg_do', 'Bruksela', 'Paryż')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Paryż', 'Bruksela')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paryż'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruksela'"
+        }
+      ],
+      "uses": [
+        "struct('ma_pociąg_do', 'Paryż', 'Bruksela')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Paryż', 'Lyon')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paryż'"
+        },
+        {
+          "variable": "B",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "struct('ma_pociąg_do', 'Paryż', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Londyn', 'Paryż')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londyn'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paryż'"
+        }
+      ],
+      "uses": [
+        "struct('ma_pociąg_do', 'Londyn', 'Paryż')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Amsterdam', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruksela'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "struct('ma_połączenie_z', 'Amsterdam', 'Bruksela')",
+        "struct('ma_pociąg_do', 'Bruksela', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Amsterdam', 'Paryż')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruksela'"
+        },
+        {
+          "variable": "C",
+          "value": "'Paryż'"
+        }
+      ],
+      "uses": [
+        "struct('ma_połączenie_z', 'Amsterdam', 'Bruksela')",
+        "struct('ma_pociąg_do', 'Bruksela', 'Paryż')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Bruksela', 'Bruksela')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruksela'"
+        },
+        {
+          "variable": "B",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "C",
+          "value": "'Bruksela'"
+        }
+      ],
+      "uses": [
+        "struct('ma_połączenie_z', 'Bruksela', 'Amsterdam')",
+        "struct('ma_pociąg_do', 'Amsterdam', 'Bruksela')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Bruksela', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruksela'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paryż'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "struct('ma_połączenie_z', 'Bruksela', 'Paryż')",
+        "struct('ma_pociąg_do', 'Paryż', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Paryż', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paryż'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruksela'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "struct('ma_połączenie_z', 'Paryż', 'Bruksela')",
+        "struct('ma_pociąg_do', 'Bruksela', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Paryż', 'Paryż')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paryż'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruksela'"
+        },
+        {
+          "variable": "C",
+          "value": "'Paryż'"
+        }
+      ],
+      "uses": [
+        "struct('ma_połączenie_z', 'Paryż', 'Bruksela')",
+        "struct('ma_pociąg_do', 'Bruksela', 'Paryż')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Londyn', 'Bruksela')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londyn'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paryż'"
+        },
+        {
+          "variable": "C",
+          "value": "'Bruksela'"
+        }
+      ],
+      "uses": [
+        "struct('ma_połączenie_z', 'Londyn', 'Paryż')",
+        "struct('ma_pociąg_do', 'Paryż', 'Bruksela')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Londyn', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londyn'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paryż'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "struct('ma_połączenie_z', 'Londyn', 'Paryż')",
+        "struct('ma_pociąg_do', 'Paryż', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Amsterdam', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paryż'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "struct('ma_połączenie_z', 'Amsterdam', 'Paryż')",
+        "struct('ma_pociąg_do', 'Paryż', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('ma_połączenie_z', 'Londyn', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londyn'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruksela'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "struct('ma_połączenie_z', 'Londyn', 'Bruksela')",
+        "struct('ma_pociąg_do', 'Bruksela', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('ma_połączenie_z', A, B)",
+      "facts": [
+        "struct('ma_połączenie_z', 'Amsterdam', 'Bruksela')",
+        "struct('ma_połączenie_z', 'Bruksela', 'Amsterdam')",
+        "struct('ma_połączenie_z', 'Bruksela', 'Paryż')",
+        "struct('ma_połączenie_z', 'Paryż', 'Bruksela')",
+        "struct('ma_połączenie_z', 'Paryż', 'Lyon')",
+        "struct('ma_połączenie_z', 'Londyn', 'Paryż')",
+        "struct('ma_połączenie_z', 'Amsterdam', 'Amsterdam')",
+        "struct('ma_połączenie_z', 'Amsterdam', 'Paryż')",
+        "struct('ma_połączenie_z', 'Bruksela', 'Bruksela')",
+        "struct('ma_połączenie_z', 'Bruksela', 'Lyon')",
+        "struct('ma_połączenie_z', 'Paryż', 'Amsterdam')",
+        "struct('ma_połączenie_z', 'Paryż', 'Paryż')",
+        "struct('ma_połączenie_z', 'Londyn', 'Bruksela')",
+        "struct('ma_połączenie_z', 'Londyn', 'Lyon')",
+        "struct('ma_połączenie_z', 'Amsterdam', 'Lyon')",
+        "struct('ma_połączenie_z', 'Londyn', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'dostępne', A)",
+      "answers": [
+        "struct('le:answer', 'dostępne', 'Bruksela')",
+        "struct('le:answer', 'dostępne', 'Amsterdam')",
+        "struct('le:answer', 'dostępne', 'Paryż')",
+        "struct('le:answer', 'dostępne', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_połączenie_z', 'Amsterdam', B)",
+      "answers": [
+        "struct('ma_połączenie_z', 'Amsterdam', 'Bruksela')",
+        "struct('ma_połączenie_z', 'Amsterdam', 'Amsterdam')",
+        "struct('ma_połączenie_z', 'Amsterdam', 'Paryż')",
+        "struct('ma_połączenie_z', 'Amsterdam', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_połączenie_z', C, D)",
+      "answers": [
+        "struct('ma_połączenie_z', 'Amsterdam', 'Bruksela')",
+        "struct('ma_połączenie_z', 'Bruksela', 'Amsterdam')",
+        "struct('ma_połączenie_z', 'Bruksela', 'Paryż')",
+        "struct('ma_połączenie_z', 'Paryż', 'Bruksela')",
+        "struct('ma_połączenie_z', 'Paryż', 'Lyon')",
+        "struct('ma_połączenie_z', 'Londyn', 'Paryż')",
+        "struct('ma_połączenie_z', 'Amsterdam', 'Amsterdam')",
+        "struct('ma_połączenie_z', 'Amsterdam', 'Paryż')",
+        "struct('ma_połączenie_z', 'Bruksela', 'Bruksela')",
+        "struct('ma_połączenie_z', 'Bruksela', 'Lyon')",
+        "struct('ma_połączenie_z', 'Paryż', 'Amsterdam')",
+        "struct('ma_połączenie_z', 'Paryż', 'Paryż')",
+        "struct('ma_połączenie_z', 'Londyn', 'Bruksela')",
+        "struct('ma_połączenie_z', 'Londyn', 'Lyon')",
+        "struct('ma_połączenie_z', 'Amsterdam', 'Lyon')",
+        "struct('ma_połączenie_z', 'Londyn', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'niedostępne', E)",
+      "answers": [
+        "struct('le:answer', 'niedostępne', 'Londyn')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('jest_niedostępne_z_Amsterdamu', F)",
+      "answers": [
+        "struct('jest_niedostępne_z_Amsterdamu', 'Londyn')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_połączenie_z', 'Amsterdam', 'Amsterdam')",
+      "answers": [
+        "struct('ma_połączenie_z', 'Amsterdam', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_połączenie_z', 'Amsterdam', 'Bruksela')",
+      "answers": [
+        "struct('ma_połączenie_z', 'Amsterdam', 'Bruksela')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_połączenie_z', 'Amsterdam', 'Paryż')",
+      "answers": [
+        "struct('ma_połączenie_z', 'Amsterdam', 'Paryż')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_połączenie_z', 'Amsterdam', 'Lyon')",
+      "answers": [
+        "struct('ma_połączenie_z', 'Amsterdam', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_połączenie_z', 'Amsterdam', 'Londyn')",
+      "answers": []
+    }
+  ]
+}

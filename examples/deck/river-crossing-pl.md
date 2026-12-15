@@ -2,7 +2,7 @@
 
 *A search with a negation as its loop check finds both seven-crossing plans.*
 
-[river-crossing-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-pl)
+[river-crossing-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-pl)
 
 ## The question
 
@@ -63,5 +63,5 @@ revisiting a state.
 
 ```sh
 node bin/eyemind.js examples/river-crossing-pl.pl
-node bin/eyemind.js --check-proof examples/proof/river-crossing-pl.js examples/river-crossing-pl.pl
+node bin/eyemind.js --check-proof examples/proof/river-crossing-pl.jsonld examples/river-crossing-pl.pl
 ```

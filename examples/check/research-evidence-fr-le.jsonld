@@ -1,0 +1,21 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 9,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'rapports', 'registre des publications', 'rapport-pilote', 'refroidissement', 'pilote-toiture', date(2026, 2, 10))",
+    "struct('le:answer', 'rapports', 'registre des publications', 'rapport-pilote', 'refroidissement', 'pilote-toiture', date(2026, 3, 10))",
+    "struct('le:answer', 'rapports', 'registre des publications', 'rapport-de-réplication', 'effet-incertain', 'réplication-toiture', date(2026, 3, 10))",
+    "struct('le:answer', 'rapports', 'registre des publications', 'rapport-pilote', 'refroidissement', 'pilote-toiture', date(2026, 4, 10))",
+    "struct('le:answer', 'rapports', 'registre des publications', 'rapport-corrigé', 'refroidissement', 'réplication-toiture', date(2026, 4, 10))",
+    "struct('le:answer', 'évaluations', 'registre des publications', date(2026, 1, 31), 'aucun-résultat')",
+    "struct('le:answer', 'évaluations', 'registre des publications', date(2026, 2, 10), 'soutien-préliminaire')",
+    "struct('le:answer', 'évaluations', 'registre des publications', date(2026, 3, 10), 'résultats-mitigés')",
+    "struct('le:answer', 'évaluations', 'registre des publications', date(2026, 4, 10), 'soutien-répliqué')"
+  ],
+  "halted": false,
+  "failures": []
+}

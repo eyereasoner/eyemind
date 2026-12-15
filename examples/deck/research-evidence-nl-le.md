@@ -1,6 +1,6 @@
 # Veranderend onderzoeksbewijs
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/research-evidence-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-evidence-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-evidence-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-evidence-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le)
 
@@ -38,7 +38,7 @@ Het oordeel **checked** bevestigt dat elke beoordeling de juiste rapporten uit h
 
 ```sh
 node bin/eyemind.js examples/research-evidence-nl.le
-node bin/eyemind.js --check-proof examples/proof/research-evidence-nl-le.js examples/research-evidence-nl.le
+node bin/eyemind.js --check-proof examples/proof/research-evidence-nl-le.jsonld examples/research-evidence-nl.le
 ```
 
 Verplaats de correctie naar `2026-04-11`: de beoordeling van 10 april blijft dan gemengde-bevindingen, en de uitvoer meldt afwijkingen.

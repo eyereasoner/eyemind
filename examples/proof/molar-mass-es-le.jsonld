@@ -1,0 +1,426 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'masas', 'laboratorio', 'agua', 18015)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'masas', 'laboratorio', 'dióxido de carbono', 44009)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'masas', 'laboratorio', 'metano', 16043)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'masas', 'laboratorio', 'amoníaco', 17031)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'masas', 'laboratorio', 'cloruro de sodio', 58443)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'masas', 'laboratorio', 'glucosa', 180156)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'oxígeno', 'laboratorio', 888, 'agua')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'oxígeno', 'laboratorio', 727, 'dióxido de carbono')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'oxígeno', 'laboratorio', 532, 'glucosa')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'más-ligeros', 'laboratorio', 'metano')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'más-ligeros', 'laboratorio', 'amoníaco')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'más-pesado', 'laboratorio', 'glucosa')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'masas', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'masas', 'laboratorio', 'agua', 18015)",
+        "struct('le:answer', 'masas', 'laboratorio', 'agua', 18015)",
+        "struct('le:answer', 'masas', 'laboratorio', 'dióxido de carbono', 44009)",
+        "struct('le:answer', 'masas', 'laboratorio', 'dióxido de carbono', 44009)",
+        "struct('le:answer', 'masas', 'laboratorio', 'metano', 16043)",
+        "struct('le:answer', 'masas', 'laboratorio', 'metano', 16043)",
+        "struct('le:answer', 'masas', 'laboratorio', 'amoníaco', 17031)",
+        "struct('le:answer', 'masas', 'laboratorio', 'amoníaco', 17031)",
+        "struct('le:answer', 'masas', 'laboratorio', 'cloruro de sodio', 58443)",
+        "struct('le:answer', 'masas', 'laboratorio', 'cloruro de sodio', 58443)",
+        "struct('le:answer', 'masas', 'laboratorio', 'glucosa', 180156)",
+        "struct('le:answer', 'masas', 'laboratorio', 'glucosa', 180156)",
+        "struct('le:answer', 'masas', 'laboratorio', 'glucosa', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_masa_molar_de_es_mg_por_mol('laboratorio', D, E)",
+      "answers": [
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'agua', 18015)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'agua', 18015)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'dióxido de carbono', 44009)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'dióxido de carbono', 44009)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'metano', 16043)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'metano', 16043)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'amoníaco', 17031)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'amoníaco', 17031)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'cloruro de sodio', 58443)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'cloruro de sodio', 58443)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'glucosa', 180156)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'glucosa', 180156)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'glucosa', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [2016, 15999], F)",
+      "answers": [
+        "struct('le:sum', [2016, 15999], 18015)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [15999], G)",
+      "answers": [
+        "struct('le:sum', [15999], 15999)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [], H)",
+      "answers": [
+        "struct('le:sum', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12011, 31998], F)",
+      "answers": [
+        "struct('le:sum', [12011, 31998], 44009)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [31998], I)",
+      "answers": [
+        "struct('le:sum', [31998], 31998)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [4032, 12011], F)",
+      "answers": [
+        "struct('le:sum', [4032, 12011], 16043)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12011], J)",
+      "answers": [
+        "struct('le:sum', [12011], 12011)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [3024, 14007], F)",
+      "answers": [
+        "struct('le:sum', [3024, 14007], 17031)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [14007], K)",
+      "answers": [
+        "struct('le:sum', [14007], 14007)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [22990, 35453], F)",
+      "answers": [
+        "struct('le:sum', [22990, 35453], 58443)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [35453], L)",
+      "answers": [
+        "struct('le:sum', [35453], 35453)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12096, 72066, 95994], F)",
+      "answers": [
+        "struct('le:sum', [12096, 72066, 95994], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [72066, 95994], M)",
+      "answers": [
+        "struct('le:sum', [72066, 95994], 168060)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [95994], N)",
+      "answers": [
+        "struct('le:sum', [95994], 95994)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'oxígeno', O, P, Q)",
+      "answers": [
+        "struct('le:answer', 'oxígeno', 'laboratorio', 888, 'agua')",
+        "struct('le:answer', 'oxígeno', 'laboratorio', 888, 'agua')",
+        "struct('le:answer', 'oxígeno', 'laboratorio', 727, 'dióxido de carbono')",
+        "struct('le:answer', 'oxígeno', 'laboratorio', 727, 'dióxido de carbono')",
+        "struct('le:answer', 'oxígeno', 'laboratorio', 532, 'glucosa')",
+        "struct('le:answer', 'oxígeno', 'laboratorio', 532, 'glucosa')",
+        "struct('le:answer', 'oxígeno', 'laboratorio', 532, 'glucosa')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "representa_por_mil_de_la_masa_de('laboratorio', 'oxígeno', R, S)",
+      "answers": [
+        "representa_por_mil_de_la_masa_de('laboratorio', 'oxígeno', 888, 'agua')",
+        "representa_por_mil_de_la_masa_de('laboratorio', 'oxígeno', 888, 'agua')",
+        "representa_por_mil_de_la_masa_de('laboratorio', 'oxígeno', 727, 'dióxido de carbono')",
+        "representa_por_mil_de_la_masa_de('laboratorio', 'oxígeno', 727, 'dióxido de carbono')",
+        "representa_por_mil_de_la_masa_de('laboratorio', 'oxígeno', 532, 'glucosa')",
+        "representa_por_mil_de_la_masa_de('laboratorio', 'oxígeno', 532, 'glucosa')",
+        "representa_por_mil_de_la_masa_de('laboratorio', 'oxígeno', 532, 'glucosa')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_masa_molar_de_es_mg_por_mol('laboratorio', 'agua', T)",
+      "answers": [
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'agua', 18015)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'agua', 18015)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_masa_molar_de_es_mg_por_mol('laboratorio', 'dióxido de carbono', T)",
+      "answers": [
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'dióxido de carbono', 44009)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'dióxido de carbono', 44009)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_masa_molar_de_es_mg_por_mol('laboratorio', 'glucosa', T)",
+      "answers": [
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'glucosa', 180156)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'glucosa', 180156)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'glucosa', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'más-pesado', U, V)",
+      "answers": [
+        "struct('le:answer', 'más-pesado', 'laboratorio', 'glucosa')",
+        "struct('le:answer', 'más-pesado', 'laboratorio', 'glucosa')",
+        "struct('le:answer', 'más-pesado', 'laboratorio', 'glucosa')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('es_el_compuesto_más_pesado', 'laboratorio', W)",
+      "answers": [
+        "struct('es_el_compuesto_más_pesado', 'laboratorio', 'glucosa')",
+        "struct('es_el_compuesto_más_pesado', 'laboratorio', 'glucosa')",
+        "struct('es_el_compuesto_más_pesado', 'laboratorio', 'glucosa')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('el_compuesto_más_pesado_tiene_masa_molar_mg_por_mol', 'laboratorio', X)",
+      "answers": [
+        "struct('el_compuesto_más_pesado_tiene_masa_molar_mg_por_mol', 'laboratorio', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [16043, 16043, 17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], Y)",
+      "answers": [
+        "struct('le:max', [16043, 16043, 17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [16043, 17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], Z)",
+      "answers": [
+        "struct('le:max', [16043, 17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], A1)",
+      "answers": [
+        "struct('le:max', [17031, 17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], B1)",
+      "answers": [
+        "struct('le:max', [17031, 18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], C1)",
+      "answers": [
+        "struct('le:max', [18015, 18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], D1)",
+      "answers": [
+        "struct('le:max', [18015, 44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [44009, 44009, 58443, 58443, 180156, 180156, 180156], E1)",
+      "answers": [
+        "struct('le:max', [44009, 44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [44009, 58443, 58443, 180156, 180156, 180156], F1)",
+      "answers": [
+        "struct('le:max', [44009, 58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [58443, 58443, 180156, 180156, 180156], G1)",
+      "answers": [
+        "struct('le:max', [58443, 58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [58443, 180156, 180156, 180156], H1)",
+      "answers": [
+        "struct('le:max', [58443, 180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [180156, 180156, 180156], I1)",
+      "answers": [
+        "struct('le:max', [180156, 180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [180156, 180156], J1)",
+      "answers": [
+        "struct('le:max', [180156, 180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [180156], K1)",
+      "answers": [
+        "struct('le:max', [180156], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_masa_molar_de_es_mg_por_mol('laboratorio', L1, 180156)",
+      "answers": [
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'glucosa', 180156)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'glucosa', 180156)",
+        "la_masa_molar_de_es_mg_por_mol('laboratorio', 'glucosa', 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [2016, 15999], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12011, 31998], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [4032, 12011], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [3024, 14007], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [22990, 35453], 180156)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:sum', [12096, 72066, 95994], 180156)",
+      "answers": [
+        "struct('le:sum', [12096, 72066, 95994], 180156)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'más-ligeros', M1, N1)",
+      "answers": [
+        "struct('le:answer', 'más-ligeros', 'laboratorio', 'metano')",
+        "struct('le:answer', 'más-ligeros', 'laboratorio', 'metano')",
+        "struct('le:answer', 'más-ligeros', 'laboratorio', 'metano')",
+        "struct('le:answer', 'más-ligeros', 'laboratorio', 'metano')",
+        "struct('le:answer', 'más-ligeros', 'laboratorio', 'amoníaco')",
+        "struct('le:answer', 'más-ligeros', 'laboratorio', 'amoníaco')",
+        "struct('le:answer', 'más-ligeros', 'laboratorio', 'amoníaco')",
+        "struct('le:answer', 'más-ligeros', 'laboratorio', 'amoníaco')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tiene_menor_masa_molar_que('laboratorio', O1, 'agua')",
+      "answers": [
+        "tiene_menor_masa_molar_que('laboratorio', 'metano', 'agua')",
+        "tiene_menor_masa_molar_que('laboratorio', 'metano', 'agua')",
+        "tiene_menor_masa_molar_que('laboratorio', 'metano', 'agua')",
+        "tiene_menor_masa_molar_que('laboratorio', 'metano', 'agua')",
+        "tiene_menor_masa_molar_que('laboratorio', 'amoníaco', 'agua')",
+        "tiene_menor_masa_molar_que('laboratorio', 'amoníaco', 'agua')",
+        "tiene_menor_masa_molar_que('laboratorio', 'amoníaco', 'agua')",
+        "tiene_menor_masa_molar_que('laboratorio', 'amoníaco', 'agua')"
+      ]
+    }
+  ]
+}

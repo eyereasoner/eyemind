@@ -1,0 +1,408 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "type('meas47', 'lld_alarm')"
+    },
+    {
+      "@type": "Claim",
+      "term": "lld_left_length_cm('meas47', 21.548900464617255)"
+    },
+    {
+      "@type": "Claim",
+      "term": "lld_right_length_cm('meas47', 23.45713444515475)"
+    },
+    {
+      "@type": "Claim",
+      "term": "lld_discrepancy_cm('meas47', -1.9082339805374957)"
+    },
+    {
+      "@type": "Claim",
+      "term": "lld_threshold_cm('meas47', 1.25)"
+    },
+    {
+      "@type": "Claim",
+      "term": "lld_reason('meas47', 'discrepancy below negative threshold')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(_0, _1)",
+      "answers": [
+        "type('meas47', 'lld_alarm')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alarm(C, _3)",
+      "answers": [
+        "alarm('meas47', 'discrepancy below negative threshold')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dCm', E)",
+      "answers": [
+        "val('meas47', 'dCm', -1.9082339805374957)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'd53Cm', F)",
+      "answers": [
+        "val('meas47', 'd53Cm', 21.548900464617255)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'ssd53Cm2', G)",
+      "answers": [
+        "val('meas47', 'ssd53Cm2', 464.35511123398175)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'sdx53Cm2', H)",
+      "answers": [
+        "val('meas47', 'sdx53Cm2', 1.8274562043619251)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dx53Cm', I)",
+      "answers": [
+        "val('meas47', 'dx53Cm', -1.351834384960645)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'p5xCm', J)",
+      "answers": [
+        "val('meas47', 'p5xCm', 2.248165615039355)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'ddy13Cm', K)",
+      "answers": [
+        "val('meas47', 'ddy13Cm', -35.90758441558442)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dd13Cm', L)",
+      "answers": [
+        "val('meas47', 'dd13Cm', -57.90758441558442)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'pL1x1Cm', M)",
+      "answers": [
+        "val('meas47', 'pL1x1Cm', -0.6348571428571429)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'cL1', N)",
+      "answers": [
+        "val('meas47', 'cL1', -0.06285714285714286)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dy12Cm', O)",
+      "answers": [
+        "val('meas47', 'dy12Cm', 2.2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'p1yCm', P)",
+      "answers": [
+        "val('meas47', 'p1yCm', 7.8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'p2yCm', Q)",
+      "answers": [
+        "val('meas47', 'p2yCm', 5.6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dx12Cm', R)",
+      "answers": [
+        "val('meas47', 'dx12Cm', -35.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'p1xCm', S)",
+      "answers": [
+        "val('meas47', 'p1xCm', 10.1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'p2xCm', T)",
+      "answers": [
+        "val('meas47', 'p2xCm', 45.1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'pL3x3Cm', U)",
+      "answers": [
+        "val('meas47', 'pL3x3Cm', 57.27272727272727)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'cL3', V)",
+      "answers": [
+        "val('meas47', 'cL3', 15.909090909090908)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dL3m', W)",
+      "answers": [
+        "val('meas47', 'dL3m', -15.909090909090908)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'p3xCm', X)",
+      "answers": [
+        "val('meas47', 'p3xCm', 3.6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dy13Cm', Y)",
+      "answers": [
+        "val('meas47', 'dy13Cm', -22.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'p3yCm', Z)",
+      "answers": [
+        "val('meas47', 'p3yCm', 29.8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'ddL13', A1)",
+      "answers": [
+        "val('meas47', 'ddL13', -15.97194805194805)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'sdy53Cm2', B1)",
+      "answers": [
+        "val('meas47', 'sdy53Cm2', 462.52765502961984)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dy53Cm', C1)",
+      "answers": [
+        "val('meas47', 'dy53Cm', -21.506456124373905)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'p5yCm', D1)",
+      "answers": [
+        "val('meas47', 'p5yCm', 8.293543875626098)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'pL1dx51Cm', E1)",
+      "answers": [
+        "val('meas47', 'pL1dx51Cm', 0.4935438756260977)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dx51Cm', F1)",
+      "answers": [
+        "val('meas47', 'dx51Cm', -7.851834384960645)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'd64Cm', G1)",
+      "answers": [
+        "val('meas47', 'd64Cm', 23.45713444515475)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'ssd64Cm2', H1)",
+      "answers": [
+        "val('meas47', 'ssd64Cm2', 550.2371563780655)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'sdx64Cm2', I1)",
+      "answers": [
+        "val('meas47', 'sdx64Cm2', 2.1654425265642967)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dx64Cm', J1)",
+      "answers": [
+        "val('meas47', 'dx64Cm', -1.4715442659207696)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'p6xCm', K1)",
+      "answers": [
+        "val('meas47', 'p6xCm', 53.22845573407923)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'ddy24Cm', L1)",
+      "answers": [
+        "val('meas47', 'ddy24Cm', -850.1621298701299)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dd24Cm', M1)",
+      "answers": [
+        "val('meas47', 'dd24Cm', -873.0621298701299)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'pL1x2Cm', N1)",
+      "answers": [
+        "val('meas47', 'pL1x2Cm', -2.834857142857143)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'pL3x4Cm', O1)",
+      "answers": [
+        "val('meas47', 'pL3x4Cm', 870.2272727272727)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'p4xCm', P1)",
+      "answers": [
+        "val('meas47', 'p4xCm', 54.7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dy24Cm', Q1)",
+      "answers": [
+        "val('meas47', 'dy24Cm', -22.9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'p4yCm', R1)",
+      "answers": [
+        "val('meas47', 'p4yCm', 28.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'sdy64Cm2', S1)",
+      "answers": [
+        "val('meas47', 'sdy64Cm2', 548.0717138515012)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dy64Cm', T1)",
+      "answers": [
+        "val('meas47', 'dy64Cm', -23.41093150328498)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'p6yCm', U1)",
+      "answers": [
+        "val('meas47', 'p6yCm', 5.0890684967150195)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'pL1dx62Cm', V1)",
+      "answers": [
+        "val('meas47', 'pL1dx62Cm', -0.5109315032849803)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "val('meas47', 'dx62Cm', W1)",
+      "answers": [
+        "val('meas47', 'dx62Cm', 8.128455734079232)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lld_left_length_cm(_49, _50)",
+      "answers": [
+        "lld_left_length_cm('meas47', 21.548900464617255)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "type(Z1, 'lld_alarm')",
+      "answers": [
+        "type('meas47', 'lld_alarm')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lld_right_length_cm(_52, _53)",
+      "answers": [
+        "lld_right_length_cm('meas47', 23.45713444515475)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lld_discrepancy_cm(_54, _55)",
+      "answers": [
+        "lld_discrepancy_cm('meas47', -1.9082339805374957)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lld_threshold_cm(_56, _57)",
+      "answers": [
+        "lld_threshold_cm('meas47', 1.25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "lld_reason(_58, _59)",
+      "answers": [
+        "lld_reason('meas47', 'discrepancy below negative threshold')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alarm(I2, J2)",
+      "answers": [
+        "alarm('meas47', 'discrepancy below negative threshold')"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4734 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "breach_plan('in_force', 'b1', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "breach_plan('in_force', 'b2', notify(authority(within_hours(72)), people('none')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "breach_plan('in_force', 'b3', notify(authority(within_hours(72)), people('without_undue_delay')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "breach_plan('omnibus_proposal', 'b1', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "breach_plan('omnibus_proposal', 'b2', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "breach_plan('omnibus_proposal', 'b3', notify(authority(within_hours_via_single_entry_point(96)), people('without_undue_delay')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "changed(breach('b2'), from(notify(authority(within_hours(72)), people('none'))), to(notify(authority('none'), people('none'))))"
+    },
+    {
+      "@type": "Claim",
+      "term": "changed(breach('b3'), from(notify(authority(within_hours(72)), people('without_undue_delay'))), to(notify(authority(within_hours_via_single_entry_point(96)), people('without_undue_delay'))))"
+    },
+    {
+      "@type": "Claim",
+      "term": "policy_conflict('ex:r6', resolved_by('odrl:prohibit', 'ex:noTransferUS', overrides('ex:research')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('in_force', 'ex:r2', deny_policy(not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('in_force', 'ex:r3', deny_policy(prohibited_by('ex:noMarketing')), basis(['ex:policy']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('in_force', 'ex:r4', deny_policy(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('in_force', 'ex:r5', deny_policy(not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])), basis(['ex:policy']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('in_force', 'ex:r6', deny_policy(prohibited_by('ex:noTransferUS')), basis(['ex:policy']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('in_force', 'ex:r11', deny_policy('no_matching_permission'), basis(['ex:policy']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('omnibus_proposal', 'ex:r2', deny_policy(not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('omnibus_proposal', 'ex:r3', deny_policy(prohibited_by('ex:noMarketing')), basis(['ex:policy']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('omnibus_proposal', 'ex:r4', deny_policy(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('omnibus_proposal', 'ex:r5', deny_policy(not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])), basis(['ex:policy']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('omnibus_proposal', 'ex:r6', deny_policy(prohibited_by('ex:noTransferUS')), basis(['ex:policy']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('omnibus_proposal', 'ex:r11', deny_policy('no_matching_permission'), basis(['ex:policy']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('in_force', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('omnibus_proposal', 'ex:r1', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(c)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('omnibus_proposal', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(b)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('in_force', 'ex:r1', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('in_force', 'ex:r7', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('in_force', 'ex:r8', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('in_force', 'ex:r9', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('omnibus_proposal', 'ex:r9', await_device_consent('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('omnibus_proposal', 'ex:r7', deny_device('refused_by_signal'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88b(1)-(2)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "assessment('omnibus_proposal', 'ex:r8', deny_device('do_not_ask_again'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "planned_duty('in_force', 'ex:r10', 'odrl:delete', within_days(90))"
+    },
+    {
+      "@type": "Claim",
+      "term": "planned_duty('omnibus_proposal', 'ex:r1', 'odrl:delete', within_days(90))"
+    },
+    {
+      "@type": "Claim",
+      "term": "planned_duty('omnibus_proposal', 'ex:r10', 'odrl:delete', within_days(90))"
+    },
+    {
+      "@type": "Claim",
+      "term": "changed(session('ex:r1'), from(await_device_consent('ex:research')), to(permit('ex:research')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "changed(session('ex:r7'), from(await_device_consent('ex:research')), to(deny_device('refused_by_signal')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "changed(session('ex:r8'), from(await_device_consent('ex:research')), to(deny_device('do_not_ask_again')))"
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('in_force', 'ex:r2', deny_policy(not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+      "by": "clause(117)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r2'"
+        },
+        {
+          "variable": "_0",
+          "value": "'own_audience_measurement'"
+        },
+        {
+          "variable": "_1",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Reason",
+          "value": "not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "session('ex:r2', 'own_audience_measurement', 'first_visit')",
+        "policy_result('ex:r2', deny(not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('in_force', 'ex:r3', deny_policy(prohibited_by('ex:noMarketing')), basis(['ex:policy']))",
+      "by": "clause(117)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r3'"
+        },
+        {
+          "variable": "_0",
+          "value": "'advertising'"
+        },
+        {
+          "variable": "_1",
+          "value": "browser_signal('refuse')"
+        },
+        {
+          "variable": "Reason",
+          "value": "prohibited_by('ex:noMarketing')"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "session('ex:r3', 'advertising', browser_signal('refuse'))",
+        "policy_result('ex:r3', deny(prohibited_by('ex:noMarketing')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('in_force', 'ex:r4', deny_policy(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+      "by": "clause(117)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r4'"
+        },
+        {
+          "variable": "_0",
+          "value": "'own_audience_measurement'"
+        },
+        {
+          "variable": "_1",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Reason",
+          "value": "not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "session('ex:r4', 'own_audience_measurement', 'first_visit')",
+        "policy_result('ex:r4', deny(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('in_force', 'ex:r5', deny_policy(not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])), basis(['ex:policy']))",
+      "by": "clause(117)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r5'"
+        },
+        {
+          "variable": "_0",
+          "value": "'requested_service'"
+        },
+        {
+          "variable": "_1",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Reason",
+          "value": "not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "session('ex:r5', 'requested_service', 'first_visit')",
+        "policy_result('ex:r5', deny(not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('in_force', 'ex:r6', deny_policy(prohibited_by('ex:noTransferUS')), basis(['ex:policy']))",
+      "by": "clause(117)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r6'"
+        },
+        {
+          "variable": "_0",
+          "value": "'own_audience_measurement'"
+        },
+        {
+          "variable": "_1",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Reason",
+          "value": "prohibited_by('ex:noTransferUS')"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "session('ex:r6', 'own_audience_measurement', 'first_visit')",
+        "policy_result('ex:r6', deny(prohibited_by('ex:noTransferUS')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('in_force', 'ex:r11', deny_policy('no_matching_permission'), basis(['ex:policy']))",
+      "by": "clause(117)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r11'"
+        },
+        {
+          "variable": "_0",
+          "value": "'requested_service'"
+        },
+        {
+          "variable": "_1",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Reason",
+          "value": "'no_matching_permission'"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "session('ex:r11', 'requested_service', 'first_visit')",
+        "policy_result('ex:r11', deny('no_matching_permission'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('omnibus_proposal', 'ex:r2', deny_policy(not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+      "by": "clause(117)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r2'"
+        },
+        {
+          "variable": "_0",
+          "value": "'own_audience_measurement'"
+        },
+        {
+          "variable": "_1",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Reason",
+          "value": "not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "session('ex:r2', 'own_audience_measurement', 'first_visit')",
+        "policy_result('ex:r2', deny(not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('omnibus_proposal', 'ex:r3', deny_policy(prohibited_by('ex:noMarketing')), basis(['ex:policy']))",
+      "by": "clause(117)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r3'"
+        },
+        {
+          "variable": "_0",
+          "value": "'advertising'"
+        },
+        {
+          "variable": "_1",
+          "value": "browser_signal('refuse')"
+        },
+        {
+          "variable": "Reason",
+          "value": "prohibited_by('ex:noMarketing')"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "session('ex:r3', 'advertising', browser_signal('refuse'))",
+        "policy_result('ex:r3', deny(prohibited_by('ex:noMarketing')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('omnibus_proposal', 'ex:r4', deny_policy(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+      "by": "clause(117)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r4'"
+        },
+        {
+          "variable": "_0",
+          "value": "'own_audience_measurement'"
+        },
+        {
+          "variable": "_1",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Reason",
+          "value": "not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "session('ex:r4', 'own_audience_measurement', 'first_visit')",
+        "policy_result('ex:r4', deny(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('omnibus_proposal', 'ex:r5', deny_policy(not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])), basis(['ex:policy']))",
+      "by": "clause(117)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r5'"
+        },
+        {
+          "variable": "_0",
+          "value": "'requested_service'"
+        },
+        {
+          "variable": "_1",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Reason",
+          "value": "not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "session('ex:r5', 'requested_service', 'first_visit')",
+        "policy_result('ex:r5', deny(not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('omnibus_proposal', 'ex:r6', deny_policy(prohibited_by('ex:noTransferUS')), basis(['ex:policy']))",
+      "by": "clause(117)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r6'"
+        },
+        {
+          "variable": "_0",
+          "value": "'own_audience_measurement'"
+        },
+        {
+          "variable": "_1",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Reason",
+          "value": "prohibited_by('ex:noTransferUS')"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "session('ex:r6', 'own_audience_measurement', 'first_visit')",
+        "policy_result('ex:r6', deny(prohibited_by('ex:noTransferUS')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('omnibus_proposal', 'ex:r11', deny_policy('no_matching_permission'), basis(['ex:policy']))",
+      "by": "clause(117)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r11'"
+        },
+        {
+          "variable": "_0",
+          "value": "'requested_service'"
+        },
+        {
+          "variable": "_1",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Reason",
+          "value": "'no_matching_permission'"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "session('ex:r11', 'requested_service', 'first_visit')",
+        "policy_result('ex:r11', deny('no_matching_permission'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('in_force', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+      "by": "clause(118)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r10'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "Kind",
+          "value": "'requested_service'"
+        },
+        {
+          "variable": "_0",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Provision",
+          "value": "'ePrivacy Art. 5(3)'"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "policy_result('ex:r10', permit('ex:research'))",
+        "session('ex:r10', 'requested_service', 'first_visit')",
+        "consent('in_force', 'requested_service', 'not_needed', 'ePrivacy Art. 5(3)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('omnibus_proposal', 'ex:r1', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(c)']))",
+      "by": "clause(118)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r1'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "Kind",
+          "value": "'own_audience_measurement'"
+        },
+        {
+          "variable": "_0",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Provision",
+          "value": "'GDPR Art. 88a(3)(c)'"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "policy_result('ex:r1', permit('ex:research'))",
+        "session('ex:r1', 'own_audience_measurement', 'first_visit')",
+        "consent('omnibus_proposal', 'own_audience_measurement', 'not_needed', 'GDPR Art. 88a(3)(c)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('omnibus_proposal', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(b)']))",
+      "by": "clause(118)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r10'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "Kind",
+          "value": "'requested_service'"
+        },
+        {
+          "variable": "_0",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Provision",
+          "value": "'GDPR Art. 88a(3)(b)'"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "policy_result('ex:r10', permit('ex:research'))",
+        "session('ex:r10', 'requested_service', 'first_visit')",
+        "consent('omnibus_proposal', 'requested_service', 'not_needed', 'GDPR Art. 88a(3)(b)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('in_force', 'ex:r1', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+      "by": "clause(119)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r1'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "Kind",
+          "value": "'own_audience_measurement'"
+        },
+        {
+          "variable": "Before",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Provision",
+          "value": "'ePrivacy Art. 5(3)'"
+        },
+        {
+          "variable": "Next",
+          "value": "'ePrivacy Art. 5(3)'"
+        },
+        {
+          "variable": "Basis",
+          "value": "['ex:policy', 'ePrivacy Art. 5(3)']"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "policy_result('ex:r1', permit('ex:research'))",
+        "session('ex:r1', 'own_audience_measurement', 'first_visit')",
+        "consent('in_force', 'own_audience_measurement', 'needed', 'ePrivacy Art. 5(3)')",
+        "ask('in_force', media_service('no'), 'first_visit', 'ask_for_consent', 'ePrivacy Art. 5(3)')",
+        "device_basis('ePrivacy Art. 5(3)', 'ePrivacy Art. 5(3)', ['ex:policy', 'ePrivacy Art. 5(3)'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('in_force', 'ex:r7', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+      "by": "clause(119)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r7'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "Kind",
+          "value": "'advertising'"
+        },
+        {
+          "variable": "Before",
+          "value": "browser_signal('refuse')"
+        },
+        {
+          "variable": "Provision",
+          "value": "'ePrivacy Art. 5(3)'"
+        },
+        {
+          "variable": "Next",
+          "value": "'ePrivacy Art. 5(3)'"
+        },
+        {
+          "variable": "Basis",
+          "value": "['ex:policy', 'ePrivacy Art. 5(3)']"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "policy_result('ex:r7', permit('ex:research'))",
+        "session('ex:r7', 'advertising', browser_signal('refuse'))",
+        "consent('in_force', 'advertising', 'needed', 'ePrivacy Art. 5(3)')",
+        "ask('in_force', media_service('no'), browser_signal('refuse'), 'ask_for_consent', 'ePrivacy Art. 5(3)')",
+        "device_basis('ePrivacy Art. 5(3)', 'ePrivacy Art. 5(3)', ['ex:policy', 'ePrivacy Art. 5(3)'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('in_force', 'ex:r8', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+      "by": "clause(119)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r8'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "Kind",
+          "value": "'advertising'"
+        },
+        {
+          "variable": "Before",
+          "value": "refused(completed_months(5))"
+        },
+        {
+          "variable": "Provision",
+          "value": "'ePrivacy Art. 5(3)'"
+        },
+        {
+          "variable": "Next",
+          "value": "'ePrivacy Art. 5(3)'"
+        },
+        {
+          "variable": "Basis",
+          "value": "['ex:policy', 'ePrivacy Art. 5(3)']"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "policy_result('ex:r8', permit('ex:research'))",
+        "session('ex:r8', 'advertising', refused(completed_months(5)))",
+        "consent('in_force', 'advertising', 'needed', 'ePrivacy Art. 5(3)')",
+        "ask('in_force', media_service('no'), refused(completed_months(5)), 'ask_for_consent', 'ePrivacy Art. 5(3)')",
+        "device_basis('ePrivacy Art. 5(3)', 'ePrivacy Art. 5(3)', ['ex:policy', 'ePrivacy Art. 5(3)'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('in_force', 'ex:r9', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+      "by": "clause(119)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r9'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "Kind",
+          "value": "'advertising'"
+        },
+        {
+          "variable": "Before",
+          "value": "refused(completed_months(6))"
+        },
+        {
+          "variable": "Provision",
+          "value": "'ePrivacy Art. 5(3)'"
+        },
+        {
+          "variable": "Next",
+          "value": "'ePrivacy Art. 5(3)'"
+        },
+        {
+          "variable": "Basis",
+          "value": "['ex:policy', 'ePrivacy Art. 5(3)']"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "policy_result('ex:r9', permit('ex:research'))",
+        "session('ex:r9', 'advertising', refused(completed_months(6)))",
+        "consent('in_force', 'advertising', 'needed', 'ePrivacy Art. 5(3)')",
+        "ask('in_force', media_service('no'), refused(completed_months(6)), 'ask_for_consent', 'ePrivacy Art. 5(3)')",
+        "device_basis('ePrivacy Art. 5(3)', 'ePrivacy Art. 5(3)', ['ex:policy', 'ePrivacy Art. 5(3)'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('omnibus_proposal', 'ex:r9', await_device_consent('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)']))",
+      "by": "clause(119)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r9'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "Kind",
+          "value": "'advertising'"
+        },
+        {
+          "variable": "Before",
+          "value": "refused(completed_months(6))"
+        },
+        {
+          "variable": "Provision",
+          "value": "'GDPR Art. 88a(1)'"
+        },
+        {
+          "variable": "Next",
+          "value": "'GDPR Art. 88a(4)(c)'"
+        },
+        {
+          "variable": "Basis",
+          "value": "['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)']"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "policy_result('ex:r9', permit('ex:research'))",
+        "session('ex:r9', 'advertising', refused(completed_months(6)))",
+        "consent('omnibus_proposal', 'advertising', 'needed', 'GDPR Art. 88a(1)')",
+        "ask('omnibus_proposal', media_service('no'), refused(completed_months(6)), 'ask_for_consent', 'GDPR Art. 88a(4)(c)')",
+        "device_basis('GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)', ['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('omnibus_proposal', 'ex:r7', deny_device('refused_by_signal'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88b(1)-(2)']))",
+      "by": "clause(120)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r7'"
+        },
+        {
+          "variable": "_0",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "Kind",
+          "value": "'advertising'"
+        },
+        {
+          "variable": "Before",
+          "value": "browser_signal('refuse')"
+        },
+        {
+          "variable": "Provision",
+          "value": "'GDPR Art. 88a(1)'"
+        },
+        {
+          "variable": "Reason",
+          "value": "'refused_by_signal'"
+        },
+        {
+          "variable": "Next",
+          "value": "'GDPR Art. 88b(1)-(2)'"
+        },
+        {
+          "variable": "Basis",
+          "value": "['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88b(1)-(2)']"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "policy_result('ex:r7', permit('ex:research'))",
+        "session('ex:r7', 'advertising', browser_signal('refuse'))",
+        "consent('omnibus_proposal', 'advertising', 'needed', 'GDPR Art. 88a(1)')",
+        "ask('omnibus_proposal', media_service('no'), browser_signal('refuse'), 'refused_by_signal', 'GDPR Art. 88b(1)-(2)')",
+        "not_identical('refused_by_signal', 'ask_for_consent')",
+        "device_basis('GDPR Art. 88a(1)', 'GDPR Art. 88b(1)-(2)', ['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88b(1)-(2)'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "assessment('omnibus_proposal', 'ex:r8', deny_device('do_not_ask_again'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)']))",
+      "by": "clause(120)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r8'"
+        },
+        {
+          "variable": "_0",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "Kind",
+          "value": "'advertising'"
+        },
+        {
+          "variable": "Before",
+          "value": "refused(completed_months(5))"
+        },
+        {
+          "variable": "Provision",
+          "value": "'GDPR Art. 88a(1)'"
+        },
+        {
+          "variable": "Reason",
+          "value": "'do_not_ask_again'"
+        },
+        {
+          "variable": "Next",
+          "value": "'GDPR Art. 88a(4)(c)'"
+        },
+        {
+          "variable": "Basis",
+          "value": "['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)']"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "policy_result('ex:r8', permit('ex:research'))",
+        "session('ex:r8', 'advertising', refused(completed_months(5)))",
+        "consent('omnibus_proposal', 'advertising', 'needed', 'GDPR Art. 88a(1)')",
+        "ask('omnibus_proposal', media_service('no'), refused(completed_months(5)), 'do_not_ask_again', 'GDPR Art. 88a(4)(c)')",
+        "not_identical('do_not_ask_again', 'ask_for_consent')",
+        "device_basis('GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)', ['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "policy_conflict('ex:r6', resolved_by('odrl:prohibit', 'ex:noTransferUS', overrides('ex:research')))",
+      "by": "clause(123)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ex:r6'"
+        },
+        {
+          "variable": "_0",
+          "value": "'own_audience_measurement'"
+        },
+        {
+          "variable": "_1",
+          "value": "'first_visit'"
+        },
+        {
+          "variable": "Permission",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "Prohibition",
+          "value": "'ex:noTransferUS'"
+        }
+      ],
+      "uses": [
+        "session('ex:r6', 'own_audience_measurement', 'first_visit')",
+        "policy_ready('ex:r6')",
+        "permitted('ex:r6', 'ex:research')",
+        "prohibited('ex:r6', 'ex:noTransferUS')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "planned_duty('in_force', 'ex:r10', 'odrl:delete', within_days(90))",
+      "by": "clause(124)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r10'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "_0",
+          "value": "basis(['ex:policy', 'ePrivacy Art. 5(3)'])"
+        },
+        {
+          "variable": "Duty",
+          "value": "'ex:deletion'"
+        },
+        {
+          "variable": "Action",
+          "value": "'odrl:delete'"
+        },
+        {
+          "variable": "Days",
+          "value": "90"
+        }
+      ],
+      "uses": [
+        "assessment('in_force', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "t('ex:research', 'odrl:duty', 'ex:deletion')",
+        "t('ex:deletion', 'odrl:action', 'odrl:delete')",
+        "t('ex:deletion', 'ex:withinDays', 90)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "planned_duty('omnibus_proposal', 'ex:r1', 'odrl:delete', within_days(90))",
+      "by": "clause(124)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r1'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "_0",
+          "value": "basis(['ex:policy', 'GDPR Art. 88a(3)(c)'])"
+        },
+        {
+          "variable": "Duty",
+          "value": "'ex:deletion'"
+        },
+        {
+          "variable": "Action",
+          "value": "'odrl:delete'"
+        },
+        {
+          "variable": "Days",
+          "value": "90"
+        }
+      ],
+      "uses": [
+        "assessment('omnibus_proposal', 'ex:r1', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(c)']))",
+        "t('ex:research', 'odrl:duty', 'ex:deletion')",
+        "t('ex:deletion', 'odrl:action', 'odrl:delete')",
+        "t('ex:deletion', 'ex:withinDays', 90)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "planned_duty('omnibus_proposal', 'ex:r10', 'odrl:delete', within_days(90))",
+      "by": "clause(124)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "P",
+          "value": "'ex:r10'"
+        },
+        {
+          "variable": "Rule",
+          "value": "'ex:research'"
+        },
+        {
+          "variable": "_0",
+          "value": "basis(['ex:policy', 'GDPR Art. 88a(3)(b)'])"
+        },
+        {
+          "variable": "Duty",
+          "value": "'ex:deletion'"
+        },
+        {
+          "variable": "Action",
+          "value": "'odrl:delete'"
+        },
+        {
+          "variable": "Days",
+          "value": "90"
+        }
+      ],
+      "uses": [
+        "assessment('omnibus_proposal', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(b)']))",
+        "t('ex:research', 'odrl:duty', 'ex:deletion')",
+        "t('ex:deletion', 'odrl:action', 'odrl:delete')",
+        "t('ex:deletion', 'ex:withinDays', 90)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "breach_plan('in_force', 'b1', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+      "by": "clause(128)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "B",
+          "value": "'b1'"
+        },
+        {
+          "variable": "_0",
+          "value": "'encrypted laptop lost, key safe'"
+        },
+        {
+          "variable": "Risk",
+          "value": "risk('unlikely')"
+        },
+        {
+          "variable": "When",
+          "value": "'none'"
+        },
+        {
+          "variable": "P",
+          "value": "'GDPR Art. 33(1)'"
+        },
+        {
+          "variable": "How",
+          "value": "'none'"
+        },
+        {
+          "variable": "Q",
+          "value": "'GDPR Art. 34(1)'"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "breach('b1', 'encrypted laptop lost, key safe', risk('unlikely'))",
+        "authority('in_force', risk('unlikely'), 'none', 'GDPR Art. 33(1)')",
+        "people('in_force', risk('unlikely'), 'none', 'GDPR Art. 34(1)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "breach_plan('in_force', 'b2', notify(authority(within_hours(72)), people('none')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+      "by": "clause(128)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "B",
+          "value": "'b2'"
+        },
+        {
+          "variable": "_0",
+          "value": "'researcher contact addresses exposed'"
+        },
+        {
+          "variable": "Risk",
+          "value": "risk('some')"
+        },
+        {
+          "variable": "When",
+          "value": "within_hours(72)"
+        },
+        {
+          "variable": "P",
+          "value": "'GDPR Art. 33(1)'"
+        },
+        {
+          "variable": "How",
+          "value": "'none'"
+        },
+        {
+          "variable": "Q",
+          "value": "'GDPR Art. 34(1)'"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "breach('b2', 'researcher contact addresses exposed', risk('some'))",
+        "authority('in_force', risk('some'), within_hours(72), 'GDPR Art. 33(1)')",
+        "people('in_force', risk('some'), 'none', 'GDPR Art. 34(1)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "breach_plan('in_force', 'b3', notify(authority(within_hours(72)), people('without_undue_delay')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+      "by": "clause(128)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'in_force'"
+        },
+        {
+          "variable": "B",
+          "value": "'b3'"
+        },
+        {
+          "variable": "_0",
+          "value": "'patient lab records exposed'"
+        },
+        {
+          "variable": "Risk",
+          "value": "risk('high')"
+        },
+        {
+          "variable": "When",
+          "value": "within_hours(72)"
+        },
+        {
+          "variable": "P",
+          "value": "'GDPR Art. 33(1)'"
+        },
+        {
+          "variable": "How",
+          "value": "'without_undue_delay'"
+        },
+        {
+          "variable": "Q",
+          "value": "'GDPR Art. 34(1)'"
+        }
+      ],
+      "uses": [
+        "regime('in_force')",
+        "breach('b3', 'patient lab records exposed', risk('high'))",
+        "authority('in_force', risk('high'), within_hours(72), 'GDPR Art. 33(1)')",
+        "people('in_force', risk('high'), 'without_undue_delay', 'GDPR Art. 34(1)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "breach_plan('omnibus_proposal', 'b1', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+      "by": "clause(128)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "B",
+          "value": "'b1'"
+        },
+        {
+          "variable": "_0",
+          "value": "'encrypted laptop lost, key safe'"
+        },
+        {
+          "variable": "Risk",
+          "value": "risk('unlikely')"
+        },
+        {
+          "variable": "When",
+          "value": "'none'"
+        },
+        {
+          "variable": "P",
+          "value": "'GDPR Art. 33(1) as amended'"
+        },
+        {
+          "variable": "How",
+          "value": "'none'"
+        },
+        {
+          "variable": "Q",
+          "value": "'GDPR Art. 34(1)'"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "breach('b1', 'encrypted laptop lost, key safe', risk('unlikely'))",
+        "authority('omnibus_proposal', risk('unlikely'), 'none', 'GDPR Art. 33(1) as amended')",
+        "people('omnibus_proposal', risk('unlikely'), 'none', 'GDPR Art. 34(1)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "breach_plan('omnibus_proposal', 'b2', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+      "by": "clause(128)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "B",
+          "value": "'b2'"
+        },
+        {
+          "variable": "_0",
+          "value": "'researcher contact addresses exposed'"
+        },
+        {
+          "variable": "Risk",
+          "value": "risk('some')"
+        },
+        {
+          "variable": "When",
+          "value": "'none'"
+        },
+        {
+          "variable": "P",
+          "value": "'GDPR Art. 33(1) as amended'"
+        },
+        {
+          "variable": "How",
+          "value": "'none'"
+        },
+        {
+          "variable": "Q",
+          "value": "'GDPR Art. 34(1)'"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "breach('b2', 'researcher contact addresses exposed', risk('some'))",
+        "authority('omnibus_proposal', risk('some'), 'none', 'GDPR Art. 33(1) as amended')",
+        "people('omnibus_proposal', risk('some'), 'none', 'GDPR Art. 34(1)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "breach_plan('omnibus_proposal', 'b3', notify(authority(within_hours_via_single_entry_point(96)), people('without_undue_delay')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+      "by": "clause(128)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "'omnibus_proposal'"
+        },
+        {
+          "variable": "B",
+          "value": "'b3'"
+        },
+        {
+          "variable": "_0",
+          "value": "'patient lab records exposed'"
+        },
+        {
+          "variable": "Risk",
+          "value": "risk('high')"
+        },
+        {
+          "variable": "When",
+          "value": "within_hours_via_single_entry_point(96)"
+        },
+        {
+          "variable": "P",
+          "value": "'GDPR Art. 33(1) as amended'"
+        },
+        {
+          "variable": "How",
+          "value": "'without_undue_delay'"
+        },
+        {
+          "variable": "Q",
+          "value": "'GDPR Art. 34(1)'"
+        }
+      ],
+      "uses": [
+        "regime('omnibus_proposal')",
+        "breach('b3', 'patient lab records exposed', risk('high'))",
+        "authority('omnibus_proposal', risk('high'), within_hours_via_single_entry_point(96), 'GDPR Art. 33(1) as amended')",
+        "people('omnibus_proposal', risk('high'), 'without_undue_delay', 'GDPR Art. 34(1)')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "changed(breach('b2'), from(notify(authority(within_hours(72)), people('none'))), to(notify(authority('none'), people('none'))))",
+      "by": "clause(130)",
+      "bindings": [
+        {
+          "variable": "B",
+          "value": "'b2'"
+        },
+        {
+          "variable": "Old",
+          "value": "notify(authority(within_hours(72)), people('none'))"
+        },
+        {
+          "variable": "_0",
+          "value": "'document_breach'"
+        },
+        {
+          "variable": "_1",
+          "value": "basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)'])"
+        },
+        {
+          "variable": "New",
+          "value": "notify(authority('none'), people('none'))"
+        },
+        {
+          "variable": "_2",
+          "value": "'document_breach'"
+        },
+        {
+          "variable": "_3",
+          "value": "basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)'])"
+        }
+      ],
+      "uses": [
+        "breach_plan('in_force', 'b2', notify(authority(within_hours(72)), people('none')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('omnibus_proposal', 'b2', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "not_identical(notify(authority(within_hours(72)), people('none')), notify(authority('none'), people('none')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "changed(breach('b3'), from(notify(authority(within_hours(72)), people('without_undue_delay'))), to(notify(authority(within_hours_via_single_entry_point(96)), people('without_undue_delay'))))",
+      "by": "clause(130)",
+      "bindings": [
+        {
+          "variable": "B",
+          "value": "'b3'"
+        },
+        {
+          "variable": "Old",
+          "value": "notify(authority(within_hours(72)), people('without_undue_delay'))"
+        },
+        {
+          "variable": "_0",
+          "value": "'document_breach'"
+        },
+        {
+          "variable": "_1",
+          "value": "basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)'])"
+        },
+        {
+          "variable": "New",
+          "value": "notify(authority(within_hours_via_single_entry_point(96)), people('without_undue_delay'))"
+        },
+        {
+          "variable": "_2",
+          "value": "'document_breach'"
+        },
+        {
+          "variable": "_3",
+          "value": "basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)'])"
+        }
+      ],
+      "uses": [
+        "breach_plan('in_force', 'b3', notify(authority(within_hours(72)), people('without_undue_delay')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('omnibus_proposal', 'b3', notify(authority(within_hours_via_single_entry_point(96)), people('without_undue_delay')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "not_identical(notify(authority(within_hours(72)), people('without_undue_delay')), notify(authority(within_hours_via_single_entry_point(96)), people('without_undue_delay')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "changed(session('ex:r1'), from(await_device_consent('ex:research')), to(permit('ex:research')))",
+      "by": "clause(129)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ex:r1'"
+        },
+        {
+          "variable": "Old",
+          "value": "await_device_consent('ex:research')"
+        },
+        {
+          "variable": "_0",
+          "value": "basis(['ex:policy', 'ePrivacy Art. 5(3)'])"
+        },
+        {
+          "variable": "New",
+          "value": "permit('ex:research')"
+        },
+        {
+          "variable": "_1",
+          "value": "basis(['ex:policy', 'GDPR Art. 88a(3)(c)'])"
+        }
+      ],
+      "uses": [
+        "assessment('in_force', 'ex:r1', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('omnibus_proposal', 'ex:r1', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(c)']))",
+        "not_identical(await_device_consent('ex:research'), permit('ex:research'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "changed(session('ex:r7'), from(await_device_consent('ex:research')), to(deny_device('refused_by_signal')))",
+      "by": "clause(129)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ex:r7'"
+        },
+        {
+          "variable": "Old",
+          "value": "await_device_consent('ex:research')"
+        },
+        {
+          "variable": "_0",
+          "value": "basis(['ex:policy', 'ePrivacy Art. 5(3)'])"
+        },
+        {
+          "variable": "New",
+          "value": "deny_device('refused_by_signal')"
+        },
+        {
+          "variable": "_1",
+          "value": "basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88b(1)-(2)'])"
+        }
+      ],
+      "uses": [
+        "assessment('in_force', 'ex:r7', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('omnibus_proposal', 'ex:r7', deny_device('refused_by_signal'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88b(1)-(2)']))",
+        "not_identical(await_device_consent('ex:research'), deny_device('refused_by_signal'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "changed(session('ex:r8'), from(await_device_consent('ex:research')), to(deny_device('do_not_ask_again')))",
+      "by": "clause(129)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ex:r8'"
+        },
+        {
+          "variable": "Old",
+          "value": "await_device_consent('ex:research')"
+        },
+        {
+          "variable": "_0",
+          "value": "basis(['ex:policy', 'ePrivacy Art. 5(3)'])"
+        },
+        {
+          "variable": "New",
+          "value": "deny_device('do_not_ask_again')"
+        },
+        {
+          "variable": "_1",
+          "value": "basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)'])"
+        }
+      ],
+      "uses": [
+        "assessment('in_force', 'ex:r8', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('omnibus_proposal', 'ex:r8', deny_device('do_not_ask_again'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)']))",
+        "not_identical(await_device_consent('ex:research'), deny_device('do_not_ask_again'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "assessment(A, B, C, D)",
+      "facts": [
+        "assessment('in_force', 'ex:r2', deny_policy(not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r3', deny_policy(prohibited_by('ex:noMarketing')), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r4', deny_policy(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r5', deny_policy(not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r6', deny_policy(prohibited_by('ex:noTransferUS')), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r11', deny_policy('no_matching_permission'), basis(['ex:policy']))",
+        "assessment('omnibus_proposal', 'ex:r2', deny_policy(not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+        "assessment('omnibus_proposal', 'ex:r3', deny_policy(prohibited_by('ex:noMarketing')), basis(['ex:policy']))",
+        "assessment('omnibus_proposal', 'ex:r4', deny_policy(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+        "assessment('omnibus_proposal', 'ex:r5', deny_policy(not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])), basis(['ex:policy']))",
+        "assessment('omnibus_proposal', 'ex:r6', deny_policy(prohibited_by('ex:noTransferUS')), basis(['ex:policy']))",
+        "assessment('omnibus_proposal', 'ex:r11', deny_policy('no_matching_permission'), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('omnibus_proposal', 'ex:r1', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(c)']))",
+        "assessment('omnibus_proposal', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(b)']))",
+        "assessment('in_force', 'ex:r1', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('in_force', 'ex:r7', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('in_force', 'ex:r8', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('in_force', 'ex:r9', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('omnibus_proposal', 'ex:r9', await_device_consent('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)']))",
+        "assessment('omnibus_proposal', 'ex:r7', deny_device('refused_by_signal'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88b(1)-(2)']))",
+        "assessment('omnibus_proposal', 'ex:r8', deny_device('do_not_ask_again'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)']))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "policy_conflict(A, B)",
+      "facts": [
+        "policy_conflict('ex:r6', resolved_by('odrl:prohibit', 'ex:noTransferUS', overrides('ex:research')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "planned_duty(A, B, C, D)",
+      "facts": [
+        "planned_duty('in_force', 'ex:r10', 'odrl:delete', within_days(90))",
+        "planned_duty('omnibus_proposal', 'ex:r1', 'odrl:delete', within_days(90))",
+        "planned_duty('omnibus_proposal', 'ex:r10', 'odrl:delete', within_days(90))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "breach_plan(A, B, C, D, E)",
+      "facts": [
+        "breach_plan('in_force', 'b1', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('in_force', 'b2', notify(authority(within_hours(72)), people('none')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('in_force', 'b3', notify(authority(within_hours(72)), people('without_undue_delay')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('omnibus_proposal', 'b1', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('omnibus_proposal', 'b2', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('omnibus_proposal', 'b3', notify(authority(within_hours_via_single_entry_point(96)), people('without_undue_delay')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "changed(A, B, C)",
+      "facts": [
+        "changed(breach('b2'), from(notify(authority(within_hours(72)), people('none'))), to(notify(authority('none'), people('none'))))",
+        "changed(breach('b3'), from(notify(authority(within_hours(72)), people('without_undue_delay'))), to(notify(authority(within_hours_via_single_entry_point(96)), people('without_undue_delay'))))",
+        "changed(session('ex:r1'), from(await_device_consent('ex:research')), to(permit('ex:research')))",
+        "changed(session('ex:r7'), from(await_device_consent('ex:research')), to(deny_device('refused_by_signal')))",
+        "changed(session('ex:r8'), from(await_device_consent('ex:research')), to(deny_device('do_not_ask_again')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment(A, B, deny_policy(C), basis(['ex:policy']))",
+      "answers": [
+        "assessment('in_force', 'ex:r2', deny_policy(not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r3', deny_policy(prohibited_by('ex:noMarketing')), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r4', deny_policy(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r5', deny_policy(not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r6', deny_policy(prohibited_by('ex:noTransferUS')), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r11', deny_policy('no_matching_permission'), basis(['ex:policy']))",
+        "assessment('omnibus_proposal', 'ex:r2', deny_policy(not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+        "assessment('omnibus_proposal', 'ex:r3', deny_policy(prohibited_by('ex:noMarketing')), basis(['ex:policy']))",
+        "assessment('omnibus_proposal', 'ex:r4', deny_policy(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+        "assessment('omnibus_proposal', 'ex:r5', deny_policy(not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])), basis(['ex:policy']))",
+        "assessment('omnibus_proposal', 'ex:r6', deny_policy(prohibited_by('ex:noTransferUS')), basis(['ex:policy']))",
+        "assessment('omnibus_proposal', 'ex:r11', deny_policy('no_matching_permission'), basis(['ex:policy']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result('ex:r1', deny(D))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_ready('ex:r1')",
+      "answers": [
+        "policy_ready('ex:r1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "governs(E, 'ex:r1')",
+      "answers": [
+        "governs('ex:policy', 'ex:r1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t(F, 'rdf:type', 'odrl:Agreement')",
+      "answers": [
+        "t('ex:policy', 'rdf:type', 'odrl:Agreement')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:policy', 'odrl:assigner', G)",
+      "answers": [
+        "t('ex:policy', 'odrl:assigner', 'ex:hospital')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r1', 'dpv:hasDataController', 'ex:hospital')",
+      "answers": [
+        "t('ex:r1', 'dpv:hasDataController', 'ex:hospital')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:policy', 'odrl:conflict', H)",
+      "answers": [
+        "t('ex:policy', 'odrl:conflict', 'odrl:prohibit')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prohibited('ex:r1', I)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:policy', 'odrl:prohibition', J)",
+      "answers": [
+        "t('ex:policy', 'odrl:prohibition', 'ex:noMarketing')",
+        "t('ex:policy', 'odrl:prohibition', 'ex:noTransferUS')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r1', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r1', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r1', 'ex:requestedBy', K)",
+      "answers": [
+        "t('ex:r1', 'ex:requestedBy', 'ex:partnerBE')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:noMarketing', 'odrl:assignee', L)",
+      "answers": [
+        "t('ex:noMarketing', 'odrl:assignee', 'ex:consortium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "party('ex:partnerBE', 'ex:consortium')",
+      "answers": [
+        "party('ex:partnerBE', 'ex:consortium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:partnerBE', 'odrl:partOf', 'ex:consortium')",
+      "answers": [
+        "t('ex:partnerBE', 'odrl:partOf', 'ex:consortium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r1', 'dpv:hasProcessing', M)",
+      "answers": [
+        "t('ex:r1', 'dpv:hasProcessing', 'dpv:Use')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:noMarketing', 'odrl:action', 'odrl:use')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r1', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r1', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:noTransferUS', 'odrl:assignee', N)",
+      "answers": [
+        "t('ex:noTransferUS', 'odrl:assignee', 'ex:partnerUS')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "party('ex:partnerBE', 'ex:partnerUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:partnerBE', 'odrl:partOf', 'ex:partnerUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r1', 'rdf:type', 'dpv:Process')",
+      "answers": [
+        "t('ex:r1', 'rdf:type', 'dpv:Process')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r1', _14)",
+      "answers": [
+        "candidate('ex:r1', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:policy', 'odrl:permission', P)",
+      "answers": [
+        "t('ex:policy', 'odrl:permission', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r1', 'ex:research')",
+      "answers": [
+        "addresses('ex:r1', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:research', 'odrl:assignee', Q)",
+      "answers": [
+        "t('ex:research', 'odrl:assignee', 'ex:consortium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:research', 'odrl:action', 'odrl:use')",
+      "answers": [
+        "t('ex:research', 'odrl:action', 'odrl:use')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r1', 'dpv:hasPersonalData', R)",
+      "answers": [
+        "t('ex:r1', 'dpv:hasPersonalData', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:research', 'odrl:target', 'ex:labResults')",
+      "answers": [
+        "t('ex:research', 'odrl:target', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permitted('ex:r1', S)",
+      "answers": [
+        "permitted('ex:r1', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r1', 'ex:research')",
+      "answers": [
+        "applies('ex:r1', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('ex:r1', 'ex:research', T)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:research', 'odrl:constraint', U)",
+      "answers": [
+        "t('ex:research', 'odrl:constraint', 'ex:forResearch')",
+        "t('ex:research', 'odrl:constraint', 'ex:underConsent')",
+        "t('ex:research', 'odrl:constraint', 'ex:consentGiven')",
+        "t('ex:research', 'odrl:constraint', 'ex:pseudonymised')",
+        "t('ex:research', 'odrl:constraint', 'ex:before2027')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r1', 'odrl:purpose', V)",
+      "answers": [
+        "value('ex:r1', 'odrl:purpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r1', 'dpv:hasPurpose', W)",
+      "answers": [
+        "t('ex:r1', 'dpv:hasPurpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r1', 'ex:forResearch')",
+      "answers": [
+        "met('ex:r1', 'ex:forResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:isA', 'dpv:AcademicResearch', 'dpv:ResearchAndDevelopment')",
+      "answers": [
+        "holds('odrl:isA', 'dpv:AcademicResearch', 'dpv:ResearchAndDevelopment')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "within('dpv:AcademicResearch', 'dpv:ResearchAndDevelopment')",
+      "answers": [
+        "within('dpv:AcademicResearch', 'dpv:ResearchAndDevelopment')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('dpv:AcademicResearch', 'skos:broader', X)",
+      "answers": [
+        "t('dpv:AcademicResearch', 'skos:broader', 'dpv:ResearchAndDevelopment')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "within('dpv:ResearchAndDevelopment', 'dpv:ResearchAndDevelopment')",
+      "answers": [
+        "within('dpv:ResearchAndDevelopment', 'dpv:ResearchAndDevelopment')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('dpv:ResearchAndDevelopment', 'skos:broader', Y)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r1', 'ex:legalBasis', V)",
+      "answers": [
+        "value('ex:r1', 'ex:legalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r1', 'dpv:hasLegalBasis', Z)",
+      "answers": [
+        "t('ex:r1', 'dpv:hasLegalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r1', 'ex:underConsent')",
+      "answers": [
+        "met('ex:r1', 'ex:underConsent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:eq', 'dpv:Consent', 'dpv:Consent')",
+      "answers": [
+        "holds('odrl:eq', 'dpv:Consent', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r1', 'ex:consentStatus', V)",
+      "answers": [
+        "value('ex:r1', 'ex:consentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r1', 'dpv:hasConsentStatus', A1)",
+      "answers": [
+        "t('ex:r1', 'dpv:hasConsentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r1', 'ex:consentGiven')",
+      "answers": [
+        "met('ex:r1', 'ex:consentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:eq', 'dpv:ConsentGiven', 'dpv:ConsentGiven')",
+      "answers": [
+        "holds('odrl:eq', 'dpv:ConsentGiven', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r1', 'ex:technicalMeasure', V)",
+      "answers": [
+        "value('ex:r1', 'ex:technicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r1', 'dpv:hasTechnicalMeasure', B1)",
+      "answers": [
+        "t('ex:r1', 'dpv:hasTechnicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r1', 'ex:pseudonymised')",
+      "answers": [
+        "met('ex:r1', 'ex:pseudonymised')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:eq', 'dpv:Pseudonymisation', 'dpv:Pseudonymisation')",
+      "answers": [
+        "holds('odrl:eq', 'dpv:Pseudonymisation', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r1', 'odrl:dateTime', V)",
+      "answers": [
+        "value('ex:r1', 'odrl:dateTime', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r1', 'ex:requestDate', C1)",
+      "answers": [
+        "t('ex:r1', 'ex:requestDate', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r1', 'ex:before2027')",
+      "answers": [
+        "met('ex:r1', 'ex:before2027')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:lt', 20261115, 20270101)",
+      "answers": [
+        "holds('odrl:lt', 20261115, 20270101)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r1', D1)",
+      "answers": [
+        "candidate('ex:r1', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result('ex:r2', deny(D))",
+      "answers": [
+        "policy_result('ex:r2', deny(not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_ready('ex:r2')",
+      "answers": [
+        "policy_ready('ex:r2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "governs(E1, 'ex:r2')",
+      "answers": [
+        "governs('ex:policy', 'ex:r2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r2', 'dpv:hasDataController', 'ex:hospital')",
+      "answers": [
+        "t('ex:r2', 'dpv:hasDataController', 'ex:hospital')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prohibited('ex:r2', F1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r2', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r2', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r2', 'ex:requestedBy', G1)",
+      "answers": [
+        "t('ex:r2', 'ex:requestedBy', 'ex:partnerBE')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r2', 'dpv:hasProcessing', H1)",
+      "answers": [
+        "t('ex:r2', 'dpv:hasProcessing', 'dpv:Use')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r2', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r2', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r2', 'rdf:type', 'dpv:Process')",
+      "answers": [
+        "t('ex:r2', 'rdf:type', 'dpv:Process')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r2', _34)",
+      "answers": [
+        "candidate('ex:r2', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r2', 'ex:research')",
+      "answers": [
+        "addresses('ex:r2', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r2', 'dpv:hasPersonalData', J1)",
+      "answers": [
+        "t('ex:r2', 'dpv:hasPersonalData', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permitted('ex:r2', K1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r2', 'ex:research')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('ex:r2', 'ex:research', L1)",
+      "answers": [
+        "unmet('ex:r2', 'ex:research', unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'))",
+        "unmet('ex:r2', 'ex:research', unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'))",
+        "unmet('ex:r2', 'ex:research', unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r2', 'odrl:purpose', M1)",
+      "answers": [
+        "value('ex:r2', 'odrl:purpose', 'dpv:PersonalisedAdvertising')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r2', 'dpv:hasPurpose', N1)",
+      "answers": [
+        "t('ex:r2', 'dpv:hasPurpose', 'dpv:PersonalisedAdvertising')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r2', 'ex:forResearch')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:isA', 'dpv:PersonalisedAdvertising', 'dpv:ResearchAndDevelopment')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "within('dpv:PersonalisedAdvertising', 'dpv:ResearchAndDevelopment')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('dpv:PersonalisedAdvertising', 'skos:broader', O1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r2', 'ex:legalBasis', M1)",
+      "answers": [
+        "value('ex:r2', 'ex:legalBasis', 'dpv:LegitimateInterest')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r2', 'dpv:hasLegalBasis', P1)",
+      "answers": [
+        "t('ex:r2', 'dpv:hasLegalBasis', 'dpv:LegitimateInterest')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r2', 'ex:underConsent')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:eq', 'dpv:LegitimateInterest', 'dpv:Consent')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r2', 'ex:consentStatus', M1)",
+      "answers": [
+        "value('ex:r2', 'ex:consentStatus', 'dpv:ConsentUnknown')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r2', 'dpv:hasConsentStatus', Q1)",
+      "answers": [
+        "t('ex:r2', 'dpv:hasConsentStatus', 'dpv:ConsentUnknown')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r2', 'ex:consentGiven')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:eq', 'dpv:ConsentUnknown', 'dpv:ConsentGiven')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r2', 'ex:technicalMeasure', M1)",
+      "answers": [
+        "value('ex:r2', 'ex:technicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r2', 'dpv:hasTechnicalMeasure', R1)",
+      "answers": [
+        "t('ex:r2', 'dpv:hasTechnicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r2', 'ex:pseudonymised')",
+      "answers": [
+        "met('ex:r2', 'ex:pseudonymised')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r2', 'odrl:dateTime', M1)",
+      "answers": [
+        "value('ex:r2', 'odrl:dateTime', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r2', 'ex:requestDate', S1)",
+      "answers": [
+        "t('ex:r2', 'ex:requestDate', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r2', 'ex:before2027')",
+      "answers": [
+        "met('ex:r2', 'ex:before2027')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r2', T1)",
+      "answers": [
+        "candidate('ex:r2', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result('ex:r3', deny(D))",
+      "answers": [
+        "policy_result('ex:r3', deny(prohibited_by('ex:noMarketing')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_ready('ex:r3')",
+      "answers": [
+        "policy_ready('ex:r3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "governs(U1, 'ex:r3')",
+      "answers": [
+        "governs('ex:policy', 'ex:r3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r3', 'dpv:hasDataController', 'ex:hospital')",
+      "answers": [
+        "t('ex:r3', 'dpv:hasDataController', 'ex:hospital')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prohibited('ex:r3', V1)",
+      "answers": [
+        "prohibited('ex:r3', 'ex:noMarketing')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r3', 'ex:noMarketing')",
+      "answers": [
+        "applies('ex:r3', 'ex:noMarketing')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r3', 'ex:noMarketing')",
+      "answers": [
+        "addresses('ex:r3', 'ex:noMarketing')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r3', 'ex:requestedBy', W1)",
+      "answers": [
+        "t('ex:r3', 'ex:requestedBy', 'ex:partnerBE')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r3', 'dpv:hasProcessing', X1)",
+      "answers": [
+        "t('ex:r3', 'dpv:hasProcessing', 'dpv:Share')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:noMarketing', 'odrl:action', 'odrl:distribute')",
+      "answers": [
+        "t('ex:noMarketing', 'odrl:action', 'odrl:distribute')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r3', 'dpv:hasPersonalData', Y1)",
+      "answers": [
+        "t('ex:r3', 'dpv:hasPersonalData', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:noMarketing', 'odrl:target', 'ex:labResults')",
+      "answers": [
+        "t('ex:noMarketing', 'odrl:target', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('ex:r3', 'ex:noMarketing', Z1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:noMarketing', 'odrl:constraint', A2)",
+      "answers": [
+        "t('ex:noMarketing', 'odrl:constraint', 'ex:forMarketing')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r3', 'odrl:purpose', B2)",
+      "answers": [
+        "value('ex:r3', 'odrl:purpose', 'dpv:Advertising')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r3', 'dpv:hasPurpose', C2)",
+      "answers": [
+        "t('ex:r3', 'dpv:hasPurpose', 'dpv:Advertising')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r3', 'ex:forMarketing')",
+      "answers": [
+        "met('ex:r3', 'ex:forMarketing')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:isA', 'dpv:Advertising', 'dpv:Marketing')",
+      "answers": [
+        "holds('odrl:isA', 'dpv:Advertising', 'dpv:Marketing')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "within('dpv:Advertising', 'dpv:Marketing')",
+      "answers": [
+        "within('dpv:Advertising', 'dpv:Marketing')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('dpv:Advertising', 'skos:broader', D2)",
+      "answers": [
+        "t('dpv:Advertising', 'skos:broader', 'dpv:Marketing')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "within('dpv:Marketing', 'dpv:Marketing')",
+      "answers": [
+        "within('dpv:Marketing', 'dpv:Marketing')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('dpv:Marketing', 'skos:broader', E2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r3', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r3', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r3', 'rdf:type', 'dpv:Process')",
+      "answers": [
+        "t('ex:r3', 'rdf:type', 'dpv:Process')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r3', _57)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r3', 'ex:research')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:research', 'odrl:action', 'odrl:distribute')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r3', G2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result('ex:r4', deny(D))",
+      "answers": [
+        "policy_result('ex:r4', deny(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_ready('ex:r4')",
+      "answers": [
+        "policy_ready('ex:r4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "governs(H2, 'ex:r4')",
+      "answers": [
+        "governs('ex:policy', 'ex:r4')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r4', 'dpv:hasDataController', 'ex:hospital')",
+      "answers": [
+        "t('ex:r4', 'dpv:hasDataController', 'ex:hospital')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prohibited('ex:r4', I2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r4', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r4', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r4', 'ex:requestedBy', J2)",
+      "answers": [
+        "t('ex:r4', 'ex:requestedBy', 'ex:partnerBE')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r4', 'dpv:hasProcessing', K2)",
+      "answers": [
+        "t('ex:r4', 'dpv:hasProcessing', 'dpv:Use')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r4', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r4', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r4', 'rdf:type', 'dpv:Process')",
+      "answers": [
+        "t('ex:r4', 'rdf:type', 'dpv:Process')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r4', _63)",
+      "answers": [
+        "candidate('ex:r4', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r4', 'ex:research')",
+      "answers": [
+        "addresses('ex:r4', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r4', 'dpv:hasPersonalData', M2)",
+      "answers": [
+        "t('ex:r4', 'dpv:hasPersonalData', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permitted('ex:r4', N2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r4', 'ex:research')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('ex:r4', 'ex:research', O2)",
+      "answers": [
+        "unmet('ex:r4', 'ex:research', unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r4', 'odrl:purpose', P2)",
+      "answers": [
+        "value('ex:r4', 'odrl:purpose', 'dpv:CommercialResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r4', 'dpv:hasPurpose', Q2)",
+      "answers": [
+        "t('ex:r4', 'dpv:hasPurpose', 'dpv:CommercialResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r4', 'ex:forResearch')",
+      "answers": [
+        "met('ex:r4', 'ex:forResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:isA', 'dpv:CommercialResearch', 'dpv:ResearchAndDevelopment')",
+      "answers": [
+        "holds('odrl:isA', 'dpv:CommercialResearch', 'dpv:ResearchAndDevelopment')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "within('dpv:CommercialResearch', 'dpv:ResearchAndDevelopment')",
+      "answers": [
+        "within('dpv:CommercialResearch', 'dpv:ResearchAndDevelopment')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('dpv:CommercialResearch', 'skos:broader', R2)",
+      "answers": [
+        "t('dpv:CommercialResearch', 'skos:broader', 'dpv:ResearchAndDevelopment')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r4', 'ex:legalBasis', P2)",
+      "answers": [
+        "value('ex:r4', 'ex:legalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r4', 'dpv:hasLegalBasis', S2)",
+      "answers": [
+        "t('ex:r4', 'dpv:hasLegalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r4', 'ex:underConsent')",
+      "answers": [
+        "met('ex:r4', 'ex:underConsent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r4', 'ex:consentStatus', P2)",
+      "answers": [
+        "value('ex:r4', 'ex:consentStatus', 'dpv:ConsentWithdrawn')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r4', 'dpv:hasConsentStatus', T2)",
+      "answers": [
+        "t('ex:r4', 'dpv:hasConsentStatus', 'dpv:ConsentWithdrawn')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r4', 'ex:consentGiven')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:eq', 'dpv:ConsentWithdrawn', 'dpv:ConsentGiven')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r4', 'ex:technicalMeasure', P2)",
+      "answers": [
+        "value('ex:r4', 'ex:technicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r4', 'dpv:hasTechnicalMeasure', U2)",
+      "answers": [
+        "t('ex:r4', 'dpv:hasTechnicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r4', 'ex:pseudonymised')",
+      "answers": [
+        "met('ex:r4', 'ex:pseudonymised')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r4', 'odrl:dateTime', P2)",
+      "answers": [
+        "value('ex:r4', 'odrl:dateTime', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r4', 'ex:requestDate', V2)",
+      "answers": [
+        "t('ex:r4', 'ex:requestDate', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r4', 'ex:before2027')",
+      "answers": [
+        "met('ex:r4', 'ex:before2027')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r4', W2)",
+      "answers": [
+        "candidate('ex:r4', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result('ex:r5', deny(D))",
+      "answers": [
+        "policy_result('ex:r5', deny(not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_ready('ex:r5')",
+      "answers": [
+        "policy_ready('ex:r5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "governs(X2, 'ex:r5')",
+      "answers": [
+        "governs('ex:policy', 'ex:r5')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r5', 'dpv:hasDataController', 'ex:hospital')",
+      "answers": [
+        "t('ex:r5', 'dpv:hasDataController', 'ex:hospital')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prohibited('ex:r5', Y2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r5', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r5', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r5', 'ex:requestedBy', Z2)",
+      "answers": [
+        "t('ex:r5', 'ex:requestedBy', 'ex:partnerBE')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r5', 'dpv:hasProcessing', A3)",
+      "answers": [
+        "t('ex:r5', 'dpv:hasProcessing', 'dpv:Use')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r5', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r5', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r5', 'rdf:type', 'dpv:Process')",
+      "answers": [
+        "t('ex:r5', 'rdf:type', 'dpv:Process')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r5', _79)",
+      "answers": [
+        "candidate('ex:r5', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r5', 'ex:research')",
+      "answers": [
+        "addresses('ex:r5', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r5', 'dpv:hasPersonalData', C3)",
+      "answers": [
+        "t('ex:r5', 'dpv:hasPersonalData', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permitted('ex:r5', D3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r5', 'ex:research')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('ex:r5', 'ex:research', E3)",
+      "answers": [
+        "unmet('ex:r5', 'ex:research', unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'))",
+        "unmet('ex:r5', 'ex:research', unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r5', 'odrl:purpose', F3)",
+      "answers": [
+        "value('ex:r5', 'odrl:purpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r5', 'dpv:hasPurpose', G3)",
+      "answers": [
+        "t('ex:r5', 'dpv:hasPurpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r5', 'ex:forResearch')",
+      "answers": [
+        "met('ex:r5', 'ex:forResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r5', 'ex:legalBasis', F3)",
+      "answers": [
+        "value('ex:r5', 'ex:legalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r5', 'dpv:hasLegalBasis', H3)",
+      "answers": [
+        "t('ex:r5', 'dpv:hasLegalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r5', 'ex:underConsent')",
+      "answers": [
+        "met('ex:r5', 'ex:underConsent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r5', 'ex:consentStatus', F3)",
+      "answers": [
+        "value('ex:r5', 'ex:consentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r5', 'dpv:hasConsentStatus', I3)",
+      "answers": [
+        "t('ex:r5', 'dpv:hasConsentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r5', 'ex:consentGiven')",
+      "answers": [
+        "met('ex:r5', 'ex:consentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r5', 'ex:technicalMeasure', F3)",
+      "answers": [
+        "value('ex:r5', 'ex:technicalMeasure', 'dpv:Encryption')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r5', 'dpv:hasTechnicalMeasure', J3)",
+      "answers": [
+        "t('ex:r5', 'dpv:hasTechnicalMeasure', 'dpv:Encryption')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r5', 'ex:pseudonymised')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:eq', 'dpv:Encryption', 'dpv:Pseudonymisation')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r5', 'odrl:dateTime', F3)",
+      "answers": [
+        "value('ex:r5', 'odrl:dateTime', 20270301)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r5', 'ex:requestDate', K3)",
+      "answers": [
+        "t('ex:r5', 'ex:requestDate', 20270301)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r5', 'ex:before2027')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:lt', 20270301, 20270101)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r5', L3)",
+      "answers": [
+        "candidate('ex:r5', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result('ex:r6', deny(D))",
+      "answers": [
+        "policy_result('ex:r6', deny(prohibited_by('ex:noTransferUS')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_ready('ex:r6')",
+      "answers": [
+        "policy_ready('ex:r6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "governs(M3, 'ex:r6')",
+      "answers": [
+        "governs('ex:policy', 'ex:r6')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r6', 'dpv:hasDataController', 'ex:hospital')",
+      "answers": [
+        "t('ex:r6', 'dpv:hasDataController', 'ex:hospital')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prohibited('ex:r6', N3)",
+      "answers": [
+        "prohibited('ex:r6', 'ex:noTransferUS')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r6', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r6', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r6', 'ex:requestedBy', O3)",
+      "answers": [
+        "t('ex:r6', 'ex:requestedBy', 'ex:partnerUS')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "party('ex:partnerUS', 'ex:consortium')",
+      "answers": [
+        "party('ex:partnerUS', 'ex:consortium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:partnerUS', 'odrl:partOf', 'ex:consortium')",
+      "answers": [
+        "t('ex:partnerUS', 'odrl:partOf', 'ex:consortium')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r6', 'dpv:hasProcessing', P3)",
+      "answers": [
+        "t('ex:r6', 'dpv:hasProcessing', 'dpv:Use')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r6', 'ex:noTransferUS')",
+      "answers": [
+        "applies('ex:r6', 'ex:noTransferUS')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r6', 'ex:noTransferUS')",
+      "answers": [
+        "addresses('ex:r6', 'ex:noTransferUS')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "party('ex:partnerUS', 'ex:partnerUS')",
+      "answers": [
+        "party('ex:partnerUS', 'ex:partnerUS')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:partnerUS', 'odrl:partOf', 'ex:partnerUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:noTransferUS', 'odrl:action', 'odrl:use')",
+      "answers": [
+        "t('ex:noTransferUS', 'odrl:action', 'odrl:use')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r6', 'dpv:hasPersonalData', Q3)",
+      "answers": [
+        "t('ex:r6', 'dpv:hasPersonalData', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:noTransferUS', 'odrl:target', 'ex:labResults')",
+      "answers": [
+        "t('ex:noTransferUS', 'odrl:target', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('ex:r6', 'ex:noTransferUS', R3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:noTransferUS', 'odrl:constraint', S3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r6', 'rdf:type', 'dpv:Process')",
+      "answers": [
+        "t('ex:r6', 'rdf:type', 'dpv:Process')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r6', _97)",
+      "answers": [
+        "candidate('ex:r6', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r6', 'ex:research')",
+      "answers": [
+        "addresses('ex:r6', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permitted('ex:r6', U3)",
+      "answers": [
+        "permitted('ex:r6', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r6', 'ex:research')",
+      "answers": [
+        "applies('ex:r6', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('ex:r6', 'ex:research', V3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r6', 'odrl:purpose', W3)",
+      "answers": [
+        "value('ex:r6', 'odrl:purpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r6', 'dpv:hasPurpose', X3)",
+      "answers": [
+        "t('ex:r6', 'dpv:hasPurpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r6', 'ex:forResearch')",
+      "answers": [
+        "met('ex:r6', 'ex:forResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r6', 'ex:legalBasis', W3)",
+      "answers": [
+        "value('ex:r6', 'ex:legalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r6', 'dpv:hasLegalBasis', Y3)",
+      "answers": [
+        "t('ex:r6', 'dpv:hasLegalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r6', 'ex:underConsent')",
+      "answers": [
+        "met('ex:r6', 'ex:underConsent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r6', 'ex:consentStatus', W3)",
+      "answers": [
+        "value('ex:r6', 'ex:consentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r6', 'dpv:hasConsentStatus', Z3)",
+      "answers": [
+        "t('ex:r6', 'dpv:hasConsentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r6', 'ex:consentGiven')",
+      "answers": [
+        "met('ex:r6', 'ex:consentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r6', 'ex:technicalMeasure', W3)",
+      "answers": [
+        "value('ex:r6', 'ex:technicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r6', 'dpv:hasTechnicalMeasure', A4)",
+      "answers": [
+        "t('ex:r6', 'dpv:hasTechnicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r6', 'ex:pseudonymised')",
+      "answers": [
+        "met('ex:r6', 'ex:pseudonymised')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r6', 'odrl:dateTime', W3)",
+      "answers": [
+        "value('ex:r6', 'odrl:dateTime', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r6', 'ex:requestDate', B4)",
+      "answers": [
+        "t('ex:r6', 'ex:requestDate', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r6', 'ex:before2027')",
+      "answers": [
+        "met('ex:r6', 'ex:before2027')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r6', C4)",
+      "answers": [
+        "candidate('ex:r6', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result('ex:r7', deny(D))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_ready('ex:r7')",
+      "answers": [
+        "policy_ready('ex:r7')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "governs(D4, 'ex:r7')",
+      "answers": [
+        "governs('ex:policy', 'ex:r7')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r7', 'dpv:hasDataController', 'ex:hospital')",
+      "answers": [
+        "t('ex:r7', 'dpv:hasDataController', 'ex:hospital')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prohibited('ex:r7', E4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r7', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r7', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r7', 'ex:requestedBy', F4)",
+      "answers": [
+        "t('ex:r7', 'ex:requestedBy', 'ex:partnerBE')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r7', 'dpv:hasProcessing', G4)",
+      "answers": [
+        "t('ex:r7', 'dpv:hasProcessing', 'dpv:Use')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r7', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r7', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r7', 'rdf:type', 'dpv:Process')",
+      "answers": [
+        "t('ex:r7', 'rdf:type', 'dpv:Process')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r7', _111)",
+      "answers": [
+        "candidate('ex:r7', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r7', 'ex:research')",
+      "answers": [
+        "addresses('ex:r7', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r7', 'dpv:hasPersonalData', I4)",
+      "answers": [
+        "t('ex:r7', 'dpv:hasPersonalData', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permitted('ex:r7', J4)",
+      "answers": [
+        "permitted('ex:r7', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r7', 'ex:research')",
+      "answers": [
+        "applies('ex:r7', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('ex:r7', 'ex:research', K4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r7', 'odrl:purpose', L4)",
+      "answers": [
+        "value('ex:r7', 'odrl:purpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r7', 'dpv:hasPurpose', M4)",
+      "answers": [
+        "t('ex:r7', 'dpv:hasPurpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r7', 'ex:forResearch')",
+      "answers": [
+        "met('ex:r7', 'ex:forResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r7', 'ex:legalBasis', L4)",
+      "answers": [
+        "value('ex:r7', 'ex:legalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r7', 'dpv:hasLegalBasis', N4)",
+      "answers": [
+        "t('ex:r7', 'dpv:hasLegalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r7', 'ex:underConsent')",
+      "answers": [
+        "met('ex:r7', 'ex:underConsent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r7', 'ex:consentStatus', L4)",
+      "answers": [
+        "value('ex:r7', 'ex:consentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r7', 'dpv:hasConsentStatus', O4)",
+      "answers": [
+        "t('ex:r7', 'dpv:hasConsentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r7', 'ex:consentGiven')",
+      "answers": [
+        "met('ex:r7', 'ex:consentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r7', 'ex:technicalMeasure', L4)",
+      "answers": [
+        "value('ex:r7', 'ex:technicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r7', 'dpv:hasTechnicalMeasure', P4)",
+      "answers": [
+        "t('ex:r7', 'dpv:hasTechnicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r7', 'ex:pseudonymised')",
+      "answers": [
+        "met('ex:r7', 'ex:pseudonymised')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r7', 'odrl:dateTime', L4)",
+      "answers": [
+        "value('ex:r7', 'odrl:dateTime', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r7', 'ex:requestDate', Q4)",
+      "answers": [
+        "t('ex:r7', 'ex:requestDate', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r7', 'ex:before2027')",
+      "answers": [
+        "met('ex:r7', 'ex:before2027')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r7', R4)",
+      "answers": [
+        "candidate('ex:r7', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result('ex:r8', deny(D))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_ready('ex:r8')",
+      "answers": [
+        "policy_ready('ex:r8')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "governs(S4, 'ex:r8')",
+      "answers": [
+        "governs('ex:policy', 'ex:r8')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r8', 'dpv:hasDataController', 'ex:hospital')",
+      "answers": [
+        "t('ex:r8', 'dpv:hasDataController', 'ex:hospital')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prohibited('ex:r8', T4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r8', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r8', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r8', 'ex:requestedBy', U4)",
+      "answers": [
+        "t('ex:r8', 'ex:requestedBy', 'ex:partnerBE')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r8', 'dpv:hasProcessing', V4)",
+      "answers": [
+        "t('ex:r8', 'dpv:hasProcessing', 'dpv:Use')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r8', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r8', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r8', 'rdf:type', 'dpv:Process')",
+      "answers": [
+        "t('ex:r8', 'rdf:type', 'dpv:Process')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r8', _126)",
+      "answers": [
+        "candidate('ex:r8', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r8', 'ex:research')",
+      "answers": [
+        "addresses('ex:r8', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r8', 'dpv:hasPersonalData', X4)",
+      "answers": [
+        "t('ex:r8', 'dpv:hasPersonalData', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permitted('ex:r8', Y4)",
+      "answers": [
+        "permitted('ex:r8', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r8', 'ex:research')",
+      "answers": [
+        "applies('ex:r8', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('ex:r8', 'ex:research', Z4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r8', 'odrl:purpose', A5)",
+      "answers": [
+        "value('ex:r8', 'odrl:purpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r8', 'dpv:hasPurpose', B5)",
+      "answers": [
+        "t('ex:r8', 'dpv:hasPurpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r8', 'ex:forResearch')",
+      "answers": [
+        "met('ex:r8', 'ex:forResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r8', 'ex:legalBasis', A5)",
+      "answers": [
+        "value('ex:r8', 'ex:legalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r8', 'dpv:hasLegalBasis', C5)",
+      "answers": [
+        "t('ex:r8', 'dpv:hasLegalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r8', 'ex:underConsent')",
+      "answers": [
+        "met('ex:r8', 'ex:underConsent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r8', 'ex:consentStatus', A5)",
+      "answers": [
+        "value('ex:r8', 'ex:consentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r8', 'dpv:hasConsentStatus', D5)",
+      "answers": [
+        "t('ex:r8', 'dpv:hasConsentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r8', 'ex:consentGiven')",
+      "answers": [
+        "met('ex:r8', 'ex:consentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r8', 'ex:technicalMeasure', A5)",
+      "answers": [
+        "value('ex:r8', 'ex:technicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r8', 'dpv:hasTechnicalMeasure', E5)",
+      "answers": [
+        "t('ex:r8', 'dpv:hasTechnicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r8', 'ex:pseudonymised')",
+      "answers": [
+        "met('ex:r8', 'ex:pseudonymised')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r8', 'odrl:dateTime', A5)",
+      "answers": [
+        "value('ex:r8', 'odrl:dateTime', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r8', 'ex:requestDate', F5)",
+      "answers": [
+        "t('ex:r8', 'ex:requestDate', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r8', 'ex:before2027')",
+      "answers": [
+        "met('ex:r8', 'ex:before2027')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r8', G5)",
+      "answers": [
+        "candidate('ex:r8', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result('ex:r9', deny(D))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_ready('ex:r9')",
+      "answers": [
+        "policy_ready('ex:r9')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "governs(H5, 'ex:r9')",
+      "answers": [
+        "governs('ex:policy', 'ex:r9')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r9', 'dpv:hasDataController', 'ex:hospital')",
+      "answers": [
+        "t('ex:r9', 'dpv:hasDataController', 'ex:hospital')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prohibited('ex:r9', I5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r9', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r9', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r9', 'ex:requestedBy', J5)",
+      "answers": [
+        "t('ex:r9', 'ex:requestedBy', 'ex:partnerBE')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r9', 'dpv:hasProcessing', K5)",
+      "answers": [
+        "t('ex:r9', 'dpv:hasProcessing', 'dpv:Use')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r9', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r9', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r9', 'rdf:type', 'dpv:Process')",
+      "answers": [
+        "t('ex:r9', 'rdf:type', 'dpv:Process')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r9', _141)",
+      "answers": [
+        "candidate('ex:r9', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r9', 'ex:research')",
+      "answers": [
+        "addresses('ex:r9', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r9', 'dpv:hasPersonalData', M5)",
+      "answers": [
+        "t('ex:r9', 'dpv:hasPersonalData', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permitted('ex:r9', N5)",
+      "answers": [
+        "permitted('ex:r9', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r9', 'ex:research')",
+      "answers": [
+        "applies('ex:r9', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('ex:r9', 'ex:research', O5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r9', 'odrl:purpose', P5)",
+      "answers": [
+        "value('ex:r9', 'odrl:purpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r9', 'dpv:hasPurpose', Q5)",
+      "answers": [
+        "t('ex:r9', 'dpv:hasPurpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r9', 'ex:forResearch')",
+      "answers": [
+        "met('ex:r9', 'ex:forResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r9', 'ex:legalBasis', P5)",
+      "answers": [
+        "value('ex:r9', 'ex:legalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r9', 'dpv:hasLegalBasis', R5)",
+      "answers": [
+        "t('ex:r9', 'dpv:hasLegalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r9', 'ex:underConsent')",
+      "answers": [
+        "met('ex:r9', 'ex:underConsent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r9', 'ex:consentStatus', P5)",
+      "answers": [
+        "value('ex:r9', 'ex:consentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r9', 'dpv:hasConsentStatus', S5)",
+      "answers": [
+        "t('ex:r9', 'dpv:hasConsentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r9', 'ex:consentGiven')",
+      "answers": [
+        "met('ex:r9', 'ex:consentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r9', 'ex:technicalMeasure', P5)",
+      "answers": [
+        "value('ex:r9', 'ex:technicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r9', 'dpv:hasTechnicalMeasure', T5)",
+      "answers": [
+        "t('ex:r9', 'dpv:hasTechnicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r9', 'ex:pseudonymised')",
+      "answers": [
+        "met('ex:r9', 'ex:pseudonymised')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r9', 'odrl:dateTime', P5)",
+      "answers": [
+        "value('ex:r9', 'odrl:dateTime', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r9', 'ex:requestDate', U5)",
+      "answers": [
+        "t('ex:r9', 'ex:requestDate', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r9', 'ex:before2027')",
+      "answers": [
+        "met('ex:r9', 'ex:before2027')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r9', V5)",
+      "answers": [
+        "candidate('ex:r9', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result('ex:r10', deny(D))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_ready('ex:r10')",
+      "answers": [
+        "policy_ready('ex:r10')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "governs(W5, 'ex:r10')",
+      "answers": [
+        "governs('ex:policy', 'ex:r10')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r10', 'dpv:hasDataController', 'ex:hospital')",
+      "answers": [
+        "t('ex:r10', 'dpv:hasDataController', 'ex:hospital')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prohibited('ex:r10', X5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r10', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r10', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r10', 'ex:requestedBy', Y5)",
+      "answers": [
+        "t('ex:r10', 'ex:requestedBy', 'ex:partnerBE')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r10', 'dpv:hasProcessing', Z5)",
+      "answers": [
+        "t('ex:r10', 'dpv:hasProcessing', 'dpv:Use')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r10', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r10', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r10', 'rdf:type', 'dpv:Process')",
+      "answers": [
+        "t('ex:r10', 'rdf:type', 'dpv:Process')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r10', _156)",
+      "answers": [
+        "candidate('ex:r10', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r10', 'ex:research')",
+      "answers": [
+        "addresses('ex:r10', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r10', 'dpv:hasPersonalData', B6)",
+      "answers": [
+        "t('ex:r10', 'dpv:hasPersonalData', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permitted('ex:r10', C6)",
+      "answers": [
+        "permitted('ex:r10', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r10', 'ex:research')",
+      "answers": [
+        "applies('ex:r10', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('ex:r10', 'ex:research', D6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r10', 'odrl:purpose', E6)",
+      "answers": [
+        "value('ex:r10', 'odrl:purpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r10', 'dpv:hasPurpose', F6)",
+      "answers": [
+        "t('ex:r10', 'dpv:hasPurpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r10', 'ex:forResearch')",
+      "answers": [
+        "met('ex:r10', 'ex:forResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r10', 'ex:legalBasis', E6)",
+      "answers": [
+        "value('ex:r10', 'ex:legalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r10', 'dpv:hasLegalBasis', G6)",
+      "answers": [
+        "t('ex:r10', 'dpv:hasLegalBasis', 'dpv:Consent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r10', 'ex:underConsent')",
+      "answers": [
+        "met('ex:r10', 'ex:underConsent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r10', 'ex:consentStatus', E6)",
+      "answers": [
+        "value('ex:r10', 'ex:consentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r10', 'dpv:hasConsentStatus', H6)",
+      "answers": [
+        "t('ex:r10', 'dpv:hasConsentStatus', 'dpv:ConsentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r10', 'ex:consentGiven')",
+      "answers": [
+        "met('ex:r10', 'ex:consentGiven')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r10', 'ex:technicalMeasure', E6)",
+      "answers": [
+        "value('ex:r10', 'ex:technicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r10', 'dpv:hasTechnicalMeasure', I6)",
+      "answers": [
+        "t('ex:r10', 'dpv:hasTechnicalMeasure', 'dpv:Pseudonymisation')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r10', 'ex:pseudonymised')",
+      "answers": [
+        "met('ex:r10', 'ex:pseudonymised')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r10', 'odrl:dateTime', E6)",
+      "answers": [
+        "value('ex:r10', 'odrl:dateTime', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r10', 'ex:requestDate', J6)",
+      "answers": [
+        "t('ex:r10', 'ex:requestDate', 20261115)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r10', 'ex:before2027')",
+      "answers": [
+        "met('ex:r10', 'ex:before2027')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r10', K6)",
+      "answers": [
+        "candidate('ex:r10', 'ex:research')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result('ex:r11', deny(D))",
+      "answers": [
+        "policy_result('ex:r11', deny('no_matching_permission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_ready('ex:r11')",
+      "answers": [
+        "policy_ready('ex:r11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "governs(L6, 'ex:r11')",
+      "answers": [
+        "governs('ex:policy', 'ex:r11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r11', 'dpv:hasDataController', 'ex:hospital')",
+      "answers": [
+        "t('ex:r11', 'dpv:hasDataController', 'ex:hospital')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "prohibited('ex:r11', M6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r11', 'ex:noMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r11', 'ex:noMarketing')",
+      "answers": [
+        "addresses('ex:r11', 'ex:noMarketing')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r11', 'ex:requestedBy', N6)",
+      "answers": [
+        "t('ex:r11', 'ex:requestedBy', 'ex:partnerBE')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r11', 'dpv:hasProcessing', O6)",
+      "answers": [
+        "t('ex:r11', 'dpv:hasProcessing', 'dpv:Share')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r11', 'dpv:hasPersonalData', P6)",
+      "answers": [
+        "t('ex:r11', 'dpv:hasPersonalData', 'ex:labResults')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "unmet('ex:r11', 'ex:noMarketing', Q6)",
+      "answers": [
+        "unmet('ex:r11', 'ex:noMarketing', unmet('ex:forMarketing', 'odrl:purpose', 'dpv:AcademicResearch', 'odrl:isA', 'dpv:Marketing'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "value('ex:r11', 'odrl:purpose', R6)",
+      "answers": [
+        "value('ex:r11', 'odrl:purpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r11', 'dpv:hasPurpose', S6)",
+      "answers": [
+        "t('ex:r11', 'dpv:hasPurpose', 'dpv:AcademicResearch')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "met('ex:r11', 'ex:forMarketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('odrl:isA', 'dpv:AcademicResearch', 'dpv:Marketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "within('dpv:AcademicResearch', 'dpv:Marketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "within('dpv:ResearchAndDevelopment', 'dpv:Marketing')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r11', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r11', 'ex:noTransferUS')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:r11', 'rdf:type', 'dpv:Process')",
+      "answers": [
+        "t('ex:r11', 'rdf:type', 'dpv:Process')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r11', _175)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "addresses('ex:r11', 'ex:research')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "candidate('ex:r11', U6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result(V6, permit(W6))",
+      "answers": [
+        "policy_result('ex:r1', permit('ex:research'))",
+        "policy_result('ex:r7', permit('ex:research'))",
+        "policy_result('ex:r8', permit('ex:research'))",
+        "policy_result('ex:r9', permit('ex:research'))",
+        "policy_result('ex:r10', permit('ex:research'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_ready(X6)",
+      "answers": [
+        "policy_ready('ex:r1')",
+        "policy_ready('ex:r2')",
+        "policy_ready('ex:r3')",
+        "policy_ready('ex:r4')",
+        "policy_ready('ex:r5')",
+        "policy_ready('ex:r6')",
+        "policy_ready('ex:r7')",
+        "policy_ready('ex:r8')",
+        "policy_ready('ex:r9')",
+        "policy_ready('ex:r10')",
+        "policy_ready('ex:r11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "governs(Y6, Z6)",
+      "answers": [
+        "governs('ex:policy', 'ex:r1')",
+        "governs('ex:policy', 'ex:r2')",
+        "governs('ex:policy', 'ex:r3')",
+        "governs('ex:policy', 'ex:r4')",
+        "governs('ex:policy', 'ex:r5')",
+        "governs('ex:policy', 'ex:r6')",
+        "governs('ex:policy', 'ex:r7')",
+        "governs('ex:policy', 'ex:r8')",
+        "governs('ex:policy', 'ex:r9')",
+        "governs('ex:policy', 'ex:r10')",
+        "governs('ex:policy', 'ex:r11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t(A7, 'dpv:hasDataController', 'ex:hospital')",
+      "answers": [
+        "t('ex:r1', 'dpv:hasDataController', 'ex:hospital')",
+        "t('ex:r2', 'dpv:hasDataController', 'ex:hospital')",
+        "t('ex:r3', 'dpv:hasDataController', 'ex:hospital')",
+        "t('ex:r4', 'dpv:hasDataController', 'ex:hospital')",
+        "t('ex:r5', 'dpv:hasDataController', 'ex:hospital')",
+        "t('ex:r6', 'dpv:hasDataController', 'ex:hospital')",
+        "t('ex:r7', 'dpv:hasDataController', 'ex:hospital')",
+        "t('ex:r8', 'dpv:hasDataController', 'ex:hospital')",
+        "t('ex:r9', 'dpv:hasDataController', 'ex:hospital')",
+        "t('ex:r10', 'dpv:hasDataController', 'ex:hospital')",
+        "t('ex:r11', 'dpv:hasDataController', 'ex:hospital')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permitted('ex:r3', B7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r3', 'ex:research')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "permitted('ex:r11', B7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "applies('ex:r11', 'ex:research')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('in_force', media_service('no'), 'first_visit', 'ask_for_consent', C7)",
+      "answers": [
+        "ask('in_force', media_service('no'), 'first_visit', 'ask_for_consent', 'ePrivacy Art. 5(3)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "device_basis('ePrivacy Art. 5(3)', 'ePrivacy Art. 5(3)', D7)",
+      "answers": [
+        "device_basis('ePrivacy Art. 5(3)', 'ePrivacy Art. 5(3)', ['ex:policy', 'ePrivacy Art. 5(3)'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('in_force', media_service('no'), browser_signal('refuse'), 'ask_for_consent', C7)",
+      "answers": [
+        "ask('in_force', media_service('no'), browser_signal('refuse'), 'ask_for_consent', 'ePrivacy Art. 5(3)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('in_force', media_service('no'), refused(completed_months(5)), 'ask_for_consent', C7)",
+      "answers": [
+        "ask('in_force', media_service('no'), refused(completed_months(5)), 'ask_for_consent', 'ePrivacy Art. 5(3)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('in_force', media_service('no'), refused(completed_months(6)), 'ask_for_consent', C7)",
+      "answers": [
+        "ask('in_force', media_service('no'), refused(completed_months(6)), 'ask_for_consent', 'ePrivacy Art. 5(3)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('omnibus_proposal', media_service('no'), browser_signal('refuse'), 'ask_for_consent', C7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('omnibus_proposal', media_service('no'), refused(completed_months(5)), 'ask_for_consent', C7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('omnibus_proposal', media_service('no'), refused(completed_months(6)), 'ask_for_consent', C7)",
+      "answers": [
+        "ask('omnibus_proposal', media_service('no'), refused(completed_months(6)), 'ask_for_consent', 'GDPR Art. 88a(4)(c)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "device_basis('GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)', D7)",
+      "answers": [
+        "device_basis('GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)', ['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_result(E7, permit(_187))",
+      "answers": [
+        "policy_result('ex:r1', permit('ex:research'))",
+        "policy_result('ex:r7', permit('ex:research'))",
+        "policy_result('ex:r8', permit('ex:research'))",
+        "policy_result('ex:r9', permit('ex:research'))",
+        "policy_result('ex:r10', permit('ex:research'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('in_force', media_service('no'), 'first_visit', G7, H7)",
+      "answers": [
+        "ask('in_force', media_service('no'), 'first_visit', 'ask_for_consent', 'ePrivacy Art. 5(3)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('in_force', media_service('no'), browser_signal('refuse'), G7, H7)",
+      "answers": [
+        "ask('in_force', media_service('no'), browser_signal('refuse'), 'ask_for_consent', 'ePrivacy Art. 5(3)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('in_force', media_service('no'), refused(completed_months(5)), G7, H7)",
+      "answers": [
+        "ask('in_force', media_service('no'), refused(completed_months(5)), 'ask_for_consent', 'ePrivacy Art. 5(3)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('in_force', media_service('no'), refused(completed_months(6)), G7, H7)",
+      "answers": [
+        "ask('in_force', media_service('no'), refused(completed_months(6)), 'ask_for_consent', 'ePrivacy Art. 5(3)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('omnibus_proposal', media_service('no'), browser_signal('refuse'), G7, H7)",
+      "answers": [
+        "ask('omnibus_proposal', media_service('no'), browser_signal('refuse'), 'refused_by_signal', 'GDPR Art. 88b(1)-(2)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "device_basis('GDPR Art. 88a(1)', 'GDPR Art. 88b(1)-(2)', I7)",
+      "answers": [
+        "device_basis('GDPR Art. 88a(1)', 'GDPR Art. 88b(1)-(2)', ['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88b(1)-(2)'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('omnibus_proposal', media_service('no'), refused(completed_months(5)), G7, H7)",
+      "answers": [
+        "ask('omnibus_proposal', media_service('no'), refused(completed_months(5)), 'do_not_ask_again', 'GDPR Art. 88a(4)(c)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ask('omnibus_proposal', media_service('no'), refused(completed_months(6)), G7, H7)",
+      "answers": [
+        "ask('omnibus_proposal', media_service('no'), refused(completed_months(6)), 'ask_for_consent', 'GDPR Art. 88a(4)(c)')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment(J7, K7, permit(L7), basis(['ex:policy', M7]))",
+      "answers": [
+        "assessment('in_force', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('omnibus_proposal', 'ex:r1', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(c)']))",
+        "assessment('omnibus_proposal', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(b)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment(N7, O7, await_device_consent(P7), basis(Q7))",
+      "answers": [
+        "assessment('in_force', 'ex:r1', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('in_force', 'ex:r7', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('in_force', 'ex:r8', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('in_force', 'ex:r9', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('omnibus_proposal', 'ex:r9', await_device_consent('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment(R7, S7, deny_device(T7), basis(U7))",
+      "answers": [
+        "assessment('omnibus_proposal', 'ex:r7', deny_device('refused_by_signal'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88b(1)-(2)']))",
+        "assessment('omnibus_proposal', 'ex:r8', deny_device('do_not_ask_again'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "policy_conflict(V7, resolved_by('odrl:prohibit', W7, overrides(X7)))",
+      "answers": [
+        "policy_conflict('ex:r6', resolved_by('odrl:prohibit', 'ex:noTransferUS', overrides('ex:research')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "planned_duty(Y7, Z7, A8, within_days(B8))",
+      "answers": [
+        "planned_duty('in_force', 'ex:r10', 'odrl:delete', within_days(90))",
+        "planned_duty('omnibus_proposal', 'ex:r1', 'odrl:delete', within_days(90))",
+        "planned_duty('omnibus_proposal', 'ex:r10', 'odrl:delete', within_days(90))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment(C8, D8, permit(E8), _213)",
+      "answers": [
+        "assessment('in_force', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('omnibus_proposal', 'ex:r1', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(c)']))",
+        "assessment('omnibus_proposal', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(b)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:research', 'odrl:duty', G8)",
+      "answers": [
+        "t('ex:research', 'odrl:duty', 'ex:deletion')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:deletion', 'odrl:action', H8)",
+      "answers": [
+        "t('ex:deletion', 'odrl:action', 'odrl:delete')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "t('ex:deletion', 'ex:withinDays', I8)",
+      "answers": [
+        "t('ex:deletion', 'ex:withinDays', 90)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "breach_plan(J8, K8, notify(authority(L8), people(M8)), 'document_breach', basis([N8, O8, 'GDPR Art. 33(5)']))",
+      "answers": [
+        "breach_plan('in_force', 'b1', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('in_force', 'b2', notify(authority(within_hours(72)), people('none')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('in_force', 'b3', notify(authority(within_hours(72)), people('without_undue_delay')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('omnibus_proposal', 'b1', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('omnibus_proposal', 'b2', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('omnibus_proposal', 'b3', notify(authority(within_hours_via_single_entry_point(96)), people('without_undue_delay')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changed(session(P8), from(Q8), to(R8))",
+      "answers": [
+        "changed(session('ex:r1'), from(await_device_consent('ex:research')), to(permit('ex:research')))",
+        "changed(session('ex:r7'), from(await_device_consent('ex:research')), to(deny_device('refused_by_signal')))",
+        "changed(session('ex:r8'), from(await_device_consent('ex:research')), to(deny_device('do_not_ask_again')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('in_force', S8, T8, _228)",
+      "answers": [
+        "assessment('in_force', 'ex:r2', deny_policy(not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r3', deny_policy(prohibited_by('ex:noMarketing')), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r4', deny_policy(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r5', deny_policy(not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r6', deny_policy(prohibited_by('ex:noTransferUS')), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r11', deny_policy('no_matching_permission'), basis(['ex:policy']))",
+        "assessment('in_force', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('in_force', 'ex:r1', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('in_force', 'ex:r7', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('in_force', 'ex:r8', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))",
+        "assessment('in_force', 'ex:r9', await_device_consent('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('omnibus_proposal', 'ex:r2', V8, _230)",
+      "answers": [
+        "assessment('omnibus_proposal', 'ex:r2', deny_policy(not_permitted([unmet('ex:forResearch', 'odrl:purpose', 'dpv:PersonalisedAdvertising', 'odrl:isA', 'dpv:ResearchAndDevelopment'), unmet('ex:underConsent', 'ex:legalBasis', 'dpv:LegitimateInterest', 'odrl:eq', 'dpv:Consent'), unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentUnknown', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('omnibus_proposal', 'ex:r3', V8, _230)",
+      "answers": [
+        "assessment('omnibus_proposal', 'ex:r3', deny_policy(prohibited_by('ex:noMarketing')), basis(['ex:policy']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('omnibus_proposal', 'ex:r4', V8, _230)",
+      "answers": [
+        "assessment('omnibus_proposal', 'ex:r4', deny_policy(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('omnibus_proposal', 'ex:r5', V8, _230)",
+      "answers": [
+        "assessment('omnibus_proposal', 'ex:r5', deny_policy(not_permitted([unmet('ex:pseudonymised', 'ex:technicalMeasure', 'dpv:Encryption', 'odrl:eq', 'dpv:Pseudonymisation'), unmet('ex:before2027', 'odrl:dateTime', 20270301, 'odrl:lt', 20270101)])), basis(['ex:policy']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('omnibus_proposal', 'ex:r6', V8, _230)",
+      "answers": [
+        "assessment('omnibus_proposal', 'ex:r6', deny_policy(prohibited_by('ex:noTransferUS')), basis(['ex:policy']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('omnibus_proposal', 'ex:r11', V8, _230)",
+      "answers": [
+        "assessment('omnibus_proposal', 'ex:r11', deny_policy('no_matching_permission'), basis(['ex:policy']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('omnibus_proposal', 'ex:r10', V8, _230)",
+      "answers": [
+        "assessment('omnibus_proposal', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(b)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('omnibus_proposal', 'ex:r1', V8, _230)",
+      "answers": [
+        "assessment('omnibus_proposal', 'ex:r1', permit('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(3)(c)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('omnibus_proposal', 'ex:r7', V8, _230)",
+      "answers": [
+        "assessment('omnibus_proposal', 'ex:r7', deny_device('refused_by_signal'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88b(1)-(2)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('omnibus_proposal', 'ex:r8', V8, _230)",
+      "answers": [
+        "assessment('omnibus_proposal', 'ex:r8', deny_device('do_not_ask_again'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "assessment('omnibus_proposal', 'ex:r9', V8, _230)",
+      "answers": [
+        "assessment('omnibus_proposal', 'ex:r9', await_device_consent('ex:research'), basis(['ex:policy', 'GDPR Art. 88a(1)', 'GDPR Art. 88a(4)(c)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "breach_plan('in_force', X8, Y8, _233, _234)",
+      "answers": [
+        "breach_plan('in_force', 'b1', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('in_force', 'b2', notify(authority(within_hours(72)), people('none')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))",
+        "breach_plan('in_force', 'b3', notify(authority(within_hours(72)), people('without_undue_delay')), 'document_breach', basis(['GDPR Art. 33(1)', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "breach_plan('omnibus_proposal', 'b1', B9, _236, _237)",
+      "answers": [
+        "breach_plan('omnibus_proposal', 'b1', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "breach_plan('omnibus_proposal', 'b2', B9, _236, _237)",
+      "answers": [
+        "breach_plan('omnibus_proposal', 'b2', notify(authority('none'), people('none')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "breach_plan('omnibus_proposal', 'b3', B9, _236, _237)",
+      "answers": [
+        "breach_plan('omnibus_proposal', 'b3', notify(authority(within_hours_via_single_entry_point(96)), people('without_undue_delay')), 'document_breach', basis(['GDPR Art. 33(1) as amended', 'GDPR Art. 34(1)', 'GDPR Art. 33(5)']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "changed(breach(E9), from(F9), to(G9))",
+      "answers": [
+        "changed(breach('b2'), from(notify(authority(within_hours(72)), people('none'))), to(notify(authority('none'), people('none'))))",
+        "changed(breach('b3'), from(notify(authority(within_hours(72)), people('without_undue_delay'))), to(notify(authority(within_hours_via_single_entry_point(96)), people('without_undue_delay'))))"
+      ]
+    }
+  ]
+}

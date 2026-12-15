@@ -1,6 +1,6 @@
 # Citerade rapporter
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/quoted-report-sv.le) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/quoted-report-sv.n3) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quoted-report-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quoted-report-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quoted-report-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=quoted-report-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/quoted-report-sv.le) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/quoted-report-sv.n3) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quoted-report-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quoted-report-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quoted-report-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=quoted-report-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le)
 
@@ -31,5 +31,5 @@ Utlåtandet **checked** bekräftar poängen 4 i den ursprungliga rapporten och p
 
 ```sh
 node bin/eyemind.js examples/quoted-report-sv.le examples/data/quoted-report-sv.n3
-node bin/eyemind.js --check-proof examples/proof/quoted-report-sv-le.js examples/quoted-report-sv.le examples/data/quoted-report-sv.n3
+node bin/eyemind.js --check-proof examples/proof/quoted-report-sv-le.jsonld examples/quoted-report-sv.le examples/data/quoted-report-sv.n3
 ```

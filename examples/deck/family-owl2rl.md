@@ -2,7 +2,7 @@
 
 *A property chain discovers a grandparent; equality exposes a contradiction.*
 
-[family-owl2rl.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/family-owl2rl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-owl2rl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-owl2rl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-owl2rl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=family-owl2rl)
+[family-owl2rl.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/family-owl2rl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-owl2rl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-owl2rl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-owl2rl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=family-owl2rl)
 
 ## The question
 
@@ -67,7 +67,7 @@ node bin/eyemind.js --owl2rl examples/family-owl2rl.ttl
 node bin/eyemind.js --owl2rl --program --to jrl examples/family-owl2rl.ttl > /tmp/family-owl2rl.jsonld
 node bin/eyemind.js --to turtle /tmp/family-owl2rl.jsonld
 node bin/eyemind.js --owl2rl --proof examples/family-owl2rl.ttl
-node bin/eyemind.js --owl2rl --check-proof examples/proof/family-owl2rl.js examples/family-owl2rl.ttl
+node bin/eyemind.js --owl2rl --check-proof examples/proof/family-owl2rl.jsonld examples/family-owl2rl.ttl
 ```
 
 Remove the `owl:differentFrom` assertion: equality and the family relationships

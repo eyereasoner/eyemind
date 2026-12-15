@@ -2,7 +2,7 @@
 
 *Who may read and write, and why a suspended editor may not.*
 
-[permissions.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/permissions.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/permissions.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/permissions.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/permissions.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=permissions)
+[permissions.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/permissions.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/permissions.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/permissions.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/permissions.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=permissions)
 
 ---
 
@@ -227,7 +227,7 @@ the data, not about the proof.
 
 ```sh
 eyemind examples/permissions.jsonld
-eyemind --check-proof examples/proof/permissions.js examples/permissions.jsonld
+eyemind --check-proof examples/proof/permissions.jsonld examples/permissions.jsonld
 ```
 
 Delete the `suspended` fact and run again: Carol is now allowed to read and

@@ -1,0 +1,27 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 15,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'udelukkede', 'webbutik', 'kedelreparation', 'artikel 16(a)')",
+    "struct('le:answer', 'udelukkede', 'webbutik', 'gravureret-ring-ordre', 'artikel 16(c)')",
+    "struct('le:answer', 'udelukkede', 'webbutik', 'ansigtscremeordre', 'artikel 16(e)')",
+    "struct('le:answer', 'frister', 'webbutik', 'hovedtelefonordre', date(2026, 3, 18))",
+    "struct('le:answer', 'frister', 'webbutik', 'jakkeordre', date(2026, 3, 18))",
+    "struct('le:answer', 'frister', 'webbutik', 'sprogkursusordre', date(2026, 3, 16))",
+    "struct('le:answer', 'frister', 'webbutik', 'kaffemaskineordre', date(2026, 4, 24))",
+    "struct('le:answer', 'gyldige', 'webbutik', 'hovedtelefonordre')",
+    "struct('le:answer', 'gyldige', 'webbutik', 'kaffemaskineordre')",
+    "struct('le:answer', 'gyldige', 'webbutik', 'sprogkursusordre')",
+    "struct('le:answer', 'for-sene', 'webbutik', 'jakkeordre')",
+    "struct('le:answer', 'tilbagebetalinger', 'webbutik', 125, 'hovedtelefonordre', date(2026, 3, 29))",
+    "struct('le:answer', 'tilbagebetalinger', 'webbutik', 210, 'kaffemaskineordre', date(2026, 5, 4))",
+    "struct('le:answer', 'tilbagebetalinger', 'webbutik', 300, 'sprogkursusordre', date(2026, 3, 24))",
+    "struct('le:answer', 'tilbageholdte', 'webbutik', 'kaffemaskineordre')"
+  ],
+  "halted": false,
+  "failures": []
+}

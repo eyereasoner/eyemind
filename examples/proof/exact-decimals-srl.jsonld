@@ -1,0 +1,1981 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/total'), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/largeTotal'), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/eighth'), literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/third'), literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/doubleSum'), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/overflow'), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/invalid'), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/negativeInfinity'), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/total'), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Total",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Large",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Eighth",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_4",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Third",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_5",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Double",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_6",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Overflow",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_7",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Nan",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_8",
+          "value": "literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_9",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Negative",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        }
+      ],
+      "uses": [
+        "srl_add(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 8, literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 3, literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_mul(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_neg(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/largeTotal'), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Total",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Large",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Eighth",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_4",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Third",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_5",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Double",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_6",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Overflow",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_7",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Nan",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_8",
+          "value": "literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_9",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Negative",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        }
+      ],
+      "uses": [
+        "srl_add(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 8, literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 3, literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_mul(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_neg(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/eighth'), literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Total",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Large",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Eighth",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_4",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Third",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_5",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Double",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_6",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Overflow",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_7",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Nan",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_8",
+          "value": "literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_9",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Negative",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        }
+      ],
+      "uses": [
+        "srl_add(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 8, literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 3, literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_mul(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_neg(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/third'), literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Total",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Large",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Eighth",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_4",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Third",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_5",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Double",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_6",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Overflow",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_7",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Nan",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_8",
+          "value": "literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_9",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Negative",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        }
+      ],
+      "uses": [
+        "srl_add(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 8, literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 3, literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_mul(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_neg(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/doubleSum'), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Total",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Large",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Eighth",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_4",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Third",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_5",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Double",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_6",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Overflow",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_7",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Nan",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_8",
+          "value": "literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_9",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Negative",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        }
+      ],
+      "uses": [
+        "srl_add(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 8, literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 3, literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_mul(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_neg(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/overflow'), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Total",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Large",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Eighth",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_4",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Third",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_5",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Double",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_6",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Overflow",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_7",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Nan",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_8",
+          "value": "literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_9",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Negative",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        }
+      ],
+      "uses": [
+        "srl_add(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 8, literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 3, literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_mul(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_neg(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/invalid'), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Total",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Large",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Eighth",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_4",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Third",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_5",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Double",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_6",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Overflow",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_7",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Nan",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_8",
+          "value": "literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_9",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Negative",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        }
+      ],
+      "uses": [
+        "srl_add(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 8, literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 3, literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_mul(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_neg(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/negativeInfinity'), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Total",
+          "value": "literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_2",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Large",
+          "value": "literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_3",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Eighth",
+          "value": "literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_4",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "Third",
+          "value": "literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+        },
+        {
+          "variable": "R_5",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Double",
+          "value": "literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_6",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Overflow",
+          "value": "literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_7",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Nan",
+          "value": "literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_8",
+          "value": "literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "R_9",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        },
+        {
+          "variable": "Negative",
+          "value": "literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double'))"
+        }
+      ],
+      "uses": [
+        "srl_add(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 8, literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_div(1, 3, literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "unify(literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "srl_add(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_mul(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_neg(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "srl_div(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "unify(literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inf(A, B, C)",
+      "facts": [
+        "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/total'), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/largeTotal'), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/eighth'), literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/third'), literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/doubleSum'), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/overflow'), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/invalid'), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/negativeInfinity'), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inf(A, B, C)",
+      "answers": [
+        "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/total'), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/largeTotal'), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/eighth'), literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "inf(iri('https://example.org/numbers/invoice'), iri('https://example.org/numbers/third'), literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+        "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/doubleSum'), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/overflow'), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/invalid'), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))",
+        "inf(iri('https://example.org/numbers/measurement'), iri('https://example.org/numbers/negativeInfinity'), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), D)",
+      "answers": [
+        "srl_add(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), E, F, G)",
+      "answers": [
+        "srl_pair(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(1, 1), decimal(2, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), H, I)",
+      "answers": [
+        "srl_num(literal('0.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(1, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_read_number('decimal', '0.1', J)",
+      "answers": [
+        "srl_read_number('decimal', '0.1', decimal(1, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_text('0.1', K)",
+      "answers": [
+        "srl_decimal_text('0.1', decimal(1, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_sign('', 1, L)",
+      "answers": [
+        "srl_decimal_sign('', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), M, N)",
+      "answers": [
+        "srl_num(literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(2, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_read_number('decimal', '0.2', O)",
+      "answers": [
+        "srl_read_number('decimal', '0.2', decimal(2, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_text('0.2', P)",
+      "answers": [
+        "srl_decimal_text('0.2', decimal(2, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_sign('', 2, Q)",
+      "answers": [
+        "srl_decimal_sign('', 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_promote('decimal', 'decimal', R)",
+      "answers": [
+        "srl_promote('decimal', 'decimal', 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('decimal', decimal(1, 1), S)",
+      "answers": [
+        "srl_numeric_value('decimal', decimal(1, 1), decimal(1, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_value(decimal(1, 1), T)",
+      "answers": [
+        "srl_decimal_value(decimal(1, 1), decimal(1, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('decimal', decimal(2, 1), U)",
+      "answers": [
+        "srl_numeric_value('decimal', decimal(2, 1), decimal(2, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_value(decimal(2, 1), V)",
+      "answers": [
+        "srl_decimal_value(decimal(2, 1), decimal(2, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', decimal(1, 1), decimal(2, 1), W)",
+      "answers": [
+        "srl_calculate('add', decimal(1, 1), decimal(2, 1), decimal(3, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_align(decimal(1, 1), decimal(2, 1), X, Y, Z)",
+      "answers": [
+        "srl_decimal_align(decimal(1, 1), decimal(2, 1), 1, 2, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(decimal(1, 1))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('decimal', decimal(3, 1), A1)",
+      "answers": [
+        "srl_make('decimal', decimal(3, 1), literal('0.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_value(decimal(3, 1), B1)",
+      "answers": [
+        "srl_decimal_value(decimal(3, 1), decimal(3, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_lexical(decimal(3, 1), C1)",
+      "answers": [
+        "srl_decimal_lexical(decimal(3, 1), '0.3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_normal(decimal(3, 1), decimal(D1, E1))",
+      "answers": [
+        "srl_decimal_normal(decimal(3, 1), decimal(3, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_normal_(3, 1, F1, G1)",
+      "answers": [
+        "srl_decimal_normal_(3, 1, 3, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_point('3', 1, 0, H1)",
+      "answers": [
+        "srl_point('3', 1, 0, '0.3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_zeros(0, I1)",
+      "answers": [
+        "srl_zeros(0, '')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_prefix(3, J1)",
+      "answers": [
+        "srl_decimal_prefix(3, '')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), K1)",
+      "answers": [
+        "srl_add(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), L1, M1, N1)",
+      "answers": [
+        "srl_pair(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.2', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(90071992547409931, 1), decimal(2, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), O1, P1)",
+      "answers": [
+        "srl_num(literal('9007199254740993.1', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(90071992547409931, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_read_number('decimal', '9007199254740993.1', Q1)",
+      "answers": [
+        "srl_read_number('decimal', '9007199254740993.1', decimal(90071992547409931, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_text('9007199254740993.1', R1)",
+      "answers": [
+        "srl_decimal_text('9007199254740993.1', decimal(90071992547409931, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_sign('', 90071992547409931, S1)",
+      "answers": [
+        "srl_decimal_sign('', 90071992547409931, 90071992547409931)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('decimal', decimal(90071992547409931, 1), T1)",
+      "answers": [
+        "srl_numeric_value('decimal', decimal(90071992547409931, 1), decimal(90071992547409931, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_value(decimal(90071992547409931, 1), U1)",
+      "answers": [
+        "srl_decimal_value(decimal(90071992547409931, 1), decimal(90071992547409931, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', decimal(90071992547409931, 1), decimal(2, 1), V1)",
+      "answers": [
+        "srl_calculate('add', decimal(90071992547409931, 1), decimal(2, 1), decimal(90071992547409933, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_align(decimal(90071992547409931, 1), decimal(2, 1), W1, X1, Y1)",
+      "answers": [
+        "srl_decimal_align(decimal(90071992547409931, 1), decimal(2, 1), 90071992547409931, 2, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(decimal(90071992547409931, 1))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('decimal', decimal(90071992547409933, 1), Z1)",
+      "answers": [
+        "srl_make('decimal', decimal(90071992547409933, 1), literal('9007199254740993.3', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_value(decimal(90071992547409933, 1), A2)",
+      "answers": [
+        "srl_decimal_value(decimal(90071992547409933, 1), decimal(90071992547409933, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_lexical(decimal(90071992547409933, 1), B2)",
+      "answers": [
+        "srl_decimal_lexical(decimal(90071992547409933, 1), '9007199254740993.3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_normal(decimal(90071992547409933, 1), decimal(C2, D2))",
+      "answers": [
+        "srl_decimal_normal(decimal(90071992547409933, 1), decimal(90071992547409933, 1))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_normal_(90071992547409933, 1, E2, F2)",
+      "answers": [
+        "srl_decimal_normal_(90071992547409933, 1, 90071992547409933, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_point('90071992547409933', 17, 16, G2)",
+      "answers": [
+        "srl_point('90071992547409933', 17, 16, '9007199254740993.3')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_prefix(90071992547409933, H2)",
+      "answers": [
+        "srl_decimal_prefix(90071992547409933, '')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_div(1, 8, I2)",
+      "answers": [
+        "srl_div(1, 8, literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(1, 8, J2, K2, L2)",
+      "answers": [
+        "srl_pair(1, 8, 'integer', 1, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(1, M2, N2)",
+      "answers": [
+        "srl_num(1, 'integer', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(8, O2, P2)",
+      "answers": [
+        "srl_num(8, 'integer', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_promote('integer', 'integer', Q2)",
+      "answers": [
+        "srl_promote('integer', 'integer', 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 1, R2)",
+      "answers": [
+        "srl_numeric_value('integer', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 8, S2)",
+      "answers": [
+        "srl_numeric_value('integer', 8, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('decimal', 1, T2)",
+      "answers": [
+        "srl_numeric_value('decimal', 1, decimal(1, 0))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_value(1, U2)",
+      "answers": [
+        "srl_decimal_value(1, decimal(1, 0))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('decimal', 8, V2)",
+      "answers": [
+        "srl_numeric_value('decimal', 8, decimal(8, 0))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_value(8, W2)",
+      "answers": [
+        "srl_decimal_value(8, decimal(8, 0))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('div', decimal(1, 0), decimal(8, 0), X2)",
+      "answers": [
+        "srl_calculate('div', decimal(1, 0), decimal(8, 0), decimal(125, 3))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_places(8, 1, Y2)",
+      "answers": [
+        "srl_decimal_places(8, 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_factors(8, 2, 0, Z2, A3)",
+      "answers": [
+        "srl_decimal_factors(8, 2, 0, 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_factors_(8, 2, 0, B3, C3)",
+      "answers": [
+        "srl_decimal_factors_(8, 2, 0, 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_factors_(4, 2, 1, D3, E3)",
+      "answers": [
+        "srl_decimal_factors_(4, 2, 1, 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_factors_(2, 2, 2, F3, G3)",
+      "answers": [
+        "srl_decimal_factors_(2, 2, 2, 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_factors_(1, 2, 3, H3, I3)",
+      "answers": [
+        "srl_decimal_factors_(1, 2, 3, 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_factors(1, 5, 0, J3, K3)",
+      "answers": [
+        "srl_decimal_factors(1, 5, 0, 1, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_factors_(1, 5, 0, L3, M3)",
+      "answers": [
+        "srl_decimal_factors_(1, 5, 0, 1, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_precision(1, 1, 8, 3, 0, N3)",
+      "answers": [
+        "srl_decimal_precision(1, 1, 8, 3, 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_round(125, 0, 8, O3)",
+      "answers": [
+        "srl_decimal_round(125, 0, 8, 125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_round_(-8, 125, P3)",
+      "answers": [
+        "srl_decimal_round_(-8, 125, 125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_quotient_sign(1, 8, 125, Q3)",
+      "answers": [
+        "srl_decimal_quotient_sign(1, 8, 125, 125)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(decimal(1, 0))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('decimal', decimal(125, 3), R3)",
+      "answers": [
+        "srl_make('decimal', decimal(125, 3), literal('0.125', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_value(decimal(125, 3), S3)",
+      "answers": [
+        "srl_decimal_value(decimal(125, 3), decimal(125, 3))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_lexical(decimal(125, 3), T3)",
+      "answers": [
+        "srl_decimal_lexical(decimal(125, 3), '0.125')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_normal(decimal(125, 3), decimal(U3, V3))",
+      "answers": [
+        "srl_decimal_normal(decimal(125, 3), decimal(125, 3))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_normal_(125, 3, W3, X3)",
+      "answers": [
+        "srl_decimal_normal_(125, 3, 125, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_point('125', 3, 0, Y3)",
+      "answers": [
+        "srl_point('125', 3, 0, '0.125')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_prefix(125, Z3)",
+      "answers": [
+        "srl_decimal_prefix(125, '')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_div(1, 3, A4)",
+      "answers": [
+        "srl_div(1, 3, literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(1, 3, B4, C4, D4)",
+      "answers": [
+        "srl_pair(1, 3, 'integer', 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(3, E4, F4)",
+      "answers": [
+        "srl_num(3, 'integer', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 3, G4)",
+      "answers": [
+        "srl_numeric_value('integer', 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('decimal', 3, H4)",
+      "answers": [
+        "srl_numeric_value('decimal', 3, decimal(3, 0))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_value(3, I4)",
+      "answers": [
+        "srl_decimal_value(3, decimal(3, 0))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('div', decimal(1, 0), decimal(3, 0), J4)",
+      "answers": [
+        "srl_calculate('div', decimal(1, 0), decimal(3, 0), decimal(3333333333333333333333333333333333, 34))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_places(3, 1, K4)",
+      "answers": [
+        "srl_decimal_places(3, 1, 34)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_factors(3, 2, 0, L4, M4)",
+      "answers": [
+        "srl_decimal_factors(3, 2, 0, 3, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_factors_(3, 2, 0, N4, O4)",
+      "answers": [
+        "srl_decimal_factors_(3, 2, 0, 3, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_factors(3, 5, 0, P4, Q4)",
+      "answers": [
+        "srl_decimal_factors(3, 5, 0, 3, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_factors_(3, 5, 0, R4, S4)",
+      "answers": [
+        "srl_decimal_factors_(3, 5, 0, 3, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_precision(3, 1, 3, 0, 0, T4)",
+      "answers": [
+        "srl_decimal_precision(3, 1, 3, 0, 0, 34)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length(['1'], U4)",
+      "answers": [
+        "srl_length(['1'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_(['1'], 0, V4)",
+      "answers": [
+        "srl_length_(['1'], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_([], 1, W4)",
+      "answers": [
+        "srl_length_([], 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length(['3'], X4)",
+      "answers": [
+        "srl_length(['3'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_length_(['3'], 0, Y4)",
+      "answers": [
+        "srl_length_(['3'], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_round(3333333333333333333333333333333333, 1, 3, Z4)",
+      "answers": [
+        "srl_decimal_round(3333333333333333333333333333333333, 1, 3, 3333333333333333333333333333333333)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_round_(-1, 3333333333333333333333333333333333, A5)",
+      "answers": [
+        "srl_decimal_round_(-1, 3333333333333333333333333333333333, 3333333333333333333333333333333333)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_quotient_sign(1, 3, 3333333333333333333333333333333333, B5)",
+      "answers": [
+        "srl_decimal_quotient_sign(1, 3, 3333333333333333333333333333333333, 3333333333333333333333333333333333)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('decimal', decimal(3333333333333333333333333333333333, 34), C5)",
+      "answers": [
+        "srl_make('decimal', decimal(3333333333333333333333333333333333, 34), literal('0.3333333333333333333333333333333333', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_value(decimal(3333333333333333333333333333333333, 34), D5)",
+      "answers": [
+        "srl_decimal_value(decimal(3333333333333333333333333333333333, 34), decimal(3333333333333333333333333333333333, 34))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_lexical(decimal(3333333333333333333333333333333333, 34), E5)",
+      "answers": [
+        "srl_decimal_lexical(decimal(3333333333333333333333333333333333, 34), '0.3333333333333333333333333333333333')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_normal(decimal(3333333333333333333333333333333333, 34), decimal(F5, G5))",
+      "answers": [
+        "srl_decimal_normal(decimal(3333333333333333333333333333333333, 34), decimal(3333333333333333333333333333333333, 34))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_normal_(3333333333333333333333333333333333, 34, H5, I5)",
+      "answers": [
+        "srl_decimal_normal_(3333333333333333333333333333333333, 34, 3333333333333333333333333333333333, 34)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_point('3333333333333333333333333333333333', 34, 0, J5)",
+      "answers": [
+        "srl_point('3333333333333333333333333333333333', 34, 0, '0.3333333333333333333333333333333333')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_decimal_prefix(3333333333333333333333333333333333, K5)",
+      "answers": [
+        "srl_decimal_prefix(3333333333333333333333333333333333, '')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_add(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), L5)",
+      "answers": [
+        "srl_add(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), M5, N5, O5)",
+      "answers": [
+        "srl_pair(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), 'double', 0.1, 0.2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), P5, Q5)",
+      "answers": [
+        "srl_num(literal('0.1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), 'double', 0.1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_read_number('double', '0.1e0', R5)",
+      "answers": [
+        "srl_read_number('double', '0.1e0', 0.1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), S5, T5)",
+      "answers": [
+        "srl_num(literal('0.2e0', datatype('http://www.w3.org/2001/XMLSchema#double')), 'double', 0.2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_read_number('double', '0.2e0', U5)",
+      "answers": [
+        "srl_read_number('double', '0.2e0', 0.2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_promote('double', 'double', V5)",
+      "answers": [
+        "srl_promote('double', 'double', 'double')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('double', 0.1, W5)",
+      "answers": [
+        "srl_numeric_value('double', 0.1, 0.1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_value(0.1, X5)",
+      "answers": [
+        "srl_float_value(0.1, 0.1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(0.1)",
+      "answers": [
+        "srl_float_operand(0.1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('double', 0.2, Y5)",
+      "answers": [
+        "srl_numeric_value('double', 0.2, 0.2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_value(0.2, Z5)",
+      "answers": [
+        "srl_float_value(0.2, 0.2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(0.2)",
+      "answers": [
+        "srl_float_operand(0.2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('add', 0.1, 0.2, A6)",
+      "answers": [
+        "srl_calculate('add', 0.1, 0.2, 0.30000000000000004)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('double', 0.30000000000000004, B6)",
+      "answers": [
+        "srl_make('double', 0.30000000000000004, literal('0.30000000000000004', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_value(0.30000000000000004, C6)",
+      "answers": [
+        "srl_float_value(0.30000000000000004, 0.30000000000000004)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(0.30000000000000004)",
+      "answers": [
+        "srl_float_operand(0.30000000000000004)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_lexical(0.30000000000000004, D6)",
+      "answers": [
+        "srl_float_lexical(0.30000000000000004, '0.30000000000000004')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_mul(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), E6)",
+      "answers": [
+        "srl_mul(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), F6, G6, H6)",
+      "answers": [
+        "srl_pair(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), 'double', 1e+300, 1e+300)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), I6, J6)",
+      "answers": [
+        "srl_num(literal('1e300', datatype('http://www.w3.org/2001/XMLSchema#double')), 'double', 1e+300)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_read_number('double', '1e300', K6)",
+      "answers": [
+        "srl_read_number('double', '1e300', 1e+300)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('double', 1e+300, L6)",
+      "answers": [
+        "srl_numeric_value('double', 1e+300, 1e+300)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_value(1e+300, M6)",
+      "answers": [
+        "srl_float_value(1e+300, 1e+300)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(1e+300)",
+      "answers": [
+        "srl_float_operand(1e+300)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('mul', 1e+300, 1e+300, N6)",
+      "answers": [
+        "srl_calculate('mul', 1e+300, 1e+300, 'INF')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('double', 'INF', O6)",
+      "answers": [
+        "srl_make('double', 'INF', literal('INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_value('INF', P6)",
+      "answers": [
+        "srl_float_value('INF', 'INF')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand('INF')",
+      "answers": [
+        "srl_float_operand('INF')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_lexical('INF', Q6)",
+      "answers": [
+        "srl_float_lexical('INF', 'INF')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_div(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), R6)",
+      "answers": [
+        "srl_div(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), S6, T6, U6)",
+      "answers": [
+        "srl_pair(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), 'double', 0.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), V6, W6)",
+      "answers": [
+        "srl_num(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), 'double', 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_read_number('double', '0e0', X6)",
+      "answers": [
+        "srl_read_number('double', '0e0', 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('double', 0.0, Y6)",
+      "answers": [
+        "srl_numeric_value('double', 0.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_value(0.0, Z6)",
+      "answers": [
+        "srl_float_value(0.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(0.0)",
+      "answers": [
+        "srl_float_operand(0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('div', 0.0, 0.0, A7)",
+      "answers": [
+        "srl_calculate('div', 0.0, 0.0, 'NaN')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('double', 'NaN', B7)",
+      "answers": [
+        "srl_make('double', 'NaN', literal('NaN', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_value('NaN', C7)",
+      "answers": [
+        "srl_float_value('NaN', 'NaN')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand('NaN')",
+      "answers": [
+        "srl_float_operand('NaN')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_lexical('NaN', D7)",
+      "answers": [
+        "srl_float_lexical('NaN', 'NaN')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_neg(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), E7)",
+      "answers": [
+        "srl_neg(literal('0e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_unary('neg', 0.0, F7)",
+      "answers": [
+        "srl_unary('neg', 0.0, -0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('double', -0.0, G7)",
+      "answers": [
+        "srl_make('double', -0.0, literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_value(-0.0, H7)",
+      "answers": [
+        "srl_float_value(-0.0, -0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(-0.0)",
+      "answers": [
+        "srl_float_operand(-0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_lexical(-0.0, I7)",
+      "answers": [
+        "srl_float_lexical(-0.0, '-0.0')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_div(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), J7)",
+      "answers": [
+        "srl_div(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), K7, L7, M7)",
+      "answers": [
+        "srl_pair(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), 'double', 1.0, -0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), N7, O7)",
+      "answers": [
+        "srl_num(literal('1e0', datatype('http://www.w3.org/2001/XMLSchema#double')), 'double', 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_read_number('double', '1e0', P7)",
+      "answers": [
+        "srl_read_number('double', '1e0', 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), Q7, R7)",
+      "answers": [
+        "srl_num(literal('-0.0', datatype('http://www.w3.org/2001/XMLSchema#double')), 'double', -0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_read_number('double', '-0.0', S7)",
+      "answers": [
+        "srl_read_number('double', '-0.0', -0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('double', 1.0, T7)",
+      "answers": [
+        "srl_numeric_value('double', 1.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_value(1.0, U7)",
+      "answers": [
+        "srl_float_value(1.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(1.0)",
+      "answers": [
+        "srl_float_operand(1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('double', -0.0, V7)",
+      "answers": [
+        "srl_numeric_value('double', -0.0, -0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_calculate('div', 1.0, -0.0, W7)",
+      "answers": [
+        "srl_calculate('div', 1.0, -0.0, '-INF')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_make('double', '-INF', X7)",
+      "answers": [
+        "srl_make('double', '-INF', literal('-INF', datatype('http://www.w3.org/2001/XMLSchema#double')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_value('-INF', Y7)",
+      "answers": [
+        "srl_float_value('-INF', '-INF')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand('-INF')",
+      "answers": [
+        "srl_float_operand('-INF')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_lexical('-INF', Z7)",
+      "answers": [
+        "srl_float_lexical('-INF', '-INF')"
+      ]
+    }
+  ]
+}

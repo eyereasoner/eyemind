@@ -2,7 +2,7 @@
 
 *Una casilla vacía y una ausencia confirmada tienen cada una su propio significado.*
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-nl-le)
 
@@ -69,7 +69,7 @@ alquiler siga abierto.
 
 ```sh
 node bin/eyemind.js examples/unknown-facts-es.le
-node bin/eyemind.js --check-proof examples/proof/unknown-facts-es-le.js examples/unknown-facts-es.le
+node bin/eyemind.js --check-proof examples/proof/unknown-facts-es-le.jsonld examples/unknown-facts-es.le
 ```
 
 Dé al expediente abierto un importe de alquiler. Entonces se siguen,

@@ -2,7 +2,7 @@
 
 *Thirteen ways two time slots can relate, worked out for a whole schedule.*
 
-[interval-relations.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/interval-relations.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/interval-relations.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/interval-relations.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/interval-relations.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=interval-relations)
+[interval-relations.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/interval-relations.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/interval-relations.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/interval-relations.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/interval-relations.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=interval-relations)
 
 ---
 
@@ -229,7 +229,7 @@ are among them, and a equals e, since both run 10:00–12:00.
 
 `eyemind --proof` writes down how it reached each answer. The proof has 176
 steps and is about 40 KB; the
-[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/interval-relations.js)
+[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/interval-relations.jsonld)
 is linked above. Here are its opening comment and first claims, the
 complete chain for `relation('a', 'before', 'i')`, the step for its reverse,
 and part of its certificate:

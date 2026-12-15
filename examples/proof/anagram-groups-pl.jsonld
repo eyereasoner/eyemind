@@ -1,0 +1,2942 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['eilnst', ['enlist', 'listen', 'silent']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['enost', ['notes', 'onset', 'stone', 'tones']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['below', ['below', 'bowel', 'elbow']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['ghint', ['night', 'thing']])"
+    },
+    {
+      "@type": "Step",
+      "fact": "anagrams('eilnst', ['enlist', 'listen', 'silent'])",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Key",
+          "value": "'eilnst'"
+        },
+        {
+          "variable": "Word__1",
+          "value": "A"
+        },
+        {
+          "variable": "_2",
+          "value": "[[['enlist'], 'enlist'], [['listen'], 'listen'], [['silent'], 'silent']]"
+        },
+        {
+          "variable": "_3",
+          "value": "[[['enlist'], 'enlist'], [['listen'], 'listen'], [['silent'], 'silent']]"
+        },
+        {
+          "variable": "_4",
+          "value": "['enlist', 'listen', 'silent']"
+        },
+        {
+          "variable": "_List__0",
+          "value": "['enlist', 'listen', 'silent']"
+        },
+        {
+          "variable": "Words",
+          "value": "['enlist', 'listen', 'silent']"
+        },
+        {
+          "variable": "N",
+          "value": "3"
+        },
+        {
+          "variable": "_5",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:group:1', 'eilnst')",
+        "findall_sorted([[A], A], key(A, 'eilnst'), [[['enlist'], 'enlist'], [['listen'], 'listen'], [['silent'], 'silent']])",
+        "struct('$pl:distinct', [[['enlist'], 'enlist'], [['listen'], 'listen'], [['silent'], 'silent']], [[['enlist'], 'enlist'], [['listen'], 'listen'], [['silent'], 'silent']])",
+        "struct('$pl:items', [[['enlist'], 'enlist'], [['listen'], 'listen'], [['silent'], 'silent']], ['enlist', 'listen', 'silent'])",
+        "unify(['enlist', 'listen', 'silent'], ['enlist', 'listen', 'silent'])",
+        "struct('$pl:sort', ['enlist', 'listen', 'silent'], ['enlist', 'listen', 'silent'])",
+        "struct('$pl:length', ['enlist', 'listen', 'silent'], 3)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "gt(3, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:group:1', 'eilnst')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'listen'"
+        },
+        {
+          "variable": "Key",
+          "value": "'eilnst'"
+        }
+      ],
+      "uses": [
+        "key('listen', 'eilnst')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('listen', 'eilnst')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'listen'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['l', 'i', 's', 't', 'e', 'n']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['e', 'i', 'l', 'n', 's', 't']"
+        },
+        {
+          "variable": "Key",
+          "value": "'eilnst'"
+        }
+      ],
+      "uses": [
+        "word('listen')",
+        "atom_chars('listen', ['l', 'i', 's', 't', 'e', 'n'])",
+        "struct('$pl:msort', ['l', 'i', 's', 't', 'e', 'n'], ['e', 'i', 'l', 'n', 's', 't'])",
+        "atom_chars('eilnst', ['e', 'i', 'l', 'n', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "anagrams('enost', ['notes', 'onset', 'stone', 'tones'])",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Key",
+          "value": "'enost'"
+        },
+        {
+          "variable": "Word__1",
+          "value": "A"
+        },
+        {
+          "variable": "_2",
+          "value": "[[['notes'], 'notes'], [['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']]"
+        },
+        {
+          "variable": "_3",
+          "value": "[[['notes'], 'notes'], [['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']]"
+        },
+        {
+          "variable": "_4",
+          "value": "['notes', 'onset', 'stone', 'tones']"
+        },
+        {
+          "variable": "_List__0",
+          "value": "['notes', 'onset', 'stone', 'tones']"
+        },
+        {
+          "variable": "Words",
+          "value": "['notes', 'onset', 'stone', 'tones']"
+        },
+        {
+          "variable": "N",
+          "value": "4"
+        },
+        {
+          "variable": "_5",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:group:1', 'enost')",
+        "findall_sorted([[A], A], key(A, 'enost'), [[['notes'], 'notes'], [['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']])",
+        "struct('$pl:distinct', [[['notes'], 'notes'], [['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']], [[['notes'], 'notes'], [['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']])",
+        "struct('$pl:items', [[['notes'], 'notes'], [['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']], ['notes', 'onset', 'stone', 'tones'])",
+        "unify(['notes', 'onset', 'stone', 'tones'], ['notes', 'onset', 'stone', 'tones'])",
+        "struct('$pl:sort', ['notes', 'onset', 'stone', 'tones'], ['notes', 'onset', 'stone', 'tones'])",
+        "struct('$pl:length', ['notes', 'onset', 'stone', 'tones'], 4)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "gt(4, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:group:1', 'enost')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'stone'"
+        },
+        {
+          "variable": "Key",
+          "value": "'enost'"
+        }
+      ],
+      "uses": [
+        "key('stone', 'enost')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('stone', 'enost')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'stone'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['s', 't', 'o', 'n', 'e']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['e', 'n', 'o', 's', 't']"
+        },
+        {
+          "variable": "Key",
+          "value": "'enost'"
+        }
+      ],
+      "uses": [
+        "word('stone')",
+        "atom_chars('stone', ['s', 't', 'o', 'n', 'e'])",
+        "struct('$pl:msort', ['s', 't', 'o', 'n', 'e'], ['e', 'n', 'o', 's', 't'])",
+        "atom_chars('enost', ['e', 'n', 'o', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "anagrams('below', ['below', 'bowel', 'elbow'])",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Key",
+          "value": "'below'"
+        },
+        {
+          "variable": "Word__1",
+          "value": "A"
+        },
+        {
+          "variable": "_2",
+          "value": "[[['below'], 'below'], [['bowel'], 'bowel'], [['elbow'], 'elbow']]"
+        },
+        {
+          "variable": "_3",
+          "value": "[[['below'], 'below'], [['bowel'], 'bowel'], [['elbow'], 'elbow']]"
+        },
+        {
+          "variable": "_4",
+          "value": "['below', 'bowel', 'elbow']"
+        },
+        {
+          "variable": "_List__0",
+          "value": "['below', 'bowel', 'elbow']"
+        },
+        {
+          "variable": "Words",
+          "value": "['below', 'bowel', 'elbow']"
+        },
+        {
+          "variable": "N",
+          "value": "3"
+        },
+        {
+          "variable": "_5",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:group:1', 'below')",
+        "findall_sorted([[A], A], key(A, 'below'), [[['below'], 'below'], [['bowel'], 'bowel'], [['elbow'], 'elbow']])",
+        "struct('$pl:distinct', [[['below'], 'below'], [['bowel'], 'bowel'], [['elbow'], 'elbow']], [[['below'], 'below'], [['bowel'], 'bowel'], [['elbow'], 'elbow']])",
+        "struct('$pl:items', [[['below'], 'below'], [['bowel'], 'bowel'], [['elbow'], 'elbow']], ['below', 'bowel', 'elbow'])",
+        "unify(['below', 'bowel', 'elbow'], ['below', 'bowel', 'elbow'])",
+        "struct('$pl:sort', ['below', 'bowel', 'elbow'], ['below', 'bowel', 'elbow'])",
+        "struct('$pl:length', ['below', 'bowel', 'elbow'], 3)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "gt(3, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:group:1', 'below')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'below'"
+        },
+        {
+          "variable": "Key",
+          "value": "'below'"
+        }
+      ],
+      "uses": [
+        "key('below', 'below')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('below', 'below')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'below'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['b', 'e', 'l', 'o', 'w']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['b', 'e', 'l', 'o', 'w']"
+        },
+        {
+          "variable": "Key",
+          "value": "'below'"
+        }
+      ],
+      "uses": [
+        "word('below')",
+        "atom_chars('below', ['b', 'e', 'l', 'o', 'w'])",
+        "struct('$pl:msort', ['b', 'e', 'l', 'o', 'w'], ['b', 'e', 'l', 'o', 'w'])",
+        "atom_chars('below', ['b', 'e', 'l', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "anagrams('ghint', ['night', 'thing'])",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Key",
+          "value": "'ghint'"
+        },
+        {
+          "variable": "Word__1",
+          "value": "A"
+        },
+        {
+          "variable": "_2",
+          "value": "[[['night'], 'night'], [['thing'], 'thing']]"
+        },
+        {
+          "variable": "_3",
+          "value": "[[['night'], 'night'], [['thing'], 'thing']]"
+        },
+        {
+          "variable": "_4",
+          "value": "['night', 'thing']"
+        },
+        {
+          "variable": "_List__0",
+          "value": "['night', 'thing']"
+        },
+        {
+          "variable": "Words",
+          "value": "['night', 'thing']"
+        },
+        {
+          "variable": "N",
+          "value": "2"
+        },
+        {
+          "variable": "_5",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:group:1', 'ghint')",
+        "findall_sorted([[A], A], key(A, 'ghint'), [[['night'], 'night'], [['thing'], 'thing']])",
+        "struct('$pl:distinct', [[['night'], 'night'], [['thing'], 'thing']], [[['night'], 'night'], [['thing'], 'thing']])",
+        "struct('$pl:items', [[['night'], 'night'], [['thing'], 'thing']], ['night', 'thing'])",
+        "unify(['night', 'thing'], ['night', 'thing'])",
+        "struct('$pl:sort', ['night', 'thing'], ['night', 'thing'])",
+        "struct('$pl:length', ['night', 'thing'], 2)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "gt(2, 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:group:1', 'ghint')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'night'"
+        },
+        {
+          "variable": "Key",
+          "value": "'ghint'"
+        }
+      ],
+      "uses": [
+        "key('night', 'ghint')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('night', 'ghint')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'night'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['n', 'i', 'g', 'h', 't']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['g', 'h', 'i', 'n', 't']"
+        },
+        {
+          "variable": "Key",
+          "value": "'ghint'"
+        }
+      ],
+      "uses": [
+        "word('night')",
+        "atom_chars('night', ['n', 'i', 'g', 'h', 't'])",
+        "struct('$pl:msort', ['n', 'i', 'g', 'h', 't'], ['g', 'h', 'i', 'n', 't'])",
+        "atom_chars('ghint', ['g', 'h', 'i', 'n', 't'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:group:1', 'aelpp')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'apple'"
+        },
+        {
+          "variable": "Key",
+          "value": "'aelpp'"
+        }
+      ],
+      "uses": [
+        "key('apple', 'aelpp')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('apple', 'aelpp')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'apple'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['a', 'p', 'p', 'l', 'e']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['a', 'e', 'l', 'p', 'p']"
+        },
+        {
+          "variable": "Key",
+          "value": "'aelpp'"
+        }
+      ],
+      "uses": [
+        "word('apple')",
+        "atom_chars('apple', ['a', 'p', 'p', 'l', 'e'])",
+        "struct('$pl:msort', ['a', 'p', 'p', 'l', 'e'], ['a', 'e', 'l', 'p', 'p'])",
+        "atom_chars('aelpp', ['a', 'e', 'l', 'p', 'p'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:group:1', 'abelt')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'table'"
+        },
+        {
+          "variable": "Key",
+          "value": "'abelt'"
+        }
+      ],
+      "uses": [
+        "key('table', 'abelt')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('table', 'abelt')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'table'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['t', 'a', 'b', 'l', 'e']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['a', 'b', 'e', 'l', 't']"
+        },
+        {
+          "variable": "Key",
+          "value": "'abelt'"
+        }
+      ],
+      "uses": [
+        "word('table')",
+        "atom_chars('table', ['t', 'a', 'b', 'l', 'e'])",
+        "struct('$pl:msort', ['t', 'a', 'b', 'l', 'e'], ['a', 'b', 'e', 'l', 't'])",
+        "atom_chars('abelt', ['a', 'b', 'e', 'l', 't'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('silent', 'eilnst')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'silent'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['s', 'i', 'l', 'e', 'n', 't']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['e', 'i', 'l', 'n', 's', 't']"
+        },
+        {
+          "variable": "Key",
+          "value": "'eilnst'"
+        }
+      ],
+      "uses": [
+        "word('silent')",
+        "atom_chars('silent', ['s', 'i', 'l', 'e', 'n', 't'])",
+        "struct('$pl:msort', ['s', 'i', 'l', 'e', 'n', 't'], ['e', 'i', 'l', 'n', 's', 't'])",
+        "atom_chars('eilnst', ['e', 'i', 'l', 'n', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('enlist', 'eilnst')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'enlist'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['e', 'n', 'l', 'i', 's', 't']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['e', 'i', 'l', 'n', 's', 't']"
+        },
+        {
+          "variable": "Key",
+          "value": "'eilnst'"
+        }
+      ],
+      "uses": [
+        "word('enlist')",
+        "atom_chars('enlist', ['e', 'n', 'l', 'i', 's', 't'])",
+        "struct('$pl:msort', ['e', 'n', 'l', 'i', 's', 't'], ['e', 'i', 'l', 'n', 's', 't'])",
+        "atom_chars('eilnst', ['e', 'i', 'l', 'n', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('tones', 'enost')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'tones'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['t', 'o', 'n', 'e', 's']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['e', 'n', 'o', 's', 't']"
+        },
+        {
+          "variable": "Key",
+          "value": "'enost'"
+        }
+      ],
+      "uses": [
+        "word('tones')",
+        "atom_chars('tones', ['t', 'o', 'n', 'e', 's'])",
+        "struct('$pl:msort', ['t', 'o', 'n', 'e', 's'], ['e', 'n', 'o', 's', 't'])",
+        "atom_chars('enost', ['e', 'n', 'o', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('notes', 'enost')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'notes'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['n', 'o', 't', 'e', 's']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['e', 'n', 'o', 's', 't']"
+        },
+        {
+          "variable": "Key",
+          "value": "'enost'"
+        }
+      ],
+      "uses": [
+        "word('notes')",
+        "atom_chars('notes', ['n', 'o', 't', 'e', 's'])",
+        "struct('$pl:msort', ['n', 'o', 't', 'e', 's'], ['e', 'n', 'o', 's', 't'])",
+        "atom_chars('enost', ['e', 'n', 'o', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('onset', 'enost')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'onset'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['o', 'n', 's', 'e', 't']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['e', 'n', 'o', 's', 't']"
+        },
+        {
+          "variable": "Key",
+          "value": "'enost'"
+        }
+      ],
+      "uses": [
+        "word('onset')",
+        "atom_chars('onset', ['o', 'n', 's', 'e', 't'])",
+        "struct('$pl:msort', ['o', 'n', 's', 'e', 't'], ['e', 'n', 'o', 's', 't'])",
+        "atom_chars('enost', ['e', 'n', 'o', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('elbow', 'below')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'elbow'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['e', 'l', 'b', 'o', 'w']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['b', 'e', 'l', 'o', 'w']"
+        },
+        {
+          "variable": "Key",
+          "value": "'below'"
+        }
+      ],
+      "uses": [
+        "word('elbow')",
+        "atom_chars('elbow', ['e', 'l', 'b', 'o', 'w'])",
+        "struct('$pl:msort', ['e', 'l', 'b', 'o', 'w'], ['b', 'e', 'l', 'o', 'w'])",
+        "atom_chars('below', ['b', 'e', 'l', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('bowel', 'below')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'bowel'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['b', 'o', 'w', 'e', 'l']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['b', 'e', 'l', 'o', 'w']"
+        },
+        {
+          "variable": "Key",
+          "value": "'below'"
+        }
+      ],
+      "uses": [
+        "word('bowel')",
+        "atom_chars('bowel', ['b', 'o', 'w', 'e', 'l'])",
+        "struct('$pl:msort', ['b', 'o', 'w', 'e', 'l'], ['b', 'e', 'l', 'o', 'w'])",
+        "atom_chars('below', ['b', 'e', 'l', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "key('thing', 'ghint')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Word",
+          "value": "'thing'"
+        },
+        {
+          "variable": "Letters",
+          "value": "['t', 'h', 'i', 'n', 'g']"
+        },
+        {
+          "variable": "Sorted",
+          "value": "['g', 'h', 'i', 'n', 't']"
+        },
+        {
+          "variable": "Key",
+          "value": "'ghint'"
+        }
+      ],
+      "uses": [
+        "word('thing')",
+        "atom_chars('thing', ['t', 'h', 'i', 'n', 'g'])",
+        "struct('$pl:msort', ['t', 'h', 'i', 'n', 'g'], ['g', 'h', 'i', 'n', 't'])",
+        "atom_chars('ghint', ['g', 'h', 'i', 'n', 't'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "anagrams(B, C)",
+      "facts": [
+        "anagrams('eilnst', ['enlist', 'listen', 'silent'])",
+        "anagrams('enost', ['notes', 'onset', 'stone', 'tones'])",
+        "anagrams('below', ['below', 'bowel', 'elbow'])",
+        "anagrams('ghint', ['night', 'thing'])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:group:1', B)",
+      "facts": [
+        "struct('$pl:group:1', 'eilnst')",
+        "struct('$pl:group:1', 'enost')",
+        "struct('$pl:group:1', 'aelpp')",
+        "struct('$pl:group:1', 'below')",
+        "struct('$pl:group:1', 'ghint')",
+        "struct('$pl:group:1', 'abelt')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "key(B, C)",
+      "facts": [
+        "key('listen', 'eilnst')",
+        "key('silent', 'eilnst')",
+        "key('enlist', 'eilnst')",
+        "key('stone', 'enost')",
+        "key('tones', 'enost')",
+        "key('notes', 'enost')",
+        "key('onset', 'enost')",
+        "key('apple', 'aelpp')",
+        "key('below', 'below')",
+        "key('elbow', 'below')",
+        "key('bowel', 'below')",
+        "key('night', 'ghint')",
+        "key('thing', 'ghint')",
+        "key('table', 'abelt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['eilnst', ['enlist', 'listen', 'silent']])",
+        "struct('$pl:answer', 1, ['enost', ['notes', 'onset', 'stone', 'tones']])",
+        "struct('$pl:answer', 1, ['below', ['below', 'bowel', 'elbow']])",
+        "struct('$pl:answer', 1, ['ghint', ['night', 'thing']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "anagrams(C, D)",
+      "answers": [
+        "anagrams('eilnst', ['enlist', 'listen', 'silent'])",
+        "anagrams('enost', ['notes', 'onset', 'stone', 'tones'])",
+        "anagrams('below', ['below', 'bowel', 'elbow'])",
+        "anagrams('ghint', ['night', 'thing'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:group:1', E)",
+      "answers": [
+        "struct('$pl:group:1', 'eilnst')",
+        "struct('$pl:group:1', 'enost')",
+        "struct('$pl:group:1', 'aelpp')",
+        "struct('$pl:group:1', 'below')",
+        "struct('$pl:group:1', 'ghint')",
+        "struct('$pl:group:1', 'abelt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "key(F, 'eilnst')",
+      "answers": [
+        "key('listen', 'eilnst')",
+        "key('silent', 'eilnst')",
+        "key('enlist', 'eilnst')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['enlist'], 'enlist'], [['listen'], 'listen'], [['silent'], 'silent']], _6)",
+      "answers": [
+        "struct('$pl:distinct', [[['enlist'], 'enlist'], [['listen'], 'listen'], [['silent'], 'silent']], [[['enlist'], 'enlist'], [['listen'], 'listen'], [['silent'], 'silent']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['listen'], 'listen'], [['silent'], 'silent']], H)",
+      "answers": [
+        "struct('$pl:distinct', [[['listen'], 'listen'], [['silent'], 'silent']], [[['listen'], 'listen'], [['silent'], 'silent']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['silent'], 'silent']], I)",
+      "answers": [
+        "struct('$pl:distinct', [[['silent'], 'silent']], [[['silent'], 'silent']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['enlist'], 'enlist'], [['listen'], 'listen'], [['silent'], 'silent']], _9)",
+      "answers": [
+        "struct('$pl:items', [[['enlist'], 'enlist'], [['listen'], 'listen'], [['silent'], 'silent']], ['enlist', 'listen', 'silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['listen'], 'listen'], [['silent'], 'silent']], K)",
+      "answers": [
+        "struct('$pl:items', [[['listen'], 'listen'], [['silent'], 'silent']], ['listen', 'silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['silent'], 'silent']], L)",
+      "answers": [
+        "struct('$pl:items', [[['silent'], 'silent']], ['silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [], M)",
+      "answers": [
+        "struct('$pl:items', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sort', ['enlist', 'listen', 'silent'], N)",
+      "answers": [
+        "struct('$pl:sort', ['enlist', 'listen', 'silent'], ['enlist', 'listen', 'silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['enlist', 'listen', 'silent'], O)",
+      "answers": [
+        "struct('$pl:msort', ['enlist', 'listen', 'silent'], ['enlist', 'listen', 'silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['enlist', 'listen', 'silent'])",
+      "answers": [
+        "struct('$pl:sortable', ['enlist', 'listen', 'silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['enlist', 'listen', 'silent'])",
+      "answers": [
+        "struct('$pl:proper', ['enlist', 'listen', 'silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['listen', 'silent'])",
+      "answers": [
+        "struct('$pl:proper', ['listen', 'silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['silent'])",
+      "answers": [
+        "struct('$pl:proper', ['silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', [])",
+      "answers": [
+        "struct('$pl:proper', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', P, ['enlist', 'listen', 'silent'])",
+      "answers": [
+        "struct('$pl:member', 'enlist', ['enlist', 'listen', 'silent'])",
+        "struct('$pl:member', 'listen', ['enlist', 'listen', 'silent'])",
+        "struct('$pl:member', 'silent', ['enlist', 'listen', 'silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', Q, ['listen', 'silent'])",
+      "answers": [
+        "struct('$pl:member', 'listen', ['listen', 'silent'])",
+        "struct('$pl:member', 'silent', ['listen', 'silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', R, ['silent'])",
+      "answers": [
+        "struct('$pl:member', 'silent', ['silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', S, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['enlist', 'listen', 'silent'], T)",
+      "answers": [
+        "struct('$pl:distinct', ['enlist', 'listen', 'silent'], ['enlist', 'listen', 'silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['listen', 'silent'], U)",
+      "answers": [
+        "struct('$pl:distinct', ['listen', 'silent'], ['listen', 'silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['silent'], V)",
+      "answers": [
+        "struct('$pl:distinct', ['silent'], ['silent'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:length', ['enlist', 'listen', 'silent'], W)",
+      "answers": [
+        "struct('$pl:length', ['enlist', 'listen', 'silent'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['enlist', 'listen', 'silent'], 0, X)",
+      "answers": [
+        "struct('$pl:count_list', ['enlist', 'listen', 'silent'], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['listen', 'silent'], 1, Y)",
+      "answers": [
+        "struct('$pl:count_list', ['listen', 'silent'], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['silent'], 2, Z)",
+      "answers": [
+        "struct('$pl:count_list', ['silent'], 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', [], 3, A1)",
+      "answers": [
+        "struct('$pl:count_list', [], 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "key(F, 'enost')",
+      "answers": [
+        "key('stone', 'enost')",
+        "key('tones', 'enost')",
+        "key('notes', 'enost')",
+        "key('onset', 'enost')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['notes'], 'notes'], [['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']], _6)",
+      "answers": [
+        "struct('$pl:distinct', [[['notes'], 'notes'], [['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']], [[['notes'], 'notes'], [['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']], B1)",
+      "answers": [
+        "struct('$pl:distinct', [[['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']], [[['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['stone'], 'stone'], [['tones'], 'tones']], C1)",
+      "answers": [
+        "struct('$pl:distinct', [[['stone'], 'stone'], [['tones'], 'tones']], [[['stone'], 'stone'], [['tones'], 'tones']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['tones'], 'tones']], D1)",
+      "answers": [
+        "struct('$pl:distinct', [[['tones'], 'tones']], [[['tones'], 'tones']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['notes'], 'notes'], [['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']], _9)",
+      "answers": [
+        "struct('$pl:items', [[['notes'], 'notes'], [['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']], ['notes', 'onset', 'stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']], E1)",
+      "answers": [
+        "struct('$pl:items', [[['onset'], 'onset'], [['stone'], 'stone'], [['tones'], 'tones']], ['onset', 'stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['stone'], 'stone'], [['tones'], 'tones']], F1)",
+      "answers": [
+        "struct('$pl:items', [[['stone'], 'stone'], [['tones'], 'tones']], ['stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['tones'], 'tones']], G1)",
+      "answers": [
+        "struct('$pl:items', [[['tones'], 'tones']], ['tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sort', ['notes', 'onset', 'stone', 'tones'], N)",
+      "answers": [
+        "struct('$pl:sort', ['notes', 'onset', 'stone', 'tones'], ['notes', 'onset', 'stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['notes', 'onset', 'stone', 'tones'], H1)",
+      "answers": [
+        "struct('$pl:msort', ['notes', 'onset', 'stone', 'tones'], ['notes', 'onset', 'stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['notes', 'onset', 'stone', 'tones'])",
+      "answers": [
+        "struct('$pl:sortable', ['notes', 'onset', 'stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['notes', 'onset', 'stone', 'tones'])",
+      "answers": [
+        "struct('$pl:proper', ['notes', 'onset', 'stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['onset', 'stone', 'tones'])",
+      "answers": [
+        "struct('$pl:proper', ['onset', 'stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['stone', 'tones'])",
+      "answers": [
+        "struct('$pl:proper', ['stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['tones'])",
+      "answers": [
+        "struct('$pl:proper', ['tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', I1, ['notes', 'onset', 'stone', 'tones'])",
+      "answers": [
+        "struct('$pl:member', 'notes', ['notes', 'onset', 'stone', 'tones'])",
+        "struct('$pl:member', 'onset', ['notes', 'onset', 'stone', 'tones'])",
+        "struct('$pl:member', 'stone', ['notes', 'onset', 'stone', 'tones'])",
+        "struct('$pl:member', 'tones', ['notes', 'onset', 'stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', J1, ['onset', 'stone', 'tones'])",
+      "answers": [
+        "struct('$pl:member', 'onset', ['onset', 'stone', 'tones'])",
+        "struct('$pl:member', 'stone', ['onset', 'stone', 'tones'])",
+        "struct('$pl:member', 'tones', ['onset', 'stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', K1, ['stone', 'tones'])",
+      "answers": [
+        "struct('$pl:member', 'stone', ['stone', 'tones'])",
+        "struct('$pl:member', 'tones', ['stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', L1, ['tones'])",
+      "answers": [
+        "struct('$pl:member', 'tones', ['tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['notes', 'onset', 'stone', 'tones'], M1)",
+      "answers": [
+        "struct('$pl:distinct', ['notes', 'onset', 'stone', 'tones'], ['notes', 'onset', 'stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['onset', 'stone', 'tones'], N1)",
+      "answers": [
+        "struct('$pl:distinct', ['onset', 'stone', 'tones'], ['onset', 'stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['stone', 'tones'], O1)",
+      "answers": [
+        "struct('$pl:distinct', ['stone', 'tones'], ['stone', 'tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['tones'], P1)",
+      "answers": [
+        "struct('$pl:distinct', ['tones'], ['tones'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:length', ['notes', 'onset', 'stone', 'tones'], W)",
+      "answers": [
+        "struct('$pl:length', ['notes', 'onset', 'stone', 'tones'], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['notes', 'onset', 'stone', 'tones'], 0, Q1)",
+      "answers": [
+        "struct('$pl:count_list', ['notes', 'onset', 'stone', 'tones'], 0, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['onset', 'stone', 'tones'], 1, R1)",
+      "answers": [
+        "struct('$pl:count_list', ['onset', 'stone', 'tones'], 1, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['stone', 'tones'], 2, S1)",
+      "answers": [
+        "struct('$pl:count_list', ['stone', 'tones'], 2, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['tones'], 3, T1)",
+      "answers": [
+        "struct('$pl:count_list', ['tones'], 3, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', [], 4, U1)",
+      "answers": [
+        "struct('$pl:count_list', [], 4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "key(F, 'aelpp')",
+      "answers": [
+        "key('apple', 'aelpp')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['apple'], 'apple']], _6)",
+      "answers": [
+        "struct('$pl:distinct', [[['apple'], 'apple']], [[['apple'], 'apple']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['apple'], 'apple']], _9)",
+      "answers": [
+        "struct('$pl:items', [[['apple'], 'apple']], ['apple'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sort', ['apple'], N)",
+      "answers": [
+        "struct('$pl:sort', ['apple'], ['apple'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['apple'], V1)",
+      "answers": [
+        "struct('$pl:msort', ['apple'], ['apple'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['apple'])",
+      "answers": [
+        "struct('$pl:sortable', ['apple'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['apple'])",
+      "answers": [
+        "struct('$pl:proper', ['apple'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', W1, ['apple'])",
+      "answers": [
+        "struct('$pl:member', 'apple', ['apple'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['apple'], X1)",
+      "answers": [
+        "struct('$pl:distinct', ['apple'], ['apple'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:length', ['apple'], W)",
+      "answers": [
+        "struct('$pl:length', ['apple'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['apple'], 0, Y1)",
+      "answers": [
+        "struct('$pl:count_list', ['apple'], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', [], 1, Z1)",
+      "answers": [
+        "struct('$pl:count_list', [], 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "key(F, 'below')",
+      "answers": [
+        "key('below', 'below')",
+        "key('elbow', 'below')",
+        "key('bowel', 'below')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['below'], 'below'], [['bowel'], 'bowel'], [['elbow'], 'elbow']], _6)",
+      "answers": [
+        "struct('$pl:distinct', [[['below'], 'below'], [['bowel'], 'bowel'], [['elbow'], 'elbow']], [[['below'], 'below'], [['bowel'], 'bowel'], [['elbow'], 'elbow']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['bowel'], 'bowel'], [['elbow'], 'elbow']], A2)",
+      "answers": [
+        "struct('$pl:distinct', [[['bowel'], 'bowel'], [['elbow'], 'elbow']], [[['bowel'], 'bowel'], [['elbow'], 'elbow']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['elbow'], 'elbow']], B2)",
+      "answers": [
+        "struct('$pl:distinct', [[['elbow'], 'elbow']], [[['elbow'], 'elbow']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['below'], 'below'], [['bowel'], 'bowel'], [['elbow'], 'elbow']], _9)",
+      "answers": [
+        "struct('$pl:items', [[['below'], 'below'], [['bowel'], 'bowel'], [['elbow'], 'elbow']], ['below', 'bowel', 'elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['bowel'], 'bowel'], [['elbow'], 'elbow']], C2)",
+      "answers": [
+        "struct('$pl:items', [[['bowel'], 'bowel'], [['elbow'], 'elbow']], ['bowel', 'elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['elbow'], 'elbow']], D2)",
+      "answers": [
+        "struct('$pl:items', [[['elbow'], 'elbow']], ['elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sort', ['below', 'bowel', 'elbow'], N)",
+      "answers": [
+        "struct('$pl:sort', ['below', 'bowel', 'elbow'], ['below', 'bowel', 'elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['below', 'bowel', 'elbow'], E2)",
+      "answers": [
+        "struct('$pl:msort', ['below', 'bowel', 'elbow'], ['below', 'bowel', 'elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['below', 'bowel', 'elbow'])",
+      "answers": [
+        "struct('$pl:sortable', ['below', 'bowel', 'elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['below', 'bowel', 'elbow'])",
+      "answers": [
+        "struct('$pl:proper', ['below', 'bowel', 'elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['bowel', 'elbow'])",
+      "answers": [
+        "struct('$pl:proper', ['bowel', 'elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['elbow'])",
+      "answers": [
+        "struct('$pl:proper', ['elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', F2, ['below', 'bowel', 'elbow'])",
+      "answers": [
+        "struct('$pl:member', 'below', ['below', 'bowel', 'elbow'])",
+        "struct('$pl:member', 'bowel', ['below', 'bowel', 'elbow'])",
+        "struct('$pl:member', 'elbow', ['below', 'bowel', 'elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', G2, ['bowel', 'elbow'])",
+      "answers": [
+        "struct('$pl:member', 'bowel', ['bowel', 'elbow'])",
+        "struct('$pl:member', 'elbow', ['bowel', 'elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', H2, ['elbow'])",
+      "answers": [
+        "struct('$pl:member', 'elbow', ['elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['below', 'bowel', 'elbow'], I2)",
+      "answers": [
+        "struct('$pl:distinct', ['below', 'bowel', 'elbow'], ['below', 'bowel', 'elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['bowel', 'elbow'], J2)",
+      "answers": [
+        "struct('$pl:distinct', ['bowel', 'elbow'], ['bowel', 'elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['elbow'], K2)",
+      "answers": [
+        "struct('$pl:distinct', ['elbow'], ['elbow'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:length', ['below', 'bowel', 'elbow'], W)",
+      "answers": [
+        "struct('$pl:length', ['below', 'bowel', 'elbow'], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['below', 'bowel', 'elbow'], 0, L2)",
+      "answers": [
+        "struct('$pl:count_list', ['below', 'bowel', 'elbow'], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['bowel', 'elbow'], 1, M2)",
+      "answers": [
+        "struct('$pl:count_list', ['bowel', 'elbow'], 1, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['elbow'], 2, N2)",
+      "answers": [
+        "struct('$pl:count_list', ['elbow'], 2, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "key(F, 'ghint')",
+      "answers": [
+        "key('night', 'ghint')",
+        "key('thing', 'ghint')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['night'], 'night'], [['thing'], 'thing']], _6)",
+      "answers": [
+        "struct('$pl:distinct', [[['night'], 'night'], [['thing'], 'thing']], [[['night'], 'night'], [['thing'], 'thing']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['thing'], 'thing']], O2)",
+      "answers": [
+        "struct('$pl:distinct', [[['thing'], 'thing']], [[['thing'], 'thing']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['night'], 'night'], [['thing'], 'thing']], _9)",
+      "answers": [
+        "struct('$pl:items', [[['night'], 'night'], [['thing'], 'thing']], ['night', 'thing'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['thing'], 'thing']], P2)",
+      "answers": [
+        "struct('$pl:items', [[['thing'], 'thing']], ['thing'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sort', ['night', 'thing'], N)",
+      "answers": [
+        "struct('$pl:sort', ['night', 'thing'], ['night', 'thing'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['night', 'thing'], Q2)",
+      "answers": [
+        "struct('$pl:msort', ['night', 'thing'], ['night', 'thing'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['night', 'thing'])",
+      "answers": [
+        "struct('$pl:sortable', ['night', 'thing'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['night', 'thing'])",
+      "answers": [
+        "struct('$pl:proper', ['night', 'thing'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['thing'])",
+      "answers": [
+        "struct('$pl:proper', ['thing'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', R2, ['night', 'thing'])",
+      "answers": [
+        "struct('$pl:member', 'night', ['night', 'thing'])",
+        "struct('$pl:member', 'thing', ['night', 'thing'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', S2, ['thing'])",
+      "answers": [
+        "struct('$pl:member', 'thing', ['thing'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['night', 'thing'], T2)",
+      "answers": [
+        "struct('$pl:distinct', ['night', 'thing'], ['night', 'thing'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['thing'], U2)",
+      "answers": [
+        "struct('$pl:distinct', ['thing'], ['thing'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:length', ['night', 'thing'], W)",
+      "answers": [
+        "struct('$pl:length', ['night', 'thing'], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['night', 'thing'], 0, V2)",
+      "answers": [
+        "struct('$pl:count_list', ['night', 'thing'], 0, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['thing'], 1, W2)",
+      "answers": [
+        "struct('$pl:count_list', ['thing'], 1, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', [], 2, X2)",
+      "answers": [
+        "struct('$pl:count_list', [], 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "key(F, 'abelt')",
+      "answers": [
+        "key('table', 'abelt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['table'], 'table']], _6)",
+      "answers": [
+        "struct('$pl:distinct', [[['table'], 'table']], [[['table'], 'table']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['table'], 'table']], _9)",
+      "answers": [
+        "struct('$pl:items', [[['table'], 'table']], ['table'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sort', ['table'], N)",
+      "answers": [
+        "struct('$pl:sort', ['table'], ['table'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['table'], Y2)",
+      "answers": [
+        "struct('$pl:msort', ['table'], ['table'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['table'])",
+      "answers": [
+        "struct('$pl:sortable', ['table'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['table'])",
+      "answers": [
+        "struct('$pl:proper', ['table'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', Z2, ['table'])",
+      "answers": [
+        "struct('$pl:member', 'table', ['table'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['table'], A3)",
+      "answers": [
+        "struct('$pl:distinct', ['table'], ['table'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:length', ['table'], W)",
+      "answers": [
+        "struct('$pl:length', ['table'], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count_list', ['table'], 0, B3)",
+      "answers": [
+        "struct('$pl:count_list', ['table'], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "key(C3, D3)",
+      "answers": [
+        "key('listen', 'eilnst')",
+        "key('silent', 'eilnst')",
+        "key('enlist', 'eilnst')",
+        "key('stone', 'enost')",
+        "key('tones', 'enost')",
+        "key('notes', 'enost')",
+        "key('onset', 'enost')",
+        "key('apple', 'aelpp')",
+        "key('below', 'below')",
+        "key('elbow', 'below')",
+        "key('bowel', 'below')",
+        "key('night', 'ghint')",
+        "key('thing', 'ghint')",
+        "key('table', 'abelt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['l', 'i', 's', 't', 'e', 'n'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['l', 'i', 's', 't', 'e', 'n'], ['e', 'i', 'l', 'n', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['l', 'i', 's', 't', 'e', 'n'])",
+      "answers": [
+        "struct('$pl:sortable', ['l', 'i', 's', 't', 'e', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['l', 'i', 's', 't', 'e', 'n'])",
+      "answers": [
+        "struct('$pl:proper', ['l', 'i', 's', 't', 'e', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['i', 's', 't', 'e', 'n'])",
+      "answers": [
+        "struct('$pl:proper', ['i', 's', 't', 'e', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['s', 't', 'e', 'n'])",
+      "answers": [
+        "struct('$pl:proper', ['s', 't', 'e', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['t', 'e', 'n'])",
+      "answers": [
+        "struct('$pl:proper', ['t', 'e', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['e', 'n'])",
+      "answers": [
+        "struct('$pl:proper', ['e', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['n'])",
+      "answers": [
+        "struct('$pl:proper', ['n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', F3, ['l', 'i', 's', 't', 'e', 'n'])",
+      "answers": [
+        "struct('$pl:member', 'l', ['l', 'i', 's', 't', 'e', 'n'])",
+        "struct('$pl:member', 'i', ['l', 'i', 's', 't', 'e', 'n'])",
+        "struct('$pl:member', 's', ['l', 'i', 's', 't', 'e', 'n'])",
+        "struct('$pl:member', 't', ['l', 'i', 's', 't', 'e', 'n'])",
+        "struct('$pl:member', 'e', ['l', 'i', 's', 't', 'e', 'n'])",
+        "struct('$pl:member', 'n', ['l', 'i', 's', 't', 'e', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', G3, ['i', 's', 't', 'e', 'n'])",
+      "answers": [
+        "struct('$pl:member', 'i', ['i', 's', 't', 'e', 'n'])",
+        "struct('$pl:member', 's', ['i', 's', 't', 'e', 'n'])",
+        "struct('$pl:member', 't', ['i', 's', 't', 'e', 'n'])",
+        "struct('$pl:member', 'e', ['i', 's', 't', 'e', 'n'])",
+        "struct('$pl:member', 'n', ['i', 's', 't', 'e', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', H3, ['s', 't', 'e', 'n'])",
+      "answers": [
+        "struct('$pl:member', 's', ['s', 't', 'e', 'n'])",
+        "struct('$pl:member', 't', ['s', 't', 'e', 'n'])",
+        "struct('$pl:member', 'e', ['s', 't', 'e', 'n'])",
+        "struct('$pl:member', 'n', ['s', 't', 'e', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', I3, ['t', 'e', 'n'])",
+      "answers": [
+        "struct('$pl:member', 't', ['t', 'e', 'n'])",
+        "struct('$pl:member', 'e', ['t', 'e', 'n'])",
+        "struct('$pl:member', 'n', ['t', 'e', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', J3, ['e', 'n'])",
+      "answers": [
+        "struct('$pl:member', 'e', ['e', 'n'])",
+        "struct('$pl:member', 'n', ['e', 'n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', K3, ['n'])",
+      "answers": [
+        "struct('$pl:member', 'n', ['n'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['s', 'i', 'l', 'e', 'n', 't'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['s', 'i', 'l', 'e', 'n', 't'], ['e', 'i', 'l', 'n', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['s', 'i', 'l', 'e', 'n', 't'])",
+      "answers": [
+        "struct('$pl:sortable', ['s', 'i', 'l', 'e', 'n', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['s', 'i', 'l', 'e', 'n', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['s', 'i', 'l', 'e', 'n', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['i', 'l', 'e', 'n', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['i', 'l', 'e', 'n', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['l', 'e', 'n', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['l', 'e', 'n', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['e', 'n', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['e', 'n', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['n', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['n', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['t'])",
+      "answers": [
+        "struct('$pl:proper', ['t'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', L3, ['s', 'i', 'l', 'e', 'n', 't'])",
+      "answers": [
+        "struct('$pl:member', 's', ['s', 'i', 'l', 'e', 'n', 't'])",
+        "struct('$pl:member', 'i', ['s', 'i', 'l', 'e', 'n', 't'])",
+        "struct('$pl:member', 'l', ['s', 'i', 'l', 'e', 'n', 't'])",
+        "struct('$pl:member', 'e', ['s', 'i', 'l', 'e', 'n', 't'])",
+        "struct('$pl:member', 'n', ['s', 'i', 'l', 'e', 'n', 't'])",
+        "struct('$pl:member', 't', ['s', 'i', 'l', 'e', 'n', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', M3, ['i', 'l', 'e', 'n', 't'])",
+      "answers": [
+        "struct('$pl:member', 'i', ['i', 'l', 'e', 'n', 't'])",
+        "struct('$pl:member', 'l', ['i', 'l', 'e', 'n', 't'])",
+        "struct('$pl:member', 'e', ['i', 'l', 'e', 'n', 't'])",
+        "struct('$pl:member', 'n', ['i', 'l', 'e', 'n', 't'])",
+        "struct('$pl:member', 't', ['i', 'l', 'e', 'n', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', N3, ['l', 'e', 'n', 't'])",
+      "answers": [
+        "struct('$pl:member', 'l', ['l', 'e', 'n', 't'])",
+        "struct('$pl:member', 'e', ['l', 'e', 'n', 't'])",
+        "struct('$pl:member', 'n', ['l', 'e', 'n', 't'])",
+        "struct('$pl:member', 't', ['l', 'e', 'n', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', O3, ['e', 'n', 't'])",
+      "answers": [
+        "struct('$pl:member', 'e', ['e', 'n', 't'])",
+        "struct('$pl:member', 'n', ['e', 'n', 't'])",
+        "struct('$pl:member', 't', ['e', 'n', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', P3, ['n', 't'])",
+      "answers": [
+        "struct('$pl:member', 'n', ['n', 't'])",
+        "struct('$pl:member', 't', ['n', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', Q3, ['t'])",
+      "answers": [
+        "struct('$pl:member', 't', ['t'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['e', 'n', 'l', 'i', 's', 't'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['e', 'n', 'l', 'i', 's', 't'], ['e', 'i', 'l', 'n', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['e', 'n', 'l', 'i', 's', 't'])",
+      "answers": [
+        "struct('$pl:sortable', ['e', 'n', 'l', 'i', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['e', 'n', 'l', 'i', 's', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['e', 'n', 'l', 'i', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['n', 'l', 'i', 's', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['n', 'l', 'i', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['l', 'i', 's', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['l', 'i', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['i', 's', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['i', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['s', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['s', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', R3, ['e', 'n', 'l', 'i', 's', 't'])",
+      "answers": [
+        "struct('$pl:member', 'e', ['e', 'n', 'l', 'i', 's', 't'])",
+        "struct('$pl:member', 'n', ['e', 'n', 'l', 'i', 's', 't'])",
+        "struct('$pl:member', 'l', ['e', 'n', 'l', 'i', 's', 't'])",
+        "struct('$pl:member', 'i', ['e', 'n', 'l', 'i', 's', 't'])",
+        "struct('$pl:member', 's', ['e', 'n', 'l', 'i', 's', 't'])",
+        "struct('$pl:member', 't', ['e', 'n', 'l', 'i', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', S3, ['n', 'l', 'i', 's', 't'])",
+      "answers": [
+        "struct('$pl:member', 'n', ['n', 'l', 'i', 's', 't'])",
+        "struct('$pl:member', 'l', ['n', 'l', 'i', 's', 't'])",
+        "struct('$pl:member', 'i', ['n', 'l', 'i', 's', 't'])",
+        "struct('$pl:member', 's', ['n', 'l', 'i', 's', 't'])",
+        "struct('$pl:member', 't', ['n', 'l', 'i', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', T3, ['l', 'i', 's', 't'])",
+      "answers": [
+        "struct('$pl:member', 'l', ['l', 'i', 's', 't'])",
+        "struct('$pl:member', 'i', ['l', 'i', 's', 't'])",
+        "struct('$pl:member', 's', ['l', 'i', 's', 't'])",
+        "struct('$pl:member', 't', ['l', 'i', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', U3, ['i', 's', 't'])",
+      "answers": [
+        "struct('$pl:member', 'i', ['i', 's', 't'])",
+        "struct('$pl:member', 's', ['i', 's', 't'])",
+        "struct('$pl:member', 't', ['i', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', V3, ['s', 't'])",
+      "answers": [
+        "struct('$pl:member', 's', ['s', 't'])",
+        "struct('$pl:member', 't', ['s', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['s', 't', 'o', 'n', 'e'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['s', 't', 'o', 'n', 'e'], ['e', 'n', 'o', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['s', 't', 'o', 'n', 'e'])",
+      "answers": [
+        "struct('$pl:sortable', ['s', 't', 'o', 'n', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['s', 't', 'o', 'n', 'e'])",
+      "answers": [
+        "struct('$pl:proper', ['s', 't', 'o', 'n', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['t', 'o', 'n', 'e'])",
+      "answers": [
+        "struct('$pl:proper', ['t', 'o', 'n', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['o', 'n', 'e'])",
+      "answers": [
+        "struct('$pl:proper', ['o', 'n', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['n', 'e'])",
+      "answers": [
+        "struct('$pl:proper', ['n', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['e'])",
+      "answers": [
+        "struct('$pl:proper', ['e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', W3, ['s', 't', 'o', 'n', 'e'])",
+      "answers": [
+        "struct('$pl:member', 's', ['s', 't', 'o', 'n', 'e'])",
+        "struct('$pl:member', 't', ['s', 't', 'o', 'n', 'e'])",
+        "struct('$pl:member', 'o', ['s', 't', 'o', 'n', 'e'])",
+        "struct('$pl:member', 'n', ['s', 't', 'o', 'n', 'e'])",
+        "struct('$pl:member', 'e', ['s', 't', 'o', 'n', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', X3, ['t', 'o', 'n', 'e'])",
+      "answers": [
+        "struct('$pl:member', 't', ['t', 'o', 'n', 'e'])",
+        "struct('$pl:member', 'o', ['t', 'o', 'n', 'e'])",
+        "struct('$pl:member', 'n', ['t', 'o', 'n', 'e'])",
+        "struct('$pl:member', 'e', ['t', 'o', 'n', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', Y3, ['o', 'n', 'e'])",
+      "answers": [
+        "struct('$pl:member', 'o', ['o', 'n', 'e'])",
+        "struct('$pl:member', 'n', ['o', 'n', 'e'])",
+        "struct('$pl:member', 'e', ['o', 'n', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', Z3, ['n', 'e'])",
+      "answers": [
+        "struct('$pl:member', 'n', ['n', 'e'])",
+        "struct('$pl:member', 'e', ['n', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', A4, ['e'])",
+      "answers": [
+        "struct('$pl:member', 'e', ['e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['t', 'o', 'n', 'e', 's'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['t', 'o', 'n', 'e', 's'], ['e', 'n', 'o', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['t', 'o', 'n', 'e', 's'])",
+      "answers": [
+        "struct('$pl:sortable', ['t', 'o', 'n', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['t', 'o', 'n', 'e', 's'])",
+      "answers": [
+        "struct('$pl:proper', ['t', 'o', 'n', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['o', 'n', 'e', 's'])",
+      "answers": [
+        "struct('$pl:proper', ['o', 'n', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['n', 'e', 's'])",
+      "answers": [
+        "struct('$pl:proper', ['n', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['e', 's'])",
+      "answers": [
+        "struct('$pl:proper', ['e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['s'])",
+      "answers": [
+        "struct('$pl:proper', ['s'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', B4, ['t', 'o', 'n', 'e', 's'])",
+      "answers": [
+        "struct('$pl:member', 't', ['t', 'o', 'n', 'e', 's'])",
+        "struct('$pl:member', 'o', ['t', 'o', 'n', 'e', 's'])",
+        "struct('$pl:member', 'n', ['t', 'o', 'n', 'e', 's'])",
+        "struct('$pl:member', 'e', ['t', 'o', 'n', 'e', 's'])",
+        "struct('$pl:member', 's', ['t', 'o', 'n', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', C4, ['o', 'n', 'e', 's'])",
+      "answers": [
+        "struct('$pl:member', 'o', ['o', 'n', 'e', 's'])",
+        "struct('$pl:member', 'n', ['o', 'n', 'e', 's'])",
+        "struct('$pl:member', 'e', ['o', 'n', 'e', 's'])",
+        "struct('$pl:member', 's', ['o', 'n', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', D4, ['n', 'e', 's'])",
+      "answers": [
+        "struct('$pl:member', 'n', ['n', 'e', 's'])",
+        "struct('$pl:member', 'e', ['n', 'e', 's'])",
+        "struct('$pl:member', 's', ['n', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', E4, ['e', 's'])",
+      "answers": [
+        "struct('$pl:member', 'e', ['e', 's'])",
+        "struct('$pl:member', 's', ['e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', F4, ['s'])",
+      "answers": [
+        "struct('$pl:member', 's', ['s'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['n', 'o', 't', 'e', 's'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['n', 'o', 't', 'e', 's'], ['e', 'n', 'o', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['n', 'o', 't', 'e', 's'])",
+      "answers": [
+        "struct('$pl:sortable', ['n', 'o', 't', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['n', 'o', 't', 'e', 's'])",
+      "answers": [
+        "struct('$pl:proper', ['n', 'o', 't', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['o', 't', 'e', 's'])",
+      "answers": [
+        "struct('$pl:proper', ['o', 't', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['t', 'e', 's'])",
+      "answers": [
+        "struct('$pl:proper', ['t', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', G4, ['n', 'o', 't', 'e', 's'])",
+      "answers": [
+        "struct('$pl:member', 'n', ['n', 'o', 't', 'e', 's'])",
+        "struct('$pl:member', 'o', ['n', 'o', 't', 'e', 's'])",
+        "struct('$pl:member', 't', ['n', 'o', 't', 'e', 's'])",
+        "struct('$pl:member', 'e', ['n', 'o', 't', 'e', 's'])",
+        "struct('$pl:member', 's', ['n', 'o', 't', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', H4, ['o', 't', 'e', 's'])",
+      "answers": [
+        "struct('$pl:member', 'o', ['o', 't', 'e', 's'])",
+        "struct('$pl:member', 't', ['o', 't', 'e', 's'])",
+        "struct('$pl:member', 'e', ['o', 't', 'e', 's'])",
+        "struct('$pl:member', 's', ['o', 't', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', I4, ['t', 'e', 's'])",
+      "answers": [
+        "struct('$pl:member', 't', ['t', 'e', 's'])",
+        "struct('$pl:member', 'e', ['t', 'e', 's'])",
+        "struct('$pl:member', 's', ['t', 'e', 's'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['o', 'n', 's', 'e', 't'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['o', 'n', 's', 'e', 't'], ['e', 'n', 'o', 's', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['o', 'n', 's', 'e', 't'])",
+      "answers": [
+        "struct('$pl:sortable', ['o', 'n', 's', 'e', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['o', 'n', 's', 'e', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['o', 'n', 's', 'e', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['n', 's', 'e', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['n', 's', 'e', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['s', 'e', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['s', 'e', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['e', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['e', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', J4, ['o', 'n', 's', 'e', 't'])",
+      "answers": [
+        "struct('$pl:member', 'o', ['o', 'n', 's', 'e', 't'])",
+        "struct('$pl:member', 'n', ['o', 'n', 's', 'e', 't'])",
+        "struct('$pl:member', 's', ['o', 'n', 's', 'e', 't'])",
+        "struct('$pl:member', 'e', ['o', 'n', 's', 'e', 't'])",
+        "struct('$pl:member', 't', ['o', 'n', 's', 'e', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', K4, ['n', 's', 'e', 't'])",
+      "answers": [
+        "struct('$pl:member', 'n', ['n', 's', 'e', 't'])",
+        "struct('$pl:member', 's', ['n', 's', 'e', 't'])",
+        "struct('$pl:member', 'e', ['n', 's', 'e', 't'])",
+        "struct('$pl:member', 't', ['n', 's', 'e', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', L4, ['s', 'e', 't'])",
+      "answers": [
+        "struct('$pl:member', 's', ['s', 'e', 't'])",
+        "struct('$pl:member', 'e', ['s', 'e', 't'])",
+        "struct('$pl:member', 't', ['s', 'e', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', M4, ['e', 't'])",
+      "answers": [
+        "struct('$pl:member', 'e', ['e', 't'])",
+        "struct('$pl:member', 't', ['e', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['a', 'p', 'p', 'l', 'e'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['a', 'p', 'p', 'l', 'e'], ['a', 'e', 'l', 'p', 'p'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['a', 'p', 'p', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:sortable', ['a', 'p', 'p', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['a', 'p', 'p', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:proper', ['a', 'p', 'p', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['p', 'p', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:proper', ['p', 'p', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['p', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:proper', ['p', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['l', 'e'])",
+      "answers": [
+        "struct('$pl:proper', ['l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', N4, ['a', 'p', 'p', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:member', 'a', ['a', 'p', 'p', 'l', 'e'])",
+        "struct('$pl:member', 'p', ['a', 'p', 'p', 'l', 'e'])",
+        "struct('$pl:member', 'p', ['a', 'p', 'p', 'l', 'e'])",
+        "struct('$pl:member', 'l', ['a', 'p', 'p', 'l', 'e'])",
+        "struct('$pl:member', 'e', ['a', 'p', 'p', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', O4, ['p', 'p', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:member', 'p', ['p', 'p', 'l', 'e'])",
+        "struct('$pl:member', 'p', ['p', 'p', 'l', 'e'])",
+        "struct('$pl:member', 'l', ['p', 'p', 'l', 'e'])",
+        "struct('$pl:member', 'e', ['p', 'p', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', P4, ['p', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:member', 'p', ['p', 'l', 'e'])",
+        "struct('$pl:member', 'l', ['p', 'l', 'e'])",
+        "struct('$pl:member', 'e', ['p', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', Q4, ['l', 'e'])",
+      "answers": [
+        "struct('$pl:member', 'l', ['l', 'e'])",
+        "struct('$pl:member', 'e', ['l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['b', 'e', 'l', 'o', 'w'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['b', 'e', 'l', 'o', 'w'], ['b', 'e', 'l', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['b', 'e', 'l', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:sortable', ['b', 'e', 'l', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['b', 'e', 'l', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:proper', ['b', 'e', 'l', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['e', 'l', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:proper', ['e', 'l', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['l', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:proper', ['l', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['o', 'w'])",
+      "answers": [
+        "struct('$pl:proper', ['o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['w'])",
+      "answers": [
+        "struct('$pl:proper', ['w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', R4, ['b', 'e', 'l', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:member', 'b', ['b', 'e', 'l', 'o', 'w'])",
+        "struct('$pl:member', 'e', ['b', 'e', 'l', 'o', 'w'])",
+        "struct('$pl:member', 'l', ['b', 'e', 'l', 'o', 'w'])",
+        "struct('$pl:member', 'o', ['b', 'e', 'l', 'o', 'w'])",
+        "struct('$pl:member', 'w', ['b', 'e', 'l', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', S4, ['e', 'l', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:member', 'e', ['e', 'l', 'o', 'w'])",
+        "struct('$pl:member', 'l', ['e', 'l', 'o', 'w'])",
+        "struct('$pl:member', 'o', ['e', 'l', 'o', 'w'])",
+        "struct('$pl:member', 'w', ['e', 'l', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', T4, ['l', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:member', 'l', ['l', 'o', 'w'])",
+        "struct('$pl:member', 'o', ['l', 'o', 'w'])",
+        "struct('$pl:member', 'w', ['l', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', U4, ['o', 'w'])",
+      "answers": [
+        "struct('$pl:member', 'o', ['o', 'w'])",
+        "struct('$pl:member', 'w', ['o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', V4, ['w'])",
+      "answers": [
+        "struct('$pl:member', 'w', ['w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['e', 'l', 'b', 'o', 'w'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['e', 'l', 'b', 'o', 'w'], ['b', 'e', 'l', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['e', 'l', 'b', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:sortable', ['e', 'l', 'b', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['e', 'l', 'b', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:proper', ['e', 'l', 'b', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['l', 'b', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:proper', ['l', 'b', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['b', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:proper', ['b', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', W4, ['e', 'l', 'b', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:member', 'e', ['e', 'l', 'b', 'o', 'w'])",
+        "struct('$pl:member', 'l', ['e', 'l', 'b', 'o', 'w'])",
+        "struct('$pl:member', 'b', ['e', 'l', 'b', 'o', 'w'])",
+        "struct('$pl:member', 'o', ['e', 'l', 'b', 'o', 'w'])",
+        "struct('$pl:member', 'w', ['e', 'l', 'b', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', X4, ['l', 'b', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:member', 'l', ['l', 'b', 'o', 'w'])",
+        "struct('$pl:member', 'b', ['l', 'b', 'o', 'w'])",
+        "struct('$pl:member', 'o', ['l', 'b', 'o', 'w'])",
+        "struct('$pl:member', 'w', ['l', 'b', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', Y4, ['b', 'o', 'w'])",
+      "answers": [
+        "struct('$pl:member', 'b', ['b', 'o', 'w'])",
+        "struct('$pl:member', 'o', ['b', 'o', 'w'])",
+        "struct('$pl:member', 'w', ['b', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['b', 'o', 'w', 'e', 'l'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['b', 'o', 'w', 'e', 'l'], ['b', 'e', 'l', 'o', 'w'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['b', 'o', 'w', 'e', 'l'])",
+      "answers": [
+        "struct('$pl:sortable', ['b', 'o', 'w', 'e', 'l'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['b', 'o', 'w', 'e', 'l'])",
+      "answers": [
+        "struct('$pl:proper', ['b', 'o', 'w', 'e', 'l'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['o', 'w', 'e', 'l'])",
+      "answers": [
+        "struct('$pl:proper', ['o', 'w', 'e', 'l'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['w', 'e', 'l'])",
+      "answers": [
+        "struct('$pl:proper', ['w', 'e', 'l'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['e', 'l'])",
+      "answers": [
+        "struct('$pl:proper', ['e', 'l'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['l'])",
+      "answers": [
+        "struct('$pl:proper', ['l'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', Z4, ['b', 'o', 'w', 'e', 'l'])",
+      "answers": [
+        "struct('$pl:member', 'b', ['b', 'o', 'w', 'e', 'l'])",
+        "struct('$pl:member', 'o', ['b', 'o', 'w', 'e', 'l'])",
+        "struct('$pl:member', 'w', ['b', 'o', 'w', 'e', 'l'])",
+        "struct('$pl:member', 'e', ['b', 'o', 'w', 'e', 'l'])",
+        "struct('$pl:member', 'l', ['b', 'o', 'w', 'e', 'l'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', A5, ['o', 'w', 'e', 'l'])",
+      "answers": [
+        "struct('$pl:member', 'o', ['o', 'w', 'e', 'l'])",
+        "struct('$pl:member', 'w', ['o', 'w', 'e', 'l'])",
+        "struct('$pl:member', 'e', ['o', 'w', 'e', 'l'])",
+        "struct('$pl:member', 'l', ['o', 'w', 'e', 'l'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', B5, ['w', 'e', 'l'])",
+      "answers": [
+        "struct('$pl:member', 'w', ['w', 'e', 'l'])",
+        "struct('$pl:member', 'e', ['w', 'e', 'l'])",
+        "struct('$pl:member', 'l', ['w', 'e', 'l'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', C5, ['e', 'l'])",
+      "answers": [
+        "struct('$pl:member', 'e', ['e', 'l'])",
+        "struct('$pl:member', 'l', ['e', 'l'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', D5, ['l'])",
+      "answers": [
+        "struct('$pl:member', 'l', ['l'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['n', 'i', 'g', 'h', 't'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['n', 'i', 'g', 'h', 't'], ['g', 'h', 'i', 'n', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['n', 'i', 'g', 'h', 't'])",
+      "answers": [
+        "struct('$pl:sortable', ['n', 'i', 'g', 'h', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['n', 'i', 'g', 'h', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['n', 'i', 'g', 'h', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['i', 'g', 'h', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['i', 'g', 'h', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['g', 'h', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['g', 'h', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['h', 't'])",
+      "answers": [
+        "struct('$pl:proper', ['h', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', E5, ['n', 'i', 'g', 'h', 't'])",
+      "answers": [
+        "struct('$pl:member', 'n', ['n', 'i', 'g', 'h', 't'])",
+        "struct('$pl:member', 'i', ['n', 'i', 'g', 'h', 't'])",
+        "struct('$pl:member', 'g', ['n', 'i', 'g', 'h', 't'])",
+        "struct('$pl:member', 'h', ['n', 'i', 'g', 'h', 't'])",
+        "struct('$pl:member', 't', ['n', 'i', 'g', 'h', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', F5, ['i', 'g', 'h', 't'])",
+      "answers": [
+        "struct('$pl:member', 'i', ['i', 'g', 'h', 't'])",
+        "struct('$pl:member', 'g', ['i', 'g', 'h', 't'])",
+        "struct('$pl:member', 'h', ['i', 'g', 'h', 't'])",
+        "struct('$pl:member', 't', ['i', 'g', 'h', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', G5, ['g', 'h', 't'])",
+      "answers": [
+        "struct('$pl:member', 'g', ['g', 'h', 't'])",
+        "struct('$pl:member', 'h', ['g', 'h', 't'])",
+        "struct('$pl:member', 't', ['g', 'h', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', H5, ['h', 't'])",
+      "answers": [
+        "struct('$pl:member', 'h', ['h', 't'])",
+        "struct('$pl:member', 't', ['h', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['t', 'h', 'i', 'n', 'g'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['t', 'h', 'i', 'n', 'g'], ['g', 'h', 'i', 'n', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['t', 'h', 'i', 'n', 'g'])",
+      "answers": [
+        "struct('$pl:sortable', ['t', 'h', 'i', 'n', 'g'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['t', 'h', 'i', 'n', 'g'])",
+      "answers": [
+        "struct('$pl:proper', ['t', 'h', 'i', 'n', 'g'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['h', 'i', 'n', 'g'])",
+      "answers": [
+        "struct('$pl:proper', ['h', 'i', 'n', 'g'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['i', 'n', 'g'])",
+      "answers": [
+        "struct('$pl:proper', ['i', 'n', 'g'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['n', 'g'])",
+      "answers": [
+        "struct('$pl:proper', ['n', 'g'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['g'])",
+      "answers": [
+        "struct('$pl:proper', ['g'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', I5, ['t', 'h', 'i', 'n', 'g'])",
+      "answers": [
+        "struct('$pl:member', 't', ['t', 'h', 'i', 'n', 'g'])",
+        "struct('$pl:member', 'h', ['t', 'h', 'i', 'n', 'g'])",
+        "struct('$pl:member', 'i', ['t', 'h', 'i', 'n', 'g'])",
+        "struct('$pl:member', 'n', ['t', 'h', 'i', 'n', 'g'])",
+        "struct('$pl:member', 'g', ['t', 'h', 'i', 'n', 'g'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', J5, ['h', 'i', 'n', 'g'])",
+      "answers": [
+        "struct('$pl:member', 'h', ['h', 'i', 'n', 'g'])",
+        "struct('$pl:member', 'i', ['h', 'i', 'n', 'g'])",
+        "struct('$pl:member', 'n', ['h', 'i', 'n', 'g'])",
+        "struct('$pl:member', 'g', ['h', 'i', 'n', 'g'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', K5, ['i', 'n', 'g'])",
+      "answers": [
+        "struct('$pl:member', 'i', ['i', 'n', 'g'])",
+        "struct('$pl:member', 'n', ['i', 'n', 'g'])",
+        "struct('$pl:member', 'g', ['i', 'n', 'g'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', L5, ['n', 'g'])",
+      "answers": [
+        "struct('$pl:member', 'n', ['n', 'g'])",
+        "struct('$pl:member', 'g', ['n', 'g'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', M5, ['g'])",
+      "answers": [
+        "struct('$pl:member', 'g', ['g'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['t', 'a', 'b', 'l', 'e'], E3)",
+      "answers": [
+        "struct('$pl:msort', ['t', 'a', 'b', 'l', 'e'], ['a', 'b', 'e', 'l', 't'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['t', 'a', 'b', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:sortable', ['t', 'a', 'b', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['t', 'a', 'b', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:proper', ['t', 'a', 'b', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['a', 'b', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:proper', ['a', 'b', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['b', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:proper', ['b', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', N5, ['t', 'a', 'b', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:member', 't', ['t', 'a', 'b', 'l', 'e'])",
+        "struct('$pl:member', 'a', ['t', 'a', 'b', 'l', 'e'])",
+        "struct('$pl:member', 'b', ['t', 'a', 'b', 'l', 'e'])",
+        "struct('$pl:member', 'l', ['t', 'a', 'b', 'l', 'e'])",
+        "struct('$pl:member', 'e', ['t', 'a', 'b', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', O5, ['a', 'b', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:member', 'a', ['a', 'b', 'l', 'e'])",
+        "struct('$pl:member', 'b', ['a', 'b', 'l', 'e'])",
+        "struct('$pl:member', 'l', ['a', 'b', 'l', 'e'])",
+        "struct('$pl:member', 'e', ['a', 'b', 'l', 'e'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', P5, ['b', 'l', 'e'])",
+      "answers": [
+        "struct('$pl:member', 'b', ['b', 'l', 'e'])",
+        "struct('$pl:member', 'l', ['b', 'l', 'e'])",
+        "struct('$pl:member', 'e', ['b', 'l', 'e'])"
+      ]
+    }
+  ]
+}

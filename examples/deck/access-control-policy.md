@@ -1,6 +1,6 @@
 # Access control policy
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/access-control-policy.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/access-control-policy.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/access-control-policy.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/access-control-policy.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/access-control-policy.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=access-control-policy)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/access-control-policy.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/access-control-policy.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/access-control-policy.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/access-control-policy.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/access-control-policy.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=access-control-policy)
 
 ## The question
 
@@ -57,5 +57,5 @@ table of passing tests. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/access-control-policy.jsonld examples/data/access-control-policy.jsonld
 node bin/eyemind.js --proof examples/access-control-policy.jsonld examples/data/access-control-policy.jsonld
-node bin/eyemind.js --check-proof examples/proof/access-control-policy.js examples/access-control-policy.jsonld examples/data/access-control-policy.jsonld
+node bin/eyemind.js --check-proof examples/proof/access-control-policy.jsonld examples/access-control-policy.jsonld examples/data/access-control-policy.jsonld
 ```

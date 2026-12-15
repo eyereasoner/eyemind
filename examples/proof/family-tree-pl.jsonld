@@ -1,0 +1,1549 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['carl'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['noor'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['noor'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 4, ['ada', ['carl']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 4, ['ben', ['carl', 'eva']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 4, ['carl', ['lia', 'noor']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 4, ['noor', ['finn']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 5, [['ada', 'ada', 'ben', 'ben', 'carl'], ['ada', 'ben', 'carl']])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 6, [[struct('-', 'ada', 'carl'), struct('-', 'noor', 'finn')]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['carl'])"
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('ada', 'carl')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'ada'"
+        },
+        {
+          "variable": "Y",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'ada', 'carl')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'ada', 'carl')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'ada'"
+        },
+        {
+          "variable": "Y",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "parent('ada', 'carl')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('ben', 'carl')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'ben'"
+        },
+        {
+          "variable": "Y",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'ben', 'carl')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'ben', 'carl')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'ben'"
+        },
+        {
+          "variable": "Y",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "parent('ben', 'carl')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('ben', 'eva')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'ben'"
+        },
+        {
+          "variable": "Y",
+          "value": "'eva'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'ben', 'eva')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'ben', 'eva')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'ben'"
+        },
+        {
+          "variable": "Y",
+          "value": "'eva'"
+        }
+      ],
+      "uses": [
+        "parent('ben', 'eva')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('carl', 'lia')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'carl'"
+        },
+        {
+          "variable": "Y",
+          "value": "'lia'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'carl', 'lia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'carl', 'lia')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'carl'"
+        },
+        {
+          "variable": "Y",
+          "value": "'lia'"
+        }
+      ],
+      "uses": [
+        "parent('carl', 'lia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('carl', 'noor')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'carl'"
+        },
+        {
+          "variable": "Y",
+          "value": "'noor'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'carl', 'noor')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'carl', 'noor')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'carl'"
+        },
+        {
+          "variable": "Y",
+          "value": "'noor'"
+        }
+      ],
+      "uses": [
+        "parent('carl', 'noor')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('noor', 'finn')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'noor'"
+        },
+        {
+          "variable": "Y",
+          "value": "'finn'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'noor', 'finn')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'noor', 'finn')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'noor'"
+        },
+        {
+          "variable": "Y",
+          "value": "'finn'"
+        }
+      ],
+      "uses": [
+        "parent('noor', 'finn')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('carl', 'ada')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'carl'"
+        },
+        {
+          "variable": "Y",
+          "value": "'ada'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'carl', 'ada')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'carl', 'ada')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'ada'"
+        },
+        {
+          "variable": "X",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "parent('ada', 'carl')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('carl', 'ben')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'carl'"
+        },
+        {
+          "variable": "Y",
+          "value": "'ben'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'carl', 'ben')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'carl', 'ben')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'ben'"
+        },
+        {
+          "variable": "X",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "parent('ben', 'carl')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('eva', 'ben')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'eva'"
+        },
+        {
+          "variable": "Y",
+          "value": "'ben'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'eva', 'ben')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'eva', 'ben')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'ben'"
+        },
+        {
+          "variable": "X",
+          "value": "'eva'"
+        }
+      ],
+      "uses": [
+        "parent('ben', 'eva')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('lia', 'carl')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'lia'"
+        },
+        {
+          "variable": "Y",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'lia', 'carl')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'lia', 'carl')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'carl'"
+        },
+        {
+          "variable": "X",
+          "value": "'lia'"
+        }
+      ],
+      "uses": [
+        "parent('carl', 'lia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('noor', 'carl')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'noor'"
+        },
+        {
+          "variable": "Y",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'noor', 'carl')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'noor', 'carl')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'carl'"
+        },
+        {
+          "variable": "X",
+          "value": "'noor'"
+        }
+      ],
+      "uses": [
+        "parent('carl', 'noor')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('finn', 'noor')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'finn'"
+        },
+        {
+          "variable": "Y",
+          "value": "'noor'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'finn', 'noor')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'finn', 'noor')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'noor'"
+        },
+        {
+          "variable": "X",
+          "value": "'finn'"
+        }
+      ],
+      "uses": [
+        "parent('noor', 'finn')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('carl', 'eva')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'carl'"
+        },
+        {
+          "variable": "Y",
+          "value": "'eva'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'carl', 'eva')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'carl', 'eva')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'carl'"
+        },
+        {
+          "variable": "Y",
+          "value": "'eva'"
+        }
+      ],
+      "uses": [
+        "sibling('carl', 'eva')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sibling('carl', 'eva')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ben'"
+        },
+        {
+          "variable": "X",
+          "value": "'carl'"
+        },
+        {
+          "variable": "Y",
+          "value": "'eva'"
+        }
+      ],
+      "uses": [
+        "parent('ben', 'carl')",
+        "parent('ben', 'eva')",
+        "not_unify('carl', 'eva')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('eva', 'carl')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'eva'"
+        },
+        {
+          "variable": "Y",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'eva', 'carl')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'eva', 'carl')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'eva'"
+        },
+        {
+          "variable": "Y",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "sibling('eva', 'carl')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sibling('eva', 'carl')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ben'"
+        },
+        {
+          "variable": "X",
+          "value": "'eva'"
+        },
+        {
+          "variable": "Y",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "parent('ben', 'eva')",
+        "parent('ben', 'carl')",
+        "not_unify('eva', 'carl')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('lia', 'noor')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'lia'"
+        },
+        {
+          "variable": "Y",
+          "value": "'noor'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'lia', 'noor')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'lia', 'noor')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'lia'"
+        },
+        {
+          "variable": "Y",
+          "value": "'noor'"
+        }
+      ],
+      "uses": [
+        "sibling('lia', 'noor')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sibling('lia', 'noor')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'carl'"
+        },
+        {
+          "variable": "X",
+          "value": "'lia'"
+        },
+        {
+          "variable": "Y",
+          "value": "'noor'"
+        }
+      ],
+      "uses": [
+        "parent('carl', 'lia')",
+        "parent('carl', 'noor')",
+        "not_unify('lia', 'noor')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "relative('noor', 'lia')",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'noor'"
+        },
+        {
+          "variable": "Y",
+          "value": "'lia'"
+        }
+      ],
+      "uses": [
+        "struct('$pl:or:1', 'noor', 'lia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:or:1', 'noor', 'lia')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'noor'"
+        },
+        {
+          "variable": "Y",
+          "value": "'lia'"
+        }
+      ],
+      "uses": [
+        "sibling('noor', 'lia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sibling('noor', 'lia')",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'carl'"
+        },
+        {
+          "variable": "X",
+          "value": "'noor'"
+        },
+        {
+          "variable": "Y",
+          "value": "'lia'"
+        }
+      ],
+      "uses": [
+        "parent('carl', 'noor')",
+        "parent('carl', 'lia')",
+        "not_unify('noor', 'lia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "only_daughters('carl')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'carl'"
+        },
+        {
+          "variable": "_0",
+          "value": "'lia'"
+        }
+      ],
+      "uses": [
+        "parent('carl', 'lia')",
+        "not(struct('$pl:forall:2', 'carl'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:forall:2', 'ada')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ada'"
+        },
+        {
+          "variable": "C",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "parent('ada', 'carl')",
+        "not(female('carl'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:forall:2', 'ben')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ben'"
+        },
+        {
+          "variable": "C",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "parent('ben', 'carl')",
+        "not(female('carl'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:forall:2', 'noor')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'noor'"
+        },
+        {
+          "variable": "C",
+          "value": "'finn'"
+        }
+      ],
+      "uses": [
+        "parent('noor', 'finn')",
+        "not(female('finn'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "no_grandchildren('noor')",
+      "by": "clause(21)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'noor'"
+        },
+        {
+          "variable": "_0",
+          "value": "'finn'"
+        }
+      ],
+      "uses": [
+        "parent('noor', 'finn')",
+        "not(struct('$pl:not:3', 'noor'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:not:3', 'ada')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ada'"
+        },
+        {
+          "variable": "C",
+          "value": "'carl'"
+        },
+        {
+          "variable": "_1",
+          "value": "'lia'"
+        }
+      ],
+      "uses": [
+        "parent('ada', 'carl')",
+        "parent('carl', 'lia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:not:3', 'ben')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ben'"
+        },
+        {
+          "variable": "C",
+          "value": "'carl'"
+        },
+        {
+          "variable": "_1",
+          "value": "'lia'"
+        }
+      ],
+      "uses": [
+        "parent('ben', 'carl')",
+        "parent('carl', 'lia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:not:3', 'carl')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'carl'"
+        },
+        {
+          "variable": "C",
+          "value": "'noor'"
+        },
+        {
+          "variable": "_1",
+          "value": "'finn'"
+        }
+      ],
+      "uses": [
+        "parent('carl', 'noor')",
+        "parent('noor', 'finn')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:group:4', 'ada')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ada'"
+        },
+        {
+          "variable": "C",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "parent('ada', 'carl')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:group:4', 'ben')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ben'"
+        },
+        {
+          "variable": "C",
+          "value": "'carl'"
+        }
+      ],
+      "uses": [
+        "parent('ben', 'carl')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:group:4', 'carl')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'carl'"
+        },
+        {
+          "variable": "C",
+          "value": "'lia'"
+        }
+      ],
+      "uses": [
+        "parent('carl', 'lia')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:group:4', 'noor')",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'noor'"
+        },
+        {
+          "variable": "C",
+          "value": "'finn'"
+        }
+      ],
+      "uses": [
+        "parent('noor', 'finn')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "relative(A, B)",
+      "facts": [
+        "relative('ada', 'carl')",
+        "relative('ben', 'carl')",
+        "relative('ben', 'eva')",
+        "relative('carl', 'lia')",
+        "relative('carl', 'noor')",
+        "relative('noor', 'finn')",
+        "relative('carl', 'ada')",
+        "relative('carl', 'ben')",
+        "relative('eva', 'ben')",
+        "relative('lia', 'carl')",
+        "relative('noor', 'carl')",
+        "relative('finn', 'noor')",
+        "relative('carl', 'eva')",
+        "relative('eva', 'carl')",
+        "relative('lia', 'noor')",
+        "relative('noor', 'lia')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:or:1', A, B)",
+      "facts": [
+        "struct('$pl:or:1', 'ada', 'carl')",
+        "struct('$pl:or:1', 'ben', 'carl')",
+        "struct('$pl:or:1', 'ben', 'eva')",
+        "struct('$pl:or:1', 'carl', 'lia')",
+        "struct('$pl:or:1', 'carl', 'noor')",
+        "struct('$pl:or:1', 'noor', 'finn')",
+        "struct('$pl:or:1', 'carl', 'ada')",
+        "struct('$pl:or:1', 'carl', 'ben')",
+        "struct('$pl:or:1', 'eva', 'ben')",
+        "struct('$pl:or:1', 'lia', 'carl')",
+        "struct('$pl:or:1', 'noor', 'carl')",
+        "struct('$pl:or:1', 'finn', 'noor')",
+        "struct('$pl:or:1', 'carl', 'eva')",
+        "struct('$pl:or:1', 'eva', 'carl')",
+        "struct('$pl:or:1', 'lia', 'noor')",
+        "struct('$pl:or:1', 'noor', 'lia')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sibling(A, B)",
+      "facts": [
+        "sibling('carl', 'eva')",
+        "sibling('eva', 'carl')",
+        "sibling('lia', 'noor')",
+        "sibling('noor', 'lia')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "only_daughters(A)",
+      "facts": [
+        "only_daughters('carl')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:forall:2', A)",
+      "facts": [
+        "struct('$pl:forall:2', 'ada')",
+        "struct('$pl:forall:2', 'ben')",
+        "struct('$pl:forall:2', 'noor')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "no_grandchildren(A)",
+      "facts": [
+        "no_grandchildren('noor')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:not:3', A)",
+      "facts": [
+        "struct('$pl:not:3', 'ada')",
+        "struct('$pl:not:3', 'ben')",
+        "struct('$pl:not:3', 'carl')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:group:4', A)",
+      "facts": [
+        "struct('$pl:group:4', 'ada')",
+        "struct('$pl:group:4', 'ben')",
+        "struct('$pl:group:4', 'carl')",
+        "struct('$pl:group:4', 'noor')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, ['carl'])",
+        "struct('$pl:answer', 1, ['noor'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "relative('lia', B)",
+      "answers": [
+        "relative('lia', 'carl')",
+        "relative('lia', 'noor')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:or:1', C, D)",
+      "answers": [
+        "struct('$pl:or:1', 'ada', 'carl')",
+        "struct('$pl:or:1', 'ben', 'carl')",
+        "struct('$pl:or:1', 'ben', 'eva')",
+        "struct('$pl:or:1', 'carl', 'lia')",
+        "struct('$pl:or:1', 'carl', 'noor')",
+        "struct('$pl:or:1', 'noor', 'finn')",
+        "struct('$pl:or:1', 'carl', 'ada')",
+        "struct('$pl:or:1', 'carl', 'ben')",
+        "struct('$pl:or:1', 'eva', 'ben')",
+        "struct('$pl:or:1', 'lia', 'carl')",
+        "struct('$pl:or:1', 'noor', 'carl')",
+        "struct('$pl:or:1', 'finn', 'noor')",
+        "struct('$pl:or:1', 'carl', 'eva')",
+        "struct('$pl:or:1', 'eva', 'carl')",
+        "struct('$pl:or:1', 'lia', 'noor')",
+        "struct('$pl:or:1', 'noor', 'lia')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sibling(E, F)",
+      "answers": [
+        "sibling('carl', 'eva')",
+        "sibling('eva', 'carl')",
+        "sibling('lia', 'noor')",
+        "sibling('noor', 'lia')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [G])",
+      "answers": [
+        "struct('$pl:answer', 2, ['carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "only_daughters(H)",
+      "answers": [
+        "only_daughters('carl')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:2', 'ada')",
+      "answers": [
+        "struct('$pl:forall:2', 'ada')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:2', 'ben')",
+      "answers": [
+        "struct('$pl:forall:2', 'ben')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:2', 'carl')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:forall:2', 'noor')",
+      "answers": [
+        "struct('$pl:forall:2', 'noor')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [I])",
+      "answers": [
+        "struct('$pl:answer', 3, ['noor'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "no_grandchildren(J)",
+      "answers": [
+        "no_grandchildren('noor')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'ada')",
+      "answers": [
+        "struct('$pl:not:3', 'ada')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'ben')",
+      "answers": [
+        "struct('$pl:not:3', 'ben')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'carl')",
+      "answers": [
+        "struct('$pl:not:3', 'carl')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:not:3', 'noor')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 4, [K, L])",
+      "answers": [
+        "struct('$pl:answer', 4, ['ada', ['carl']])",
+        "struct('$pl:answer', 4, ['ben', ['carl', 'eva']])",
+        "struct('$pl:answer', 4, ['carl', ['lia', 'noor']])",
+        "struct('$pl:answer', 4, ['noor', ['finn']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:group:4', M)",
+      "answers": [
+        "struct('$pl:group:4', 'ada')",
+        "struct('$pl:group:4', 'ben')",
+        "struct('$pl:group:4', 'carl')",
+        "struct('$pl:group:4', 'noor')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['carl'], 'carl']], _13)",
+      "answers": [
+        "struct('$pl:distinct', [[['carl'], 'carl']], [[['carl'], 'carl']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['carl'], 'carl']], _14)",
+      "answers": [
+        "struct('$pl:items', [[['carl'], 'carl']], ['carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [], P)",
+      "answers": [
+        "struct('$pl:items', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['carl'], 'carl'], [['eva'], 'eva']], _13)",
+      "answers": [
+        "struct('$pl:distinct', [[['carl'], 'carl'], [['eva'], 'eva']], [[['carl'], 'carl'], [['eva'], 'eva']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['eva'], 'eva']], Q)",
+      "answers": [
+        "struct('$pl:distinct', [[['eva'], 'eva']], [[['eva'], 'eva']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['carl'], 'carl'], [['eva'], 'eva']], _14)",
+      "answers": [
+        "struct('$pl:items', [[['carl'], 'carl'], [['eva'], 'eva']], ['carl', 'eva'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['eva'], 'eva']], R)",
+      "answers": [
+        "struct('$pl:items', [[['eva'], 'eva']], ['eva'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['lia'], 'lia'], [['noor'], 'noor']], _13)",
+      "answers": [
+        "struct('$pl:distinct', [[['lia'], 'lia'], [['noor'], 'noor']], [[['lia'], 'lia'], [['noor'], 'noor']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['noor'], 'noor']], S)",
+      "answers": [
+        "struct('$pl:distinct', [[['noor'], 'noor']], [[['noor'], 'noor']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['lia'], 'lia'], [['noor'], 'noor']], _14)",
+      "answers": [
+        "struct('$pl:items', [[['lia'], 'lia'], [['noor'], 'noor']], ['lia', 'noor'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['noor'], 'noor']], T)",
+      "answers": [
+        "struct('$pl:items', [[['noor'], 'noor']], ['noor'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['finn'], 'finn']], _13)",
+      "answers": [
+        "struct('$pl:distinct', [[['finn'], 'finn']], [[['finn'], 'finn']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['finn'], 'finn']], _14)",
+      "answers": [
+        "struct('$pl:items', [[['finn'], 'finn']], ['finn'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 5, [U, V])",
+      "answers": [
+        "struct('$pl:answer', 5, [['ada', 'ada', 'ben', 'ben', 'carl'], ['ada', 'ben', 'carl']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['ada', 'carl', 'lia'], 'ada'], [['ada', 'carl', 'noor'], 'ada'], [['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], _22)",
+      "answers": [
+        "struct('$pl:distinct', [[['ada', 'carl', 'lia'], 'ada'], [['ada', 'carl', 'noor'], 'ada'], [['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], [[['ada', 'carl', 'lia'], 'ada'], [['ada', 'carl', 'noor'], 'ada'], [['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['ada', 'carl', 'noor'], 'ada'], [['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], X)",
+      "answers": [
+        "struct('$pl:distinct', [[['ada', 'carl', 'noor'], 'ada'], [['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], [[['ada', 'carl', 'noor'], 'ada'], [['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], Y)",
+      "answers": [
+        "struct('$pl:distinct', [[['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], [[['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], Z)",
+      "answers": [
+        "struct('$pl:distinct', [[['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], [[['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['carl', 'noor', 'finn'], 'carl']], A1)",
+      "answers": [
+        "struct('$pl:distinct', [[['carl', 'noor', 'finn'], 'carl']], [[['carl', 'noor', 'finn'], 'carl']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['ada', 'carl', 'lia'], 'ada'], [['ada', 'carl', 'noor'], 'ada'], [['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], _27)",
+      "answers": [
+        "struct('$pl:items', [[['ada', 'carl', 'lia'], 'ada'], [['ada', 'carl', 'noor'], 'ada'], [['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], ['ada', 'ada', 'ben', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['ada', 'carl', 'noor'], 'ada'], [['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], C1)",
+      "answers": [
+        "struct('$pl:items', [[['ada', 'carl', 'noor'], 'ada'], [['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], ['ada', 'ben', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], D1)",
+      "answers": [
+        "struct('$pl:items', [[['ben', 'carl', 'lia'], 'ben'], [['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], ['ben', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], E1)",
+      "answers": [
+        "struct('$pl:items', [[['ben', 'carl', 'noor'], 'ben'], [['carl', 'noor', 'finn'], 'carl']], ['ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['carl', 'noor', 'finn'], 'carl']], F1)",
+      "answers": [
+        "struct('$pl:items', [[['carl', 'noor', 'finn'], 'carl']], ['carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sort', ['ada', 'ada', 'ben', 'ben', 'carl'], G1)",
+      "answers": [
+        "struct('$pl:sort', ['ada', 'ada', 'ben', 'ben', 'carl'], ['ada', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:msort', ['ada', 'ada', 'ben', 'ben', 'carl'], H1)",
+      "answers": [
+        "struct('$pl:msort', ['ada', 'ada', 'ben', 'ben', 'carl'], ['ada', 'ada', 'ben', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sortable', ['ada', 'ada', 'ben', 'ben', 'carl'])",
+      "answers": [
+        "struct('$pl:sortable', ['ada', 'ada', 'ben', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['ada', 'ada', 'ben', 'ben', 'carl'])",
+      "answers": [
+        "struct('$pl:proper', ['ada', 'ada', 'ben', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['ada', 'ben', 'ben', 'carl'])",
+      "answers": [
+        "struct('$pl:proper', ['ada', 'ben', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['ben', 'ben', 'carl'])",
+      "answers": [
+        "struct('$pl:proper', ['ben', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['ben', 'carl'])",
+      "answers": [
+        "struct('$pl:proper', ['ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', ['carl'])",
+      "answers": [
+        "struct('$pl:proper', ['carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:proper', [])",
+      "answers": [
+        "struct('$pl:proper', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', I1, ['ada', 'ada', 'ben', 'ben', 'carl'])",
+      "answers": [
+        "struct('$pl:member', 'ada', ['ada', 'ada', 'ben', 'ben', 'carl'])",
+        "struct('$pl:member', 'ada', ['ada', 'ada', 'ben', 'ben', 'carl'])",
+        "struct('$pl:member', 'ben', ['ada', 'ada', 'ben', 'ben', 'carl'])",
+        "struct('$pl:member', 'ben', ['ada', 'ada', 'ben', 'ben', 'carl'])",
+        "struct('$pl:member', 'carl', ['ada', 'ada', 'ben', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', J1, ['ada', 'ben', 'ben', 'carl'])",
+      "answers": [
+        "struct('$pl:member', 'ada', ['ada', 'ben', 'ben', 'carl'])",
+        "struct('$pl:member', 'ben', ['ada', 'ben', 'ben', 'carl'])",
+        "struct('$pl:member', 'ben', ['ada', 'ben', 'ben', 'carl'])",
+        "struct('$pl:member', 'carl', ['ada', 'ben', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', K1, ['ben', 'ben', 'carl'])",
+      "answers": [
+        "struct('$pl:member', 'ben', ['ben', 'ben', 'carl'])",
+        "struct('$pl:member', 'ben', ['ben', 'ben', 'carl'])",
+        "struct('$pl:member', 'carl', ['ben', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', L1, ['ben', 'carl'])",
+      "answers": [
+        "struct('$pl:member', 'ben', ['ben', 'carl'])",
+        "struct('$pl:member', 'carl', ['ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', M1, ['carl'])",
+      "answers": [
+        "struct('$pl:member', 'carl', ['carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:member', N1, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['ada', 'ada', 'ben', 'ben', 'carl'], O1)",
+      "answers": [
+        "struct('$pl:distinct', ['ada', 'ada', 'ben', 'ben', 'carl'], ['ada', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['ada', 'ben', 'ben', 'carl'], P1)",
+      "answers": [
+        "struct('$pl:distinct', ['ada', 'ben', 'ben', 'carl'], ['ada', 'ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['ben', 'ben', 'carl'], Q1)",
+      "answers": [
+        "struct('$pl:distinct', ['ben', 'ben', 'carl'], ['ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['ben', 'carl'], R1)",
+      "answers": [
+        "struct('$pl:distinct', ['ben', 'carl'], ['ben', 'carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', ['carl'], S1)",
+      "answers": [
+        "struct('$pl:distinct', ['carl'], ['carl'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 6, [T1])",
+      "answers": [
+        "struct('$pl:answer', 6, [[struct('-', 'ada', 'carl'), struct('-', 'noor', 'finn')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['ada', 'carl'], struct('-', 'ada', 'carl')], [['noor', 'finn'], struct('-', 'noor', 'finn')]], _46)",
+      "answers": [
+        "struct('$pl:distinct', [[['ada', 'carl'], struct('-', 'ada', 'carl')], [['noor', 'finn'], struct('-', 'noor', 'finn')]], [[['ada', 'carl'], struct('-', 'ada', 'carl')], [['noor', 'finn'], struct('-', 'noor', 'finn')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['noor', 'finn'], struct('-', 'noor', 'finn')]], V1)",
+      "answers": [
+        "struct('$pl:distinct', [[['noor', 'finn'], struct('-', 'noor', 'finn')]], [[['noor', 'finn'], struct('-', 'noor', 'finn')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['ada', 'carl'], struct('-', 'ada', 'carl')], [['noor', 'finn'], struct('-', 'noor', 'finn')]], _48)",
+      "answers": [
+        "struct('$pl:items', [[['ada', 'carl'], struct('-', 'ada', 'carl')], [['noor', 'finn'], struct('-', 'noor', 'finn')]], [struct('-', 'ada', 'carl'), struct('-', 'noor', 'finn')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['noor', 'finn'], struct('-', 'noor', 'finn')]], X1)",
+      "answers": [
+        "struct('$pl:items', [[['noor', 'finn'], struct('-', 'noor', 'finn')]], [struct('-', 'noor', 'finn')])"
+      ]
+    }
+  ]
+}

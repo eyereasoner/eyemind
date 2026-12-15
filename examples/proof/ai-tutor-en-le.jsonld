@@ -1,0 +1,337 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'sources', 'observed', 'the preprint', 'class 2026')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'sources', 'observed', 'the journal article', 'class 2026')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'sources', 'observed', 'the follow-up', 'class 2026')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'sources', 'balanced', 'the preprint', 'class 2026')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'sources', 'balanced', 'the journal article', 'class 2026')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'sources', 'balanced', 'the follow-up', 'class 2026')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'evidence', 'observed', 'class 2026')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'evidence', 'balanced', 'class 2026')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'totals', 'observed', 'the tutor', 74, 100)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'totals', 'observed', 'the workbook', 36, 100)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'totals', 'balanced', 'the tutor', 50, 100)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'totals', 'balanced', 'the workbook', 60, 100)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'winners', 'observed', 'the tutor', 'the whole class')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'winners', 'observed', 'the workbook', 'the higher group')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'winners', 'observed', 'the workbook', 'the lower group')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'winners', 'balanced', 'the workbook', 'the whole class')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'winners', 'balanced', 'the workbook', 'the higher group')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'winners', 'balanced', 'the workbook', 'the lower group')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'reversal', 'observed')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'sources', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'sources', 'observed', 'the preprint', 'class 2026')",
+        "struct('le:answer', 'sources', 'observed', 'the journal article', 'class 2026')",
+        "struct('le:answer', 'sources', 'observed', 'the follow-up', 'class 2026')",
+        "struct('le:answer', 'sources', 'balanced', 'the preprint', 'class 2026')",
+        "struct('le:answer', 'sources', 'balanced', 'the journal article', 'class 2026')",
+        "struct('le:answer', 'sources', 'balanced', 'the follow-up', 'class 2026')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'evidence', D, E)",
+      "answers": [
+        "struct('le:answer', 'evidence', 'observed', 'class 2026')",
+        "struct('le:answer', 'evidence', 'observed', 'class 2026')",
+        "struct('le:answer', 'evidence', 'observed', 'class 2026')",
+        "struct('le:answer', 'evidence', 'balanced', 'class 2026')",
+        "struct('le:answer', 'evidence', 'balanced', 'class 2026')",
+        "struct('le:answer', 'evidence', 'balanced', 'class 2026')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "draws_on('observed', 'the AI review', F)",
+      "answers": [
+        "draws_on('observed', 'the AI review', 'class 2026')",
+        "draws_on('observed', 'the AI review', 'class 2026')",
+        "draws_on('observed', 'the AI review', 'class 2026')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "draws_on('balanced', 'the AI review', F)",
+      "answers": [
+        "draws_on('balanced', 'the AI review', 'class 2026')",
+        "draws_on('balanced', 'the AI review', 'class 2026')",
+        "draws_on('balanced', 'the AI review', 'class 2026')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'totals', G, H, I, J)",
+      "answers": [
+        "struct('le:answer', 'totals', 'observed', 'the tutor', 74, 100)",
+        "struct('le:answer', 'totals', 'observed', 'the workbook', 36, 100)",
+        "struct('le:answer', 'totals', 'balanced', 'the tutor', 50, 100)",
+        "struct('le:answer', 'totals', 'balanced', 'the workbook', 60, 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('observed', K, L, M, 'the whole class')",
+      "answers": [
+        "has_passes_among_students_in('observed', 'the tutor', 74, 100, 'the whole class')",
+        "has_passes_among_students_in('observed', 'the workbook', 36, 100, 'the whole class')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('observed', N, O, P, 'the higher group')",
+      "answers": [
+        "has_passes_among_students_in('observed', 'the tutor', 72, 90, 'the higher group')",
+        "has_passes_among_students_in('observed', 'the workbook', 9, 10, 'the higher group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('observed', 'the tutor', Q, R, 'the lower group')",
+      "answers": [
+        "has_passes_among_students_in('observed', 'the tutor', 2, 10, 'the lower group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('observed', 'the workbook', Q, R, 'the lower group')",
+      "answers": [
+        "has_passes_among_students_in('observed', 'the workbook', 27, 90, 'the lower group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('balanced', K, L, M, 'the whole class')",
+      "answers": [
+        "has_passes_among_students_in('balanced', 'the tutor', 50, 100, 'the whole class')",
+        "has_passes_among_students_in('balanced', 'the workbook', 60, 100, 'the whole class')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('balanced', S, T, U, 'the higher group')",
+      "answers": [
+        "has_passes_among_students_in('balanced', 'the tutor', 40, 50, 'the higher group')",
+        "has_passes_among_students_in('balanced', 'the workbook', 45, 50, 'the higher group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('balanced', 'the tutor', V, W, 'the lower group')",
+      "answers": [
+        "has_passes_among_students_in('balanced', 'the tutor', 10, 50, 'the lower group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('balanced', 'the workbook', V, W, 'the lower group')",
+      "answers": [
+        "has_passes_among_students_in('balanced', 'the workbook', 15, 50, 'the lower group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'winners', X, Y, Z)",
+      "answers": [
+        "struct('le:answer', 'winners', 'observed', 'the tutor', 'the whole class')",
+        "struct('le:answer', 'winners', 'observed', 'the workbook', 'the higher group')",
+        "struct('le:answer', 'winners', 'observed', 'the workbook', 'the lower group')",
+        "struct('le:answer', 'winners', 'balanced', 'the workbook', 'the whole class')",
+        "struct('le:answer', 'winners', 'balanced', 'the workbook', 'the higher group')",
+        "struct('le:answer', 'winners', 'balanced', 'the workbook', 'the lower group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_in('observed', A1, B1)",
+      "answers": [
+        "leads_in('observed', 'the tutor', 'the whole class')",
+        "leads_in('observed', 'the workbook', 'the higher group')",
+        "leads_in('observed', 'the workbook', 'the lower group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('observed', C1, D1, E1, F1)",
+      "answers": [
+        "has_passes_among_students_in('observed', 'the tutor', 74, 100, 'the whole class')",
+        "has_passes_among_students_in('observed', 'the workbook', 36, 100, 'the whole class')",
+        "has_passes_among_students_in('observed', 'the tutor', 72, 90, 'the higher group')",
+        "has_passes_among_students_in('observed', 'the workbook', 9, 10, 'the higher group')",
+        "has_passes_among_students_in('observed', 'the tutor', 2, 10, 'the lower group')",
+        "has_passes_among_students_in('observed', 'the workbook', 27, 90, 'the lower group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('observed', G1, H1, I1, 'the lower group')",
+      "answers": [
+        "has_passes_among_students_in('observed', 'the tutor', 2, 10, 'the lower group')",
+        "has_passes_among_students_in('observed', 'the workbook', 27, 90, 'the lower group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_in('balanced', A1, B1)",
+      "answers": [
+        "leads_in('balanced', 'the workbook', 'the whole class')",
+        "leads_in('balanced', 'the workbook', 'the higher group')",
+        "leads_in('balanced', 'the workbook', 'the lower group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('balanced', J1, K1, L1, M1)",
+      "answers": [
+        "has_passes_among_students_in('balanced', 'the tutor', 50, 100, 'the whole class')",
+        "has_passes_among_students_in('balanced', 'the workbook', 60, 100, 'the whole class')",
+        "has_passes_among_students_in('balanced', 'the tutor', 40, 50, 'the higher group')",
+        "has_passes_among_students_in('balanced', 'the workbook', 45, 50, 'the higher group')",
+        "has_passes_among_students_in('balanced', 'the tutor', 10, 50, 'the lower group')",
+        "has_passes_among_students_in('balanced', 'the workbook', 15, 50, 'the lower group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('balanced', N1, O1, P1, 'the lower group')",
+      "answers": [
+        "has_passes_among_students_in('balanced', 'the tutor', 10, 50, 'the lower group')",
+        "has_passes_among_students_in('balanced', 'the workbook', 15, 50, 'the lower group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'reversal', Q1)",
+      "answers": [
+        "struct('le:answer', 'reversal', 'observed')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "overlooks_a_reversal('observed', 'the AI review')",
+      "answers": [
+        "overlooks_a_reversal('observed', 'the AI review')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_in('observed', 'the tutor', 'the whole class')",
+      "answers": [
+        "leads_in('observed', 'the tutor', 'the whole class')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('observed', 'the tutor', R1, S1, 'the whole class')",
+      "answers": [
+        "has_passes_among_students_in('observed', 'the tutor', 74, 100, 'the whole class')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('observed', 'the tutor', T1, U1, 'the higher group')",
+      "answers": [
+        "has_passes_among_students_in('observed', 'the tutor', 72, 90, 'the higher group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_in('observed', V1, 'the higher group')",
+      "answers": [
+        "leads_in('observed', 'the workbook', 'the higher group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_in('observed', 'the workbook', 'the lower group')",
+      "answers": [
+        "leads_in('observed', 'the workbook', 'the lower group')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "overlooks_a_reversal('balanced', 'the AI review')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads_in('balanced', 'the tutor', 'the whole class')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('balanced', 'the tutor', W1, X1, 'the whole class')",
+      "answers": [
+        "has_passes_among_students_in('balanced', 'the tutor', 50, 100, 'the whole class')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_passes_among_students_in('balanced', 'the tutor', Y1, Z1, 'the higher group')",
+      "answers": [
+        "has_passes_among_students_in('balanced', 'the tutor', 40, 50, 'the higher group')"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Red ferroviaria con ciclos
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=train-network-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=train-network-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/train-network-nl-le)
 
@@ -34,5 +34,5 @@ El veredicto **checked** verifica el cierre de las conexiones, incluido el regre
 
 ```sh
 node bin/eyemind.js examples/train-network-es.le
-node bin/eyemind.js --check-proof examples/proof/train-network-es-le.js examples/train-network-es.le
+node bin/eyemind.js --check-proof examples/proof/train-network-es-le.jsonld examples/train-network-es.le
 ```

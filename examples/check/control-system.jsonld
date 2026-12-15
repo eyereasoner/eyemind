@@ -1,0 +1,14 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 2,
+  "steps": 0,
+  "answers": [
+    "control1('actuator1', 39.27346198678276)",
+    "control1('actuator2', 26.08)"
+  ],
+  "halted": false,
+  "failures": []
+}

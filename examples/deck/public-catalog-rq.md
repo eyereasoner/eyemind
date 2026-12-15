@@ -2,7 +2,7 @@
 
 *CONSTRUCT publishes public library records as RDF and includes online copies where available.*
 
-[public-catalog-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/public-catalog-rq.rq) · [data/public-catalog-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/public-catalog-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/public-catalog-rq.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/public-catalog-rq.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/public-catalog-rq.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=public-catalog-rq)
+[public-catalog-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/public-catalog-rq.rq) · [data/public-catalog-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/public-catalog-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/public-catalog-rq.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/public-catalog-rq.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/public-catalog-rq.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=public-catalog-rq)
 
 ---
 
@@ -86,5 +86,5 @@ Run these commands from the repository root.
 ```sh
 node bin/eyemind.js examples/public-catalog-rq.rq examples/data/public-catalog-rq.ttl
 node bin/eyemind.js --proof examples/public-catalog-rq.rq examples/data/public-catalog-rq.ttl
-node bin/eyemind.js --check-proof examples/proof/public-catalog-rq.js examples/public-catalog-rq.rq examples/data/public-catalog-rq.ttl
+node bin/eyemind.js --check-proof examples/proof/public-catalog-rq.jsonld examples/public-catalog-rq.rq examples/data/public-catalog-rq.ttl
 ```

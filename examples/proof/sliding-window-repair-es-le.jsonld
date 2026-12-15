@@ -1,0 +1,309 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'conflictos', 'registro de la puerta', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'conflictos', 'registro de la puerta', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'cambios', 'registro de la puerta', 5, 5, 'incluido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'cambios', 'registro de la puerta', 6, 6, 'incluido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'cambios', 'registro de la puerta', 5, 2, 'vencido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'cambios', 'registro de la puerta', 6, 3, 'vencido')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'veredictos', 'registro de la puerta', 5, 'cerrada')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'veredictos', 'registro de la puerta', 6, 'cerrada')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'veredictos', 'registro de la puerta', 4, 'indeterminado')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'cambios', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'cambios', 'registro de la puerta', 5, 5, 'incluido')",
+        "struct('le:answer', 'cambios', 'registro de la puerta', 6, 6, 'incluido')",
+        "struct('le:answer', 'cambios', 'registro de la puerta', 5, 2, 'vencido')",
+        "struct('le:answer', 'cambios', 'registro de la puerta', 6, 3, 'vencido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_marca_el_mensaje_como('registro de la puerta', E, F, G)",
+      "answers": [
+        "la_ventana_marca_el_mensaje_como('registro de la puerta', 5, 5, 'incluido')",
+        "la_ventana_marca_el_mensaje_como('registro de la puerta', 6, 6, 'incluido')",
+        "la_ventana_marca_el_mensaje_como('registro de la puerta', 5, 2, 'vencido')",
+        "la_ventana_marca_el_mensaje_como('registro de la puerta', 6, 3, 'vencido')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', H, I)",
+      "answers": [
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 4, 2)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 4, 3)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 4, 4)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 3)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 4)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 5)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 6, 4)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 6, 5)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 6, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 4, 3)",
+      "answers": [
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 4, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 4, 4)",
+      "answers": [
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 4, 5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 4)",
+      "answers": [
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 5)",
+      "answers": [
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 3, J)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 4, J)",
+      "answers": [
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 4, 2)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 4, 3)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 3)",
+      "answers": [
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 5, J)",
+      "answers": [
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 3)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 4)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 5, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 6, 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 6, 4)",
+      "answers": [
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 6, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 6, 5)",
+      "answers": [
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 6, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'conflictos', K, L)",
+      "answers": [
+        "struct('le:answer', 'conflictos', 'registro de la puerta', 4)",
+        "struct('le:answer', 'conflictos', 'registro de la puerta', 4)",
+        "struct('le:answer', 'conflictos', 'registro de la puerta', 5)",
+        "struct('le:answer', 'conflictos', 'registro de la puerta', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_lecturas_en_conflicto('registro de la puerta', M)",
+      "answers": [
+        "la_ventana_contiene_lecturas_en_conflicto('registro de la puerta', 4)",
+        "la_ventana_contiene_lecturas_en_conflicto('registro de la puerta', 4)",
+        "la_ventana_contiene_lecturas_en_conflicto('registro de la puerta', 5)",
+        "la_ventana_contiene_lecturas_en_conflicto('registro de la puerta', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'veredictos', N, O, P)",
+      "answers": [
+        "struct('le:answer', 'veredictos', 'registro de la puerta', 5, 'cerrada')",
+        "struct('le:answer', 'veredictos', 'registro de la puerta', 6, 'cerrada')",
+        "struct('le:answer', 'veredictos', 'registro de la puerta', 4, 'indeterminado')",
+        "struct('le:answer', 'veredictos', 'registro de la puerta', 4, 'indeterminado')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_tiene_el_veredicto('registro de la puerta', Q, R)",
+      "answers": [
+        "la_ventana_tiene_el_veredicto('registro de la puerta', 5, 'cerrada')",
+        "la_ventana_tiene_el_veredicto('registro de la puerta', 6, 'cerrada')",
+        "la_ventana_tiene_el_veredicto('registro de la puerta', 4, 'indeterminado')",
+        "la_ventana_tiene_el_veredicto('registro de la puerta', 4, 'indeterminado')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_da_preferencia_a('registro de la puerta', S, T)",
+      "answers": [
+        "la_ventana_da_preferencia_a('registro de la puerta', 4, 'cerrada')",
+        "la_ventana_da_preferencia_a('registro de la puerta', 4, 'abierta')",
+        "la_ventana_da_preferencia_a('registro de la puerta', 4, 'cerrada')",
+        "la_ventana_da_preferencia_a('registro de la puerta', 5, 'cerrada')",
+        "la_ventana_da_preferencia_a('registro de la puerta', 6, 'cerrada')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [1, 1, 1], U)",
+      "answers": [
+        "struct('le:max', [1, 1, 1], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [1, 1], V)",
+      "answers": [
+        "struct('le:max', [1, 1], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [1], W)",
+      "answers": [
+        "struct('le:max', [1], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [1, 1, 3], U)",
+      "answers": [
+        "struct('le:max', [1, 1, 3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [1, 3], X)",
+      "answers": [
+        "struct('le:max', [1, 3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [3], Y)",
+      "answers": [
+        "struct('le:max', [3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_contiene_el_mensaje('registro de la puerta', 6, Z)",
+      "answers": [
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 6, 4)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 6, 5)",
+        "la_ventana_contiene_el_mensaje('registro de la puerta', 6, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_da_preferencia_a('registro de la puerta', 4, _26)",
+      "answers": [
+        "la_ventana_da_preferencia_a('registro de la puerta', 4, 'cerrada')",
+        "la_ventana_da_preferencia_a('registro de la puerta', 4, 'abierta')",
+        "la_ventana_da_preferencia_a('registro de la puerta', 4, 'cerrada')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_da_preferencia_a('registro de la puerta', 5, _26)",
+      "answers": [
+        "la_ventana_da_preferencia_a('registro de la puerta', 5, 'cerrada')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_da_preferencia_a('registro de la puerta', 6, _26)",
+      "answers": [
+        "la_ventana_da_preferencia_a('registro de la puerta', 6, 'cerrada')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_da_preferencia_a('registro de la puerta', B1, 'abierta')",
+      "answers": [
+        "la_ventana_da_preferencia_a('registro de la puerta', 4, 'abierta')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "la_ventana_da_preferencia_a('registro de la puerta', 4, 'cerrada')",
+      "answers": [
+        "la_ventana_da_preferencia_a('registro de la puerta', 4, 'cerrada')",
+        "la_ventana_da_preferencia_a('registro de la puerta', 4, 'cerrada')"
+      ]
+    }
+  ]
+}

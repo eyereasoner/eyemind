@@ -1,0 +1,459 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'belle')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'jolie11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'jolie11'"
+        }
+      ],
+      "uses": [
+        "implique_belle('jolie11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'jolie12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'jolie12'"
+        }
+      ],
+      "uses": [
+        "implique_belle('jolie12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'jolie21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'jolie21'"
+        }
+      ],
+      "uses": [
+        "implique_belle('jolie21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'jolie22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'jolie22'"
+        }
+      ],
+      "uses": [
+        "implique_belle('jolie22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'sympathique11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'sympathique11'"
+        }
+      ],
+      "uses": [
+        "implique_belle('sympathique11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'sympathique12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'sympathique12'"
+        }
+      ],
+      "uses": [
+        "implique_belle('sympathique12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'sympathique21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'sympathique21'"
+        }
+      ],
+      "uses": [
+        "implique_belle('sympathique21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'sympathique22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'sympathique22'"
+        }
+      ],
+      "uses": [
+        "implique_belle('sympathique22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'bleue')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'bleue'"
+        }
+      ],
+      "uses": [
+        "implique_belle('bleue')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'jolie1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'jolie1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'jolie11'"
+        },
+        {
+          "variable": "W",
+          "value": "'jolie12'"
+        }
+      ],
+      "uses": [
+        "implique_ou('jolie1', 'jolie11', 'jolie12')",
+        "struct('garantit_la_beauté', 'jolie11')",
+        "struct('garantit_la_beauté', 'jolie12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'jolie2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'jolie2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'jolie21'"
+        },
+        {
+          "variable": "W",
+          "value": "'jolie22'"
+        }
+      ],
+      "uses": [
+        "implique_ou('jolie2', 'jolie21', 'jolie22')",
+        "struct('garantit_la_beauté', 'jolie21')",
+        "struct('garantit_la_beauté', 'jolie22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'sympathique1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'sympathique1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'sympathique11'"
+        },
+        {
+          "variable": "W",
+          "value": "'sympathique12'"
+        }
+      ],
+      "uses": [
+        "implique_ou('sympathique1', 'sympathique11', 'sympathique12')",
+        "struct('garantit_la_beauté', 'sympathique11')",
+        "struct('garantit_la_beauté', 'sympathique12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'sympathique2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'sympathique2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'sympathique21'"
+        },
+        {
+          "variable": "W",
+          "value": "'sympathique22'"
+        }
+      ],
+      "uses": [
+        "implique_ou('sympathique2', 'sympathique21', 'sympathique22')",
+        "struct('garantit_la_beauté', 'sympathique21')",
+        "struct('garantit_la_beauté', 'sympathique22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'jolie')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'jolie'"
+        },
+        {
+          "variable": "Z",
+          "value": "'jolie1'"
+        },
+        {
+          "variable": "W",
+          "value": "'jolie2'"
+        }
+      ],
+      "uses": [
+        "implique_ou('jolie', 'jolie1', 'jolie2')",
+        "struct('garantit_la_beauté', 'jolie1')",
+        "struct('garantit_la_beauté', 'jolie2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'sympathique')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'sympathique'"
+        },
+        {
+          "variable": "Z",
+          "value": "'sympathique1'"
+        },
+        {
+          "variable": "W",
+          "value": "'sympathique2'"
+        }
+      ],
+      "uses": [
+        "implique_ou('sympathique', 'sympathique1', 'sympathique2')",
+        "struct('garantit_la_beauté', 'sympathique1')",
+        "struct('garantit_la_beauté', 'sympathique2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garantit_la_beauté', 'verte')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'verte'"
+        },
+        {
+          "variable": "Z",
+          "value": "'sympathique'"
+        },
+        {
+          "variable": "W",
+          "value": "'jolie'"
+        }
+      ],
+      "uses": [
+        "implique_ou('verte', 'sympathique', 'jolie')",
+        "struct('garantit_la_beauté', 'sympathique')",
+        "struct('garantit_la_beauté', 'jolie')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('garantit_la_beauté', A)",
+      "facts": [
+        "struct('garantit_la_beauté', 'jolie11')",
+        "struct('garantit_la_beauté', 'jolie12')",
+        "struct('garantit_la_beauté', 'jolie21')",
+        "struct('garantit_la_beauté', 'jolie22')",
+        "struct('garantit_la_beauté', 'sympathique11')",
+        "struct('garantit_la_beauté', 'sympathique12')",
+        "struct('garantit_la_beauté', 'sympathique21')",
+        "struct('garantit_la_beauté', 'sympathique22')",
+        "struct('garantit_la_beauté', 'bleue')",
+        "struct('garantit_la_beauté', 'jolie1')",
+        "struct('garantit_la_beauté', 'jolie2')",
+        "struct('garantit_la_beauté', 'sympathique1')",
+        "struct('garantit_la_beauté', 'sympathique2')",
+        "struct('garantit_la_beauté', 'jolie')",
+        "struct('garantit_la_beauté', 'sympathique')",
+        "struct('garantit_la_beauté', 'verte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'belle')",
+      "answers": [
+        "struct('le:answer', 'belle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_belle('la Coccinelle')",
+      "answers": [
+        "est_belle('la Coccinelle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('possède_la_propriété_ou', 'la Coccinelle', A, B)",
+      "answers": [
+        "struct('possède_la_propriété_ou', 'la Coccinelle', 'verte', 'bleue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'verte')",
+      "answers": [
+        "struct('garantit_la_beauté', 'verte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'bleue')",
+      "answers": [
+        "struct('garantit_la_beauté', 'bleue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'sympathique')",
+      "answers": [
+        "struct('garantit_la_beauté', 'sympathique')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'jolie')",
+      "answers": [
+        "struct('garantit_la_beauté', 'jolie')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'jolie1')",
+      "answers": [
+        "struct('garantit_la_beauté', 'jolie1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'jolie2')",
+      "answers": [
+        "struct('garantit_la_beauté', 'jolie2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'jolie11')",
+      "answers": [
+        "struct('garantit_la_beauté', 'jolie11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'jolie12')",
+      "answers": [
+        "struct('garantit_la_beauté', 'jolie12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'jolie21')",
+      "answers": [
+        "struct('garantit_la_beauté', 'jolie21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'jolie22')",
+      "answers": [
+        "struct('garantit_la_beauté', 'jolie22')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'sympathique1')",
+      "answers": [
+        "struct('garantit_la_beauté', 'sympathique1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'sympathique2')",
+      "answers": [
+        "struct('garantit_la_beauté', 'sympathique2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'sympathique11')",
+      "answers": [
+        "struct('garantit_la_beauté', 'sympathique11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'sympathique12')",
+      "answers": [
+        "struct('garantit_la_beauté', 'sympathique12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'sympathique21')",
+      "answers": [
+        "struct('garantit_la_beauté', 'sympathique21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garantit_la_beauté', 'sympathique22')",
+      "answers": [
+        "struct('garantit_la_beauté', 'sympathique22')"
+      ]
+    }
+  ]
+}

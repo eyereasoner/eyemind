@@ -1,0 +1,693 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "same_inverse('x', 'i', 'j')"
+    },
+    {
+      "@type": "Claim",
+      "term": "same_inverse('x', 'j', 'i')"
+    },
+    {
+      "@type": "Step",
+      "fact": "same_inverse('x', 'i', 'j')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'i'"
+        },
+        {
+          "variable": "X",
+          "value": "'x'"
+        },
+        {
+          "variable": "Z",
+          "value": "'j'"
+        }
+      ],
+      "uses": [
+        "inverse_of('i', 'x')",
+        "inverse_of('j', 'x')",
+        "not_identical('i', 'j')",
+        "equal('i', 'j')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "equal('i', 'j')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'j'"
+        },
+        {
+          "variable": "B",
+          "value": "'x'"
+        },
+        {
+          "variable": "AB",
+          "value": "'e'"
+        },
+        {
+          "variable": "C",
+          "value": "'i'"
+        },
+        {
+          "variable": "Left",
+          "value": "'i'"
+        },
+        {
+          "variable": "BC",
+          "value": "'e'"
+        },
+        {
+          "variable": "Right",
+          "value": "'j'"
+        }
+      ],
+      "uses": [
+        "product('j', 'x', 'e')",
+        "product('e', 'i', 'i')",
+        "product('x', 'i', 'e')",
+        "product('j', 'e', 'j')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('j', 'x', 'e')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'j'"
+        },
+        {
+          "variable": "X",
+          "value": "'x'"
+        }
+      ],
+      "uses": [
+        "inverse_of('j', 'x')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('e', 'i', 'i')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "element('i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('x', 'i', 'e')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'i'"
+        },
+        {
+          "variable": "X",
+          "value": "'x'"
+        }
+      ],
+      "uses": [
+        "inverse_of('i', 'x')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('j', 'e', 'j')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'j'"
+        }
+      ],
+      "uses": [
+        "element('j')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "same_inverse('x', 'j', 'i')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'j'"
+        },
+        {
+          "variable": "X",
+          "value": "'x'"
+        },
+        {
+          "variable": "Z",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "inverse_of('j', 'x')",
+        "inverse_of('i', 'x')",
+        "not_identical('j', 'i')",
+        "equal('j', 'i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "equal('j', 'i')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'i'"
+        },
+        {
+          "variable": "B",
+          "value": "'x'"
+        },
+        {
+          "variable": "AB",
+          "value": "'e'"
+        },
+        {
+          "variable": "C",
+          "value": "'j'"
+        },
+        {
+          "variable": "Left",
+          "value": "'j'"
+        },
+        {
+          "variable": "BC",
+          "value": "'e'"
+        },
+        {
+          "variable": "Right",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "product('i', 'x', 'e')",
+        "product('e', 'j', 'j')",
+        "product('x', 'j', 'e')",
+        "product('i', 'e', 'i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('i', 'x', 'e')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'i'"
+        },
+        {
+          "variable": "X",
+          "value": "'x'"
+        }
+      ],
+      "uses": [
+        "inverse_of('i', 'x')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('e', 'j', 'j')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'j'"
+        }
+      ],
+      "uses": [
+        "element('j')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('x', 'j', 'e')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'j'"
+        },
+        {
+          "variable": "X",
+          "value": "'x'"
+        }
+      ],
+      "uses": [
+        "inverse_of('j', 'x')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('i', 'e', 'i')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "element('i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "equal('e', 'e')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'e'"
+        },
+        {
+          "variable": "B",
+          "value": "'e'"
+        },
+        {
+          "variable": "AB",
+          "value": "'e'"
+        },
+        {
+          "variable": "C",
+          "value": "'e'"
+        },
+        {
+          "variable": "Left",
+          "value": "'e'"
+        },
+        {
+          "variable": "BC",
+          "value": "'e'"
+        },
+        {
+          "variable": "Right",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "product('e', 'e', 'e')",
+        "product('e', 'e', 'e')",
+        "product('e', 'e', 'e')",
+        "product('e', 'e', 'e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('e', 'e', 'e')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'e'"
+        }
+      ],
+      "uses": [
+        "element('e')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "equal('x', 'x')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'e'"
+        },
+        {
+          "variable": "B",
+          "value": "'e'"
+        },
+        {
+          "variable": "AB",
+          "value": "'e'"
+        },
+        {
+          "variable": "C",
+          "value": "'x'"
+        },
+        {
+          "variable": "Left",
+          "value": "'x'"
+        },
+        {
+          "variable": "BC",
+          "value": "'x'"
+        },
+        {
+          "variable": "Right",
+          "value": "'x'"
+        }
+      ],
+      "uses": [
+        "product('e', 'e', 'e')",
+        "product('e', 'x', 'x')",
+        "product('e', 'x', 'x')",
+        "product('e', 'x', 'x')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('e', 'x', 'x')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'x'"
+        }
+      ],
+      "uses": [
+        "element('x')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "equal('i', 'i')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'e'"
+        },
+        {
+          "variable": "B",
+          "value": "'e'"
+        },
+        {
+          "variable": "AB",
+          "value": "'e'"
+        },
+        {
+          "variable": "C",
+          "value": "'i'"
+        },
+        {
+          "variable": "Left",
+          "value": "'i'"
+        },
+        {
+          "variable": "BC",
+          "value": "'i'"
+        },
+        {
+          "variable": "Right",
+          "value": "'i'"
+        }
+      ],
+      "uses": [
+        "product('e', 'e', 'e')",
+        "product('e', 'i', 'i')",
+        "product('e', 'i', 'i')",
+        "product('e', 'i', 'i')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "equal('j', 'j')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'e'"
+        },
+        {
+          "variable": "B",
+          "value": "'e'"
+        },
+        {
+          "variable": "AB",
+          "value": "'e'"
+        },
+        {
+          "variable": "C",
+          "value": "'j'"
+        },
+        {
+          "variable": "Left",
+          "value": "'j'"
+        },
+        {
+          "variable": "BC",
+          "value": "'j'"
+        },
+        {
+          "variable": "Right",
+          "value": "'j'"
+        }
+      ],
+      "uses": [
+        "product('e', 'e', 'e')",
+        "product('e', 'j', 'j')",
+        "product('e', 'j', 'j')",
+        "product('e', 'j', 'j')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "product('x', 'e', 'x')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'x'"
+        }
+      ],
+      "uses": [
+        "element('x')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "same_inverse(A, B, C)",
+      "facts": [
+        "same_inverse('x', 'i', 'j')",
+        "same_inverse('x', 'j', 'i')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "equal(A, B)",
+      "facts": [
+        "equal('e', 'e')",
+        "equal('x', 'x')",
+        "equal('i', 'i')",
+        "equal('j', 'j')",
+        "equal('j', 'i')",
+        "equal('i', 'j')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "product(A, B, C)",
+      "facts": [
+        "product('e', 'e', 'e')",
+        "product('e', 'x', 'x')",
+        "product('x', 'e', 'x')",
+        "product('e', 'i', 'i')",
+        "product('i', 'e', 'i')",
+        "product('e', 'j', 'j')",
+        "product('j', 'e', 'j')",
+        "product('x', 'i', 'e')",
+        "product('i', 'x', 'e')",
+        "product('x', 'j', 'e')",
+        "product('j', 'x', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "same_inverse(A, B, C)",
+      "answers": [
+        "same_inverse('x', 'i', 'j')",
+        "same_inverse('x', 'j', 'i')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "equal('i', 'j')",
+      "answers": [
+        "equal('i', 'j')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "equal('j', 'i')",
+      "answers": [
+        "equal('j', 'i')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product(D, E, F)",
+      "answers": [
+        "product('e', 'e', 'e')",
+        "product('e', 'x', 'x')",
+        "product('x', 'e', 'x')",
+        "product('e', 'i', 'i')",
+        "product('i', 'e', 'i')",
+        "product('e', 'j', 'j')",
+        "product('j', 'e', 'j')",
+        "product('x', 'i', 'e')",
+        "product('i', 'x', 'e')",
+        "product('x', 'j', 'e')",
+        "product('j', 'x', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('e', G, H)",
+      "answers": [
+        "product('e', 'e', 'e')",
+        "product('e', 'x', 'x')",
+        "product('e', 'i', 'i')",
+        "product('e', 'j', 'j')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('e', 'e', I)",
+      "answers": [
+        "product('e', 'e', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('e', 'x', I)",
+      "answers": [
+        "product('e', 'x', 'x')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('e', 'i', I)",
+      "answers": [
+        "product('e', 'i', 'i')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('e', 'j', I)",
+      "answers": [
+        "product('e', 'j', 'j')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('x', G, H)",
+      "answers": [
+        "product('x', 'e', 'x')",
+        "product('x', 'i', 'e')",
+        "product('x', 'j', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('x', 'e', I)",
+      "answers": [
+        "product('x', 'e', 'x')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('x', 'i', I)",
+      "answers": [
+        "product('x', 'i', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('x', 'j', I)",
+      "answers": [
+        "product('x', 'j', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('i', G, H)",
+      "answers": [
+        "product('i', 'e', 'i')",
+        "product('i', 'x', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('i', 'e', I)",
+      "answers": [
+        "product('i', 'e', 'i')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('i', 'x', I)",
+      "answers": [
+        "product('i', 'x', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('j', G, H)",
+      "answers": [
+        "product('j', 'e', 'j')",
+        "product('j', 'x', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('j', 'e', I)",
+      "answers": [
+        "product('j', 'e', 'j')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('j', 'x', I)",
+      "answers": [
+        "product('j', 'x', 'e')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('i', 'i', I)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('i', 'j', I)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('x', 'x', I)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('j', 'i', I)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "product('j', 'j', I)",
+      "answers": []
+    }
+  ]
+}

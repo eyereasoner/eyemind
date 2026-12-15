@@ -20,7 +20,7 @@ function blocks(path, heading, language = 'js') {
 
 // The anchor GitHub and the site's kramdown give a heading.
 const slug = (title) => title.trim().toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, '').replace(/ /g, '-');
-const specifications = ['LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'JRL-SPEC.md'];
+const specifications = ['LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md'];
 
 export const tests = {
   'public descriptions name Logic Script as the language and eyemind as the reasoner'() {
@@ -71,7 +71,7 @@ export const tests = {
       const link = (target) => path === '_layouts/default.html' ? `{{ '/${target}' | relative_url }}` : target;
       const page = (target) => link(path === '_layouts/default.html' ? target : `../${target}`);
       assert.deepEqual(menus, {
-        Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `Prolog ${page('PL-SPEC')}`, `JSON-LD Rules ${page('JRL-SPEC')}`],
+        Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `Prolog ${page('PL-SPEC')}`],
         Conformance: [`Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance' : 'conformance')}`,
           `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`,
           `Prolog ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=pl' : 'conformance?suite=pl')}`,
@@ -365,7 +365,7 @@ ${query.replace('NAME', 'total')} total ${result}.`;
   },
 
   'the JSON-LD Rules chapter derives and checks the Socrates conclusion'() {
-    assert.ok(JSON.parse(document('package.json')).files.includes('JRL-SPEC.md'));
+    assert.ok(JSON.parse(document('package.json')).files.includes('LS-SPEC.md'));
     const [data, source, expected] = blocks(book, '### The facts and the rule', 'json');
     const loaded = loadInputs([[source, 'socrates.jrl'], [data, 'socrates.jsonld']]);
     const result = run(loaded.program, { proof: true });

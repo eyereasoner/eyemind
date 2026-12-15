@@ -2,7 +2,7 @@
 
 *Exact statistics first; approximate ratios at the end.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/least-squares-regression.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/least-squares-regression.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/least-squares-regression.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/least-squares-regression.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=least-squares-regression)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/least-squares-regression.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/least-squares-regression.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/least-squares-regression.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/least-squares-regression.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=least-squares-regression)
 
 ---
 
@@ -410,7 +410,7 @@ straight line is a suitable explanation or predictor for the data.
 eyemind examples/least-squares-regression.jsonld
 eyemind --proof examples/least-squares-regression.jsonld
 eyemind -c examples/least-squares-regression.jsonld
-eyemind --check-proof examples/proof/least-squares-regression.js examples/least-squares-regression.jsonld
+eyemind --check-proof examples/proof/least-squares-regression.jsonld examples/least-squares-regression.jsonld
 ```
 
 Change the `args` of the demo's last point from (4, 4) to (4, 6), that is

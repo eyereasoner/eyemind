@@ -2,7 +2,7 @@
 
 *A tabled recursion with an accumulator and a sign sums the Nilakantha series, and each approximation lies within the next correction of pi.*
 
-[nilakantha-pi-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/nilakantha-pi-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/nilakantha-pi-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/nilakantha-pi-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/nilakantha-pi-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=nilakantha-pi-pl)
+[nilakantha-pi-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/nilakantha-pi-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/nilakantha-pi-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/nilakantha-pi-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/nilakantha-pi-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=nilakantha-pi-pl)
 
 ## The question
 
@@ -64,5 +64,5 @@ rests on the complete listing of `within_next_term/1`.
 ```sh
 node bin/eyemind.js examples/nilakantha-pi-pl.pl
 node bin/eyemind.js --proof examples/nilakantha-pi-pl.pl
-node bin/eyemind.js --check-proof examples/proof/nilakantha-pi-pl.js examples/nilakantha-pi-pl.pl
+node bin/eyemind.js --check-proof examples/proof/nilakantha-pi-pl.jsonld examples/nilakantha-pi-pl.pl
 ```

@@ -2,7 +2,7 @@
 
 *Eén beoordelingsmodel voor een voorbehouden parkeerplaats en een EU-handicaptenkaart.*
 
-[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-nl-le)
+[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/mobility-dossiers-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/mobility-dossiers-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/mobility-dossiers-nl-le.jsonld) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/mobility-dossiers-nl-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-nl-le)
 
 [English](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-en-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-pl-le)
 
@@ -72,7 +72,7 @@ criteria de afleiding gebruikt.
 ```sh
 node bin/eyemind.js examples/mobility-dossiers-nl.le
 node bin/eyemind.js --explain examples/mobility-dossiers-nl.le
-node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-nl-le.js examples/mobility-dossiers-nl.le
+node bin/eyemind.js --check-proof examples/proof/mobility-dossiers-nl-le.jsonld examples/mobility-dossiers-nl.le
 ```
 
 Vervang in `vraag scores` de woorden `welk dossier` door `dossier-Milan` om

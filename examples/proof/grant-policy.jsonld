@@ -1,0 +1,201 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "refused('bob', 'income above 2500')"
+    },
+    {
+      "@type": "Claim",
+      "term": "grant('ann')"
+    },
+    {
+      "@type": "Claim",
+      "term": "grant('cara')"
+    },
+    {
+      "@type": "Claim",
+      "term": "grant('dan')"
+    },
+    {
+      "@type": "Claim",
+      "term": "top_up('ann')"
+    },
+    {
+      "@type": "Claim",
+      "term": "top_up('dan')"
+    },
+    {
+      "@type": "Step",
+      "fact": "grant('ann')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ann'"
+        },
+        {
+          "variable": "I",
+          "value": "2100"
+        }
+      ],
+      "uses": [
+        "applicant('ann')",
+        "income('ann', 2100)",
+        "lt(2100, 2500)",
+        "not(already_received('ann'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "grant('cara')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'cara'"
+        },
+        {
+          "variable": "I",
+          "value": "1800"
+        }
+      ],
+      "uses": [
+        "applicant('cara')",
+        "income('cara', 1800)",
+        "lt(1800, 2500)",
+        "not(already_received('cara'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "grant('dan')",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'dan'"
+        },
+        {
+          "variable": "I",
+          "value": "2400"
+        }
+      ],
+      "uses": [
+        "applicant('dan')",
+        "income('dan', 2400)",
+        "lt(2400, 2500)",
+        "not(already_received('dan'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "top_up('ann')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'ann'"
+        },
+        {
+          "variable": "N",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "grant('ann')",
+        "household('ann', 4)",
+        "ge(4, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "top_up('dan')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'dan'"
+        },
+        {
+          "variable": "N",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "grant('dan')",
+        "household('dan', 3)",
+        "ge(3, 3)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "refused('bob', 'income above 2500')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "'bob'"
+        },
+        {
+          "variable": "I",
+          "value": "2900"
+        }
+      ],
+      "uses": [
+        "applicant('bob')",
+        "income('bob', 2900)",
+        "ge(2900, 2500)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "grant(A)",
+      "facts": [
+        "grant('ann')",
+        "grant('cara')",
+        "grant('dan')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "top_up(A)",
+      "facts": [
+        "top_up('ann')",
+        "top_up('dan')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "refused(A, B)",
+      "facts": [
+        "refused('bob', 'income above 2500')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "grant(A)",
+      "answers": [
+        "grant('ann')",
+        "grant('cara')",
+        "grant('dan')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "top_up(B)",
+      "answers": [
+        "top_up('ann')",
+        "top_up('dan')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "refused(C, 'income above 2500')",
+      "answers": [
+        "refused('bob', 'income above 2500')"
+      ]
+    }
+  ]
+}

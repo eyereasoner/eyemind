@@ -1,6 +1,6 @@
 # Can an AI tutor win overall and lose in every group?
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/ai-tutor-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ai-tutor-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ai-tutor-en-le.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ai-tutor-en-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=ai-tutor-en-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/ai-tutor-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ai-tutor-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ai-tutor-en-le.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ai-tutor-en-le.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=ai-tutor-en-le)
 
 ## The question
 
@@ -117,5 +117,5 @@ saved proof for both scenarios.
 ```sh
 node bin/eyemind.js examples/ai-tutor-en.le
 node bin/eyemind.js --explain examples/ai-tutor-en.le
-node bin/eyemind.js --check-proof examples/proof/ai-tutor-en-le.js examples/ai-tutor-en.le
+node bin/eyemind.js --check-proof examples/proof/ai-tutor-en-le.jsonld examples/ai-tutor-en.le
 ```

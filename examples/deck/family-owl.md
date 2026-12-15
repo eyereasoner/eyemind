@@ -1,6 +1,6 @@
 # OWL 2 RL family rules
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/family-owl.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/family-owl.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-owl.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-owl.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-owl.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=family-owl)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/family-owl.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/family-owl.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-owl.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-owl.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-owl.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=family-owl)
 
 ## The question
 
@@ -55,5 +55,5 @@ ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/family-owl.jsonld examples/data/family-owl.jsonld
 node bin/eyemind.js --proof examples/family-owl.jsonld examples/data/family-owl.jsonld
-node bin/eyemind.js --check-proof examples/proof/family-owl.js examples/family-owl.jsonld examples/data/family-owl.jsonld
+node bin/eyemind.js --check-proof examples/proof/family-owl.jsonld examples/family-owl.jsonld examples/data/family-owl.jsonld
 ```

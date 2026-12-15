@@ -1,0 +1,22 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 10,
+  "steps": 129,
+  "answers": [
+    "struct('$pl:answer', 1, ['all_accessible_worlds_clear', 'w0', box(atom('clear')), 'true'])",
+    "struct('$pl:answer', 1, ['repair_is_possible', 'w0', diamond(atom('repaired')), 'true'])",
+    "struct('$pl:answer', 1, ['repair_not_necessary', 'w0', box(atom('repaired')), 'false'])",
+    "struct('$pl:check', 2)",
+    "struct('$pl:check', 3)",
+    "struct('$pl:check', 4)",
+    "struct('$pl:answer', 1, ['nested_possibility', 'w1', diamond(and(atom('clear'), atom('clear'))), 'true'])",
+    "struct('$pl:check', 5)",
+    "struct('$pl:check', 6)",
+    "struct('$pl:check', 7)"
+  ],
+  "halted": false,
+  "failures": []
+}

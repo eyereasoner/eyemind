@@ -1,6 +1,6 @@
 # Graykodetæller
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-en-le)
 
@@ -32,5 +32,5 @@ Resultatet **checked** bekræfter otte tilstande i cyklussen og én ændret bit 
 
 ```sh
 node bin/eyemind.js examples/gray-code-counter-da.le
-node bin/eyemind.js --check-proof examples/proof/gray-code-counter-da-le.js examples/gray-code-counter-da.le
+node bin/eyemind.js --check-proof examples/proof/gray-code-counter-da-le.jsonld examples/gray-code-counter-da.le
 ```

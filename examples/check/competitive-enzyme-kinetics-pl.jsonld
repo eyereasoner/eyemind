@@ -1,0 +1,22 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 10,
+  "steps": 8,
+  "answers": [
+    "struct('$pl:answer', 1, ['assay1', 90.0])",
+    "struct('$pl:answer', 2, ['assay1', 75.0])",
+    "struct('$pl:answer', 3, ['assay1', 42.857142857142854])",
+    "struct('$pl:answer', 4, ['assay1', 'significant_inhibition'])",
+    "struct('$pl:answer', 5, ['assay1', struct('$string', 'competitive inhibitor raises effective Km and lowers reaction rate')])",
+    "struct('$pl:check', 6)",
+    "struct('$pl:check', 7)",
+    "struct('$pl:check', 8)",
+    "struct('$pl:check', 9)",
+    "struct('$pl:check', 10)"
+  ],
+  "halted": false,
+  "failures": []
+}

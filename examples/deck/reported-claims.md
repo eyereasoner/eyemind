@@ -1,6 +1,6 @@
 # Reported claims
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/reported-claims.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reported-claims.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reported-claims.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reported-claims.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=reported-claims)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/reported-claims.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reported-claims.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reported-claims.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reported-claims.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=reported-claims)
 
 ## The question
 
@@ -48,7 +48,7 @@ trusted source. Five rules read the claims.
 - The fifth finds two sources that make the same claim.
 
 The sources and their claims are invented.
-[JSON-LD Rules specification, Section 3.6](https://eyereasoner.github.io/eyemind/JRL-SPEC#36-graph-terms)
+[Logic Script specification, Section 17.6](https://eyereasoner.github.io/eyemind/LS-SPEC#176-graph-terms)
 
 ## What eyemind concludes
 
@@ -76,5 +76,5 @@ wire's claim matched as a whole. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/reported-claims.jsonld
 node bin/eyemind.js --proof examples/reported-claims.jsonld
-node bin/eyemind.js --check-proof examples/proof/reported-claims.js examples/reported-claims.jsonld
+node bin/eyemind.js --check-proof examples/proof/reported-claims.jsonld examples/reported-claims.jsonld
 ```

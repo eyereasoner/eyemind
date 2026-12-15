@@ -1,6 +1,6 @@
 # Pilot income supplement
 
-[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-en-le.js) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-en-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-en-le)
+[Source](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-en-le.jsonld) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-en-le.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-en-le)
 
 [All language versions](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-nl-le)
 
@@ -33,5 +33,5 @@ The verdict **checked** confirms an award of 12345.68 euro cents for the sample 
 
 ```sh
 node bin/eyemind.js examples/pilot-allowance-en.le
-node bin/eyemind.js --check-proof examples/proof/pilot-allowance-en-le.js examples/pilot-allowance-en.le
+node bin/eyemind.js --check-proof examples/proof/pilot-allowance-en-le.jsonld examples/pilot-allowance-en.le
 ```

@@ -2,7 +2,7 @@
 
 *A rule that depends on counting, and an honest note about the count.*
 
-[dog-license.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/dog-license.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/dog-license.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/dog-license.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/dog-license.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=dog-license)
+[dog-license.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/dog-license.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/dog-license.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/dog-license.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/dog-license.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=dog-license)
 
 ---
 
@@ -228,7 +228,7 @@ questions.
 
 ```sh
 eyemind examples/dog-license.jsonld
-eyemind --check-proof examples/proof/dog-license.js examples/dog-license.jsonld
+eyemind --check-proof examples/proof/dog-license.jsonld examples/dog-license.jsonld
 ```
 
 The second command checks the saved proof and prints the report above,

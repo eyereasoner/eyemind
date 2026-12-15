@@ -1,6 +1,6 @@
 # Socrates
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/socrates.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/socrates.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates)
 
 ## The question
 
@@ -44,5 +44,5 @@ The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/socrates.jsonld examples/data/socrates.jsonld
 node bin/eyemind.js --proof examples/socrates.jsonld examples/data/socrates.jsonld
-node bin/eyemind.js --check-proof examples/proof/socrates.js examples/socrates.jsonld examples/data/socrates.jsonld
+node bin/eyemind.js --check-proof examples/proof/socrates.jsonld examples/socrates.jsonld examples/data/socrates.jsonld
 ```

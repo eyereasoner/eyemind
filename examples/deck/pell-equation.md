@@ -2,7 +2,7 @@
 
 *Generate large exact numbers, then check the equation they must satisfy.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/pell-equation.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pell-equation.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pell-equation.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pell-equation.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pell-equation)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/pell-equation.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pell-equation.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pell-equation.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pell-equation.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pell-equation)
 
 ---
 
@@ -211,7 +211,7 @@ exact throughout.
 
 `eyemind --proof` writes down how it reached each answer. This is the
 complete proof, 7 KB
-([proof/pell-equation.js](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pell-equation.js)):
+([proof/pell-equation.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pell-equation.jsonld)):
 
 ```js
 // Answers: each instance of a query() that holds.

@@ -1,6 +1,6 @@
 # Preguntas de competencia de una ontología
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/ontology-questions-es.le) · [Datos](https://github.com/eyereasoner/eyemind/blob/main/examples/data/ontology-questions-es.ttl) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ontology-questions-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ontology-questions-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ontology-questions-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=ontology-questions-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/ontology-questions-es.le) · [Datos](https://github.com/eyereasoner/eyemind/blob/main/examples/data/ontology-questions-es.ttl) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ontology-questions-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ontology-questions-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ontology-questions-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=ontology-questions-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-en-le)
 
@@ -35,5 +35,5 @@ El veredicto **checked** confirma seis preguntas con sus respectivas formas de r
 
 ```sh
 node bin/eyemind.js examples/ontology-questions-es.le examples/data/ontology-questions-es.ttl
-node bin/eyemind.js --check-proof examples/proof/ontology-questions-es-le.js examples/ontology-questions-es.le examples/data/ontology-questions-es.ttl
+node bin/eyemind.js --check-proof examples/proof/ontology-questions-es-le.jsonld examples/ontology-questions-es.le examples/data/ontology-questions-es.ttl
 ```

@@ -2,7 +2,7 @@
 
 *Rewrite a formula before the reading arrives, then evaluate both versions.*
 
-[constant-folding-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/constant-folding-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/constant-folding-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/constant-folding-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/constant-folding-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=constant-folding-pl)
+[constant-folding-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/constant-folding-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/constant-folding-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/constant-folding-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/constant-folding-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=constant-folding-pl)
 
 ## The question
 
@@ -58,7 +58,7 @@ the simplified mixed formula again returns the same term.
 
 ```sh
 node bin/eyemind.js examples/constant-folding-pl.pl
-node bin/eyemind.js --check-proof examples/proof/constant-folding-pl.js examples/constant-folding-pl.pl
+node bin/eyemind.js --check-proof examples/proof/constant-folding-pl.jsonld examples/constant-folding-pl.pl
 ```
 
 Give `fold/2` a tree with two levels of operations. The inner sum folds

@@ -1,6 +1,6 @@
 # Invoice line total
 
-[source](https://github.com/eyereasoner/eyemind/blob/main/examples/invoice-line-total-en.le) · [answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/invoice-line-total-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/invoice-line-total-en-le.js) · [check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/invoice-line-total-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=invoice-line-total-en-le)
+[source](https://github.com/eyereasoner/eyemind/blob/main/examples/invoice-line-total-en.le) · [answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/invoice-line-total-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/invoice-line-total-en-le.jsonld) · [check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/invoice-line-total-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=invoice-line-total-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-pl-le)
 
@@ -34,5 +34,5 @@ Run the program and check its saved proof.
 
 ```sh
 node bin/eyemind.js examples/invoice-line-total-en.le
-node bin/eyemind.js --check-proof examples/proof/invoice-line-total-en-le.js examples/invoice-line-total-en.le
+node bin/eyemind.js --check-proof examples/proof/invoice-line-total-en-le.jsonld examples/invoice-line-total-en.le
 ```

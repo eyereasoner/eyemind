@@ -2,7 +2,7 @@
 
 *Three tests, all of, any of and none of, decide whether a request satisfies a policy.*
 
-[access-control-policy-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/access-control-policy-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/access-control-policy-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/access-control-policy-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/access-control-policy-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=access-control-policy-pl)
+[access-control-policy-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/access-control-policy-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/access-control-policy-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/access-control-policy-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/access-control-policy-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=access-control-policy-pl)
 
 ## The question
 
@@ -79,5 +79,5 @@ listing of the passing tests.
 ```sh
 node bin/eyemind.js examples/access-control-policy-pl.pl
 node bin/eyemind.js --proof examples/access-control-policy-pl.pl
-node bin/eyemind.js --check-proof examples/proof/access-control-policy-pl.js examples/access-control-policy-pl.pl
+node bin/eyemind.js --check-proof examples/proof/access-control-policy-pl.jsonld examples/access-control-policy-pl.pl
 ```

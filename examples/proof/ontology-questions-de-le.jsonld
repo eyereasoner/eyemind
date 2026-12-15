@@ -1,0 +1,54 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Study')], 'Individuen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Replication')], 'Individuen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Dataset')], 'Individuen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['unterscheiden', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'Definition')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['verbundene Paare', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'Paare')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['inverse Verbindungen', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'passende Paare')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Fragen', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Study')], 'Individuen')",
+        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Replication')], 'Individuen')",
+        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Dataset')], 'Individuen')",
+        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['unterscheiden', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'Definition')",
+        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['verbundene Paare', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'Paare')",
+        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['inverse Verbindungen', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'passende Paare')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', D, E)",
+      "answers": [
+        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Study')], 'Individuen')",
+        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Replication')], 'Individuen')",
+        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Dataset')], 'Individuen')",
+        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['unterscheiden', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'Definition')",
+        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['verbundene Paare', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'Paare')",
+        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['inverse Verbindungen', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'passende Paare')"
+      ]
+    }
+  ]
+}

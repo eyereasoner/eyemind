@@ -1,6 +1,6 @@
 # Unknown facts
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/unknown-facts.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/unknown-facts.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts)
 
 ## The question
 
@@ -65,5 +65,5 @@ with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/unknown-facts.jsonld examples/data/unknown-facts.jsonld
 node bin/eyemind.js --proof examples/unknown-facts.jsonld examples/data/unknown-facts.jsonld
-node bin/eyemind.js --check-proof examples/proof/unknown-facts.js examples/unknown-facts.jsonld examples/data/unknown-facts.jsonld
+node bin/eyemind.js --check-proof examples/proof/unknown-facts.jsonld examples/unknown-facts.jsonld examples/data/unknown-facts.jsonld
 ```

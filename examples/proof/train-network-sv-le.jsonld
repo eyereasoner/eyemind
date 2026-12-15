@@ -1,0 +1,475 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'nåbara', 'Bryssel')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'nåbara', 'Amsterdam')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'nåbara', 'Paris')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'nåbara', 'Lyon')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'onåbara', 'London')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'Amsterdam', 'Bryssel')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bryssel'"
+        }
+      ],
+      "uses": [
+        "struct('har_ett_tåg_till', 'Amsterdam', 'Bryssel')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'Bryssel', 'Amsterdam')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bryssel'"
+        },
+        {
+          "variable": "B",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "struct('har_ett_tåg_till', 'Bryssel', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'Bryssel', 'Paris')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bryssel'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "struct('har_ett_tåg_till', 'Bryssel', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'Paris', 'Bryssel')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bryssel'"
+        }
+      ],
+      "uses": [
+        "struct('har_ett_tåg_till', 'Paris', 'Bryssel')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'Paris', 'Lyon')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "struct('har_ett_tåg_till', 'Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'London', 'Paris')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'London'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "struct('har_ett_tåg_till', 'London', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'Amsterdam', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bryssel'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "struct('når', 'Amsterdam', 'Bryssel')",
+        "struct('har_ett_tåg_till', 'Bryssel', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'Amsterdam', 'Paris')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bryssel'"
+        },
+        {
+          "variable": "C",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "struct('når', 'Amsterdam', 'Bryssel')",
+        "struct('har_ett_tåg_till', 'Bryssel', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'Bryssel', 'Bryssel')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bryssel'"
+        },
+        {
+          "variable": "B",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "C",
+          "value": "'Bryssel'"
+        }
+      ],
+      "uses": [
+        "struct('når', 'Bryssel', 'Amsterdam')",
+        "struct('har_ett_tåg_till', 'Amsterdam', 'Bryssel')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'Bryssel', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bryssel'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "struct('når', 'Bryssel', 'Paris')",
+        "struct('har_ett_tåg_till', 'Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'Paris', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bryssel'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "struct('når', 'Paris', 'Bryssel')",
+        "struct('har_ett_tåg_till', 'Bryssel', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'Paris', 'Paris')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bryssel'"
+        },
+        {
+          "variable": "C",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "struct('når', 'Paris', 'Bryssel')",
+        "struct('har_ett_tåg_till', 'Bryssel', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'London', 'Bryssel')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'London'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Bryssel'"
+        }
+      ],
+      "uses": [
+        "struct('når', 'London', 'Paris')",
+        "struct('har_ett_tåg_till', 'Paris', 'Bryssel')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'London', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'London'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "struct('når', 'London', 'Paris')",
+        "struct('har_ett_tåg_till', 'Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'Amsterdam', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "struct('når', 'Amsterdam', 'Paris')",
+        "struct('har_ett_tåg_till', 'Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('når', 'London', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'London'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bryssel'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "struct('når', 'London', 'Bryssel')",
+        "struct('har_ett_tåg_till', 'Bryssel', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('når', A, B)",
+      "facts": [
+        "struct('når', 'Amsterdam', 'Bryssel')",
+        "struct('når', 'Bryssel', 'Amsterdam')",
+        "struct('når', 'Bryssel', 'Paris')",
+        "struct('når', 'Paris', 'Bryssel')",
+        "struct('når', 'Paris', 'Lyon')",
+        "struct('når', 'London', 'Paris')",
+        "struct('når', 'Amsterdam', 'Amsterdam')",
+        "struct('når', 'Amsterdam', 'Paris')",
+        "struct('når', 'Bryssel', 'Bryssel')",
+        "struct('når', 'Bryssel', 'Lyon')",
+        "struct('når', 'Paris', 'Amsterdam')",
+        "struct('når', 'Paris', 'Paris')",
+        "struct('når', 'London', 'Bryssel')",
+        "struct('når', 'London', 'Lyon')",
+        "struct('når', 'Amsterdam', 'Lyon')",
+        "struct('når', 'London', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'nåbara', A)",
+      "answers": [
+        "struct('le:answer', 'nåbara', 'Bryssel')",
+        "struct('le:answer', 'nåbara', 'Amsterdam')",
+        "struct('le:answer', 'nåbara', 'Paris')",
+        "struct('le:answer', 'nåbara', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('når', 'Amsterdam', B)",
+      "answers": [
+        "struct('når', 'Amsterdam', 'Bryssel')",
+        "struct('når', 'Amsterdam', 'Amsterdam')",
+        "struct('når', 'Amsterdam', 'Paris')",
+        "struct('når', 'Amsterdam', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('når', C, D)",
+      "answers": [
+        "struct('når', 'Amsterdam', 'Bryssel')",
+        "struct('når', 'Bryssel', 'Amsterdam')",
+        "struct('når', 'Bryssel', 'Paris')",
+        "struct('når', 'Paris', 'Bryssel')",
+        "struct('når', 'Paris', 'Lyon')",
+        "struct('når', 'London', 'Paris')",
+        "struct('når', 'Amsterdam', 'Amsterdam')",
+        "struct('når', 'Amsterdam', 'Paris')",
+        "struct('når', 'Bryssel', 'Bryssel')",
+        "struct('når', 'Bryssel', 'Lyon')",
+        "struct('når', 'Paris', 'Amsterdam')",
+        "struct('når', 'Paris', 'Paris')",
+        "struct('når', 'London', 'Bryssel')",
+        "struct('når', 'London', 'Lyon')",
+        "struct('når', 'Amsterdam', 'Lyon')",
+        "struct('når', 'London', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'onåbara', E)",
+      "answers": [
+        "struct('le:answer', 'onåbara', 'London')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('går_inte_att_nå_från_Amsterdam', F)",
+      "answers": [
+        "struct('går_inte_att_nå_från_Amsterdam', 'London')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('når', 'Amsterdam', 'Amsterdam')",
+      "answers": [
+        "struct('når', 'Amsterdam', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('når', 'Amsterdam', 'Bryssel')",
+      "answers": [
+        "struct('når', 'Amsterdam', 'Bryssel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('når', 'Amsterdam', 'Paris')",
+      "answers": [
+        "struct('når', 'Amsterdam', 'Paris')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('når', 'Amsterdam', 'Lyon')",
+      "answers": [
+        "struct('når', 'Amsterdam', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('når', 'Amsterdam', 'London')",
+      "answers": []
+    }
+  ]
+}

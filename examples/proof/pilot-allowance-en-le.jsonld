@@ -1,0 +1,54 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'verdicts', 'pilot cases', 'sample application', 'granted')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'verdicts', 'pilot cases', 'threshold case', 'refused')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'amounts', 'pilot cases', 'sample application', 1234568)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'amounts', 'pilot cases', 'threshold case', 0)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'verdicts', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'verdicts', 'pilot cases', 'sample application', 'granted')",
+        "struct('le:answer', 'verdicts', 'pilot cases', 'threshold case', 'refused')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "receives_the_verdict('pilot cases', D, E)",
+      "answers": [
+        "receives_the_verdict('pilot cases', 'sample application', 'granted')",
+        "receives_the_verdict('pilot cases', 'threshold case', 'refused')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'amounts', F, G, H)",
+      "answers": [
+        "struct('le:answer', 'amounts', 'pilot cases', 'sample application', 1234568)",
+        "struct('le:answer', 'amounts', 'pilot cases', 'threshold case', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "receives_a_supplement_of_hundredths_of_a_euro_cent('pilot cases', I, J)",
+      "answers": [
+        "receives_a_supplement_of_hundredths_of_a_euro_cent('pilot cases', 'sample application', 1234568)",
+        "receives_a_supplement_of_hundredths_of_a_euro_cent('pilot cases', 'threshold case', 0)"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 *Sorted letters as a key and setof group the words that are anagrams of one another.*
 
-[anagram-groups-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/anagram-groups-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/anagram-groups-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/anagram-groups-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/anagram-groups-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=anagram-groups-pl)
+[anagram-groups-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/anagram-groups-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/anagram-groups-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/anagram-groups-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/anagram-groups-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=anagram-groups-pl)
 
 ## The question
 

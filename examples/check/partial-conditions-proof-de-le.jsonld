@@ -1,0 +1,18 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 6,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'Nachweise', 'Probeanträge', 'Antrag-Ada', 'Ada', 'älter-als-65', 'Geburtsdatum')",
+    "struct('le:answer', 'Nachweise', 'Probeanträge', 'Antrag-Ada', 'Ada', 'Einkommen-unter-Grenze', 'Einkommensangabe')",
+    "struct('le:answer', 'Nachweise', 'Probeanträge', 'Antrag-Bo', 'Bo', 'älter-als-65', 'Beweisbestätigung')",
+    "struct('le:answer', 'Nachweise', 'Probeanträge', 'Antrag-Bo', 'Bo', 'Einkommen-unter-Grenze', 'Beweisbestätigung')",
+    "struct('le:answer', 'Ermäßigungspass', 'Probeanträge', 'Antrag-Ada', 'Ada')",
+    "struct('le:answer', 'Ermäßigungspass', 'Probeanträge', 'Antrag-Bo', 'Bo')"
+  ],
+  "halted": false,
+  "failures": []
+}

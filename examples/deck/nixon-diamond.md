@@ -1,6 +1,6 @@
 # The Nixon diamond
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/nixon-diamond.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/nixon-diamond.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/nixon-diamond.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/nixon-diamond.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/nixon-diamond.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=nixon-diamond)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/nixon-diamond.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/nixon-diamond.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/nixon-diamond.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/nixon-diamond.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/nixon-diamond.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=nixon-diamond)
 
 ## The question
 
@@ -52,5 +52,5 @@ list of types, in which she has no `ex:Nonpacifist`. The report ends with
 ```sh
 node bin/eyemind.js examples/nixon-diamond.jsonld examples/data/nixon-diamond.jsonld
 node bin/eyemind.js --proof examples/nixon-diamond.jsonld examples/data/nixon-diamond.jsonld
-node bin/eyemind.js --check-proof examples/proof/nixon-diamond.js examples/nixon-diamond.jsonld examples/data/nixon-diamond.jsonld
+node bin/eyemind.js --check-proof examples/proof/nixon-diamond.jsonld examples/nixon-diamond.jsonld examples/data/nixon-diamond.jsonld
 ```

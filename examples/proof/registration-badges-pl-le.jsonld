@@ -1,0 +1,58 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'identyfikatory', 'Alice', ['badge', 'Alice'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'identyfikatory', 'Bob', ['badge', 'Bob'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Bob', 'Bob')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'identyfikatory', A, B)",
+      "answers": [
+        "struct('le:answer', 'identyfikatory', 'Alice', ['badge', 'Alice'])",
+        "struct('le:answer', 'identyfikatory', 'Bob', ['badge', 'Bob'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_identyfikator(C, D)",
+      "answers": [
+        "ma_identyfikator('Alice', ['badge', 'Alice'])",
+        "ma_identyfikator('Bob', ['badge', 'Bob'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'niebieski')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_identyfikator('Alice', 'niebieski')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Bob', E)",
+      "answers": [
+        "struct('le:answer', 'Bob', 'Bob')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ma_identyfikator(F, ['badge', 'Bob'])",
+      "answers": [
+        "ma_identyfikator('Bob', ['badge', 'Bob'])"
+      ]
+    }
+  ]
+}

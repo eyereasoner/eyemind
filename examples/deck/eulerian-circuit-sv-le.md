@@ -1,6 +1,6 @@
 # Eulerkrets
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le)
 
@@ -47,5 +47,5 @@ Utlåtandet **checked** bekräftar kretsen i grafen med sex noder. Den öppna ke
 
 ```sh
 node bin/eyemind.js examples/eulerian-circuit-sv.le
-node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-sv-le.js examples/eulerian-circuit-sv.le
+node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-sv-le.jsonld examples/eulerian-circuit-sv.le
 ```

@@ -1,6 +1,6 @@
 # Boblen
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
 
@@ -30,5 +30,5 @@ Resultatet **checked** bekræfter konklusionen for begge farver.
 
 ```sh
 node bin/eyemind.js examples/beetle-da.le
-node bin/eyemind.js --check-proof examples/proof/beetle-da-le.js examples/beetle-da.le
+node bin/eyemind.js --check-proof examples/proof/beetle-da-le.jsonld examples/beetle-da.le
 ```

@@ -1,6 +1,6 @@
 # Tomtgräns i Amsterdam på logisk svenska
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le)
 
@@ -34,7 +34,7 @@ Utfallet **checked** bekräftar att den fiktiva regeln passar det första ärend
 
 ```sh
 node bin/eyemind.js examples/amsterdam-property-boundary-sv.le
-node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-sv-le.js examples/amsterdam-property-boundary-sv.le
+node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-sv-le.jsonld examples/amsterdam-property-boundary-sv.le
 ```
 
 Ändra postnumret för `ytterträd` från 1019 till 1018. Det lokala avståndet på en meter gäller då i båda ärendena.

@@ -1,0 +1,196 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['philosophy', 'russell'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['philosophy', 1])"
+    },
+    {
+      "@type": "Step",
+      "fact": "examiner('philosophy', 'russell')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Course",
+          "value": "'philosophy'"
+        },
+        {
+          "variable": "Person",
+          "value": "'russell'"
+        }
+      ],
+      "uses": [
+        "teacher('philosophy', 'russell')",
+        "not(student('russell'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "student('wittgenstein')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Course",
+          "value": "'philosophy'"
+        },
+        {
+          "variable": "Person",
+          "value": "'wittgenstein'"
+        }
+      ],
+      "uses": [
+        "participant('philosophy', 'wittgenstein')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "examiners('philosophy', 1)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Course",
+          "value": "'philosophy'"
+        },
+        {
+          "variable": "Person",
+          "value": "'wittgenstein'"
+        },
+        {
+          "variable": "Examiner__0",
+          "value": "A"
+        },
+        {
+          "variable": "_1",
+          "value": "[['russell']]"
+        },
+        {
+          "variable": "_2",
+          "value": "[['russell']]"
+        },
+        {
+          "variable": "_3",
+          "value": "1"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "participant('philosophy', 'wittgenstein')",
+        "findall_sorted([A], examiner('philosophy', A), [['russell']])",
+        "struct('$pl:distinct', [['russell']], [['russell']])",
+        "struct('$pl:count', [['russell']], 1)",
+        "unify(1, 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "examiner(B, C)",
+      "facts": [
+        "examiner('philosophy', 'russell')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "student(B)",
+      "facts": [
+        "student('wittgenstein')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "examiners(B, C)",
+      "facts": [
+        "examiners('philosophy', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['philosophy', 'russell'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "examiner(C, D)",
+      "answers": [
+        "examiner('philosophy', 'russell')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "student('russell')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "student('wittgenstein')",
+      "answers": [
+        "student('wittgenstein')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "examiner('philosophy', _4)",
+      "answers": [
+        "examiner('philosophy', 'russell')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [F, G])",
+      "answers": [
+        "struct('$pl:answer', 2, ['philosophy', 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "examiners(H, I)",
+      "answers": [
+        "examiners('philosophy', 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "examiner('philosophy', J)",
+      "answers": [
+        "examiner('philosophy', 'russell')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [['russell']], _10)",
+      "answers": [
+        "struct('$pl:distinct', [['russell']], [['russell']])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['russell']], _11)",
+      "answers": [
+        "struct('$pl:count', [['russell']], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [['russell']], 0, M)",
+      "answers": [
+        "struct('$pl:count', [['russell']], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:count', [], 1, N)",
+      "answers": [
+        "struct('$pl:count', [], 1, 1)"
+      ]
+    }
+  ]
+}

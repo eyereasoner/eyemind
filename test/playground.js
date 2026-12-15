@@ -8,6 +8,7 @@ import { loadCases } from '../conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { loadCases as loadJrlCases } from '../jrl-conformance/run.js';
+import { documentTerms, jrlToProof, proofToJrl } from '../src/jrl-proofs.js';
 import { writeJsonLdRules } from '../src/jsonld-rules.js';
 import { loadText } from '../src/lang.js';
 import { artifactPath, readManifest, sourceFiles } from '../tools/corpus.js';
@@ -458,7 +459,7 @@ export const tests = [
       assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'));
       await p.select('mode', '--prove-and-check');
       await p.run();
-      assert.equal(await p.output(), readFileSync(artifactPath('check', entry), 'utf8'));
+      assert.equal(await p.output(), documentTerms(readFileSync(artifactPath('check', entry), 'utf8')));
     }
   }],
   ['the Prolog editor colors its comments, quotes, variables and operators', async (page, base) => {
@@ -818,7 +819,7 @@ vraag scores is:
       }
       await p.run();
       assert.match(await p.status(), /^Done · exit 0/, name);
-      assert.equal(await p.output(), readFileSync(new URL(`../examples/check/${name}.js`, import.meta.url), 'utf8'), name);
+      assert.equal(await p.output(), documentTerms(readFileSync(new URL(`../examples/check/${name}.jsonld`, import.meta.url), 'utf8')), name);
       await p.select('mode', '');
     }
   }],
@@ -843,10 +844,10 @@ vraag scores is:
     await p.run();
     assert.equal(await p.output(), output);
     await p.select('mode', '--check-proof');
-    await p.type('proof-input', readFileSync(new URL('../examples/proof/message-alerts-n3.js', import.meta.url), 'utf8'));
+    await p.type('proof-input', readFileSync(new URL('../examples/proof/message-alerts-n3.jsonld', import.meta.url), 'utf8'));
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
-    assert.equal(await p.output(), readFileSync(new URL('../examples/check/message-alerts-n3.js', import.meta.url), 'utf8'));
+    assert.equal(await p.output(), documentTerms(readFileSync(new URL('../examples/check/message-alerts-n3.jsonld', import.meta.url), 'utf8')));
     await p.select('mode', '');
   }],
 
@@ -888,7 +889,7 @@ vraag scores is:
       await p.select('mode', '--proof');
       await p.run();
       const document = await p.output();
-      assert.equal(document, readFileSync(artifactPath('proof', entry), 'utf8'));
+      assert.equal(jrlToProof(proofToJrl(document)), jrlToProof(readFileSync(artifactPath('proof', entry), 'utf8')));
       await page.evaluate(`(() => {
         HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
         document.getElementById('save-output').click();
@@ -899,7 +900,7 @@ vraag scores is:
       await p.type('proof-input', document);
       await p.run();
       assert.match(await p.status(), /^Done · exit 0/);
-      assert.equal(await p.output(), readFileSync(artifactPath('check', entry), 'utf8'));
+      assert.equal(await p.output(), documentTerms(readFileSync(artifactPath('check', entry), 'utf8')));
     }
     await p.select('mode', '');
   }],
@@ -976,7 +977,7 @@ query(or(q(X), r(X)))`));
     await p.select('mode', '--prove-and-check');
     assert.ok(await page.evaluate("document.getElementById('proof-panel').hidden"));
     await p.run();
-    assert.equal(await p.output(), readFileSync(new URL('../examples/check/socrates.js', import.meta.url), 'utf8'));
+    assert.equal(await p.output(), documentTerms(readFileSync(new URL('../examples/check/socrates.jsonld', import.meta.url), 'utf8')));
     assert.match(await p.output(), /Proof check \(LS-SPEC 11\.2-11\.6\):/);
     assert.match(await p.output(), /Call tables: every consulted table matches its one-level expansion/);
     assert.match(await p.output(), /Evidence: every recorded step, call table and listing is used/);
@@ -1123,7 +1124,7 @@ query(or(q(X), r(X)))`));
     }
     await page.command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(1) a')].map(a => a.getAttribute('href'))"),
-      ['../LS-SPEC', '../LE-SPEC', '../PL-SPEC', '../JRL-SPEC']);
+      ['../LS-SPEC', '../LE-SPEC', '../PL-SPEC']);
     assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Book').getAttribute('href')"), '../BOOK');
 
     const ready = (count) => p.until(`document.querySelectorAll('.cases > li').length === ${count} && !document.getElementById('run').disabled`, 'conformance cases');
@@ -1185,7 +1186,8 @@ query(or(q(X), r(X)))`));
     assert.equal(await page.evaluate('location.search'), '?suite=jrl');
     assert.equal(await page.evaluate("document.getElementById('suite-title').textContent"), 'JSON-LD Rules (JRL) conformance');
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'JSON-LD Rules');
-    assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => node.textContent.startsWith('References: JRL-SPEC.'))"));
+    assert.equal(await page.evaluate("document.getElementById('suite-spec').getAttribute('href')"), '../LS-SPEC#15-json-ld-notation');
+    assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => node.textContent.startsWith('References: LS-SPEC.'))"));
     await runSample('isomorphic quotes', jrlCount);
     await p.follow('nav a[href="./"]', base);
     await p.until("document.getElementById('input') && !document.getElementById('run').disabled", 'return to the playground');

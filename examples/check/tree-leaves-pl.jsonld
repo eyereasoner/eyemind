@@ -1,0 +1,19 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 7,
+  "steps": 86,
+  "answers": [
+    "struct('$pl:answer', 3, [['pear', 'packed']])",
+    "struct('$pl:check', 6)",
+    "struct('$pl:answer', 2, [['plum', 'plum'], ['plum', 'plum']])",
+    "struct('$pl:check', 5)",
+    "struct('$pl:answer', 1, [['pear', 'quince', 'plum'], ['pear', 'quince', 'plum']])",
+    "struct('$pl:check', 4)",
+    "struct('$pl:check', 7)"
+  ],
+  "halted": false,
+  "failures": []
+}

@@ -1,0 +1,473 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-ouverts', 'dossier-ouvert', 'élevé-et-faux', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-ouverts', 'dossier-ouvert', 'élevé-ou-vrai', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'loyer-élevé', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'loyer-majoré', 750)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'non-élevé', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'classe-loyer', 'élevée')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'élevé-et-faux', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'élevé-ou-vrai', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'élevé-et-connu', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'élevé-ou-inconnu', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'loyer-égal-partenaire', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'listes-égales', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'liste-dans-listes', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'ensembles-égaux', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statut-registre', 'champs-ouverts', 'dossier-ouvert', 'décision', 'absent')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statut-registre', 'champs-ouverts', 'dossier-ouvert', 'code-partenaire', 'connu')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statut-registre', 'champs-ouverts', 'dossier-ouvert', 'loyer', 'inconnu')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statut-registre', 'champs-ouverts', 'dossier-ouvert', 'loyer-partenaire', 'inconnu')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statut-registre', 'champs-remplis', 'dossier-complet', 'décision', 'absent')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statut-registre', 'champs-remplis', 'dossier-complet', 'loyer', 'connu')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statut-registre', 'champs-remplis', 'dossier-complet', 'loyer-partenaire', 'connu')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'statut-registre', 'champs-remplis', 'dossier-complet', 'code-partenaire', 'connu')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'listes-égales', 'loyer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'liste-dans-listes', 'loyer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'ensembles-égaux', 'loyer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'loyer-élevé', 'loyer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'loyer-majoré', 'loyer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'non-élevé', 'loyer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'classe-loyer', 'loyer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'loyer-égal-partenaire', 'loyer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'loyer-égal-partenaire', 'loyer-partenaire')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'élevé-et-connu', 'loyer')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'élevé-ou-inconnu', 'loyer')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'statut-registre', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'statut-registre', 'champs-ouverts', 'dossier-ouvert', 'décision', 'absent')",
+        "struct('le:answer', 'statut-registre', 'champs-ouverts', 'dossier-ouvert', 'code-partenaire', 'connu')",
+        "struct('le:answer', 'statut-registre', 'champs-ouverts', 'dossier-ouvert', 'loyer', 'inconnu')",
+        "struct('le:answer', 'statut-registre', 'champs-ouverts', 'dossier-ouvert', 'loyer-partenaire', 'inconnu')",
+        "struct('le:answer', 'statut-registre', 'champs-remplis', 'dossier-complet', 'décision', 'absent')",
+        "struct('le:answer', 'statut-registre', 'champs-remplis', 'dossier-complet', 'loyer', 'connu')",
+        "struct('le:answer', 'statut-registre', 'champs-remplis', 'dossier-complet', 'loyer-partenaire', 'connu')",
+        "struct('le:answer', 'statut-registre', 'champs-remplis', 'dossier-complet', 'code-partenaire', 'connu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_pour_le_statut_de_registre('champs-ouverts', E, F, G)",
+      "answers": [
+        "a_pour_le_statut_de_registre('champs-ouverts', 'dossier-ouvert', 'décision', 'absent')",
+        "a_pour_le_statut_de_registre('champs-ouverts', 'dossier-ouvert', 'code-partenaire', 'connu')",
+        "a_pour_le_statut_de_registre('champs-ouverts', 'dossier-ouvert', 'loyer', 'inconnu')",
+        "a_pour_le_statut_de_registre('champs-ouverts', 'dossier-ouvert', 'loyer-partenaire', 'inconnu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_statut_de_registre#1', 'champs-ouverts', 'dossier-ouvert', 'loyer', 'connu')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_statut_de_registre#1', 'champs-ouverts', 'dossier-ouvert', 'loyer', 'absent')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_statut_de_registre#1', 'champs-ouverts', 'dossier-ouvert', 'loyer-partenaire', 'connu')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_statut_de_registre#1', 'champs-ouverts', 'dossier-ouvert', 'loyer-partenaire', 'absent')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_statut_de_registre#1', 'champs-ouverts', 'dossier-ouvert', 'code-partenaire', 'connu')",
+      "answers": [
+        "struct('a_pour_le_statut_de_registre#1', 'champs-ouverts', 'dossier-ouvert', 'code-partenaire', 'connu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_statut_de_registre#1', 'champs-ouverts', 'dossier-ouvert', 'décision', 'connu')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_statut_de_registre#1', 'champs-ouverts', 'dossier-ouvert', 'décision', 'absent')",
+      "answers": [
+        "struct('a_pour_le_statut_de_registre#1', 'champs-ouverts', 'dossier-ouvert', 'décision', 'absent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_pour_le_statut_de_registre('champs-remplis', E, F, G)",
+      "answers": [
+        "a_pour_le_statut_de_registre('champs-remplis', 'dossier-complet', 'décision', 'absent')",
+        "a_pour_le_statut_de_registre('champs-remplis', 'dossier-complet', 'loyer', 'connu')",
+        "a_pour_le_statut_de_registre('champs-remplis', 'dossier-complet', 'loyer-partenaire', 'connu')",
+        "a_pour_le_statut_de_registre('champs-remplis', 'dossier-complet', 'code-partenaire', 'connu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_statut_de_registre#1', 'champs-remplis', 'dossier-complet', 'loyer', 'connu')",
+      "answers": [
+        "struct('a_pour_le_statut_de_registre#1', 'champs-remplis', 'dossier-complet', 'loyer', 'connu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_statut_de_registre#1', 'champs-remplis', 'dossier-complet', 'loyer-partenaire', 'connu')",
+      "answers": [
+        "struct('a_pour_le_statut_de_registre#1', 'champs-remplis', 'dossier-complet', 'loyer-partenaire', 'connu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_statut_de_registre#1', 'champs-remplis', 'dossier-complet', 'code-partenaire', 'connu')",
+      "answers": [
+        "struct('a_pour_le_statut_de_registre#1', 'champs-remplis', 'dossier-complet', 'code-partenaire', 'connu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_statut_de_registre#1', 'champs-remplis', 'dossier-complet', 'décision', 'connu')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_statut_de_registre#1', 'champs-remplis', 'dossier-complet', 'décision', 'absent')",
+      "answers": [
+        "struct('a_pour_le_statut_de_registre#1', 'champs-remplis', 'dossier-complet', 'décision', 'absent')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'valeurs', H, I, J, K)",
+      "answers": [
+        "struct('le:answer', 'valeurs', 'champs-ouverts', 'dossier-ouvert', 'élevé-et-faux', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valeurs', 'champs-ouverts', 'dossier-ouvert', 'élevé-ou-vrai', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'loyer-élevé', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'loyer-majoré', 750)",
+        "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'non-élevé', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'classe-loyer', 'élevée')",
+        "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'élevé-et-faux', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'élevé-ou-vrai', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'élevé-et-connu', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'élevé-ou-inconnu', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'loyer-égal-partenaire', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'listes-égales', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'liste-dans-listes', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "struct('le:answer', 'valeurs', 'champs-remplis', 'dossier-complet', 'ensembles-égaux', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "obtient_pour_la_valeur('champs-ouverts', L, M, N)",
+      "answers": [
+        "obtient_pour_la_valeur('champs-ouverts', 'dossier-ouvert', 'élevé-et-faux', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "obtient_pour_la_valeur('champs-ouverts', 'dossier-ouvert', 'élevé-ou-vrai', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "obtient_pour_la_valeur('champs-ouverts', O, 'loyer-élevé', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "obtient_pour_la_valeur('champs-ouverts', P, 'loyer-élevé', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_test_la_vérité', 'champs-ouverts', Q, 'auto-égal', R)",
+      "answers": [
+        "struct('a_pour_le_test_la_vérité', 'champs-ouverts', 'dossier-ouvert', 'auto-égal', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_test_la_vérité', 'champs-ouverts', Q, 'auto-différent', R)",
+      "answers": [
+        "struct('a_pour_le_test_la_vérité', 'champs-ouverts', 'dossier-ouvert', 'auto-différent', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "obtient_pour_la_valeur('champs-ouverts', 'dossier-ouvert', 'loyer-élevé', S)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "obtient_pour_la_valeur('champs-remplis', L, M, N)",
+      "answers": [
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'loyer-élevé', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'loyer-majoré', 750)",
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'non-élevé', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'classe-loyer', 'élevée')",
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'élevé-et-faux', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'élevé-ou-vrai', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'élevé-et-connu', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'élevé-ou-inconnu', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'loyer-égal-partenaire', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'listes-égales', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'liste-dans-listes', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'ensembles-égaux', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "obtient_pour_la_valeur('champs-remplis', T, 'loyer-élevé', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "obtient_pour_la_valeur('champs-remplis', U, 'loyer-élevé', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": [
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'loyer-élevé', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_test_la_vérité', 'champs-remplis', V, 'auto-égal', W)",
+      "answers": [
+        "struct('a_pour_le_test_la_vérité', 'champs-remplis', 'dossier-complet', 'auto-égal', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('a_pour_le_test_la_vérité', 'champs-remplis', V, 'auto-différent', W)",
+      "answers": [
+        "struct('a_pour_le_test_la_vérité', 'champs-remplis', 'dossier-complet', 'auto-différent', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'loyer-élevé', X)",
+      "answers": [
+        "obtient_pour_la_valeur('champs-remplis', 'dossier-complet', 'loyer-élevé', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'manquants', Y, Z, A1, B1)",
+      "answers": [
+        "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'listes-égales', 'loyer')",
+        "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'liste-dans-listes', 'loyer')",
+        "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'ensembles-égaux', 'loyer')",
+        "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'loyer-élevé', 'loyer')",
+        "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'loyer-majoré', 'loyer')",
+        "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'non-élevé', 'loyer')",
+        "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'classe-loyer', 'loyer')",
+        "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'loyer-égal-partenaire', 'loyer')",
+        "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'loyer-égal-partenaire', 'loyer-partenaire')",
+        "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'élevé-et-connu', 'loyer')",
+        "struct('le:answer', 'manquants', 'champs-ouverts', 'dossier-ouvert', 'élevé-ou-inconnu', 'loyer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('laisse_ouverte_pour_la_donnée', 'champs-ouverts', C1, D1, E1)",
+      "answers": [
+        "struct('laisse_ouverte_pour_la_donnée', 'champs-ouverts', 'dossier-ouvert', 'listes-égales', 'loyer')",
+        "struct('laisse_ouverte_pour_la_donnée', 'champs-ouverts', 'dossier-ouvert', 'liste-dans-listes', 'loyer')",
+        "struct('laisse_ouverte_pour_la_donnée', 'champs-ouverts', 'dossier-ouvert', 'ensembles-égaux', 'loyer')",
+        "struct('laisse_ouverte_pour_la_donnée', 'champs-ouverts', 'dossier-ouvert', 'loyer-élevé', 'loyer')",
+        "struct('laisse_ouverte_pour_la_donnée', 'champs-ouverts', 'dossier-ouvert', 'loyer-majoré', 'loyer')",
+        "struct('laisse_ouverte_pour_la_donnée', 'champs-ouverts', 'dossier-ouvert', 'non-élevé', 'loyer')",
+        "struct('laisse_ouverte_pour_la_donnée', 'champs-ouverts', 'dossier-ouvert', 'classe-loyer', 'loyer')",
+        "struct('laisse_ouverte_pour_la_donnée', 'champs-ouverts', 'dossier-ouvert', 'loyer-égal-partenaire', 'loyer')",
+        "struct('laisse_ouverte_pour_la_donnée', 'champs-ouverts', 'dossier-ouvert', 'loyer-égal-partenaire', 'loyer-partenaire')",
+        "struct('laisse_ouverte_pour_la_donnée', 'champs-ouverts', 'dossier-ouvert', 'élevé-et-connu', 'loyer')",
+        "struct('laisse_ouverte_pour_la_donnée', 'champs-ouverts', 'dossier-ouvert', 'élevé-ou-inconnu', 'loyer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "requiert('champs-ouverts', F1, G1)",
+      "answers": [
+        "requiert('champs-ouverts', 'listes-égales', 'loyer')",
+        "requiert('champs-ouverts', 'liste-dans-listes', 'loyer')",
+        "requiert('champs-ouverts', 'ensembles-égaux', 'loyer')",
+        "requiert('champs-ouverts', 'listes-égales', 'code-partenaire')",
+        "requiert('champs-ouverts', 'liste-dans-listes', 'code-partenaire')",
+        "requiert('champs-ouverts', 'ensembles-égaux', 'code-partenaire')",
+        "requiert('champs-ouverts', 'loyer-élevé', 'loyer')",
+        "requiert('champs-ouverts', 'loyer-majoré', 'loyer')",
+        "requiert('champs-ouverts', 'non-élevé', 'loyer')",
+        "requiert('champs-ouverts', 'classe-loyer', 'loyer')",
+        "requiert('champs-ouverts', 'loyer-égal-partenaire', 'loyer')",
+        "requiert('champs-ouverts', 'loyer-égal-partenaire', 'loyer-partenaire')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_pour_le_statut_de_registre('champs-ouverts', H1, 'loyer', 'inconnu')",
+      "answers": [
+        "a_pour_le_statut_de_registre('champs-ouverts', 'dossier-ouvert', 'loyer', 'inconnu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_pour_le_statut_de_registre('champs-ouverts', H1, 'code-partenaire', 'inconnu')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_pour_le_statut_de_registre('champs-ouverts', H1, 'loyer-partenaire', 'inconnu')",
+      "answers": [
+        "a_pour_le_statut_de_registre('champs-ouverts', 'dossier-ouvert', 'loyer-partenaire', 'inconnu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_pour_le_statut_de_registre('champs-ouverts', 'dossier-ouvert', 'loyer', 'inconnu')",
+      "answers": [
+        "a_pour_le_statut_de_registre('champs-ouverts', 'dossier-ouvert', 'loyer', 'inconnu')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('laisse_ouverte_pour_la_donnée', 'champs-remplis', C1, D1, E1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "requiert('champs-remplis', I1, J1)",
+      "answers": [
+        "requiert('champs-remplis', 'listes-égales', 'loyer')",
+        "requiert('champs-remplis', 'liste-dans-listes', 'loyer')",
+        "requiert('champs-remplis', 'ensembles-égaux', 'loyer')",
+        "requiert('champs-remplis', 'listes-égales', 'code-partenaire')",
+        "requiert('champs-remplis', 'liste-dans-listes', 'code-partenaire')",
+        "requiert('champs-remplis', 'ensembles-égaux', 'code-partenaire')",
+        "requiert('champs-remplis', 'loyer-élevé', 'loyer')",
+        "requiert('champs-remplis', 'loyer-majoré', 'loyer')",
+        "requiert('champs-remplis', 'non-élevé', 'loyer')",
+        "requiert('champs-remplis', 'classe-loyer', 'loyer')",
+        "requiert('champs-remplis', 'loyer-égal-partenaire', 'loyer')",
+        "requiert('champs-remplis', 'loyer-égal-partenaire', 'loyer-partenaire')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_pour_le_statut_de_registre('champs-remplis', K1, 'loyer', 'inconnu')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_pour_le_statut_de_registre('champs-remplis', K1, 'code-partenaire', 'inconnu')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_pour_le_statut_de_registre('champs-remplis', K1, 'loyer-partenaire', 'inconnu')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_pour_le_statut_de_registre('champs-remplis', 'dossier-complet', 'loyer', 'inconnu')",
+      "answers": []
+    }
+  ]
+}

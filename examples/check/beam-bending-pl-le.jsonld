@@ -1,0 +1,20 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 8,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'naprężenia', 'obciążenia', 'lekka półka', 8333.333333333334)",
+    "struct('le:answer', 'naprężenia', 'obciążenia', 'belka podłogowa', 11250)",
+    "struct('le:answer', 'naprężenia', 'obciążenia', 'belka przeciążona', 22500)",
+    "struct('le:answer', 'naprężenia', 'obciążenia', 'wyższa belka', 5000)",
+    "struct('le:answer', 'oceny', 'obciążenia', 'lekka półka', 'w granicach')",
+    "struct('le:answer', 'oceny', 'obciążenia', 'belka podłogowa', 'w granicach')",
+    "struct('le:answer', 'oceny', 'obciążenia', 'wyższa belka', 'w granicach')",
+    "struct('le:answer', 'oceny', 'obciążenia', 'belka przeciążona', 'powyżej granicy')"
+  ],
+  "halted": false,
+  "failures": []
+}

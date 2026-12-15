@@ -1,6 +1,6 @@
 # Números alcanzables
 
-[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/reachable-number-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachable-number-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachable-number-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachable-number-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=reachable-number-es-le)
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/reachable-number-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachable-number-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachable-number-es-le.jsonld) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachable-number-es-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=reachable-number-es-le)
 
 [Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-en-le)
 
@@ -30,5 +30,5 @@ El veredicto **checked** confirma la derivación de 3 a partir de 0.
 
 ```sh
 node bin/eyemind.js --tabling examples/reachable-number-es.le
-node bin/eyemind.js --check-proof examples/proof/reachable-number-es-le.js --tabling examples/reachable-number-es.le
+node bin/eyemind.js --check-proof examples/proof/reachable-number-es-le.jsonld --tabling examples/reachable-number-es.le
 ```

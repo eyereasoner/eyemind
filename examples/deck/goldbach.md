@@ -2,7 +2,7 @@
 
 *A famous unsolved question, tested on numbers up to 33 million.*
 
-[goldbach.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/goldbach.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/goldbach.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/goldbach.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/goldbach.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=goldbach)
+[goldbach.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/goldbach.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/goldbach.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/goldbach.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/goldbach.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=goldbach)
 
 ---
 

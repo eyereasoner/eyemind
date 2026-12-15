@@ -1,0 +1,201 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'najszybsze', 'miasto', ['atrium', 'biblioteka', 'port'], 10)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'najszybsze', 'miasto', ['atrium', 'ogród', 'port'], 10)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'najszybsze', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'najszybsze', 'miasto', ['atrium', 'biblioteka', 'port'], 10)",
+        "struct('le:answer', 'najszybsze', 'miasto', ['atrium', 'ogród', 'port'], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('jest_najszybszą_trasą_od_do_w_minut', 'miasto', D, 'atrium', 'port', E)",
+      "answers": [
+        "struct('jest_najszybszą_trasą_od_do_w_minut', 'miasto', ['atrium', 'biblioteka', 'port'], 'atrium', 'port', 10)",
+        "struct('jest_najszybszą_trasą_od_do_w_minut', 'miasto', ['atrium', 'ogród', 'port'], 'atrium', 'port', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', F, 'atrium', 'port', G, 4)",
+      "answers": [
+        "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', ['atrium', 'port'], 'atrium', 'port', 15, 4)",
+        "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', ['atrium', 'biblioteka', 'port'], 'atrium', 'port', 10, 4)",
+        "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', ['atrium', 'ogród', 'port'], 'atrium', 'port', 10, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', H, 'biblioteka', 'port', I, 3)",
+      "answers": [
+        "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', ['biblioteka', 'port'], 'biblioteka', 'port', 6, 3)",
+        "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', ['biblioteka', 'atrium', 'port'], 'biblioteka', 'port', 17, 3)",
+        "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', ['biblioteka', 'atrium', 'ogród', 'port'], 'biblioteka', 'port', 12, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', J, 'port', 'port', K, 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', J, 'atrium', 'port', K, 2)",
+      "answers": [
+        "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', ['atrium', 'port'], 'atrium', 'port', 15, 2)",
+        "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', ['atrium', 'biblioteka', 'port'], 'atrium', 'port', 10, 2)",
+        "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', ['atrium', 'ogród', 'port'], 'atrium', 'port', 10, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', L, 'biblioteka', 'port', M, 1)",
+      "answers": [
+        "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', ['biblioteka', 'port'], 'biblioteka', 'port', 6, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['biblioteka', 'port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', L, 'ogród', 'port', M, 1)",
+      "answers": [
+        "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', ['ogród', 'port'], 'ogród', 'port', 7, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['ogród', 'port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', L, 'port', 'port', M, 1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteka', ['atrium', 'port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteka', ['port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteka', [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteka', ['atrium', 'biblioteka', 'port'])",
+      "answers": [
+        "struct('le:member', 'biblioteka', ['atrium', 'biblioteka', 'port'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteka', ['biblioteka', 'port'])",
+      "answers": [
+        "struct('le:member', 'biblioteka', ['biblioteka', 'port'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteka', ['atrium', 'ogród', 'port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'biblioteka', ['ogród', 'port'])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['biblioteka', 'atrium', 'port'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['biblioteka', 'atrium', 'port'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['atrium', 'port'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['atrium', 'port'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['biblioteka', 'atrium', 'ogród', 'port'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['biblioteka', 'atrium', 'ogród', 'port'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', 'atrium', ['atrium', 'ogród', 'port'])",
+      "answers": [
+        "struct('le:member', 'atrium', ['atrium', 'ogród', 'port'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', H, 'ogród', 'port', I, 3)",
+      "answers": [
+        "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', ['ogród', 'port'], 'ogród', 'port', 7, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('prowadzi_od_do_w_minut_przez_najwyżej_dróg', 'miasto', H, 'port', 'port', I, 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 10, 15], N)",
+      "answers": [
+        "struct('le:min', [10, 10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [10, 15], O)",
+      "answers": [
+        "struct('le:min', [10, 15], 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:min', [15], P)",
+      "answers": [
+        "struct('le:min', [15], 15)"
+      ]
+    }
+  ]
+}

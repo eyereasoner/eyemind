@@ -1,0 +1,274 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'propriedade', 'verde')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'agradável')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'propriedade', 'agradável')"
+    },
+    {
+      "@type": "Step",
+      "fact": "tem_a_propriedade('o Carocha', 'verde')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        },
+        {
+          "variable": "Y",
+          "value": "'verde'"
+        },
+        {
+          "variable": "Z",
+          "value": "'azul'"
+        }
+      ],
+      "uses": [
+        "tem_a_propriedade_ou('o Carocha', 'verde', 'azul')",
+        "exclui_a_propriedade('o Carocha', 'azul')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "tem_a_propriedade_ou('o Carocha', 'verde', 'azul')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        }
+      ],
+      "uses": [
+        "struct('é_um_automóvel', 'o Carocha')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "exclui_a_propriedade('o Carocha', 'azul')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'azul'"
+        },
+        {
+          "variable": "Z",
+          "value": "'belo'"
+        },
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        }
+      ],
+      "uses": [
+        "implica('azul', 'belo')",
+        "exclui_a_propriedade('o Carocha', 'belo')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "exclui_a_propriedade('o Carocha', 'belo')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        }
+      ],
+      "uses": [
+        "struct('é_um_automóvel', 'o Carocha')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "tem_a_propriedade('o Carocha', 'agradável')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        },
+        {
+          "variable": "Y",
+          "value": "'agradável'"
+        },
+        {
+          "variable": "Z",
+          "value": "'bonito'"
+        }
+      ],
+      "uses": [
+        "tem_a_propriedade_ou('o Carocha', 'agradável', 'bonito')",
+        "exclui_a_propriedade('o Carocha', 'bonito')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "tem_a_propriedade_ou('o Carocha', 'agradável', 'bonito')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        },
+        {
+          "variable": "W",
+          "value": "'verde'"
+        },
+        {
+          "variable": "Y",
+          "value": "'agradável'"
+        },
+        {
+          "variable": "Z",
+          "value": "'bonito'"
+        }
+      ],
+      "uses": [
+        "tem_a_propriedade('o Carocha', 'verde')",
+        "implica_ou('verde', 'agradável', 'bonito')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "exclui_a_propriedade('o Carocha', 'bonito')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'bonito'"
+        },
+        {
+          "variable": "Z",
+          "value": "'belo'"
+        },
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        }
+      ],
+      "uses": [
+        "implica('bonito', 'belo')",
+        "exclui_a_propriedade('o Carocha', 'belo')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "tem_a_propriedade(A, B)",
+      "facts": [
+        "tem_a_propriedade('o Carocha', 'verde')",
+        "tem_a_propriedade('o Carocha', 'agradável')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "tem_a_propriedade_ou(A, B, C)",
+      "facts": [
+        "tem_a_propriedade_ou('o Carocha', 'verde', 'azul')",
+        "tem_a_propriedade_ou('o Carocha', 'agradável', 'bonito')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "exclui_a_propriedade(A, B)",
+      "facts": [
+        "exclui_a_propriedade('o Carocha', 'belo')",
+        "exclui_a_propriedade('o Carocha', 'bonito')",
+        "exclui_a_propriedade('o Carocha', 'azul')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'agradável')",
+      "answers": [
+        "struct('le:answer', 'agradável')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_agradável', 'o Carocha')",
+      "answers": [
+        "struct('é_agradável', 'o Carocha')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_a_propriedade('o Carocha', 'agradável')",
+      "answers": [
+        "tem_a_propriedade('o Carocha', 'agradável')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_a_propriedade_ou(A, B, C)",
+      "answers": [
+        "tem_a_propriedade_ou('o Carocha', 'verde', 'azul')",
+        "tem_a_propriedade_ou('o Carocha', 'agradável', 'bonito')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "exclui_a_propriedade('o Carocha', 'azul')",
+      "answers": [
+        "exclui_a_propriedade('o Carocha', 'azul')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "exclui_a_propriedade('o Carocha', 'bonito')",
+      "answers": [
+        "exclui_a_propriedade('o Carocha', 'bonito')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "exclui_a_propriedade('o Carocha', 'verde')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "exclui_a_propriedade('o Carocha', 'agradável')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_a_propriedade(D, E)",
+      "answers": [
+        "tem_a_propriedade('o Carocha', 'verde')",
+        "tem_a_propriedade('o Carocha', 'agradável')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "exclui_a_propriedade(F, 'belo')",
+      "answers": [
+        "exclui_a_propriedade('o Carocha', 'belo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'propriedade', G)",
+      "answers": [
+        "struct('le:answer', 'propriedade', 'verde')",
+        "struct('le:answer', 'propriedade', 'agradável')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tem_a_propriedade('o Carocha', H)",
+      "answers": [
+        "tem_a_propriedade('o Carocha', 'verde')",
+        "tem_a_propriedade('o Carocha', 'agradável')"
+      ]
+    }
+  ]
+}

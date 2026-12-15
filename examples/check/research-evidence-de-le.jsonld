@@ -1,0 +1,21 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 9,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'Berichte', 'Publikationsverlauf', 'Pilotbericht', 'Abkühlung', 'Dachpilot', date(2026, 2, 10))",
+    "struct('le:answer', 'Berichte', 'Publikationsverlauf', 'Pilotbericht', 'Abkühlung', 'Dachpilot', date(2026, 3, 10))",
+    "struct('le:answer', 'Berichte', 'Publikationsverlauf', 'Replikationsbericht', 'unklarer-Effekt', 'Dachreplikation', date(2026, 3, 10))",
+    "struct('le:answer', 'Berichte', 'Publikationsverlauf', 'Pilotbericht', 'Abkühlung', 'Dachpilot', date(2026, 4, 10))",
+    "struct('le:answer', 'Berichte', 'Publikationsverlauf', 'Korrekturbericht', 'Abkühlung', 'Dachreplikation', date(2026, 4, 10))",
+    "struct('le:answer', 'Bewertungen', 'Publikationsverlauf', date(2026, 1, 31), 'keine-Befunde')",
+    "struct('le:answer', 'Bewertungen', 'Publikationsverlauf', date(2026, 2, 10), 'vorläufige-Stützung')",
+    "struct('le:answer', 'Bewertungen', 'Publikationsverlauf', date(2026, 3, 10), 'gemischte-Befunde')",
+    "struct('le:answer', 'Bewertungen', 'Publikationsverlauf', date(2026, 4, 10), 'replizierte-Stützung')"
+  ],
+  "halted": false,
+  "failures": []
+}

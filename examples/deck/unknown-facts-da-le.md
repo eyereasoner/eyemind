@@ -2,7 +2,7 @@
 
 *Et tomt felt og et bekræftet fravær har hver sin betydning.*
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-nl-le)
 
@@ -67,7 +67,7 @@ huslejen stadig er åben.
 
 ```sh
 node bin/eyemind.js examples/unknown-facts-da.le
-node bin/eyemind.js --check-proof examples/proof/unknown-facts-da-le.js examples/unknown-facts-da.le
+node bin/eyemind.js --check-proof examples/proof/unknown-facts-da-le.jsonld examples/unknown-facts-da.le
 ```
 
 Giv den åbne sag et huslejebeløb. Så følger blandt andet

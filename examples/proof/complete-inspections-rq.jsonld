@@ -1,0 +1,132 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "sparql_ask('false')"
+    },
+    {
+      "@type": "Step",
+      "fact": "sparql_ask('false')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": "A"
+        },
+        {
+          "variable": "R_3",
+          "value": "B"
+        },
+        {
+          "variable": "Rows",
+          "value": "[]"
+        },
+        {
+          "variable": "B",
+          "value": "'false'"
+        }
+      ],
+      "uses": [
+        "findall_sorted([], and(once(or(and('sparql_1', unify(A, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))), unify(A, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean'))))), srl_true(A), once(or(and('sparql_3', unify(B, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))), unify(B, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))))), srl_true(B)), [])",
+        "sparql_nonempty([], 'false')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sparql_ask(C)",
+      "facts": [
+        "sparql_ask('false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_ask(A)",
+      "answers": [
+        "sparql_ask('false')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "'sparql_1'",
+      "answers": [
+        "'sparql_1'",
+        "'sparql_1'",
+        "'sparql_1'"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": [
+        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "answers": [
+        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "answers": [
+        "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _1, C)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "'sparql_3'",
+      "answers": [
+        "'sparql_3'"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_2(iri('https://example.org/workshop#drill'))",
+      "answers": [
+        "sparql_2(iri('https://example.org/workshop#drill'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_true(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_ebv_(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _3, E)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_2(iri('https://example.org/workshop#saw'))",
+      "answers": [
+        "sparql_2(iri('https://example.org/workshop#saw'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sparql_2(iri('https://example.org/workshop#lift'))",
+      "answers": []
+    }
+  ]
+}

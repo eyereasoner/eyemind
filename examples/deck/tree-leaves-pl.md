@@ -2,7 +2,7 @@
 
 *Two recursive definitions list the leaves of a tree in order.*
 
-[tree-leaves-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/tree-leaves-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/tree-leaves-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/tree-leaves-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/tree-leaves-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=tree-leaves-pl)
+[tree-leaves-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/tree-leaves-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/tree-leaves-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/tree-leaves-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/tree-leaves-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=tree-leaves-pl)
 
 ## The question
 
@@ -61,7 +61,7 @@ and the absence of the reversed list for the mixed map.
 
 ```sh
 node bin/eyemind.js examples/tree-leaves-pl.pl
-node bin/eyemind.js --check-proof examples/proof/tree-leaves-pl.js examples/tree-leaves-pl.pl
+node bin/eyemind.js --check-proof examples/proof/tree-leaves-pl.jsonld examples/tree-leaves-pl.pl
 ```
 
 Supply a nonempty tail to a branch and check that `Whole` is

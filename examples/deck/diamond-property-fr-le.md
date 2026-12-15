@@ -1,6 +1,6 @@
 # Propriété du diamant
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-en-le)
 
@@ -36,5 +36,5 @@ Le verdict **checked** confirme que la fermeture répare un arc isolé, conserve
 
 ```sh
 node bin/eyemind.js examples/diamond-property-fr.le
-node bin/eyemind.js --check-proof examples/proof/diamond-property-fr-le.js examples/diamond-property-fr.le
+node bin/eyemind.js --check-proof examples/proof/diamond-property-fr-le.jsonld examples/diamond-property-fr.le
 ```

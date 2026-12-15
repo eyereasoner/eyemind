@@ -1,0 +1,24 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 12,
+  "steps": 12,
+  "answers": [
+    "reachable('a', 'b')",
+    "reachable('b', 'c')",
+    "reachable('c', 'a')",
+    "reachable('c', 'd')",
+    "reachable('a', 'c')",
+    "reachable('b', 'a')",
+    "reachable('b', 'd')",
+    "reachable('c', 'b')",
+    "reachable('a', 'a')",
+    "reachable('a', 'd')",
+    "reachable('b', 'b')",
+    "reachable('c', 'c')"
+  ],
+  "halted": false,
+  "failures": []
+}

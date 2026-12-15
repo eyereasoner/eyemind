@@ -1,0 +1,1325 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['alpha', [item('bolts', 4), item('bolts', 4), item('nuts', 4)]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['beta', [item('washers', 12)]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['empty', []])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, [[4, 4, 4]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['alpha', []])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['beta', [item('washers', 12)]])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['empty', []])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Step",
+      "fact": "pick_list('alpha', [item('bolts', 4), item('bolts', 4), item('nuts', 4)])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "'alpha'"
+        },
+        {
+          "variable": "Product__0",
+          "value": "A"
+        },
+        {
+          "variable": "Quantity__1",
+          "value": "B"
+        },
+        {
+          "variable": "Line__2",
+          "value": "C"
+        },
+        {
+          "variable": "_3",
+          "value": "[[['bolts', 4, 1], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]]"
+        },
+        {
+          "variable": "_4",
+          "value": "[[['bolts', 4, 1], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]]"
+        },
+        {
+          "variable": "_5",
+          "value": "[item('bolts', 4), item('bolts', 4), item('nuts', 4)]"
+        },
+        {
+          "variable": "Items",
+          "value": "[item('bolts', 4), item('bolts', 4), item('nuts', 4)]"
+        }
+      ],
+      "uses": [
+        "order('alpha')",
+        "findall_sorted([[A, B, C], item(A, B)], line('alpha', C, A, B), [[['bolts', 4, 1], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]])",
+        "struct('$pl:distinct', [[['bolts', 4, 1], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]], [[['bolts', 4, 1], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]])",
+        "struct('$pl:items', [[['bolts', 4, 1], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]], [item('bolts', 4), item('bolts', 4), item('nuts', 4)])",
+        "unify([item('bolts', 4), item('bolts', 4), item('nuts', 4)], [item('bolts', 4), item('bolts', 4), item('nuts', 4)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pick_list('beta', [item('washers', 12)])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "'beta'"
+        },
+        {
+          "variable": "Product__0",
+          "value": "A"
+        },
+        {
+          "variable": "Quantity__1",
+          "value": "B"
+        },
+        {
+          "variable": "Line__2",
+          "value": "C"
+        },
+        {
+          "variable": "_3",
+          "value": "[[['washers', 12, 1], item('washers', 12)]]"
+        },
+        {
+          "variable": "_4",
+          "value": "[[['washers', 12, 1], item('washers', 12)]]"
+        },
+        {
+          "variable": "_5",
+          "value": "[item('washers', 12)]"
+        },
+        {
+          "variable": "Items",
+          "value": "[item('washers', 12)]"
+        }
+      ],
+      "uses": [
+        "order('beta')",
+        "findall_sorted([[A, B, C], item(A, B)], line('beta', C, A, B), [[['washers', 12, 1], item('washers', 12)]])",
+        "struct('$pl:distinct', [[['washers', 12, 1], item('washers', 12)]], [[['washers', 12, 1], item('washers', 12)]])",
+        "struct('$pl:items', [[['washers', 12, 1], item('washers', 12)]], [item('washers', 12)])",
+        "unify([item('washers', 12)], [item('washers', 12)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "pick_list('empty', [])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Product__0",
+          "value": "A"
+        },
+        {
+          "variable": "Quantity__1",
+          "value": "B"
+        },
+        {
+          "variable": "Line__2",
+          "value": "C"
+        },
+        {
+          "variable": "_3",
+          "value": "[]"
+        },
+        {
+          "variable": "_4",
+          "value": "[]"
+        },
+        {
+          "variable": "_5",
+          "value": "[]"
+        },
+        {
+          "variable": "Items",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "order('empty')",
+        "findall_sorted([[A, B, C], item(A, B)], line('empty', C, A, B), [])",
+        "struct('$pl:distinct', [], [])",
+        "struct('$pl:items', [], [])",
+        "unify([], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bulk_list('alpha', [])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "'alpha'"
+        },
+        {
+          "variable": "Product__0",
+          "value": "D"
+        },
+        {
+          "variable": "Quantity__1",
+          "value": "E"
+        },
+        {
+          "variable": "Line__2",
+          "value": "F"
+        },
+        {
+          "variable": "_3",
+          "value": "G"
+        },
+        {
+          "variable": "_4",
+          "value": "[]"
+        },
+        {
+          "variable": "_5",
+          "value": "[]"
+        },
+        {
+          "variable": "_6",
+          "value": "[]"
+        },
+        {
+          "variable": "Items",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "order('alpha')",
+        "findall_sorted([[D, E, F], item(D, E)], and(line('alpha', F, D, E), once(or(and(is_number(E), unify(G, E)), struct('$pl:eval', E, G))), ge(G, 10)), [])",
+        "struct('$pl:distinct', [], [])",
+        "struct('$pl:items', [], [])",
+        "unify([], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bulk_list('beta', [item('washers', 12)])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "'beta'"
+        },
+        {
+          "variable": "Product__0",
+          "value": "D"
+        },
+        {
+          "variable": "Quantity__1",
+          "value": "E"
+        },
+        {
+          "variable": "Line__2",
+          "value": "F"
+        },
+        {
+          "variable": "_3",
+          "value": "G"
+        },
+        {
+          "variable": "_4",
+          "value": "[[['washers', 12, 1], item('washers', 12)]]"
+        },
+        {
+          "variable": "_5",
+          "value": "[[['washers', 12, 1], item('washers', 12)]]"
+        },
+        {
+          "variable": "_6",
+          "value": "[item('washers', 12)]"
+        },
+        {
+          "variable": "Items",
+          "value": "[item('washers', 12)]"
+        }
+      ],
+      "uses": [
+        "order('beta')",
+        "findall_sorted([[D, E, F], item(D, E)], and(line('beta', F, D, E), once(or(and(is_number(E), unify(G, E)), struct('$pl:eval', E, G))), ge(G, 10)), [[['washers', 12, 1], item('washers', 12)]])",
+        "struct('$pl:distinct', [[['washers', 12, 1], item('washers', 12)]], [[['washers', 12, 1], item('washers', 12)]])",
+        "struct('$pl:items', [[['washers', 12, 1], item('washers', 12)]], [item('washers', 12)])",
+        "unify([item('washers', 12)], [item('washers', 12)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "bulk_list('empty', [])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Order",
+          "value": "'empty'"
+        },
+        {
+          "variable": "Product__0",
+          "value": "D"
+        },
+        {
+          "variable": "Quantity__1",
+          "value": "E"
+        },
+        {
+          "variable": "Line__2",
+          "value": "F"
+        },
+        {
+          "variable": "_3",
+          "value": "G"
+        },
+        {
+          "variable": "_4",
+          "value": "[]"
+        },
+        {
+          "variable": "_5",
+          "value": "[]"
+        },
+        {
+          "variable": "_6",
+          "value": "[]"
+        },
+        {
+          "variable": "Items",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "order('empty')",
+        "findall_sorted([[D, E, F], item(D, E)], and(line('empty', F, D, E), once(or(and(is_number(E), unify(G, E)), struct('$pl:eval', E, G))), ge(G, 10)), [])",
+        "struct('$pl:distinct', [], [])",
+        "struct('$pl:items', [], [])",
+        "unify([], [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "occurrences(item('bolts', 4), [], 0)",
+      "by": "clause(38)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "item('bolts', 4)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:occurrences/3:bbf', item('bolts', 4), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:occurrences/3:bbf', item('bolts', 4), [])",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Other",
+          "value": "item('nuts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', item('bolts', 4), item('nuts', 4), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:6:1', item('bolts', 4), item('nuts', 4), [])",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Other",
+          "value": "item('nuts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:occurrences/3:bbf', item('bolts', 4), [item('nuts', 4)])",
+        "not_unify(item('bolts', 4), item('nuts', 4))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:occurrences/3:bbf', item('bolts', 4), [item('nuts', 4)])",
+      "by": "clause(41)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[item('nuts', 4)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', item('bolts', 4), [item('nuts', 4)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:1', item('bolts', 4), [item('nuts', 4)])",
+      "by": "clause(39)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[item('nuts', 4)]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:occurrences/3:bbf', item('bolts', 4), [item('bolts', 4), item('nuts', 4)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:occurrences/3:bbf', item('bolts', 4), [item('bolts', 4), item('nuts', 4)])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[item('bolts', 4), item('nuts', 4)]"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 2)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[item('bolts', 4), item('nuts', 4)]"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:occurrences/3:bbb', item('bolts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:occurrences/3:bbb', item('bolts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 2)",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Items",
+          "value": "[item('bolts', 4), item('bolts', 4), item('nuts', 4)]"
+        }
+      ],
+      "uses": [
+        "pick_list('alpha', [item('bolts', 4), item('bolts', 4), item('nuts', 4)])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "occurrences(item('bolts', 4), [item('nuts', 4)], 0)",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Other",
+          "value": "item('nuts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Count",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:6:1', item('bolts', 4), item('nuts', 4), [])",
+        "occurrences(item('bolts', 4), [], 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "occurrences(item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+      "by": "clause(40)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[item('nuts', 4)]"
+        },
+        {
+          "variable": "Before",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', item('bolts', 4), [item('nuts', 4)])",
+        "occurrences(item('bolts', 4), [item('nuts', 4)], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "occurrences(item('bolts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 2)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[item('bolts', 4), item('nuts', 4)]"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        },
+        {
+          "variable": "Before",
+          "value": "1"
+        },
+        {
+          "variable": "_0",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 2)",
+        "occurrences(item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "occurrences(item('nuts', 4), [], 0)",
+      "by": "clause(38)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "item('nuts', 4)"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:occurrences/3:bbf', item('nuts', 4), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:occurrences/3:bbf', item('nuts', 4), [])",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('nuts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', item('nuts', 4), [], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', item('nuts', 4), [], 1)",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('nuts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:occurrences/3:bbb', item('nuts', 4), [item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:occurrences/3:bbb', item('nuts', 4), [item('nuts', 4)], 1)",
+      "by": "clause(37)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('nuts', 4)"
+        },
+        {
+          "variable": "Other",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[item('nuts', 4)]"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', item('nuts', 4), item('bolts', 4), [item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', item('nuts', 4), item('bolts', 4), [item('nuts', 4)], 1)",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('nuts', 4)"
+        },
+        {
+          "variable": "Other",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[item('nuts', 4)]"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:occurrences/3:bbb', item('nuts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+        "not_unify(item('nuts', 4), item('bolts', 4))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:occurrences/3:bbb', item('nuts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+      "by": "clause(37)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('nuts', 4)"
+        },
+        {
+          "variable": "Other",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[item('bolts', 4), item('nuts', 4)]"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', item('nuts', 4), item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:3:1', item('nuts', 4), item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('nuts', 4)"
+        },
+        {
+          "variable": "Other",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[item('bolts', 4), item('nuts', 4)]"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:occurrences/3:bbb', item('nuts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 1)",
+        "not_unify(item('nuts', 4), item('bolts', 4))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:occurrences/3:bbb', item('nuts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 1)",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Items",
+          "value": "[item('bolts', 4), item('bolts', 4), item('nuts', 4)]"
+        }
+      ],
+      "uses": [
+        "pick_list('alpha', [item('bolts', 4), item('bolts', 4), item('nuts', 4)])",
+        "occurrences(item('bolts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "occurrences(item('nuts', 4), [item('nuts', 4)], 1)",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('nuts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        },
+        {
+          "variable": "Before",
+          "value": "0"
+        },
+        {
+          "variable": "_0",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', item('nuts', 4), [], 1)",
+        "occurrences(item('nuts', 4), [], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "occurrences(item('nuts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('nuts', 4)"
+        },
+        {
+          "variable": "Other",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[item('nuts', 4)]"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', item('nuts', 4), item('bolts', 4), [item('nuts', 4)], 1)",
+        "occurrences(item('nuts', 4), [item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "occurrences(item('nuts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 1)",
+      "by": "clause(36)",
+      "bindings": [
+        {
+          "variable": "Item",
+          "value": "item('nuts', 4)"
+        },
+        {
+          "variable": "Other",
+          "value": "item('bolts', 4)"
+        },
+        {
+          "variable": "Rest",
+          "value": "[item('bolts', 4), item('nuts', 4)]"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:3:1', item('nuts', 4), item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+        "occurrences(item('nuts', 4), [item('bolts', 4), item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "pick_list(H, I)",
+      "facts": [
+        "pick_list('alpha', [item('bolts', 4), item('bolts', 4), item('nuts', 4)])",
+        "pick_list('beta', [item('washers', 12)])",
+        "pick_list('empty', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "bulk_list(H, I)",
+      "facts": [
+        "bulk_list('alpha', [])",
+        "bulk_list('beta', [item('washers', 12)])",
+        "bulk_list('empty', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "occurrences(H, I, J)",
+      "facts": [
+        "occurrences(item('bolts', 4), [], 0)",
+        "occurrences(item('bolts', 4), [item('nuts', 4)], 0)",
+        "occurrences(item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+        "occurrences(item('bolts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 2)",
+        "occurrences(item('nuts', 4), [], 0)",
+        "occurrences(item('nuts', 4), [item('nuts', 4)], 1)",
+        "occurrences(item('nuts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+        "occurrences(item('nuts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:occurrences/3:bbb', H, I, J)",
+      "facts": [
+        "struct('$pl:call:occurrences/3:bbb', item('bolts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 2)",
+        "struct('$pl:call:occurrences/3:bbb', item('nuts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 1)",
+        "struct('$pl:call:occurrences/3:bbb', item('nuts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+        "struct('$pl:call:occurrences/3:bbb', item('nuts', 4), [item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:1', H, I, J)",
+      "facts": [
+        "struct('$pl:sup:2:1', item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 2)",
+        "struct('$pl:sup:2:1', item('nuts', 4), [], 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:3:1', H, I, J, K)",
+      "facts": [
+        "struct('$pl:sup:3:1', item('nuts', 4), item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+        "struct('$pl:sup:3:1', item('nuts', 4), item('bolts', 4), [item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:occurrences/3:bbf', H, I)",
+      "facts": [
+        "struct('$pl:call:occurrences/3:bbf', item('bolts', 4), [item('bolts', 4), item('nuts', 4)])",
+        "struct('$pl:call:occurrences/3:bbf', item('bolts', 4), [item('nuts', 4)])",
+        "struct('$pl:call:occurrences/3:bbf', item('bolts', 4), [])",
+        "struct('$pl:call:occurrences/3:bbf', item('nuts', 4), [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:5:1', H, I)",
+      "facts": [
+        "struct('$pl:sup:5:1', item('bolts', 4), [item('nuts', 4)])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:6:1', H, I, J)",
+      "facts": [
+        "struct('$pl:sup:6:1', item('bolts', 4), item('nuts', 4), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A, B])",
+      "answers": [
+        "struct('$pl:answer', 1, ['alpha', [item('bolts', 4), item('bolts', 4), item('nuts', 4)]])",
+        "struct('$pl:answer', 1, ['beta', [item('washers', 12)]])",
+        "struct('$pl:answer', 1, ['empty', []])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pick_list(C, D)",
+      "answers": [
+        "pick_list('alpha', [item('bolts', 4), item('bolts', 4), item('nuts', 4)])",
+        "pick_list('beta', [item('washers', 12)])",
+        "pick_list('empty', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['bolts', 4, 1], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]], _4)",
+      "answers": [
+        "struct('$pl:distinct', [[['bolts', 4, 1], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]], [[['bolts', 4, 1], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['bolts', 4, 3], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]], F)",
+      "answers": [
+        "struct('$pl:distinct', [[['bolts', 4, 3], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]], [[['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]], G)",
+      "answers": [
+        "struct('$pl:distinct', [[['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]], [[['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['nuts', 4, 2], item('nuts', 4)]], H)",
+      "answers": [
+        "struct('$pl:distinct', [[['nuts', 4, 2], item('nuts', 4)]], [[['nuts', 4, 2], item('nuts', 4)]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['bolts', 4, 1], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]], _8)",
+      "answers": [
+        "struct('$pl:items', [[['bolts', 4, 1], item('bolts', 4)], [['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]], [item('bolts', 4), item('bolts', 4), item('nuts', 4)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]], J)",
+      "answers": [
+        "struct('$pl:items', [[['bolts', 4, 3], item('bolts', 4)], [['nuts', 4, 2], item('nuts', 4)]], [item('bolts', 4), item('nuts', 4)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['nuts', 4, 2], item('nuts', 4)]], K)",
+      "answers": [
+        "struct('$pl:items', [[['nuts', 4, 2], item('nuts', 4)]], [item('nuts', 4)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [], L)",
+      "answers": [
+        "struct('$pl:items', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[['washers', 12, 1], item('washers', 12)]], _4)",
+      "answers": [
+        "struct('$pl:distinct', [[['washers', 12, 1], item('washers', 12)]], [[['washers', 12, 1], item('washers', 12)]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[['washers', 12, 1], item('washers', 12)]], _8)",
+      "answers": [
+        "struct('$pl:items', [[['washers', 12, 1], item('washers', 12)]], [item('washers', 12)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [], _4)",
+      "answers": [
+        "struct('$pl:distinct', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [], _8)",
+      "answers": [
+        "struct('$pl:items', [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [M])",
+      "answers": [
+        "struct('$pl:answer', 2, [[4, 4, 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[4, 1, 'bolts'], 4], [[4, 2, 'nuts'], 4], [[4, 3, 'bolts'], 4], [[4, 3, 'bolts'], 4]], _13)",
+      "answers": [
+        "struct('$pl:distinct', [[[4, 1, 'bolts'], 4], [[4, 2, 'nuts'], 4], [[4, 3, 'bolts'], 4], [[4, 3, 'bolts'], 4]], [[[4, 1, 'bolts'], 4], [[4, 2, 'nuts'], 4], [[4, 3, 'bolts'], 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[4, 2, 'nuts'], 4], [[4, 3, 'bolts'], 4], [[4, 3, 'bolts'], 4]], O)",
+      "answers": [
+        "struct('$pl:distinct', [[[4, 2, 'nuts'], 4], [[4, 3, 'bolts'], 4], [[4, 3, 'bolts'], 4]], [[[4, 2, 'nuts'], 4], [[4, 3, 'bolts'], 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[4, 3, 'bolts'], 4], [[4, 3, 'bolts'], 4]], P)",
+      "answers": [
+        "struct('$pl:distinct', [[[4, 3, 'bolts'], 4], [[4, 3, 'bolts'], 4]], [[[4, 3, 'bolts'], 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:distinct', [[[4, 3, 'bolts'], 4]], Q)",
+      "answers": [
+        "struct('$pl:distinct', [[[4, 3, 'bolts'], 4]], [[[4, 3, 'bolts'], 4]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[[4, 1, 'bolts'], 4], [[4, 2, 'nuts'], 4], [[4, 3, 'bolts'], 4]], _17)",
+      "answers": [
+        "struct('$pl:items', [[[4, 1, 'bolts'], 4], [[4, 2, 'nuts'], 4], [[4, 3, 'bolts'], 4]], [4, 4, 4])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[[4, 2, 'nuts'], 4], [[4, 3, 'bolts'], 4]], S)",
+      "answers": [
+        "struct('$pl:items', [[[4, 2, 'nuts'], 4], [[4, 3, 'bolts'], 4]], [4, 4])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:items', [[[4, 3, 'bolts'], 4]], T)",
+      "answers": [
+        "struct('$pl:items', [[[4, 3, 'bolts'], 4]], [4])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [U, V])",
+      "answers": [
+        "struct('$pl:answer', 3, ['alpha', []])",
+        "struct('$pl:answer', 3, ['beta', [item('washers', 12)]])",
+        "struct('$pl:answer', 3, ['empty', []])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bulk_list(W, X)",
+      "answers": [
+        "bulk_list('alpha', [])",
+        "bulk_list('beta', [item('washers', 12)])",
+        "bulk_list('empty', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 4)",
+      "answers": [
+        "struct('$pl:check', 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pick_list('alpha', Y)",
+      "answers": [
+        "pick_list('alpha', [item('bolts', 4), item('bolts', 4), item('nuts', 4)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "occurrences(item('bolts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 2)",
+      "answers": [
+        "occurrences(item('bolts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "occurrences(item('nuts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 1)",
+      "answers": [
+        "occurrences(item('nuts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:occurrences/3:bbb', _25, [], 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:1', A1, B1, C1)",
+      "answers": [
+        "struct('$pl:sup:2:1', item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 2)",
+        "struct('$pl:sup:2:1', item('nuts', 4), [], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "occurrences(item('bolts', 4), [item('bolts', 4), item('nuts', 4)], D1)",
+      "answers": [
+        "occurrences(item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "occurrences(item('nuts', 4), [], D1)",
+      "answers": [
+        "occurrences(item('nuts', 4), [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:3:1', E1, F1, G1, H1)",
+      "answers": [
+        "struct('$pl:sup:3:1', item('nuts', 4), item('bolts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+        "struct('$pl:sup:3:1', item('nuts', 4), item('bolts', 4), [item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "occurrences(item('nuts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+      "answers": [
+        "occurrences(item('nuts', 4), [item('bolts', 4), item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "occurrences(item('nuts', 4), [item('nuts', 4)], 1)",
+      "answers": [
+        "occurrences(item('nuts', 4), [item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:occurrences/3:bbf', _34, [])",
+      "answers": [
+        "struct('$pl:call:occurrences/3:bbf', item('bolts', 4), [])",
+        "struct('$pl:call:occurrences/3:bbf', item('nuts', 4), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:5:1', J1, K1)",
+      "answers": [
+        "struct('$pl:sup:5:1', item('bolts', 4), [item('nuts', 4)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "occurrences(item('bolts', 4), [item('nuts', 4)], L1)",
+      "answers": [
+        "occurrences(item('bolts', 4), [item('nuts', 4)], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:6:1', M1, N1, O1)",
+      "answers": [
+        "struct('$pl:sup:6:1', item('bolts', 4), item('nuts', 4), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "occurrences(item('bolts', 4), [], P1)",
+      "answers": [
+        "occurrences(item('bolts', 4), [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:occurrences/3:bbb', Q1, [Q1, ...R1], S1)",
+      "answers": [
+        "struct('$pl:call:occurrences/3:bbb', item('bolts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 2)",
+        "struct('$pl:call:occurrences/3:bbb', item('nuts', 4), [item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:occurrences/3:bbb', T1, [U1, ...V1], W1)",
+      "answers": [
+        "struct('$pl:call:occurrences/3:bbb', item('bolts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 2)",
+        "struct('$pl:call:occurrences/3:bbb', item('nuts', 4), [item('bolts', 4), item('bolts', 4), item('nuts', 4)], 1)",
+        "struct('$pl:call:occurrences/3:bbb', item('nuts', 4), [item('bolts', 4), item('nuts', 4)], 1)",
+        "struct('$pl:call:occurrences/3:bbb', item('nuts', 4), [item('nuts', 4)], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:occurrences/3:bbf', X1, [X1, ...Y1])",
+      "answers": [
+        "struct('$pl:call:occurrences/3:bbf', item('bolts', 4), [item('bolts', 4), item('nuts', 4)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:occurrences/3:bbf', Z1, [A2, ...B2])",
+      "answers": [
+        "struct('$pl:call:occurrences/3:bbf', item('bolts', 4), [item('bolts', 4), item('nuts', 4)])",
+        "struct('$pl:call:occurrences/3:bbf', item('bolts', 4), [item('nuts', 4)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pick_list('beta', [item('washers', 12)])",
+      "answers": [
+        "pick_list('beta', [item('washers', 12)])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "pick_list('empty', [])",
+      "answers": [
+        "pick_list('empty', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bulk_list('alpha', [])",
+      "answers": [
+        "bulk_list('alpha', [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "bulk_list('beta', [item('washers', 12)])",
+      "answers": [
+        "bulk_list('beta', [item('washers', 12)])"
+      ]
+    }
+  ]
+}

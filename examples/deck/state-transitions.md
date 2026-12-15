@@ -1,6 +1,6 @@
 # A balance from an event log
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/state-transitions.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/state-transitions.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/state-transitions.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/state-transitions.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/state-transitions.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=state-transitions)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/state-transitions.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/state-transitions.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/state-transitions.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/state-transitions.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/state-transitions.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=state-transitions)
 
 ## The question
 
@@ -48,5 +48,5 @@ event in the data down to `rdf:nil`. The report ends with
 ```sh
 node bin/eyemind.js examples/state-transitions.jsonld examples/data/state-transitions.jsonld
 node bin/eyemind.js --proof examples/state-transitions.jsonld examples/data/state-transitions.jsonld
-node bin/eyemind.js --check-proof examples/proof/state-transitions.js examples/state-transitions.jsonld examples/data/state-transitions.jsonld
+node bin/eyemind.js --check-proof examples/proof/state-transitions.jsonld examples/state-transitions.jsonld examples/data/state-transitions.jsonld
 ```

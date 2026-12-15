@@ -1,0 +1,27 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 15,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'pontuações', 'dossier-Zoë', 'dossier-Zoë', 'distância de marcha', 3)",
+    "struct('le:answer', 'pontuações', 'dossier-Zoë', 'dossier-Zoë', 'deslocação autónoma', 2)",
+    "struct('le:answer', 'pontuações', 'dossier-Zoë', 'dossier-Zoë', 'uso de transportes', 1)",
+    "struct('le:answer', 'pontuações', 'dossier-Milan', 'dossier-Milan', 'distância de marcha', 4)",
+    "struct('le:answer', 'pontuações', 'dossier-Milan', 'dossier-Milan', 'deslocação autónoma', 3)",
+    "struct('le:answer', 'pontuações', 'dossier-Samira', 'dossier-Samira', 'distância de marcha', 1)",
+    "struct('le:answer', 'pontuações', 'dossier-Samira', 'dossier-Samira', 'deslocação autónoma', 2)",
+    "struct('le:answer', 'pontuações', 'dossier-Samira', 'dossier-Samira', 'uso de transportes', 3)",
+    "struct('le:answer', 'pontuações-em-falta', 'dossier-Milan', 'dossier-Milan', 'Cartão Europeu de Deficiência', 'uso de transportes')",
+    "struct('le:answer', 'avaliação', 'dossier-Zoë', 'dossier-Zoë', 'Cartão Europeu de Deficiência', 'não elegível')",
+    "struct('le:answer', 'avaliação', 'dossier-Zoë', 'dossier-Zoë', 'lugar de estacionamento reservado', 'elegível')",
+    "struct('le:answer', 'avaliação', 'dossier-Milan', 'dossier-Milan', 'Cartão Europeu de Deficiência', 'incompleto')",
+    "struct('le:answer', 'avaliação', 'dossier-Milan', 'dossier-Milan', 'lugar de estacionamento reservado', 'elegível')",
+    "struct('le:answer', 'avaliação', 'dossier-Samira', 'dossier-Samira', 'lugar de estacionamento reservado', 'não elegível')",
+    "struct('le:answer', 'avaliação', 'dossier-Samira', 'dossier-Samira', 'Cartão Europeu de Deficiência', 'elegível')"
+  ],
+  "halted": false,
+  "failures": []
+}

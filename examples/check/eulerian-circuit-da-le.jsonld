@@ -1,0 +1,30 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 18,
+  "steps": 12,
+  "answers": [
+    "struct('le:answer', 'grader', 'seks knuder', 'v1', 4)",
+    "struct('le:answer', 'grader', 'seks knuder', 'v2', 4)",
+    "struct('le:answer', 'grader', 'seks knuder', 'v3', 4)",
+    "struct('le:answer', 'grader', 'seks knuder', 'v4', 4)",
+    "struct('le:answer', 'grader', 'seks knuder', 'v5', 2)",
+    "struct('le:answer', 'grader', 'seks knuder', 'v6', 4)",
+    "struct('le:answer', 'grader', 'åben kæde', 'v1', 1)",
+    "struct('le:answer', 'grader', 'åben kæde', 'v2', 2)",
+    "struct('le:answer', 'grader', 'åben kæde', 'v3', 1)",
+    "struct('le:answer', 'grader', 'to trekanter', 'v1', 2)",
+    "struct('le:answer', 'grader', 'to trekanter', 'v2', 2)",
+    "struct('le:answer', 'grader', 'to trekanter', 'v3', 2)",
+    "struct('le:answer', 'grader', 'to trekanter', 'v4', 2)",
+    "struct('le:answer', 'grader', 'to trekanter', 'v5', 2)",
+    "struct('le:answer', 'grader', 'to trekanter', 'v6', 2)",
+    "struct('le:answer', 'kredse', 'seks knuder', 'kreds findes')",
+    "struct('le:answer', 'kredse', 'åben kæde', 'ulige grad')",
+    "struct('le:answer', 'kredse', 'to trekanter', 'ikke sammenhængende')"
+  ],
+  "halted": false,
+  "failures": []
+}

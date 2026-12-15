@@ -1,0 +1,206 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rows', 'valid matrix', 'alpha', [80, 15, 5])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rows', 'valid matrix', 'beta', [10, 70, 20])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rows', 'valid matrix', 'gamma', [25, 25, 50])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rows', 'incomplete row', 'alpha', [80, 15, 5])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'rows', 'incomplete row', 'gamma', [25, 25, 50])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'steps', 'valid matrix', 0, [60, 30, 10], 100)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'steps', 'valid matrix', 1, [5350, 3250, 1400], 10000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'steps', 'valid matrix', 2, [495500, 342750, 161750], 1000000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'steps', 'valid matrix', 3, [47111250, 35468750, 17420000], 100000000)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'steps', 'incomplete row', 0, [60, 30, 10], 100)"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'rows', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'rows', 'valid matrix', 'alpha', [80, 15, 5])",
+        "struct('le:answer', 'rows', 'valid matrix', 'beta', [10, 70, 20])",
+        "struct('le:answer', 'rows', 'valid matrix', 'gamma', [25, 25, 50])",
+        "struct('le:answer', 'rows', 'incomplete row', 'alpha', [80, 15, 5])",
+        "struct('le:answer', 'rows', 'incomplete row', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_valid_row('valid matrix', D, E)",
+      "answers": [
+        "has_valid_row('valid matrix', 'alpha', [80, 15, 5])",
+        "has_valid_row('valid matrix', 'beta', [10, 70, 20])",
+        "has_valid_row('valid matrix', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_valid_row('incomplete row', D, E)",
+      "answers": [
+        "has_valid_row('incomplete row', 'alpha', [80, 15, 5])",
+        "has_valid_row('incomplete row', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'steps', F, G, H, I)",
+      "answers": [
+        "struct('le:answer', 'steps', 'valid matrix', 0, [60, 30, 10], 100)",
+        "struct('le:answer', 'steps', 'valid matrix', 1, [5350, 3250, 1400], 10000)",
+        "struct('le:answer', 'steps', 'valid matrix', 2, [495500, 342750, 161750], 1000000)",
+        "struct('le:answer', 'steps', 'valid matrix', 3, [47111250, 35468750, 17420000], 100000000)",
+        "struct('le:answer', 'steps', 'incomplete row', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "at_step_the_probabilities_have_weights_out_of('valid matrix', J, K, L)",
+      "answers": [
+        "at_step_the_probabilities_have_weights_out_of('valid matrix', 0, [60, 30, 10], 100)",
+        "at_step_the_probabilities_have_weights_out_of('valid matrix', 1, [5350, 3250, 1400], 10000)",
+        "at_step_the_probabilities_have_weights_out_of('valid matrix', 2, [495500, 342750, 161750], 1000000)",
+        "at_step_the_probabilities_have_weights_out_of('valid matrix', 3, [47111250, 35468750, 17420000], 100000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_distribution_at_step_is_out_of('valid matrix', 0, M, N)",
+      "answers": [
+        "the_distribution_at_step_is_out_of('valid matrix', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_distribution_at_step_is_out_of('valid matrix', 1, M, N)",
+      "answers": [
+        "the_distribution_at_step_is_out_of('valid matrix', 1, [5350, 3250, 1400], 10000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_valid_row('valid matrix', 'alpha', [O, P, Q])",
+      "answers": [
+        "has_valid_row('valid matrix', 'alpha', [80, 15, 5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_valid_row('valid matrix', 'beta', [R, S, T])",
+      "answers": [
+        "has_valid_row('valid matrix', 'beta', [10, 70, 20])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_valid_row('valid matrix', 'gamma', [U, V, W])",
+      "answers": [
+        "has_valid_row('valid matrix', 'gamma', [25, 25, 50])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_distribution_at_step_is_out_of('valid matrix', 0, [X, Y, Z], A1)",
+      "answers": [
+        "the_distribution_at_step_is_out_of('valid matrix', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_distribution_at_step_is_out_of('valid matrix', 2, M, N)",
+      "answers": [
+        "the_distribution_at_step_is_out_of('valid matrix', 2, [495500, 342750, 161750], 1000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_distribution_at_step_is_out_of('valid matrix', 1, [B1, C1, D1], E1)",
+      "answers": [
+        "the_distribution_at_step_is_out_of('valid matrix', 1, [5350, 3250, 1400], 10000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_distribution_at_step_is_out_of('valid matrix', 3, M, N)",
+      "answers": [
+        "the_distribution_at_step_is_out_of('valid matrix', 3, [47111250, 35468750, 17420000], 100000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_distribution_at_step_is_out_of('valid matrix', 2, [F1, G1, H1], I1)",
+      "answers": [
+        "the_distribution_at_step_is_out_of('valid matrix', 2, [495500, 342750, 161750], 1000000)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "at_step_the_probabilities_have_weights_out_of('incomplete row', J, K, L)",
+      "answers": [
+        "at_step_the_probabilities_have_weights_out_of('incomplete row', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_distribution_at_step_is_out_of('incomplete row', 0, J1, K1)",
+      "answers": [
+        "the_distribution_at_step_is_out_of('incomplete row', 0, [60, 30, 10], 100)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_distribution_at_step_is_out_of('incomplete row', 1, J1, K1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_valid_row('incomplete row', 'alpha', [L1, M1, N1])",
+      "answers": [
+        "has_valid_row('incomplete row', 'alpha', [80, 15, 5])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "has_valid_row('incomplete row', 'beta', [O1, P1, Q1])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_distribution_at_step_is_out_of('incomplete row', 2, J1, K1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "the_distribution_at_step_is_out_of('incomplete row', 3, J1, K1)",
+      "answers": []
+    }
+  ]
+}

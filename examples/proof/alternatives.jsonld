@@ -1,0 +1,30 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "route('paris', 'brussels')"
+    },
+    {
+      "@type": "Claim",
+      "term": "route('paris', 'lille')"
+    },
+    {
+      "@type": "Claim",
+      "term": "or(train('paris', 'brussels'), bus('paris', 'lille'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "once(route('paris', 'brussels'))"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "route('paris', A)",
+      "answers": [
+        "route('paris', 'brussels')",
+        "route('paris', 'lille')"
+      ]
+    }
+  ]
+}

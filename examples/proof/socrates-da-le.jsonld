@@ -1,0 +1,67 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Dødelig', 'Sokrates', 'Dødelig')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Dødelig', 'Sokrates', 'Menneske')"
+    },
+    {
+      "@type": "Step",
+      "fact": "er_en_instans_af('Sokrates', 'Dødelig')",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "Ting",
+          "value": "'Sokrates'"
+        },
+        {
+          "variable": "Klasse",
+          "value": "'Menneske'"
+        },
+        {
+          "variable": "Overklasse",
+          "value": "'Dødelig'"
+        }
+      ],
+      "uses": [
+        "er_en_instans_af('Sokrates', 'Menneske')",
+        "er_en_underklasse_af('Menneske', 'Dødelig')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "er_en_instans_af('Sokrates', 'Menneske')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "er_en_instans_af(A, B)",
+      "facts": [
+        "er_en_instans_af('Sokrates', 'Dødelig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Dødelig', A, B)",
+      "answers": [
+        "struct('le:answer', 'Dødelig', 'Sokrates', 'Dødelig')",
+        "struct('le:answer', 'Dødelig', 'Sokrates', 'Menneske')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "er_en_instans_af(C, D)",
+      "answers": [
+        "er_en_instans_af('Sokrates', 'Dødelig')",
+        "er_en_instans_af('Sokrates', 'Menneske')"
+      ]
+    }
+  ]
+}

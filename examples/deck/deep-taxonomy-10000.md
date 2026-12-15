@@ -2,7 +2,7 @@
 
 *Ten thousand steps of reasoning, every one written down and checked.*
 
-[deep-taxonomy-10000.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-10000.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-10000.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-10000.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-10000.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-10000)
+[deep-taxonomy-10000.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-10000.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-10000.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-10000.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-10000.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-10000)
 
 ---
 
@@ -123,7 +123,7 @@ calls, so ten thousand levels deep is no problem.
 `eyemind --proof` writes down how it reached the answer. The proof is about
 515 KB: the claim and 10,001 call tables, one per level. Here is its
 beginning and its end, with the middle left out; the
-[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-10000.js)
+[full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-10000.jsonld)
 is linked above.
 
 ```js

@@ -2,7 +2,7 @@
 
 *The quadratic formula finds the real roots of two equations, and a goal check substitutes each root back.*
 
-[quadratic-formula-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/quadratic-formula-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quadratic-formula-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quadratic-formula-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quadratic-formula-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=quadratic-formula-pl)
+[quadratic-formula-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/quadratic-formula-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quadratic-formula-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quadratic-formula-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quadratic-formula-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=quadratic-formula-pl)
 
 ## The question
 
@@ -68,5 +68,5 @@ being no `root(eq1, 0.0)`.
 ```sh
 node bin/eyemind.js examples/quadratic-formula-pl.pl
 node bin/eyemind.js --proof examples/quadratic-formula-pl.pl
-node bin/eyemind.js --check-proof examples/proof/quadratic-formula-pl.js examples/quadratic-formula-pl.pl
+node bin/eyemind.js --check-proof examples/proof/quadratic-formula-pl.jsonld examples/quadratic-formula-pl.pl
 ```

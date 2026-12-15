@@ -1,0 +1,475 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'alcanzables', 'Bruselas')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'alcanzables', 'Ámsterdam')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'alcanzables', 'París')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'alcanzables', 'Lyon')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'inaccesibles', 'Londres')"
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('Ámsterdam', 'Bruselas')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Ámsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruselas'"
+        }
+      ],
+      "uses": [
+        "tiene_un_tren_hacia('Ámsterdam', 'Bruselas')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('Bruselas', 'Ámsterdam')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruselas'"
+        },
+        {
+          "variable": "B",
+          "value": "'Ámsterdam'"
+        }
+      ],
+      "uses": [
+        "tiene_un_tren_hacia('Bruselas', 'Ámsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('Bruselas', 'París')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruselas'"
+        },
+        {
+          "variable": "B",
+          "value": "'París'"
+        }
+      ],
+      "uses": [
+        "tiene_un_tren_hacia('Bruselas', 'París')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('París', 'Bruselas')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'París'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruselas'"
+        }
+      ],
+      "uses": [
+        "tiene_un_tren_hacia('París', 'Bruselas')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('París', 'Lyon')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'París'"
+        },
+        {
+          "variable": "B",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "tiene_un_tren_hacia('París', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('Londres', 'París')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londres'"
+        },
+        {
+          "variable": "B",
+          "value": "'París'"
+        }
+      ],
+      "uses": [
+        "tiene_un_tren_hacia('Londres', 'París')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('Ámsterdam', 'Ámsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Ámsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruselas'"
+        },
+        {
+          "variable": "C",
+          "value": "'Ámsterdam'"
+        }
+      ],
+      "uses": [
+        "alcanza('Ámsterdam', 'Bruselas')",
+        "tiene_un_tren_hacia('Bruselas', 'Ámsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('Ámsterdam', 'París')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Ámsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruselas'"
+        },
+        {
+          "variable": "C",
+          "value": "'París'"
+        }
+      ],
+      "uses": [
+        "alcanza('Ámsterdam', 'Bruselas')",
+        "tiene_un_tren_hacia('Bruselas', 'París')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('Bruselas', 'Bruselas')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruselas'"
+        },
+        {
+          "variable": "B",
+          "value": "'Ámsterdam'"
+        },
+        {
+          "variable": "C",
+          "value": "'Bruselas'"
+        }
+      ],
+      "uses": [
+        "alcanza('Bruselas', 'Ámsterdam')",
+        "tiene_un_tren_hacia('Ámsterdam', 'Bruselas')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('Bruselas', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Bruselas'"
+        },
+        {
+          "variable": "B",
+          "value": "'París'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "alcanza('Bruselas', 'París')",
+        "tiene_un_tren_hacia('París', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('París', 'Ámsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'París'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruselas'"
+        },
+        {
+          "variable": "C",
+          "value": "'Ámsterdam'"
+        }
+      ],
+      "uses": [
+        "alcanza('París', 'Bruselas')",
+        "tiene_un_tren_hacia('Bruselas', 'Ámsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('París', 'París')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'París'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruselas'"
+        },
+        {
+          "variable": "C",
+          "value": "'París'"
+        }
+      ],
+      "uses": [
+        "alcanza('París', 'Bruselas')",
+        "tiene_un_tren_hacia('Bruselas', 'París')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('Londres', 'Bruselas')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londres'"
+        },
+        {
+          "variable": "B",
+          "value": "'París'"
+        },
+        {
+          "variable": "C",
+          "value": "'Bruselas'"
+        }
+      ],
+      "uses": [
+        "alcanza('Londres', 'París')",
+        "tiene_un_tren_hacia('París', 'Bruselas')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('Londres', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londres'"
+        },
+        {
+          "variable": "B",
+          "value": "'París'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "alcanza('Londres', 'París')",
+        "tiene_un_tren_hacia('París', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('Ámsterdam', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Ámsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'París'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "alcanza('Ámsterdam', 'París')",
+        "tiene_un_tren_hacia('París', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "alcanza('Londres', 'Ámsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Londres'"
+        },
+        {
+          "variable": "B",
+          "value": "'Bruselas'"
+        },
+        {
+          "variable": "C",
+          "value": "'Ámsterdam'"
+        }
+      ],
+      "uses": [
+        "alcanza('Londres', 'Bruselas')",
+        "tiene_un_tren_hacia('Bruselas', 'Ámsterdam')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "alcanza(A, B)",
+      "facts": [
+        "alcanza('Ámsterdam', 'Bruselas')",
+        "alcanza('Bruselas', 'Ámsterdam')",
+        "alcanza('Bruselas', 'París')",
+        "alcanza('París', 'Bruselas')",
+        "alcanza('París', 'Lyon')",
+        "alcanza('Londres', 'París')",
+        "alcanza('Ámsterdam', 'Ámsterdam')",
+        "alcanza('Ámsterdam', 'París')",
+        "alcanza('Bruselas', 'Bruselas')",
+        "alcanza('Bruselas', 'Lyon')",
+        "alcanza('París', 'Ámsterdam')",
+        "alcanza('París', 'París')",
+        "alcanza('Londres', 'Bruselas')",
+        "alcanza('Londres', 'Lyon')",
+        "alcanza('Ámsterdam', 'Lyon')",
+        "alcanza('Londres', 'Ámsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'alcanzables', A)",
+      "answers": [
+        "struct('le:answer', 'alcanzables', 'Bruselas')",
+        "struct('le:answer', 'alcanzables', 'Ámsterdam')",
+        "struct('le:answer', 'alcanzables', 'París')",
+        "struct('le:answer', 'alcanzables', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alcanza('Ámsterdam', B)",
+      "answers": [
+        "alcanza('Ámsterdam', 'Bruselas')",
+        "alcanza('Ámsterdam', 'Ámsterdam')",
+        "alcanza('Ámsterdam', 'París')",
+        "alcanza('Ámsterdam', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alcanza(C, D)",
+      "answers": [
+        "alcanza('Ámsterdam', 'Bruselas')",
+        "alcanza('Bruselas', 'Ámsterdam')",
+        "alcanza('Bruselas', 'París')",
+        "alcanza('París', 'Bruselas')",
+        "alcanza('París', 'Lyon')",
+        "alcanza('Londres', 'París')",
+        "alcanza('Ámsterdam', 'Ámsterdam')",
+        "alcanza('Ámsterdam', 'París')",
+        "alcanza('Bruselas', 'Bruselas')",
+        "alcanza('Bruselas', 'Lyon')",
+        "alcanza('París', 'Ámsterdam')",
+        "alcanza('París', 'París')",
+        "alcanza('Londres', 'Bruselas')",
+        "alcanza('Londres', 'Lyon')",
+        "alcanza('Ámsterdam', 'Lyon')",
+        "alcanza('Londres', 'Ámsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'inaccesibles', E)",
+      "answers": [
+        "struct('le:answer', 'inaccesibles', 'Londres')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('es_inaccesible_desde_Ámsterdam', F)",
+      "answers": [
+        "struct('es_inaccesible_desde_Ámsterdam', 'Londres')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alcanza('Ámsterdam', 'Ámsterdam')",
+      "answers": [
+        "alcanza('Ámsterdam', 'Ámsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alcanza('Ámsterdam', 'Bruselas')",
+      "answers": [
+        "alcanza('Ámsterdam', 'Bruselas')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alcanza('Ámsterdam', 'París')",
+      "answers": [
+        "alcanza('Ámsterdam', 'París')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alcanza('Ámsterdam', 'Lyon')",
+      "answers": [
+        "alcanza('Ámsterdam', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "alcanza('Ámsterdam', 'Londres')",
+      "answers": []
+    }
+  ]
+}

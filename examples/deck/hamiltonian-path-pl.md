@@ -2,7 +2,7 @@
 
 *A finite rule over six positions and a tabled list helper find every path that visits each vertex once, and an aggregate counts them.*
 
-[hamiltonian-path-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/hamiltonian-path-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/hamiltonian-path-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/hamiltonian-path-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/hamiltonian-path-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=hamiltonian-path-pl)
+[hamiltonian-path-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/hamiltonian-path-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/hamiltonian-path-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/hamiltonian-path-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/hamiltonian-path-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=hamiltonian-path-pl)
 
 ## The question
 
@@ -70,5 +70,5 @@ listing.
 ```sh
 node bin/eyemind.js examples/hamiltonian-path-pl.pl
 node bin/eyemind.js --proof examples/hamiltonian-path-pl.pl
-node bin/eyemind.js --check-proof examples/proof/hamiltonian-path-pl.js examples/hamiltonian-path-pl.pl
+node bin/eyemind.js --check-proof examples/proof/hamiltonian-path-pl.jsonld examples/hamiltonian-path-pl.pl
 ```

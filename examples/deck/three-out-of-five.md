@@ -1,6 +1,6 @@
 # Three out of five
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/three-out-of-five.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/three-out-of-five.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/three-out-of-five.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/three-out-of-five.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/three-out-of-five.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=three-out-of-five)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/three-out-of-five.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/three-out-of-five.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/three-out-of-five.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/three-out-of-five.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/three-out-of-five.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=three-out-of-five)
 
 ## The question
 
@@ -54,5 +54,5 @@ the program and the data. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/three-out-of-five.jsonld examples/data/three-out-of-five.jsonld
 node bin/eyemind.js --proof examples/three-out-of-five.jsonld examples/data/three-out-of-five.jsonld
-node bin/eyemind.js --check-proof examples/proof/three-out-of-five.js examples/three-out-of-five.jsonld examples/data/three-out-of-five.jsonld
+node bin/eyemind.js --check-proof examples/proof/three-out-of-five.jsonld examples/three-out-of-five.jsonld examples/data/three-out-of-five.jsonld
 ```

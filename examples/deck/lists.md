@@ -2,7 +2,7 @@
 
 *Joining, squaring and adding up lists, one small step at a time.*
 
-[lists.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/lists.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/lists.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/lists.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/lists.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=lists)
+[lists.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/lists.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/lists.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/lists.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/lists.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=lists)
 
 ---
 

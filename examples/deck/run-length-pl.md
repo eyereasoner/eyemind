@@ -2,7 +2,7 @@
 
 *A recursive rule carries the length of the current run.*
 
-[run-length-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/run-length-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/run-length-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/run-length-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/run-length-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=run-length-pl)
+[run-length-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/run-length-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/run-length-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/run-length-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/run-length-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=run-length-pl)
 
 ## The question
 
@@ -59,7 +59,7 @@ single sample and a separate case with alternating states.
 
 ```sh
 node bin/eyemind.js examples/run-length-pl.pl
-node bin/eyemind.js --check-proof examples/proof/run-length-pl.js examples/run-length-pl.pl
+node bin/eyemind.js --check-proof examples/proof/run-length-pl.jsonld examples/run-length-pl.pl
 ```
 
 Try the same state on both sides of a single `busy` sample. The two idle

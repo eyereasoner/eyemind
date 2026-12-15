@@ -1,6 +1,6 @@
 # Graycode-Zähler
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-counter-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-counter-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-counter-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-counter-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-counter-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-en-le)
 
@@ -32,5 +32,5 @@ Das Urteil **checked** bestätigt acht Zustände im Zyklus und den Wechsel eines
 
 ```sh
 node bin/eyemind.js examples/gray-code-counter-de.le
-node bin/eyemind.js --check-proof examples/proof/gray-code-counter-de-le.js examples/gray-code-counter-de.le
+node bin/eyemind.js --check-proof examples/proof/gray-code-counter-de-le.jsonld examples/gray-code-counter-de.le
 ```

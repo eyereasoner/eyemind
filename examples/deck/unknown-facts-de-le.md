@@ -2,7 +2,7 @@
 
 *Ein leeres Feld und eine bestätigte Abwesenheit haben jeweils ihre eigene Bedeutung.*
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/unknown-facts-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unknown-facts-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unknown-facts-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unknown-facts-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-nl-le)
 
@@ -69,7 +69,7 @@ Beweis, auch wenn die Miete noch offen ist.
 
 ```sh
 node bin/eyemind.js examples/unknown-facts-de.le
-node bin/eyemind.js --check-proof examples/proof/unknown-facts-de-le.js examples/unknown-facts-de.le
+node bin/eyemind.js --check-proof examples/proof/unknown-facts-de-le.jsonld examples/unknown-facts-de.le
 ```
 
 Geben Sie dem offenen Dossier einen Mietbetrag. Dann folgen unter

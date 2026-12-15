@@ -1,0 +1,475 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Erreichbar', 'Brüssel')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Erreichbar', 'Amsterdam')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Erreichbar', 'Paris')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Erreichbar', 'Lyon')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'Unerreichbar', 'London')"
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('Amsterdam', 'Brüssel')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Brüssel'"
+        }
+      ],
+      "uses": [
+        "hat_einen_Zug_nach('Amsterdam', 'Brüssel')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('Brüssel', 'Amsterdam')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Brüssel'"
+        },
+        {
+          "variable": "B",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "hat_einen_Zug_nach('Brüssel', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('Brüssel', 'Paris')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Brüssel'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "hat_einen_Zug_nach('Brüssel', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('Paris', 'Brüssel')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Brüssel'"
+        }
+      ],
+      "uses": [
+        "hat_einen_Zug_nach('Paris', 'Brüssel')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('Paris', 'Lyon')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "hat_einen_Zug_nach('Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('London', 'Paris')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'London'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "hat_einen_Zug_nach('London', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('Amsterdam', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Brüssel'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "erreicht('Amsterdam', 'Brüssel')",
+        "hat_einen_Zug_nach('Brüssel', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('Amsterdam', 'Paris')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Brüssel'"
+        },
+        {
+          "variable": "C",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "erreicht('Amsterdam', 'Brüssel')",
+        "hat_einen_Zug_nach('Brüssel', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('Brüssel', 'Brüssel')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Brüssel'"
+        },
+        {
+          "variable": "B",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "C",
+          "value": "'Brüssel'"
+        }
+      ],
+      "uses": [
+        "erreicht('Brüssel', 'Amsterdam')",
+        "hat_einen_Zug_nach('Amsterdam', 'Brüssel')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('Brüssel', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Brüssel'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "erreicht('Brüssel', 'Paris')",
+        "hat_einen_Zug_nach('Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('Paris', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Brüssel'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "erreicht('Paris', 'Brüssel')",
+        "hat_einen_Zug_nach('Brüssel', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('Paris', 'Paris')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "B",
+          "value": "'Brüssel'"
+        },
+        {
+          "variable": "C",
+          "value": "'Paris'"
+        }
+      ],
+      "uses": [
+        "erreicht('Paris', 'Brüssel')",
+        "hat_einen_Zug_nach('Brüssel', 'Paris')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('London', 'Brüssel')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'London'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Brüssel'"
+        }
+      ],
+      "uses": [
+        "erreicht('London', 'Paris')",
+        "hat_einen_Zug_nach('Paris', 'Brüssel')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('London', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'London'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "erreicht('London', 'Paris')",
+        "hat_einen_Zug_nach('Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('Amsterdam', 'Lyon')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'Amsterdam'"
+        },
+        {
+          "variable": "B",
+          "value": "'Paris'"
+        },
+        {
+          "variable": "C",
+          "value": "'Lyon'"
+        }
+      ],
+      "uses": [
+        "erreicht('Amsterdam', 'Paris')",
+        "hat_einen_Zug_nach('Paris', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "erreicht('London', 'Amsterdam')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "'London'"
+        },
+        {
+          "variable": "B",
+          "value": "'Brüssel'"
+        },
+        {
+          "variable": "C",
+          "value": "'Amsterdam'"
+        }
+      ],
+      "uses": [
+        "erreicht('London', 'Brüssel')",
+        "hat_einen_Zug_nach('Brüssel', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "erreicht(A, B)",
+      "facts": [
+        "erreicht('Amsterdam', 'Brüssel')",
+        "erreicht('Brüssel', 'Amsterdam')",
+        "erreicht('Brüssel', 'Paris')",
+        "erreicht('Paris', 'Brüssel')",
+        "erreicht('Paris', 'Lyon')",
+        "erreicht('London', 'Paris')",
+        "erreicht('Amsterdam', 'Amsterdam')",
+        "erreicht('Amsterdam', 'Paris')",
+        "erreicht('Brüssel', 'Brüssel')",
+        "erreicht('Brüssel', 'Lyon')",
+        "erreicht('Paris', 'Amsterdam')",
+        "erreicht('Paris', 'Paris')",
+        "erreicht('London', 'Brüssel')",
+        "erreicht('London', 'Lyon')",
+        "erreicht('Amsterdam', 'Lyon')",
+        "erreicht('London', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Erreichbar', A)",
+      "answers": [
+        "struct('le:answer', 'Erreichbar', 'Brüssel')",
+        "struct('le:answer', 'Erreichbar', 'Amsterdam')",
+        "struct('le:answer', 'Erreichbar', 'Paris')",
+        "struct('le:answer', 'Erreichbar', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "erreicht('Amsterdam', B)",
+      "answers": [
+        "erreicht('Amsterdam', 'Brüssel')",
+        "erreicht('Amsterdam', 'Amsterdam')",
+        "erreicht('Amsterdam', 'Paris')",
+        "erreicht('Amsterdam', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "erreicht(C, D)",
+      "answers": [
+        "erreicht('Amsterdam', 'Brüssel')",
+        "erreicht('Brüssel', 'Amsterdam')",
+        "erreicht('Brüssel', 'Paris')",
+        "erreicht('Paris', 'Brüssel')",
+        "erreicht('Paris', 'Lyon')",
+        "erreicht('London', 'Paris')",
+        "erreicht('Amsterdam', 'Amsterdam')",
+        "erreicht('Amsterdam', 'Paris')",
+        "erreicht('Brüssel', 'Brüssel')",
+        "erreicht('Brüssel', 'Lyon')",
+        "erreicht('Paris', 'Amsterdam')",
+        "erreicht('Paris', 'Paris')",
+        "erreicht('London', 'Brüssel')",
+        "erreicht('London', 'Lyon')",
+        "erreicht('Amsterdam', 'Lyon')",
+        "erreicht('London', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'Unerreichbar', E)",
+      "answers": [
+        "struct('le:answer', 'Unerreichbar', 'London')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ist_von_Amsterdam_aus_unerreichbar(F)",
+      "answers": [
+        "ist_von_Amsterdam_aus_unerreichbar('London')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "erreicht('Amsterdam', 'Amsterdam')",
+      "answers": [
+        "erreicht('Amsterdam', 'Amsterdam')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "erreicht('Amsterdam', 'Brüssel')",
+      "answers": [
+        "erreicht('Amsterdam', 'Brüssel')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "erreicht('Amsterdam', 'Paris')",
+      "answers": [
+        "erreicht('Amsterdam', 'Paris')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "erreicht('Amsterdam', 'Lyon')",
+      "answers": [
+        "erreicht('Amsterdam', 'Lyon')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "erreicht('Amsterdam', 'London')",
+      "answers": []
+    }
+  ]
+}

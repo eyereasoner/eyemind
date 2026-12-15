@@ -2,7 +2,7 @@
 
 *Tabled list patterns, negation and counts find the cosets of a subgroup and confirm Lagrange's identity 6 = 2 × 3.*
 
-[lagrange-cosets-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/lagrange-cosets-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/lagrange-cosets-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/lagrange-cosets-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/lagrange-cosets-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=lagrange-cosets-pl)
+[lagrange-cosets-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/lagrange-cosets-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/lagrange-cosets-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/lagrange-cosets-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/lagrange-cosets-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=lagrange-cosets-pl)
 
 ## The question
 
@@ -77,5 +77,5 @@ the complete answers to its call.
 ```sh
 node bin/eyemind.js examples/lagrange-cosets-pl.pl
 node bin/eyemind.js --proof examples/lagrange-cosets-pl.pl
-node bin/eyemind.js --check-proof examples/proof/lagrange-cosets-pl.js examples/lagrange-cosets-pl.pl
+node bin/eyemind.js --check-proof examples/proof/lagrange-cosets-pl.jsonld examples/lagrange-cosets-pl.pl
 ```

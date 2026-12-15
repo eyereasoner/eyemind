@@ -1,6 +1,6 @@
 # Nåbara tal
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/reachable-number-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachable-number-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachable-number-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachable-number-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=reachable-number-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/reachable-number-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachable-number-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachable-number-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachable-number-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=reachable-number-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-en-le)
 
@@ -30,5 +30,5 @@ Utlåtandet **checked** bekräftar härledningen av 3 från 0.
 
 ```sh
 node bin/eyemind.js --tabling examples/reachable-number-sv.le
-node bin/eyemind.js --check-proof examples/proof/reachable-number-sv-le.js --tabling examples/reachable-number-sv.le
+node bin/eyemind.js --check-proof examples/proof/reachable-number-sv-le.jsonld --tabling examples/reachable-number-sv.le
 ```

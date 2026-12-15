@@ -1,6 +1,6 @@
 # Eulerkreis
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le)
 
@@ -47,5 +47,5 @@ Das Urteil **checked** bestätigt den Kreis im Graphen mit sechs Knoten. Die off
 
 ```sh
 node bin/eyemind.js examples/eulerian-circuit-de.le
-node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-de-le.js examples/eulerian-circuit-de.le
+node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-de-le.jsonld examples/eulerian-circuit-de.le
 ```

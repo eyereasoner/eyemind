@@ -2,7 +2,7 @@
 
 *Logical English rules over a library's loans in RDF find the overdue loan and the member to remind, with RDF dates and names.*
 
-[library-loans-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-en.le) · [data/library-loans-en.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-en.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-en-le)
+[library-loans-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/library-loans-en.le) · [data/library-loans-en.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/library-loans-en.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/library-loans-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/library-loans-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/library-loans-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=library-loans-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-pl-le)
 
@@ -76,7 +76,7 @@ RDF triples of the bound properties are facts of their templates, such as
 ```sh
 node bin/eyemind.js examples/library-loans-en.le examples/data/library-loans-en.ttl
 node bin/eyemind.js --explain examples/library-loans-en.le examples/data/library-loans-en.ttl
-node bin/eyemind.js --check-proof examples/proof/library-loans-en-le.js examples/library-loans-en.le examples/data/library-loans-en.ttl
+node bin/eyemind.js --check-proof examples/proof/library-loans-en-le.jsonld examples/library-loans-en.le examples/data/library-loans-en.ttl
 ```
 
 Remove the return date of the second loan, and Ben gets a reminder too.

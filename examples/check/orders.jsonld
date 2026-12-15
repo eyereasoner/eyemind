@@ -1,0 +1,18 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 6,
+  "steps": 10,
+  "answers": [
+    "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), 'default_graph')",
+    "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'), 'default_graph')",
+    "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#total'), 25, 'default_graph')",
+    "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), 'default_graph')",
+    "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'), 'default_graph')",
+    "rdf(skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), iri('http://example.org/orders#total'), 25, 'default_graph')"
+  ],
+  "halted": false,
+  "failures": []
+}

@@ -1,6 +1,6 @@
 # La Coccinelle
 
-[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=beetle-fr-le)
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-fr-le.jsonld) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-fr-le.jsonld) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=beetle-fr-le)
 
 [Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
 
@@ -30,5 +30,5 @@ Le verdict **checked** confirme la conclusion dans les deux cas de couleur.
 
 ```sh
 node bin/eyemind.js examples/beetle-fr.le
-node bin/eyemind.js --check-proof examples/proof/beetle-fr-le.js examples/beetle-fr.le
+node bin/eyemind.js --check-proof examples/proof/beetle-fr-le.jsonld examples/beetle-fr.le
 ```

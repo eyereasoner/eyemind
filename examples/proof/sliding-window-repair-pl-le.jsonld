@@ -1,0 +1,309 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'konflikty', 'dziennik drzwi', 4)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'konflikty', 'dziennik drzwi', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'zmiany', 'dziennik drzwi', 5, 5, 'dodany')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'zmiany', 'dziennik drzwi', 6, 6, 'dodany')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'zmiany', 'dziennik drzwi', 5, 2, 'wygasł')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'zmiany', 'dziennik drzwi', 6, 3, 'wygasł')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'werdykty', 'dziennik drzwi', 5, 'zamknięte')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'werdykty', 'dziennik drzwi', 6, 'zamknięte')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'werdykty', 'dziennik drzwi', 4, 'nierozstrzygnięte')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'zmiany', A, B, C, D)",
+      "answers": [
+        "struct('le:answer', 'zmiany', 'dziennik drzwi', 5, 5, 'dodany')",
+        "struct('le:answer', 'zmiany', 'dziennik drzwi', 6, 6, 'dodany')",
+        "struct('le:answer', 'zmiany', 'dziennik drzwi', 5, 2, 'wygasł')",
+        "struct('le:answer', 'zmiany', 'dziennik drzwi', 6, 3, 'wygasł')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_oznacza_komunikat_jako('dziennik drzwi', E, F, G)",
+      "answers": [
+        "okno_oznacza_komunikat_jako('dziennik drzwi', 5, 5, 'dodany')",
+        "okno_oznacza_komunikat_jako('dziennik drzwi', 6, 6, 'dodany')",
+        "okno_oznacza_komunikat_jako('dziennik drzwi', 5, 2, 'wygasł')",
+        "okno_oznacza_komunikat_jako('dziennik drzwi', 6, 3, 'wygasł')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', H, I)",
+      "answers": [
+        "okno_zawiera_komunikat('dziennik drzwi', 4, 2)",
+        "okno_zawiera_komunikat('dziennik drzwi', 4, 3)",
+        "okno_zawiera_komunikat('dziennik drzwi', 4, 4)",
+        "okno_zawiera_komunikat('dziennik drzwi', 5, 3)",
+        "okno_zawiera_komunikat('dziennik drzwi', 5, 4)",
+        "okno_zawiera_komunikat('dziennik drzwi', 5, 5)",
+        "okno_zawiera_komunikat('dziennik drzwi', 6, 4)",
+        "okno_zawiera_komunikat('dziennik drzwi', 6, 5)",
+        "okno_zawiera_komunikat('dziennik drzwi', 6, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 4, 3)",
+      "answers": [
+        "okno_zawiera_komunikat('dziennik drzwi', 4, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 4, 4)",
+      "answers": [
+        "okno_zawiera_komunikat('dziennik drzwi', 4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 4, 5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 5, 4)",
+      "answers": [
+        "okno_zawiera_komunikat('dziennik drzwi', 5, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 5, 5)",
+      "answers": [
+        "okno_zawiera_komunikat('dziennik drzwi', 5, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 5, 6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 3, J)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 4, J)",
+      "answers": [
+        "okno_zawiera_komunikat('dziennik drzwi', 4, 2)",
+        "okno_zawiera_komunikat('dziennik drzwi', 4, 3)",
+        "okno_zawiera_komunikat('dziennik drzwi', 4, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 5, 2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 5, 3)",
+      "answers": [
+        "okno_zawiera_komunikat('dziennik drzwi', 5, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 5, J)",
+      "answers": [
+        "okno_zawiera_komunikat('dziennik drzwi', 5, 3)",
+        "okno_zawiera_komunikat('dziennik drzwi', 5, 4)",
+        "okno_zawiera_komunikat('dziennik drzwi', 5, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 6, 3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 6, 4)",
+      "answers": [
+        "okno_zawiera_komunikat('dziennik drzwi', 6, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 6, 5)",
+      "answers": [
+        "okno_zawiera_komunikat('dziennik drzwi', 6, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'konflikty', K, L)",
+      "answers": [
+        "struct('le:answer', 'konflikty', 'dziennik drzwi', 4)",
+        "struct('le:answer', 'konflikty', 'dziennik drzwi', 4)",
+        "struct('le:answer', 'konflikty', 'dziennik drzwi', 5)",
+        "struct('le:answer', 'konflikty', 'dziennik drzwi', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_ma_sprzeczne_odczyty('dziennik drzwi', M)",
+      "answers": [
+        "okno_ma_sprzeczne_odczyty('dziennik drzwi', 4)",
+        "okno_ma_sprzeczne_odczyty('dziennik drzwi', 4)",
+        "okno_ma_sprzeczne_odczyty('dziennik drzwi', 5)",
+        "okno_ma_sprzeczne_odczyty('dziennik drzwi', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'werdykty', N, O, P)",
+      "answers": [
+        "struct('le:answer', 'werdykty', 'dziennik drzwi', 5, 'zamknięte')",
+        "struct('le:answer', 'werdykty', 'dziennik drzwi', 6, 'zamknięte')",
+        "struct('le:answer', 'werdykty', 'dziennik drzwi', 4, 'nierozstrzygnięte')",
+        "struct('le:answer', 'werdykty', 'dziennik drzwi', 4, 'nierozstrzygnięte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_ma_werdykt('dziennik drzwi', Q, R)",
+      "answers": [
+        "okno_ma_werdykt('dziennik drzwi', 5, 'zamknięte')",
+        "okno_ma_werdykt('dziennik drzwi', 6, 'zamknięte')",
+        "okno_ma_werdykt('dziennik drzwi', 4, 'nierozstrzygnięte')",
+        "okno_ma_werdykt('dziennik drzwi', 4, 'nierozstrzygnięte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_preferuje('dziennik drzwi', S, T)",
+      "answers": [
+        "okno_preferuje('dziennik drzwi', 4, 'zamknięte')",
+        "okno_preferuje('dziennik drzwi', 4, 'otwarte')",
+        "okno_preferuje('dziennik drzwi', 4, 'zamknięte')",
+        "okno_preferuje('dziennik drzwi', 5, 'zamknięte')",
+        "okno_preferuje('dziennik drzwi', 6, 'zamknięte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [1, 1, 1], U)",
+      "answers": [
+        "struct('le:max', [1, 1, 1], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [1, 1], V)",
+      "answers": [
+        "struct('le:max', [1, 1], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [1], W)",
+      "answers": [
+        "struct('le:max', [1], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [1, 1, 3], U)",
+      "answers": [
+        "struct('le:max', [1, 1, 3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [1, 3], X)",
+      "answers": [
+        "struct('le:max', [1, 3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:max', [3], Y)",
+      "answers": [
+        "struct('le:max', [3], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_zawiera_komunikat('dziennik drzwi', 6, Z)",
+      "answers": [
+        "okno_zawiera_komunikat('dziennik drzwi', 6, 4)",
+        "okno_zawiera_komunikat('dziennik drzwi', 6, 5)",
+        "okno_zawiera_komunikat('dziennik drzwi', 6, 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_preferuje('dziennik drzwi', 4, _26)",
+      "answers": [
+        "okno_preferuje('dziennik drzwi', 4, 'zamknięte')",
+        "okno_preferuje('dziennik drzwi', 4, 'otwarte')",
+        "okno_preferuje('dziennik drzwi', 4, 'zamknięte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_preferuje('dziennik drzwi', 5, _26)",
+      "answers": [
+        "okno_preferuje('dziennik drzwi', 5, 'zamknięte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_preferuje('dziennik drzwi', 6, _26)",
+      "answers": [
+        "okno_preferuje('dziennik drzwi', 6, 'zamknięte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_preferuje('dziennik drzwi', B1, 'otwarte')",
+      "answers": [
+        "okno_preferuje('dziennik drzwi', 4, 'otwarte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "okno_preferuje('dziennik drzwi', 4, 'zamknięte')",
+      "answers": [
+        "okno_preferuje('dziennik drzwi', 4, 'zamknięte')",
+        "okno_preferuje('dziennik drzwi', 4, 'zamknięte')"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'propiedad', 'verde')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'agradable')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'propiedad', 'agradable')"
+    },
+    {
+      "@type": "Step",
+      "fact": "tiene_la_propiedad('el Escarabajo', 'verde')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        },
+        {
+          "variable": "Y",
+          "value": "'verde'"
+        },
+        {
+          "variable": "Z",
+          "value": "'azul'"
+        }
+      ],
+      "uses": [
+        "tiene_la_propiedad_o('el Escarabajo', 'verde', 'azul')",
+        "excluye_la_propiedad('el Escarabajo', 'azul')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "tiene_la_propiedad_o('el Escarabajo', 'verde', 'azul')",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        }
+      ],
+      "uses": [
+        "es_un_coche('el Escarabajo')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "excluye_la_propiedad('el Escarabajo', 'azul')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'azul'"
+        },
+        {
+          "variable": "Z",
+          "value": "'bello'"
+        },
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        }
+      ],
+      "uses": [
+        "implica('azul', 'bello')",
+        "excluye_la_propiedad('el Escarabajo', 'bello')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "excluye_la_propiedad('el Escarabajo', 'bello')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        }
+      ],
+      "uses": [
+        "es_un_coche('el Escarabajo')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "tiene_la_propiedad('el Escarabajo', 'agradable')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        },
+        {
+          "variable": "Y",
+          "value": "'agradable'"
+        },
+        {
+          "variable": "Z",
+          "value": "'bonito'"
+        }
+      ],
+      "uses": [
+        "tiene_la_propiedad_o('el Escarabajo', 'agradable', 'bonito')",
+        "excluye_la_propiedad('el Escarabajo', 'bonito')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "tiene_la_propiedad_o('el Escarabajo', 'agradable', 'bonito')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        },
+        {
+          "variable": "W",
+          "value": "'verde'"
+        },
+        {
+          "variable": "Y",
+          "value": "'agradable'"
+        },
+        {
+          "variable": "Z",
+          "value": "'bonito'"
+        }
+      ],
+      "uses": [
+        "tiene_la_propiedad('el Escarabajo', 'verde')",
+        "implica_o('verde', 'agradable', 'bonito')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "excluye_la_propiedad('el Escarabajo', 'bonito')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'bonito'"
+        },
+        {
+          "variable": "Z",
+          "value": "'bello'"
+        },
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        }
+      ],
+      "uses": [
+        "implica('bonito', 'bello')",
+        "excluye_la_propiedad('el Escarabajo', 'bello')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "tiene_la_propiedad(A, B)",
+      "facts": [
+        "tiene_la_propiedad('el Escarabajo', 'verde')",
+        "tiene_la_propiedad('el Escarabajo', 'agradable')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "tiene_la_propiedad_o(A, B, C)",
+      "facts": [
+        "tiene_la_propiedad_o('el Escarabajo', 'verde', 'azul')",
+        "tiene_la_propiedad_o('el Escarabajo', 'agradable', 'bonito')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "excluye_la_propiedad(A, B)",
+      "facts": [
+        "excluye_la_propiedad('el Escarabajo', 'bello')",
+        "excluye_la_propiedad('el Escarabajo', 'bonito')",
+        "excluye_la_propiedad('el Escarabajo', 'azul')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'agradable')",
+      "answers": [
+        "struct('le:answer', 'agradable')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "es_agradable('el Escarabajo')",
+      "answers": [
+        "es_agradable('el Escarabajo')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tiene_la_propiedad('el Escarabajo', 'agradable')",
+      "answers": [
+        "tiene_la_propiedad('el Escarabajo', 'agradable')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tiene_la_propiedad_o(A, B, C)",
+      "answers": [
+        "tiene_la_propiedad_o('el Escarabajo', 'verde', 'azul')",
+        "tiene_la_propiedad_o('el Escarabajo', 'agradable', 'bonito')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "excluye_la_propiedad('el Escarabajo', 'azul')",
+      "answers": [
+        "excluye_la_propiedad('el Escarabajo', 'azul')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "excluye_la_propiedad('el Escarabajo', 'bonito')",
+      "answers": [
+        "excluye_la_propiedad('el Escarabajo', 'bonito')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "excluye_la_propiedad('el Escarabajo', 'verde')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "excluye_la_propiedad('el Escarabajo', 'agradable')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tiene_la_propiedad(D, E)",
+      "answers": [
+        "tiene_la_propiedad('el Escarabajo', 'verde')",
+        "tiene_la_propiedad('el Escarabajo', 'agradable')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "excluye_la_propiedad(F, 'bello')",
+      "answers": [
+        "excluye_la_propiedad('el Escarabajo', 'bello')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'propiedad', G)",
+      "answers": [
+        "struct('le:answer', 'propiedad', 'verde')",
+        "struct('le:answer', 'propiedad', 'agradable')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "tiene_la_propiedad('el Escarabajo', H)",
+      "answers": [
+        "tiene_la_propiedad('el Escarabajo', 'verde')",
+        "tiene_la_propiedad('el Escarabajo', 'agradable')"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # A transport thesaurus
 
-[source](https://github.com/eyereasoner/eyemind/blob/main/examples/thesaurus-skos.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/thesaurus-skos.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/thesaurus-skos.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/thesaurus-skos.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=thesaurus-skos)
+[source](https://github.com/eyereasoner/eyemind/blob/main/examples/thesaurus-skos.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/thesaurus-skos.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/thesaurus-skos.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/thesaurus-skos.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=thesaurus-skos)
 
 ---
 
@@ -42,7 +42,7 @@ conflict reports are conclusions too; exit code 0 means evaluation completed.
 node bin/eyemind.js --skos examples/thesaurus-skos.ttl
 node bin/eyemind.js --skos --program --to jrl examples/thesaurus-skos.ttl > /tmp/thesaurus-skos.jsonld
 node bin/eyemind.js --to turtle /tmp/thesaurus-skos.jsonld
-node bin/eyemind.js --skos --check-proof examples/proof/thesaurus-skos.js examples/thesaurus-skos.ttl
+node bin/eyemind.js --skos --check-proof examples/proof/thesaurus-skos.jsonld examples/thesaurus-skos.ttl
 ```
 
 Replace the second exact-match link with `skos:closeMatch`: exact mapping no longer propagates through it. This profile derives positive consequences; it does not check SKOS integrity conditions.

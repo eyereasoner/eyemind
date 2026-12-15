@@ -1,6 +1,6 @@
 # Validate a directory
 
-[source](https://github.com/eyereasoner/eyemind/blob/main/examples/people-shacl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/people-shacl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/people-shacl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/people-shacl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=people-shacl)
+[source](https://github.com/eyereasoner/eyemind/blob/main/examples/people-shacl.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/people-shacl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/people-shacl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/people-shacl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=people-shacl)
 
 ---
 
@@ -42,7 +42,7 @@ conflict reports are conclusions too; exit code 0 means evaluation completed.
 node bin/eyemind.js --shacl examples/people-shacl.ttl
 node bin/eyemind.js --shacl --program --to jrl examples/people-shacl.ttl > /tmp/people-shacl.jsonld
 node bin/eyemind.js --to turtle /tmp/people-shacl.jsonld
-node bin/eyemind.js --shacl --check-proof examples/proof/people-shacl.js examples/people-shacl.ttl
+node bin/eyemind.js --shacl --check-proof examples/proof/people-shacl.jsonld examples/people-shacl.ttl
 ```
 
 Give Bob a name and change his age to 18: the report conforms. These are required-field checks over the completed snapshot; a missing field is a validation result.

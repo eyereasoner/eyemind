@@ -2,7 +2,7 @@
 
 *Counting with nothing but zero and "one more" — and getting 5! = 120 out of it.*
 
-[peano.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/peano.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/peano.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/peano.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/peano.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=peano)
+[peano.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/peano.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/peano.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/peano.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/peano.jsonld) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=peano)
 
 ---
 
@@ -213,7 +213,7 @@ of all three: 1 × 2 = 2, 2 + 3 = 5, and 5! is the long tail of `s(s(s(…`:
 
 `eyemind --proof` writes down how it reached each answer. The whole proof
 holds 197 call tables and is about 90 KB, because the factorial writes out
-numbers up to 120 in full; see the [full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/peano.js).
+numbers up to 120 in full; see the [full proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/peano.jsonld).
 Here are its claims and its first seven tables, which settle the first
 question completely and start on the second:
 

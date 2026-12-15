@@ -1,0 +1,18 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 6,
+  "steps": 6,
+  "answers": [
+    "refused('bob', 'income above 2500')",
+    "grant('ann')",
+    "grant('cara')",
+    "grant('dan')",
+    "top_up('ann')",
+    "top_up('dan')"
+  ],
+  "halted": false,
+  "failures": []
+}

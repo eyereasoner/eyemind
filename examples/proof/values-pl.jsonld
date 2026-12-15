@@ -1,0 +1,49 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, ['text_record'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['atom_record', '42'])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['text_record', struct('$string', '42')])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, ['number_record', 42])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, ['https://example.org/city/Brussels', struct('$string', 'Bruxelles')])"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, ['text_record'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [B, C])",
+      "answers": [
+        "struct('$pl:answer', 2, ['atom_record', '42'])",
+        "struct('$pl:answer', 2, ['text_record', struct('$string', '42')])",
+        "struct('$pl:answer', 2, ['number_record', 42])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [D, E])",
+      "answers": [
+        "struct('$pl:answer', 3, ['https://example.org/city/Brussels', struct('$string', 'Bruxelles')])"
+      ]
+    }
+  ]
+}

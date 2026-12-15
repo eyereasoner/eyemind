@@ -1,0 +1,3359 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 11)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 12)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 9)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 1, [8])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 2, [5.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 3, [4.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:answer', 4, [2.0])"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 6)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 7)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$pl:check', 10)"
+    },
+    {
+      "@type": "Step",
+      "fact": "count('scores', 8)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'scores'"
+        },
+        {
+          "variable": "Values",
+          "value": "[2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Count",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "sample('scores', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "length([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 8)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "2.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Previous",
+          "value": "7"
+        },
+        {
+          "variable": "_1",
+          "value": "7"
+        },
+        {
+          "variable": "Count",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "length([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 7)",
+        "once(or(and(is_number(7), unify(7, 7)), struct('$pl:eval', 7, 7)))",
+        "is(8, add(7, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "2.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'scores'"
+        },
+        {
+          "variable": "Values",
+          "value": "[2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "sample('scores', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 7)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Previous",
+          "value": "6"
+        },
+        {
+          "variable": "_1",
+          "value": "6"
+        },
+        {
+          "variable": "Count",
+          "value": "7"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "length([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 6)",
+        "once(or(and(is_number(6), unify(6, 6)), struct('$pl:eval', 6, 6)))",
+        "is(7, add(6, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "2.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 6)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Previous",
+          "value": "5"
+        },
+        {
+          "variable": "_1",
+          "value": "5"
+        },
+        {
+          "variable": "Count",
+          "value": "6"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0])",
+        "length([4.0, 5.0, 5.0, 7.0, 9.0], 5)",
+        "once(or(and(is_number(5), unify(5, 5)), struct('$pl:eval', 5, 5)))",
+        "is(6, add(5, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([4.0, 5.0, 5.0, 7.0, 9.0], 5)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Previous",
+          "value": "4"
+        },
+        {
+          "variable": "_1",
+          "value": "4"
+        },
+        {
+          "variable": "Count",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 4.0, [5.0, 5.0, 7.0, 9.0])",
+        "length([5.0, 5.0, 7.0, 9.0], 4)",
+        "once(or(and(is_number(4), unify(4, 4)), struct('$pl:eval', 4, 4)))",
+        "is(5, add(4, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 4.0, [5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([5.0, 5.0, 7.0, 9.0], 4)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "5.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Previous",
+          "value": "3"
+        },
+        {
+          "variable": "_1",
+          "value": "3"
+        },
+        {
+          "variable": "Count",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 5.0, [5.0, 7.0, 9.0])",
+        "length([5.0, 7.0, 9.0], 3)",
+        "once(or(and(is_number(3), unify(3, 3)), struct('$pl:eval', 3, 3)))",
+        "is(4, add(3, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 5.0, [5.0, 7.0, 9.0])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "5.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 4.0, [5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([5.0, 7.0, 9.0], 3)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "5.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[7.0, 9.0]"
+        },
+        {
+          "variable": "Previous",
+          "value": "2"
+        },
+        {
+          "variable": "_1",
+          "value": "2"
+        },
+        {
+          "variable": "Count",
+          "value": "3"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 5.0, [7.0, 9.0])",
+        "length([7.0, 9.0], 2)",
+        "once(or(and(is_number(2), unify(2, 2)), struct('$pl:eval', 2, 2)))",
+        "is(3, add(2, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 5.0, [7.0, 9.0])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "5.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [5.0, 7.0, 9.0])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "5.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 5.0, [5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([7.0, 9.0], 2)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "7.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[9.0]"
+        },
+        {
+          "variable": "Previous",
+          "value": "1"
+        },
+        {
+          "variable": "_1",
+          "value": "1"
+        },
+        {
+          "variable": "Count",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 7.0, [9.0])",
+        "length([9.0], 1)",
+        "once(or(and(is_number(1), unify(1, 1)), struct('$pl:eval', 1, 1)))",
+        "is(2, add(1, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 7.0, [9.0])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "7.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [7.0, 9.0])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "5.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 5.0, [7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([9.0], 1)",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "9.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        },
+        {
+          "variable": "Previous",
+          "value": "0"
+        },
+        {
+          "variable": "_1",
+          "value": "0"
+        },
+        {
+          "variable": "Count",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 9.0, [])",
+        "length([], 0)",
+        "once(or(and(is_number(0), unify(0, 0)), struct('$pl:eval', 0, 0)))",
+        "is(1, add(0, 1))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:2:1', 9.0, [])",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "9.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:length/2:bf', [9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [9.0])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "7.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 7.0, [9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "length([], 0)",
+      "by": "clause(14)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:length/2:bf', [])",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "9.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:2:1', 9.0, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sum([9.0], 9.0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "9.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Rest",
+          "value": "0.0"
+        },
+        {
+          "variable": "_0",
+          "value": "9.0"
+        },
+        {
+          "variable": "_1",
+          "value": "0.0"
+        },
+        {
+          "variable": "Total",
+          "value": "9.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 9.0, [])",
+        "sum([], 0.0)",
+        "once(or(and(is_number(9.0), unify(9.0, 9.0)), struct('$pl:eval', 9.0, 9.0)))",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "is(9.0, add(9.0, 0.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 9.0, [])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "9.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:sum/2:bf', [9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:sum/2:bf', [9.0])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "7.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 7.0, [9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 7.0, [9.0])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "7.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:sum/2:bf', [7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:sum/2:bf', [7.0, 9.0])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 5.0, [7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 5.0, [7.0, 9.0])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:sum/2:bf', [5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:sum/2:bf', [5.0, 7.0, 9.0])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 5.0, [5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 5.0, [5.0, 7.0, 9.0])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:sum/2:bf', [5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:sum/2:bf', [5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 4.0, [5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 4.0, [5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:sum/2:bf', [4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:sum/2:bf', [4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:sum/2:bf', [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:sum/2:bf', [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:sum/2:bf', [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:sum/2:bf', [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "2.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:1:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(43)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "2.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:sum/2:bf', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:sum/2:bf', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'scores'"
+        },
+        {
+          "variable": "Values",
+          "value": "[2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "sample('scores', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sum([], 0.0)",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "sum([7.0, 9.0], 16.0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "7.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[9.0]"
+        },
+        {
+          "variable": "Rest",
+          "value": "9.0"
+        },
+        {
+          "variable": "_0",
+          "value": "7.0"
+        },
+        {
+          "variable": "_1",
+          "value": "9.0"
+        },
+        {
+          "variable": "Total",
+          "value": "16.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 7.0, [9.0])",
+        "sum([9.0], 9.0)",
+        "once(or(and(is_number(7.0), unify(7.0, 7.0)), struct('$pl:eval', 7.0, 7.0)))",
+        "once(or(and(is_number(9.0), unify(9.0, 9.0)), struct('$pl:eval', 9.0, 9.0)))",
+        "is(16.0, add(7.0, 9.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sum([5.0, 7.0, 9.0], 21.0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[7.0, 9.0]"
+        },
+        {
+          "variable": "Rest",
+          "value": "16.0"
+        },
+        {
+          "variable": "_0",
+          "value": "5.0"
+        },
+        {
+          "variable": "_1",
+          "value": "16.0"
+        },
+        {
+          "variable": "Total",
+          "value": "21.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 5.0, [7.0, 9.0])",
+        "sum([7.0, 9.0], 16.0)",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "once(or(and(is_number(16.0), unify(16.0, 16.0)), struct('$pl:eval', 16.0, 16.0)))",
+        "is(21.0, add(5.0, 16.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sum([5.0, 5.0, 7.0, 9.0], 26.0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Rest",
+          "value": "21.0"
+        },
+        {
+          "variable": "_0",
+          "value": "5.0"
+        },
+        {
+          "variable": "_1",
+          "value": "21.0"
+        },
+        {
+          "variable": "Total",
+          "value": "26.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 5.0, [5.0, 7.0, 9.0])",
+        "sum([5.0, 7.0, 9.0], 21.0)",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "once(or(and(is_number(21.0), unify(21.0, 21.0)), struct('$pl:eval', 21.0, 21.0)))",
+        "is(26.0, add(5.0, 21.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sum([4.0, 5.0, 5.0, 7.0, 9.0], 30.0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Rest",
+          "value": "26.0"
+        },
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "_1",
+          "value": "26.0"
+        },
+        {
+          "variable": "Total",
+          "value": "30.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 4.0, [5.0, 5.0, 7.0, 9.0])",
+        "sum([5.0, 5.0, 7.0, 9.0], 26.0)",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "once(or(and(is_number(26.0), unify(26.0, 26.0)), struct('$pl:eval', 26.0, 26.0)))",
+        "is(30.0, add(4.0, 26.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sum([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 34.0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Rest",
+          "value": "30.0"
+        },
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "_1",
+          "value": "30.0"
+        },
+        {
+          "variable": "Total",
+          "value": "34.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0])",
+        "sum([4.0, 5.0, 5.0, 7.0, 9.0], 30.0)",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "once(or(and(is_number(30.0), unify(30.0, 30.0)), struct('$pl:eval', 30.0, 30.0)))",
+        "is(34.0, add(4.0, 30.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sum([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 38.0)",
+      "by": "clause(44)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Rest",
+          "value": "34.0"
+        },
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "_1",
+          "value": "34.0"
+        },
+        {
+          "variable": "Total",
+          "value": "38.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "sum([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 34.0)",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "once(or(and(is_number(34.0), unify(34.0, 34.0)), struct('$pl:eval', 34.0, 34.0)))",
+        "is(38.0, add(4.0, 34.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)",
+      "by": "clause(54)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "2.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Total",
+          "value": "40.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "38.0"
+        },
+        {
+          "variable": "_2",
+          "value": "2.0"
+        },
+        {
+          "variable": "_3",
+          "value": "38.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:5:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)",
+        "sum([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 38.0)",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "once(or(and(is_number(38.0), unify(38.0, 38.0)), struct('$pl:eval', 38.0, 38.0)))",
+        "is(40.0, add(2.0, 38.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:5:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)",
+      "by": "clause(53)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "2.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Total",
+          "value": "40.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:sum/2:bb', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:sum/2:bb', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)",
+      "by": "clause(31)",
+      "bindings": [
+        {
+          "variable": "Values",
+          "value": "[2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "sample('scores', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "mean('scores', 5.0)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'scores'"
+        },
+        {
+          "variable": "Values",
+          "value": "[2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Total",
+          "value": "40.0"
+        },
+        {
+          "variable": "Count",
+          "value": "8"
+        },
+        {
+          "variable": "_0",
+          "value": "40.0"
+        },
+        {
+          "variable": "_1",
+          "value": "8"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        }
+      ],
+      "uses": [
+        "sample('scores', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)",
+        "length([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 8)",
+        "once(or(and(is_number(40.0), unify(40.0, 40.0)), struct('$pl:eval', 40.0, 40.0)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "is(5.0, div(40.0, 8))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "squared_error_sum([], 5.0, 0.0)",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "_0",
+          "value": "5.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:squared_error_sum/3:bbf', [], 5.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:squared_error_sum/3:bbf', [], 5.0)",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "9.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "16.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 9.0, [], 5.0, 16.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 9.0, [], 5.0, 16.0)",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "9.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "_0",
+          "value": "9.0"
+        },
+        {
+          "variable": "_1",
+          "value": "5.0"
+        },
+        {
+          "variable": "Delta",
+          "value": "4.0"
+        },
+        {
+          "variable": "_2",
+          "value": "4.0"
+        },
+        {
+          "variable": "_3",
+          "value": "16.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "16.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:squared_error_sum/3:bbf', [9.0], 5.0)",
+        "once(or(and(is_number(9.0), unify(9.0, 9.0)), struct('$pl:eval', 9.0, 9.0)))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "is(4.0, sub(9.0, 5.0))",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "struct('$pl:real_power', 4.0, 2, 16.0)",
+        "is(16.0, 16.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:squared_error_sum/3:bbf', [9.0], 5.0)",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "7.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "4.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 7.0, [9.0], 5.0, 4.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 7.0, [9.0], 5.0, 4.0)",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "7.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "_0",
+          "value": "7.0"
+        },
+        {
+          "variable": "_1",
+          "value": "5.0"
+        },
+        {
+          "variable": "Delta",
+          "value": "2.0"
+        },
+        {
+          "variable": "_2",
+          "value": "2.0"
+        },
+        {
+          "variable": "_3",
+          "value": "4.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "4.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:squared_error_sum/3:bbf', [7.0, 9.0], 5.0)",
+        "once(or(and(is_number(7.0), unify(7.0, 7.0)), struct('$pl:eval', 7.0, 7.0)))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "is(2.0, sub(7.0, 5.0))",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "struct('$pl:real_power', 2.0, 2, 4.0)",
+        "is(4.0, 4.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:squared_error_sum/3:bbf', [7.0, 9.0], 5.0)",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "0.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 5.0, [7.0, 9.0], 5.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 5.0, [7.0, 9.0], 5.0, 0.0)",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "_0",
+          "value": "5.0"
+        },
+        {
+          "variable": "_1",
+          "value": "5.0"
+        },
+        {
+          "variable": "Delta",
+          "value": "0.0"
+        },
+        {
+          "variable": "_2",
+          "value": "0.0"
+        },
+        {
+          "variable": "_3",
+          "value": "0.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "0.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:squared_error_sum/3:bbf', [5.0, 7.0, 9.0], 5.0)",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "is(0.0, sub(5.0, 5.0))",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "struct('$pl:real_power', 0.0, 2, 0.0)",
+        "is(0.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:squared_error_sum/3:bbf', [5.0, 7.0, 9.0], 5.0)",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "0.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 5.0, [5.0, 7.0, 9.0], 5.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 5.0, [5.0, 7.0, 9.0], 5.0, 0.0)",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "_0",
+          "value": "5.0"
+        },
+        {
+          "variable": "_1",
+          "value": "5.0"
+        },
+        {
+          "variable": "Delta",
+          "value": "0.0"
+        },
+        {
+          "variable": "_2",
+          "value": "0.0"
+        },
+        {
+          "variable": "_3",
+          "value": "0.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "0.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:squared_error_sum/3:bbf', [5.0, 5.0, 7.0, 9.0], 5.0)",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "is(0.0, sub(5.0, 5.0))",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "struct('$pl:real_power', 0.0, 2, 0.0)",
+        "is(0.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:squared_error_sum/3:bbf', [5.0, 5.0, 7.0, 9.0], 5.0)",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "1.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 4.0, [5.0, 5.0, 7.0, 9.0], 5.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 4.0, [5.0, 5.0, 7.0, 9.0], 5.0, 1.0)",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "_1",
+          "value": "5.0"
+        },
+        {
+          "variable": "Delta",
+          "value": "-1.0"
+        },
+        {
+          "variable": "_2",
+          "value": "-1.0"
+        },
+        {
+          "variable": "_3",
+          "value": "1.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "1.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:squared_error_sum/3:bbf', [4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "is(-1.0, sub(4.0, 5.0))",
+        "once(or(and(is_number(-1.0), unify(-1.0, -1.0)), struct('$pl:eval', -1.0, -1.0)))",
+        "struct('$pl:real_power', -1.0, 2, 1.0)",
+        "is(1.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:squared_error_sum/3:bbf', [4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "1.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 1.0)",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "_1",
+          "value": "5.0"
+        },
+        {
+          "variable": "Delta",
+          "value": "-1.0"
+        },
+        {
+          "variable": "_2",
+          "value": "-1.0"
+        },
+        {
+          "variable": "_3",
+          "value": "1.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "1.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:squared_error_sum/3:bbf', [4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "is(-1.0, sub(4.0, 5.0))",
+        "once(or(and(is_number(-1.0), unify(-1.0, -1.0)), struct('$pl:eval', -1.0, -1.0)))",
+        "struct('$pl:real_power', -1.0, 2, 1.0)",
+        "is(1.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:squared_error_sum/3:bbf', [4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+      "by": "clause(52)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "1.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 1.0)",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "_1",
+          "value": "5.0"
+        },
+        {
+          "variable": "Delta",
+          "value": "-1.0"
+        },
+        {
+          "variable": "_2",
+          "value": "-1.0"
+        },
+        {
+          "variable": "_3",
+          "value": "1.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "1.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:squared_error_sum/3:bbf', [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "is(-1.0, sub(4.0, 5.0))",
+        "once(or(and(is_number(-1.0), unify(-1.0, -1.0)), struct('$pl:eval', -1.0, -1.0)))",
+        "struct('$pl:real_power', -1.0, 2, 1.0)",
+        "is(1.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:squared_error_sum/3:bbf', [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+      "by": "clause(59)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "2.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Total",
+          "value": "32.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "9.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0, 9.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:7:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0, 9.0)",
+      "by": "clause(57)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "2.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Total",
+          "value": "32.0"
+        },
+        {
+          "variable": "_6",
+          "value": "2.0"
+        },
+        {
+          "variable": "_7",
+          "value": "5.0"
+        },
+        {
+          "variable": "Delta",
+          "value": "-3.0"
+        },
+        {
+          "variable": "_8",
+          "value": "-3.0"
+        },
+        {
+          "variable": "_9",
+          "value": "9.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "9.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:squared_error_sum/3:bbb', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0)",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "is(-3.0, sub(2.0, 5.0))",
+        "once(or(and(is_number(-3.0), unify(-3.0, -3.0)), struct('$pl:eval', -3.0, -3.0)))",
+        "struct('$pl:real_power', -3.0, 2, 9.0)",
+        "is(9.0, 9.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:squared_error_sum/3:bbb', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0)",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "Values",
+          "value": "[2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        }
+      ],
+      "uses": [
+        "sample('scores', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "squared_error_sum([9.0], 5.0, 16.0)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "9.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "16.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "0.0"
+        },
+        {
+          "variable": "_4",
+          "value": "16.0"
+        },
+        {
+          "variable": "_5",
+          "value": "0.0"
+        },
+        {
+          "variable": "Total",
+          "value": "16.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 9.0, [], 5.0, 16.0)",
+        "squared_error_sum([], 5.0, 0.0)",
+        "once(or(and(is_number(16.0), unify(16.0, 16.0)), struct('$pl:eval', 16.0, 16.0)))",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "is(16.0, add(16.0, 0.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "squared_error_sum([7.0, 9.0], 5.0, 20.0)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "7.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "4.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "16.0"
+        },
+        {
+          "variable": "_4",
+          "value": "4.0"
+        },
+        {
+          "variable": "_5",
+          "value": "16.0"
+        },
+        {
+          "variable": "Total",
+          "value": "20.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 7.0, [9.0], 5.0, 4.0)",
+        "squared_error_sum([9.0], 5.0, 16.0)",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "once(or(and(is_number(16.0), unify(16.0, 16.0)), struct('$pl:eval', 16.0, 16.0)))",
+        "is(20.0, add(4.0, 16.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "squared_error_sum([5.0, 7.0, 9.0], 5.0, 20.0)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "0.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "20.0"
+        },
+        {
+          "variable": "_4",
+          "value": "0.0"
+        },
+        {
+          "variable": "_5",
+          "value": "20.0"
+        },
+        {
+          "variable": "Total",
+          "value": "20.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 5.0, [7.0, 9.0], 5.0, 0.0)",
+        "squared_error_sum([7.0, 9.0], 5.0, 20.0)",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "once(or(and(is_number(20.0), unify(20.0, 20.0)), struct('$pl:eval', 20.0, 20.0)))",
+        "is(20.0, add(0.0, 20.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "squared_error_sum([5.0, 5.0, 7.0, 9.0], 5.0, 20.0)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "5.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "0.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "20.0"
+        },
+        {
+          "variable": "_4",
+          "value": "0.0"
+        },
+        {
+          "variable": "_5",
+          "value": "20.0"
+        },
+        {
+          "variable": "Total",
+          "value": "20.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 5.0, [5.0, 7.0, 9.0], 5.0, 0.0)",
+        "squared_error_sum([5.0, 7.0, 9.0], 5.0, 20.0)",
+        "once(or(and(is_number(0.0), unify(0.0, 0.0)), struct('$pl:eval', 0.0, 0.0)))",
+        "once(or(and(is_number(20.0), unify(20.0, 20.0)), struct('$pl:eval', 20.0, 20.0)))",
+        "is(20.0, add(0.0, 20.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "squared_error_sum([4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 21.0)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "1.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "20.0"
+        },
+        {
+          "variable": "_4",
+          "value": "1.0"
+        },
+        {
+          "variable": "_5",
+          "value": "20.0"
+        },
+        {
+          "variable": "Total",
+          "value": "21.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 4.0, [5.0, 5.0, 7.0, 9.0], 5.0, 1.0)",
+        "squared_error_sum([5.0, 5.0, 7.0, 9.0], 5.0, 20.0)",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "once(or(and(is_number(20.0), unify(20.0, 20.0)), struct('$pl:eval', 20.0, 20.0)))",
+        "is(21.0, add(1.0, 20.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "squared_error_sum([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 22.0)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "1.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "21.0"
+        },
+        {
+          "variable": "_4",
+          "value": "1.0"
+        },
+        {
+          "variable": "_5",
+          "value": "21.0"
+        },
+        {
+          "variable": "Total",
+          "value": "22.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 1.0)",
+        "squared_error_sum([4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 21.0)",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "once(or(and(is_number(21.0), unify(21.0, 21.0)), struct('$pl:eval', 21.0, 21.0)))",
+        "is(22.0, add(1.0, 21.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "squared_error_sum([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 23.0)",
+      "by": "clause(51)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "4.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "1.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "22.0"
+        },
+        {
+          "variable": "_4",
+          "value": "1.0"
+        },
+        {
+          "variable": "_5",
+          "value": "22.0"
+        },
+        {
+          "variable": "Total",
+          "value": "23.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:4:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 1.0)",
+        "squared_error_sum([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 22.0)",
+        "once(or(and(is_number(1.0), unify(1.0, 1.0)), struct('$pl:eval', 1.0, 1.0)))",
+        "once(or(and(is_number(22.0), unify(22.0, 22.0)), struct('$pl:eval', 22.0, 22.0)))",
+        "is(23.0, add(1.0, 22.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "squared_error_sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0)",
+      "by": "clause(58)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "2.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "Total",
+          "value": "32.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "9.0"
+        },
+        {
+          "variable": "Rest",
+          "value": "23.0"
+        },
+        {
+          "variable": "_10",
+          "value": "9.0"
+        },
+        {
+          "variable": "_11",
+          "value": "23.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:7:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0, 9.0)",
+        "squared_error_sum([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 23.0)",
+        "once(or(and(is_number(9.0), unify(9.0, 9.0)), struct('$pl:eval', 9.0, 9.0)))",
+        "once(or(and(is_number(23.0), unify(23.0, 23.0)), struct('$pl:eval', 23.0, 23.0)))",
+        "is(32.0, add(9.0, 23.0))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:sum/2:bf', [])",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "9.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "struct('$pl:sup:1:1', 9.0, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:call:squared_error_sum/3:bbf', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'scores'"
+        },
+        {
+          "variable": "Values",
+          "value": "[2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        }
+      ],
+      "uses": [
+        "sample('scores', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "mean('scores', 5.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$pl:sup:4:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 9.0)",
+      "by": "clause(50)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "2.0"
+        },
+        {
+          "variable": "Xs",
+          "value": "[4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "_0",
+          "value": "2.0"
+        },
+        {
+          "variable": "_1",
+          "value": "5.0"
+        },
+        {
+          "variable": "Delta",
+          "value": "-3.0"
+        },
+        {
+          "variable": "_2",
+          "value": "-3.0"
+        },
+        {
+          "variable": "_3",
+          "value": "9.0"
+        },
+        {
+          "variable": "Squared",
+          "value": "9.0"
+        }
+      ],
+      "uses": [
+        "struct('$pl:call:squared_error_sum/3:bbf', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+        "once(or(and(is_number(2.0), unify(2.0, 2.0)), struct('$pl:eval', 2.0, 2.0)))",
+        "once(or(and(is_number(5.0), unify(5.0, 5.0)), struct('$pl:eval', 5.0, 5.0)))",
+        "is(-3.0, sub(2.0, 5.0))",
+        "once(or(and(is_number(-3.0), unify(-3.0, -3.0)), struct('$pl:eval', -3.0, -3.0)))",
+        "struct('$pl:real_power', -3.0, 2, 9.0)",
+        "is(9.0, 9.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "populationVariance('scores', 4.0)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'scores'"
+        },
+        {
+          "variable": "Variance",
+          "value": "4.0"
+        }
+      ],
+      "uses": [
+        "population_variance('scores', 4.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "population_variance('scores', 4.0)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'scores'"
+        },
+        {
+          "variable": "Values",
+          "value": "[2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]"
+        },
+        {
+          "variable": "Mean",
+          "value": "5.0"
+        },
+        {
+          "variable": "SumSquaredErrors",
+          "value": "32.0"
+        },
+        {
+          "variable": "Count",
+          "value": "8"
+        },
+        {
+          "variable": "_0",
+          "value": "32.0"
+        },
+        {
+          "variable": "_1",
+          "value": "8"
+        },
+        {
+          "variable": "Variance",
+          "value": "4.0"
+        }
+      ],
+      "uses": [
+        "sample('scores', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "mean('scores', 5.0)",
+        "squared_error_sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0)",
+        "length([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 8)",
+        "once(or(and(is_number(32.0), unify(32.0, 32.0)), struct('$pl:eval', 32.0, 32.0)))",
+        "once(or(and(is_number(8), unify(8, 8)), struct('$pl:eval', 8, 8)))",
+        "is(4.0, div(32.0, 8))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "populationStddev('scores', 2.0)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'scores'"
+        },
+        {
+          "variable": "Stddev",
+          "value": "2.0"
+        }
+      ],
+      "uses": [
+        "population_stddev('scores', 2.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "population_stddev('scores', 2.0)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "Name",
+          "value": "'scores'"
+        },
+        {
+          "variable": "Variance",
+          "value": "4.0"
+        },
+        {
+          "variable": "_0",
+          "value": "4.0"
+        },
+        {
+          "variable": "_1",
+          "value": "2.0"
+        },
+        {
+          "variable": "Stddev",
+          "value": "2.0"
+        }
+      ],
+      "uses": [
+        "population_variance('scores', 4.0)",
+        "once(or(and(is_number(4.0), unify(4.0, 4.0)), struct('$pl:eval', 4.0, 4.0)))",
+        "struct('$pl:real_power', 4.0, 0.5, 2.0)",
+        "is(2.0, 2.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "count(A, B)",
+      "facts": [
+        "count('scores', 8)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "length(A, B)",
+      "facts": [
+        "length([9.0], 1)",
+        "length([7.0, 9.0], 2)",
+        "length([5.0, 7.0, 9.0], 3)",
+        "length([5.0, 5.0, 7.0, 9.0], 4)",
+        "length([4.0, 5.0, 5.0, 7.0, 9.0], 5)",
+        "length([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 6)",
+        "length([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 7)",
+        "length([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 8)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:2:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:2:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:2:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:2:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:2:1', 4.0, [5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:2:1', 5.0, [5.0, 7.0, 9.0])",
+        "struct('$pl:sup:2:1', 5.0, [7.0, 9.0])",
+        "struct('$pl:sup:2:1', 7.0, [9.0])",
+        "struct('$pl:sup:2:1', 9.0, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:8:1', A, B, C)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:length/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:length/2:bf', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [5.0, 7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [9.0])",
+        "struct('$pl:call:length/2:bf', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "sum(A, B)",
+      "facts": [
+        "sum([9.0], 9.0)",
+        "sum([7.0, 9.0], 16.0)",
+        "sum([5.0, 7.0, 9.0], 21.0)",
+        "sum([5.0, 5.0, 7.0, 9.0], 26.0)",
+        "sum([4.0, 5.0, 5.0, 7.0, 9.0], 30.0)",
+        "sum([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 34.0)",
+        "sum([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 38.0)",
+        "sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "mean(A, B)",
+      "facts": [
+        "mean('scores', 5.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "squared_error_sum(A, B, C)",
+      "facts": [
+        "squared_error_sum([], 5.0, 0.0)",
+        "squared_error_sum([9.0], 5.0, 16.0)",
+        "squared_error_sum([7.0, 9.0], 5.0, 20.0)",
+        "squared_error_sum([5.0, 7.0, 9.0], 5.0, 20.0)",
+        "squared_error_sum([5.0, 5.0, 7.0, 9.0], 5.0, 20.0)",
+        "squared_error_sum([4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 21.0)",
+        "squared_error_sum([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 22.0)",
+        "squared_error_sum([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 23.0)",
+        "squared_error_sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:1:1', A, B)",
+      "facts": [
+        "struct('$pl:sup:1:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:1:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:1:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:1:1', 4.0, [5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:1:1', 5.0, [5.0, 7.0, 9.0])",
+        "struct('$pl:sup:1:1', 5.0, [7.0, 9.0])",
+        "struct('$pl:sup:1:1', 7.0, [9.0])",
+        "struct('$pl:sup:1:1', 9.0, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:5:1', A, B, C)",
+      "facts": [
+        "struct('$pl:sup:5:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:sum/2:bf', A)",
+      "facts": [
+        "struct('$pl:call:sum/2:bf', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [5.0, 7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [9.0])",
+        "struct('$pl:call:sum/2:bf', [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:sum/2:bb', A, B)",
+      "facts": [
+        "struct('$pl:call:sum/2:bb', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:squared_error_sum/3:bbf', A, B)",
+      "facts": [
+        "struct('$pl:call:squared_error_sum/3:bbf', [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [5.0, 5.0, 7.0, 9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [5.0, 7.0, 9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [7.0, 9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:4:1', A, B, C, D)",
+      "facts": [
+        "struct('$pl:sup:4:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 1.0)",
+        "struct('$pl:sup:4:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 1.0)",
+        "struct('$pl:sup:4:1', 4.0, [5.0, 5.0, 7.0, 9.0], 5.0, 1.0)",
+        "struct('$pl:sup:4:1', 5.0, [5.0, 7.0, 9.0], 5.0, 0.0)",
+        "struct('$pl:sup:4:1', 5.0, [7.0, 9.0], 5.0, 0.0)",
+        "struct('$pl:sup:4:1', 7.0, [9.0], 5.0, 4.0)",
+        "struct('$pl:sup:4:1', 9.0, [], 5.0, 16.0)",
+        "struct('$pl:sup:4:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 9.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:call:squared_error_sum/3:bbb', A, B, C)",
+      "facts": [
+        "struct('$pl:call:squared_error_sum/3:bbb', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$pl:sup:7:1', A, B, C, D, E)",
+      "facts": [
+        "struct('$pl:sup:7:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0, 9.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "populationVariance(A, B)",
+      "facts": [
+        "populationVariance('scores', 4.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "population_variance(A, B)",
+      "facts": [
+        "population_variance('scores', 4.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "populationStddev(A, B)",
+      "facts": [
+        "populationStddev('scores', 2.0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "population_stddev(A, B)",
+      "facts": [
+        "population_stddev('scores', 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 1, [A])",
+      "answers": [
+        "struct('$pl:answer', 1, [8])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "count('scores', B)",
+      "answers": [
+        "count('scores', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], C)",
+      "answers": [
+        "length([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:2:1', _3, E)",
+      "answers": [
+        "struct('$pl:sup:2:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:2:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:2:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:2:1', 4.0, [5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:2:1', 5.0, [5.0, 7.0, 9.0])",
+        "struct('$pl:sup:2:1', 5.0, [7.0, 9.0])",
+        "struct('$pl:sup:2:1', 7.0, [9.0])",
+        "struct('$pl:sup:2:1', 9.0, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], F)",
+      "answers": [
+        "length([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], F)",
+      "answers": [
+        "length([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([4.0, 5.0, 5.0, 7.0, 9.0], F)",
+      "answers": [
+        "length([4.0, 5.0, 5.0, 7.0, 9.0], 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([5.0, 5.0, 7.0, 9.0], F)",
+      "answers": [
+        "length([5.0, 5.0, 7.0, 9.0], 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([5.0, 7.0, 9.0], F)",
+      "answers": [
+        "length([5.0, 7.0, 9.0], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([7.0, 9.0], F)",
+      "answers": [
+        "length([7.0, 9.0], 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([9.0], F)",
+      "answers": [
+        "length([9.0], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([], F)",
+      "answers": [
+        "length([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:8:1', _6, H, I)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:length/2:bf', [_9, ...K])",
+      "answers": [
+        "struct('$pl:call:length/2:bf', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [5.0, 7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [7.0, 9.0])",
+        "struct('$pl:call:length/2:bf', [9.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], L)",
+      "answers": [
+        "sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "mean('scores', M)",
+      "answers": [
+        "mean('scores', 5.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squared_error_sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, N)",
+      "answers": [
+        "squared_error_sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:1:1', O, P)",
+      "answers": [
+        "struct('$pl:sup:1:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:1:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:1:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:1:1', 4.0, [5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:sup:1:1', 5.0, [5.0, 7.0, 9.0])",
+        "struct('$pl:sup:1:1', 5.0, [7.0, 9.0])",
+        "struct('$pl:sup:1:1', 7.0, [9.0])",
+        "struct('$pl:sup:1:1', 9.0, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], Q)",
+      "answers": [
+        "sum([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 38.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], Q)",
+      "answers": [
+        "sum([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 34.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([4.0, 5.0, 5.0, 7.0, 9.0], Q)",
+      "answers": [
+        "sum([4.0, 5.0, 5.0, 7.0, 9.0], 30.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([5.0, 5.0, 7.0, 9.0], Q)",
+      "answers": [
+        "sum([5.0, 5.0, 7.0, 9.0], 26.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([5.0, 7.0, 9.0], Q)",
+      "answers": [
+        "sum([5.0, 7.0, 9.0], 21.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([7.0, 9.0], Q)",
+      "answers": [
+        "sum([7.0, 9.0], 16.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([9.0], Q)",
+      "answers": [
+        "sum([9.0], 9.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([], Q)",
+      "answers": [
+        "sum([], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:5:1', R, S, T)",
+      "answers": [
+        "struct('$pl:sup:5:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:sum/2:bf', [U, ...V])",
+      "answers": [
+        "struct('$pl:call:sum/2:bf', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [4.0, 4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [4.0, 5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [5.0, 5.0, 7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [5.0, 7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [7.0, 9.0])",
+        "struct('$pl:call:sum/2:bf', [9.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:sum/2:bb', [W, ...X], Y)",
+      "answers": [
+        "struct('$pl:call:sum/2:bb', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:squared_error_sum/3:bbf', [], _25)",
+      "answers": [
+        "struct('$pl:call:squared_error_sum/3:bbf', [], 5.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:4:1', A1, B1, C1, D1)",
+      "answers": [
+        "struct('$pl:sup:4:1', 4.0, [4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 1.0)",
+        "struct('$pl:sup:4:1', 4.0, [4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 1.0)",
+        "struct('$pl:sup:4:1', 4.0, [5.0, 5.0, 7.0, 9.0], 5.0, 1.0)",
+        "struct('$pl:sup:4:1', 5.0, [5.0, 7.0, 9.0], 5.0, 0.0)",
+        "struct('$pl:sup:4:1', 5.0, [7.0, 9.0], 5.0, 0.0)",
+        "struct('$pl:sup:4:1', 7.0, [9.0], 5.0, 4.0)",
+        "struct('$pl:sup:4:1', 9.0, [], 5.0, 16.0)",
+        "struct('$pl:sup:4:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 9.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squared_error_sum([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, E1)",
+      "answers": [
+        "squared_error_sum([4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 22.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squared_error_sum([4.0, 5.0, 5.0, 7.0, 9.0], 5.0, E1)",
+      "answers": [
+        "squared_error_sum([4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 21.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squared_error_sum([5.0, 5.0, 7.0, 9.0], 5.0, E1)",
+      "answers": [
+        "squared_error_sum([5.0, 5.0, 7.0, 9.0], 5.0, 20.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squared_error_sum([5.0, 7.0, 9.0], 5.0, E1)",
+      "answers": [
+        "squared_error_sum([5.0, 7.0, 9.0], 5.0, 20.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squared_error_sum([7.0, 9.0], 5.0, E1)",
+      "answers": [
+        "squared_error_sum([7.0, 9.0], 5.0, 20.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squared_error_sum([9.0], 5.0, E1)",
+      "answers": [
+        "squared_error_sum([9.0], 5.0, 16.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squared_error_sum([], 5.0, E1)",
+      "answers": [
+        "squared_error_sum([], 5.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squared_error_sum([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, E1)",
+      "answers": [
+        "squared_error_sum([4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 23.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:squared_error_sum/3:bbb', [], _31, 0.0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:sup:7:1', G1, H1, I1, J1, K1)",
+      "answers": [
+        "struct('$pl:sup:7:1', 2.0, [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0, 9.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:squared_error_sum/3:bbf', [L1, ...M1], N1)",
+      "answers": [
+        "struct('$pl:call:squared_error_sum/3:bbf', [4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [4.0, 5.0, 5.0, 7.0, 9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [5.0, 5.0, 7.0, 9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [5.0, 7.0, 9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [7.0, 9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [9.0], 5.0)",
+        "struct('$pl:call:squared_error_sum/3:bbf', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_power', -1.0, 2, _40)",
+      "answers": [
+        "struct('$pl:real_power', -1.0, 2, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_pow', float(-1.0), 2, P1)",
+      "answers": [
+        "struct('$pl:real_pow', float(-1.0), 2, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_power', 0.0, 2, _40)",
+      "answers": [
+        "struct('$pl:real_power', 0.0, 2, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_pow', float(0.0), 2, Q1)",
+      "answers": [
+        "struct('$pl:real_pow', float(0.0), 2, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_power', 2.0, 2, _40)",
+      "answers": [
+        "struct('$pl:real_power', 2.0, 2, 4.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_pow', float(2.0), 2, R1)",
+      "answers": [
+        "struct('$pl:real_pow', float(2.0), 2, 4.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_power', 4.0, 2, _40)",
+      "answers": [
+        "struct('$pl:real_power', 4.0, 2, 16.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_pow', float(4.0), 2, S1)",
+      "answers": [
+        "struct('$pl:real_pow', float(4.0), 2, 16.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_power', -3.0, 2, _40)",
+      "answers": [
+        "struct('$pl:real_power', -3.0, 2, 9.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_pow', float(-3.0), 2, T1)",
+      "answers": [
+        "struct('$pl:real_pow', float(-3.0), 2, 9.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:call:squared_error_sum/3:bbb', [U1, ...V1], W1, X1)",
+      "answers": [
+        "struct('$pl:call:squared_error_sum/3:bbb', [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 2, [Y1])",
+      "answers": [
+        "struct('$pl:answer', 2, [5.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 3, [Z1])",
+      "answers": [
+        "struct('$pl:answer', 3, [4.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "populationVariance('scores', A2)",
+      "answers": [
+        "populationVariance('scores', 4.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "population_variance(B2, C2)",
+      "answers": [
+        "population_variance('scores', 4.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:answer', 4, [D2])",
+      "answers": [
+        "struct('$pl:answer', 4, [2.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "populationStddev('scores', E2)",
+      "answers": [
+        "populationStddev('scores', 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "population_stddev(F2, G2)",
+      "answers": [
+        "population_stddev('scores', 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_power', 4.0, 0.5, _59)",
+      "answers": [
+        "struct('$pl:real_power', 4.0, 0.5, 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:real_pow', float(4.0), 0.5, I2)",
+      "answers": [
+        "struct('$pl:real_pow', float(4.0), 0.5, 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 5)",
+      "answers": [
+        "struct('$pl:check', 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "count('scores', 8)",
+      "answers": [
+        "count('scores', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 6)",
+      "answers": [
+        "struct('$pl:check', 6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "mean('scores', 5.0)",
+      "answers": [
+        "mean('scores', 5.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 7)",
+      "answers": [
+        "struct('$pl:check', 7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "populationVariance('scores', 4.0)",
+      "answers": [
+        "populationVariance('scores', 4.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 8)",
+      "answers": [
+        "struct('$pl:check', 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "populationStddev('scores', 2.0)",
+      "answers": [
+        "populationStddev('scores', 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 9)",
+      "answers": [
+        "struct('$pl:check', 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)",
+      "answers": [
+        "sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 40.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 10)",
+      "answers": [
+        "struct('$pl:check', 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "squared_error_sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0)",
+      "answers": [
+        "squared_error_sum([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0], 5.0, 32.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 11)",
+      "answers": [
+        "struct('$pl:check', 11)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "sum([], 0.0)",
+      "answers": [
+        "sum([], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$pl:check', 12)",
+      "answers": [
+        "struct('$pl:check', 12)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "length([], 0)",
+      "answers": [
+        "length([], 0)"
+      ]
+    }
+  ]
+}

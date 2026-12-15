@@ -1,0 +1,459 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'vacker')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'söt11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'söt11'"
+        }
+      ],
+      "uses": [
+        "implicerar_vacker('söt11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'söt12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'söt12'"
+        }
+      ],
+      "uses": [
+        "implicerar_vacker('söt12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'söt21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'söt21'"
+        }
+      ],
+      "uses": [
+        "implicerar_vacker('söt21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'söt22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'söt22'"
+        }
+      ],
+      "uses": [
+        "implicerar_vacker('söt22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'trevlig11')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'trevlig11'"
+        }
+      ],
+      "uses": [
+        "implicerar_vacker('trevlig11')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'trevlig12')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'trevlig12'"
+        }
+      ],
+      "uses": [
+        "implicerar_vacker('trevlig12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'trevlig21')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'trevlig21'"
+        }
+      ],
+      "uses": [
+        "implicerar_vacker('trevlig21')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'trevlig22')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'trevlig22'"
+        }
+      ],
+      "uses": [
+        "implicerar_vacker('trevlig22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'blå')",
+      "by": "clause(19)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'blå'"
+        }
+      ],
+      "uses": [
+        "implicerar_vacker('blå')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'söt1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'söt1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'söt11'"
+        },
+        {
+          "variable": "W",
+          "value": "'söt12'"
+        }
+      ],
+      "uses": [
+        "implicerar_eller('söt1', 'söt11', 'söt12')",
+        "struct('garanterar_skönhet', 'söt11')",
+        "struct('garanterar_skönhet', 'söt12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'söt2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'söt2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'söt21'"
+        },
+        {
+          "variable": "W",
+          "value": "'söt22'"
+        }
+      ],
+      "uses": [
+        "implicerar_eller('söt2', 'söt21', 'söt22')",
+        "struct('garanterar_skönhet', 'söt21')",
+        "struct('garanterar_skönhet', 'söt22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'trevlig1')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'trevlig1'"
+        },
+        {
+          "variable": "Z",
+          "value": "'trevlig11'"
+        },
+        {
+          "variable": "W",
+          "value": "'trevlig12'"
+        }
+      ],
+      "uses": [
+        "implicerar_eller('trevlig1', 'trevlig11', 'trevlig12')",
+        "struct('garanterar_skönhet', 'trevlig11')",
+        "struct('garanterar_skönhet', 'trevlig12')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'trevlig2')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'trevlig2'"
+        },
+        {
+          "variable": "Z",
+          "value": "'trevlig21'"
+        },
+        {
+          "variable": "W",
+          "value": "'trevlig22'"
+        }
+      ],
+      "uses": [
+        "implicerar_eller('trevlig2', 'trevlig21', 'trevlig22')",
+        "struct('garanterar_skönhet', 'trevlig21')",
+        "struct('garanterar_skönhet', 'trevlig22')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'söt')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'söt'"
+        },
+        {
+          "variable": "Z",
+          "value": "'söt1'"
+        },
+        {
+          "variable": "W",
+          "value": "'söt2'"
+        }
+      ],
+      "uses": [
+        "implicerar_eller('söt', 'söt1', 'söt2')",
+        "struct('garanterar_skönhet', 'söt1')",
+        "struct('garanterar_skönhet', 'söt2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'trevlig')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'trevlig'"
+        },
+        {
+          "variable": "Z",
+          "value": "'trevlig1'"
+        },
+        {
+          "variable": "W",
+          "value": "'trevlig2'"
+        }
+      ],
+      "uses": [
+        "implicerar_eller('trevlig', 'trevlig1', 'trevlig2')",
+        "struct('garanterar_skönhet', 'trevlig1')",
+        "struct('garanterar_skönhet', 'trevlig2')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('garanterar_skönhet', 'grön')",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "Y",
+          "value": "'grön'"
+        },
+        {
+          "variable": "Z",
+          "value": "'trevlig'"
+        },
+        {
+          "variable": "W",
+          "value": "'söt'"
+        }
+      ],
+      "uses": [
+        "implicerar_eller('grön', 'trevlig', 'söt')",
+        "struct('garanterar_skönhet', 'trevlig')",
+        "struct('garanterar_skönhet', 'söt')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('garanterar_skönhet', A)",
+      "facts": [
+        "struct('garanterar_skönhet', 'söt11')",
+        "struct('garanterar_skönhet', 'söt12')",
+        "struct('garanterar_skönhet', 'söt21')",
+        "struct('garanterar_skönhet', 'söt22')",
+        "struct('garanterar_skönhet', 'trevlig11')",
+        "struct('garanterar_skönhet', 'trevlig12')",
+        "struct('garanterar_skönhet', 'trevlig21')",
+        "struct('garanterar_skönhet', 'trevlig22')",
+        "struct('garanterar_skönhet', 'blå')",
+        "struct('garanterar_skönhet', 'söt1')",
+        "struct('garanterar_skönhet', 'söt2')",
+        "struct('garanterar_skönhet', 'trevlig1')",
+        "struct('garanterar_skönhet', 'trevlig2')",
+        "struct('garanterar_skönhet', 'söt')",
+        "struct('garanterar_skönhet', 'trevlig')",
+        "struct('garanterar_skönhet', 'grön')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'vacker')",
+      "answers": [
+        "struct('le:answer', 'vacker')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('är_vacker', 'Bubblan')",
+      "answers": [
+        "struct('är_vacker', 'Bubblan')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "har_egenskapen_eller('Bubblan', A, B)",
+      "answers": [
+        "har_egenskapen_eller('Bubblan', 'grön', 'blå')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'grön')",
+      "answers": [
+        "struct('garanterar_skönhet', 'grön')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'blå')",
+      "answers": [
+        "struct('garanterar_skönhet', 'blå')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'trevlig')",
+      "answers": [
+        "struct('garanterar_skönhet', 'trevlig')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'söt')",
+      "answers": [
+        "struct('garanterar_skönhet', 'söt')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'söt1')",
+      "answers": [
+        "struct('garanterar_skönhet', 'söt1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'söt2')",
+      "answers": [
+        "struct('garanterar_skönhet', 'söt2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'söt11')",
+      "answers": [
+        "struct('garanterar_skönhet', 'söt11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'söt12')",
+      "answers": [
+        "struct('garanterar_skönhet', 'söt12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'söt21')",
+      "answers": [
+        "struct('garanterar_skönhet', 'söt21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'söt22')",
+      "answers": [
+        "struct('garanterar_skönhet', 'söt22')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'trevlig1')",
+      "answers": [
+        "struct('garanterar_skönhet', 'trevlig1')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'trevlig2')",
+      "answers": [
+        "struct('garanterar_skönhet', 'trevlig2')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'trevlig11')",
+      "answers": [
+        "struct('garanterar_skönhet', 'trevlig11')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'trevlig12')",
+      "answers": [
+        "struct('garanterar_skönhet', 'trevlig12')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'trevlig21')",
+      "answers": [
+        "struct('garanterar_skönhet', 'trevlig21')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('garanterar_skönhet', 'trevlig22')",
+      "answers": [
+        "struct('garanterar_skönhet', 'trevlig22')"
+      ]
+    }
+  ]
+}

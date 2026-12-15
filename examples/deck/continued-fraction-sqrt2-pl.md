@@ -2,7 +2,7 @@
 
 *Tabled recursion computes the convergents of √2 as exact fractions and checks Pell's equation at each one.*
 
-[continued-fraction-sqrt2-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/continued-fraction-sqrt2-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/continued-fraction-sqrt2-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/continued-fraction-sqrt2-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/continued-fraction-sqrt2-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=continued-fraction-sqrt2-pl)
+[continued-fraction-sqrt2-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/continued-fraction-sqrt2-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/continued-fraction-sqrt2-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/continued-fraction-sqrt2-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/continued-fraction-sqrt2-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=continued-fraction-sqrt2-pl)
 
 ## The question
 
@@ -74,5 +74,5 @@ listings of the convergents and errors in the range.
 ```sh
 node bin/eyemind.js examples/continued-fraction-sqrt2-pl.pl
 node bin/eyemind.js --proof examples/continued-fraction-sqrt2-pl.pl
-node bin/eyemind.js --check-proof examples/proof/continued-fraction-sqrt2-pl.js examples/continued-fraction-sqrt2-pl.pl
+node bin/eyemind.js --check-proof examples/proof/continued-fraction-sqrt2-pl.jsonld examples/continued-fraction-sqrt2-pl.pl
 ```

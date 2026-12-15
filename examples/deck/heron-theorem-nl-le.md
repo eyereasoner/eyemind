@@ -1,6 +1,6 @@
 # De formule van Heron
 
-[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-nl-le)
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/heron-theorem-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/heron-theorem-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/heron-theorem-nl-le.jsonld) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/heron-theorem-nl-le.jsonld) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=heron-theorem-nl-le)
 
 [Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le)
 
@@ -49,5 +49,5 @@ Het oordeel **checked** bevestigt zes oppervlakten, waaronder nul voor het ontaa
 
 ```sh
 node bin/eyemind.js examples/heron-theorem-nl.le
-node bin/eyemind.js --check-proof examples/proof/heron-theorem-nl-le.js examples/heron-theorem-nl.le
+node bin/eyemind.js --check-proof examples/proof/heron-theorem-nl-le.jsonld examples/heron-theorem-nl.le
 ```

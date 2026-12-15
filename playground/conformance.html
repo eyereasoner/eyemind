@@ -47,7 +47,6 @@
       <a href="../LS-SPEC">Logic Script</a>
       <a href="../LE-SPEC">Logical English</a>
       <a href="../PL-SPEC">Prolog</a>
-      <a href="../JRL-SPEC">JSON-LD Rules</a>
     </div></details>
     <details class="nav-menu"><summary>Conformance</summary><div>
       <a id="nav-ls-suite" href="conformance" aria-current="page">Logic Script</a>
@@ -107,7 +106,7 @@
     const other = {
       le: { title: 'Logical English (LE) conformance', guide: 'Logical English suite', spec: 'Logical English reference', page: 'LE-SPEC' },
       pl: { title: 'Prolog conformance', guide: 'Prolog suite', spec: 'Prolog reference', page: 'PL-SPEC' },
-      jrl: { title: 'JSON-LD Rules (JRL) conformance', guide: 'JSON-LD Rules suite', spec: 'JSON-LD Rules specification', page: 'JRL-SPEC' },
+      jrl: { title: 'JSON-LD Rules (JRL) conformance', guide: 'JSON-LD Rules suite', spec: 'Logic Script JSON-LD notation', page: 'LS-SPEC#15-json-ld-notation' },
     };
     const chosen = new URLSearchParams(location.search).get('suite');
     const named = Object.hasOwn(other, chosen) ? chosen : null;

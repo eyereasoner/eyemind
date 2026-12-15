@@ -1,0 +1,361 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'))]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]))"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]))"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'))]))",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('https://example.org/family')"
+        },
+        {
+          "variable": "Data",
+          "value": "graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/alice')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('https://example.org/bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]))",
+        "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob'))]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]))",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('https://example.org/family')"
+        },
+        {
+          "variable": "Data",
+          "value": "graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/bob')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('https://example.org/carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]))",
+        "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]), graph([rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]))",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('https://example.org/family')"
+        },
+        {
+          "variable": "Data",
+          "value": "graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])"
+        },
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/alice')"
+        },
+        {
+          "variable": "M",
+          "value": "iri('https://example.org/bob')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('https://example.org/carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]))",
+        "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'))]))",
+        "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]))",
+        "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(B, iri('https://example.org/ancestor'), C)]))",
+      "answers": [
+        "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'))]))",
+        "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]))",
+        "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('https://eyereasoner.github.io/eyemind/graph#content'), E)",
+      "answers": [
+        "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'))]))",
+        "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]))",
+        "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]))",
+        "rdf(iri('https://example.org/family'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'))]), graph([rdf(F, iri('https://example.org/parent'), G)]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes_(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'))]), graph([rdf(H, iri('https://example.org/parent'), I)]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(J, iri('https://example.org/parent'), K)], [rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(L, iri('https://example.org/parent'), M), [rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(N, iri('https://example.org/parent'), O), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes(graph([rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]), graph([rdf(F, iri('https://example.org/parent'), G)]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes_(graph([rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]), graph([rdf(P, iri('https://example.org/parent'), Q)]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(R, iri('https://example.org/parent'), S)], [rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(T, iri('https://example.org/parent'), U), [rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]), graph([rdf(F, iri('https://example.org/parent'), G)]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes_(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]), graph([rdf(V, iri('https://example.org/parent'), W)]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(X, iri('https://example.org/parent'), Y)], [rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(Z, iri('https://example.org/parent'), A1), [rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]), graph([rdf(F, iri('https://example.org/parent'), G)]))",
+      "answers": [
+        "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob'))]))",
+        "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]), graph([rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes_(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]), graph([rdf(B1, iri('https://example.org/parent'), C1)]))",
+      "answers": [
+        "n3_includes_(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob'))]))",
+        "n3_includes_(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]), graph([rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(D1, iri('https://example.org/parent'), E1)], [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])",
+      "answers": [
+        "n3_all_members([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob'))], [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])",
+        "n3_all_members([rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))], [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(F1, iri('https://example.org/parent'), G1), [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])",
+      "answers": [
+        "n3_member(rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])",
+        "n3_member(rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol')), [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(H1, iri('https://example.org/parent'), I1), [rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])",
+      "answers": [
+        "n3_member(rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol')), [rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([], [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])",
+      "answers": [
+        "n3_all_members([], [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'))]), graph([rdf(J1, iri('https://example.org/parent'), K1), rdf(K1, iri('https://example.org/parent'), L1)]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes_(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'))]), graph([rdf(M1, iri('https://example.org/parent'), N1), rdf(N1, iri('https://example.org/parent'), O1)]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(P1, iri('https://example.org/parent'), Q1), rdf(Q1, iri('https://example.org/parent'), R1)], [rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/bob'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes(graph([rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]), graph([rdf(J1, iri('https://example.org/parent'), K1), rdf(K1, iri('https://example.org/parent'), L1)]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes_(graph([rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]), graph([rdf(S1, iri('https://example.org/parent'), T1), rdf(T1, iri('https://example.org/parent'), U1)]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(V1, iri('https://example.org/parent'), W1), rdf(W1, iri('https://example.org/parent'), X1)], [rdf(iri('https://example.org/bob'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]), graph([rdf(J1, iri('https://example.org/parent'), K1), rdf(K1, iri('https://example.org/parent'), L1)]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes_(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))]), graph([rdf(Y1, iri('https://example.org/parent'), Z1), rdf(Z1, iri('https://example.org/parent'), A2)]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(B2, iri('https://example.org/parent'), C2), rdf(C2, iri('https://example.org/parent'), D2)], [rdf(iri('https://example.org/alice'), iri('https://example.org/ancestor'), iri('https://example.org/carol'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]), graph([rdf(J1, iri('https://example.org/parent'), K1), rdf(K1, iri('https://example.org/parent'), L1)]))",
+      "answers": [
+        "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_includes_(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]), graph([rdf(E2, iri('https://example.org/parent'), F2), rdf(F2, iri('https://example.org/parent'), G2)]))",
+      "answers": [
+        "n3_includes_(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(H2, iri('https://example.org/parent'), I2), rdf(I2, iri('https://example.org/parent'), J2)], [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])",
+      "answers": [
+        "n3_all_members([rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))], [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), K2)], [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])",
+      "answers": [
+        "n3_all_members([rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))], [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), L2), [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])",
+      "answers": [
+        "n3_member(rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol')), [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), M2), [rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])",
+      "answers": [
+        "n3_member(rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol')), [rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), N2), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_all_members([rdf(iri('https://example.org/carol'), iri('https://example.org/parent'), K2)], [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(iri('https://example.org/carol'), iri('https://example.org/parent'), O2), [rdf(iri('https://example.org/alice'), iri('https://example.org/parent'), iri('https://example.org/bob')), rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(iri('https://example.org/carol'), iri('https://example.org/parent'), P2), [rdf(iri('https://example.org/bob'), iri('https://example.org/parent'), iri('https://example.org/carol'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(rdf(iri('https://example.org/carol'), iri('https://example.org/parent'), Q2), [])",
+      "answers": []
+    }
+  ]
+}

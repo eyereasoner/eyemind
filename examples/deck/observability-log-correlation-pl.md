@@ -2,7 +2,7 @@
 
 *Parsing over character codes turns log lines into fields, and shared fields link a failed login to a denied payment.*
 
-[observability-log-correlation-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/observability-log-correlation-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/observability-log-correlation-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/observability-log-correlation-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/observability-log-correlation-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=observability-log-correlation-pl)
+[observability-log-correlation-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/observability-log-correlation-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/observability-log-correlation-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/observability-log-correlation-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/observability-log-correlation-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=observability-log-correlation-pl)
 
 ## The question
 
@@ -71,5 +71,5 @@ unparsed health check on the complete listing of lines that parse.
 ```sh
 node bin/eyemind.js examples/observability-log-correlation-pl.pl
 node bin/eyemind.js --proof examples/observability-log-correlation-pl.pl
-node bin/eyemind.js --check-proof examples/proof/observability-log-correlation-pl.js examples/observability-log-correlation-pl.pl
+node bin/eyemind.js --check-proof examples/proof/observability-log-correlation-pl.jsonld examples/observability-log-correlation-pl.pl
 ```

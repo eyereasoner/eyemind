@@ -1,0 +1,24 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 12,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'dépassements', iri('https://example.org/lucht/stationsplein'), 8, 5)",
+    "struct('le:answer', 'dépassements', iri('https://example.org/lucht/stationsplein'), 9, 31)",
+    "struct('le:answer', 'dépassements', iri('https://example.org/lucht/havenkade'), 9, 14)",
+    "struct('le:answer', 'dépassements', iri('https://example.org/lucht/havenkade'), 10, 2)",
+    "struct('le:answer', 'nombres', iri('https://example.org/lucht/stationsplein'), 2)",
+    "struct('le:answer', 'nombres', iri('https://example.org/lucht/parkweg'), 0)",
+    "struct('le:answer', 'nombres', iri('https://example.org/lucht/havenkade'), 2)",
+    "struct('le:answer', 'maximums', iri('https://example.org/lucht/stationsplein'), 231)",
+    "struct('le:answer', 'maximums', iri('https://example.org/lucht/parkweg'), 81)",
+    "struct('le:answer', 'maximums', iri('https://example.org/lucht/havenkade'), 214)",
+    "struct('le:answer', 'manquantes', iri('https://example.org/lucht/stationsplein'), 10, 'maintenance')",
+    "struct('le:answer', 'manquantes', iri('https://example.org/lucht/parkweg'), 9, 'inconnue')"
+  ],
+  "halted": false,
+  "failures": []
+}

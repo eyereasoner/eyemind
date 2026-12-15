@@ -2,7 +2,7 @@
 
 *Euclid's algorithm and count and sum aggregates give totients and the summatory totient with exact integers.*
 
-[totient-summatory-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/totient-summatory-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/totient-summatory-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/totient-summatory-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/totient-summatory-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=totient-summatory-pl)
+[totient-summatory-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/totient-summatory-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/totient-summatory-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/totient-summatory-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/totient-summatory-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=totient-summatory-pl)
 
 ## The question
 
@@ -68,5 +68,5 @@ and the sum on the complete listing of the totients up to 30.
 ```sh
 node bin/eyemind.js examples/totient-summatory-pl.pl
 node bin/eyemind.js --proof examples/totient-summatory-pl.pl
-node bin/eyemind.js --check-proof examples/proof/totient-summatory-pl.js examples/totient-summatory-pl.pl
+node bin/eyemind.js --check-proof examples/proof/totient-summatory-pl.jsonld examples/totient-summatory-pl.pl
 ```

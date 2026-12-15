@@ -2,7 +2,7 @@
 
 *An aggregate, a negation and a fresh witness give each eligible customer a voucher of their own.*
 
-[customer-vouchers-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/customer-vouchers-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/customer-vouchers-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/customer-vouchers-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/customer-vouchers-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=customer-vouchers-pl)
+[customer-vouchers-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/customer-vouchers-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/customer-vouchers-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/customer-vouchers-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/customer-vouchers-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=customer-vouchers-pl)
 
 ## The question
 
@@ -68,5 +68,5 @@ recomputed from the firing that made it.
 ```sh
 node bin/eyemind.js examples/customer-vouchers-pl.pl
 node bin/eyemind.js --proof examples/customer-vouchers-pl.pl
-node bin/eyemind.js --check-proof examples/proof/customer-vouchers-pl.js examples/customer-vouchers-pl.pl
+node bin/eyemind.js --check-proof examples/proof/customer-vouchers-pl.jsonld examples/customer-vouchers-pl.pl
 ```

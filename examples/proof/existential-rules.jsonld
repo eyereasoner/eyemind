@@ -1,0 +1,481 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/people#ann'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#ann')]), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/people#bob'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#bob')]), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/people#dan'), iri('http://example.org/people#sibling'), iri('http://example.org/people#fay'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/people#fay'), iri('http://example.org/people#sibling'), iri('http://example.org/people#dan'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/people#carl'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#carl')]), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/people#dora'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#dora')]), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(11, 'W_1', [iri('http://example.org/people#carl')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#SentInvoice'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(11, 'W_1', [iri('http://example.org/people#dora')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#SentInvoice'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://example.org/people#attendee'), iri('http://example.org/people#ann'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://example.org/people#attendee'), iri('http://example.org/people#dora'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Meeting'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#ann'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#ann')]), 'default_graph')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/people#ann')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(9, 'W_1', [iri('http://example.org/people#ann')])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Person'), 'default_graph')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#bob'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#bob')]), 'default_graph')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/people#bob')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(9, 'W_1', [iri('http://example.org/people#bob')])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Person'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#dan'), iri('http://example.org/people#sibling'), iri('http://example.org/people#fay'), 'default_graph')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/people#dan')"
+        },
+        {
+          "variable": "V_p",
+          "value": "iri('http://example.org/people#eve')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/people#fay')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#dan'), iri('http://example.org/people#hasParent'), iri('http://example.org/people#eve'), 'default_graph')",
+        "rdf(iri('http://example.org/people#fay'), iri('http://example.org/people#hasParent'), iri('http://example.org/people#eve'), 'default_graph')",
+        "not_identical(iri('http://example.org/people#dan'), iri('http://example.org/people#fay'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#dan'), iri('http://example.org/people#hasParent'), iri('http://example.org/people#eve'), 'default_graph')",
+      "by": "clause(6)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#fay'), iri('http://example.org/people#hasParent'), iri('http://example.org/people#eve'), 'default_graph')",
+      "by": "clause(8)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#fay'), iri('http://example.org/people#sibling'), iri('http://example.org/people#dan'), 'default_graph')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/people#fay')"
+        },
+        {
+          "variable": "V_p",
+          "value": "iri('http://example.org/people#eve')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/people#dan')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#fay'), iri('http://example.org/people#hasParent'), iri('http://example.org/people#eve'), 'default_graph')",
+        "rdf(iri('http://example.org/people#dan'), iri('http://example.org/people#hasParent'), iri('http://example.org/people#eve'), 'default_graph')",
+        "not_identical(iri('http://example.org/people#fay'), iri('http://example.org/people#dan'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#carl'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#carl')]), 'default_graph')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V_customer",
+          "value": "iri('http://example.org/people#carl')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/people#desk')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(11, 'W_1', [iri('http://example.org/people#carl')])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#carl'), iri('http://example.org/people#ordered'), iri('http://example.org/people#desk'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#carl'), iri('http://example.org/people#ordered'), iri('http://example.org/people#desk'), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#dora'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#dora')]), 'default_graph')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V_customer",
+          "value": "iri('http://example.org/people#dora')"
+        },
+        {
+          "variable": "_0",
+          "value": "iri('http://example.org/people#chair')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(11, 'W_1', [iri('http://example.org/people#dora')])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#dora'), iri('http://example.org/people#ordered'), iri('http://example.org/people#chair'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#dora'), iri('http://example.org/people#ordered'), iri('http://example.org/people#chair'), 'default_graph')",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(11, 'W_1', [iri('http://example.org/people#carl')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#SentInvoice'), 'default_graph')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "V_customer",
+          "value": "iri('http://example.org/people#carl')"
+        },
+        {
+          "variable": "V_invoice",
+          "value": "skolem(11, 'W_1', [iri('http://example.org/people#carl')])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#carl'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#carl')]), 'default_graph')",
+        "ls_subject(skolem(11, 'W_1', [iri('http://example.org/people#carl')]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(11, 'W_1', [iri('http://example.org/people#dora')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#SentInvoice'), 'default_graph')",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "V_customer",
+          "value": "iri('http://example.org/people#dora')"
+        },
+        {
+          "variable": "V_invoice",
+          "value": "skolem(11, 'W_1', [iri('http://example.org/people#dora')])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#dora'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#dora')]), 'default_graph')",
+        "ls_subject(skolem(11, 'W_1', [iri('http://example.org/people#dora')]))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://example.org/people#attendee'), iri('http://example.org/people#ann'), 'default_graph')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/people#ann')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/people#dora')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#ann'), iri('http://example.org/people#colleague'), iri('http://example.org/people#dora'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/people#ann'), iri('http://example.org/people#colleague'), iri('http://example.org/people#dora'), 'default_graph')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://example.org/people#attendee'), iri('http://example.org/people#dora'), 'default_graph')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/people#ann')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/people#dora')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#ann'), iri('http://example.org/people#colleague'), iri('http://example.org/people#dora'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Meeting'), 'default_graph')",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('http://example.org/people#ann')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('http://example.org/people#dora')"
+        },
+        {
+          "variable": "W_1",
+          "value": "skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')])"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/people#ann'), iri('http://example.org/people#colleague'), iri('http://example.org/people#dora'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('http://example.org/people#ann'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#ann')]), 'default_graph')",
+        "rdf(iri('http://example.org/people#bob'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#bob')]), 'default_graph')",
+        "rdf(iri('http://example.org/people#dan'), iri('http://example.org/people#sibling'), iri('http://example.org/people#fay'), 'default_graph')",
+        "rdf(iri('http://example.org/people#fay'), iri('http://example.org/people#sibling'), iri('http://example.org/people#dan'), 'default_graph')",
+        "rdf(iri('http://example.org/people#carl'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#carl')]), 'default_graph')",
+        "rdf(iri('http://example.org/people#dora'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#dora')]), 'default_graph')",
+        "rdf(skolem(11, 'W_1', [iri('http://example.org/people#carl')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#SentInvoice'), 'default_graph')",
+        "rdf(skolem(11, 'W_1', [iri('http://example.org/people#dora')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#SentInvoice'), 'default_graph')",
+        "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://example.org/people#attendee'), iri('http://example.org/people#ann'), 'default_graph')",
+        "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://example.org/people#attendee'), iri('http://example.org/people#dora'), 'default_graph')",
+        "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Meeting'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('http://example.org/people#hasParent'), B, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/people#ann'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#ann')]), 'default_graph')",
+        "rdf(iri('http://example.org/people#bob'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#bob')]), 'default_graph')",
+        "rdf(iri('http://example.org/people#dan'), iri('http://example.org/people#hasParent'), iri('http://example.org/people#eve'), 'default_graph')",
+        "rdf(iri('http://example.org/people#fay'), iri('http://example.org/people#hasParent'), iri('http://example.org/people#eve'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(C, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Person'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/people#ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Person'), 'default_graph')",
+        "rdf(iri('http://example.org/people#bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Person'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#ann')]), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/people#ann'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#ann')]), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#bob')]), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/people#bob'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#bob')]), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://example.org/people#hasParent'), iri('http://example.org/people#eve'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/people#dan'), iri('http://example.org/people#hasParent'), iri('http://example.org/people#eve'), 'default_graph')",
+        "rdf(iri('http://example.org/people#fay'), iri('http://example.org/people#hasParent'), iri('http://example.org/people#eve'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(E, iri('http://example.org/people#ordered'), _5, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/people#carl'), iri('http://example.org/people#ordered'), iri('http://example.org/people#desk'), 'default_graph')",
+        "rdf(iri('http://example.org/people#carl'), iri('http://example.org/people#ordered'), iri('http://example.org/people#lamp'), 'default_graph')",
+        "rdf(iri('http://example.org/people#dora'), iri('http://example.org/people#ordered'), iri('http://example.org/people#chair'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(G, iri('http://example.org/people#invoice'), H, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/people#carl'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#carl')]), 'default_graph')",
+        "rdf(iri('http://example.org/people#dora'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#dora')]), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(skolem(11, 'W_1', [iri('http://example.org/people#carl')]))",
+      "answers": [
+        "ls_subject(skolem(11, 'W_1', [iri('http://example.org/people#carl')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(skolem(11, 'W_1', [iri('http://example.org/people#carl')]))",
+      "answers": [
+        "ls_resource(skolem(11, 'W_1', [iri('http://example.org/people#carl')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(skolem(11, 'W_1', [iri('http://example.org/people#carl')]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_subject(skolem(11, 'W_1', [iri('http://example.org/people#dora')]))",
+      "answers": [
+        "ls_subject(skolem(11, 'W_1', [iri('http://example.org/people#dora')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(skolem(11, 'W_1', [iri('http://example.org/people#dora')]))",
+      "answers": [
+        "ls_resource(skolem(11, 'W_1', [iri('http://example.org/people#dora')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(skolem(11, 'W_1', [iri('http://example.org/people#dora')]))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(I, iri('http://example.org/people#colleague'), J, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/people#ann'), iri('http://example.org/people#colleague'), iri('http://example.org/people#dora'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(K, iri('http://example.org/people#sibling'), L, 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/people#dan'), iri('http://example.org/people#sibling'), iri('http://example.org/people#fay'), 'default_graph')",
+        "rdf(iri('http://example.org/people#fay'), iri('http://example.org/people#sibling'), iri('http://example.org/people#dan'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(M, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#SentInvoice'), 'default_graph')",
+      "answers": [
+        "rdf(skolem(11, 'W_1', [iri('http://example.org/people#carl')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#SentInvoice'), 'default_graph')",
+        "rdf(skolem(11, 'W_1', [iri('http://example.org/people#dora')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#SentInvoice'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(N, iri('http://example.org/people#attendee'), O, 'default_graph')",
+      "answers": [
+        "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://example.org/people#attendee'), iri('http://example.org/people#ann'), 'default_graph')",
+        "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://example.org/people#attendee'), iri('http://example.org/people#dora'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(P, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Meeting'), 'default_graph')",
+      "answers": [
+        "rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Meeting'), 'default_graph')"
+      ]
+    }
+  ]
+}

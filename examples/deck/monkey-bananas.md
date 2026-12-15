@@ -1,6 +1,6 @@
 # The monkey and bananas
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/monkey-bananas.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/monkey-bananas.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/monkey-bananas.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/monkey-bananas.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=monkey-bananas)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/monkey-bananas.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/monkey-bananas.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/monkey-bananas.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/monkey-bananas.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=monkey-bananas)
 
 ## The question
 
@@ -58,5 +58,5 @@ checker replays each firing against the program and reports
 ```sh
 node bin/eyemind.js examples/monkey-bananas.jsonld
 node bin/eyemind.js --proof examples/monkey-bananas.jsonld
-node bin/eyemind.js --check-proof examples/proof/monkey-bananas.js examples/monkey-bananas.jsonld
+node bin/eyemind.js --check-proof examples/proof/monkey-bananas.jsonld examples/monkey-bananas.jsonld
 ```

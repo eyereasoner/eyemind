@@ -2,7 +2,7 @@
 
 *Floats with cos and sqrt find a triangle's third side from two sides and the angle between them.*
 
-[law-of-cosines-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/law-of-cosines-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/law-of-cosines-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/law-of-cosines-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/law-of-cosines-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=law-of-cosines-pl)
+[law-of-cosines-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/law-of-cosines-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/law-of-cosines-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/law-of-cosines-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/law-of-cosines-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=law-of-cosines-pl)
 
 ## The question
 
@@ -70,5 +70,5 @@ implementation, and a proof resting on it may then not check there.
 ```sh
 node bin/eyemind.js examples/law-of-cosines-pl.pl
 node bin/eyemind.js --proof examples/law-of-cosines-pl.pl
-node bin/eyemind.js --check-proof examples/proof/law-of-cosines-pl.js examples/law-of-cosines-pl.pl
+node bin/eyemind.js --check-proof examples/proof/law-of-cosines-pl.jsonld examples/law-of-cosines-pl.pl
 ```

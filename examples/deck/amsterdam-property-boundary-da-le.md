@@ -1,6 +1,6 @@
 # Skel i Amsterdam på logisk dansk
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le)
 
@@ -34,7 +34,7 @@ Udfaldet **checked** bekræfter, at den fiktive regel passer til den første sag
 
 ```sh
 node bin/eyemind.js examples/amsterdam-property-boundary-da.le
-node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-da-le.js examples/amsterdam-property-boundary-da.le
+node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-da-le.jsonld examples/amsterdam-property-boundary-da.le
 ```
 
 Ændr postnummeret for `ydertræ` fra 1019 til 1018. Den lokale afstand på en meter gælder så i begge sager.

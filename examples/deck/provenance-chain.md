@@ -1,6 +1,6 @@
 # A provenance chain
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/provenance-chain.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/provenance-chain.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/provenance-chain.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/provenance-chain.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/provenance-chain.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=provenance-chain)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/provenance-chain.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/provenance-chain.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/provenance-chain.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/provenance-chain.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/provenance-chain.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=provenance-chain)
 
 ## The question
 
@@ -73,5 +73,5 @@ upstream of it. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/provenance-chain.jsonld examples/data/provenance-chain.jsonld
 node bin/eyemind.js --proof examples/provenance-chain.jsonld examples/data/provenance-chain.jsonld
-node bin/eyemind.js --check-proof examples/proof/provenance-chain.js examples/provenance-chain.jsonld examples/data/provenance-chain.jsonld
+node bin/eyemind.js --check-proof examples/proof/provenance-chain.jsonld examples/provenance-chain.jsonld examples/data/provenance-chain.jsonld
 ```

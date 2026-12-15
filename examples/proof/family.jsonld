@@ -1,0 +1,141 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/descendant'), iri('https://example.org/family/bob'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/descendant'), iri('https://example.org/family/carol'), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/ancestor'), iri('https://example.org/family/bob'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family/alice')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family/bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/parent'), iri('https://example.org/family/bob'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/parent'), iri('https://example.org/family/bob'), 'default_graph')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family/bob'), iri('https://example.org/family/ancestor'), iri('https://example.org/family/carol'), 'default_graph')",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family/bob')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family/carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family/bob'), iri('https://example.org/family/parent'), iri('https://example.org/family/carol'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family/bob'), iri('https://example.org/family/parent'), iri('https://example.org/family/carol'), 'default_graph')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/ancestor'), iri('https://example.org/family/carol'), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "V_x",
+          "value": "iri('https://example.org/family/alice')"
+        },
+        {
+          "variable": "V_y",
+          "value": "iri('https://example.org/family/bob')"
+        },
+        {
+          "variable": "V_z",
+          "value": "iri('https://example.org/family/carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/ancestor'), iri('https://example.org/family/bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family/bob'), iri('https://example.org/family/parent'), iri('https://example.org/family/carol'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/ancestor'), iri('https://example.org/family/bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family/bob'), iri('https://example.org/family/ancestor'), iri('https://example.org/family/carol'), 'default_graph')",
+        "rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/ancestor'), iri('https://example.org/family/carol'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/descendant'), iri('https://example.org/family/bob'), 'default_graph')",
+        "result_rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/descendant'), iri('https://example.org/family/carol'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/ancestor'), E, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/ancestor'), iri('https://example.org/family/bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/ancestor'), iri('https://example.org/family/carol'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(F, iri('https://example.org/family/parent'), G, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/parent'), iri('https://example.org/family/bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family/bob'), iri('https://example.org/family/parent'), iri('https://example.org/family/carol'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(H, iri('https://example.org/family/ancestor'), I, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/ancestor'), iri('https://example.org/family/bob'), 'default_graph')",
+        "rdf(iri('https://example.org/family/bob'), iri('https://example.org/family/ancestor'), iri('https://example.org/family/carol'), 'default_graph')",
+        "rdf(iri('https://example.org/family/alice'), iri('https://example.org/family/ancestor'), iri('https://example.org/family/carol'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family/bob'), iri('https://example.org/family/parent'), J, 'default_graph')",
+      "answers": [
+        "rdf(iri('https://example.org/family/bob'), iri('https://example.org/family/parent'), iri('https://example.org/family/carol'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/family/carol'), iri('https://example.org/family/parent'), J, 'default_graph')",
+      "answers": []
+    }
+  ]
+}

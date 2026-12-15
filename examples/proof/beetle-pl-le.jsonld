@@ -1,0 +1,31 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'piękny')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'piękny')",
+      "answers": [
+        "struct('le:answer', 'piękny')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('jest_piękny', 'Garbus')",
+      "answers": [
+        "struct('jest_piękny', 'Garbus')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ma_cechę_lub', 'Garbus', A, B)",
+      "answers": [
+        "struct('ma_cechę_lub', 'Garbus', 'zielony', 'niebieski')"
+      ]
+    }
+  ]
+}

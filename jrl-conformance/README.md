@@ -1,8 +1,7 @@
 # JSON-LD Rules conformance suite
 
-These 401 black-box cases test JSON-LD Rules as the
-[JSON-LD Rules specification](https://eyereasoner.github.io/eyemind/JRL-SPEC)
-describes it. Each case gives the adapter a `.jrl` rule document, and most a
+These 401 black-box cases test the
+[JSON-LD notation of Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC#15-json-ld-notation). Each case gives the adapter a `.jrl` rule document, and most a
 JSON-LD data file, and compares the Logic Script conclusions written with
 `--to eyemind` and the exit code with the expected result. A document the
 specification rejects must fail with a message on standard error and no
@@ -12,7 +11,7 @@ conclusions.
 node jrl-conformance/run.js                                 # eyemind from this checkout
 node jrl-conformance/run.js --command "/path/to/my-reasoner" # another implementation
 node jrl-conformance/run.js -k witness                      # select by case name
-node jrl-conformance/run.js 03-patterns.js -v               # select a case file
+node jrl-conformance/run.js 17-patterns.js -v               # select a case file
 npm test -- jrl-conformance                                 # the JSON-LD Rules section of the eyemind tests
 ```
 
@@ -23,11 +22,11 @@ defines the manifest, settings and pass criteria.
 
 | File | Reference | Cases | What it tests |
 | --- | --- | ---: | --- |
-| [01-scope.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/01-scope.js) | JRL-SPEC.1 | 2 | Scope: any document that expands to the same dataset describes the same program |
-| [02-rule-documents.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/02-rule-documents.js) | JRL-SPEC.2, JRL-SPEC.2.1, JRL-SPEC.2.2 | 62 | Rule documents, the published context, programs, statements and their fields |
-| [03-patterns.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/03-patterns.js) | JRL-SPEC.3.1, JRL-SPEC.3.2, JRL-SPEC.3.3, JRL-SPEC.3.4, JRL-SPEC.3.5, JRL-SPEC.3.6 | 169 | Graph patterns, variables and blank nodes, named graphs, goals, logical terms and graph terms |
-| [04-evaluation.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/04-evaluation.js) | JRL-SPEC.4.1, JRL-SPEC.4.2, JRL-SPEC.4.3 | 135 | Rules and queries, controls and primitives, and every RDF function |
-| [05-semantics.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/05-semantics.js) | JRL-SPEC.5.1, JRL-SPEC.5.2, JRL-SPEC.5.3, JRL-SPEC.5.4, JRL-SPEC.5.5, JRL-SPEC.5.6 | 19 | Datasets, term identity, opaque graph terms, merged inputs, solutions, negation, witnesses per frontier, eligibility, models, quoted triples and answers |
-| [06-compilation-and-proofs.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/06-compilation-and-proofs.js) | JRL-SPEC.6 | 3 | Compilation: the order of goals and of rule documents |
-| [08-conclusions.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/08-conclusions.js) | JRL-SPEC.8 | 5 | Conclusions: set semantics and what a run reports |
-| [09-proofs-and-check-reports.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/09-proofs-and-check-reports.js) | JRL-SPEC.9.1, JRL-SPEC.9.2, JRL-SPEC.9.3 | 6 | Proofs and check reports: JRL proof documents, reading them back as LS proofs, and check reports |
+| [15-scope.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/15-scope.js) | LS-SPEC.15 | 2 | Scope: any document that expands to the same dataset describes the same program |
+| [16-rule-documents.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/16-rule-documents.js) | LS-SPEC.16, LS-SPEC.16.1, LS-SPEC.16.2 | 62 | Rule documents, the published context, programs, statements and their fields |
+| [17-patterns.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/17-patterns.js) | LS-SPEC.17.1, LS-SPEC.17.2, LS-SPEC.17.3, LS-SPEC.17.4, LS-SPEC.17.5, LS-SPEC.17.6 | 169 | Graph patterns, variables and blank nodes, named graphs, goals, logical terms and graph terms |
+| [18-evaluation.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/18-evaluation.js) | LS-SPEC.18.1, LS-SPEC.18.2, LS-SPEC.18.3 | 135 | Rules and queries, controls and primitives, and every RDF function |
+| [19-semantics.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/19-semantics.js) | LS-SPEC.19.1, LS-SPEC.19.2, LS-SPEC.19.3, LS-SPEC.19.4, LS-SPEC.19.5, LS-SPEC.19.6 | 19 | Datasets, term identity, opaque graph terms, merged inputs, solutions, negation, witnesses per frontier, eligibility, models, quoted triples and answers |
+| [20-compilation-and-proofs.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/20-compilation-and-proofs.js) | LS-SPEC.20 | 3 | Compilation: the order of goals and of rule documents |
+| [22-conclusions.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/22-conclusions.js) | LS-SPEC.22 | 5 | Conclusions: set semantics and what a run reports |
+| [23-proofs-and-check-reports.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/23-proofs-and-check-reports.js) | LS-SPEC.23.1, LS-SPEC.23.2, LS-SPEC.23.3 | 6 | Proofs and check reports: JRL proof documents, reading them back as LS proofs, and check reports |

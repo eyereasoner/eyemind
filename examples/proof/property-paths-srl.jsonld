@@ -1,0 +1,207 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#grandparentOf'), iri('http://example.org/property-paths#carol'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#alice'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/property-paths#carol'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#bob'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#bob'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#carol'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#grandparentOf'), iri('http://example.org/property-paths#carol'))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/property-paths#alice')"
+        },
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/property-paths#bob')"
+        },
+        {
+          "variable": "Z",
+          "value": "iri('http://example.org/property-paths#carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#bob'))",
+        "rdf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#carol'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#bob'))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#carol'))",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#alice'))",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Parent",
+          "value": "iri('http://example.org/property-paths#alice')"
+        },
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/property-paths#bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#bob'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/property-paths#carol'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#bob'))",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Parent",
+          "value": "iri('http://example.org/property-paths#bob')"
+        },
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/property-paths#carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#carol'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#grandparentOf'), iri('http://example.org/property-paths#carol'))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "iri('http://example.org/property-paths#alice')"
+        },
+        {
+          "variable": "V__path0",
+          "value": "iri('http://example.org/property-paths#bob')"
+        },
+        {
+          "variable": "Z",
+          "value": "iri('http://example.org/property-paths#carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#bob'))",
+        "rdf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#carol'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#alice'))",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Parent",
+          "value": "iri('http://example.org/property-paths#alice')"
+        },
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/property-paths#bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#bob'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/property-paths#carol'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#bob'))",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Parent",
+          "value": "iri('http://example.org/property-paths#bob')"
+        },
+        {
+          "variable": "Child",
+          "value": "iri('http://example.org/property-paths#carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#carol'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inf(A, B, C)",
+      "facts": [
+        "inf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#grandparentOf'), iri('http://example.org/property-paths#carol'))",
+        "inf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#alice'))",
+        "inf(iri('http://example.org/property-paths#carol'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#bob'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#grandparentOf'), iri('http://example.org/property-paths#carol'))",
+        "rdf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#alice'))",
+        "rdf(iri('http://example.org/property-paths#carol'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#bob'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inf(A, B, C)",
+      "answers": [
+        "inf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#grandparentOf'), iri('http://example.org/property-paths#carol'))",
+        "inf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#alice'))",
+        "inf(iri('http://example.org/property-paths#carol'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#bob'))",
+        "inf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#bob'))",
+        "inf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#carol'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://example.org/property-paths#parentOf'), E)",
+      "answers": [
+        "rdf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#bob'))",
+        "rdf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#carol'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#parentOf'), F)",
+      "answers": [
+        "rdf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#carol'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/property-paths#carol'), iri('http://example.org/property-paths#parentOf'), F)",
+      "answers": []
+    }
+  ]
+}

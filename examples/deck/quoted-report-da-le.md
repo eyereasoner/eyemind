@@ -1,6 +1,6 @@
 # Citerede rapporter
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/quoted-report-da.le) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/quoted-report-da.n3) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quoted-report-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quoted-report-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quoted-report-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=quoted-report-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/quoted-report-da.le) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/quoted-report-da.n3) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quoted-report-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quoted-report-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quoted-report-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=quoted-report-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le)
 
@@ -31,5 +31,5 @@ Resultatet **checked** bekræfter scoren 4 i den oprindelige rapport og scoren 6
 
 ```sh
 node bin/eyemind.js examples/quoted-report-da.le examples/data/quoted-report-da.n3
-node bin/eyemind.js --check-proof examples/proof/quoted-report-da-le.js examples/quoted-report-da.le examples/data/quoted-report-da.n3
+node bin/eyemind.js --check-proof examples/proof/quoted-report-da-le.jsonld examples/quoted-report-da.le examples/data/quoted-report-da.n3
 ```

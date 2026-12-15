@@ -1,6 +1,6 @@
 # Fakturasumma
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/invoice-line-total-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/invoice-line-total-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/invoice-line-total-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/invoice-line-total-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=invoice-line-total-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/invoice-line-total-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/invoice-line-total-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/invoice-line-total-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/invoice-line-total-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=invoice-line-total-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-en-le)
 
@@ -34,5 +34,5 @@ Kör programmet och kontrollera det sparade beviset.
 
 ```sh
 node bin/eyemind.js examples/invoice-line-total-sv.le
-node bin/eyemind.js --check-proof examples/proof/invoice-line-total-sv-le.js examples/invoice-line-total-sv.le
+node bin/eyemind.js --check-proof examples/proof/invoice-line-total-sv-le.jsonld examples/invoice-line-total-sv.le
 ```

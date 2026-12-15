@@ -2,7 +2,7 @@
 
 *Tabled recursion over task dependencies finds the schedule and the tasks that set the launch date.*
 
-[critical-path-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/critical-path-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/critical-path-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/critical-path-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/critical-path-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=critical-path-pl)
+[critical-path-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/critical-path-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/critical-path-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/critical-path-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/critical-path-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=critical-path-pl)
 
 ## The question
 
@@ -61,5 +61,5 @@ predecessors' times.
 
 ```sh
 node bin/eyemind.js examples/critical-path-pl.pl
-node bin/eyemind.js --check-proof examples/proof/critical-path-pl.js examples/critical-path-pl.pl
+node bin/eyemind.js --check-proof examples/proof/critical-path-pl.jsonld examples/critical-path-pl.pl
 ```

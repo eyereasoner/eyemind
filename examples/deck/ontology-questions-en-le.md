@@ -1,6 +1,6 @@
 # Ontology competency questions in Logical English
 
-[ontology-questions-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/ontology-questions-en.le) · [Turtle ontology](https://github.com/eyereasoner/eyemind/blob/main/examples/data/ontology-questions-en.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ontology-questions-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ontology-questions-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ontology-questions-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=ontology-questions-en-le)
+[ontology-questions-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/ontology-questions-en.le) · [Turtle ontology](https://github.com/eyereasoner/eyemind/blob/main/examples/data/ontology-questions-en.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ontology-questions-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ontology-questions-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ontology-questions-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=ontology-questions-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-pl-le)
 
@@ -45,7 +45,7 @@ It verifies which suggestions follow from the schema declarations.
 
 ```sh
 node bin/eyemind.js examples/ontology-questions-en.le examples/data/ontology-questions-en.ttl
-node bin/eyemind.js --check-proof examples/proof/ontology-questions-en-le.js examples/ontology-questions-en.le examples/data/ontology-questions-en.ttl
+node bin/eyemind.js --check-proof examples/proof/ontology-questions-en-le.jsonld examples/ontology-questions-en.le examples/data/ontology-questions-en.ttl
 ```
 
 Add `ex:Review a owl:Class.` to the Turtle file and see its instance

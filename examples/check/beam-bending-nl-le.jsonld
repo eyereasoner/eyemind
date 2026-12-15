@@ -1,0 +1,20 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 8,
+  "steps": 0,
+  "answers": [
+    "struct('le:answer', 'spanningen', 'lasten', 'lichte plank', 8333.333333333334)",
+    "struct('le:answer', 'spanningen', 'lasten', 'vloerbalk', 11250)",
+    "struct('le:answer', 'spanningen', 'lasten', 'overbelaste vloerbalk', 22500)",
+    "struct('le:answer', 'spanningen', 'lasten', 'hogere vloerbalk', 5000)",
+    "struct('le:answer', 'oordelen', 'lasten', 'lichte plank', 'toelaatbaar')",
+    "struct('le:answer', 'oordelen', 'lasten', 'vloerbalk', 'toelaatbaar')",
+    "struct('le:answer', 'oordelen', 'lasten', 'hogere vloerbalk', 'toelaatbaar')",
+    "struct('le:answer', 'oordelen', 'lasten', 'overbelaste vloerbalk', 'overbelast')"
+  ],
+  "halted": false,
+  "failures": []
+}

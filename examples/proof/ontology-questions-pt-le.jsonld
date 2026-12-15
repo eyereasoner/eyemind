@@ -1,0 +1,54 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'perguntas', 'catálogo de investigação', ['instâncias de', iri('https://example.org/research-catalog#Study')], 'indivíduos')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'perguntas', 'catálogo de investigação', ['instâncias de', iri('https://example.org/research-catalog#Replication')], 'indivíduos')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'perguntas', 'catálogo de investigação', ['instâncias de', iri('https://example.org/research-catalog#Dataset')], 'indivíduos')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'perguntas', 'catálogo de investigação', ['distinguir', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definição')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'perguntas', 'catálogo de investigação', ['pares ligados', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'pares')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'perguntas', 'catálogo de investigação', ['ligações inversas', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'pares correspondentes')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'perguntas', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'perguntas', 'catálogo de investigação', ['instâncias de', iri('https://example.org/research-catalog#Study')], 'indivíduos')",
+        "struct('le:answer', 'perguntas', 'catálogo de investigação', ['instâncias de', iri('https://example.org/research-catalog#Replication')], 'indivíduos')",
+        "struct('le:answer', 'perguntas', 'catálogo de investigação', ['instâncias de', iri('https://example.org/research-catalog#Dataset')], 'indivíduos')",
+        "struct('le:answer', 'perguntas', 'catálogo de investigação', ['distinguir', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definição')",
+        "struct('le:answer', 'perguntas', 'catálogo de investigação', ['pares ligados', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'pares')",
+        "struct('le:answer', 'perguntas', 'catálogo de investigação', ['ligações inversas', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'pares correspondentes')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "a_ontologia_sugere_a_pergunta_com_forma_de_resposta('catálogo de investigação', D, E)",
+      "answers": [
+        "a_ontologia_sugere_a_pergunta_com_forma_de_resposta('catálogo de investigação', ['instâncias de', iri('https://example.org/research-catalog#Study')], 'indivíduos')",
+        "a_ontologia_sugere_a_pergunta_com_forma_de_resposta('catálogo de investigação', ['instâncias de', iri('https://example.org/research-catalog#Replication')], 'indivíduos')",
+        "a_ontologia_sugere_a_pergunta_com_forma_de_resposta('catálogo de investigação', ['instâncias de', iri('https://example.org/research-catalog#Dataset')], 'indivíduos')",
+        "a_ontologia_sugere_a_pergunta_com_forma_de_resposta('catálogo de investigação', ['distinguir', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definição')",
+        "a_ontologia_sugere_a_pergunta_com_forma_de_resposta('catálogo de investigação', ['pares ligados', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'pares')",
+        "a_ontologia_sugere_a_pergunta_com_forma_de_resposta('catálogo de investigação', ['ligações inversas', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'pares correspondentes')"
+      ]
+    }
+  ]
+}

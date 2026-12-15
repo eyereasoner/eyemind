@@ -2,7 +2,7 @@
 
 *Generate and test assigns occupations and instruments and keeps the one assignment that fits the clues.*
 
-[flute-puzzle-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/flute-puzzle-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/flute-puzzle-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/flute-puzzle-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/flute-puzzle-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=flute-puzzle-pl)
+[flute-puzzle-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/flute-puzzle-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/flute-puzzle-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/flute-puzzle-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/flute-puzzle-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=flute-puzzle-pl)
 
 ## The question
 
@@ -70,5 +70,5 @@ solutions and assignments.
 ```sh
 node bin/eyemind.js examples/flute-puzzle-pl.pl
 node bin/eyemind.js --proof examples/flute-puzzle-pl.pl
-node bin/eyemind.js --check-proof examples/proof/flute-puzzle-pl.js examples/flute-puzzle-pl.pl
+node bin/eyemind.js --check-proof examples/proof/flute-puzzle-pl.jsonld examples/flute-puzzle-pl.pl
 ```

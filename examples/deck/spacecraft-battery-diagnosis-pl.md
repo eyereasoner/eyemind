@@ -2,7 +2,7 @@
 
 *Independent threshold findings combine into a diagnosis, and a redundant sensor confirms the response.*
 
-[spacecraft-battery-diagnosis-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/spacecraft-battery-diagnosis-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/spacecraft-battery-diagnosis-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/spacecraft-battery-diagnosis-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/spacecraft-battery-diagnosis-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=spacecraft-battery-diagnosis-pl)
+[spacecraft-battery-diagnosis-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/spacecraft-battery-diagnosis-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/spacecraft-battery-diagnosis-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/spacecraft-battery-diagnosis-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/spacecraft-battery-diagnosis-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=spacecraft-battery-diagnosis-pl)
 
 ## The question
 
@@ -69,5 +69,5 @@ limits.
 ```sh
 node bin/eyemind.js examples/spacecraft-battery-diagnosis-pl.pl
 node bin/eyemind.js --proof examples/spacecraft-battery-diagnosis-pl.pl
-node bin/eyemind.js --check-proof examples/proof/spacecraft-battery-diagnosis-pl.js examples/spacecraft-battery-diagnosis-pl.pl
+node bin/eyemind.js --check-proof examples/proof/spacecraft-battery-diagnosis-pl.jsonld examples/spacecraft-battery-diagnosis-pl.pl
 ```

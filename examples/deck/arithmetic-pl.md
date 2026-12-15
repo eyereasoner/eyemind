@@ -2,7 +2,7 @@
 
 *Exact integers and floats side by side: division, rounding, bits, extrema and a trigonometric round trip.*
 
-[arithmetic-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/arithmetic-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/arithmetic-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/arithmetic-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/arithmetic-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=arithmetic-pl)
+[arithmetic-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/arithmetic-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/arithmetic-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/arithmetic-pl.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/arithmetic-pl.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=arithmetic-pl)
 
 ## The question
 
@@ -86,5 +86,5 @@ implementation.
 ```sh
 node bin/eyemind.js examples/arithmetic-pl.pl
 node bin/eyemind.js --proof examples/arithmetic-pl.pl
-node bin/eyemind.js --check-proof examples/proof/arithmetic-pl.js examples/arithmetic-pl.pl
+node bin/eyemind.js --check-proof examples/proof/arithmetic-pl.jsonld examples/arithmetic-pl.pl
 ```

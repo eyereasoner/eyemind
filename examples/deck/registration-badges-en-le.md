@@ -2,7 +2,7 @@
 
 *A registered visitor's name determines their badge.*
 
-[registration-badges-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-en-le)
+[registration-badges-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-en-le.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-en-le.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-en-le)
 
 [Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-pl-le)
 
@@ -66,7 +66,7 @@ because the list names him.
 node bin/eyemind.js examples/registration-badges-en.le
 node bin/eyemind.js --program examples/registration-badges-en.le > /tmp/registration-badges-en-le.js
 node bin/eyemind.js --proof examples/registration-badges-en.le
-node bin/eyemind.js --check-proof examples/proof/registration-badges-en-le.js examples/registration-badges-en.le
+node bin/eyemind.js --check-proof examples/proof/registration-badges-en-le.jsonld examples/registration-badges-en.le
 node bin/eyemind.js --explain examples/registration-badges-en.le
 ```
 

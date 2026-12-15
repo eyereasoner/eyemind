@@ -1,6 +1,6 @@
 # Ulven, geden og kålen
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-da-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/river-crossing-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/river-crossing-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/river-crossing-da-le.jsonld) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/river-crossing-da-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=river-crossing-da-le)
 
 [Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le)
 
@@ -31,5 +31,5 @@ Resultatet **checked** bekræfter to planer med syv overfarter. Geden sejler med
 
 ```sh
 node bin/eyemind.js examples/river-crossing-da.le
-node bin/eyemind.js --check-proof examples/proof/river-crossing-da-le.js examples/river-crossing-da.le
+node bin/eyemind.js --check-proof examples/proof/river-crossing-da-le.jsonld examples/river-crossing-da.le
 ```

@@ -1,0 +1,267 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('urn:eyemind:message-log:message-alerts.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('urn:eyemind:message-log:message-alerts.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'), 'default_graph')"
+    },
+    {
+      "@type": "Claim",
+      "term": "result_rdf(iri('urn:eyemind:message-log:message-alerts.nt#message2'), iri('https://example.org/alerts#temperature'), 29, 'default_graph')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result_rdf(A, B, C, D)",
+      "answers": [
+        "result_rdf(iri('urn:eyemind:message-log:message-alerts.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'), 'default_graph')",
+        "result_rdf(iri('urn:eyemind:message-log:message-alerts.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'), 'default_graph')",
+        "result_rdf(iri('urn:eyemind:message-log:message-alerts.nt#message2'), iri('https://example.org/alerts#temperature'), 29, 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(21, 25, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(21, 25, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(21, 25, _4, F, G)",
+      "answers": [
+        "srl_pair(21, 25, 'integer', 21, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(21, H, I)",
+      "answers": [
+        "srl_num(21, 'integer', 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(25, J, K)",
+      "answers": [
+        "srl_num(25, 'integer', 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_promote('integer', 'integer', L)",
+      "answers": [
+        "srl_promote('integer', 'integer', 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 21, M)",
+      "answers": [
+        "srl_numeric_value('integer', 21, 21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 25, N)",
+      "answers": [
+        "srl_numeric_value('integer', 25, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(21, 25, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(21, 25, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(21)",
+      "answers": [
+        "srl_float_operand(21)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(25)",
+      "answers": [
+        "srl_float_operand(25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_boolean(21, O)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(29, 25, '>')",
+      "answers": [
+        "srl_order(29, 25, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(29, 25, '>')",
+      "answers": [
+        "srl_order_(29, 25, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(29, 25, _15, Q, R)",
+      "answers": [
+        "srl_pair(29, 25, 'integer', 29, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(29, S, T)",
+      "answers": [
+        "srl_num(29, 'integer', 29)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 29, U)",
+      "answers": [
+        "srl_numeric_value('integer', 29, 29)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(29, 25, '>')",
+      "answers": [
+        "srl_value_compare(29, 25, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(29, 25, '>')",
+      "answers": [
+        "srl_compare(29, 25, '>')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(29)",
+      "answers": [
+        "srl_float_operand(29)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_boolean(29, V)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order(22, 25, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_order_(22, 25, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_pair(22, 25, _22, X, Y)",
+      "answers": [
+        "srl_pair(22, 25, 'integer', 22, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_num(22, Z, A1)",
+      "answers": [
+        "srl_num(22, 'integer', 22)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_numeric_value('integer', 22, B1)",
+      "answers": [
+        "srl_numeric_value('integer', 22, 22)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_value_compare(22, 25, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_compare(22, 25, '>')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_float_operand(22)",
+      "answers": [
+        "srl_float_operand(22)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_boolean(22, C1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(iri('https://example.org/alerts#sensorA'))",
+      "answers": [
+        "ls_object(iri('https://example.org/alerts#sensorA'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(iri('https://example.org/alerts#sensorA'))",
+      "answers": [
+        "ls_resource(iri('https://example.org/alerts#sensorA'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(iri('https://example.org/alerts#sensorA'))",
+      "answers": [
+        "ls_iri(iri('https://example.org/alerts#sensorA'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri_text('https://example.org/alerts#sensorA')",
+      "answers": [
+        "ls_iri_text('https://example.org/alerts#sensorA')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_object(29)",
+      "answers": [
+        "ls_object(29)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_resource(29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_iri(29)",
+      "answers": []
+    }
+  ]
+}

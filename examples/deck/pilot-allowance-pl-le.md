@@ -1,6 +1,6 @@
 # Pilotażowe uzupełnienie dochodu
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/pilot-allowance-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pilot-allowance-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pilot-allowance-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pilot-allowance-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=pilot-allowance-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-nl-le)
 
@@ -33,5 +33,5 @@ Werdykt **checked** potwierdza 12345,68 eurocenta dla wniosku próbnego i zerowy
 
 ```sh
 node bin/eyemind.js examples/pilot-allowance-pl.le
-node bin/eyemind.js --check-proof examples/proof/pilot-allowance-pl-le.js examples/pilot-allowance-pl.le
+node bin/eyemind.js --check-proof examples/proof/pilot-allowance-pl-le.jsonld examples/pilot-allowance-pl.le
 ```

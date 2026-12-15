@@ -1,0 +1,1059 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'confluenze', 'biforcazione unita', 'punta')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanti', 'biforcazione unita', 'originale', 'verificata')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanti', 'biforcazione unita', 'chiusura riflessiva', 'verificata')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanti', 'arco isolato', 'chiusura riflessiva', 'verificata')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanti', 'arco isolato', 'originale', 'violata')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanti', 'biforcazione aperta', 'originale', 'violata')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'diamanti', 'biforcazione aperta', 'chiusura riflessiva', 'violata')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'diamanti', A, B, C)",
+      "answers": [
+        "struct('le:answer', 'diamanti', 'biforcazione unita', 'originale', 'verificata')",
+        "struct('le:answer', 'diamanti', 'biforcazione unita', 'chiusura riflessiva', 'verificata')",
+        "struct('le:answer', 'diamanti', 'arco isolato', 'chiusura riflessiva', 'verificata')",
+        "struct('le:answer', 'diamanti', 'arco isolato', 'originale', 'violata')",
+        "struct('le:answer', 'diamanti', 'biforcazione aperta', 'originale', 'violata')",
+        "struct('le:answer', 'diamanti', 'biforcazione aperta', 'originale', 'violata')",
+        "struct('le:answer', 'diamanti', 'biforcazione aperta', 'originale', 'violata')",
+        "struct('le:answer', 'diamanti', 'biforcazione aperta', 'originale', 'violata')",
+        "struct('le:answer', 'diamanti', 'biforcazione aperta', 'chiusura riflessiva', 'violata')",
+        "struct('le:answer', 'diamanti', 'biforcazione aperta', 'chiusura riflessiva', 'violata')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "riceve_il_verdetto_di_diamante('biforcazione unita', D, E)",
+      "answers": [
+        "riceve_il_verdetto_di_diamante('biforcazione unita', 'originale', 'verificata')",
+        "riceve_il_verdetto_di_diamante('biforcazione unita', 'chiusura riflessiva', 'verificata')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', F, ['originale', 'chiusura riflessiva'])",
+      "answers": [
+        "struct('le:member', 'originale', ['originale', 'chiusura riflessiva'])",
+        "struct('le:member', 'chiusura riflessiva', ['originale', 'chiusura riflessiva'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', G, ['chiusura riflessiva'])",
+      "answers": [
+        "struct('le:member', 'chiusura riflessiva', ['chiusura riflessiva'])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:member', H, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_una_biforcazione_aperta('biforcazione unita', 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', I, J, 'originale')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'radice', 'sinistra', 'originale')",
+        "passa_a_in('biforcazione unita', 'radice', 'destra', 'originale')",
+        "passa_a_in('biforcazione unita', 'sinistra', 'punta', 'originale')",
+        "passa_a_in('biforcazione unita', 'destra', 'punta', 'originale')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'radice', K, 'originale')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'radice', 'sinistra', 'originale')",
+        "passa_a_in('biforcazione unita', 'radice', 'destra', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'sinistra', _11, 'originale')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'sinistra', 'punta', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'sinistra', M, 'originale')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'sinistra', 'punta', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'sinistra', 'punta', 'originale')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'sinistra', 'punta', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'destra', _11, 'originale')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'destra', 'punta', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'destra', 'punta', 'originale')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'destra', 'punta', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'sinistra', _11, 'originale')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'sinistra', 'punta', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'destra', N, 'originale')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'destra', 'punta', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'destra', _11, 'originale')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'destra', 'punta', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', _11, 'originale')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'punta', O, 'originale')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'punta', 'punta', 'originale')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_una_biforcazione_aperta('biforcazione unita', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', P, Q, 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'radice', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'radice', 'destra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'sinistra', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'destra', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'destra', 'destra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'destra', 'destra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_alla_relazione('biforcazione unita', R)",
+      "answers": [
+        "appartiene_alla_relazione('biforcazione unita', 'radice')",
+        "appartiene_alla_relazione('biforcazione unita', 'radice')",
+        "appartiene_alla_relazione('biforcazione unita', 'sinistra')",
+        "appartiene_alla_relazione('biforcazione unita', 'destra')",
+        "appartiene_alla_relazione('biforcazione unita', 'punta')",
+        "appartiene_alla_relazione('biforcazione unita', 'sinistra')",
+        "appartiene_alla_relazione('biforcazione unita', 'destra')",
+        "appartiene_alla_relazione('biforcazione unita', 'punta')",
+        "appartiene_alla_relazione('biforcazione unita', 'punta')",
+        "appartiene_alla_relazione('biforcazione unita', 'punta')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'radice', S, 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'radice', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'radice', 'destra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'radice', 'radice', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_alla_relazione('biforcazione unita', 'radice')",
+      "answers": [
+        "appartiene_alla_relazione('biforcazione unita', 'radice')",
+        "appartiene_alla_relazione('biforcazione unita', 'radice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'sinistra', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'sinistra', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'sinistra', U, 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'sinistra', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_alla_relazione('biforcazione unita', 'sinistra')",
+      "answers": [
+        "appartiene_alla_relazione('biforcazione unita', 'sinistra')",
+        "appartiene_alla_relazione('biforcazione unita', 'sinistra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'sinistra', 'punta', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'sinistra', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'destra', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'destra', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'destra', 'punta', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'destra', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'destra', 'sinistra', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'radice', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'radice', 'sinistra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'radice', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'radice', 'punta', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'radice', 'sinistra', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'radice', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'sinistra', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'sinistra', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'destra', V, 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'destra', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'destra', 'destra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'destra', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_alla_relazione('biforcazione unita', 'destra')",
+      "answers": [
+        "appartiene_alla_relazione('biforcazione unita', 'destra')",
+        "appartiene_alla_relazione('biforcazione unita', 'destra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'sinistra', 'destra', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'destra', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'destra', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'destra', 'destra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'destra', 'destra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'destra', 'destra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'destra', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'destra', 'destra', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'destra', 'destra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'destra', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'radice', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'radice', 'destra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'radice', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'radice', 'destra', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'radice', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'punta', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'punta', W, 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_alla_relazione('biforcazione unita', 'punta')",
+      "answers": [
+        "appartiene_alla_relazione('biforcazione unita', 'punta')",
+        "appartiene_alla_relazione('biforcazione unita', 'punta')",
+        "appartiene_alla_relazione('biforcazione unita', 'punta')",
+        "appartiene_alla_relazione('biforcazione unita', 'punta')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'sinistra', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'sinistra', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'sinistra', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'sinistra', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'sinistra', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'sinistra', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'destra', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'destra', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'destra', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'destra', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'destra', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'punta', 'destra', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'radice', 'sinistra', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'radice', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'radice', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'sinistra', 'radice', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'radice', 'destra', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'radice', 'destra', 'destra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'radice', 'destra', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'destra', 'radice', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'radice', 'radice', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'radice', 'radice', 'sinistra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'radice', 'radice', 'destra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'radice', 'radice', 'radice', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'radice', 'radice', 'radice', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'radice', 'radice', 'radice', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'radice', 'radice', 'radice', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'radice', 'radice', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'radice', 'radice', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'punta', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'punta', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'punta', 'sinistra', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'punta', _19, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'punta', 'punta', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'destra', 'punta', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', 'punta', 'destra', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_una_biforcazione_aperta('biforcazione unita', X)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione unita', Y, Z, A1)",
+      "answers": [
+        "passa_a_in('biforcazione unita', 'radice', 'sinistra', 'originale')",
+        "passa_a_in('biforcazione unita', 'radice', 'destra', 'originale')",
+        "passa_a_in('biforcazione unita', 'sinistra', 'punta', 'originale')",
+        "passa_a_in('biforcazione unita', 'destra', 'punta', 'originale')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'originale')",
+        "passa_a_in('biforcazione unita', 'radice', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'radice', 'destra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'sinistra', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'destra', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'destra', 'destra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'destra', 'destra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione unita', 'punta', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "riceve_il_verdetto_di_diamante('arco isolato', D, E)",
+      "answers": [
+        "riceve_il_verdetto_di_diamante('arco isolato', 'chiusura riflessiva', 'verificata')",
+        "riceve_il_verdetto_di_diamante('arco isolato', 'originale', 'violata')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_una_biforcazione_aperta('arco isolato', 'originale')",
+      "answers": [
+        "ha_una_biforcazione_aperta('arco isolato', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('arco isolato', B1, C1, 'originale')",
+      "answers": [
+        "passa_a_in('arco isolato', 'radice', 'sinistra', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('arco isolato', 'radice', D1, 'originale')",
+      "answers": [
+        "passa_a_in('arco isolato', 'radice', 'sinistra', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('arco isolato', 'sinistra', 'sinistra', _30, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('arco isolato', 'sinistra', F1, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_una_biforcazione_aperta('arco isolato', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('arco isolato', G1, H1, 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('arco isolato', 'radice', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('arco isolato', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('arco isolato', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_alla_relazione('arco isolato', I1)",
+      "answers": [
+        "appartiene_alla_relazione('arco isolato', 'radice')",
+        "appartiene_alla_relazione('arco isolato', 'sinistra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('arco isolato', 'radice', J1, 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('arco isolato', 'radice', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('arco isolato', 'radice', 'radice', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_alla_relazione('arco isolato', 'radice')",
+      "answers": [
+        "appartiene_alla_relazione('arco isolato', 'radice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('arco isolato', 'sinistra', 'sinistra', _36, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('arco isolato', 'sinistra', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('arco isolato', 'sinistra', L1, 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('arco isolato', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_alla_relazione('arco isolato', 'sinistra')",
+      "answers": [
+        "appartiene_alla_relazione('arco isolato', 'sinistra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('arco isolato', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('arco isolato', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('arco isolato', 'sinistra', 'radice', _36, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('arco isolato', 'sinistra', 'radice', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('arco isolato', 'radice', 'sinistra', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('arco isolato', 'radice', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('arco isolato', 'radice', 'sinistra', _36, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('arco isolato', 'radice', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('arco isolato', 'sinistra', 'radice', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('arco isolato', 'radice', 'radice', _36, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('arco isolato', 'radice', 'radice', 'sinistra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('arco isolato', 'radice', 'radice', 'radice', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('arco isolato', 'radice', 'radice', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('arco isolato', 'radice', 'radice', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_una_biforcazione_aperta('arco isolato', M1)",
+      "answers": [
+        "ha_una_biforcazione_aperta('arco isolato', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('arco isolato', N1, O1, P1)",
+      "answers": [
+        "passa_a_in('arco isolato', 'radice', 'sinistra', 'originale')",
+        "passa_a_in('arco isolato', 'radice', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('arco isolato', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('arco isolato', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "riceve_il_verdetto_di_diamante('biforcazione aperta', D, E)",
+      "answers": [
+        "riceve_il_verdetto_di_diamante('biforcazione aperta', 'originale', 'violata')",
+        "riceve_il_verdetto_di_diamante('biforcazione aperta', 'originale', 'violata')",
+        "riceve_il_verdetto_di_diamante('biforcazione aperta', 'originale', 'violata')",
+        "riceve_il_verdetto_di_diamante('biforcazione aperta', 'originale', 'violata')",
+        "riceve_il_verdetto_di_diamante('biforcazione aperta', 'chiusura riflessiva', 'violata')",
+        "riceve_il_verdetto_di_diamante('biforcazione aperta', 'chiusura riflessiva', 'violata')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_una_biforcazione_aperta('biforcazione aperta', 'originale')",
+      "answers": [
+        "ha_una_biforcazione_aperta('biforcazione aperta', 'originale')",
+        "ha_una_biforcazione_aperta('biforcazione aperta', 'originale')",
+        "ha_una_biforcazione_aperta('biforcazione aperta', 'originale')",
+        "ha_una_biforcazione_aperta('biforcazione aperta', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', Q1, R1, 'originale')",
+      "answers": [
+        "passa_a_in('biforcazione aperta', 'radice', 'sinistra', 'originale')",
+        "passa_a_in('biforcazione aperta', 'radice', 'destra', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'radice', S1, 'originale')",
+      "answers": [
+        "passa_a_in('biforcazione aperta', 'radice', 'sinistra', 'originale')",
+        "passa_a_in('biforcazione aperta', 'radice', 'destra', 'originale')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'sinistra', 'sinistra', _45, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'sinistra', U1, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'sinistra', 'destra', _45, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'destra', 'sinistra', _45, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'destra', V1, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'destra', 'destra', _45, 'originale')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_una_biforcazione_aperta('biforcazione aperta', 'chiusura riflessiva')",
+      "answers": [
+        "ha_una_biforcazione_aperta('biforcazione aperta', 'chiusura riflessiva')",
+        "ha_una_biforcazione_aperta('biforcazione aperta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', W1, X1, 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione aperta', 'radice', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'radice', 'destra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'destra', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_alla_relazione('biforcazione aperta', Y1)",
+      "answers": [
+        "appartiene_alla_relazione('biforcazione aperta', 'radice')",
+        "appartiene_alla_relazione('biforcazione aperta', 'radice')",
+        "appartiene_alla_relazione('biforcazione aperta', 'sinistra')",
+        "appartiene_alla_relazione('biforcazione aperta', 'destra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'radice', Z1, 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione aperta', 'radice', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'radice', 'destra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'radice', 'radice', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_alla_relazione('biforcazione aperta', 'radice')",
+      "answers": [
+        "appartiene_alla_relazione('biforcazione aperta', 'radice')",
+        "appartiene_alla_relazione('biforcazione aperta', 'radice')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'sinistra', 'sinistra', _52, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione aperta', 'sinistra', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'sinistra', B2, 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione aperta', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_alla_relazione('biforcazione aperta', 'sinistra')",
+      "answers": [
+        "appartiene_alla_relazione('biforcazione aperta', 'sinistra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione aperta', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'sinistra', 'destra', _52, 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'destra', 'sinistra', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'sinistra', 'radice', _52, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione aperta', 'sinistra', 'radice', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'radice', 'sinistra', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione aperta', 'radice', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'destra', 'sinistra', _52, 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'destra', C2, 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione aperta', 'destra', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "appartiene_alla_relazione('biforcazione aperta', 'destra')",
+      "answers": [
+        "appartiene_alla_relazione('biforcazione aperta', 'destra')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'sinistra', 'destra', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'destra', 'destra', _52, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione aperta', 'destra', 'destra', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'destra', 'destra', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione aperta', 'destra', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'destra', 'radice', _52, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione aperta', 'destra', 'radice', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'radice', 'destra', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione aperta', 'radice', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'radice', 'sinistra', _52, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione aperta', 'radice', 'sinistra', 'sinistra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'sinistra', 'radice', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'radice', 'destra', _52, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione aperta', 'radice', 'destra', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'destra', 'radice', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'radice', 'radice', _52, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione aperta', 'radice', 'radice', 'sinistra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione aperta', 'radice', 'radice', 'destra', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione aperta', 'radice', 'radice', 'radice', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione aperta', 'radice', 'radice', 'radice', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione aperta', 'radice', 'radice', 'radice', 'chiusura riflessiva')",
+        "e_confluiscono_in_nella_relazione('biforcazione aperta', 'radice', 'radice', 'radice', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', 'radice', 'radice', 'chiusura riflessiva')",
+      "answers": [
+        "passa_a_in('biforcazione aperta', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'radice', 'radice', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ha_una_biforcazione_aperta('biforcazione aperta', D2)",
+      "answers": [
+        "ha_una_biforcazione_aperta('biforcazione aperta', 'originale')",
+        "ha_una_biforcazione_aperta('biforcazione aperta', 'originale')",
+        "ha_una_biforcazione_aperta('biforcazione aperta', 'originale')",
+        "ha_una_biforcazione_aperta('biforcazione aperta', 'originale')",
+        "ha_una_biforcazione_aperta('biforcazione aperta', 'chiusura riflessiva')",
+        "ha_una_biforcazione_aperta('biforcazione aperta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('biforcazione aperta', E2, F2, G2)",
+      "answers": [
+        "passa_a_in('biforcazione aperta', 'radice', 'sinistra', 'originale')",
+        "passa_a_in('biforcazione aperta', 'radice', 'destra', 'originale')",
+        "passa_a_in('biforcazione aperta', 'radice', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'radice', 'destra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'radice', 'radice', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'sinistra', 'sinistra', 'chiusura riflessiva')",
+        "passa_a_in('biforcazione aperta', 'destra', 'destra', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'confluenze', H2, I2)",
+      "answers": [
+        "struct('le:answer', 'confluenze', 'biforcazione unita', 'punta')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'destra', J2, 'chiusura riflessiva')",
+      "answers": [
+        "e_confluiscono_in_nella_relazione('biforcazione unita', 'sinistra', 'destra', 'punta', 'chiusura riflessiva')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('arco isolato', 'sinistra', 'destra', J2, 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "passa_a_in('arco isolato', 'destra', 'sinistra', 'chiusura riflessiva')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "e_confluiscono_in_nella_relazione('biforcazione aperta', 'sinistra', 'destra', J2, 'chiusura riflessiva')",
+      "answers": []
+    }
+  ]
+}

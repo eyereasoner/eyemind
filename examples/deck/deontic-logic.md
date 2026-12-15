@@ -1,6 +1,6 @@
 # Deontic logic
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/deontic-logic.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/deontic-logic.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deontic-logic.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deontic-logic.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deontic-logic.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=deontic-logic)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/deontic-logic.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/deontic-logic.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deontic-logic.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deontic-logic.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deontic-logic.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=deontic-logic)
 
 ## The question
 
@@ -63,5 +63,5 @@ sharing out. The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/deontic-logic.jsonld examples/data/deontic-logic.jsonld
 node bin/eyemind.js --proof examples/deontic-logic.jsonld examples/data/deontic-logic.jsonld
-node bin/eyemind.js --check-proof examples/proof/deontic-logic.js examples/deontic-logic.jsonld examples/data/deontic-logic.jsonld
+node bin/eyemind.js --check-proof examples/proof/deontic-logic.jsonld examples/deontic-logic.jsonld examples/data/deontic-logic.jsonld
 ```

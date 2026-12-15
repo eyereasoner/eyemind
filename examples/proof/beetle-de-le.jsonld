@@ -1,0 +1,31 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'schön')"
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'schön')",
+      "answers": [
+        "struct('le:answer', 'schön')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('ist_schön', 'der Käfer')",
+      "answers": [
+        "struct('ist_schön', 'der Käfer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "hat_die_Eigenschaft_oder('der Käfer', A, B)",
+      "answers": [
+        "hat_die_Eigenschaft_oder('der Käfer', 'grün', 'blau')"
+      ]
+    }
+  ]
+}

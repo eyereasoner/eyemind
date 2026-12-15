@@ -1,6 +1,6 @@
 # Cykl Eulera
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le)
 
@@ -47,5 +47,5 @@ Werdykt **checked** potwierdza cykl w grafie sześciu wierzchołków. Otwarty ł
 
 ```sh
 node bin/eyemind.js examples/eulerian-circuit-pl.le
-node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-pl-le.js examples/eulerian-circuit-pl.le
+node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-pl-le.jsonld examples/eulerian-circuit-pl.le
 ```

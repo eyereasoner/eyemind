@@ -1,6 +1,6 @@
 # Tabled Fibonacci numbers
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/fibonacci.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/fibonacci.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/fibonacci.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/fibonacci.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/fibonacci.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=fibonacci)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/fibonacci.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/fibonacci.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/fibonacci.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/fibonacci.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/fibonacci.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=fibonacci)
 
 ## The question
 
@@ -49,5 +49,5 @@ The report ends with `verdict('checked')`.
 ```sh
 node bin/eyemind.js examples/fibonacci.jsonld examples/data/fibonacci.jsonld
 node bin/eyemind.js --proof examples/fibonacci.jsonld examples/data/fibonacci.jsonld
-node bin/eyemind.js --check-proof examples/proof/fibonacci.js examples/fibonacci.jsonld examples/data/fibonacci.jsonld
+node bin/eyemind.js --check-proof examples/proof/fibonacci.jsonld examples/fibonacci.jsonld examples/data/fibonacci.jsonld
 ```

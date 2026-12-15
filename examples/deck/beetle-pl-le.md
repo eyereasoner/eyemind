@@ -1,6 +1,6 @@
 # Garbus
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=beetle-pl-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-pl-le.jsonld) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-pl-le.jsonld) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=beetle-pl-le)
 
 [Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
 
@@ -30,5 +30,5 @@ Werdykt **checked** potwierdza wniosek w obu przypadkach kolorystycznych.
 
 ```sh
 node bin/eyemind.js examples/beetle-pl.le
-node bin/eyemind.js --check-proof examples/proof/beetle-pl-le.js examples/beetle-pl.le
+node bin/eyemind.js --check-proof examples/proof/beetle-pl-le.jsonld examples/beetle-pl.le
 ```

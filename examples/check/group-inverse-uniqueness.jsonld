@@ -1,0 +1,14 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 2,
+  "steps": 19,
+  "answers": [
+    "same_inverse('x', 'i', 'j')",
+    "same_inverse('x', 'j', 'i')"
+  ],
+  "halted": false,
+  "failures": []
+}

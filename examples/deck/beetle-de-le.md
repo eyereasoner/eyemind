@@ -1,6 +1,6 @@
 # Der Käfer
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
 
@@ -30,5 +30,5 @@ Das Urteil **checked** bestätigt die Folgerung für beide Farben.
 
 ```sh
 node bin/eyemind.js examples/beetle-de.le
-node bin/eyemind.js --check-proof examples/proof/beetle-de-le.js examples/beetle-de.le
+node bin/eyemind.js --check-proof examples/proof/beetle-de-le.jsonld examples/beetle-de.le
 ```

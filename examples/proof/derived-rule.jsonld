@@ -1,0 +1,71 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/pets#test'), iri('http://example.org/pets#is'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/pets#test'), iri('http://example.org/pets#is'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "V_cat",
+          "value": "iri('http://example.org/pets#Minka')"
+        },
+        {
+          "variable": "V_dog",
+          "value": "iri('http://example.org/pets#Charly')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/pets#Minka'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/pets#Cat'), 'default_graph')",
+        "rdf(iri('http://example.org/pets#Charly'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/pets#Dog'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/pets#Minka'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/pets#Cat'), 'default_graph')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/pets#Charly'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/pets#Dog'), 'default_graph')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C, D)",
+      "facts": [
+        "rdf(iri('http://example.org/pets#test'), iri('http://example.org/pets#is'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/pets#test'), iri('http://example.org/pets#is'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/pets#test'), iri('http://example.org/pets#is'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/pets#Cat'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/pets#Minka'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/pets#Cat'), 'default_graph')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(B, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/pets#Dog'), 'default_graph')",
+      "answers": [
+        "rdf(iri('http://example.org/pets#Charly'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/pets#Dog'), 'default_graph')"
+      ]
+    }
+  ]
+}

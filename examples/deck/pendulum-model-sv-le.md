@@ -1,6 +1,6 @@
 # En pendelmodell med storheter
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-sv-le.js) · [Lekplats](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/pendulum-model-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pendulum-model-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pendulum-model-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pendulum-model-sv-le.jsonld) · [Lekplats](https://eyereasoner.github.io/eyemind/playground/#example=pendulum-model-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-en-le)
 
@@ -39,5 +39,5 @@ Omdömet **checked** bekräftar omvandlingen, beräkningen och de två testerna 
 
 ```sh
 node bin/eyemind.js examples/pendulum-model-sv.le
-node bin/eyemind.js --check-proof examples/proof/pendulum-model-sv-le.js examples/pendulum-model-sv.le
+node bin/eyemind.js --check-proof examples/proof/pendulum-model-sv-le.jsonld examples/pendulum-model-sv.le
 ```

@@ -1,0 +1,932 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#SocialGraphTerm'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#alice'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#bob'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#alice'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#carol'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#tea'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#bob')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#bob'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#carol')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#quotedTriples'), bnode('srl', 'b1'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#likes'), iri('http://example.org/graph-term-list#tea')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#quotedTriples'), bnode('srl', 'b3'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#note1'), iri('http://example.org/graph-term-list#aboutGraphTerm'), iri('http://example.org/graph-term-list#g1'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b1')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#quotedTriples'), bnode('srl', 'b1'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#quotedTriples'), bnode('srl', 'b1'))",
+      "by": "clause(11)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g2')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b3')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#quotedTriples'), bnode('srl', 'b3'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#quotedTriples'), bnode('srl', 'b3'))",
+      "by": "clause(19)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "Rest",
+          "value": "bnode('srl', 'b2')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b1')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#quotedTriples'), bnode('srl', 'b1'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g2')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b3')"
+        },
+        {
+          "variable": "Rest",
+          "value": "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))",
+        "rdf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))",
+      "by": "clause(23)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g2')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b3')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#quotedTriples'), bnode('srl', 'b3'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+      "by": "clause(17)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#SocialGraphTerm'))",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/graph-term-list#alice')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://example.org/graph-term-list#bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#bob')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#bob')))",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#alice'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/graph-term-list#alice')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/graph-term-list#knows')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://example.org/graph-term-list#bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#bob')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#bob'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/graph-term-list#bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/graph-term-list#knows')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://example.org/graph-term-list#carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#bob'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#carol')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "Rest",
+          "value": "bnode('srl', 'b2')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#bob'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#carol')))",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#alice'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g2')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b3')"
+        },
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/graph-term-list#alice')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/graph-term-list#likes')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://example.org/graph-term-list#tea')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))",
+        "rdf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#likes'), iri('http://example.org/graph-term-list#tea')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+      "by": "clause(13)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#likes'), iri('http://example.org/graph-term-list#tea')))",
+      "by": "clause(15)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#carol'))",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/graph-term-list#bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/graph-term-list#knows')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://example.org/graph-term-list#carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#bob'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#carol')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#tea'))",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g2')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b3')"
+        },
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/graph-term-list#alice')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/graph-term-list#likes')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://example.org/graph-term-list#tea')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))",
+        "rdf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#likes'), iri('http://example.org/graph-term-list#tea')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "Rest",
+          "value": "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+      "by": "clause(9)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g2')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b3')"
+        },
+        {
+          "variable": "Rest",
+          "value": "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))",
+        "rdf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#SocialGraphTerm'))",
+      "by": "clause(25)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/graph-term-list#alice')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://example.org/graph-term-list#bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#bob')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#alice'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b1')"
+        },
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/graph-term-list#alice')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/graph-term-list#knows')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://example.org/graph-term-list#bob')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))",
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#bob')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#bob'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/graph-term-list#bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/graph-term-list#knows')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://example.org/graph-term-list#carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#bob'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#carol')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#alice'))",
+      "by": "clause(26)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g2')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b3')"
+        },
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/graph-term-list#alice')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/graph-term-list#likes')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://example.org/graph-term-list#tea')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))",
+        "rdf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#likes'), iri('http://example.org/graph-term-list#tea')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#carol'))",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/graph-term-list#bob')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/graph-term-list#knows')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://example.org/graph-term-list#carol')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#bob'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#carol')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#tea'))",
+      "by": "clause(27)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g2')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b3')"
+        },
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/graph-term-list#alice')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/graph-term-list#likes')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('http://example.org/graph-term-list#tea')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))",
+        "rdf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#likes'), iri('http://example.org/graph-term-list#tea')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+      "by": "clause(24)",
+      "bindings": [
+        {
+          "variable": "G",
+          "value": "iri('http://example.org/graph-term-list#g1')"
+        },
+        {
+          "variable": "Cell",
+          "value": "bnode('srl', 'b2')"
+        },
+        {
+          "variable": "Rest",
+          "value": "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))",
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "inf(A, B, C)",
+      "facts": [
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))",
+        "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))",
+        "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#SocialGraphTerm'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#alice'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#bob'))",
+        "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#alice'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#carol'))",
+        "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#tea'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))",
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))",
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#SocialGraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#alice'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#bob'))",
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#alice'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#carol'))",
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#tea'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "inf(A, B, C)",
+      "answers": [
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))",
+        "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))",
+        "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#SocialGraphTerm'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#alice'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#bob'))",
+        "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#alice'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#carol'))",
+        "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#mentions'), iri('http://example.org/graph-term-list#tea'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "inf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#bob')))",
+        "inf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))",
+        "inf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#bob'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#carol')))",
+        "inf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "inf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#quotedTriples'), bnode('srl', 'b1'))",
+        "inf(iri('http://example.org/graph-term-list#g2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "inf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#likes'), iri('http://example.org/graph-term-list#tea')))",
+        "inf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "inf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#quotedTriples'), bnode('srl', 'b3'))",
+        "inf(iri('http://example.org/graph-term-list#note1'), iri('http://example.org/graph-term-list#aboutGraphTerm'), iri('http://example.org/graph-term-list#g1'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://example.org/graph-term-list#quotedTriples'), E)",
+      "answers": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#quotedTriples'), bnode('srl', 'b1'))",
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#quotedTriples'), bnode('srl', 'b3'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(F, iri('http://example.org/graph-term-list#listCell'), G)",
+      "answers": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))",
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))",
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), H)",
+      "answers": [
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('srl', 'b2'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), H)",
+      "answers": [
+        "rdf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), H)",
+      "answers": [
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), H)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(I, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+      "answers": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))",
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graph-term-list#GraphTerm'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), J)",
+      "answers": [
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b1'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b2'))",
+        "rdf(iri('http://example.org/graph-term-list#g1'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(K, iri('http://example.org/graph-term-list#knows'), L))",
+      "answers": [
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#bob')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(K, iri('http://example.org/graph-term-list#knows'), L))",
+      "answers": [
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#bob'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#carol')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(K, iri('http://example.org/graph-term-list#knows'), L))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), J)",
+      "answers": [
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), bnode('srl', 'b3'))",
+        "rdf(iri('http://example.org/graph-term-list#g2'), iri('http://example.org/graph-term-list#listCell'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(K, iri('http://example.org/graph-term-list#knows'), L))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(M, N, O))",
+      "answers": [
+        "rdf(bnode('srl', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#bob')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(M, N, O))",
+      "answers": [
+        "rdf(bnode('srl', 'b2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#bob'), iri('http://example.org/graph-term-list#knows'), iri('http://example.org/graph-term-list#carol')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(M, N, O))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(M, N, O))",
+      "answers": [
+        "rdf(bnode('srl', 'b3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), triple(iri('http://example.org/graph-term-list#alice'), iri('http://example.org/graph-term-list#likes'), iri('http://example.org/graph-term-list#tea')))"
+      ]
+    }
+  ]
+}

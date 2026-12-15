@@ -1,6 +1,6 @@
 # Bubblan med omöjliga alternativ
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-sv-le)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-sv-le.jsonld) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-sv-le.jsonld) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-sv-le)
 
 [Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
 
@@ -32,5 +32,5 @@ Utlåtandet **checked** bekräftar att blå utesluts först och sedan söt. Grö
 
 ```sh
 node bin/eyemind.js examples/beetle6-sv.le
-node bin/eyemind.js --check-proof examples/proof/beetle6-sv-le.js examples/beetle6-sv.le
+node bin/eyemind.js --check-proof examples/proof/beetle6-sv-le.jsonld examples/beetle6-sv.le
 ```

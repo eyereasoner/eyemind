@@ -1,0 +1,769 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/invoice#invoice1'), iri('https://example.org/invoice#total'), 245)"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/invoice#invoice2'), iri('https://example.org/invoice#total'), 25)"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/invoice#invoice3'), iri('https://example.org/invoice#total'), 0)"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('https://example.org/invoice#invoice1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#LargeInvoice'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/invoice#invoice1'), iri('https://example.org/invoice#total'), 245)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Invoice",
+          "value": "iri('https://example.org/invoice#invoice1')"
+        },
+        {
+          "variable": "Amount",
+          "value": "A"
+        },
+        {
+          "variable": "Line",
+          "value": "B"
+        },
+        {
+          "variable": "Amounts",
+          "value": "[45, 80, 120]"
+        },
+        {
+          "variable": "Total",
+          "value": "245"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/invoice#invoice1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#Invoice'))",
+        "findall_sorted(A, and(rdf(iri('https://example.org/invoice#invoice1'), iri('https://example.org/invoice#line'), B), rdf(B, iri('https://example.org/invoice#amount'), A)), [45, 80, 120])",
+        "n3_math_sum([45, 80, 120], 245)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/invoice#invoice1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#Invoice'))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/invoice#invoice2'), iri('https://example.org/invoice#total'), 25)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Invoice",
+          "value": "iri('https://example.org/invoice#invoice2')"
+        },
+        {
+          "variable": "Amount",
+          "value": "A"
+        },
+        {
+          "variable": "Line",
+          "value": "B"
+        },
+        {
+          "variable": "Amounts",
+          "value": "[10, 15]"
+        },
+        {
+          "variable": "Total",
+          "value": "25"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/invoice#invoice2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#Invoice'))",
+        "findall_sorted(A, and(rdf(iri('https://example.org/invoice#invoice2'), iri('https://example.org/invoice#line'), B), rdf(B, iri('https://example.org/invoice#amount'), A)), [10, 15])",
+        "n3_math_sum([10, 15], 25)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/invoice#invoice2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#Invoice'))",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/invoice#invoice3'), iri('https://example.org/invoice#total'), 0)",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "Invoice",
+          "value": "iri('https://example.org/invoice#invoice3')"
+        },
+        {
+          "variable": "Amount",
+          "value": "A"
+        },
+        {
+          "variable": "Line",
+          "value": "B"
+        },
+        {
+          "variable": "Amounts",
+          "value": "[]"
+        },
+        {
+          "variable": "Total",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/invoice#invoice3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#Invoice'))",
+        "findall_sorted(A, and(rdf(iri('https://example.org/invoice#invoice3'), iri('https://example.org/invoice#line'), B), rdf(B, iri('https://example.org/invoice#amount'), A)), [])",
+        "n3_math_sum([], 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/invoice#invoice3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#Invoice'))",
+      "by": "clause(8)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/invoice#invoice1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#LargeInvoice'))",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Invoice",
+          "value": "iri('https://example.org/invoice#invoice1')"
+        },
+        {
+          "variable": "Total",
+          "value": "245"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/invoice#invoice1'), iri('https://example.org/invoice#total'), 245)",
+        "n3_math_greaterThan(245, 200)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(C, D, E)",
+      "facts": [
+        "rdf(iri('https://example.org/invoice#invoice1'), iri('https://example.org/invoice#total'), 245)",
+        "rdf(iri('https://example.org/invoice#invoice2'), iri('https://example.org/invoice#total'), 25)",
+        "rdf(iri('https://example.org/invoice#invoice3'), iri('https://example.org/invoice#total'), 0)",
+        "rdf(iri('https://example.org/invoice#invoice1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#LargeInvoice'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(A, iri('https://example.org/invoice#total'), B)",
+      "answers": [
+        "rdf(iri('https://example.org/invoice#invoice1'), iri('https://example.org/invoice#total'), 245)",
+        "rdf(iri('https://example.org/invoice#invoice2'), iri('https://example.org/invoice#total'), 25)",
+        "rdf(iri('https://example.org/invoice#invoice3'), iri('https://example.org/invoice#total'), 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(C, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#Invoice'))",
+      "answers": [
+        "rdf(iri('https://example.org/invoice#invoice1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#Invoice'))",
+        "rdf(iri('https://example.org/invoice#invoice2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#Invoice'))",
+        "rdf(iri('https://example.org/invoice#invoice3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#Invoice'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/invoice#invoice1'), iri('https://example.org/invoice#line'), D)",
+      "answers": [
+        "rdf(iri('https://example.org/invoice#invoice1'), iri('https://example.org/invoice#line'), iri('https://example.org/invoice#line1'))",
+        "rdf(iri('https://example.org/invoice#invoice1'), iri('https://example.org/invoice#line'), iri('https://example.org/invoice#line2'))",
+        "rdf(iri('https://example.org/invoice#invoice1'), iri('https://example.org/invoice#line'), iri('https://example.org/invoice#line3'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/invoice#line1'), iri('https://example.org/invoice#amount'), E)",
+      "answers": [
+        "rdf(iri('https://example.org/invoice#line1'), iri('https://example.org/invoice#amount'), 120)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/invoice#line2'), iri('https://example.org/invoice#amount'), E)",
+      "answers": [
+        "rdf(iri('https://example.org/invoice#line2'), iri('https://example.org/invoice#amount'), 80)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/invoice#line3'), iri('https://example.org/invoice#amount'), E)",
+      "answers": [
+        "rdf(iri('https://example.org/invoice#line3'), iri('https://example.org/invoice#amount'), 45)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([45, 80, 120], F)",
+      "answers": [
+        "n3_math_sum([45, 80, 120], 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([45, 80, 120], G)",
+      "answers": [
+        "n3_nums([45, 80, 120], [45, 80, 120])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([45, 80, 120], H)",
+      "answers": [
+        "n3_nums_([45, 80, 120], [45, 80, 120])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(45, I)",
+      "answers": [
+        "n3_num(45, 45)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([80, 120], J)",
+      "answers": [
+        "n3_nums_([80, 120], [80, 120])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(80, K)",
+      "answers": [
+        "n3_num(80, 80)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([120], L)",
+      "answers": [
+        "n3_nums_([120], [120])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(120, M)",
+      "answers": [
+        "n3_num(120, 120)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([], N)",
+      "answers": [
+        "n3_nums_([], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([45, 80, 120], O)",
+      "answers": [
+        "n3_sum_kind([45, 80, 120], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_15, datatype(Q)), [45, 80, 120])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_17, datatype(S)), [80, 120])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_19, datatype(U)), [120])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_21, datatype(W)), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('decimal', [45, 80, 120], X)",
+      "answers": [
+        "n3_sum_value('decimal', [45, 80, 120], 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([45, 80, 120], 0, 0, Y, Z)",
+      "answers": [
+        "n3_decimal_sum([45, 80, 120], 0, 0, 245, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(45, A1, B1)",
+      "answers": [
+        "n3_decimal(45, 45, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_exp('', C1)",
+      "answers": [
+        "n3_decimal_exp('', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(0, 0, 45, 0, D1, E1)",
+      "answers": [
+        "n3_decimal_add(0, 0, 45, 0, 45, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([80, 120], 45, 0, F1, G1)",
+      "answers": [
+        "n3_decimal_sum([80, 120], 45, 0, 245, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(80, H1, I1)",
+      "answers": [
+        "n3_decimal(80, 80, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(45, 0, 80, 0, J1, K1)",
+      "answers": [
+        "n3_decimal_add(45, 0, 80, 0, 125, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([120], 125, 0, L1, M1)",
+      "answers": [
+        "n3_decimal_sum([120], 125, 0, 245, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(120, N1, O1)",
+      "answers": [
+        "n3_decimal(120, 120, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(125, 0, 120, 0, P1, Q1)",
+      "answers": [
+        "n3_decimal_add(125, 0, 120, 0, 245, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([], 245, 0, R1, S1)",
+      "answers": [
+        "n3_decimal_sum([], 245, 0, 245, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_result([45, 80, 120], 245, 0, T1)",
+      "answers": [
+        "n3_sum_result([45, 80, 120], 245, 0, 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(U1, [45, 80, 120])",
+      "answers": [
+        "n3_member(45, [45, 80, 120])",
+        "n3_member(80, [45, 80, 120])",
+        "n3_member(120, [45, 80, 120])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(V1, [80, 120])",
+      "answers": [
+        "n3_member(80, [80, 120])",
+        "n3_member(120, [80, 120])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(W1, [120])",
+      "answers": [
+        "n3_member(120, [120])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(X1, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_number('int', 245, 0, Y1)",
+      "answers": [
+        "n3_sum_number('int', 245, 0, 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(245, Z1)",
+      "answers": [
+        "n3_result(245, 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/invoice#invoice2'), iri('https://example.org/invoice#line'), D)",
+      "answers": [
+        "rdf(iri('https://example.org/invoice#invoice2'), iri('https://example.org/invoice#line'), iri('https://example.org/invoice#line4'))",
+        "rdf(iri('https://example.org/invoice#invoice2'), iri('https://example.org/invoice#line'), iri('https://example.org/invoice#line5'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/invoice#line4'), iri('https://example.org/invoice#amount'), E)",
+      "answers": [
+        "rdf(iri('https://example.org/invoice#line4'), iri('https://example.org/invoice#amount'), 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/invoice#line5'), iri('https://example.org/invoice#amount'), E)",
+      "answers": [
+        "rdf(iri('https://example.org/invoice#line5'), iri('https://example.org/invoice#amount'), 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([10, 15], F)",
+      "answers": [
+        "n3_math_sum([10, 15], 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([10, 15], A2)",
+      "answers": [
+        "n3_nums([10, 15], [10, 15])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([10, 15], B2)",
+      "answers": [
+        "n3_nums_([10, 15], [10, 15])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(10, C2)",
+      "answers": [
+        "n3_num(10, 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([15], D2)",
+      "answers": [
+        "n3_nums_([15], [15])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(15, E2)",
+      "answers": [
+        "n3_num(15, 15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([10, 15], F2)",
+      "answers": [
+        "n3_sum_kind([10, 15], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_58, datatype(H2)), [10, 15])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_60, datatype(J2)), [15])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('decimal', [10, 15], K2)",
+      "answers": [
+        "n3_sum_value('decimal', [10, 15], 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([10, 15], 0, 0, L2, M2)",
+      "answers": [
+        "n3_decimal_sum([10, 15], 0, 0, 25, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(10, N2, O2)",
+      "answers": [
+        "n3_decimal(10, 10, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(0, 0, 10, 0, P2, Q2)",
+      "answers": [
+        "n3_decimal_add(0, 0, 10, 0, 10, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([15], 10, 0, R2, S2)",
+      "answers": [
+        "n3_decimal_sum([15], 10, 0, 25, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(15, T2, U2)",
+      "answers": [
+        "n3_decimal(15, 15, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(10, 0, 15, 0, V2, W2)",
+      "answers": [
+        "n3_decimal_add(10, 0, 15, 0, 25, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([], 25, 0, X2, Y2)",
+      "answers": [
+        "n3_decimal_sum([], 25, 0, 25, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_result([10, 15], 25, 0, Z2)",
+      "answers": [
+        "n3_sum_result([10, 15], 25, 0, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(A3, [10, 15])",
+      "answers": [
+        "n3_member(10, [10, 15])",
+        "n3_member(15, [10, 15])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(B3, [15])",
+      "answers": [
+        "n3_member(15, [15])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_number('int', 25, 0, C3)",
+      "answers": [
+        "n3_sum_number('int', 25, 0, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(25, D3)",
+      "answers": [
+        "n3_result(25, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/invoice#invoice3'), iri('https://example.org/invoice#line'), D)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([], F)",
+      "answers": [
+        "n3_math_sum([], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([], E3)",
+      "answers": [
+        "n3_nums([], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([], F3)",
+      "answers": [
+        "n3_sum_kind([], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('decimal', [], G3)",
+      "answers": [
+        "n3_sum_value('decimal', [], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([], 0, 0, H3, I3)",
+      "answers": [
+        "n3_decimal_sum([], 0, 0, 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_result([], 0, 0, J3)",
+      "answers": [
+        "n3_sum_result([], 0, 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_number('int', 0, 0, K3)",
+      "answers": [
+        "n3_sum_number('int', 0, 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(0, L3)",
+      "answers": [
+        "n3_result(0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_greaterThan(245, 200)",
+      "answers": [
+        "n3_math_greaterThan(245, 200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(245, M3)",
+      "answers": [
+        "n3_num(245, 245)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(200, N3)",
+      "answers": [
+        "n3_num(200, 200)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_infinite_order(245, 200, O3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_extended(245, [P3, Q3])",
+      "answers": [
+        "n3_extended(245, [1, 245])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_extended(200, [R3, S3])",
+      "answers": [
+        "n3_extended(200, [1, 200])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_greaterThan(25, 200)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(25, T3)",
+      "answers": [
+        "n3_num(25, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_infinite_order(25, 200, U3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_extended(25, [V3, W3])",
+      "answers": [
+        "n3_extended(25, [1, 25])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_greaterThan(0, 200)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(0, X3)",
+      "answers": [
+        "n3_num(0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_infinite_order(0, 200, Y3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_extended(0, [Z3, A4])",
+      "answers": [
+        "n3_extended(0, [1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(B4, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#LargeInvoice'))",
+      "answers": [
+        "rdf(iri('https://example.org/invoice#invoice1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#LargeInvoice'))"
+      ]
+    }
+  ]
+}

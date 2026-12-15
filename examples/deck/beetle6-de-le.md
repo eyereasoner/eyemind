@@ -1,6 +1,6 @@
 # Der Käfer mit unmöglichen Alternativen
 
-[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-de-le)
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-de-le.jsonld) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-de-le.jsonld) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-de-le)
 
 [Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
 
@@ -32,5 +32,5 @@ Das Urteil **checked** bestätigt, dass zuerst blau und danach hübsch entfällt
 
 ```sh
 node bin/eyemind.js examples/beetle6-de.le
-node bin/eyemind.js --check-proof examples/proof/beetle6-de-le.js examples/beetle6-de.le
+node bin/eyemind.js --check-proof examples/proof/beetle6-de-le.jsonld examples/beetle6-de.le
 ```
