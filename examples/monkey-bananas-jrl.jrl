@@ -1,5 +1,5 @@
 {
-  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
   "comment": "The monkey and bananas: bananas hang at loc1, a monkey stands at loc2 and a box sits at loc3. The monkey can walk, push the box while on the ground, climb on or off the box, and grab the bananas when standing on the box beneath them. The program finds every plan of one to five moves that ends with the monkey holding the bananas: four plans, the shortest being go to loc3, push the box to loc1, climb on and grab. Planning is a backward search over states, written as logical lists, driven by one forward rule that tries each plan length in turn; the bound keeps the search finite despite walks back and forth. A state is [Bananas, Monkey, Box, OnBox, HasBananas]: the locations of the bananas, monkey and box, then y or n for whether the monkey is on the box and whether it holds the bananas. A port of monkey-bananas.",
 

@@ -33,7 +33,7 @@ reaches('Amsterdam', 'Amsterdam')
 reaches('Amsterdam', 'Brussels')
 reaches('Amsterdam', 'Lyon')
 reaches('Amsterdam', 'Paris')
-jrl_result(unreachable('Amsterdam', 'London'))
+ls_result(unreachable('Amsterdam', 'London'))
 ```
 
 ## What the proof establishes

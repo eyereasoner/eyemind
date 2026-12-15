@@ -1,5 +1,5 @@
 {
-  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
   "comment": "The Towers of Hanoi: move a stack of three disks from the left peg to the right peg, one disk at a time, never putting a larger disk on a smaller one, with the center peg as a spare. The query answers with the seven moves of the shortest solution. Backward rules over logical relations build the move list, with list terms whose tail is the rest of the list. A port of hanoi.",
 

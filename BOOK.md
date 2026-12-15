@@ -1263,7 +1263,7 @@ The rule, `socrates.jrl`:
 ```json
 {
   "@context": [
-    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
     { "subClassOf": { "@id": "rdfs:subClassOf", "@type": "@id" } }
   ],
   "@type": "Program",
@@ -1303,7 +1303,7 @@ term, written with `quote`, records what a source says without asserting
 it, and `unquote` makes such a claim hold. Ordered goals in an `and` list
 call logical relations for negation, collection, arithmetic and recursion,
 and a relation declared `Tabled` can follow cycles. A program can require
-a shared policy with `jrl:requires`, and `--explain` then traces how a
+a shared policy with `ls:requires`, and `--explain` then traces how a
 decision came about.
 [Reported claims](https://eyereasoner.github.io/eyemind/examples/deck/reported-claims-jrl) ·
 [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl) ·

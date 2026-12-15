@@ -1,6 +1,6 @@
 {
   "@context": [
-    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
     {
       "ex": "http://example.org/invoice#",
       "line": { "@id": "ex:line" },

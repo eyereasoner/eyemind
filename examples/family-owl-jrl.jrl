@@ -1,6 +1,6 @@
 {
   "@context": [
-    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
     {
       "owl": "http://www.w3.org/2002/07/owl#",
       "ex": "https://example.org/family#",

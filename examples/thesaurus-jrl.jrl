@@ -1,6 +1,6 @@
 {
   "@context": [
-    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
     {
       "skos": "http://www.w3.org/2004/02/skos/core#",
       "hasTopConcept": { "@id": "skos:hasTopConcept", "@type": "@id" },

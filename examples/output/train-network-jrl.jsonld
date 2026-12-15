@@ -2,9 +2,9 @@
   {
     "@id": "_:answer1",
     "@type": [
-      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
     ],
-    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
         "@value": "reaches('Amsterdam', 'Amsterdam')"
       }
@@ -13,9 +13,9 @@
   {
     "@id": "_:answer2",
     "@type": [
-      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
     ],
-    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
         "@value": "reaches('Amsterdam', 'Brussels')"
       }
@@ -24,9 +24,9 @@
   {
     "@id": "_:answer3",
     "@type": [
-      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
     ],
-    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
         "@value": "reaches('Amsterdam', 'Lyon')"
       }
@@ -35,9 +35,9 @@
   {
     "@id": "_:answer4",
     "@type": [
-      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
     ],
-    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
         "@value": "reaches('Amsterdam', 'Paris')"
       }
@@ -46,9 +46,9 @@
   {
     "@id": "_:answer5",
     "@type": [
-      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
     ],
-    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
         "@value": "unreachable('Amsterdam', 'London')"
       }

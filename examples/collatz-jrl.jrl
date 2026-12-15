@@ -1,5 +1,5 @@
 {
-  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
   "comment": "The Collatz sequence: halve an even number, replace an odd number by three times it plus one, and stop at 1. The program lists the whole sequence for every starting value from 1 to 20; 18 and 19 take the longest, 21 values each. That each of them reaches 1 is shown only for these starting values, not for every positive integer. Recursive backward rules build each sequence as a list, with the parity test choosing which rule applies; the relation is tabled, so a sequence that runs into one already found, as 9 runs into 7, reuses its answer. The query is a conjunction of two goals. A port of collatz.",
 

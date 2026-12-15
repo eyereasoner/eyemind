@@ -3,10 +3,10 @@
 conformance("JRL: a proof is written as a JRL proof document, a statement for each LS statement", [
   spec("JRL-SPEC.9.1"),
   args("--proof --to jrl program.jrl"),
-  file("program.jrl", ["{ \"@context\": \"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"human\", \"args\": [\"socrates\"]}},", "{\"@type\": \"Rule\", \"and\": [{\"call\": \"human\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}}", "] }"]),
+  file("program.jrl", ["{ \"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\", \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"human\", \"args\": [\"socrates\"]}},", "{\"@type\": \"Rule\", \"and\": [{\"call\": \"human\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}}", "] }"]),
   stdout_json([
     "{",
-    "  \"@context\": \"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\",",
+    "  \"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\",",
     "  \"@type\": \"Proof\",",
     "  \"statements\": [",
     "    {",
@@ -49,8 +49,8 @@ conformance("JRL: a proof is written as a JRL proof document, a statement for ea
 conformance("JRL: a JRL proof is read as the LS proof it holds and checked", [
   spec("JRL-SPEC.9.2"),
   args("--check-proof proof.jsonld program.jrl"),
-  file("program.jrl", ["{ \"@context\": \"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"human\", \"args\": [\"socrates\"]}},", "{\"@type\": \"Rule\", \"and\": [{\"call\": \"human\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}}", "] }"]),
-  file("proof.jsonld", ["{\"@context\": \"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", \"@type\": \"Proof\", \"statements\": [{\"@type\": \"Claim\", \"term\": \"mortal('socrates')\"}, {\"@type\": \"Step\", \"fact\": \"mortal('socrates')\", \"by\": \"clause(2)\", \"bindings\": [{\"variable\": \"V_x\", \"value\": \"'socrates'\"}], \"uses\": [\"human('socrates')\"]}, {\"@type\": \"Listing\", \"pattern\": \"mortal(A)\", \"facts\": [\"mortal('socrates')\"]}, {\"@type\": \"CallTable\", \"goal\": \"mortal(A)\", \"answers\": [\"mortal('socrates')\"]}]}"]),
+  file("program.jrl", ["{ \"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\", \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"human\", \"args\": [\"socrates\"]}},", "{\"@type\": \"Rule\", \"and\": [{\"call\": \"human\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}}", "] }"]),
+  file("proof.jsonld", ["{\"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\", \"@type\": \"Proof\", \"statements\": [{\"@type\": \"Claim\", \"term\": \"mortal('socrates')\"}, {\"@type\": \"Step\", \"fact\": \"mortal('socrates')\", \"by\": \"clause(2)\", \"bindings\": [{\"variable\": \"V_x\", \"value\": \"'socrates'\"}], \"uses\": [\"human('socrates')\"]}, {\"@type\": \"Listing\", \"pattern\": \"mortal(A)\", \"facts\": [\"mortal('socrates')\"]}, {\"@type\": \"CallTable\", \"goal\": \"mortal(A)\", \"answers\": [\"mortal('socrates')\"]}]}"]),
   stdout([
     "// Checked answers: these follow from the input program and are every answer of its questions.",
     "mortal('socrates')",
@@ -70,8 +70,8 @@ conformance("JRL: a JRL proof is read as the LS proof it holds and checked", [
 conformance("JRL: a term string that holds more than one term fails the check", [
   spec("JRL-SPEC.9.2"),
   args("--check-proof proof.jsonld program.jrl"),
-  file("program.jrl", ["{ \"@context\": \"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"human\", \"args\": [\"socrates\"]}},", "{\"@type\": \"Rule\", \"and\": [{\"call\": \"human\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}}", "] }"]),
-  file("proof.jsonld", ["{\"@context\": \"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", \"@type\": \"Proof\", \"statements\": [{\"@type\": \"Claim\", \"term\": \"mortal('socrates')\\nfact(x\"}, {\"@type\": \"Step\", \"fact\": \"mortal('socrates')\", \"by\": \"clause(2)\", \"bindings\": [{\"variable\": \"V_x\", \"value\": \"'socrates'\"}], \"uses\": [\"human('socrates')\"]}, {\"@type\": \"Listing\", \"pattern\": \"mortal(A)\", \"facts\": [\"mortal('socrates')\"]}, {\"@type\": \"CallTable\", \"goal\": \"mortal(A)\", \"answers\": [\"mortal('socrates')\"]}]}"]),
+  file("program.jrl", ["{ \"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\", \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"human\", \"args\": [\"socrates\"]}},", "{\"@type\": \"Rule\", \"and\": [{\"call\": \"human\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}}", "] }"]),
+  file("proof.jsonld", ["{\"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\", \"@type\": \"Proof\", \"statements\": [{\"@type\": \"Claim\", \"term\": \"mortal('socrates')\\nfact(x\"}, {\"@type\": \"Step\", \"fact\": \"mortal('socrates')\", \"by\": \"clause(2)\", \"bindings\": [{\"variable\": \"V_x\", \"value\": \"'socrates'\"}], \"uses\": [\"human('socrates')\"]}, {\"@type\": \"Listing\", \"pattern\": \"mortal(A)\", \"facts\": [\"mortal('socrates')\"]}, {\"@type\": \"CallTable\", \"goal\": \"mortal(A)\", \"answers\": [\"mortal('socrates')\"]}]}"]),
   exit(2),
   stdout([
     "// Unverified claims: proof checking failed.",
@@ -88,8 +88,8 @@ conformance("JRL: a term string that holds more than one term fails the check", 
 conformance("JRL: a JRL proof with a field of its own fails the check", [
   spec("JRL-SPEC.9.2"),
   args("--check-proof proof.jsonld program.jrl"),
-  file("program.jrl", ["{ \"@context\": \"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"human\", \"args\": [\"socrates\"]}},", "{\"@type\": \"Rule\", \"and\": [{\"call\": \"human\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}}", "] }"]),
-  file("proof.jsonld", ["{\"@context\": \"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", \"@type\": \"Proof\", \"statements\": [{\"@type\": \"Claim\", \"term\": \"mortal('socrates')\"}, {\"@type\": \"Step\", \"fact\": \"mortal('socrates')\", \"by\": \"clause(2)\", \"bindings\": [{\"variable\": \"V_x\", \"value\": \"'socrates'\"}], \"uses\": [\"human('socrates')\"]}, {\"@type\": \"Listing\", \"pattern\": \"mortal(A)\", \"facts\": [\"mortal('socrates')\"]}, {\"@type\": \"CallTable\", \"goal\": \"mortal(A)\", \"answers\": [\"mortal('socrates')\"]}], \"signed\": \"yes\"}"]),
+  file("program.jrl", ["{ \"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\", \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"human\", \"args\": [\"socrates\"]}},", "{\"@type\": \"Rule\", \"and\": [{\"call\": \"human\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}}", "] }"]),
+  file("proof.jsonld", ["{\"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\", \"@type\": \"Proof\", \"statements\": [{\"@type\": \"Claim\", \"term\": \"mortal('socrates')\"}, {\"@type\": \"Step\", \"fact\": \"mortal('socrates')\", \"by\": \"clause(2)\", \"bindings\": [{\"variable\": \"V_x\", \"value\": \"'socrates'\"}], \"uses\": [\"human('socrates')\"]}, {\"@type\": \"Listing\", \"pattern\": \"mortal(A)\", \"facts\": [\"mortal('socrates')\"]}, {\"@type\": \"CallTable\", \"goal\": \"mortal(A)\", \"answers\": [\"mortal('socrates')\"]}], \"signed\": \"yes\"}"]),
   exit(2),
   stdout([
     "// Unverified claims: proof checking failed.",
@@ -106,10 +106,10 @@ conformance("JRL: a JRL proof with a field of its own fails the check", [
 conformance("JRL: a check report is written as a JRL check report with its EARL outcome", [
   spec("JRL-SPEC.9.3"),
   args("-c --to jrl program.jrl"),
-  file("program.jrl", ["{ \"@context\": \"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"human\", \"args\": [\"socrates\"]}},", "{\"@type\": \"Rule\", \"and\": [{\"call\": \"human\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}}", "] }"]),
+  file("program.jrl", ["{ \"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\", \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"human\", \"args\": [\"socrates\"]}},", "{\"@type\": \"Rule\", \"and\": [{\"call\": \"human\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}}", "] }"]),
   stdout_json([
     "{",
-    "  \"@context\": \"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\",",
+    "  \"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\",",
     "  \"@type\": \"CheckReport\",",
     "  \"outcome\": \"earl:passed\",",
     "  \"valid\": true,",
@@ -127,12 +127,12 @@ conformance("JRL: a check report is written as a JRL check report with its EARL 
 conformance("JRL: a failed check of a forged JRL proof reports earl:failed", [
   spec("JRL-SPEC.9.3"),
   args("--check-proof proof.jsonld --to jrl program.jrl"),
-  file("program.jrl", ["{ \"@context\": \"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"human\", \"args\": [\"socrates\"]}},", "{\"@type\": \"Rule\", \"and\": [{\"call\": \"human\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}}", "] }"]),
-  file("proof.jsonld", ["{\"@context\": \"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", \"@type\": \"Proof\", \"statements\": [{\"@type\": \"Claim\", \"term\": \"mortal('socrates')\"}, {\"@type\": \"Step\", \"fact\": \"mortal('socrates')\", \"by\": \"clause(2)\", \"bindings\": [{\"variable\": \"V_x\", \"value\": \"'socrates'\"}], \"uses\": [\"human('socrates')\"]}, {\"@type\": \"Listing\", \"pattern\": \"mortal(A)\", \"facts\": [\"mortal('socrates')\"]}, {\"@type\": \"CallTable\", \"goal\": \"mortal(A)\", \"answers\": [\"mortal('socrates')\"]}, {\"@type\": \"Claim\", \"term\": \"mortal('plato')\"}]}"]),
+  file("program.jrl", ["{ \"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\", \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"human\", \"args\": [\"socrates\"]}},", "{\"@type\": \"Rule\", \"and\": [{\"call\": \"human\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}], \"then\": {\"call\": \"mortal\", \"args\": [{\"@id\": \"var:x\"}]}}", "] }"]),
+  file("proof.jsonld", ["{\"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\", \"@type\": \"Proof\", \"statements\": [{\"@type\": \"Claim\", \"term\": \"mortal('socrates')\"}, {\"@type\": \"Step\", \"fact\": \"mortal('socrates')\", \"by\": \"clause(2)\", \"bindings\": [{\"variable\": \"V_x\", \"value\": \"'socrates'\"}], \"uses\": [\"human('socrates')\"]}, {\"@type\": \"Listing\", \"pattern\": \"mortal(A)\", \"facts\": [\"mortal('socrates')\"]}, {\"@type\": \"CallTable\", \"goal\": \"mortal(A)\", \"answers\": [\"mortal('socrates')\"]}, {\"@type\": \"Claim\", \"term\": \"mortal('plato')\"}]}"]),
   exit(2),
   stdout_json([
     "{",
-    "  \"@context\": \"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\",",
+    "  \"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\",",
     "  \"@type\": \"CheckReport\",",
     "  \"outcome\": \"earl:failed\",",
     "  \"valid\": false,",

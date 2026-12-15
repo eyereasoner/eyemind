@@ -1,6 +1,6 @@
 {
   "@context": [
-    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
     { "ex": "https://example.org/rail/", "prov": "http://www.w3.org/ns/prov#" }
   ],
   "@id": "ex:policy",
@@ -18,10 +18,10 @@
         "ex:claim": { "quote": { "@id": "var:station", "@type": "ex:Open" } }
       },
       "and": [
-        { "call": "jrl_statement", "args": [
-          { "@id": "ex:policy" }, { "@id": "var:index" }, { "@id": "ex:reopening" }, { "@id": "jrl:Rule" }
+        { "call": "ls_statement", "args": [
+          { "@id": "ex:policy" }, { "@id": "var:index" }, { "@id": "ex:reopening" }, { "@id": "ls:Rule" }
         ] },
-        { "call": "jrl_source", "args": [
+        { "call": "ls_source", "args": [
           { "@id": "ex:policy" }, { "@id": "ex:reopening" }, { "@id": "ex:accepts" }, { "@id": "var:issuer" }, "default_graph"
         ] }
       ],

@@ -8,7 +8,7 @@ import { isJrlProof, jrlToProof, proofToJrl, reportToJrl } from '../src/index.js
 import { readManifest, sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
 
-const CONTEXT = 'https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld';
+const CONTEXT = 'https://eyereasoner.github.io/eyemind/logic-script.jsonld';
 
 // A proof document without its comments and blank lines: what a JRL proof
 // gives back.

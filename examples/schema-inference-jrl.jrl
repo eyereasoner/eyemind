@@ -1,6 +1,6 @@
 {
   "@context": [
-    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
     {
       "subClassOf": { "@id": "rdfs:subClassOf", "@type": "@id" },
       "subPropertyOf": { "@id": "rdfs:subPropertyOf", "@type": "@id" },

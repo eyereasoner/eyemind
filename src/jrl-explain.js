@@ -14,13 +14,13 @@ function show(term) {
   switch (key(term)) {
     case 'iri/1': return `<${s}>`;
     case 'graph/1': return `quote { ${(properListItems(s) ?? []).map(show).join(' . ')} }`;
-    case 'jrl_result/1': return show(s);
+    case 'ls_result/1': return show(s);
     case 'rdf/3':
     case 'rdf/4':
     case 'result_rdf/4':
       return `${show(s)} ${show(p)} ${show(o)}` + (g === undefined || g === 'default_graph' ? '' : ` in ${show(g)}`);
-    case 'jrl_statement/4': return `${show(s)} statement ${show(p)} is ${show(o)} of type ${show(g)}`;
-    case 'jrl_source/5': return `${show(new Struct('rdf', term.args.slice(1)))} in program ${show(s)}`;
+    case 'ls_statement/4': return `${show(s)} statement ${show(p)} is ${show(o)} of type ${show(g)}`;
+    case 'ls_source/5': return `${show(new Struct('rdf', term.args.slice(1)))} in program ${show(s)}`;
     default: return write(term);
   }
 }
@@ -89,7 +89,7 @@ export function explainJrl({ program, compiled }, document) {
         lines.push(`${indent}  ${info.kind}${name} in ${info.file}, statement ${info.index} (clause ${reason.id})`);
       } else if (reason.id) lines.push(`${indent}  clause ${reason.id}`);
       for (const item of [...reason.uses].reverse()) {
-        if (item instanceof Struct && ['jrl_subject/1', 'jrl_object/1', 'jrl_graph/1', 'jrl_iri/1', 'jrl_quoted/3', 'is_ground/1'].includes(key(item))) continue;
+        if (item instanceof Struct && ['ls_subject/1', 'ls_object/1', 'ls_graph/1', 'ls_iri/1', 'ls_quoted/3', 'is_ground/1'].includes(key(item))) continue;
         pending.push({ goal: item, depth: depth + 1 });
       }
     }

@@ -7,7 +7,7 @@ import { parseRdf, rdfDocument, writeRdf } from '../src/rdf.js';
 import { explainJrl } from '../src/jrl-explain.js';
 import { JRL_CONTEXT, JRL_CONTEXT_URL, writeJsonLdRules } from '../src/jsonld-rules.js';
 
-const JRL = 'https://eyereasoner.github.io/eyemind/jsonld-rules#';
+const JRL = 'https://eyereasoner.github.io/eyemind/logic-script#';
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const EX = 'https://example.org/';
 const context = [JRL_CONTEXT_URL, { ex: EX, link: { '@id': 'ex:link', '@type': '@id' } }];
@@ -48,17 +48,17 @@ export const tests = {
   'JRL source goals join unnamed nodes and keep source syntax out of the working graph'() {
     const x = ref('var:x'), s = ref('var:s'), p = ref('var:p');
     const data = program(fact({ '@id': 'ex:a', link: 'ex:b' }), ask({ and: [
-      call('jrl_statement', p, 1, s, ref('jrl:Fact')),
-      call('jrl_source', p, s, ref('jrl:then'), x, 'default_graph'),
-      call('jrl_source', p, ref('ex:a'), ref('ex:link'), ref('ex:b'), x),
-    ] }, call('found')), ask({ if: { '@id': 'var:s', '@type': 'jrl:Program' } }, call('leak')));
+      call('ls_statement', p, 1, s, ref('ls:Fact')),
+      call('ls_source', p, s, ref('ls:then'), x, 'default_graph'),
+      call('ls_source', p, ref('ex:a'), ref('ex:link'), ref('ex:b'), x),
+    ] }, call('found')), ask({ if: { '@id': 'var:s', '@type': 'ls:Program' } }, call('leak')));
     const loaded = load(data);
-    assert.deepEqual(proven(loaded.program).answers, ["jrl_result('found')"]);
-    assert.throws(() => load(program(fact(call('jrl_source', p, s, x, x, x)))), /read-only/);
-    const forged = call('and', call('jrl_source', p, s, x, x, x), call('other'));
+    assert.deepEqual(proven(loaded.program).answers, ["ls_result('found')"]);
+    assert.throws(() => load(program(fact(call('ls_source', p, s, x, x, x)))), /read-only/);
+    const forged = call('and', call('ls_source', p, s, x, x, x), call('other'));
     assert.throws(() => load(program(rule({ and: [call('true')] }, forged))), /read-only/);
-    assert.throws(() => load(program({ '@type': 'Tabled', call: 'jrl_source', arity: 5 })), /read-only/);
-    assert.doesNotMatch(load(program(fact(call('ordinary')))).text, /jrl_source|jrl_statement/);
+    assert.throws(() => load(program({ '@type': 'Tabled', call: 'ls_source', arity: 5 })), /read-only/);
+    assert.doesNotMatch(load(program(fact(call('ordinary')))).text, /ls_source|ls_statement/);
   },
 
   'JRL explains recursive answers, shared premises and empty results'() {
@@ -103,7 +103,7 @@ export const tests = {
   },
 
   'JSON-LD Rules read the bundled context, any equivalent expansion, and activate only for .jrl'() {
-    assert.deepEqual(JSON.parse(readFileSync('jsonld-rules.jsonld', 'utf8')), JRL_CONTEXT);
+    assert.deepEqual(JSON.parse(readFileSync('logic-script.jsonld', 'utf8')), JRL_CONTEXT);
     const text = program(rule({ if: { '@id': 'var:s', 'ex:p': 42 } }, { '@id': 'var:s', 'ex:q': 42 }));
     const expanded = writeRdf(parseRdf(text, { format: 'json-ld', loadDocument: () => ({ document: JRL_CONTEXT }) }).quads, { format: 'json-ld' });
     const data = [`<${EX}x> <${EX}p> 42 .`, 'data.ttl'];
@@ -112,7 +112,7 @@ export const tests = {
     const result = proven(compact.program);
     assert.deepEqual(result.answers, [`rdf(iri('${EX}x'), iri('${EX}q'), 42, 'default_graph')`]);
     assert.ok(checkProof(equivalent.program, result.proof).valid);
-    assert.doesNotMatch(compact.text, /jrl_subject|jrl_resource|is_ground/);
+    assert.doesNotMatch(compact.text, /ls_subject|ls_resource|is_ground/);
     // As .jsonld the same document is data, its published context supplied
     // without a host that could retrieve it.
     const asData = loadInputs([[text, 'data.jsonld'], data]);
@@ -134,15 +134,15 @@ export const tests = {
       { '@type': 'Program', statements: [rule({ if: triple }, triple)] },
       { '@id': 'ex:g', '@graph': triple },
     ] })), /a named graph of its own is no pattern/);
-    const retired = { '@context': { jrl: JRL }, '@type': 'jrl:Program', 'jrl:statements': { '@list': [{ '@type': 'jrl:Rule', 'jrl:where': { 'jrl:subject': 'x' } }] } };
+    const retired = { '@context': { ls: JRL }, '@type': 'ls:Program', 'ls:statements': { '@list': [{ '@type': 'ls:Rule', 'ls:where': { 'ls:subject': 'x' } }] } };
     assert.throws(() => load(JSON.stringify(retired)), /write patterns as JSON-LD graphs in if and then/);
     const cyclic = JSON.stringify({ '@context': context, '@graph': [
-      { '@type': 'Program', statements: [{ '@type': 'Rule', 'jrl:and': ref('_:cell'), then: triple }] },
+      { '@type': 'Program', statements: [{ '@type': 'Rule', 'ls:and': ref('_:cell'), then: triple }] },
       { '@id': '_:cell', 'rdf:first': call('p', ref('var:s'), ref('var:o')), 'rdf:rest': ref('_:cell') },
     ] });
     assert.throws(() => load(cyclic), /and has a cyclic RDF list/);
     assert.throws(() => load('{'), /rules\.jrl:/);
-    assert.throws(() => load(program({ '@type': 'Tabled', call: 'jrl_pattern1', arity: 1 })), /reserved predicate name jrl_pattern1/);
+    assert.throws(() => load(program({ '@type': 'Tabled', call: 'ls_pattern1', arity: 1 })), /reserved predicate name ls_pattern1/);
     assert.throws(() => load(program(rule({ if: triple }, call('rdf_add', 1, 2, 3)))), /cannot use an RDF function as a head/);
     assert.throws(() => loadInputs([[program(rule({ if: triple }, triple)), 'rules.jrl'], ['', 'rules.n3']]), /takes \.jrl files and RDF data/);
   },
@@ -160,7 +160,7 @@ export const tests = {
     );
     const loaded = load(text);
     const result = proven(loaded.program);
-    assert.deepEqual(result.answers, ["jrl_result(open_stops(['a', 'b']))"]);
+    assert.deepEqual(result.answers, ["ls_result(open_stops(['a', 'b']))"]);
     assert.ok(checkProof(loadText(loaded.text), result.proof).valid);
     assert.match(writeConclusions(loaded, result, { format: 'json-ld' }), /open_stops\(\['a', 'b'\]\)/);
     assert.equal(checkProof(loaded.program, result.proof.replace("['a', 'b']", "['a', 'c']")).valid, false);
@@ -213,7 +213,7 @@ export const tests = {
     const text = program(fact(call('fact', integer, signedZero)), ask({ and: [call('fact', n, signedZero)] }, call('total', n, signedZero)));
     const loaded = load(text);
     const result = proven(loaded.program);
-    assert.deepEqual(result.answers, ['jrl_result(total(9007199254740993, -0.0))']);
+    assert.deepEqual(result.answers, ['ls_result(total(9007199254740993, -0.0))']);
     assert.ok(checkProof(loadText(loaded.text), result.proof).valid);
   },
 
@@ -238,7 +238,7 @@ export const tests = {
     const result = proven(loaded.program);
     assert.deepEqual(result.answers, [
       `result_rdf(iri('${EX}receipt'), iri('${EX}total'), literal('0.3', datatype('${XSD}decimal')), 'default_graph')`,
-      'jrl_result(product(10))', 'jrl_result(product(15))',
+      'ls_result(product(10))', 'ls_result(product(15))',
     ]);
     const output = writeConclusions(loaded, result, { format: 'json-ld' });
     assert.match(output, /product\(15\)/);
@@ -249,7 +249,7 @@ export const tests = {
     const [head, tail] = ['head', 'tail'].map((name) => ref(`var:${name}`));
     const text = program(fact(call('digits', { list: [0, 1, 2] })),
       ask({ and: [call('digits', { list: [head], tail })] }, call('split', head, tail)));
-    assert.deepEqual(proven(load(text).program).answers, ['jrl_result(split(0, [1, 2]))']);
+    assert.deepEqual(proven(load(text).program).answers, ['ls_result(split(0, [1, 2]))']);
   },
 
   'JSON-LD Rules keep ordinary three-argument relations as logical answers'() {
@@ -294,9 +294,9 @@ export const tests = {
     );
     const loaded = load(text);
     const result = proven(loaded.program);
-    assert.ok(result.answers.includes('jrl_result(same(1))'));
-    assert.ok(result.answers.includes('jrl_result(tag(A))'));
-    assert.ok(!result.answers.some((answer) => answer.startsWith('jrl_result(found(')));
+    assert.ok(result.answers.includes('ls_result(same(1))'));
+    assert.ok(result.answers.includes('ls_result(tag(A))'));
+    assert.ok(!result.answers.some((answer) => answer.startsWith('ls_result(found(')));
     assert.match(loaded.text, /^restricted\(/m);
     assert.ok(checkProof(loadText(loaded.text), result.proof).valid);
   },
@@ -312,7 +312,7 @@ export const tests = {
     const loaded = load(text);
     const result = proven(loaded.program);
     assert.deepEqual(result.answers, [`result_rdf(iri('${EX}o'), iri('${EX}r'), literal('1.0', datatype('${XSD}decimal')), 'default_graph')`]);
-    assert.match(loaded.text, /jrl_subject\(V_s\)/);
+    assert.match(loaded.text, /ls_subject\(V_s\)/);
   },
 
   'supported Logic Script clauses round-trip through JSON-LD Rules'() {
@@ -330,7 +330,7 @@ contradiction(edge(X, X))`;
     assert.match(jrl, /^ {4}\{"@type":"Tabled","call":"path","arity":2\},$/m);
     const emulated = loadInputs([[jrl, 'emulated.jrl']]);
     const result = proven(emulated.program);
-    const plain = (answer) => answer.replace(/^jrl_result\((.*)\)$/, '$1').replace(/skolem\([^[]*/g, 'skolem(');
+    const plain = (answer) => answer.replace(/^ls_result\((.*)\)$/, '$1').replace(/skolem\([^[]*/g, 'skolem(');
     assert.deepEqual(result.answers.map(plain).sort(), run(original).answers.map(plain).sort());
     assert.ok(checkProof(loadText(emulated.text), result.proof).valid);
     const written = cli(['--program', '--to', 'jrl', 'examples/socrates.js']);
@@ -354,12 +354,12 @@ contradiction(edge(X, X))`;
     const compact = load(document(['ex:c', 'ex:b']));
     const reordered = load(document(['ex:b', 'ex:c']));
     assert.equal(compact.text, reordered.text);
-    assert.deepEqual(proven(compact.program).answers, [`jrl_result(selected(iri('${EX}b')))`]);
+    assert.deepEqual(proven(compact.program).answers, [`ls_result(selected(iri('${EX}b')))`]);
 
     const input = (links) => loadInputs([[program(first), 'rules.jrl'], [`PREFIX ex: <${EX}> ex:root ex:link ${links} .`, 'data.ttl']]);
     const companion = input('ex:c, ex:b');
     assert.equal(companion.text, input('ex:b, ex:c').text);
-    assert.deepEqual(proven(companion.program).answers, [`jrl_result(selected(iri('${EX}b')))`]);
+    assert.deepEqual(proven(companion.program).answers, [`ls_result(selected(iri('${EX}b')))`]);
   },
 
   'JRL quotes constructed with bindings have the same term and checked join as ground quotes'() {
@@ -372,9 +372,9 @@ contradiction(edge(X, X))`;
     );
     const loaded = load(text);
     const result = proven(loaded.program);
-    assert.deepEqual(result.answers, ["jrl_result('same')"]);
+    assert.deepEqual(result.answers, ["ls_result('same')"]);
     assert.ok(checkProof(loadText(loaded.text), result.proof).valid);
-    assert.equal(checkProof(loaded.program, result.proof.replace("jrl_result('same')", "jrl_result('different')")).valid, false);
+    assert.equal(checkProof(loaded.program, result.proof.replace("ls_result('same')", "ls_result('different')")).valid, false);
   },
 
   'JRL quotes in named graphs and call arguments keep their own blank nodes across scopes'() {
@@ -390,7 +390,7 @@ contradiction(edge(X, X))`;
     );
     const loaded = load(text);
     const result = proven(loaded.program);
-    assert.deepEqual(result.answers, ["jrl_result('quoted')", "jrl_result('anywhere')"]);
+    assert.deepEqual(result.answers, ["ls_result('quoted')", "ls_result('anywhere')"]);
     assert.ok(checkProof(loadText(loaded.text), result.proof).valid);
   },
 
@@ -407,7 +407,7 @@ contradiction(edge(X, X))`;
       ask({ if: [says('ex:alice', enclosing(ref('var:part'))), says('ex:carol', ref('var:part'))] }, call('same_part')),
       ask({ if: says('ex:dan', { quote: [{ '@id': '_:matching', 'ex:known': true }, { '@id': 'ex:topic', 'ex:has': ref('var:part') }] }) }, call('open_part')),
     );
-    assert.deepEqual(proven(load(text).program).answers, ["jrl_result('same_set')", "jrl_result('same_part')"]);
+    assert.deepEqual(proven(load(text).program).answers, ["ls_result('same_set')", "ls_result('same_part')"]);
   },
 
   'graph terms match up to isomorphism, keep their own blank nodes, and are written as quote graphs'() {
@@ -438,8 +438,8 @@ contradiction(edge(X, X))`;
     const result = proven(loaded.program);
     const short = (answer) => answer.replaceAll(EX, 'ex:').replaceAll('http://www.w3.org/1999/02/22-rdf-syntax-ns#', 'rdf:');
     assert.deepEqual(result.answers.map(short), [
-      "rdf(iri('ex:cid'), iri('rdf:type'), iri('ex:Shared'), 'default_graph')",
       "rdf(iri('ex:ann'), iri('rdf:type'), iri('ex:Shared'), 'default_graph')",
+      "rdf(iri('ex:cid'), iri('rdf:type'), iri('ex:Shared'), 'default_graph')",
       "rdf(iri('ex:dan'), iri('rdf:type'), iri('ex:Separate'), 'default_graph')",
       "rdf(iri('ex:eve'), iri('ex:names'), iri('ex:eve'), 'default_graph')",
       "rdf(iri('ex:x'), iri('ex:r'), iri('ex:z'), 'default_graph')",
@@ -448,9 +448,9 @@ contradiction(edge(X, X))`;
     assert.ok(checkProof(loadText(loaded.text), result.proof).valid);
     // As RDF, a derived graph term is a node whose quote is a named graph.
     const trig = writeConclusions(loaded, result, { format: 'trig' });
-    const expected = `PREFIX ex: <${EX}> PREFIX jrl: <${JRL}>
+    const expected = `PREFIX ex: <${EX}> PREFIX ls: <${JRL}>
       ex:ann a ex:Shared . ex:cid a ex:Shared . ex:dan a ex:Separate . ex:eve ex:names ex:eve . ex:x ex:r ex:z .
-      ex:eve ex:repeats _:t . _:t jrl:quote _:g . _:g { _:n ex:p ex:c ; ex:q ex:eve . }`;
+      ex:eve ex:repeats _:t . _:t ls:quote _:g . _:g { _:n ex:p ex:c ; ex:q ex:eve . }`;
     assert.ok(isomorphic(parseRdf(trig, { format: 'trig' }).quads, parseRdf(expected, { format: 'trig' }).quads), trig);
     for (const [statement, message] of [
       [rule({ if: { '@id': 'var:s', p: 'var:o' }, and: [call('eq', ref('var:o'), { quote: { '@id': 'ex:a', p: 'ex:b' } })] }, { '@id': 'var:s', q: 'ex:z' }), /matches a graph term in a triple pattern/],

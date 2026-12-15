@@ -20,8 +20,8 @@ and the second to cite the report it accepts.
 The bulletin requires the program named `ex:policy`. It quotes both claims
 and attributes each report to its issuer. The policy checks that the
 quoted graph says exactly that a station is open. It finds its own rule
-with `jrl_statement` and reads the rule's `ex:accepts` annotation with
-`jrl_source`. Only the dispatcher matches.
+with `ls_statement` and reads the rule's `ex:accepts` annotation with
+`ls_source`. Only the dispatcher matches.
 
 ## What eyemind concludes
 

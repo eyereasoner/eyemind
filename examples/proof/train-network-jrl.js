@@ -3,7 +3,7 @@ reaches('Amsterdam', 'Amsterdam')
 reaches('Amsterdam', 'Brussels')
 reaches('Amsterdam', 'Lyon')
 reaches('Amsterdam', 'Paris')
-jrl_result(unreachable('Amsterdam', 'London'))
+ls_result(unreachable('Amsterdam', 'London'))
 
 // Steps: each derived fact and what it rests on: the clause or control that
 // justifies it, the bindings and the goals it uses.
@@ -14,9 +14,9 @@ step(reaches('Amsterdam', 'Paris'), clause(13), {V_from: 'Amsterdam', V_to: 'Par
 
 // Certificate: the derived facts and every answer of each call the questions make.
 called(reaches('Amsterdam', A), [reaches('Amsterdam', 'Amsterdam'), reaches('Amsterdam', 'Brussels'), reaches('Amsterdam', 'Lyon'), reaches('Amsterdam', 'Paris')])
-called(jrl_result(B), [jrl_result(unreachable('Amsterdam', 'London'))])
+called(ls_result(B), [ls_result(unreachable('Amsterdam', 'London'))])
+called(reaches('Amsterdam', 'Lyon'), [reaches('Amsterdam', 'Lyon')])
 called(reaches('Amsterdam', 'Brussels'), [reaches('Amsterdam', 'Brussels')])
 called(reaches('Amsterdam', 'Paris'), [reaches('Amsterdam', 'Paris')])
-called(reaches('Amsterdam', 'Lyon'), [reaches('Amsterdam', 'Lyon')])
 called(reaches('Amsterdam', 'Amsterdam'), [reaches('Amsterdam', 'Amsterdam')])
 called(reaches('Amsterdam', 'London'), [])

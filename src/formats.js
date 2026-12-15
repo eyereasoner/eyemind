@@ -263,7 +263,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     if (files.some((file) => file.graphTerms)) sources.push([JRL_GRAPH_TERMS, '<JSON-LD graph terms>']);
     if (library.size) sources.push([`${libraryText(library)}\n`, '<JSON-LD RDF functions>']);
     if (rdfQueries) sources.push(["query(result_rdf(S, P, O, G))\n", '<JSON-LD queries>']);
-    if (termQueries) sources.push(["query(jrl_result(T))\n", '<JSON-LD queries>']);
+    if (termQueries) sources.push(["query(ls_result(T))\n", '<JSON-LD queries>']);
     return { kind: 'jrl', program: loadSources(sources, io), text: sources.map(([text]) => text).join('\n'), prefixes: data.prefixes, compiled: { facts, origins } };
   }
   if (kinds.includes('sparql')) {
@@ -463,7 +463,7 @@ function conclusionQuads(answers, given, facts = [], terms = false, jrl = false)
     if (triple || quad) {
       add(t);
     } else if (jrl) {
-      const key = identity(t instanceof Struct && t.name === 'jrl_result' ? t.args[0] : t);
+      const key = identity(t instanceof Struct && t.name === 'ls_result' ? t.args[0] : t);
       if (logical.has(key)) return;
       logical.add(key);
       for (const statement of logicalAnswer(t, ++answerIndex)) add(statement);

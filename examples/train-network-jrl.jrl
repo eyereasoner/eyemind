@@ -1,5 +1,5 @@
 {
-  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
   "comment": "The same trains as in train-network-en.le reach four cities from Amsterdam, including Amsterdam by a round trip. London is unreachable. The rules relate cities by logical relations rather than RDF triples, and the backward traversal uses tables to handle cycles, as described in the SWI-Prolog tabling manual.",
 

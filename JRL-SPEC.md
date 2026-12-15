@@ -103,8 +103,8 @@ This specification writes IRIs with three prefixes:
 
 | Prefix | IRI |
 | --- | --- |
-| `jrl:` | `https://eyereasoner.github.io/eyemind/jsonld-rules#` |
-| `var:` | `https://eyereasoner.github.io/eyemind/jsonld-rules#var/` |
+| `ls:` | `https://eyereasoner.github.io/eyemind/logic-script#` |
+| `var:` | `https://eyereasoner.github.io/eyemind/logic-script#var/` |
 | `rdf:` | `http://www.w3.org/1999/02/22-rdf-syntax-ns#` |
 
 Relative IRIs resolve as the JSON-LD processing options for the document
@@ -116,7 +116,7 @@ The published context gives the vocabulary short names, such as `Rule`,
 `if` and `then`. A document can then write them as plain JSON keys.
 
 The context is published at
-`https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld` and defines the
+`https://eyereasoner.github.io/eyemind/logic-script.jsonld` and defines the
 terms this specification uses. It is a JSON-LD 1.1 context whose terms are
 `@protected`: a document's own context can add terms, but cannot redefine
 these. A processor MUST supply this context for that URL without fetching
@@ -125,15 +125,15 @@ offline.
 
 | Term | Expands to | Container |
 | --- | --- | --- |
-| `Program`, `Fact`, `Rule`, `RestrictedRule`, `BackwardRule`, `Query`, `Contradiction`, `Tabled` | `jrl:` + the term | |
-| `statements` | `jrl:statements` | `@list` |
-| `if`, `then`, `graph`, `quote` | `jrl:if`, `jrl:then`, `jrl:graph`, `jrl:quote` | `@graph` |
-| `and`, `args`, `list` | `jrl:and`, `jrl:args`, `jrl:list` | `@list` |
-| `call`, `tail`, `arity` | `jrl:call`, `jrl:tail`, `jrl:arity` | |
-| `unquote` | `jrl:unquote`, with IRI values | |
-| `Float`, `String` | `jrl:Float`, `jrl:String` | |
+| `Program`, `Fact`, `Rule`, `RestrictedRule`, `BackwardRule`, `Query`, `Contradiction`, `Tabled` | `ls:` + the term | |
+| `statements` | `ls:statements` | `@list` |
+| `if`, `then`, `graph`, `quote` | `ls:if`, `ls:then`, `ls:graph`, `ls:quote` | `@graph` |
+| `and`, `args`, `list` | `ls:and`, `ls:args`, `ls:list` | `@list` |
+| `call`, `tail`, `arity` | `ls:call`, `ls:tail`, `ls:arity` | |
+| `unquote` | `ls:unquote`, with IRI values | |
+| `Float`, `String` | `ls:Float`, `ls:String` | |
 | `comment` | `rdfs:comment` | |
-| `Proof`, `CheckReport` | `jrl:Proof`, `jrl:CheckReport`, each with the terms of [Section 9](#9-proofs-and-check-reports) in a type-scoped context | |
+| `Proof`, `CheckReport` | `ls:Proof`, `ls:CheckReport`, each with the terms of [Section 9](#9-proofs-and-check-reports) in a type-scoped context | |
 | `jrl`, `var`, `rdf`, `rdfs`, `xsd` | prefixes | |
 
 A document usually adds terms for its own data, in an array after the
@@ -142,7 +142,7 @@ published context:
 ```json
 {
   "@context": [
-    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
     { "ex": "http://example.org/family#",
       "parent": { "@id": "ex:parent", "@type": "@id" } }
   ]
@@ -172,7 +172,7 @@ Here is a small program with one rule: whoever has a parent is a child.
 ```json
 {
   "@context": [
-    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
     { "ex": "http://example.org/family#",
       "parent": { "@id": "ex:parent", "@type": "@id" } }
   ],
@@ -204,8 +204,8 @@ list of goals ([Section 3.4](#34-goals)).
 The precise rules:
 
 - The default graph of a rule document MUST have exactly one subject with
-  `rdf:type jrl:Program`.
-- That subject MUST have exactly one `jrl:statements` value: the head of an
+  `rdf:type ls:Program`.
+- That subject MUST have exactly one `ls:statements` value: the head of an
   RDF list. The list gives the order of the statements. An empty list is an
   empty program.
 - Each statement has exactly one `rdf:type`, and the fields of its type.
@@ -219,7 +219,7 @@ The precise rules:
 Other properties can annotate a statement, such as `comment`.
 
 **Combining programs.** A program can identify itself with an IRI in
-`@id`. Each `jrl:requires` value on a program MUST be an IRI identifying
+`@id`. Each `ls:requires` value on a program MUST be an IRI identifying
 exactly one program among the supplied rule documents. The processor
 MUST reject a missing or ambiguous requirement. Requirements check
 membership only. They neither retrieve documents nor change their order.
@@ -501,12 +501,12 @@ constants with their real datatypes.
 
 **Reserved names.**
 
-- In calls: the name `.`, the relations `result_rdf/4` and `jrl_result/1`,
+- In calls: the name `.`, the relations `result_rdf/4` and `ls_result/1`,
   and names beginning with `jrl_`, except for the two source relations
   below when used as goals.
 - In calls, when the program calls an RDF function: names beginning with
   `srl_`.
-- In patterns: properties in the `jrl:` namespace other than those of
+- In patterns: properties in the `ls:` namespace other than those of
   [Section 2.1](#21-the-context).
 - The RDF functions of [Section 4.3](#43-rdf-functions) are provided by the
   compiler. They cannot be heads or table declarations.
@@ -514,14 +514,14 @@ constants with their real datatypes.
 **Source relations.** Two read-only goals inspect the supplied JRL
 documents. They MUST NOT be defined in heads or table declarations.
 
-- `jrl_statement(Program, Index, Statement, Type)` holds for each entry
+- `ls_statement(Program, Index, Statement, Type)` holds for each entry
   in the program's statements list. The index is a one-based integer.
   The program and statement are their RDF nodes, including document-scoped
   blank nodes when unnamed. Type is the statement's type IRI.
-- `jrl_source(Program, S, P, O, G)` holds for each quad in the program's
+- `ls_source(Program, S, P, O, G)` holds for each quad in the program's
   JSON-LD dataset, including annotations, list cells and pattern graphs.
   The default graph is the LS atom `default_graph`. A `var:` IRI in a
-  source quad is an IRI value. Join the object of `jrl:if` or `jrl:then`
+  source quad is an IRI value. Join the object of `ls:if` or `ls:then`
   to the graph argument of a second call to inspect its pattern.
 
 Both relations enumerate documents in input order. Within a document,
@@ -652,7 +652,7 @@ node's graph. This rule makes everything Bob says hold:
   ([Section 5.7](#57-relation-to-other-languages)).
 
 In ordinary `.jsonld` input, a `quote` node is just data: a blank node with
-a `jrl:quote` triple, not a graph term.
+a `ls:quote` triple, not a graph term.
 
 ## 4. Evaluation
 
@@ -1197,10 +1197,10 @@ unordered graph fields.
   same way.
 - A `BackwardRule` gives `implied_by`.
 - A `Query` gives an `implied_by` clause per head, for `result_rdf/4` or
-  `jrl_result/1`. Final `query` statements report the answers from those
+  `ls_result/1`. Final `query` statements report the answers from those
   predicates.
 - A graph argument of a call compiles to a backward predicate
-  `jrl_patternN` over its variables, so a collection rests on that call's
+  `ls_patternN` over its variables, so a collection rests on that call's
   table.
 - Generated clauses check groundness. They also check the RDF position of a
   head variable that no premise triple binds in a position of the same
@@ -1220,16 +1220,16 @@ unordered graph fields.
   apply the caller's bindings.
 - In a premise, the graph term in the triple pattern becomes a variable
   `G_1`, `G_2`, ..., followed by the goal
-  `jrl_quoted(G, Pattern, Locals)`. `Pattern` holds the pattern's own blank
+  `ls_quoted(G, Pattern, Locals)`. `Pattern` holds the pattern's own blank
   nodes as the variables `Q_1`, `Q_2`, ... listed in `Locals`, and wraps the
   statement's variables as captures. The goal holds when `G` and `Pattern`
   have the same triples as sets at every level of nesting, the variables of
   `Locals` take distinct `qbnode` constants, and captures take closed
   values. A captured nested graph takes its standalone canonical form. The
-  compiler adds the clauses of `jrl_quoted` when the program uses it.
+  compiler adds the clauses of `ls_quoted` when the program uses it.
 - An unquoting head compiles to a clause of its own,
-  `implies([Premises, jrl_unquoted(G, U_s, U_p, U_o)], [rdf(U_s, U_p, U_o, Graph)])`.
-  `jrl_unquoted` gives each eligible triple of the graph term `G`, with each
+  `implies([Premises, ls_unquoted(G, U_s, U_p, U_o)], [rdf(U_s, U_p, U_o, Graph)])`.
+  `ls_unquoted` gives each eligible triple of the graph term `G`, with each
   of its own blank nodes `qbnode(L)` as `bnode('<JSON-LD Rules unquoted>', D)`,
   where `D` is the lowercase hexadecimal SHA-256 digest of the canonical
   text of `f(G, L)`.
@@ -1309,10 +1309,10 @@ Both are sets: the order in which RDF is written does not change a
 conclusion.
 
 - eyemind writes expanded JSON-LD by default.
-- A logical answer in an RDF format is a blank node of type `jrl:Answer`,
-  with one `jrl:term` value: the canonical LS data term, as a string.
+- A logical answer in an RDF format is a blank node of type `ls:Answer`,
+  with one `ls:term` value: the canonical LS data term, as a string.
 - A graph term in an RDF format is written as a rule document writes it: a
-  blank node whose `jrl:quote` is a named graph holding the graph term's
+  blank node whose `ls:quote` is a named graph holding the graph term's
   triples, with the graph term's own blank nodes as blank nodes of that
   graph.
 - `--to eyemind` writes the LS conclusions directly.
@@ -1354,7 +1354,7 @@ statement is one variable. The proof of the Socrates program of LS Appendix B is
 
 ```json
 {
-  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
   "statements": [
     { "@type": "Claim", "term": "type('socrates', 'mortal')" },
@@ -1373,7 +1373,7 @@ statement is one variable. The proof of the Socrates program of LS Appendix B is
 The published context gives the names of this section only within a node
 of type `Proof` or `CheckReport`, in type-scoped contexts that propagate to
 the nodes inside it, so they never constrain a program's own context. As
-RDF, a proof is a `jrl:Proof` node whose `jrl:statements` list holds typed
+RDF, a proof is a `ls:Proof` node whose `ls:statements` list holds typed
 nodes, and every term is a string literal.
 
 A processor writes the JRL proof of an LS proof document by this table, so
@@ -1423,7 +1423,7 @@ and derives that Socrates is mortal:
 ```json
 {
   "@context": [
-    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
     { "subClassOf": { "@id": "rdfs:subClassOf", "@type": "@id" } }
   ],
   "@type": "Program",
@@ -1449,7 +1449,7 @@ never takes a blank node of the graph term it matches.
 ```json
 {
   "@context": [
-    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
     { "ex": "http://example.org/",
       "says": { "@id": "ex:says", "@type": "@id" },
       "likes": { "@id": "ex:likes", "@type": "@id" } }

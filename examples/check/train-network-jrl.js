@@ -3,7 +3,7 @@ reaches('Amsterdam', 'Amsterdam')
 reaches('Amsterdam', 'Brussels')
 reaches('Amsterdam', 'Lyon')
 reaches('Amsterdam', 'Paris')
-jrl_result(unreachable('Amsterdam', 'London'))
+ls_result(unreachable('Amsterdam', 'London'))
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

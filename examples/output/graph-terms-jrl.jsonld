@@ -14,7 +14,7 @@
   },
   {
     "@id": "_:t1",
-    "https://eyereasoner.github.io/eyemind/jsonld-rules#quote": [
+    "https://eyereasoner.github.io/eyemind/logic-script#quote": [
       {
         "@id": "_:g1"
       }

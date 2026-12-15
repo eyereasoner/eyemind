@@ -2,9 +2,9 @@
   {
     "@id": "_:answer1",
     "@type": [
-      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
     ],
-    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
         "@value": "children(iri('http://example.org/graphs#alice'), [iri('http://example.org/graphs#bob'), iri('http://example.org/graphs#carol')])"
       }

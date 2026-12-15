@@ -1,5 +1,5 @@
 {
-  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
   "comment": "A farmer must ferry a wolf, a goat and a cabbage across a river in a boat that holds him and one passenger. Left alone, the wolf eats the goat and the goat eats the cabbage. A state lists which bank, w or e, the farmer, wolf, goat and cabbage are on; all start on the west bank. The program shows that a safe plan of seven crossings exists and that no plan with fewer does, and lists both seven-crossing plans; each starts and ends by taking the goat across. Backward rules search plans of a fixed length, which keeps the search finite though states repeat, and a negation states that every shorter search fails. A port of wolf-goat-cabbage.",
 

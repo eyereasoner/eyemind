@@ -30,7 +30,7 @@ premises hold and stops the run, like a fuse.
 
 Bob's balance violates the constraint, so the run halts with `'false'`, as
 the Logic Script example does, and the eyemind command exits with code 65.
-The JSON-LD output carries `'false'` as a `jrl:Answer`.
+The JSON-LD output carries `'false'` as a `ls:Answer`.
 
 ```js
 'false'

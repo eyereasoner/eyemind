@@ -1,13 +1,13 @@
 {
   "@context": [
-    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
     { "ex": "https://example.org/rail/", "prov": "http://www.w3.org/ns/prov#" }
   ],
   "@id": "ex:bulletin",
   "@type": "Program",
   "comment": "Two reports say that stations reopened. The bulletin accepts only the North report under the supplied policy. PROV-O (W3C, 2013) records who issued each report. A quoted claim stays separate from the station's status.",
 
-  "jrl:requires": { "@id": "ex:policy" },
+  "ls:requires": { "@id": "ex:policy" },
   "statements": [
     {
       "@type": "Fact",

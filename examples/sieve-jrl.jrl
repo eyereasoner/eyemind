@@ -1,5 +1,5 @@
 {
-  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
   "comment": "Finding the prime numbers up to 100 with the sieve of Eratosthenes: list the integers from 2 to the limit, then repeatedly keep the first number left and strike out its multiples from the rest. The answer is the 25 primes from 2 to 97. Backward rules work on whole logical lists, written as list nodes whose tail is the rest, with exact integer arithmetic and comparisons as guards; there is no RDF data. A port of sieve.",
 

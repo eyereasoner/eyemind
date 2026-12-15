@@ -1,6 +1,6 @@
 {
   "@context": [
-    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
     {
       "sh": "http://www.w3.org/ns/shacl#",
       "targetClass": { "@id": "sh:targetClass", "@type": "@id" },

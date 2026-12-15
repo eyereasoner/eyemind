@@ -1,0 +1,129 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "ls": "https://eyereasoner.github.io/eyemind/logic-script#",
+    "var": "https://eyereasoner.github.io/eyemind/logic-script#var/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "Program": "ls:Program",
+    "Fact": "ls:Fact",
+    "Rule": "ls:Rule",
+    "RestrictedRule": "ls:RestrictedRule",
+    "BackwardRule": "ls:BackwardRule",
+    "Query": "ls:Query",
+    "Contradiction": "ls:Contradiction",
+    "Tabled": "ls:Tabled",
+    "Float": "ls:Float",
+    "String": "ls:String",
+    "statements": {
+      "@id": "ls:statements",
+      "@container": "@list"
+    },
+    "if": {
+      "@id": "ls:if",
+      "@container": "@graph"
+    },
+    "and": {
+      "@id": "ls:and",
+      "@container": "@list"
+    },
+    "then": {
+      "@id": "ls:then",
+      "@container": "@graph"
+    },
+    "graph": {
+      "@id": "ls:graph",
+      "@container": "@graph"
+    },
+    "quote": {
+      "@id": "ls:quote",
+      "@container": "@graph"
+    },
+    "unquote": {
+      "@id": "ls:unquote",
+      "@type": "@id"
+    },
+    "call": "ls:call",
+    "args": {
+      "@id": "ls:args",
+      "@container": "@list"
+    },
+    "list": {
+      "@id": "ls:list",
+      "@container": "@list"
+    },
+    "tail": "ls:tail",
+    "arity": "ls:arity",
+    "comment": "rdfs:comment",
+    "FactsFrom": {
+      "@id": "ls:FactsFrom",
+      "@context": {
+        "document": {
+          "@id": "ls:document",
+          "@type": "@id"
+        }
+      }
+    },
+    "Proof": {
+      "@id": "ls:Proof",
+      "@context": {
+        "@propagate": true,
+        "Claim": "ls:Claim",
+        "Statement": "ls:Statement",
+        "Step": "ls:Step",
+        "Listing": "ls:Listing",
+        "CallTable": "ls:CallTable",
+        "term": "ls:term",
+        "fact": "ls:fact",
+        "by": "ls:by",
+        "bindings": {
+          "@id": "ls:bindings",
+          "@container": "@list"
+        },
+        "variable": "ls:variable",
+        "value": "ls:value",
+        "uses": {
+          "@id": "ls:uses",
+          "@container": "@list"
+        },
+        "pattern": "ls:pattern",
+        "facts": {
+          "@id": "ls:facts",
+          "@container": "@list"
+        },
+        "goal": "ls:goal",
+        "answers": {
+          "@id": "ls:answers",
+          "@container": "@list"
+        }
+      }
+    },
+    "CheckReport": {
+      "@id": "ls:CheckReport",
+      "@context": {
+        "@propagate": true,
+        "earl": "http://www.w3.org/ns/earl#",
+        "outcome": {
+          "@id": "earl:outcome",
+          "@type": "@id"
+        },
+        "valid": "ls:valid",
+        "claims": "ls:claims",
+        "steps": "ls:steps",
+        "answers": {
+          "@id": "ls:answers",
+          "@container": "@list"
+        },
+        "halted": "ls:halted",
+        "failures": {
+          "@id": "ls:failures",
+          "@container": "@list"
+        },
+        "detail": "ls:detail",
+        "subject": "ls:subject"
+      }
+    }
+  }
+}

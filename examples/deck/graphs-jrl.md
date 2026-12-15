@@ -26,7 +26,7 @@ child has no `blocked` triple. The third rule collects every child of a
 parent with `findall_sorted` over a graph pattern; eyemind runs it only once
 all `childOf` triples are derived. A list is no RDF term, so that rule's
 head is a logical relation, `children`, which the JSON-LD output carries as
-a `jrl:Answer` node.
+a `ls:Answer` node.
 [Logic Script version](https://eyereasoner.github.io/eyemind/examples/deck/graphs)
 
 ## What eyemind concludes

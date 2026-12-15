@@ -188,7 +188,7 @@ export const tests = {
     const m = `<${MESSAGE_NS}>`;
     const rq = `PREFIX : <http://example.org/> PREFIX m: ${m}
       SELECT ?n ?s ?o WHERE { ?e m:offset ?n ; m:payload ?g . ?g m:triple <<( ?s :p ?o )>> }`;
-    const jrl = JSON.stringify({ '@context': ['https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld', { ex: 'http://example.org/', m: MESSAGE_NS }],
+    const jrl = JSON.stringify({ '@context': ['https://eyereasoner.github.io/eyemind/logic-script.jsonld', { ex: 'http://example.org/', m: MESSAGE_NS }],
       '@type': 'Program', statements: [{ '@type': 'Query',
         if: { '@id': 'var:e', 'm:offset': { '@id': 'var:n' }, 'm:payload': { '@id': 'var:g' } },
         and: [{ call: 'rdf', args: [{ '@id': 'var:g' }, { '@id': 'm:triple' }, { call: 'triple', args: [{ '@id': 'var:s' }, { '@id': 'ex:p' }, { '@id': 'var:o' }] }, 'default_graph'] }],
