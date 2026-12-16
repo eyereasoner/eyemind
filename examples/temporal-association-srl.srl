@@ -1,0 +1,37 @@
+# Alice worked for a company during two periods, and the company has had its
+# headquarters in Berlin for part of that time. A person is professionally
+# associated with the city while both statements hold, so each conclusion is
+# valid for the overlap of two periods: 2019 to 2020, and 2023 to 2025. Shows
+# reifiers that carry validity periods in patterns and in a rule head, where
+# the blank node _:association gives each solution a reifier of its own.
+
+PREFIX : <http://example.org/association#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+RULE {
+  << ?person :professionallyAssociatedWith ?city ~ _:association >>
+    :validFrom ?from ;
+    :validTo   ?to .
+}
+WHERE GROUND {
+  << ?person :worksFor ?company ~ ?employment >>
+    :validFrom ?eFrom ;
+    :validTo   ?eTo .
+
+  << ?company :headquarteredIn ?city ~ ?location >>
+    :validFrom ?lFrom ;
+    :validTo   ?lTo .
+
+  # The overlap starts at the later of the two starts.
+  SET (?from := IF(
+    xsd:integer(STR(?eFrom)) >= xsd:integer(STR(?lFrom)),
+    ?eFrom, ?lFrom))
+
+  # It ends at the earlier of the two ends.
+  SET (?to := IF(
+    xsd:integer(STR(?eTo)) <= xsd:integer(STR(?lTo)),
+    ?eTo, ?lTo))
+
+  # Periods that do not overlap give no association.
+  FILTER (xsd:integer(STR(?from)) <= xsd:integer(STR(?to)))
+}

@@ -1,0 +1,17 @@
+# Two periods of employment and one of a company's headquarters. Each reifier
+# names one statement and carries its validity period, in whole years.
+
+PREFIX : <http://example.org/association#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+<< :Alice :worksFor :CompanyX ~ :employment1 >>
+    :validFrom "2018"^^xsd:gYear ;
+    :validTo   "2020"^^xsd:gYear .
+
+<< :Alice :worksFor :CompanyX ~ :employment2 >>
+    :validFrom "2023"^^xsd:gYear ;
+    :validTo   "2025"^^xsd:gYear .
+
+<< :CompanyX :headquarteredIn :Berlin ~ :location1 >>
+    :validFrom "2019"^^xsd:gYear ;
+    :validTo   "2026"^^xsd:gYear .

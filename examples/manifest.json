@@ -899,6 +899,11 @@
     "description": "RDF reifiers carry time intervals through two SPARQL rules to find when a telescope booking, project membership and clear skies overlap"
   },
   {
+    "name": "temporal-association-srl",
+    "files": ["temporal-association-srl.srl", "data/temporal-association-srl.ttl"],
+    "description": "Two SPARQL RL patterns intersect the validity years of an employment and a headquarters, and each overlap gets its own reifier"
+  },
+  {
     "name": "annotation-evidence-srl",
     "files": [
       "annotation-evidence-srl.srl"
