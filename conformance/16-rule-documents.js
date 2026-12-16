@@ -18,7 +18,7 @@ conformance("JSON-LD: a document that is not JSON is rejected", [
   stdout([]),
 ])
 
-// 2.1 The context.
+// 16.1 The context.
 conformance("JSON-LD: the published context is read without retrieving it", [
   spec("LS-SPEC.16.1"),
   args("--to eyemind program.jsonld data.jsonld"),
@@ -67,7 +67,7 @@ conformance("JSON-LD: ls:quote written in full, with an explicit graph, is a gra
   stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/amy'), iri('http://example.org/mentionedBy'), iri('http://example.org/bob'), 'default_graph')"]),
 ])
 
-// 2.2 Programs and statements.
+// 16.2 Programs and statements.
 conformance("JSON-LD: a rule joins two triple patterns of JSON-LD data", [
   spec("LS-SPEC.16.2"),
   args("--to eyemind program.jsonld data.jsonld"),

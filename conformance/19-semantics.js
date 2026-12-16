@@ -1,6 +1,6 @@
 // LS-SPEC 19. Meaning of the Loaded Program. Datasets, term identity, opaque graph terms, merged inputs, solutions, negation, witnesses per frontier, eligibility, models, quoted triples and answers.
 
-// 5.1 Documents and their datasets.
+// 19.1 Documents and their datasets.
 conformance("JSON-LD: expanded and compact files describe the same program", [
   spec("LS-SPEC.19.1"),
   args("--to eyemind program.jsonld data.jsonld"),
@@ -9,7 +9,7 @@ conformance("JSON-LD: expanded and compact files describe the same program", [
   stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/b'), iri('http://example.org/q'), iri('http://example.org/a'), 'default_graph')"]),
 ])
 
-// 5.2 Terms and interpretations.
+// 19.2 Terms and interpretations.
 conformance("JSON-LD: a pattern matches terms, not values", [
   spec("LS-SPEC.19.2"),
   args("--to eyemind program.jsonld data.jsonld"),
@@ -41,7 +41,7 @@ conformance("JSON-LD: graph terms are opaque to what their names denote", [
   stdout(["// No conclusions: the program derives no facts."]),
 ])
 
-// 5.3 Solutions.
+// 19.3 Solutions.
 conformance("JSON-LD: the order of premise patterns does not change the solutions", [
   spec("LS-SPEC.19.3"),
   args("--to eyemind program.jsonld data.jsonld"),
@@ -58,7 +58,7 @@ conformance("JSON-LD: negation holds when the model has no match", [
   stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/a'), iri('http://example.org/r'), iri('http://example.org/linked'), 'default_graph')", "rdf(iri('http://example.org/b'), iri('http://example.org/r'), iri('http://example.org/alone'), 'default_graph')"]),
 ])
 
-// 5.4 Statements as sentences.
+// 19.4 Statements as sentences.
 conformance("JSON-LD: a rule makes one witness per frontier", [
   spec("LS-SPEC.19.4"),
   args("--to eyemind program.jsonld data.jsonld"),
@@ -90,7 +90,7 @@ conformance("JSON-LD: unquoting one graph term twice makes the same new node", [
   stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(bnode('<Logic Script unquoted>', '04543e0584a5b0c78210d663bf9508268166b3b094cac969a379238823a7a6fb'), iri('http://example.org/likes'), iri('http://example.org/pizza'), 'default_graph')"]),
 ])
 
-// 5.5 Models.
+// 19.5 Models.
 conformance("JSON-LD: the model does not depend on the order of the rules", [
   spec("LS-SPEC.19.5"),
   args("--to eyemind program.jsonld data.jsonld"),
@@ -113,7 +113,7 @@ conformance("JSON-LD: a rule makes a quoted claim hold by stating its triples", 
   stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/amy'), iri('http://example.org/likes'), iri('http://example.org/pizza'), 'default_graph')"]),
 ])
 
-// 5.6 Answers and conclusions.
+// 19.6 Answers and conclusions.
 conformance("JSON-LD: the answers of two queries form their union", [
   spec("LS-SPEC.19.6"),
   args("--to eyemind program.jsonld data.jsonld"),
@@ -134,6 +134,22 @@ conformance("JSON-LD: once and findall read a reversed RDF value array in canoni
   args("--to eyemind program.jsonld"),
   file("program.jsonld", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/logic-script.jsonld\",{\"ex\":\"http://example.org/\",\"p\":{\"@id\":\"ex:p\",\"@type\":\"@id\"},\"says\":{\"@id\":\"ex:says\",\"@type\":\"@id\"},\"likes\":{\"@id\":\"ex:likes\",\"@type\":\"@id\"}}], \"@type\": \"Program\", \"statements\": [","{\"@type\":\"Fact\",\"then\":{\"@id\":\"ex:root\",\"p\":[\"ex:c\",\"ex:b\"]}},","{\"@type\":\"Query\",\"and\":[{\"call\":\"once\",\"args\":[{\"@graph\":{\"@id\":\"ex:root\",\"p\":\"var:x\"}}]}],\"then\":{\"call\":\"first\",\"args\":[{\"@id\":\"var:x\"}]}},","{\"@type\":\"Query\",\"and\":[{\"call\":\"findall\",\"args\":[{\"@id\":\"var:x\"},{\"@graph\":{\"@id\":\"ex:root\",\"p\":\"var:x\"}},{\"@id\":\"var:items\"}]}],\"then\":{\"call\":\"all\",\"args\":[{\"@id\":\"var:items\"}]}}","] }"]),
   stdout(["// Answers: each instance of a query() that holds.","ls_result(first(iri('http://example.org/b')))","ls_result(all([iri('http://example.org/b'), iri('http://example.org/c')]))"]),
+])
+
+conformance('logical heads are stated in the order of their canonical texts', [
+  spec('LS-SPEC.19.1, LS-SPEC.8.2'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": [{"call": "r", "args": [{"@id": "var:X"}]}, {"call": "q", "args": [{"@id": "var:X"}]}]}',
+    ']}',
+  ]),
+  stdout([
+    '// Conclusions: the facts the program derives, in the order derived.',
+    'q(1)',
+    'r(1)',
+  ]),
 ])
 
 conformance("JSON-LD: isomorphic quotes in separate facts join through one variable", [

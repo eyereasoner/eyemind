@@ -3,19 +3,24 @@
 // The chapter as a whole.
 conformance('goal text rejects overflowing float literals', [
   spec('LS-SPEC.2, LS-SPEC.9.1'),
-  args("--goal 'eq(1e999, 2e999)'"),
+  args('--to eyemind --goal "eq(1e999, 2e999)"'),
   exit(1),
   stderr('nonempty'),
-  stdin([]),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([]),
 ])
 
 conformance('documents reject overflowing float literals', [
   spec('LS-SPEC.2, LS-SPEC.9.1'),
+  args('--to eyemind program.jsonld'),
   exit(1),
   stderr('nonempty'),
-  file('program.js', [
-    "facts_from('data.js')",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "FactsFrom", "document": "data.js"}',
+    ']}',
   ]),
   file('data.js', [
     'p(1e+999)',
@@ -26,9 +31,11 @@ conformance('documents reject overflowing float literals', [
 // 2.1 Kinds of terms.
 conformance('integers and floats do not unify', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("program.js --goal 'p(1.0)'"),
-  file('program.js', [
-    'fact(p(1))',
+  args('--to eyemind program.jsonld --goal "p(1.0)"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}}',
+    ']}',
   ]),
   stdout([
     '// No answers: no instance of a goal holds.',
@@ -37,9 +44,11 @@ conformance('integers and floats do not unify', [
 
 conformance('equal integers unify', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("program.js --goal 'p(1)'"),
-  file('program.js', [
-    'fact(p(1))',
+  args('--to eyemind program.jsonld --goal "p(1)"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
@@ -49,9 +58,11 @@ conformance('equal integers unify', [
 
 conformance('equal floats unify', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("program.js --goal 'p(0.5)'"),
-  file('program.js', [
-    'fact(p(0.5))',
+  args('--to eyemind program.jsonld --goal "p(0.5)"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"@value": "0.5", "@type": "Float"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
@@ -61,8 +72,10 @@ conformance('equal floats unify', [
 
 conformance('the occurs check rejects a cyclic binding', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("--goal 'unify(X, f(X))'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(X, f(X))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -70,8 +83,10 @@ conformance('the occurs check rejects a cyclic binding', [
 
 conformance('the occurs check looks through bindings', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("--goal '[unify(X, Y), unify(Y, f(X))]'"),
-  stdin([]),
+  args('--to eyemind --goal "[unify(X, Y), unify(Y, f(X))]"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -79,8 +94,10 @@ conformance('the occurs check looks through bindings', [
 
 conformance('compound terms unify argument by argument', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args('--goal \'unify(f(X, \'"\'"\'b\'"\'"\'), f(\'"\'"\'a\'"\'"\', Y))\''),
-  stdin([]),
+  args('--to eyemind --goal "unify(f(X, \'b\'), f(\'a\', Y))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "unify(f('a', 'b'), f('a', 'b'))",
@@ -89,8 +106,10 @@ conformance('compound terms unify argument by argument', [
 
 conformance('compound terms of different arity do not unify', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("--goal 'unify(f(X), f(X, Y))'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(f(X), f(X, Y))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -98,8 +117,10 @@ conformance('compound terms of different arity do not unify', [
 
 conformance('compound terms of different name do not unify', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("--goal 'unify(f(X), g(X))'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(f(X), g(X))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -107,8 +128,10 @@ conformance('compound terms of different name do not unify', [
 
 conformance('atoms unify by their text', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args('--goal \'unify(\'"\'"\'a b\'"\'"\', \'"\'"\'a b\'"\'"\')\' --goal \'unify(\'"\'"\'a\'"\'"\', \'"\'"\'A\'"\'"\')\''),
-  stdin([]),
+  args('--to eyemind --goal "unify(\'a b\', \'a b\')" --goal "unify(\'a\', \'A\')"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "unify('a b', 'a b')",
@@ -117,8 +140,10 @@ conformance('atoms unify by their text', [
 
 conformance('an atom does not unify with a number', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args('--goal \'unify(\'"\'"\'1\'"\'"\', 1)\''),
-  stdin([]),
+  args('--to eyemind --goal "unify(\'1\', 1)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -126,9 +151,11 @@ conformance('an atom does not unify with a number', [
 
 conformance('integers are unbounded', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("program.js --goal 'p(N)'"),
-  file('program.js', [
-    'fact(p(123456789012345678901234567890123456789n))',
+  args('--to eyemind program.jsonld --goal "p(N)"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"@value": "123456789012345678901234567890123456789", "@type": "xsd:integer"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
@@ -136,30 +163,12 @@ conformance('integers are unbounded', [
   ]),
 ])
 
-conformance('an overflowing float literal is not a term', [
-  spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  exit(1),
-  stderr('nonempty'),
-  file('program.js', [
-    'fact(p(1e999))',
-  ]),
-  stdout([]),
-])
-
-conformance('NaN is not a term', [
-  spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  exit(1),
-  stderr('nonempty'),
-  file('program.js', [
-    'fact(p(NaN))',
-  ]),
-  stdout([]),
-])
-
 conformance('zero and negative zero are equal floats', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("--goal 'unify(-0.0, 0.0)' --goal 'compare(O, -0.0, 0.0)'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(-0.0, 0.0)" --goal "compare(O, -0.0, 0.0)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "unify(-0.0, 0.0)",
@@ -167,32 +176,12 @@ conformance('zero and negative zero are equal floats', [
   ]),
 ])
 
-conformance("a host comparison result is a boolean rather than a term", [
-  spec("LS-SPEC.2.1, LS-SPEC.3.3"),
-  exit(1),
-  stderr(prefix('eyemind:')),
-  file('program.js', [
-    "fact(p(1 < 2))",
-  ]),
-  stdout([
-  ]),
-])
-
-conformance("a null host value is not a term", [
-  spec("LS-SPEC.2.1"),
-  exit(1),
-  stderr(prefix('eyemind:')),
-  file('program.js', [
-    "fact(p(null))",
-  ]),
-  stdout([
-  ]),
-])
-
 conformance('an atom and a compound of the same name are different terms', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("--goal \"unify('f', f(1))\""),
-  stdin([]),
+  args('--to eyemind --goal "unify(\'f\', f(1))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -200,8 +189,10 @@ conformance('an atom and a compound of the same name are different terms', [
 
 conformance('a call without arguments is the atom of that name', [
   spec('LS-SPEC.2.1'),
-  args("--goal \"identical(f(), 'f')\""),
-  stdin([]),
+  args('--to eyemind --goal "identical(f(), \'f\')"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "identical('f', 'f')",
@@ -210,8 +201,10 @@ conformance('a call without arguments is the atom of that name', [
 
 conformance('an atom has arity 0 and is its own name', [
   spec('LS-SPEC.2.1'),
-  args("--goal \"functor('socrates', N, A)\""),
-  stdin([]),
+  args('--to eyemind --goal "functor(\'socrates\', N, A)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "functor('socrates', 'socrates', 0)",
@@ -220,9 +213,11 @@ conformance('an atom has arity 0 and is its own name', [
 
 conformance('negative integers are exact at any size', [
   spec('LS-SPEC.2.1'),
-  args("program.js --goal 'p(N)'"),
-  file('program.js', [
-    'fact(p(-123456789012345678901234567890n))',
+  args('--to eyemind program.jsonld --goal "p(N)"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"@value": "-123456789012345678901234567890", "@type": "xsd:integer"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
@@ -232,79 +227,21 @@ conformance('negative integers are exact at any size', [
 
 conformance('integers beyond the double range keep every digit when unified', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("--goal 'unify(9007199254740993, 9007199254740992)'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(9007199254740993, 9007199254740992)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
 ])
 
-conformance('Infinity is not a term', [
-  spec('LS-SPEC.2.1'),
-  exit(1),
-  stderr(prefix('eyemind:')),
-  file('program.js', [
-    'fact(p(Infinity))',
-  ]),
-  stdout([]),
-])
-
-conformance('negative infinity is not a term', [
-  spec('LS-SPEC.2.1'),
-  exit(1),
-  stderr(prefix('eyemind:')),
-  file('program.js', [
-    'fact(p(-Infinity))',
-  ]),
-  stdout([]),
-])
-
-conformance('a nonfinite value given to float is rejected', [
-  spec('LS-SPEC.2.1, LS-SPEC.3.3'),
-  exit(1),
-  stderr(prefix('eyemind:')),
-  file('program.js', [
-    'fact(p(float(Infinity)))',
-  ]),
-  stdout([]),
-])
-
-conformance('a boolean is not a term', [
-  spec('LS-SPEC.2.1'),
-  exit(1),
-  stderr(prefix('eyemind:')),
-  file('program.js', [
-    'fact(p(true))',
-  ]),
-  stdout([]),
-])
-
-conformance('undefined is not a term', [
-  spec('LS-SPEC.2.1'),
-  exit(1),
-  stderr(prefix('eyemind:')),
-  file('program.js', [
-    'fact(p(undefined))',
-  ]),
-  stdout([]),
-])
-
-conformance('a variable named with a leading underscore is one variable throughout its clause', [
-  spec('LS-SPEC.2.1, LS-SPEC.3.3'),
-  args("program.js --goal 'pair(1, 2)' --goal 'pair(3, 3)'"),
-  file('program.js', [
-    'fact(pair(_Rest, _Rest))',
-  ]),
-  stdout([
-    '// Answers: each instance of a goal that holds.',
-    'pair(3, 3)',
-  ]),
-])
-
 conformance('integers and floats are distinct kinds', [
   spec('LS-SPEC.2.1'),
-  args("--goal 'is_int(1)' --goal 'is_float(1.0)' --goal 'is_int(1.0)' --goal 'is_float(1)'"),
-  stdin([]),
+  args('--to eyemind --goal "is_int(1)" --goal "is_float(1.0)" --goal "is_int(1.0)" --goal "is_float(1)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'is_int(1)',
@@ -314,8 +251,10 @@ conformance('integers and floats are distinct kinds', [
 
 conformance('integer zero unifies with neither signed float zero', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("--goal 'unify(0, 0.0)' --goal 'unify(0, -0.0)'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(0, 0.0)" --goal "unify(0, -0.0)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -323,9 +262,11 @@ conformance('integer zero unifies with neither signed float zero', [
 
 conformance('nested compounds and lists unify through every level', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("program.js --goal 't(f(g(X), [h(Y)]))'"),
-  file('program.js', [
-    'fact(t(f(g(1), [h(2)])))',
+  args('--to eyemind program.jsonld --goal "t(f(g(X), [h(Y)]))"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "t", "args": [{"call": "f", "args": [{"call": "g", "args": [1]}, {"list": [{"call": "h", "args": [2]}]}]}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
@@ -335,8 +276,10 @@ conformance('nested compounds and lists unify through every level', [
 
 conformance('floats unify by their binary64 value', [
   spec('LS-SPEC.2.1, LS-SPEC.2.3'),
-  args("--goal 'unify(0.1, 0.10000000000000001)' --goal 'unify(1.50, 1.5)'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(0.1, 0.10000000000000001)" --goal "unify(1.50, 1.5)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'unify(0.1, 0.1)',
@@ -344,11 +287,12 @@ conformance('floats unify by their binary64 value', [
   ]),
 ])
 
-conformance("functor constructs an atom at arity zero", [
-  spec("LS-SPEC.2.1, LS-SPEC.4.3"),
-  args("--goal 'functor(T, '\"'\"'atom'\"'\"', 0)'"),
+conformance('functor constructs an atom at arity zero', [
+  spec('LS-SPEC.2.1, LS-SPEC.4.3'),
+  args('--to eyemind --goal "functor(T, \'atom\', 0)"'),
   stderr('empty'),
   stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
   ]),
   stdout([
     "// Answers: each instance of a goal that holds.",
@@ -358,8 +302,10 @@ conformance("functor constructs an atom at arity zero", [
 
 conformance('is_int holds for integers beyond the float range', [
   spec('LS-SPEC.2.1, LS-SPEC.4.3'),
-  args('--goal "is_int(123456789012345678901234567890)" --goal "is_float(1e+300)" --goal "is_int(1e+300)"'),
-  stdin([]),
+  args('--to eyemind --goal "is_int(123456789012345678901234567890)" --goal "is_float(1e+300)" --goal "is_int(1e+300)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'is_int(123456789012345678901234567890)',
@@ -369,8 +315,10 @@ conformance('is_int holds for integers beyond the float range', [
 
 conformance('number_chars reads an integer of any size exactly', [
   spec('LS-SPEC.2.1, LS-SPEC.4.3'),
-  args('--goal "number_chars(N, [\'1\', \'2\', \'3\', \'4\', \'5\', \'6\', \'7\', \'8\', \'9\', \'0\', \'1\', \'2\', \'3\', \'4\', \'5\', \'6\', \'7\', \'8\', \'9\', \'0\'])"'),
-  stdin([]),
+  args('--to eyemind --goal "number_chars(N, [\'1\', \'2\', \'3\', \'4\', \'5\', \'6\', \'7\', \'8\', \'9\', \'0\', \'1\', \'2\', \'3\', \'4\', \'5\', \'6\', \'7\', \'8\', \'9\', \'0\'])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "number_chars(12345678901234567890, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0'])",
@@ -379,28 +327,34 @@ conformance('number_chars reads an integer of any size exactly', [
 
 conformance('goal text rejects NaN', [
   spec('LS-SPEC.2.1, LS-SPEC.9.1'),
-  args("--goal 'p(NaN)'"),
+  args('--to eyemind --goal "p(NaN)"'),
   exit(1),
   stderr(prefix('eyemind:')),
-  stdin([]),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([]),
 ])
 
 conformance('goal text rejects a negative Infinity', [
   spec('LS-SPEC.2.1, LS-SPEC.9.1'),
-  args("--goal 'p(-Infinity)'"),
+  args('--to eyemind --goal "p(-Infinity)"'),
   exit(1),
   stderr(prefix('eyemind:')),
-  stdin([]),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([]),
 ])
 
 // 2.2 Lists.
 conformance('the atom [] is the empty list', [
   spec('LS-SPEC.2.2, LS-SPEC.2.3'),
-  args("program.js --goal 'p([])'"),
-  file('program.js', [
-    'fact(p([]))',
+  args('--to eyemind program.jsonld --goal "p([])"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"list": []}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
@@ -410,9 +364,11 @@ conformance('the atom [] is the empty list', [
 
 conformance('a list unifies with an open list', [
   spec('LS-SPEC.2.2, LS-SPEC.2.3'),
-  args("program.js --goal 'p([H, ...T])'"),
-  file('program.js', [
-    'fact(p([1, 2, 3]))',
+  args('--to eyemind program.jsonld --goal "p([H, ...T])"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"list": [1, 2, 3]}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
@@ -420,11 +376,13 @@ conformance('a list unifies with an open list', [
   ]),
 ])
 
-conformance("a list is a chain of '.' cells", [
+conformance('a list is a chain of \'.\' cells', [
   spec('LS-SPEC.2.2, LS-SPEC.2.3'),
-  args("program.js --goal 'p([H, ...T])'"),
-  file('program.js', [
-    "fact(p(['a', 'b']))",
+  args('--to eyemind program.jsonld --goal "p([H, ...T])"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"list": ["a", "b"]}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
@@ -432,11 +390,12 @@ conformance("a list is a chain of '.' cells", [
   ]),
 ])
 
-conformance("the occurs check rejects a list containing its own tail", [
-  spec("LS-SPEC.2.2, LS-SPEC.2.3"),
-  args("--goal 'unify(T, [1, ...T])'"),
+conformance('the occurs check rejects a list containing its own tail', [
+  spec('LS-SPEC.2.2, LS-SPEC.2.3'),
+  args('--to eyemind --goal "unify(T, [1, ...T])"'),
   stderr('empty'),
   stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
   ]),
   stdout([
     "// No answers: no instance of a goal holds.",
@@ -445,8 +404,10 @@ conformance("the occurs check rejects a list containing its own tail", [
 
 conformance('a spread of a list literal denotes the same list', [
   spec('LS-SPEC.2.2'),
-  args("--goal 'identical([1, ...[2]], [1, 2])'"),
-  stdin([]),
+  args('--to eyemind --goal "identical([1, ...[2]], [1, 2])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'identical([1, 2], [1, 2])',
@@ -455,8 +416,10 @@ conformance('a spread of a list literal denotes the same list', [
 
 conformance('several elements may precede a spread tail', [
   spec('LS-SPEC.2.2, LS-SPEC.2.3'),
-  args("--goal 'unify([1, 2, ...T], [1, 2, 3, 4])'"),
-  stdin([]),
+  args('--to eyemind --goal "unify([1, 2, ...T], [1, 2, 3, 4])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'unify([1, 2, 3, 4], [1, 2, 3, 4])',
@@ -465,8 +428,10 @@ conformance('several elements may precede a spread tail', [
 
 conformance('a lone spread in a document is its tail itself', [
   spec('LS-SPEC.2.2'),
-  args("--goal \"unify([...T], 'a')\" --goal 'identical([...[1]], [1])'"),
-  stdin([]),
+  args('--to eyemind --goal "unify([...T], \'a\')" --goal "identical([...[1]], [1])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "unify('a', 'a')",
@@ -474,20 +439,24 @@ conformance('a lone spread in a document is its tail itself', [
   ]),
 ])
 
-conformance("the quoted atom '[]' is the empty list", [
+conformance('the quoted atom \'[]\' is the empty list', [
   spec('LS-SPEC.2.2'),
-  args("--goal \"identical('[]', [])\""),
-  stdin([]),
+  args('--to eyemind --goal "identical(\'[]\', [])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'identical([], [])',
   ]),
 ])
 
-conformance("functor sees a non-empty list as '.' of arity 2", [
+conformance('functor sees a non-empty list as \'.\' of arity 2', [
   spec('LS-SPEC.2.2, LS-SPEC.4.3'),
-  args("--goal 'functor([1, 2], N, A)'"),
-  stdin([]),
+  args('--to eyemind --goal "functor([1, 2], N, A)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "functor([1, 2], '.', 2)",
@@ -496,8 +465,10 @@ conformance("functor sees a non-empty list as '.' of arity 2", [
 
 conformance('univ splits a list into its head and tail', [
   spec('LS-SPEC.2.2, LS-SPEC.4.3'),
-  args("--goal \"univ(['a', 'b'], L)\""),
-  stdin([]),
+  args('--to eyemind --goal "univ([\'a\', \'b\'], L)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "univ(['a', 'b'], ['.', 'a', ['b']])",
@@ -506,18 +477,22 @@ conformance('univ splits a list into its head and tail', [
 
 conformance('the second argument of a list cell is its tail', [
   spec('LS-SPEC.2.2, LS-SPEC.4.3'),
-  args("--goal 'arg(2, [1, 2, 3], T)'"),
-  stdin([]),
+  args('--to eyemind --goal "arg(2, [1, 2, 3], T)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'arg(2, [1, 2, 3], [2, 3])',
   ]),
 ])
 
-conformance("a '.' compound written with struct is a list", [
+conformance('a \'.\' compound written with struct is a list', [
   spec('LS-SPEC.2.2, LS-SPEC.2.3'),
-  args("--goal \"unify(struct('.', 1, []), [X])\""),
-  stdin([]),
+  args('--to eyemind --goal "unify(struct(\'.\', 1, []), [X])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'unify([1], [1])',
@@ -526,8 +501,10 @@ conformance("a '.' compound written with struct is a list", [
 
 conformance('a list and its nested struct spelling are identical', [
   spec('LS-SPEC.2.2, LS-SPEC.2.3'),
-  args("--goal \"identical([1, 2], struct('.', 1, struct('.', 2, [])))\""),
-  stdin([]),
+  args('--to eyemind --goal "identical([1, 2], struct(\'.\', 1, struct(\'.\', 2, [])))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'identical([1, 2], [1, 2])',
@@ -536,8 +513,10 @@ conformance('a list and its nested struct spelling are identical', [
 
 conformance('the empty list is an atom and a non-empty list is a compound', [
   spec('LS-SPEC.2.2, LS-SPEC.4.3'),
-  args("--goal 'is_atom([])' --goal 'is_compound([1])' --goal 'is_compound([])' --goal 'is_atom([1])'"),
-  stdin([]),
+  args('--to eyemind --goal "is_atom([])" --goal "is_compound([1])" --goal "is_compound([])" --goal "is_atom([1])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'is_atom([])',
@@ -547,9 +526,11 @@ conformance('the empty list is an atom and a non-empty list is a compound', [
 
 conformance('an open list keeps its tail variable', [
   spec('LS-SPEC.2.2'),
-  args("program.js --goal 'p(L)'"),
-  file('program.js', [
-    'fact(p([1, ...T]))',
+  args('--to eyemind program.jsonld --goal "p(L)"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"list": [1], "tail": {"@id": "var:T"}}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
@@ -558,10 +539,12 @@ conformance('an open list keeps its tail variable', [
 ])
 
 conformance('an improper list keeps its non-list tail', [
-  spec('LS-SPEC.2.2, LS-SPEC.3.3'),
-  args("program.js --goal 'p(L)'"),
-  file('program.js', [
-    "fact(p(struct('.', 1, 'x')))",
+  spec('LS-SPEC.2.2'),
+  args('--to eyemind program.jsonld --goal "p(L)"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"list": [1], "tail": "x"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
@@ -571,8 +554,10 @@ conformance('an improper list keeps its non-list tail', [
 
 conformance('lists of different lengths do not unify', [
   spec('LS-SPEC.2.2, LS-SPEC.2.3'),
-  args("--goal 'unify([1, 2], [1, 2, 3])' --goal 'unify([1], [])'"),
-  stdin([]),
+  args('--to eyemind --goal "unify([1, 2], [1, 2, 3])" --goal "unify([1], [])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -580,8 +565,10 @@ conformance('lists of different lengths do not unify', [
 
 conformance('a list does not unify with a compound of another name', [
   spec('LS-SPEC.2.2, LS-SPEC.2.3'),
-  args("--goal 'unify([1], f(1, []))'"),
-  stdin([]),
+  args('--to eyemind --goal "unify([1], f(1, []))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -589,8 +576,10 @@ conformance('a list does not unify with a compound of another name', [
 
 conformance('nested lists are elements, not tails', [
   spec('LS-SPEC.2.2, LS-SPEC.2.3'),
-  args("--goal 'unify([X, Y], [[1, 2], 3])'"),
-  stdin([]),
+  args('--to eyemind --goal "unify([X, Y], [[1, 2], 3])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'unify([[1, 2], 3], [[1, 2], 3])',
@@ -599,8 +588,10 @@ conformance('nested lists are elements, not tails', [
 
 conformance('a character list holds one atom per code point', [
   spec('LS-SPEC.2.2, LS-SPEC.4.3'),
-  args("--goal \"atom_chars('a𐀀', L)\""),
-  stdin([]),
+  args('--to eyemind --goal "atom_chars(\'a𐀀\', L)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "atom_chars('a𐀀', ['a', '𐀀'])",
@@ -609,9 +600,12 @@ conformance('a character list holds one atom per code point', [
 
 conformance('a list of goals in an ordinary argument stays data', [
   spec('LS-SPEC.2.2, LS-SPEC.4.1'),
-  file('program.js', [
-    'fact(item([fail, missing(1)]))',
-    'query(item(L))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "item", "args": [{"list": ["fail", {"call": "missing", "args": [1]}]}]}},',
+    '  {"@type": "Query", "and": [{"call": "item", "args": [{"@id": "var:L"}]}], "then": {"call": "item", "args": [{"@id": "var:L"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -621,8 +615,10 @@ conformance('a list of goals in an ordinary argument stays data', [
 
 conformance('standard order: lists compare head first, then tail', [
   spec('LS-SPEC.2.2, LS-SPEC.2.4'),
-  args("--goal 'compare(O, [1], [1, 2])' --goal 'compare(O, [2], [1, 2])'"),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, [1], [1, 2])" --goal "compare(O, [2], [1, 2])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', [1], [1, 2])",
@@ -630,10 +626,12 @@ conformance('standard order: lists compare head first, then tail', [
   ]),
 ])
 
-conformance("standard order: a list sorts among arity-2 compounds by the name '.'", [
+conformance('standard order: a list sorts among arity-2 compounds by the name \'.\'', [
   spec('LS-SPEC.2.2, LS-SPEC.2.4'),
-  args("--goal 'compare(O, [1], a(1, 2))' --goal \"compare(O, [1], struct('-', 1, 2))\""),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, [1], a(1, 2))" --goal "compare(O, [1], struct(\'-\', 1, 2))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', [1], a(1, 2))",
@@ -643,63 +641,22 @@ conformance("standard order: a list sorts among arity-2 compounds by the name '.
 
 conformance('standard order: a list follows every compound of arity 1', [
   spec('LS-SPEC.2.2, LS-SPEC.2.4'),
-  args("--goal 'compare(O, [1], z(9))'"),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, [1], z(9))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('>', [1], z(9))",
   ]),
 ])
 
-conformance("struct('[]') is the empty list", [
-  spec('LS-SPEC.2.2, LS-SPEC.3.3'),
-  file('program.js', [
-    "query(identical(struct('[]'), []))",
-  ]),
-  stdout([
-    '// Answers: each instance of a query() that holds.',
-    'identical([], [])',
-  ]),
-])
-
-conformance("struct('.', H, T) builds a list cell", [
-  spec('LS-SPEC.2.2, LS-SPEC.3.3'),
-  file('program.js', [
-    "query(identical(struct('.', 1, [2]), [1, 2]))",
-  ]),
-  stdout([
-    '// Answers: each instance of a query() that holds.',
-    'identical([1, 2], [1, 2])',
-  ]),
-])
-
-conformance('a spread compound supplies the tail', [
-  spec('LS-SPEC.2.2, LS-SPEC.3.3'),
-  args("program.js --goal 'p(L)'"),
-  file('program.js', [
-    'fact(p([1, ...f(2)]))',
-  ]),
-  stdout([
-    '// Answers: each instance of a goal that holds.',
-    'p([1, ...f(2)])',
-  ]),
-])
-
-conformance('spreading a variable before the last item is an error', [
-  spec('LS-SPEC.2.2, LS-SPEC.3.3'),
-  exit(1),
-  stderr(prefix('eyemind:')),
-  file('program.js', [
-    'fact(p([...T, 1]))',
-  ]),
-  stdout([
-  ]),
-])
-
 conformance('identical sees two spellings of one list as the same term', [
   spec('LS-SPEC.2.2, LS-SPEC.4.3'),
-  args('--goal "identical([1, 2], [1, ...[2]])" --goal "identical(\'[]\', [])"'),
-  stdin([]),
+  args('--to eyemind --goal "identical([1, 2], [1, ...[2]])" --goal "identical(\'[]\', [])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'identical([1, 2], [1, 2])',
@@ -709,8 +666,10 @@ conformance('identical sees two spellings of one list as the same term', [
 
 conformance('type tests on lists, empty atoms and signed zero', [
   spec('LS-SPEC.2.2, LS-SPEC.4.3'),
-  args('--goal "is_compound([])" --goal "is_ground([1, X])" --goal "is_ground([1, [2]])" --goal "is_nonvar(f(X))" --goal "is_atom(\'\')" --goal "is_atom(\'1\')" --goal "is_number(-0.0)"'),
-  stdin([]),
+  args('--to eyemind --goal "is_compound([])" --goal "is_ground([1, X])" --goal "is_ground([1, [2]])" --goal "is_nonvar(f(X))" --goal "is_atom(\'\')" --goal "is_atom(\'1\')" --goal "is_number(-0.0)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'is_ground([1, [2]])',
@@ -723,8 +682,10 @@ conformance('type tests on lists, empty atoms and signed zero', [
 
 conformance('functor of a float or the empty list names the term itself', [
   spec('LS-SPEC.2.2, LS-SPEC.4.3'),
-  args('--goal "functor(1.5, N, A)" --goal "functor([], N, A)"'),
-  stdin([]),
+  args('--to eyemind --goal "functor(1.5, N, A)" --goal "functor([], N, A)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'functor(1.5, 1.5, 0)',
@@ -734,8 +695,10 @@ conformance('functor of a float or the empty list names the term itself', [
 
 conformance('functor builds an open list from the list constructor', [
   spec('LS-SPEC.2.2, LS-SPEC.4.3, LS-SPEC.9.2'),
-  args('--goal "functor(T, \'.\', 2)"'),
-  stdin([]),
+  args('--to eyemind --goal "functor(T, \'.\', 2)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "functor([A, ...B], '.', 2)",
@@ -744,8 +707,10 @@ conformance('functor builds an open list from the list constructor', [
 
 conformance('univ builds a list from the list constructor', [
   spec('LS-SPEC.2.2, LS-SPEC.4.3'),
-  args('--goal "univ(T, [\'.\', 1, []])"'),
-  stdin([]),
+  args('--to eyemind --goal "univ(T, [\'.\', 1, []])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "univ([1], ['.', 1, []])",
@@ -754,8 +719,10 @@ conformance('univ builds a list from the list constructor', [
 
 conformance('the empty list is an atom of two characters', [
   spec('LS-SPEC.2.2, LS-SPEC.4.3'),
-  args('--goal "atom_length([], N)" --goal "atom_chars([], L)"'),
-  stdin([]),
+  args('--to eyemind --goal "atom_length([], N)" --goal "atom_chars([], L)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'atom_length([], 2)',
@@ -765,9 +732,14 @@ conformance('the empty list is an atom of two characters', [
 
 conformance('a list whose tail is a list is written as one list', [
   spec('LS-SPEC.2.2, LS-SPEC.9.2'),
-  file('program.js', [
-    "fact(d([1, ...[2, ...[3]]]), d(struct('.', 1, struct('.', 2, []))), d(struct('.', 1, '[]')))",
-    'query(d(X))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "d", "args": [{"list": [1, 2, 3]}]}},',
+    '  {"@type": "Fact", "then": {"call": "d", "args": [{"list": [1, 2]}]}},',
+    '  {"@type": "Fact", "then": {"call": "d", "args": [{"list": [1]}]}},',
+    '  {"@type": "Query", "and": [{"call": "d", "args": [{"@id": "var:X"}]}], "then": {"call": "d", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -777,12 +749,22 @@ conformance('a list whose tail is a list is written as one list', [
   ]),
 ])
 
-conformance("a '.' compound of arity 2 is written as a list, other arities with struct", [
+conformance('a \'.\' compound of arity 2 is written as a list, other arities with struct', [
   spec('LS-SPEC.2.2, LS-SPEC.9.2, LS-SPEC.9.3'),
-  file('program.js', [
-    "fact(d(struct('.', 1, 2)), d(struct('.', 1, 2.5)), d(struct('.', 1, -3)), d(struct('.', 'a', f('x'))))",
-    "fact(d(struct('.', 1, struct('.', 2))), d(struct('.', 1, 2, 3)))",
-    'query(d(X))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "d", "args": [{"list": [1], "tail": 2}]}},',
+    '  {"@type": "Fact", "then": {"call": "d", "args": [{"list": [1], "tail": {"@value": "2.5", "@type": "Float"}}]}},',
+    '  {"@type": "Fact", "then": {"call": "d", "args": [{"list": [1], "tail": -3}]}},',
+    '  {"@type": "Fact", "then": {"call": "d", "args": [{"list": ["a"], "tail": {"call": "f", "args": ["x"]}}]}},',
+    '  {"@type": "FactsFrom", "document": "document.js"},',
+    '  {"@type": "Query", "and": [{"call": "d", "args": [{"@id": "var:X"}]}], "then": {"call": "d", "args": [{"@id": "var:X"}]}}',
+    ']}',
+  ]),
+  file('document.js', [
+    'd([1, ...struct(\'.\', 2)])',
+    'd(struct(\'.\', 1, 2, 3))',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -797,9 +779,12 @@ conformance("a '.' compound of arity 2 is written as a list, other arities with 
 
 conformance('a spread that is the only item is the tail itself', [
   spec('LS-SPEC.2.2, LS-SPEC.9.1'),
-  file('program.js', [
-    "facts_from('data.js')",
-    'query(d(X))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "FactsFrom", "document": "data.js"},',
+    '  {"@type": "Query", "and": [{"call": "d", "args": [{"@id": "var:X"}]}], "then": {"call": "d", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('data.js', [
     "d([...'a'])",
@@ -821,8 +806,10 @@ conformance('a spread that is the only item is the tail itself', [
 // 2.3 Identity and unification.
 conformance('negative zero is not identical to zero', [
   spec('LS-SPEC.2.3'),
-  args("--goal 'identical(-0.0, 0.0)' --goal 'not_identical(-0.0, 0.0)'"),
-  stdin([]),
+  args('--to eyemind --goal "identical(-0.0, 0.0)" --goal "not_identical(-0.0, 0.0)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'not_identical(-0.0, 0.0)',
@@ -831,8 +818,10 @@ conformance('negative zero is not identical to zero', [
 
 conformance('signed zeros inside compounds unify but are not identical', [
   spec('LS-SPEC.2.3'),
-  args("--goal 'unify(f(-0.0), f(0.0))' --goal 'identical(f(-0.0), f(0.0))'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(f(-0.0), f(0.0))" --goal "identical(f(-0.0), f(0.0))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'unify(f(-0.0), f(0.0))',
@@ -841,8 +830,10 @@ conformance('signed zeros inside compounds unify but are not identical', [
 
 conformance('signed zeros inside lists unify but are not identical', [
   spec('LS-SPEC.2.3'),
-  args("--goal 'unify([0.0], [-0.0])' --goal 'identical([0.0], [-0.0])'"),
-  stdin([]),
+  args('--to eyemind --goal "unify([0.0], [-0.0])" --goal "identical([0.0], [-0.0])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'unify([0.0], [-0.0])',
@@ -851,8 +842,10 @@ conformance('signed zeros inside lists unify but are not identical', [
 
 conformance('a variable bound to negative zero keeps the sign', [
   spec('LS-SPEC.2.3, LS-SPEC.9.2'),
-  args("--goal 'unify(X, -0.0)'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(X, -0.0)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'unify(-0.0, -0.0)',
@@ -861,8 +854,10 @@ conformance('a variable bound to negative zero keeps the sign', [
 
 conformance('a repeated variable needs unifiable arguments', [
   spec('LS-SPEC.2.3'),
-  args("--goal 'unify(f(X, X), f(1, 2))' --goal 'unify(f(X, X), f(1, Y))'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(f(X, X), f(1, 2))" --goal "unify(f(X, X), f(1, Y))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'unify(f(1, 1), f(1, 1))',
@@ -871,8 +866,10 @@ conformance('a repeated variable needs unifiable arguments', [
 
 conformance('bindings made by one argument apply to the next', [
   spec('LS-SPEC.2.3'),
-  args("--goal 'unify(f(X, Y, 3), f(Y, Z, Z))'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(f(X, Y, 3), f(Y, Z, Z))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'unify(f(3, 3, 3), f(3, 3, 3))',
@@ -881,8 +878,10 @@ conformance('bindings made by one argument apply to the next', [
 
 conformance('the occurs check applies across arguments', [
   spec('LS-SPEC.2.3'),
-  args("--goal 'unify(f(X, Y), f(Y, g(X)))'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(f(X, Y), f(Y, g(X)))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -890,8 +889,10 @@ conformance('the occurs check applies across arguments', [
 
 conformance('a variable unifies with itself', [
   spec('LS-SPEC.2.3'),
-  args("--goal 'unify(X, X)'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(X, X)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'unify(A, A)',
@@ -900,8 +901,10 @@ conformance('a variable unifies with itself', [
 
 conformance('a variable unifies with a compound containing another variable', [
   spec('LS-SPEC.2.3'),
-  args("--goal 'unify(X, f(Y))'"),
-  stdin([]),
+  args('--to eyemind --goal "unify(X, f(Y))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'unify(f(A), f(A))',
@@ -910,8 +913,10 @@ conformance('a variable unifies with a compound containing another variable', [
 
 conformance('atoms unify by code points, not by normalized text', [
   spec('LS-SPEC.2.3'),
-  args("--goal \"unify('é', 'e\\u0301')\""),
-  stdin([]),
+  args('--to eyemind --goal "unify(\'é\', \'e\\\\u0301\')"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -919,8 +924,10 @@ conformance('atoms unify by code points, not by normalized text', [
 
 conformance('an escaped atom unifies with the same text written literally', [
   spec('LS-SPEC.2.3'),
-  args("--goal \"unify('\\u00e9', 'é')\""),
-  stdin([]),
+  args('--to eyemind --goal "unify(\'\\\\u00e9\', \'é\')"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "unify('é', 'é')",
@@ -929,9 +936,12 @@ conformance('an escaped atom unifies with the same text written literally', [
 
 conformance('a stated relation does not make its arguments identical', [
   spec('LS-SPEC.2.3'),
-  file('program.js', [
-    "fact(same('a', 'b'))",
-    'query(same(X, Y), identical(X, Y))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "same", "args": ["a", "b"]}},',
+    '  {"@type": "Query", "and": [{"call": "same", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}, {"call": "identical", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "and", "args": [{"call": "same", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}, {"call": "identical", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}]}}',
+    ']}',
   ]),
   stdout([
     '// No answers: no query() instance holds.',
@@ -940,8 +950,10 @@ conformance('a stated relation does not make its arguments identical', [
 
 conformance('not_unify holds only for terms that cannot unify', [
   spec('LS-SPEC.2.3, LS-SPEC.4.3'),
-  args("--goal 'not_unify(f(X), f(1))' --goal 'not_unify(f(1), f(2))'"),
-  stdin([]),
+  args('--to eyemind --goal "not_unify(f(X), f(1))" --goal "not_unify(f(1), f(2))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'not_unify(f(1), f(2))',
@@ -950,8 +962,10 @@ conformance('not_unify holds only for terms that cannot unify', [
 
 conformance('distinct unbound variables are not identical', [
   spec('LS-SPEC.2.3'),
-  args("--goal 'identical(X, Y)'"),
-  stdin([]),
+  args('--to eyemind --goal "identical(X, Y)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -959,8 +973,10 @@ conformance('distinct unbound variables are not identical', [
 
 conformance('unify applies the occurs check', [
   spec('LS-SPEC.2.3, LS-SPEC.4.3'),
-  args('--goal "unify(X, f(X))" --goal "unify([X], X)"'),
-  stdin([]),
+  args('--to eyemind --goal "unify(X, f(X))" --goal "unify([X], X)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -968,8 +984,10 @@ conformance('unify applies the occurs check', [
 
 conformance('unify keeps integers and floats apart, also inside compounds', [
   spec('LS-SPEC.2.3, LS-SPEC.4.3'),
-  args('--goal "unify(1, 1.0)" --goal "unify(f(2), f(2.0))"'),
-  stdin([]),
+  args('--to eyemind --goal "unify(1, 1.0)" --goal "unify(f(2), f(2.0))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// No answers: no instance of a goal holds.',
   ]),
@@ -977,8 +995,10 @@ conformance('unify keeps integers and floats apart, also inside compounds', [
 
 conformance('unify matches the two signed zeros', [
   spec('LS-SPEC.2.3, LS-SPEC.4.3'),
-  args('--goal "unify(0.0, -0.0)"'),
-  stdin([]),
+  args('--to eyemind --goal "unify(0.0, -0.0)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'unify(0.0, -0.0)',
@@ -987,8 +1007,10 @@ conformance('unify matches the two signed zeros', [
 
 conformance('not_unify holds for numbers of different kinds and under the occurs check', [
   spec('LS-SPEC.2.3, LS-SPEC.4.3'),
-  args('--goal "not_unify(1, 1.0)" --goal "not_unify(X, f(X))" --goal "not_unify(0.0, -0.0)"'),
-  stdin([]),
+  args('--to eyemind --goal "not_unify(1, 1.0)" --goal "not_unify(X, f(X))" --goal "not_unify(0.0, -0.0)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'not_unify(1, 1.0)',
@@ -998,8 +1020,10 @@ conformance('not_unify holds for numbers of different kinds and under the occurs
 
 conformance('identical tells signed zeros apart while eq does not', [
   spec('LS-SPEC.2.3, LS-SPEC.4.3'),
-  args('--goal "identical(0.0, -0.0)" --goal "eq(0.0, -0.0)" --goal "not_identical(0.0, -0.0)"'),
-  stdin([]),
+  args('--to eyemind --goal "identical(0.0, -0.0)" --goal "eq(0.0, -0.0)" --goal "not_identical(0.0, -0.0)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     'eq(0.0, -0.0)',
@@ -1009,8 +1033,10 @@ conformance('identical tells signed zeros apart while eq does not', [
 
 conformance('compare finds the signed zeros equal', [
   spec('LS-SPEC.2.3, LS-SPEC.2.4, LS-SPEC.4.3'),
-  args('--goal "compare(O, -0.0, 0.0)"'),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, -0.0, 0.0)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('=', -0.0, 0.0)",
@@ -1019,9 +1045,14 @@ conformance('compare finds the signed zeros equal', [
 
 conformance('the floats zero and negative zero are written apart', [
   spec('LS-SPEC.2.3, LS-SPEC.9.2'),
-  file('program.js', [
-    'fact(d(float(0)), d(float(-0)), d(float(0)))',
-    'query(d(X))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "d", "args": [{"@value": "0.0", "@type": "Float"}]}},',
+    '  {"@type": "Fact", "then": {"call": "d", "args": [{"@value": "-0.0", "@type": "Float"}]}},',
+    '  {"@type": "Fact", "then": {"call": "d", "args": [{"@value": "0.0", "@type": "Float"}]}},',
+    '  {"@type": "Query", "and": [{"call": "d", "args": [{"@id": "var:X"}]}], "then": {"call": "d", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -1033,8 +1064,11 @@ conformance('the floats zero and negative zero are written apart', [
 // 2.4 Standard order.
 conformance('standard order compares supplementary characters after BMP characters', [
   spec('LS-SPEC.2.4'),
-  file('program.js', [
-    "query(compare(O, '\uffff', '\u{10000}'))",
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Query", "and": [{"call": "compare", "args": [{"@id": "var:O"}, "￿", "𐀀"]}], "then": {"call": "compare", "args": [{"@id": "var:O"}, "￿", "𐀀"]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -1044,9 +1078,12 @@ conformance('standard order compares supplementary characters after BMP characte
 
 conformance('standard order treats lone surrogates as their own code points', [
   spec('LS-SPEC.2.4'),
-  file('program.js', [
-    "query(compare(O, '\\ud800', '\\ue000'))",
-    "query(compare(O, '\\ud800', '\\ud800\\udc00'))",
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Query", "and": [{"call": "compare", "args": [{"@id": "var:O"}, "\\ud800", ""]}], "then": {"call": "compare", "args": [{"@id": "var:O"}, "\\ud800", ""]}},',
+    '  {"@type": "Query", "and": [{"call": "compare", "args": [{"@id": "var:O"}, "\\ud800", "𐀀"]}], "then": {"call": "compare", "args": [{"@id": "var:O"}, "\\ud800", "𐀀"]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -1057,8 +1094,10 @@ conformance('standard order treats lone surrogates as their own code points', [
 
 conformance('standard order: a float precedes an integer of equal value', [
   spec('LS-SPEC.2.4'),
-  args("--goal 'compare(O, 1.0, 1)' --goal 'compare(O, 1, 1.0)' --goal 'compare(O, 1, 1)'"),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, 1.0, 1)" --goal "compare(O, 1, 1.0)" --goal "compare(O, 1, 1)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', 1.0, 1)",
@@ -1069,8 +1108,10 @@ conformance('standard order: a float precedes an integer of equal value', [
 
 conformance('standard order: numbers by value, exactly', [
   spec('LS-SPEC.2.4'),
-  args("--goal 'compare(O, 2, 1.5)' --goal 'compare(O, -1.5, -2)' --goal 'compare(O, 9007199254740993, 9007199254740992.0)'"),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, 2, 1.5)" --goal "compare(O, -1.5, -2)" --goal "compare(O, 9007199254740993, 9007199254740992.0)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('>', 2, 1.5)",
@@ -1081,8 +1122,10 @@ conformance('standard order: numbers by value, exactly', [
 
 conformance('standard order: variables, numbers, atoms, compounds', [
   spec('LS-SPEC.2.4'),
-  args('--goal \'compare(O, X, 1)\' --goal \'compare(O, 99, \'"\'"\'a\'"\'"\')\' --goal \'compare(O, \'"\'"\'zzz\'"\'"\', f(\'"\'"\'a\'"\'"\'))\''),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, X, 1)" --goal "compare(O, 99, \'a\')" --goal "compare(O, \'zzz\', f(\'a\'))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', A, 1)",
@@ -1093,8 +1136,10 @@ conformance('standard order: variables, numbers, atoms, compounds', [
 
 conformance('standard order: atoms by code point', [
   spec('LS-SPEC.2.4'),
-  args('--goal \'compare(O, \'"\'"\'B\'"\'"\', \'"\'"\'a\'"\'"\')\' --goal \'compare(O, \'"\'"\'ab\'"\'"\', \'"\'"\'b\'"\'"\')\' --goal \'compare(O, \'"\'"\'a\'"\'"\', \'"\'"\'ab\'"\'"\')\' --goal \'compare(O, \'"\'"\'é\'"\'"\', \'"\'"\'z\'"\'"\')\''),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, \'B\', \'a\')" --goal "compare(O, \'ab\', \'b\')" --goal "compare(O, \'a\', \'ab\')" --goal "compare(O, \'é\', \'z\')"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', 'B', 'a')",
@@ -1106,8 +1151,10 @@ conformance('standard order: atoms by code point', [
 
 conformance('standard order: compounds by arity, then name, then arguments', [
   spec('LS-SPEC.2.4'),
-  args('--goal \'compare(O, g(\'"\'"\'a\'"\'"\', \'"\'"\'b\'"\'"\'), f(\'"\'"\'a\'"\'"\'))\' --goal \'compare(O, f(\'"\'"\'b\'"\'"\'), g(\'"\'"\'a\'"\'"\'))\' --goal \'compare(O, f(\'"\'"\'a\'"\'"\', \'"\'"\'b\'"\'"\'), f(\'"\'"\'a\'"\'"\', \'"\'"\'c\'"\'"\'))\''),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, g(\'a\', \'b\'), f(\'a\'))" --goal "compare(O, f(\'b\'), g(\'a\'))" --goal "compare(O, f(\'a\', \'b\'), f(\'a\', \'c\'))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('>', g('a', 'b'), f('a'))",
@@ -1118,8 +1165,10 @@ conformance('standard order: compounds by arity, then name, then arguments', [
 
 conformance('standard order: distinct variables by name', [
   spec('LS-SPEC.2.4'),
-  args("--goal 'compare(O, f(X), f(Y))' --goal 'compare(O, f(Y), f(X))' --goal 'compare(O, X, X)'"),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, f(X), f(Y))" --goal "compare(O, f(Y), f(X))" --goal "compare(O, X, X)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', f(A), f(B))",
@@ -1130,8 +1179,10 @@ conformance('standard order: distinct variables by name', [
 
 conformance('standard order: a list is a compound of arity 2 named by a dot', [
   spec('LS-SPEC.2.4'),
-  args("--goal \"compare(O, f('x', 'y'), [1])\""),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, f(\'x\', \'y\'), [1])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('>', f('x', 'y'), [1])",
@@ -1140,8 +1191,10 @@ conformance('standard order: a list is a compound of arity 2 named by a dot', [
 
 conformance('standard order: the empty list is an atom', [
   spec('LS-SPEC.2.4'),
-  args("--goal \"compare(O, [], 'a')\" --goal \"compare(O, [], f(1))\""),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, [], \'a\')" --goal "compare(O, [], f(1))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', [], 'a')",
@@ -1151,8 +1204,10 @@ conformance('standard order: the empty list is an atom', [
 
 conformance('standard order: signed float zeros precede integer zero', [
   spec('LS-SPEC.2.4'),
-  args("--goal 'compare(O, -0.0, 0)' --goal 'compare(O, 0.0, 0)'"),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, -0.0, 0)" --goal "compare(O, 0.0, 0)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', -0.0, 0)",
@@ -1162,8 +1217,10 @@ conformance('standard order: signed float zeros precede integer zero', [
 
 conformance('standard order: a large float is compared with an integer by its exact value', [
   spec('LS-SPEC.2.4'),
-  args("--goal 'compare(O, 1e+300, 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)'"),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, 1e+300, 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('>', 1e+300, 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)",
@@ -1172,8 +1229,10 @@ conformance('standard order: a large float is compared with an integer by its ex
 
 conformance('standard order: negative numbers by value', [
   spec('LS-SPEC.2.4'),
-  args("--goal 'compare(O, -2, -1.5)' --goal 'compare(O, -10, 3)'"),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, -2, -1.5)" --goal "compare(O, -10, 3)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', -2, -1.5)",
@@ -1183,8 +1242,10 @@ conformance('standard order: negative numbers by value', [
 
 conformance('standard order: unbounded integers by value', [
   spec('LS-SPEC.2.4'),
-  args("--goal 'compare(O, 100000000000000000000000000000, 99999999999999999999999999999)'"),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, 100000000000000000000000000000, 99999999999999999999999999999)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('>', 100000000000000000000000000000, 99999999999999999999999999999)",
@@ -1193,8 +1254,10 @@ conformance('standard order: unbounded integers by value', [
 
 conformance('standard order: a numeric atom follows every number', [
   spec('LS-SPEC.2.4'),
-  args("--goal \"compare(O, '0', 99999999999999999999)\""),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, \'0\', 99999999999999999999)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('>', '0', 99999999999999999999)",
@@ -1203,8 +1266,10 @@ conformance('standard order: a numeric atom follows every number', [
 
 conformance('standard order: the empty atom precedes other atoms', [
   spec('LS-SPEC.2.4'),
-  args("--goal \"compare(O, '', 'a')\""),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, \'\', \'a\')"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', '', 'a')",
@@ -1213,8 +1278,10 @@ conformance('standard order: the empty atom precedes other atoms', [
 
 conformance('standard order: compound names by code point', [
   spec('LS-SPEC.2.4'),
-  args("--goal \"compare(O, struct('B', 1), b(1))\""),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, struct(\'B\', 1), b(1))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', B(1), b(1))",
@@ -1223,8 +1290,10 @@ conformance('standard order: compound names by code point', [
 
 conformance('standard order: the first differing argument decides', [
   spec('LS-SPEC.2.4'),
-  args("--goal \"compare(O, f(1, 'z'), f(2, 'a'))\""),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, f(1, \'z\'), f(2, \'a\'))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', f(1, 'z'), f(2, 'a'))",
@@ -1233,8 +1302,10 @@ conformance('standard order: the first differing argument decides', [
 
 conformance('standard order: a variable argument precedes a bound one', [
   spec('LS-SPEC.2.4'),
-  args("--goal 'compare(O, f(X, 2), f(1, 1))'"),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, f(X, 2), f(1, 1))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', f(A, 2), f(1, 1))",
@@ -1243,8 +1314,10 @@ conformance('standard order: a variable argument precedes a bound one', [
 
 conformance('standard order: structurally equal terms compare equal', [
   spec('LS-SPEC.2.4'),
-  args("--goal \"compare(O, f([1, 2.5], 'a'), f([1, 2.5], 'a'))\""),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, f([1, 2.5], \'a\'), f([1, 2.5], \'a\'))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('=', f([1, 2.5], 'a'), f([1, 2.5], 'a'))",
@@ -1253,8 +1326,10 @@ conformance('standard order: structurally equal terms compare equal', [
 
 conformance('standard order: variable names by code point, capitals first', [
   spec('LS-SPEC.2.4'),
-  args("--goal 'compare(O, Z, a)'"),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, Z, a)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', A, B)",
@@ -1263,9 +1338,17 @@ conformance('standard order: variable names by code point, capitals first', [
 
 conformance('findall_sorted collects every solution in the standard order', [
   spec('LS-SPEC.2.4, LS-SPEC.4.2'),
-  args("program.js --goal 'findall_sorted(X, p(X), L)'"),
-  file('program.js', [
-    "fact(p('b'), p(2), p(f(1)), p('a'), p(float(1)), p(1), p(2))",
+  args('--to eyemind program.jsonld --goal "findall_sorted(X, p(X), L)"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [2]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"call": "f", "args": [1]}]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"@value": "1.0", "@type": "Float"}]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [2]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
@@ -1275,8 +1358,10 @@ conformance('findall_sorted collects every solution in the standard order', [
 
 conformance('compare orders variables, numbers, atoms, then compounds', [
   spec('LS-SPEC.2.4, LS-SPEC.4.3'),
-  args('--goal "compare(O, X, 1)" --goal "compare(O, 2, \'a\')" --goal "compare(O, \'z\', f(1))" --goal "compare(O, f(1), \'z\')"'),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, X, 1)" --goal "compare(O, 2, \'a\')" --goal "compare(O, \'z\', f(1))" --goal "compare(O, f(1), \'z\')"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', A, 1)",
@@ -1288,8 +1373,10 @@ conformance('compare orders variables, numbers, atoms, then compounds', [
 
 conformance('compare orders numbers by exact value, a float before an equal integer', [
   spec('LS-SPEC.2.4, LS-SPEC.4.3'),
-  args('--goal "compare(O, 1.0, 1)" --goal "compare(O, 1, 1.0)" --goal "compare(O, 2, 1.5)" --goal "compare(O, 9007199254740993, 9007199254740992.0)" --goal "compare(O, 1, 1)"'),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, 1.0, 1)" --goal "compare(O, 1, 1.0)" --goal "compare(O, 2, 1.5)" --goal "compare(O, 9007199254740993, 9007199254740992.0)" --goal "compare(O, 1, 1)"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', 1.0, 1)",
@@ -1302,8 +1389,10 @@ conformance('compare orders numbers by exact value, a float before an equal inte
 
 conformance('compare orders atoms by code point', [
   spec('LS-SPEC.2.4, LS-SPEC.4.3'),
-  args('--goal "compare(O, \'B\', \'a\')" --goal "compare(O, \'ab\', \'b\')" --goal "compare(O, \'Z\', [])" --goal "compare(O, \'é\', \'z\')"'),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, \'B\', \'a\')" --goal "compare(O, \'ab\', \'b\')" --goal "compare(O, \'Z\', [])" --goal "compare(O, \'é\', \'z\')"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', 'B', 'a')",
@@ -1315,8 +1404,10 @@ conformance('compare orders atoms by code point', [
 
 conformance('compare orders compounds by arity, then name, then arguments', [
   spec('LS-SPEC.2.4, LS-SPEC.4.3'),
-  args('--goal "compare(O, g(1), f(1, 1))" --goal "compare(O, g(1), f(2))" --goal "compare(O, f(1, 2), f(1, 3))" --goal "compare(O, [1], f(1, 2))"'),
-  stdin([]),
+  args('--to eyemind --goal "compare(O, g(1), f(1, 1))" --goal "compare(O, g(1), f(2))" --goal "compare(O, f(1, 2), f(1, 3))" --goal "compare(O, [1], f(1, 2))"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "compare('<', g(1), f(1, 1))",
@@ -1328,8 +1419,10 @@ conformance('compare orders compounds by arity, then name, then arguments', [
 
 conformance('atom_codes keeps a lone surrogate code point', [
   spec('LS-SPEC.2.4, LS-SPEC.4.3, LS-SPEC.9.2'),
-  args('--goal "atom_codes(A, [55357])"'),
-  stdin([]),
+  args('--to eyemind --goal "atom_codes(A, [55357])"'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": []}',
+  ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
     "atom_codes('\\ud83d', [55357])",

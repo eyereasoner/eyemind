@@ -6,13 +6,13 @@
   },
   {
     "file": "02-terms.js",
-    "spec": "LS-SPEC.2, LS-SPEC.2.1, LS-SPEC.2.2, LS-SPEC.2.3, LS-SPEC.2.4, LS-SPEC.3.3, LS-SPEC.4.1, LS-SPEC.4.2, LS-SPEC.4.3, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.9.3",
+    "spec": "LS-SPEC.2, LS-SPEC.2.1, LS-SPEC.2.2, LS-SPEC.2.3, LS-SPEC.2.4, LS-SPEC.4.1, LS-SPEC.4.2, LS-SPEC.4.3, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.9.3",
     "topic": "Kinds of terms, lists, identity and unification with the occurs check, and the standard order"
   },
   {
     "file": "03-program-syntax.js",
-    "spec": "LS-SPEC.3.1, LS-SPEC.3.2, LS-SPEC.3.3, LS-SPEC.3.4, LS-SPEC.3.5, LS-SPEC.4.1, LS-SPEC.4.2, LS-SPEC.5, LS-SPEC.5.1, LS-SPEC.6.2, LS-SPEC.8.2, LS-SPEC.8.5, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.10.2, README.command-line, README.unused-clauses",
-    "topic": "Scripts, names, term construction, statements, and clause constraints and numbering"
+    "spec": "LS-SPEC.3.4, LS-SPEC.3.5, LS-SPEC.4.1, LS-SPEC.6.2, LS-SPEC.8.2, LS-SPEC.8.5, LS-SPEC.9.1, LS-SPEC.10.2, README.unused-clauses",
+    "topic": "Statements, and clause constraints and numbering"
   },
   {
     "file": "04-goals-and-primitives.js",
@@ -71,7 +71,7 @@
   },
   {
     "file": "17-patterns.js",
-    "spec": "LS-SPEC.17.1, LS-SPEC.17.2, LS-SPEC.17.3, LS-SPEC.17.4, LS-SPEC.17.5, LS-SPEC.17.6",
+    "spec": "LS-SPEC.8.2, LS-SPEC.10.2, LS-SPEC.17.1, LS-SPEC.17.2, LS-SPEC.17.3, LS-SPEC.17.4, LS-SPEC.17.5, LS-SPEC.17.6, LS-SPEC.18.3, README.unused-clauses",
     "topic": "Graph patterns, variables and blank nodes, named graphs, goals, logical terms and graph terms"
   },
   {
@@ -81,12 +81,12 @@
   },
   {
     "file": "19-semantics.js",
-    "spec": "LS-SPEC.19.1, LS-SPEC.19.2, LS-SPEC.19.3, LS-SPEC.19.4, LS-SPEC.19.5, LS-SPEC.19.6",
+    "spec": "LS-SPEC.8.2, LS-SPEC.19.1, LS-SPEC.19.2, LS-SPEC.19.3, LS-SPEC.19.4, LS-SPEC.19.5, LS-SPEC.19.6",
     "topic": "Datasets, term identity, opaque graph terms, merged inputs, solutions, negation, witnesses per frontier, eligibility, models, quoted triples and answers"
   },
   {
     "file": "20-compilation-and-proofs.js",
-    "spec": "LS-SPEC.20",
+    "spec": "LS-SPEC.3.5, LS-SPEC.8.2, LS-SPEC.20, README.command-line",
     "topic": "Compilation: the order of goals and of rule documents"
   },
   {
@@ -98,6 +98,11 @@
     "file": "23-proofs-and-check-reports.js",
     "spec": "LS-SPEC.23.1, LS-SPEC.23.2, LS-SPEC.23.3",
     "topic": "Proofs and check reports: JSON-LD proof documents, reading them back as LS proofs, and check reports"
+  },
+  {
+    "file": "98-javascript-notation.js",
+    "spec": "LS-SPEC.2.1, LS-SPEC.2.2, LS-SPEC.2.3, LS-SPEC.3.1, LS-SPEC.3.2, LS-SPEC.3.3, LS-SPEC.3.4, LS-SPEC.3.5, LS-SPEC.4.1, LS-SPEC.4.2, LS-SPEC.5, LS-SPEC.5.1, LS-SPEC.6.2, LS-SPEC.7.2, LS-SPEC.8.2, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.9.3, README.command-line, README.unused-clauses",
+    "topic": "The optional JavaScript notation: scripts, names, term construction, and the forms of statements and controls only a script has"
   },
   {
     "file": "99-command-line.js",

@@ -288,8 +288,20 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     if (files.some((file) => file.rdfQueries)) sources.push(["query(result_rdf(S, P, O, G))\n", '<JSON-LD queries>']);
     if (files.some((file) => file.termQueries)) sources.push(["query(ls_result(T))\n", '<JSON-LD queries>']);
     let text = null;
+    const program = loadSources(sources, io);
+    // A clause's line is the number of the statement that states it. A file
+    // read through RDF runs as text, whose lines are its clauses. FactsFrom
+    // states as many facts as its document has, so clauses after one keep theirs.
+    if (files.some((file) => !file.stated) && !files.some((file) => file.statements.some(({ kind }) => kind === 'FactsFrom'))) {
+      for (const clause of program.clauses) {
+        let root = clause;
+        while (root.parentId !== null) root = program.clauses[root.parentId - 1];
+        const info = origins.get(root.id);
+        if (info) clause.line = info.index;
+      }
+    }
     return {
-      kind: 'ls-jsonld', program: loadSources(sources, io), prefixes: data.prefixes, compiled: { facts: files.flatMap((file) => file.facts), origins },
+      kind: 'ls-jsonld', program, prefixes: data.prefixes, compiled: { facts: files.flatMap((file) => file.facts), origins },
       get text() { return text ??= sources.map(([written, , , render]) => written ?? render()).join('\n'); },
     };
   }

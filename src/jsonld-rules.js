@@ -429,6 +429,11 @@ function statementText({ name, args }) {
   }
 }
 
+// The variable of var:NAME: a capital or _ keeps the name, as var:X and
+// var:_1 do, and any other, with those of the prefix itself, gets V_, so that
+// no two names give one variable.
+const compiledName = (name) => (/^[A-Z_]/.test(name) && !name.startsWith('V_') ? name : `V_${name}`);
+
 function directProgram(text, { base, patterns }) {
   const document = programJson(text);
   if (document === undefined) return null;
@@ -437,9 +442,10 @@ function directProgram(text, { base, patterns }) {
   const only = (value, keys) => { if (!object(value) || Object.keys(value).some((k) => !keys.includes(k))) indirect(); };
   const comment = (value) => value === undefined || typeof value === 'string' || (Array.isArray(value) && value.every((item) => typeof item === 'string'));
   const facts = [], library = new Set(), named = new Set(), statements = [];
-  // The statements stated, for loadSources; their text is written on demand.
+  // The statements stated, for loadSources, each on the line of its number in
+  // the file; their text is written on demand.
   const stated = [];
-  const say = (name, args) => stated.push({ name, args, line: stated.length + 1 });
+  const say = (name, args) => stated.push({ name, args, line: statements.at(-1).index });
   let generalized = false, rdfQueries = false, termQueries = false;
   try {
     only(document, ['@context', '@type', 'statements', 'comment']);
@@ -482,7 +488,7 @@ function directProgram(text, { base, patterns }) {
         if (typeof id !== 'string') indirect();
         const name = id.startsWith('var:') ? id.slice(4) : id.startsWith(VARIABLE) ? id.slice(VARIABLE.length) : null;
         if (name === '_') return new Var('_');
-        if (name !== null) return /^(?:[A-Za-z][A-Za-z0-9_]*|_[A-Za-z0-9_]+)$/.test(name) ? new Var(/^[A-Z_]/.test(name) ? name : `V_${name}`) : indirect();
+        if (name !== null) return /^(?:[A-Za-z][A-Za-z0-9_]*|_[A-Za-z0-9_]+)$/.test(name) ? new Var(compiledName(name)) : indirect();
         return PLAIN_IRI.test(id) && !PREFIXES.test(id) && !id.startsWith('_:') ? new Struct('iri', [id]) : indirect();
       }
       only(value, ['@value', '@type']);
@@ -804,7 +810,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     if (!/^(?:[A-Za-z][A-Za-z0-9_]*|_[A-Za-z0-9_]+)$/.test(name)) error(`${at} has an invalid variable name ${JSON.stringify(name)}`);
     // A name an LS variable can have is that variable, so var:X is X and
     // var:_1 is _1; any other name, such as var:person, is V_person.
-    return new Var(/^[A-Z_]/.test(name) ? name : `V_${name}`);
+    return new Var(compiledName(name));
   }
 
   // A pattern graph: role is 'if' (a premise), 'then' (a forward head),
@@ -1298,6 +1304,8 @@ export function writeJsonLdRules(sources) {
     // An LS name LS in JSON-LD cannot spell gets one of its own, unused in the statement.
     const variableName = (v) => {
       if (v.name === '_' || v.name.startsWith('_#')) return '_';
+      // V_x is read back from var:x.
+      if (/^V_[A-Za-z]/.test(v.name) && compiledName(v.name.slice(2)) === v.name && /^[A-Za-z0-9_]+$/.test(v.name)) return v.name.slice(2);
       if (/^(?:[A-Za-z][A-Za-z0-9_]*|_[0-9]+)$/.test(v.name)) return v.name;
       if (!names.has(v.name)) {
         let name, n = names.size;

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 730" role="img" aria-labelledby="title description">
   <title id="title">How eyemind produces answers and checks proofs</title>
-  <desc id="description">eyemind reads Logic Script files and RDF data and compiles other languages. It loads the resulting facts, rules, and questions. The reasoner uses the program to write answers and a proof. The checker uses the same program and proof to write a check report.</desc>
+  <desc id="description">eyemind reads Logic Script files and RDF data and compiles other languages. Together they form one Logic Script program of facts, rules and questions. The reasoner uses the program to write answers and a proof. The checker uses the same program and proof to write a check report.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M1 1l7 4-7 4" fill="none" stroke="#396574" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -36,7 +36,7 @@
       <text x="106" y="59">Logic Script file</text>
       <text x="280" y="59">Other languages</text>
       <text x="454" y="59">RDF data</text>
-      <text x="280" y="211">Loaded program</text>
+      <text x="280" y="211">Logic Script program</text>
       <text x="280" y="334">Reasoner</text>
       <text x="173" y="473">Answers</text>
       <text x="388" y="473">Proof</text>

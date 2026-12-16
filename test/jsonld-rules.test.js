@@ -25,6 +25,43 @@ const dataset = (text, format = 'json-ld') => rdfDocument(parseRdf(text, { forma
 const load = (text) => loadInputs([[text, 'rules.jsonld']]);
 
 export const tests = {
+  'unused clauses of a file read through RDF give their statement numbers'() {
+    const text = program(
+      fact({ '@id': 'ex:a', 'ex:p': ref('ex:b') }, { '@id': 'ex:c', 'ex:q': ref('ex:d') }),
+      rule({ if: { '@id': 'var:x', 'ex:p': ref('var:y') } }, { '@id': 'var:x', 'ex:r': ref('var:y') }),
+      fact({ '@id': 'ex:e', 'ex:q': ref('ex:f') }),
+    );
+    const lines = cli(['--unused'], text).stdout.trim().split('\n');
+    assert.deepEqual(lines.map((line) => line.match(/^unused\(line\((\d+)\)/)[1]), ['1', '3']);
+  },
+
+  'var:x and var:V_x are two variables in both readers, and survive an export'() {
+    const pair = [ref('var:x'), ref('var:V_x'), ref('var:X')];
+    const text = program(fact(call('p', 1, 2, 3)), ask({ and: [call('p', ...pair)] }, call('r', ...pair)));
+    const direct = JSON.stringify({ ...JSON.parse(text), '@context': LS_JSONLD_CONTEXT_URL });
+    for (const source of [text, direct]) assert.deepEqual(proven(load(source).program).answers, ['ls_result(r(1, 2, 3))']);
+    const rules = program(fact(call('p', 1, 2, 3)), rule({ and: [call('p', ...pair)] }, call('r', ...pair)));
+    const exported = cli(['--program', '--to', 'ls-jsonld'], rules).stdout;
+    assert.match(exported, /"var:x".*"var:V_x".*"var:X"/);
+    assert.deepEqual(proven(load(exported).program).answers, ['r(1, 2, 3)']);
+  },
+
+  // LS-SPEC 22: the query's answer is left out, and 'false' is a logical conclusion.
+  'a halted run writes its derived facts and false as RDF, not the answers of its queries'() {
+    const body = { if: { '@id': 'var:x', 'ex:q': ref('var:y') } };
+    const result = cli(['--to', 'n-quads'], program(
+      fact({ '@id': 'ex:a', 'ex:p': ref('ex:b') }),
+      rule({ if: { '@id': 'var:x', 'ex:p': ref('var:y') } }, { '@id': 'var:x', 'ex:q': ref('var:y') }),
+      ask(body, { '@id': 'var:x', 'ex:answer': ref('var:y') }),
+      { '@type': 'Contradiction', ...body },
+    ));
+    assert.equal(result.code, 65, result.stderr);
+    const expected = `<${EX}a> <${EX}q> <${EX}b> .
+_:c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <${LS_JSONLD}Answer> .
+_:c <${LS_JSONLD}term> "'false'" .`;
+    assert.ok(isomorphic(parseRdf(result.stdout, { format: 'n-quads' }).quads, parseRdf(expected, { format: 'n-quads' }).quads), result.stdout);
+  },
+
   'LS in JSON-LD reads policy annotations only from programs and explains the checked decision'() {
     const files = ['examples/trusted-reports.jsonld', 'examples/data/trusted-reports.jsonld'];
     const [client, policy] = files.map((name) => [readFileSync(name, 'utf8'), name]);

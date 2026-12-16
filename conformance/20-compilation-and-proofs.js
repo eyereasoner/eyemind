@@ -24,3 +24,91 @@ conformance("JSON-LD: a guarded restricted witness cannot be certified", [
   stderr(prefix("eyemind: cannot certify this result")),
   stdout([]),
 ])
+
+conformance('several Logic Script files form one program, numbered in order', [
+  spec('LS-SPEC.20'),
+  args('--to eyemind --proof a.jsonld b.jsonld'),
+  file('a.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}}',
+    ']}',
+  ]),
+  file('b.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Conclusions: the facts the program derives, in the order derived.',
+    'q(1)',
+    '',
+    '// Steps: each derived fact and what it rests on: the clause or control that',
+    '// justifies it, the bindings and the goals it uses.',
+    'step(q(1), clause(2), {X: 1}, [p(1)])',
+    '',
+    '// Certificate: the derived facts and every answer of each call the questions make.',
+    'derived(q(A), [q(1)])',
+    'called(q(A), [q(1)])',
+  ]),
+])
+
+conformance('files are loaded in command-line order, not by name', [
+  spec('LS-SPEC.20, LS-SPEC.3.5, LS-SPEC.8.2'),
+  args('--to eyemind b.jsonld a.jsonld'),
+  file('a.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "q", "args": [1]}}',
+    ']}',
+  ]),
+  file('b.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "q", "args": [{"@id": "var:X"}]}], "then": {"call": "w", "args": [{"@id": "var:X"}, {"@id": "var:V"}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Conclusions: the facts the program derives, in the order derived.',
+    "w(1, skolem(1, 'V', [1]))",
+  ]),
+])
+
+conformance('several files are numbered as one program in input order', [
+  spec('LS-SPEC.20, LS-SPEC.3.5, README.command-line'),
+  args('--to eyemind -p a.jsonld b.jsonld'),
+  file('a.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}}',
+    ']}',
+  ]),
+  file('b.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Conclusions: the facts the program derives, in the order derived.',
+    'q(1)',
+    '',
+    '// Steps: each derived fact and what it rests on: the clause or control that',
+    '// justifies it, the bindings and the goals it uses.',
+    'step(q(1), clause(2), {X: 1}, [p(1)])',
+    '',
+    '// Certificate: the derived facts and every answer of each call the questions make.',
+    'derived(q(A), [q(1)])',
+    'called(q(A), [q(1)])',
+  ]),
+])
+
+conformance('JSON-LD: variables whose names differ only by the prefix V_ are two variables', [
+  spec('LS-SPEC.20'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1, 2]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:x"}, {"@id": "var:V_x"}]}], "then": {"call": "q", "args": [{"@id": "var:V_x"}, {"@id": "var:x"}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Conclusions: the facts the program derives, in the order derived.',
+    'q(2, 1)',
+  ]),
+])

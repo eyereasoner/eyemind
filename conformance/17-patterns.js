@@ -1,6 +1,6 @@
 // LS-SPEC 17. JSON-LD Patterns. Graph patterns, variables and blank nodes, named graphs, goals, logical terms and graph terms.
 
-// 3.1 Graph patterns.
+// 17.1 Graph patterns.
 conformance("JSON-LD: @reverse matches a triple from its object", [
   spec("LS-SPEC.17.1"),
   args("--to eyemind program.jsonld data.jsonld"),
@@ -251,7 +251,7 @@ conformance("JSON-LD: a JSON false pattern matches the boolean false", [
   stdout(["// Answers: each instance of a query() that holds.", "result_rdf(iri('http://example.org/a'), iri('http://example.org/ok'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"]),
 ])
 
-// 3.2 Variables and blank nodes.
+// 17.2 Variables and blank nodes.
 conformance("JSON-LD: a variable predicate is a var: key", [
   spec("LS-SPEC.17.2"),
   args("--to eyemind program.jsonld data.jsonld"),
@@ -637,7 +637,82 @@ conformance("JSON-LD: a blank node in a graph argument is independent of a head 
   stdout(["// Answers: each instance of a query() that holds.", "ls_result(answer(iri('http://example.org/a')))"]),
 ])
 
-// 3.3 Named graphs.
+conformance('every var:_ in a statement is a variable of its own', [
+  spec('LS-SPEC.17.2'),
+  args('--to eyemind program.jsonld --goal "pair(1, 2)"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "pair", "args": [{"@id": "var:_"}, {"@id": "var:_"}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    'pair(1, 2)',
+  ]),
+])
+
+conformance('the names of var:_ variables restart in every statement', [
+  spec('LS-SPEC.17.2, LS-SPEC.8.2, LS-SPEC.10.2'),
+  args('--to eyemind --proof program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"@id": "var:_"}, "x"]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:_"}, {"@id": "var:_"}]}], "then": {"call": "q", "args": [{"@id": "var:_"}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Conclusions: the facts the program derives, in the order derived.',
+    "q(skolem(2, '_2', []))",
+    '',
+    '// Steps: each derived fact and what it rests on: the clause or control that',
+    '// justifies it, the bindings and the goals it uses.',
+    "step(q(skolem(2, '_2', [])), clause(2), {_0: A, _1: 'x', _2: skolem(2, '_2', [])}, [p(A, 'x')])",
+    '',
+    '// Certificate: the derived facts and every answer of each call the questions make.',
+    "derived(q(B), [q(skolem(2, '_2', []))])",
+    "called(q(_0), [q(skolem(2, '_2', []))])",
+  ]),
+])
+
+conformance('each var:_ of a statement is a variable named _0, _1, ... skipping names the statement uses', [
+  spec('LS-SPEC.17.2'),
+  args('--to eyemind --proof'),
+  stdin([
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "unify", "args": [{"@id": "var:_0"}, {"@id": "var:_"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}, {"@id": "var:_"}, {"list": [{"@id": "var:X"}], "tail": {"@id": "var:_"}}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Conclusions: the facts the program derives, in the order derived.',
+    "q(1, skolem(2, '_2', [1]), [1, ...skolem(2, '_3', [1])])",
+    '',
+    '// Steps: each derived fact and what it rests on: the clause or control that',
+    '// justifies it, the bindings and the goals it uses.',
+    "step(q(1, skolem(2, '_2', [1]), [1, ...skolem(2, '_3', [1])]), clause(2), {X: 1, _0: A, _1: A, _2: skolem(2, '_2', [1]), _3: skolem(2, '_3', [1])}, [p(1), unify(A, A)])",
+    '',
+    '// Certificate: the derived facts and every answer of each call the questions make.',
+    "derived(q(B, C, D), [q(1, skolem(2, '_2', [1]), [1, ...skolem(2, '_3', [1])])])",
+    "called(q(A, _1, [A, ..._2]), [q(1, skolem(2, '_2', [1]), [1, ...skolem(2, '_3', [1])])])",
+  ]),
+])
+
+conformance('an unused clause shows its anonymous variables as _0, _1', [
+  spec('LS-SPEC.17.2, README.unused-clauses'),
+  args('--unused program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Query", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "z", "args": [{"@id": "var:_"}]}], "then": {"call": "r", "args": [{"@id": "var:_"}]}}',
+    ']}',
+  ]),
+  stdout([
+    "unused(line(3), implied_by(r(_0), z(_1)))",
+  ]),
+])
+
+// 17.3 Named graphs.
 conformance("JSON-LD: an anonymous graph name keeps all triples in one named graph", [
   spec("LS-SPEC.17.3"),
   args("--to eyemind program.jsonld"),
@@ -777,7 +852,7 @@ conformance("JSON-LD: a graph node nested in a head is rejected", [
   stdout([]),
 ])
 
-// 3.4 Goals.
+// 17.4 Goals.
 conformance("JSON-LD: an RDF function waits for a later goal to bind its inputs", [
   spec("LS-SPEC.17.4, LS-SPEC.18.3"),
   args("--to eyemind program.jsonld"),
@@ -872,7 +947,7 @@ conformance("JSON-LD: a list node in if is rejected", [
   stdout([]),
 ])
 
-// 3.5 Logical terms.
+// 17.5 Logical terms.
 conformance("JSON-LD: a call to rdf/4 states a quad as written", [
   spec("LS-SPEC.17.5"),
   args("--to eyemind program.jsonld data.jsonld"),
@@ -1234,7 +1309,7 @@ conformance("JSON-LD: a fact cannot add a source statement", [
   stdout([]),
 ])
 
-// 3.6 Graph terms.
+// 17.6 Graph terms.
 conformance("JSON-LD: a graph term matches a graph term with the same triples in another order", [
   spec("LS-SPEC.17.6"),
   args("--to eyemind program.jsonld"),

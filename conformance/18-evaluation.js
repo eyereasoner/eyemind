@@ -1,6 +1,6 @@
 // LS-SPEC 18. Evaluating the Loaded Program. Rules and queries, controls and primitives, and every RDF function.
 
-// 4.1 Rules and queries.
+// 18.1 Rules and queries.
 conformance("JSON-LD: a BackwardRule answers calls, tabled over a cycle", [
   spec("LS-SPEC.18.1"),
   args("--to eyemind program.jsonld"),
@@ -266,7 +266,7 @@ conformance("JSON-LD: a graph term is an eligible subject of a triple head", [
   stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(graph([rdf(iri('http://example.org/amy'), iri('http://example.org/likes'), iri('http://example.org/pizza'))]), iri('http://example.org/saidBy'), iri('http://example.org/bob'), 'default_graph')"]),
 ])
 
-// 4.2 Controls and primitives.
+// 18.2 Controls and primitives.
 conformance("JSON-LD: findall_sorted over a graph collects every match", [
   spec("LS-SPEC.18.2"),
   args("--to eyemind program.jsonld data.jsonld"),
@@ -561,7 +561,7 @@ conformance("JSON-LD: a String argument is not an atom", [
   stdout(["// Answers: each instance of a query() that holds.", "ls_result(answer('distinct'))"]),
 ])
 
-// 4.3 RDF functions.
+// 18.3 RDF functions.
 conformance("JSON-LD: rdf_add adds decimals exactly", [
   spec("LS-SPEC.18.3"),
   args("--to eyemind program.jsonld"),

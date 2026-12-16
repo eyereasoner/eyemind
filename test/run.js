@@ -30,6 +30,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { VERSION } from '../src/index.js';
 import { check, execute, loadCases, shellSplit } from '../conformance/run.js';
+import { isScriptCase } from '../conformance/script-cli.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { RDF_MANIFESTS, manifestCases, runCase, runSparqlRlCase, sparqlRlCases } from './w3c.js';
@@ -271,13 +272,7 @@ function throughCommand(cases) {
 async function runThroughCommandLine(reporter) {
   const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
-  const lsCases = loadCases();
-  // Cases whose programs are Logic Script files run through the released command.
-  const script = new Set(lsCases.filter(({ files }) => {
-    const names = Object.keys(files);
-    return names.some((name) => name.endsWith('.js')) || !names.some((name) => name.endsWith('.jsonld'));
-  }));
-  const all = casesFor(reporter, [...lsCases, ...loadLeCases(), ...loadPlCases()]);
+  const all = casesFor(reporter, [...loadCases(), ...loadLeCases(), ...loadPlCases()]);
   const cases = throughCommand(all);
   if (cases.length < all.length) {
     reporter.note(`${cases.length} of ${all.length} cases, every command-line case and the first of each kind. EYEMIND_CLI_ALL=1 runs them all.`);
@@ -295,7 +290,7 @@ async function runThroughCommandLine(reporter) {
       writeFileSync(join(directory, name), text);
     }
     const started = performance.now();
-    const entry = script.has(item) ? 'conformance/script-process.js' : 'bin/eyemind.js';
+    const entry = isScriptCase(item) ? 'conformance/script-process.js' : 'bin/eyemind.js';
     const child = spawn(process.execPath, [join(ROOT, entry), ...shellSplit(item.args)], { cwd: directory, env });
     const out = [];
     const err = [];

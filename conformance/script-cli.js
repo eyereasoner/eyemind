@@ -1,8 +1,14 @@
-// The LS specification suite exercises the JavaScript program notation
-// through the library. Reuse the command's options and output for those cases.
+// The cases of the optional JavaScript notation state their programs through
+// the library. Reuse the command's options and output for those cases.
 import { main as cli } from '../src/cli.js';
 import { isProgramDocument, loadInputs } from '../src/formats.js';
 import { loadSources } from '../src/lang.js';
+
+// Whether a case states its program in the JavaScript notation.
+export const isScriptCase = (item) => /(?:^|[\\/])98-javascript-notation\.js$/.test(item.path ?? '');
+
+// The command line a case runs: the released one, but for the JavaScript notation.
+export const mainFor = (item) => (isScriptCase(item) ? main : cli);
 
 export function main(args, io) {
   return cli(args, io, { load(inputs, host, options) {

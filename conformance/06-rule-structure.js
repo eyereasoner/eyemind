@@ -3,12 +3,15 @@
 // 6.1 Dependencies and stratification.
 conformance('negation and collection wait for an enabled template to finish', [
   spec('LS-SPEC.6.1, LS-SPEC.6.2, LS-SPEC.8.2'),
-  file('program.js', [
-    "fact(seed('a'))",
-    'implies(findall(X, item(X), L), items(L))',
-    "implies(not(item('a')), missing('a'))",
-    "implies(enabled('yes'), implies(seed(X), item(X)))",
-    "implies('true', enabled('yes'))",
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "seed", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "findall", "args": [{"@id": "var:X"}, {"call": "item", "args": [{"@id": "var:X"}]}, {"@id": "var:L"}]}], "then": {"call": "items", "args": [{"@id": "var:L"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "not", "args": [{"call": "item", "args": ["a"]}]}], "then": {"call": "missing", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "enabled", "args": ["yes"]}], "then": {"call": "implies", "args": [{"call": "seed", "args": [{"@id": "var:X"}]}, {"call": "item", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Rule", "and": ["true"], "then": {"call": "enabled", "args": ["yes"]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -20,26 +23,40 @@ conformance('negation and collection wait for an enabled template to finish', [
 
 conformance('a closed cycle through a forward template is rejected', [
   spec('LS-SPEC.6.1, LS-SPEC.6.2'),
+  args('--to eyemind program.jsonld'),
   exit(1),
-  file('program.js', ["implies(not(p('a')), implies('true', p('a')))"]),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "not", "args": [{"call": "p", "args": ["a"]}]}], "then": {"call": "implies", "args": ["true", {"call": "p", "args": ["a"]}]}}',
+    ']}',
+  ]),
   stdout([]),
   stderr(prefix('eyemind: unstratified negation or collection dependency')),
 ])
 
 conformance('a closed cycle through a backward template is rejected', [
   spec('LS-SPEC.6.1, LS-SPEC.6.2'),
+  args('--to eyemind program.jsonld'),
   exit(1),
-  file('program.js', ["implies(findall(X, p(X), L), implied_by(p('a'), 'true'))"]),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "findall", "args": [{"@id": "var:X"}, {"call": "p", "args": [{"@id": "var:X"}]}, {"@id": "var:L"}]}], "then": {"call": "implied_by", "args": [{"call": "p", "args": ["a"]}, "true"]}}',
+    ']}',
+  ]),
   stdout([]),
   stderr(prefix('eyemind: unstratified negation or collection dependency')),
 ])
 
 conformance('a forward rule with a variable body goal is rejected', [
   spec('LS-SPEC.6.1'),
+  args('--to eyemind program.jsonld'),
   exit(1),
-  file('program.js', [
-    "fact(p(q('a')), q('a'))",
-    'implies([p(G), G], holds(G))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"call": "q", "args": ["a"]}]}},',
+    '  {"@type": "Fact", "then": {"call": "q", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:G"}]}, {"@id": "var:G"}], "then": {"call": "holds", "args": [{"@id": "var:G"}]}}',
+    ']}',
   ]),
   stdout([]),
   stderr(prefix('eyemind: forward dependencies require statically named calls')),
@@ -47,11 +64,15 @@ conformance('a forward rule with a variable body goal is rejected', [
 
 conformance('a forward rule reaching a variable goal through a backward rule is rejected', [
   spec('LS-SPEC.6.1'),
+  args('--to eyemind program.jsonld'),
   exit(1),
-  file('program.js', [
-    "fact(p(q('a')), q('a'))",
-    'implied_by(holds(G), [p(G), G])',
-    'implies(holds(G), seen(G))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"call": "q", "args": ["a"]}]}},',
+    '  {"@type": "Fact", "then": {"call": "q", "args": ["a"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:G"}]}, {"@id": "var:G"}], "then": {"call": "holds", "args": [{"@id": "var:G"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "holds", "args": [{"@id": "var:G"}]}], "then": {"call": "seen", "args": [{"@id": "var:G"}]}}',
+    ']}',
   ]),
   stdout([]),
   stderr(prefix('eyemind: forward dependencies require statically named calls')),
@@ -59,10 +80,14 @@ conformance('a forward rule reaching a variable goal through a backward rule is 
 
 conformance('a variable goal no forward rule reaches is allowed', [
   spec('LS-SPEC.6.1'),
-  args("--goal 'holds(G)' program.js"),
-  file('program.js', [
-    "fact(p(q('a')), p(r('b')), q('a'))",
-    'implied_by(holds(G), [p(G), G])',
+  args('--to eyemind --goal "holds(G)" program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"call": "q", "args": ["a"]}]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [{"call": "r", "args": ["b"]}]}},',
+    '  {"@type": "Fact", "then": {"call": "q", "args": ["a"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:G"}]}, {"@id": "var:G"}], "then": {"call": "holds", "args": [{"@id": "var:G"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
@@ -72,43 +97,54 @@ conformance('a variable goal no forward rule reaches is allowed', [
 
 conformance('negation through a cycle is unstratified', [
   spec('LS-SPEC.6.1'),
+  args('--to eyemind program.jsonld'),
   exit(1),
   stderr('nonempty'),
-  file('program.js', [
-    'implies(not(q), p)',
-    'implies(p, q)',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "not", "args": ["q"]}], "then": {"call": "p"}},',
+    '  {"@type": "Rule", "and": ["p"], "then": {"call": "q"}}',
+    ']}',
   ]),
   stdout([]),
 ])
 
 conformance('collection through a cycle is unstratified', [
   spec('LS-SPEC.6.1'),
+  args('--to eyemind program.jsonld'),
   exit(1),
   stderr('nonempty'),
-  file('program.js', [
-    'implies(findall(Y, p(Y), L), p(L))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "findall", "args": [{"@id": "var:Y"}, {"call": "p", "args": [{"@id": "var:Y"}]}, {"@id": "var:L"}]}], "then": {"call": "p", "args": [{"@id": "var:L"}]}}',
+    ']}',
   ]),
   stdout([]),
 ])
 
 conformance('a forward rule cannot reach a call of a variable', [
   spec('LS-SPEC.6.1'),
+  args('--to eyemind program.jsonld'),
   exit(1),
   stderr('nonempty'),
-  file('program.js', [
-    "fact(p('a'))",
-    'implied_by(apply(G), call(G))',
-    "implies(apply(p('a')), q)",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "call", "args": [{"@id": "var:G"}]}], "then": {"call": "apply", "args": [{"@id": "var:G"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "apply", "args": [{"call": "p", "args": ["a"]}]}], "then": {"call": "q"}}',
+    ']}',
   ]),
   stdout([]),
 ])
 
 conformance('a backward rule may call a variable goal when asked from outside', [
   spec('LS-SPEC.6.1'),
-  args('program.js --goal \'apply(p(\'"\'"\'a\'"\'"\'))\''),
-  file('program.js', [
-    "fact(p('a'))",
-    'implied_by(apply(G), call(G))',
+  args('--to eyemind program.jsonld --goal "apply(p(\'a\'))"'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "call", "args": [{"@id": "var:G"}]}], "then": {"call": "apply", "args": [{"@id": "var:G"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a goal that holds.',
@@ -118,11 +154,15 @@ conformance('a backward rule may call a variable goal when asked from outside', 
 
 conformance('negation runs after the closure it inspects', [
   spec('LS-SPEC.6.1, LS-SPEC.8.2'),
-  file('program.js', [
-    "fact(seed('a'), seed('b'))",
-    'implies([seed(X), not(blocked(X))], clear(X))',
-    'implies([seed(X), danger(X)], blocked(X))',
-    "fact(danger('b'))",
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "seed", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "seed", "args": ["b"]}},',
+    '  {"@type": "Rule", "and": [{"call": "seed", "args": [{"@id": "var:X"}]}, {"call": "not", "args": [{"call": "blocked", "args": [{"@id": "var:X"}]}]}], "then": {"call": "clear", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "seed", "args": [{"@id": "var:X"}]}, {"call": "danger", "args": [{"@id": "var:X"}]}], "then": {"call": "blocked", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Fact", "then": {"call": "danger", "args": ["b"]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -133,10 +173,13 @@ conformance('negation runs after the closure it inspects', [
 
 conformance('strata compare whole terms, not just names', [
   spec('LS-SPEC.6.1'),
-  file('program.js', [
-    "fact(t('a', 'seed', 'true'))",
-    "implies([t(X, 'seed', 'true'), not(t(X, 'blocked', 'true'))], t(X, 'allowed', 'true'))",
-    "implies(t(X, 'seed', 'true'), t(X, 'blocked', 'true'))",
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "t", "args": ["a", "seed", "true"]}},',
+    '  {"@type": "Rule", "and": [{"call": "t", "args": [{"@id": "var:X"}, "seed", "true"]}, {"call": "not", "args": [{"call": "t", "args": [{"@id": "var:X"}, "blocked", "true"]}]}], "then": {"call": "t", "args": [{"@id": "var:X"}, "allowed", "true"]}},',
+    '  {"@type": "Rule", "and": [{"call": "t", "args": [{"@id": "var:X"}, "seed", "true"]}], "then": {"call": "t", "args": [{"@id": "var:X"}, "blocked", "true"]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -144,12 +187,15 @@ conformance('strata compare whole terms, not just names', [
   ]),
 ])
 
-conformance("an inactive nested generator cannot hide a collection dependency cycle", [
-  spec("LS-SPEC.6.1, LS-SPEC.6.2"),
+conformance('an inactive nested generator cannot hide a collection dependency cycle', [
+  spec('LS-SPEC.6.1, LS-SPEC.6.2'),
+  args('--to eyemind program.jsonld'),
   exit(1),
   stderr(prefix('eyemind:')),
-  file('program.js', [
-    "implies(enabled('off'), implies(findall(X, p(X), L), implied_by(p('a'), 'true')))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "enabled", "args": ["off"]}], "then": {"call": "implies", "args": [{"call": "findall", "args": [{"@id": "var:X"}, {"call": "p", "args": [{"@id": "var:X"}]}, {"@id": "var:L"}]}, {"call": "implied_by", "args": [{"call": "p", "args": ["a"]}, "true"]}]}}',
+    ']}',
   ]),
   stdout([
   ]),
@@ -157,11 +203,16 @@ conformance("an inactive nested generator cannot hide a collection dependency cy
 
 conformance('a positive forward cycle may sit below a negation', [
   spec('LS-SPEC.6.1, LS-SPEC.7.4'),
-  file('program.js', [
-    'fact(a(1), n(1), n(2))',
-    'implies(a(X), b(X))',
-    'implies(b(X), a(X))',
-    'implies([n(X), not(b(X))], c(X))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "a", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "n", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "n", "args": [2]}},',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}], "then": {"call": "b", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "b", "args": [{"@id": "var:X"}]}], "then": {"call": "a", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "n", "args": [{"@id": "var:X"}]}, {"call": "not", "args": [{"call": "b", "args": [{"@id": "var:X"}]}]}], "then": {"call": "c", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -172,32 +223,41 @@ conformance('a positive forward cycle may sit below a negation', [
 
 conformance('a negation cycle through backward rules is rejected', [
   spec('LS-SPEC.6.1'),
+  args('--to eyemind program.jsonld'),
   exit(1),
   stderr(prefix('eyemind:')),
-  file('program.js', [
-    'fact(q(1))',
-    'implied_by(p(X), [q(X), not(r(X))])',
-    'implied_by(r(X), p(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "q", "args": [1]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "q", "args": [{"@id": "var:X"}]}, {"call": "not", "args": [{"call": "r", "args": [{"@id": "var:X"}]}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   stdout([]),
 ])
 
 conformance('a collection cycle through backward rules is rejected', [
   spec('LS-SPEC.6.1'),
+  args('--to eyemind program.jsonld'),
   exit(1),
   stderr(prefix('eyemind:')),
-  file('program.js', [
-    'implied_by(items(L), findall(X, item(X), L))',
-    'implied_by(item(X), items(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "BackwardRule", "and": [{"call": "findall", "args": [{"@id": "var:X"}, {"call": "item", "args": [{"@id": "var:X"}]}, {"@id": "var:L"}]}], "then": {"call": "items", "args": [{"@id": "var:L"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "items", "args": [{"@id": "var:X"}]}], "then": {"call": "item", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   stdout([]),
 ])
 
 conformance('relations of different arity do not form a negation cycle', [
   spec('LS-SPEC.6.1'),
-  file('program.js', [
-    'fact(n(1))',
-    'implies([n(X), not(p(X))], p(X, X))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "n", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "n", "args": [{"@id": "var:X"}]}, {"call": "not", "args": [{"call": "p", "args": [{"@id": "var:X"}]}]}], "then": {"call": "p", "args": [{"@id": "var:X"}, {"@id": "var:X"}]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -207,11 +267,15 @@ conformance('relations of different arity do not form a negation cycle', [
 
 conformance('a restricted rule runs after the other rules of its stratum', [
   spec('LS-SPEC.6.1, LS-SPEC.8.2'),
-  file('program.js', [
-    "fact(human('jo'), parent('jo', 'bob'))",
-    "restricted(human(X), [father(X, F), man(F)])",
-    "implies(parent(X, Y), father(X, Y))",
-    "implies(father(X, Y), man(Y))",
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "human", "args": ["jo"]}},',
+    '  {"@type": "Fact", "then": {"call": "parent", "args": ["jo", "bob"]}},',
+    '  {"@type": "RestrictedRule", "and": [{"call": "human", "args": [{"@id": "var:X"}]}], "then": [{"call": "father", "args": [{"@id": "var:X"}, {"@id": "var:F"}]}, {"call": "man", "args": [{"@id": "var:F"}]}]},',
+    '  {"@type": "Rule", "and": [{"call": "parent", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "father", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "father", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "man", "args": [{"@id": "var:Y"}]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -223,11 +287,13 @@ conformance('a restricted rule runs after the other rules of its stratum', [
 // 6.2 Inline rule templates.
 conformance('an inline forward template has local universal variables and direct generator evidence', [
   spec('LS-SPEC.6.2, LS-SPEC.10.2'),
-  args('--proof program.js'),
-  file('program.js', [
-    "fact(cat('minka'))",
-    "fact(dog('charly'))",
-    "implies(cat(X), implies(dog(Y), test('yes')))",
+  args('--to eyemind --proof program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "cat", "args": ["minka"]}},',
+    '  {"@type": "Fact", "then": {"call": "dog", "args": ["charly"]}},',
+    '  {"@type": "Rule", "and": [{"call": "cat", "args": [{"@id": "var:X"}]}], "then": {"call": "implies", "args": [{"call": "dog", "args": [{"@id": "var:Y"}]}, {"call": "test", "args": ["yes"]}]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -245,11 +311,14 @@ conformance('an inline forward template has local universal variables and direct
 
 conformance('a backward template captures inverse names and keeps endpoints local', [
   spec('LS-SPEC.6.2'),
-  file('program.js', [
-    "fact(inverse('parent', 'child'))",
-    "fact(t('alice', 'parent', 'bob'))",
-    'implies(inverse(P, Q), implied_by(t(X, Q, Y), t(Y, P, X)))',
-    "implies(t(X, 'child', Y), parent(X, Y))",
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "inverse", "args": ["parent", "child"]}},',
+    '  {"@type": "Fact", "then": {"call": "t", "args": ["alice", "parent", "bob"]}},',
+    '  {"@type": "Rule", "and": [{"call": "inverse", "args": [{"@id": "var:P"}, {"@id": "var:Q"}]}], "then": {"call": "implied_by", "args": [{"call": "t", "args": [{"@id": "var:X"}, {"@id": "var:Q"}, {"@id": "var:Y"}]}, {"call": "t", "args": [{"@id": "var:Y"}, {"@id": "var:P"}, {"@id": "var:X"}]}]}},',
+    '  {"@type": "Rule", "and": [{"call": "t", "args": [{"@id": "var:X"}, "child", {"@id": "var:Y"}]}], "then": {"call": "parent", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -259,10 +328,15 @@ conformance('a backward template captures inverse names and keeps endpoints loca
 
 conformance('template bodies heads and generators support conjunctions', [
   spec('LS-SPEC.6.2'),
-  file('program.js', [
-    "fact(p('a'), p('b'), q('a'))",
-    "implies('true', [ready('yes'), implies([p(X), q(X)], [r(X), s(X)]), implied_by([u(X), v(X)], [r(X), s(X)])])",
-    'query([u(X), v(X)])',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "Fact", "then": {"call": "q", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": ["true"], "then": [{"call": "ready", "args": ["yes"]}, {"call": "implies", "args": [{"list": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "q", "args": [{"@id": "var:X"}]}]}, {"list": [{"call": "r", "args": [{"@id": "var:X"}]}, {"call": "s", "args": [{"@id": "var:X"}]}]}]}, {"call": "implied_by", "args": [{"list": [{"call": "u", "args": [{"@id": "var:X"}]}, {"call": "v", "args": [{"@id": "var:X"}]}]}, {"list": [{"call": "r", "args": [{"@id": "var:X"}]}, {"call": "s", "args": [{"@id": "var:X"}]}]}]}]},',
+    '  {"@type": "Query", "and": [{"call": "u", "args": [{"@id": "var:X"}]}, {"call": "v", "args": [{"@id": "var:X"}]}], "then": {"call": "and", "args": [{"call": "u", "args": [{"@id": "var:X"}]}, {"call": "v", "args": [{"@id": "var:X"}]}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -272,10 +346,14 @@ conformance('template bodies heads and generators support conjunctions', [
 
 conformance('a variable shared only by sibling templates is local to each', [
   spec('LS-SPEC.6.2'),
-  file('program.js', [
-    "fact(p('a'), q('b'))",
-    "implies('true', [implies(p(X), r(X)), implied_by(s(X), q(X))])",
-    'query([r(X), s(Y)])',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "q", "args": ["b"]}},',
+    '  {"@type": "Rule", "and": ["true"], "then": [{"call": "implies", "args": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "r", "args": [{"@id": "var:X"}]}]}, {"call": "implied_by", "args": [{"call": "s", "args": [{"@id": "var:X"}]}, {"call": "q", "args": [{"@id": "var:X"}]}]}]},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": [{"@id": "var:X"}]}, {"call": "s", "args": [{"@id": "var:Y"}]}], "then": {"call": "and", "args": [{"call": "r", "args": [{"@id": "var:X"}]}, {"call": "s", "args": [{"@id": "var:Y"}]}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -285,10 +363,13 @@ conformance('a variable shared only by sibling templates is local to each', [
 
 conformance('an inactive generator supplies neither forward nor backward conclusions', [
   spec('LS-SPEC.6.2'),
-  file('program.js', [
-    "fact(p('a'))",
-    "implies(enabled('yes'), [implies(p(X), q(X)), implied_by(r(X), p(X))])",
-    'query(or(q(X), r(X)))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "enabled", "args": ["yes"]}], "then": [{"call": "implies", "args": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "q", "args": [{"@id": "var:X"}]}]}, {"call": "implied_by", "args": [{"call": "r", "args": [{"@id": "var:X"}]}, {"call": "p", "args": [{"@id": "var:X"}]}]}]},',
+    '  {"@type": "Query", "and": [{"call": "or", "args": [{"call": "q", "args": [{"@id": "var:X"}]}, {"call": "r", "args": [{"@id": "var:X"}]}]}], "then": {"call": "or", "args": [{"call": "q", "args": [{"@id": "var:X"}]}, {"call": "r", "args": [{"@id": "var:X"}]}]}}',
+    ']}',
   ]),
   stdout([
     '// No answers: no query() instance holds.',
@@ -297,18 +378,26 @@ conformance('an inactive generator supplies neither forward nor backward conclus
 
 conformance('a variable call in a generated backward body is rejected', [
   spec('LS-SPEC.6.2'),
+  args('--to eyemind program.jsonld'),
   exit(1),
-  file('program.js', ["implies('true', implied_by(p(X), call(G)))"]),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": ["true"], "then": {"call": "implied_by", "args": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "call", "args": [{"@id": "var:G"}]}]}}',
+    ']}',
+  ]),
   stdout([]),
   stderr(prefix('eyemind: line 1: generated rule bodies require statically named calls')),
 ])
 
 conformance('a rule value inside an ordinary body goal is rejected', [
   spec('LS-SPEC.6.2'),
+  args('--to eyemind program.jsonld'),
   exit(1),
-  file('program.js', [
-    "fact(p('a'))",
-    'query(p(box(implies(a(X), b(X)))))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Query", "and": [{"call": "p", "args": [{"call": "box", "args": [{"call": "implies", "args": [{"call": "a", "args": [{"@id": "var:X"}]}, {"call": "b", "args": [{"@id": "var:X"}]}]}]}]}], "then": {"call": "p", "args": [{"call": "box", "args": [{"call": "implies", "args": [{"call": "a", "args": [{"@id": "var:X"}]}, {"call": "b", "args": [{"@id": "var:X"}]}]}]}]}}',
+    ']}',
   ]),
   stdout([]),
   stderr(prefix('eyemind: line 2: ')),
@@ -316,10 +405,13 @@ conformance('a rule value inside an ordinary body goal is rejected', [
 
 conformance('a rule value as the template of findall is rejected', [
   spec('LS-SPEC.6.2'),
+  args('--to eyemind program.jsonld'),
   exit(1),
-  file('program.js', [
-    "fact(p('a'))",
-    'query(findall(implies(a(X), b(X)), p(Y), L))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Query", "and": [{"call": "findall", "args": [{"call": "implies", "args": [{"call": "a", "args": [{"@id": "var:X"}]}, {"call": "b", "args": [{"@id": "var:X"}]}]}, {"call": "p", "args": [{"@id": "var:Y"}]}, {"@id": "var:L"}]}], "then": {"call": "findall", "args": [{"call": "implies", "args": [{"call": "a", "args": [{"@id": "var:X"}]}, {"call": "b", "args": [{"@id": "var:X"}]}]}, {"call": "p", "args": [{"@id": "var:Y"}]}, {"@id": "var:L"}]}}',
+    ']}',
   ]),
   stdout([]),
   stderr(prefix('eyemind: line 2: ')),
@@ -327,18 +419,26 @@ conformance('a rule value as the template of findall is rejected', [
 
 conformance('a source program cannot state the reserved enabling predicate', [
   spec('LS-SPEC.6.2'),
+  args('--to eyemind program.jsonld'),
   exit(1),
-  file('program.js', ['fact(activated(2, []))']),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "activated", "args": [2, {"list": []}]}}',
+    ']}',
+  ]),
   stdout([]),
   stderr(prefix('eyemind: line 1: activated/2 is reserved')),
 ])
 
 conformance('pure template constructors have the same guarded behavior', [
   spec('LS-SPEC.6.2'),
-  file('program.js', [
-    "fact(p('a'))",
-    "implies('true', [forward(p(X), q(X)), backward(r(X), q(X))])",
-    'query(r(X))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": ["true"], "then": [{"call": "forward", "args": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "q", "args": [{"@id": "var:X"}]}]}, {"call": "backward", "args": [{"call": "r", "args": [{"@id": "var:X"}]}, {"call": "q", "args": [{"@id": "var:X"}]}]}]},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -346,23 +446,29 @@ conformance('pure template constructors have the same guarded behavior', [
   ]),
 ])
 
-conformance("a backward outer rule cannot generate a forward template", [
-  spec("LS-SPEC.6.2"),
+conformance('a backward outer rule cannot generate a forward template', [
+  spec('LS-SPEC.6.2'),
+  args('--to eyemind program.jsonld'),
   exit(1),
   stderr(prefix('eyemind:')),
-  file('program.js', [
-    "implied_by(implies(p(X), q(X)), enabled)",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "BackwardRule", "and": ["enabled"], "then": {"call": "implies", "args": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "q", "args": [{"@id": "var:X"}]}]}}',
+    ']}',
   ]),
   stdout([
   ]),
 ])
 
-conformance("a backward outer rule cannot generate a backward template", [
-  spec("LS-SPEC.6.2"),
+conformance('a backward outer rule cannot generate a backward template', [
+  spec('LS-SPEC.6.2'),
+  args('--to eyemind program.jsonld'),
   exit(1),
   stderr(prefix('eyemind:')),
-  file('program.js', [
-    "implied_by(implied_by(q(X), p(X)), enabled)",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "BackwardRule", "and": ["enabled"], "then": {"call": "implied_by", "args": [{"call": "q", "args": [{"@id": "var:X"}]}, {"call": "p", "args": [{"@id": "var:X"}]}]}}',
+    ']}',
   ]),
   stdout([
   ]),
@@ -370,9 +476,13 @@ conformance("a backward outer rule cannot generate a backward template", [
 
 conformance('generated witnesses distinguish captures omitted from the head', [
   spec('LS-SPEC.6.2, LS-SPEC.8.2'),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implies(p(X), implies(p(X), witness(Y)))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "implies", "args": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "witness", "args": [{"@id": "var:Y"}]}]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -381,29 +491,35 @@ conformance('generated witnesses distinguish captures omitted from the head', [
   ]),
 ])
 
-conformance("a backward caller cannot bind a generator before its binding-sensitive test", [
-  spec("LS-SPEC.6.2, LS-SPEC.7.5"),
+conformance('a backward caller cannot bind a generator before its binding-sensitive test', [
+  spec('LS-SPEC.6.2, LS-SPEC.7.5'),
+  args('--to eyemind program.jsonld'),
   stderr('empty'),
-  file('program.js', [
-    "fact(seed('b'))",
-    "implies(not_unify(X, 'a'), implied_by(q(X), seed(X)))",
-    "query(q('b'))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "seed", "args": ["b"]}},',
+    '  {"@type": "Rule", "and": [{"call": "not_unify", "args": [{"@id": "var:X"}, "a"]}], "then": {"call": "implied_by", "args": [{"call": "q", "args": [{"@id": "var:X"}]}, {"call": "seed", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Query", "and": [{"call": "q", "args": ["b"]}], "then": {"call": "q", "args": ["b"]}}',
+    ']}',
   ]),
   stdout([
     "// No answers: no query() instance holds.",
   ]),
 ])
 
-conformance("inspected universal captures are fresh across uses of forward instances", [
+conformance('inspected universal captures are fresh across uses of forward instances', [
   spec('LS-SPEC.6.2, LS-SPEC.6.3, LS-SPEC.8.2'),
+  args('--to eyemind program.jsonld'),
   stderr('empty'),
-  file('program.js', [
-    "implies(p(X), q(X))",
-    "implies(implies(A, B), implies('true', pair(A, B)))",
-    "query(pair(p('a'), q('a')))",
-    "query(pair(p('b'), q('b')))",
-    "query(pair(p('a'), q('b')))",
-    "query(not(pair(p('a'), q('b'))))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "implies", "args": [{"@id": "var:A"}, {"@id": "var:B"}]}], "then": {"call": "implies", "args": ["true", {"call": "pair", "args": [{"@id": "var:A"}, {"@id": "var:B"}]}]}},',
+    '  {"@type": "Query", "and": [{"call": "pair", "args": [{"call": "p", "args": ["a"]}, {"call": "q", "args": ["a"]}]}], "then": {"call": "pair", "args": [{"call": "p", "args": ["a"]}, {"call": "q", "args": ["a"]}]}},',
+    '  {"@type": "Query", "and": [{"call": "pair", "args": [{"call": "p", "args": ["b"]}, {"call": "q", "args": ["b"]}]}], "then": {"call": "pair", "args": [{"call": "p", "args": ["b"]}, {"call": "q", "args": ["b"]}]}},',
+    '  {"@type": "Query", "and": [{"call": "pair", "args": [{"call": "p", "args": ["a"]}, {"call": "q", "args": ["b"]}]}], "then": {"call": "pair", "args": [{"call": "p", "args": ["a"]}, {"call": "q", "args": ["b"]}]}},',
+    '  {"@type": "Query", "and": [{"call": "not", "args": [{"call": "pair", "args": [{"call": "p", "args": ["a"]}, {"call": "q", "args": ["b"]}]}]}], "then": {"call": "not", "args": [{"call": "pair", "args": [{"call": "p", "args": ["a"]}, {"call": "q", "args": ["b"]}]}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -413,16 +529,19 @@ conformance("inspected universal captures are fresh across uses of forward insta
   ]),
 ])
 
-conformance("inspected universal captures are fresh across uses of backward instances", [
+conformance('inspected universal captures are fresh across uses of backward instances', [
   spec('LS-SPEC.6.2, LS-SPEC.6.3, LS-SPEC.8.2'),
+  args('--to eyemind program.jsonld'),
   stderr('empty'),
-  file('program.js', [
-    "implies(p(X), q(X))",
-    "implies(implies(A, B), implied_by(pair(A, B), 'true'))",
-    "query(pair(p('a'), q('a')))",
-    "query(pair(p('b'), q('b')))",
-    "query(pair(p('a'), q('b')))",
-    "query(not(pair(p('a'), q('b'))))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "implies", "args": [{"@id": "var:A"}, {"@id": "var:B"}]}], "then": {"call": "implied_by", "args": [{"call": "pair", "args": [{"@id": "var:A"}, {"@id": "var:B"}]}, "true"]}},',
+    '  {"@type": "Query", "and": [{"call": "pair", "args": [{"call": "p", "args": ["a"]}, {"call": "q", "args": ["a"]}]}], "then": {"call": "pair", "args": [{"call": "p", "args": ["a"]}, {"call": "q", "args": ["a"]}]}},',
+    '  {"@type": "Query", "and": [{"call": "pair", "args": [{"call": "p", "args": ["b"]}, {"call": "q", "args": ["b"]}]}], "then": {"call": "pair", "args": [{"call": "p", "args": ["b"]}, {"call": "q", "args": ["b"]}]}},',
+    '  {"@type": "Query", "and": [{"call": "pair", "args": [{"call": "p", "args": ["a"]}, {"call": "q", "args": ["b"]}]}], "then": {"call": "pair", "args": [{"call": "p", "args": ["a"]}, {"call": "q", "args": ["b"]}]}},',
+    '  {"@type": "Query", "and": [{"call": "not", "args": [{"call": "pair", "args": [{"call": "p", "args": ["a"]}, {"call": "q", "args": ["b"]}]}]}], "then": {"call": "not", "args": [{"call": "pair", "args": [{"call": "p", "args": ["a"]}, {"call": "q", "args": ["b"]}]}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -434,10 +553,14 @@ conformance("inspected universal captures are fresh across uses of backward inst
 
 conformance('generator variables a template omits do not split its instances', [
   spec('LS-SPEC.6.2, LS-SPEC.7.5'),
-  file('program.js', [
-    "fact(k(1, 'a'), k(1, 'b'))",
-    "implies(k(X, Z), implied_by(v(X), 'true'))",
-    'query(findall(Y, v(Y), L))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "k", "args": [1, "a"]}},',
+    '  {"@type": "Fact", "then": {"call": "k", "args": [1, "b"]}},',
+    '  {"@type": "Rule", "and": [{"call": "k", "args": [{"@id": "var:X"}, {"@id": "var:Z"}]}], "then": {"call": "implied_by", "args": [{"call": "v", "args": [{"@id": "var:X"}]}, "true"]}},',
+    '  {"@type": "Query", "and": [{"call": "findall", "args": [{"@id": "var:Y"}, {"call": "v", "args": [{"@id": "var:Y"}]}, {"@id": "var:L"}]}], "then": {"call": "findall", "args": [{"@id": "var:Y"}, {"call": "v", "args": [{"@id": "var:Y"}]}, {"@id": "var:L"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -445,11 +568,14 @@ conformance('generator variables a template omits do not split its instances', [
   ]),
 ])
 
-conformance("a generator's witness takes the captures of its scope projection", [
+conformance('a generator\'s witness takes the captures of its scope projection', [
   spec('LS-SPEC.6.2, LS-SPEC.8.2'),
-  file('program.js', [
-    'fact(k(1))',
-    'implies(k(X), [implies(u(Z), w(Z, X)), m(W)])',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "k", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "k", "args": [{"@id": "var:X"}]}], "then": [{"call": "implies", "args": [{"call": "u", "args": [{"@id": "var:Z"}]}, {"call": "w", "args": [{"@id": "var:Z"}, {"@id": "var:X"}]}]}, {"call": "m", "args": [{"@id": "var:W"}]}]}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -457,12 +583,15 @@ conformance("a generator's witness takes the captures of its scope projection", 
   ]),
 ])
 
-conformance("a derived forward rule's witness takes its capture list first", [
+conformance('a derived forward rule\'s witness takes its capture list first', [
   spec('LS-SPEC.6.2, LS-SPEC.8.2'),
-  file('program.js', [
-    'fact(k(1))',
-    "fact(u('a'))",
-    'implies(k(X), implies([u(Z), lt(X, 5)], w(Z, Y)))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "k", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "u", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "k", "args": [{"@id": "var:X"}]}], "then": {"call": "implies", "args": [{"list": [{"call": "u", "args": [{"@id": "var:Z"}]}, {"call": "lt", "args": [{"@id": "var:X"}, 5]}]}, {"call": "w", "args": [{"@id": "var:Z"}, {"@id": "var:Y"}]}]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -470,11 +599,14 @@ conformance("a derived forward rule's witness takes its capture list first", [
   ]),
 ])
 
-conformance("an empty capture list is still an argument of a derived rule's witness", [
+conformance('an empty capture list is still an argument of a derived rule\'s witness', [
   spec('LS-SPEC.6.2, LS-SPEC.8.2'),
-  file('program.js', [
-    'fact(go)',
-    'implies(go, implies(go, w(Y)))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "go"}},',
+    '  {"@type": "Rule", "and": ["go"], "then": {"call": "implies", "args": ["go", {"call": "w", "args": [{"@id": "var:Y"}]}]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -484,9 +616,14 @@ conformance("an empty capture list is still an argument of a derived rule's witn
 
 conformance('derived forward rule instances run in the order they were created', [
   spec('LS-SPEC.6.2, LS-SPEC.8.2'),
-  file('program.js', [
-    'fact(k(2), k(1), go)',
-    'implies(k(X), implies(go, out(X)))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "k", "args": [2]}},',
+    '  {"@type": "Fact", "then": {"call": "k", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "go"}},',
+    '  {"@type": "Rule", "and": [{"call": "k", "args": [{"@id": "var:X"}]}], "then": {"call": "implies", "args": ["go", {"call": "out", "args": [{"@id": "var:X"}]}]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -497,10 +634,13 @@ conformance('derived forward rule instances run in the order they were created',
 
 conformance('captured variables are listed in order of first occurrence in the template', [
   spec('LS-SPEC.6.2, LS-SPEC.8.2'),
-  file('program.js', [
-    'fact(s(1, 2))',
-    'fact(t(9))',
-    'implies(s(X, Y), implies([t(Z), gt(Y, X)], u(Z, W)))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [1, 2]}},',
+    '  {"@type": "Fact", "then": {"call": "t", "args": [9]}},',
+    '  {"@type": "Rule", "and": [{"call": "s", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "implies", "args": [{"list": [{"call": "t", "args": [{"@id": "var:Z"}]}, {"call": "gt", "args": [{"@id": "var:Y"}, {"@id": "var:X"}]}]}, {"call": "u", "args": [{"@id": "var:Z"}, {"@id": "var:W"}]}]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -510,10 +650,13 @@ conformance('captured variables are listed in order of first occurrence in the t
 
 conformance('captured variables follow the template, not the generator', [
   spec('LS-SPEC.6.2, LS-SPEC.8.2'),
-  file('program.js', [
-    'fact(s(1, 2))',
-    'fact(t(9))',
-    'implies(s(X, Y), implies(t(Z), u(Y, X, Z, W)))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [1, 2]}},',
+    '  {"@type": "Fact", "then": {"call": "t", "args": [9]}},',
+    '  {"@type": "Rule", "and": [{"call": "s", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "implies", "args": [{"call": "t", "args": [{"@id": "var:Z"}]}, {"call": "u", "args": [{"@id": "var:Y"}, {"@id": "var:X"}, {"@id": "var:Z"}, {"@id": "var:W"}]}]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -523,11 +666,13 @@ conformance('captured variables follow the template, not the generator', [
 
 conformance('a forward template answers through the listing of its appended rule', [
   spec('LS-SPEC.6.2, LS-SPEC.11.3, LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    "fact(cat('minka'))",
-    "fact(dog('charly'))",
-    "implies(cat(X), implies(dog(Y), test('yes')))",
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "cat", "args": ["minka"]}},',
+    '  {"@type": "Fact", "then": {"call": "dog", "args": ["charly"]}},',
+    '  {"@type": "Rule", "and": [{"call": "cat", "args": [{"@id": "var:X"}]}], "then": {"call": "implies", "args": [{"call": "dog", "args": [{"@id": "var:Y"}]}, {"call": "test", "args": ["yes"]}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "test('yes')",
@@ -553,10 +698,12 @@ conformance('a forward template answers through the listing of its appended rule
 
 conformance('a backward template answers through its instances', [
   spec('LS-SPEC.6.2, LS-SPEC.11.3'),
-  args("--check-proof proof.js --goal 'pet(Y)' program.js"),
-  file('program.js', [
-    "fact(cat('minka'))",
-    "implies(cat(X), implied_by(pet(X), 'true'))",
+  args('--to eyemind --check-proof proof.js --goal "pet(Y)" program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "cat", "args": ["minka"]}},',
+    '  {"@type": "Rule", "and": [{"call": "cat", "args": [{"@id": "var:X"}]}], "then": {"call": "implied_by", "args": [{"call": "pet", "args": [{"@id": "var:X"}]}, "true"]}}',
+    ']}',
   ]),
   file('proof.js', [
     "pet('minka')",
@@ -580,11 +727,13 @@ conformance('a backward template answers through its instances', [
 
 conformance('a backward template whose instance is forged fails', [
   spec('LS-SPEC.6.2, LS-SPEC.11.3'),
-  args("--check-proof proof.js --goal 'pet(Y)' program.js"),
+  args('--check-proof proof.js --goal "pet(Y)" program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(cat('minka'))",
-    "implies(cat(X), implied_by(pet(X), 'true'))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "cat", "args": ["minka"]}},',
+    '  {"@type": "Rule", "and": [{"call": "cat", "args": [{"@id": "var:X"}]}], "then": {"call": "implied_by", "args": [{"call": "pet", "args": [{"@id": "var:X"}]}, "true"]}}',
+    ']}',
   ]),
   file('proof.js', [
     "pet('tom')",
@@ -592,29 +741,49 @@ conformance('a backward template whose instance is forged fails', [
   ]),
 ])
 
-conformance('a generated rule that never fires is unused and keeps its generator line', [
+conformance('a generated rule that never fires is unused and keeps the number of its generator', [
   spec('LS-SPEC.6.2, README.unused-clauses'),
-  args('--unused program.js'),
-  file('program.js', [
-    "fact(enabled('x'), p('a'))",
-    'implies(enabled(N), [',
-    '  implies(p(X), r(N, X)),',
-    '  implies(missing(X), s(X)),',
-    '])',
+  args('--unused program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "enabled", "args": ["x"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "enabled", "args": [{"@id": "var:N"}]}], "then": [{"call": "implies", "args": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "r", "args": [{"@id": "var:N"}, {"@id": "var:X"}]}]}, {"call": "implies", "args": [{"call": "missing", "args": [{"@id": "var:X"}]}, {"call": "s", "args": [{"@id": "var:X"}]}]}]}',
+    ']}',
   ]),
   stdout([
-    'unused(line(2), implies([enabled(N), missing(X)], s(X)))',
+    'unused(line(3), implies([enabled(N), missing(X)], s(X)))',
+  ]),
+])
+
+conformance('anonymous variables of nested rules do not capture the generator', [
+  spec('LS-SPEC.6.2'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "q", "args": ["b"]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:_"}]}], "then": {"call": "implied_by", "args": [{"call": "r", "args": [{"@id": "var:_"}]}, {"call": "q", "args": [{"@id": "var:_"}]}]}},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": ["z"]}], "then": {"call": "r", "args": ["z"]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    "r('z')",
   ]),
 ])
 
 // 6.3 Source rule inspection.
 conformance('source rule inspection excludes its own inspecting rule', [
   spec('LS-SPEC.6.3'),
-  file('program.js', [
-    "fact(a('b'))",
-    'implies(a(X), c(X))',
-    'implies(implies(X, Y), test(X, Y))',
-    'query(test(X, Y))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "a", "args": ["b"]}},',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}], "then": {"call": "c", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "implies", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "test", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Query", "and": [{"call": "test", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "test", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -624,9 +793,12 @@ conformance('source rule inspection excludes its own inspecting rule', [
 
 conformance('backward rule inspection preserves a conjunction and shared variables', [
   spec('LS-SPEC.6.3'),
-  file('program.js', [
-    'implied_by(c(X), [a(X), b(X)])',
-    'implies(implied_by(H, B), inspected(H, B))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "BackwardRule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}, {"call": "b", "args": [{"@id": "var:X"}]}], "then": {"call": "c", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "implied_by", "args": [{"@id": "var:H"}, {"@id": "var:B"}]}], "then": {"call": "inspected", "args": [{"@id": "var:H"}, {"@id": "var:B"}]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -636,11 +808,14 @@ conformance('backward rule inspection preserves a conjunction and shared variabl
 
 conformance('a derived inspection pattern can be instantiated independently twice', [
   spec('LS-SPEC.6.3, LS-SPEC.8.2'),
-  file('program.js', [
-    'implies(a(X), c(X))',
-    'implies(implies(X, Y), test(X, Y))',
-    'implies(test(a(X), c(X)), seen(X))',
-    "query([seen('one'), seen('two')])",
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}], "then": {"call": "c", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "implies", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "test", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "test", "args": [{"call": "a", "args": [{"@id": "var:X"}]}, {"call": "c", "args": [{"@id": "var:X"}]}]}], "then": {"call": "seen", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "seen", "args": ["one"]}, {"call": "seen", "args": ["two"]}], "then": {"call": "and", "args": [{"call": "seen", "args": ["one"]}, {"call": "seen", "args": ["two"]}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -650,9 +825,12 @@ conformance('a derived inspection pattern can be instantiated independently twic
 
 conformance('bound inspection values can supply an existential firing', [
   spec('LS-SPEC.6.3, LS-SPEC.8.2'),
-  file('program.js', [
-    'implies(a(X), c(X))',
-    "implies(implies(a('b'), Y), found(Y, W))",
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}], "then": {"call": "c", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "implies", "args": [{"call": "a", "args": ["b"]}, {"@id": "var:Y"}]}], "then": {"call": "found", "args": [{"@id": "var:Y"}, {"@id": "var:W"}]}}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -662,9 +840,12 @@ conformance('bound inspection values can supply an existential firing', [
 
 conformance('open inspection variables cannot share an existential witness', [
   spec('LS-SPEC.6.3, LS-SPEC.8.2'),
-  file('program.js', [
-    'implies(a(X), c(X))',
-    'implies(implies(X, Y), found(X, Y, W))',
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}], "then": {"call": "c", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "implies", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "found", "args": [{"@id": "var:X"}, {"@id": "var:Y"}, {"@id": "var:W"}]}}',
+    ']}',
   ]),
   exit(1),
   stderr(prefix('eyemind: bind inspected rule variables before deriving existential witnesses')),
@@ -673,10 +854,12 @@ conformance('open inspection variables cannot share an existential witness', [
 
 conformance('derived rule instances are not in the inspection catalogue', [
   spec('LS-SPEC.6.3, LS-SPEC.8.6'),
-  args("--goal 'implied_by(H, B)' program.js"),
-  file('program.js', [
-    'fact(k(1))',
-    "implies(k(X), implied_by(v(X), 'true'))",
+  args('--to eyemind --goal "implied_by(H, B)" program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "k", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "k", "args": [{"@id": "var:X"}]}], "then": {"call": "implied_by", "args": [{"call": "v", "args": [{"@id": "var:X"}]}, "true"]}}',
+    ']}',
   ]),
   stdout([
     '// No answers: no instance of a goal holds.',
@@ -685,12 +868,14 @@ conformance('derived rule instances are not in the inspection catalogue', [
 
 conformance('inspection evidence cites the source rule without solving its premise', [
   spec('LS-SPEC.6.3, LS-SPEC.10.2, LS-SPEC.11.4'),
-  args('--proof program.js'),
-  file('program.js', [
-    "fact(a('b'))",
-    'implies(a(X), c(X))',
-    'implies(implies(X, Y), test(X, Y))',
-    'query(test(X, Y))',
+  args('--to eyemind --proof program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "a", "args": ["b"]}},',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}], "then": {"call": "c", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "implies", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "test", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Query", "and": [{"call": "test", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "test", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -708,11 +893,13 @@ conformance('inspection evidence cites the source rule without solving its premi
 
 conformance('inspecting a backward rule gives a derived pattern', [
   spec('LS-SPEC.6.3, LS-SPEC.10.2'),
-  args('--proof program.js'),
-  file('program.js', [
-    'implied_by(r(X), s(X))',
-    'implies(implied_by(H, B), rule(H, B))',
-    'query(rule(H, B))',
+  args('--to eyemind --proof program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "BackwardRule", "and": [{"call": "s", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "implied_by", "args": [{"@id": "var:H"}, {"@id": "var:B"}]}], "then": {"call": "rule", "args": [{"@id": "var:H"}, {"@id": "var:B"}]}},',
+    '  {"@type": "Query", "and": [{"call": "rule", "args": [{"@id": "var:H"}, {"@id": "var:B"}]}], "then": {"call": "rule", "args": [{"@id": "var:H"}, {"@id": "var:B"}]}}',
+    ']}',
   ]),
   stdout([
     '// Answers: each instance of a query() that holds.',
@@ -728,12 +915,14 @@ conformance('inspecting a backward rule gives a derived pattern', [
   ]),
 ])
 
-conformance("a source rule an inspection cites is used", [
-  spec("LS-SPEC.6.3, README.unused-clauses"),
-  args("--unused program.js"),
-  file("program.js", [
-    "implies(a(X), c(X))",
-    "query(implies(X, Y))",
+conformance('a source rule an inspection cites is used', [
+  spec('LS-SPEC.6.3, README.unused-clauses'),
+  args('--unused program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}], "then": {"call": "c", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "implies", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "implies", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}}',
+    ']}',
   ]),
   stdout([
 ]),
@@ -742,14 +931,17 @@ conformance("a source rule an inspection cites is used", [
 // 6.4 Chain stratification.
 conformance('a program whose negation cycle every chain breaks is chain-stratified', [
   spec('LS-SPEC.6.4'),
-  file('program.js', [
-    "implies(rdf(C, 'participant', P), rdf(P, 'type', 'Student'))",
-    "implies([rdf(C, 'teacher', P), not(rdf(P, 'type', 'Student'))], rdf(C, 'examiner', P))",
-    "implies([rdf(P, 'spo', Q), rdf(Q, 'spo', R)], rdf(P, 'spo', R))",
-    "implies([rdf(P, 'spo', Q), rdf(X, P, Y)], rdf(X, Q, Y))",
-    "contradiction(rdf('examiner', 'spo', 'participant'))",
-    "contradiction(rdf('examiner', 'spo', 'spo'))",
-    "contradiction(rdf('examiner', 'spo', 'type'))",
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "participant", {"@id": "var:P"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "teacher", {"@id": "var:P"}]}, {"call": "not", "args": [{"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}]}], "then": {"call": "rdf", "args": [{"@id": "var:C"}, "examiner", {"@id": "var:P"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:Q"}, "spo", {"@id": "var:R"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:R"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:P"}, {"@id": "var:Y"}]}], "then": {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:Q"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "participant"]}]},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "spo"]}]},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "type"]}]}',
+    ']}',
   ]),
   stdout([
     '// No conclusions: the program derives no facts.',
@@ -758,17 +950,24 @@ conformance('a program whose negation cycle every chain breaks is chain-stratifi
 
 conformance('a test, a relation fixed before any rule fires, counts as a primitive in chains', [
   spec('LS-SPEC.6.4'),
-  file('program.js', [
-    "fact(rdf('c1', 'participant', 'ann'), rdf('c1', 'teacher', 'ann'), rdf('c1', 'teacher', 'tim'))",
-    "fact(name('ann'), name('tim'), name('c1'))",
-    "implied_by(term(X), or(name(X), unify(X, 'Student')))",
-    "implies([rdf(C, 'participant', P), term(P)], rdf(P, 'type', 'Student'))",
-    "implies([rdf(C, 'teacher', P), not(rdf(P, 'type', 'Student')), term(C)], rdf(C, 'examiner', P))",
-    "implies([rdf(P, 'spo', Q), rdf(Q, 'spo', R)], rdf(P, 'spo', R))",
-    "implies([rdf(P, 'spo', Q), rdf(X, P, Y)], rdf(X, Q, Y))",
-    "contradiction(rdf('examiner', 'spo', 'participant'))",
-    "contradiction(rdf('examiner', 'spo', 'spo'))",
-    "contradiction(rdf('examiner', 'spo', 'type'))",
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "rdf", "args": ["c1", "participant", "ann"]}},',
+    '  {"@type": "Fact", "then": {"call": "rdf", "args": ["c1", "teacher", "ann"]}},',
+    '  {"@type": "Fact", "then": {"call": "rdf", "args": ["c1", "teacher", "tim"]}},',
+    '  {"@type": "Fact", "then": {"call": "name", "args": ["ann"]}},',
+    '  {"@type": "Fact", "then": {"call": "name", "args": ["tim"]}},',
+    '  {"@type": "Fact", "then": {"call": "name", "args": ["c1"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "or", "args": [{"call": "name", "args": [{"@id": "var:X"}]}, {"call": "unify", "args": [{"@id": "var:X"}, "Student"]}]}], "then": {"call": "term", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "participant", {"@id": "var:P"}]}, {"call": "term", "args": [{"@id": "var:P"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "teacher", {"@id": "var:P"}]}, {"call": "not", "args": [{"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}]}, {"call": "term", "args": [{"@id": "var:C"}]}], "then": {"call": "rdf", "args": [{"@id": "var:C"}, "examiner", {"@id": "var:P"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:Q"}, "spo", {"@id": "var:R"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:R"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:P"}, {"@id": "var:Y"}]}], "then": {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:Q"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "participant"]}]},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "spo"]}]},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "type"]}]}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -779,78 +978,98 @@ conformance('a test, a relation fixed before any rule fires, counts as a primiti
 
 conformance('a relation that rests on a derived fact is no test: its rule with or is not chain-stratified', [
   spec('LS-SPEC.6.4'),
+  args('--to eyemind program.jsonld'),
   exit(1),
   stderr(prefix('eyemind:')),
-  file('program.js', [
-    "fact(name('ann'), name('tim'), name('c1'))",
-    "implied_by(term(X), or(name(X), rdf(X, 'type', 'Student')))",
-    "implies([rdf(C, 'participant', P), term(P)], rdf(P, 'type', 'Student'))",
-    "implies([rdf(C, 'teacher', P), not(rdf(P, 'type', 'Student')), term(C)], rdf(C, 'examiner', P))",
-    "implies([rdf(P, 'spo', Q), rdf(Q, 'spo', R)], rdf(P, 'spo', R))",
-    "implies([rdf(P, 'spo', Q), rdf(X, P, Y)], rdf(X, Q, Y))",
-    "contradiction(rdf('examiner', 'spo', 'participant'))",
-    "contradiction(rdf('examiner', 'spo', 'spo'))",
-    "contradiction(rdf('examiner', 'spo', 'type'))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "name", "args": ["ann"]}},',
+    '  {"@type": "Fact", "then": {"call": "name", "args": ["tim"]}},',
+    '  {"@type": "Fact", "then": {"call": "name", "args": ["c1"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "or", "args": [{"call": "name", "args": [{"@id": "var:X"}]}, {"call": "rdf", "args": [{"@id": "var:X"}, "type", "Student"]}]}], "then": {"call": "term", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "participant", {"@id": "var:P"}]}, {"call": "term", "args": [{"@id": "var:P"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "teacher", {"@id": "var:P"}]}, {"call": "not", "args": [{"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}]}, {"call": "term", "args": [{"@id": "var:C"}]}], "then": {"call": "rdf", "args": [{"@id": "var:C"}, "examiner", {"@id": "var:P"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:Q"}, "spo", {"@id": "var:R"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:R"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:P"}, {"@id": "var:Y"}]}], "then": {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:Q"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "participant"]}]},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "spo"]}]},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "type"]}]}',
+    ']}',
   ]),
   stdout([]),
 ])
 
 conformance('without the contradiction on participant, a chain makes the negation fail', [
   spec('LS-SPEC.6.4'),
+  args('--to eyemind program.jsonld'),
   exit(1),
   stderr(prefix('eyemind:')),
-  file('program.js', [
-    "implies(rdf(C, 'participant', P), rdf(P, 'type', 'Student'))",
-    "implies([rdf(C, 'teacher', P), not(rdf(P, 'type', 'Student'))], rdf(C, 'examiner', P))",
-    "implies([rdf(P, 'spo', Q), rdf(Q, 'spo', R)], rdf(P, 'spo', R))",
-    "implies([rdf(P, 'spo', Q), rdf(X, P, Y)], rdf(X, Q, Y))",
-    "contradiction(rdf('examiner', 'spo', 'spo'))",
-    "contradiction(rdf('examiner', 'spo', 'type'))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "participant", {"@id": "var:P"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "teacher", {"@id": "var:P"}]}, {"call": "not", "args": [{"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}]}], "then": {"call": "rdf", "args": [{"@id": "var:C"}, "examiner", {"@id": "var:P"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:Q"}, "spo", {"@id": "var:R"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:R"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:P"}, {"@id": "var:Y"}]}], "then": {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:Q"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "spo"]}]},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "type"]}]}',
+    ']}',
   ]),
   stdout([]),
 ])
 
 conformance('without the contradiction on spo, a chain makes the negation fail', [
   spec('LS-SPEC.6.4'),
+  args('--to eyemind program.jsonld'),
   exit(1),
   stderr(prefix('eyemind:')),
-  file('program.js', [
-    "implies(rdf(C, 'participant', P), rdf(P, 'type', 'Student'))",
-    "implies([rdf(C, 'teacher', P), not(rdf(P, 'type', 'Student'))], rdf(C, 'examiner', P))",
-    "implies([rdf(P, 'spo', Q), rdf(Q, 'spo', R)], rdf(P, 'spo', R))",
-    "implies([rdf(P, 'spo', Q), rdf(X, P, Y)], rdf(X, Q, Y))",
-    "contradiction(rdf('examiner', 'spo', 'participant'))",
-    "contradiction(rdf('examiner', 'spo', 'type'))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "participant", {"@id": "var:P"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "teacher", {"@id": "var:P"}]}, {"call": "not", "args": [{"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}]}], "then": {"call": "rdf", "args": [{"@id": "var:C"}, "examiner", {"@id": "var:P"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:Q"}, "spo", {"@id": "var:R"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:R"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:P"}, {"@id": "var:Y"}]}], "then": {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:Q"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "participant"]}]},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "type"]}]}',
+    ']}',
   ]),
   stdout([]),
 ])
 
 conformance('without the contradiction on type, a chain makes the negation fail', [
   spec('LS-SPEC.6.4'),
+  args('--to eyemind program.jsonld'),
   exit(1),
   stderr(prefix('eyemind:')),
-  file('program.js', [
-    "implies(rdf(C, 'participant', P), rdf(P, 'type', 'Student'))",
-    "implies([rdf(C, 'teacher', P), not(rdf(P, 'type', 'Student'))], rdf(C, 'examiner', P))",
-    "implies([rdf(P, 'spo', Q), rdf(Q, 'spo', R)], rdf(P, 'spo', R))",
-    "implies([rdf(P, 'spo', Q), rdf(X, P, Y)], rdf(X, Q, Y))",
-    "contradiction(rdf('examiner', 'spo', 'participant'))",
-    "contradiction(rdf('examiner', 'spo', 'spo'))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "participant", {"@id": "var:P"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "teacher", {"@id": "var:P"}]}, {"call": "not", "args": [{"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}]}], "then": {"call": "rdf", "args": [{"@id": "var:C"}, "examiner", {"@id": "var:P"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:Q"}, "spo", {"@id": "var:R"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:R"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:P"}, {"@id": "var:Y"}]}], "then": {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:Q"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "participant"]}]},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "spo"]}]}',
+    ']}',
   ]),
   stdout([]),
 ])
 
 conformance('chain strata run a higher rank only when every lower rank adds nothing', [
   spec('LS-SPEC.6.4, LS-SPEC.8.2'),
-  file('program.js', [
-    "fact(rdf('c1', 'participant', 'ann'), rdf('c1', 'teacher', 'ann'), rdf('c1', 'teacher', 'tim'), rdf('teacher', 'spo', 'staff'))",
-    "implies(rdf(C, 'participant', P), rdf(P, 'type', 'Student'))",
-    "implies([rdf(C, 'teacher', P), not(rdf(P, 'type', 'Student'))], rdf(C, 'examiner', P))",
-    "implies([rdf(P, 'spo', Q), rdf(Q, 'spo', R)], rdf(P, 'spo', R))",
-    "implies([rdf(P, 'spo', Q), rdf(X, P, Y)], rdf(X, Q, Y))",
-    "contradiction(rdf('examiner', 'spo', 'participant'))",
-    "contradiction(rdf('examiner', 'spo', 'spo'))",
-    "contradiction(rdf('examiner', 'spo', 'type'))",
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "rdf", "args": ["c1", "participant", "ann"]}},',
+    '  {"@type": "Fact", "then": {"call": "rdf", "args": ["c1", "teacher", "ann"]}},',
+    '  {"@type": "Fact", "then": {"call": "rdf", "args": ["c1", "teacher", "tim"]}},',
+    '  {"@type": "Fact", "then": {"call": "rdf", "args": ["teacher", "spo", "staff"]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "participant", {"@id": "var:P"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "teacher", {"@id": "var:P"}]}, {"call": "not", "args": [{"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}]}], "then": {"call": "rdf", "args": [{"@id": "var:C"}, "examiner", {"@id": "var:P"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:Q"}, "spo", {"@id": "var:R"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:R"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:P"}, {"@id": "var:Y"}]}], "then": {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:Q"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "participant"]}]},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "spo"]}]},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "type"]}]}',
+    ']}',
   ]),
   stdout([
     '// Conclusions: the facts the program derives, in the order derived.',
@@ -863,16 +1082,23 @@ conformance('chain strata run a higher rank only when every lower rank adds noth
 
 conformance('a contradiction a chain-stratified program relies on still halts it', [
   spec('LS-SPEC.6.4, LS-SPEC.8.5'),
+  args('--to eyemind program.jsonld'),
   exit(65),
-  file('program.js', [
-    "fact(rdf('c1', 'participant', 'ann'), rdf('c1', 'teacher', 'ann'), rdf('c1', 'teacher', 'tim'), rdf('teacher', 'spo', 'staff'), rdf('examiner', 'spo', 'participant'))",
-    "implies(rdf(C, 'participant', P), rdf(P, 'type', 'Student'))",
-    "implies([rdf(C, 'teacher', P), not(rdf(P, 'type', 'Student'))], rdf(C, 'examiner', P))",
-    "implies([rdf(P, 'spo', Q), rdf(Q, 'spo', R)], rdf(P, 'spo', R))",
-    "implies([rdf(P, 'spo', Q), rdf(X, P, Y)], rdf(X, Q, Y))",
-    "contradiction(rdf('examiner', 'spo', 'participant'))",
-    "contradiction(rdf('examiner', 'spo', 'spo'))",
-    "contradiction(rdf('examiner', 'spo', 'type'))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "rdf", "args": ["c1", "participant", "ann"]}},',
+    '  {"@type": "Fact", "then": {"call": "rdf", "args": ["c1", "teacher", "ann"]}},',
+    '  {"@type": "Fact", "then": {"call": "rdf", "args": ["c1", "teacher", "tim"]}},',
+    '  {"@type": "Fact", "then": {"call": "rdf", "args": ["teacher", "spo", "staff"]}},',
+    '  {"@type": "Fact", "then": {"call": "rdf", "args": ["examiner", "spo", "participant"]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "participant", {"@id": "var:P"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:C"}, "teacher", {"@id": "var:P"}]}, {"call": "not", "args": [{"call": "rdf", "args": [{"@id": "var:P"}, "type", "Student"]}]}], "then": {"call": "rdf", "args": [{"@id": "var:C"}, "examiner", {"@id": "var:P"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:Q"}, "spo", {"@id": "var:R"}]}], "then": {"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:R"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "rdf", "args": [{"@id": "var:P"}, "spo", {"@id": "var:Q"}]}, {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:P"}, {"@id": "var:Y"}]}], "then": {"call": "rdf", "args": [{"@id": "var:X"}, {"@id": "var:Q"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "participant"]}]},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "spo"]}]},',
+    '  {"@type": "Contradiction", "and": [{"call": "rdf", "args": ["examiner", "spo", "type"]}]}',
+    ']}',
   ]),
   stdout([
     "// Halted: a contradiction() holds; the facts derived until then, ending with 'false'.",

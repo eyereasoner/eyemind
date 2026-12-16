@@ -1938,8 +1938,11 @@ same exit code. Leaving a clause out keeps the numbering of the other
 clauses, and therefore also their Skolem witnesses.
 
 The report lists each unused clause, in source order, as `unused(line(L),
-Display)`. `L` is the line of the statement, of its `facts_from` call, or
-of the rule that generated it, and `Display` shows the clause as it
+Display)`. In a Logic Script file, `L` is the number of the statement that
+states the clause, or of the rule that generated it, counted from 1. A
+program that has both RDF patterns and a `FactsFrom` statement numbers its
+compiled clauses instead. In a
+program stated in JavaScript it is the line of that statement. `Display` shows the clause as it
 appears in a proof. The command exits with code 0 even when the program
 concludes `'false'`.
 

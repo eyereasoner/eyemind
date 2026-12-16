@@ -3,12 +3,14 @@
 // The chapter as a whole.
 conformance('a generated proof checks and its report lists the checked answers', [
   spec('LS-SPEC.11, LS-SPEC.11.1, LS-SPEC.12'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    "fact(type('socrates', 'human'))",
-    "fact(subclass_of('human', 'mortal'))",
-    'implies([type(S, A), subclass_of(A, B)], type(S, B))',
-    'query(type(X, Y))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "type", "args": ["socrates", "human"]}},',
+    '  {"@type": "Fact", "then": {"call": "subclass_of", "args": ["human", "mortal"]}},',
+    '  {"@type": "Rule", "and": [{"call": "type", "args": [{"@id": "var:S"}, {"@id": "var:A"}]}, {"call": "subclass_of", "args": [{"@id": "var:A"}, {"@id": "var:B"}]}], "then": {"call": "type", "args": [{"@id": "var:S"}, {"@id": "var:B"}]}},',
+    '  {"@type": "Query", "and": [{"call": "type", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "type", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "type('socrates', 'mortal')",
@@ -37,11 +39,13 @@ conformance('a generated proof checks and its report lists the checked answers',
 
 conformance('a step whose bindings are not an object fails', [
   spec('LS-SPEC.11'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -53,11 +57,13 @@ conformance('a step whose bindings are not an object fails', [
 
 conformance('a step whose uses are not an array fails', [
   spec('LS-SPEC.11'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -69,11 +75,13 @@ conformance('a step whose uses are not an array fails', [
 
 conformance('a call table whose answers are not an array fails', [
   spec('LS-SPEC.11'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -85,11 +93,13 @@ conformance('a call table whose answers are not an array fails', [
 
 conformance('a listing whose facts are not an array fails', [
   spec('LS-SPEC.11'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -101,11 +111,14 @@ conformance('a listing whose facts are not an array fails', [
 
 conformance('a question is not instantiated with the final bindings', [
   spec('LS-SPEC.11, LS-SPEC.11.2, LS-SPEC.11.3'),
-  args("--check-proof proof.js --goal 'q(X)' program.js"),
-  file('program.js', [
-    "fact(value('a'), value('b'))",
-    'implied_by(p(X), value(X))',
-    'implied_by(q(X), once(p(X)))',
+  args('--to eyemind --check-proof proof.js --goal "q(X)" program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "value", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "value", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "value", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "once", "args": [{"call": "p", "args": [{"@id": "var:X"}]}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "q('a')",
@@ -130,12 +143,15 @@ conformance('a question is not instantiated with the final bindings', [
 
 conformance('a claim that only the specialized call of once answers fails', [
   spec('LS-SPEC.11, LS-SPEC.11.2, LS-SPEC.11.5'),
-  args("--check-proof proof.js --goal 'q(X)' program.js"),
+  args('--check-proof proof.js --goal "q(X)" program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(value('a'), value('b'))",
-    'implied_by(p(X), value(X))',
-    'implied_by(q(X), once(p(X)))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "value", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "value", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "value", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "once", "args": [{"call": "p", "args": [{"@id": "var:X"}]}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "q('b')",
@@ -147,11 +163,14 @@ conformance('a claim that only the specialized call of once answers fails', [
 // 11.1 What a checked proof establishes.
 conformance('a check report of a valid proof without claims says the questions have no answers', [
   spec('LS-SPEC.11.1, LS-SPEC.12'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
-    "query(r('c'))",
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": ["c"]}], "then": {"call": "r", "args": ["c"]}}',
+    ']}',
   ]),
   file('proof.js', [
     "called(r('c'), [])",
@@ -173,11 +192,14 @@ conformance('a check report of a valid proof without claims says the questions h
 
 conformance('a question without answers is shown by its empty call table', [
   spec('LS-SPEC.11.1, LS-SPEC.11.5, LS-SPEC.12'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
-    "query(r('c'))",
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": ["c"]}], "then": {"call": "r", "args": ["c"]}}',
+    ']}',
   ]),
   file('proof.js', [
     "called(r('c'), [])",
@@ -199,11 +221,14 @@ conformance('a question without answers is shown by its empty call table', [
 
 conformance('a halted proof need not claim every derived fact', [
   spec('LS-SPEC.11.1, LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    'fact(p(1), p(2))',
-    'implies(p(X), q(X))',
-    'contradiction(q(2))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [2]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "q", "args": [2]}]}',
+    ']}',
   ]),
   file('proof.js', [
     "'false'",
@@ -230,11 +255,14 @@ conformance('a halted proof need not claim every derived fact', [
 // 11.2 Original questions.
 conformance('the external goals are the original questions', [
   spec('LS-SPEC.11.2, LS-SPEC.11.5'),
-  args("--check-proof proof.js --goal 'r(X)' program.js"),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
-    'query(p(X))',
+  args('--to eyemind --check-proof proof.js --goal "r(X)" program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "r('a')",
@@ -260,12 +288,15 @@ conformance('the external goals are the original questions', [
 
 conformance('a proof of goals checked without them answers other questions', [
   spec('LS-SPEC.11.2, LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
-    'query(p(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "r('a')",
@@ -276,11 +307,14 @@ conformance('a proof of goals checked without them answers other questions', [
 
 conformance('a proof checked with other goals than it answers fails', [
   spec('LS-SPEC.11.2, LS-SPEC.11.5'),
-  args("--check-proof proof.js --goal 'r('\"'\"'a'\"'\"')' program.js"),
+  args('--check-proof proof.js --goal "r(\'a\')" program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "r('a')",
@@ -291,10 +325,14 @@ conformance('a proof checked with other goals than it answers fails', [
 
 conformance('without goals, the bodies of queries are the original questions', [
   spec('LS-SPEC.11.2, LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    'fact(p(1), p(2), q(2))',
-    'query(p(X), q(X))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [2]}},',
+    '  {"@type": "Fact", "then": {"call": "q", "args": [2]}},',
+    '  {"@type": "Query", "and": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "q", "args": [{"@id": "var:X"}]}], "then": {"call": "and", "args": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "q", "args": [{"@id": "var:X"}]}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'and(p(2), q(2))',
@@ -317,10 +355,12 @@ conformance('without goals, the bodies of queries are the original questions', [
 
 conformance('without goals or queries, the forward heads are the original questions', [
   spec('LS-SPEC.11.2, LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), [q(X), r(X)])',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": [{"call": "q", "args": [{"@id": "var:X"}]}, {"call": "r", "args": [{"@id": "var:X"}]}]}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -351,11 +391,13 @@ conformance('without goals or queries, the forward heads are the original questi
 
 conformance('questions identical up to renaming count once', [
   spec('LS-SPEC.11.2'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'implies(p(Y), q(Y))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:Y"}]}], "then": {"call": "q", "args": [{"@id": "var:Y"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -381,12 +423,14 @@ conformance('questions identical up to renaming count once', [
 
 conformance('a halted proof has no original questions', [
   spec('LS-SPEC.11.2, LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'contradiction(q(X))',
-    'query(p(X))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "q", "args": [{"@id": "var:X"}]}]},',
+    '  {"@type": "Query", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -415,11 +459,14 @@ conformance('a halted proof has no original questions', [
 // 11.3 Answering calls.
 conformance('a call table equal to its expansion checks', [
   spec('LS-SPEC.11.3, LS-SPEC.12'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
-    'query(r(X))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "r('a')",
@@ -445,12 +492,15 @@ conformance('a call table equal to its expansion checks', [
 
 conformance('a call table that leaves out an answer fails', [
   spec('LS-SPEC.11.3'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
-    'query(r(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "r('a')",
@@ -460,12 +510,15 @@ conformance('a call table that leaves out an answer fails', [
 
 conformance('a call table with an answer its expansion lacks fails', [
   spec('LS-SPEC.11.3'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
-    'query(r(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "r('a')",
@@ -476,12 +529,15 @@ conformance('a call table with an answer its expansion lacks fails', [
 
 conformance('a call table with its answers reordered fails', [
   spec('LS-SPEC.11.3'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
-    'query(r(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "r('a')",
@@ -492,12 +548,15 @@ conformance('a call table with its answers reordered fails', [
 
 conformance('a call table that drops a repeated answer fails', [
   spec('LS-SPEC.11.3'),
-  args("--check-proof proof.js --goal 'q(1)' program.js"),
+  args('--check-proof proof.js --goal "q(1)" program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1), s(1))',
-    'implied_by(q(X), p(X))',
-    'implied_by(q(X), s(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [1]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "s", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -507,11 +566,14 @@ conformance('a call table that drops a repeated answer fails', [
 
 conformance('a call table keeps the repeated answers of its expansion', [
   spec('LS-SPEC.11.3'),
-  args("--check-proof proof.js --goal 'q(1)' program.js"),
-  file('program.js', [
-    'fact(p(1), s(1))',
-    'implied_by(q(X), p(X))',
-    'implied_by(q(X), s(X))',
+  args('--to eyemind --check-proof proof.js --goal "q(1)" program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [1]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "s", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -535,12 +597,15 @@ conformance('a call table keeps the repeated answers of its expansion', [
 
 conformance('a call without a call table cannot be established', [
   spec('LS-SPEC.11.3'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
-    'query(r(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "r('a')",
@@ -550,11 +615,14 @@ conformance('a call without a call table cannot be established', [
 
 conformance('a call table answers only a call identical to its own', [
   spec('LS-SPEC.11.3'),
-  args("--check-proof proof.js --goal 'r('\"'\"'a'\"'\"')' program.js"),
+  args('--check-proof proof.js --goal "r(\'a\')" program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "r('a')",
@@ -564,9 +632,12 @@ conformance('a call table answers only a call identical to its own', [
 
 conformance('a call to a relation defined by source facts needs no table', [
   spec('LS-SPEC.11.3, LS-SPEC.12'),
-  args("--check-proof proof.js --goal 'p(X)' program.js"),
-  file('program.js', [
-    'fact(p(1), p(2))',
+  args('--to eyemind --check-proof proof.js --goal "p(X)" program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [2]}}',
+    ']}',
   ]),
   file('proof.js', [
     'p(1)',
@@ -591,10 +662,13 @@ conformance('a call to a relation defined by source facts needs no table', [
 
 conformance('a table of a relation defined by source facts is unused', [
   spec('LS-SPEC.11.3, LS-SPEC.11.6'),
-  args("--check-proof proof.js --goal 'p(X)' program.js"),
+  args('--check-proof proof.js --goal "p(X)" program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1), p(2))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [2]}}',
+    ']}',
   ]),
   file('proof.js', [
     'p(1)',
@@ -605,10 +679,12 @@ conformance('a table of a relation defined by source facts is unused', [
 
 conformance('a call table that depends on itself fails', [
   spec('LS-SPEC.11.3'),
-  args("--check-proof proof.js --goal 'p(1)' program.js"),
+  args('--check-proof proof.js --goal "p(1)" program.jsonld'),
   exit(2),
-  file('program.js', [
-    'implied_by(p(X), p(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'called(p(1), [])',
@@ -617,11 +693,13 @@ conformance('a call table that depends on itself fails', [
 
 conformance('call tables that depend on each other in a cycle fail', [
   spec('LS-SPEC.11.3'),
-  args("--check-proof proof.js --goal 'p(1)' program.js"),
+  args('--check-proof proof.js --goal "p(1)" program.jsonld'),
   exit(2),
-  file('program.js', [
-    'implied_by(p(X), q(X))',
-    'implied_by(q(X), p(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "BackwardRule", "and": [{"call": "q", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'called(p(1), [])',
@@ -631,12 +709,15 @@ conformance('call tables that depend on each other in a cycle fail', [
 
 conformance('a listing that leaves out a derived fact is not closed', [
   spec('LS-SPEC.11.3'),
-  args("--check-proof proof.js --goal 'r(X)' program.js"),
+  args('--check-proof proof.js --goal "r(X)" program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1), p(2))',
-    'implies(p(X), q(X))',
-    'implied_by(r(X), q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [2]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "q", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'r(1)',
@@ -649,12 +730,14 @@ conformance('a listing that leaves out a derived fact is not closed', [
 
 conformance('a listed fact that is not ground fails without inspection', [
   spec('LS-SPEC.11.3'),
-  args("--check-proof proof.js --goal 'r(X)' program.js"),
+  args('--check-proof proof.js --goal "r(X)" program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'implied_by(r(X), q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "q", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'r(1)',
@@ -667,12 +750,14 @@ conformance('a listed fact that is not ground fails without inspection', [
 
 conformance('a listed fact of another relation fails', [
   spec('LS-SPEC.11.3'),
-  args("--check-proof proof.js --goal 'r(X)' program.js"),
+  args('--check-proof proof.js --goal "r(X)" program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'implied_by(r(X), q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "q", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'r(1)',
@@ -685,11 +770,13 @@ conformance('a listed fact of another relation fails', [
 
 conformance('once over a derived relation with one answer has certified answer order', [
   spec('LS-SPEC.11.3, LS-SPEC.11.4'),
-  args("--check-proof proof.js --goal 'first(X)' program.js"),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'implied_by(first(X), once(q(X)))',
+  args('--to eyemind --check-proof proof.js --goal "first(X)" program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "once", "args": [{"call": "q", "args": [{"@id": "var:X"}]}]}], "then": {"call": "first", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'first(1)',
@@ -716,11 +803,14 @@ conformance('once over a derived relation with one answer has certified answer o
 
 conformance('a sorted collection of ground items over derived facts checks', [
   spec('LS-SPEC.11.3'),
-  args("--check-proof proof.js --goal 'all(L)' program.js"),
-  file('program.js', [
-    'fact(s(2), s(1))',
-    'implies(s(X), p(X))',
-    'implied_by(all(L), findall_sorted(X, p(X), L))',
+  args('--to eyemind --check-proof proof.js --goal "all(L)" program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [2]}},',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "s", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "findall_sorted", "args": [{"@id": "var:X"}, {"call": "p", "args": [{"@id": "var:X"}]}, {"@id": "var:L"}]}], "then": {"call": "all", "args": [{"@id": "var:L"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'all([1, 2])',
@@ -748,13 +838,17 @@ conformance('a sorted collection of ground items over derived facts checks', [
 
 conformance('a table of a tabled call may consult itself', [
   spec('LS-SPEC.11.3'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    "tabled('path', 2)",
-    "fact(edge('a', 'b'), edge('b', 'a'), edge('c', 'c'))",
-    'implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])',
-    'implied_by(path(X, Y), edge(X, Y))',
-    "query(path('a', Y))",
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Tabled", "call": "path", "arity": 2},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["a", "b"]}},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["b", "a"]}},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["c", "c"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Z"}]}, {"call": "edge", "args": [{"@id": "var:Z"}, {"@id": "var:Y"}]}], "then": {"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "edge", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Query", "and": [{"call": "path", "args": ["a", {"@id": "var:Y"}]}], "then": {"call": "path", "args": ["a", {"@id": "var:Y"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "path('a', 'a')",
@@ -782,14 +876,18 @@ conformance('a table of a tabled call may consult itself', [
 
 conformance('an answer of a tabled call that rests only on itself fails', [
   spec('LS-SPEC.11.3, LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "tabled('path', 2)",
-    "fact(edge('a', 'b'), edge('b', 'a'), edge('c', 'c'))",
-    'implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])',
-    'implied_by(path(X, Y), edge(X, Y))',
-    "query(path('a', Y))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Tabled", "call": "path", "arity": 2},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["a", "b"]}},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["b", "a"]}},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["c", "c"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Z"}]}, {"call": "edge", "args": [{"@id": "var:Z"}, {"@id": "var:Y"}]}], "then": {"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "edge", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Query", "and": [{"call": "path", "args": ["a", {"@id": "var:Y"}]}], "then": {"call": "path", "args": ["a", {"@id": "var:Y"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "path('a', 'a')",
@@ -804,14 +902,18 @@ conformance('an answer of a tabled call that rests only on itself fails', [
 
 conformance('a table of a tabled call that leaves out an answer fails', [
   spec('LS-SPEC.11.3'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "tabled('path', 2)",
-    "fact(edge('a', 'b'), edge('b', 'a'), edge('c', 'c'))",
-    'implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])',
-    'implied_by(path(X, Y), edge(X, Y))',
-    "query(path('a', Y))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Tabled", "call": "path", "arity": 2},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["a", "b"]}},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["b", "a"]}},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["c", "c"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Z"}]}, {"call": "edge", "args": [{"@id": "var:Z"}, {"@id": "var:Y"}]}], "then": {"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "edge", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Query", "and": [{"call": "path", "args": ["a", {"@id": "var:Y"}]}], "then": {"call": "path", "args": ["a", {"@id": "var:Y"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "path('a', 'b')",
@@ -823,14 +925,18 @@ conformance('a table of a tabled call that leaves out an answer fails', [
 
 conformance('a table of a tabled call out of the standard order fails', [
   spec('LS-SPEC.11.3'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "tabled('path', 2)",
-    "fact(edge('a', 'b'), edge('b', 'a'), edge('c', 'c'))",
-    'implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])',
-    'implied_by(path(X, Y), edge(X, Y))',
-    "query(path('a', Y))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Tabled", "call": "path", "arity": 2},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["a", "b"]}},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["b", "a"]}},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["c", "c"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Z"}]}, {"call": "edge", "args": [{"@id": "var:Z"}, {"@id": "var:Y"}]}], "then": {"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "edge", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Query", "and": [{"call": "path", "args": ["a", {"@id": "var:Y"}]}], "then": {"call": "path", "args": ["a", {"@id": "var:Y"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "path('a', 'a')",
@@ -843,14 +949,18 @@ conformance('a table of a tabled call out of the standard order fails', [
 
 conformance('a table of a tabled call that repeats an answer fails', [
   spec('LS-SPEC.11.3'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "tabled('path', 2)",
-    "fact(edge('a', 'b'), edge('b', 'a'), edge('c', 'c'))",
-    'implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])',
-    'implied_by(path(X, Y), edge(X, Y))',
-    "query(path('a', Y))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Tabled", "call": "path", "arity": 2},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["a", "b"]}},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["b", "a"]}},',
+    '  {"@type": "Fact", "then": {"call": "edge", "args": ["c", "c"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Z"}]}, {"call": "edge", "args": [{"@id": "var:Z"}, {"@id": "var:Y"}]}], "then": {"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "edge", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}], "then": {"call": "path", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}},',
+    '  {"@type": "Query", "and": [{"call": "path", "args": ["a", {"@id": "var:Y"}]}], "then": {"call": "path", "args": ["a", {"@id": "var:Y"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "path('a', 'a')",
@@ -863,12 +973,14 @@ conformance('a table of a tabled call that repeats an answer fails', [
 
 conformance('the table of a ground tabled call that lists only the call is established by replay', [
   spec('LS-SPEC.11.3, LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    "tabled('r', 1)",
-    'fact(r(0))',
-    'implied_by(r(N), [r(M), is(N, add(M, 1))])',
-    'query(r(3))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Tabled", "call": "r", "arity": 1},',
+    '  {"@type": "Fact", "then": {"call": "r", "args": [0]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "r", "args": [{"@id": "var:M"}]}, {"call": "is", "args": [{"@id": "var:N"}, {"call": "add", "args": [{"@id": "var:M"}, 1]}]}], "then": {"call": "r", "args": [{"@id": "var:N"}]}},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": [3]}], "then": {"call": "r", "args": [3]}}',
+    ']}',
   ]),
   file('proof.js', [
     'r(3)',
@@ -896,12 +1008,14 @@ conformance('the table of a ground tabled call that lists only the call is estab
 
 conformance('the table of a ground tabled call whose answer rests on itself fails', [
   spec('LS-SPEC.11.3, LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "tabled('p', 1)",
-    'implied_by(p(X), p(X))',
-    "query(p('a'))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Tabled", "call": "p", "arity": 1},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "p", "args": ["a"]}], "then": {"call": "p", "args": ["a"]}}',
+    ']}',
   ]),
   file('proof.js', [
     "p('a')",
@@ -912,12 +1026,14 @@ conformance('the table of a ground tabled call whose answer rests on itself fail
 
 conformance('the table of a ground tabled call whose answer has no step fails', [
   spec('LS-SPEC.11.3, LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "tabled('p', 1)",
-    'implied_by(p(X), p(X))',
-    "query(p('a'))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Tabled", "call": "p", "arity": 1},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "p", "args": ["a"]}], "then": {"call": "p", "args": ["a"]}}',
+    ']}',
   ]),
   file('proof.js', [
     "p('a')",
@@ -927,10 +1043,13 @@ conformance('the table of a ground tabled call whose answer has no step fails', 
 
 conformance('overlapping questions each need their own call table', [
   spec('LS-SPEC.11.3, LS-SPEC.11.5'),
-  args("--check-proof proof.js --goal 'r(X)' --goal 'r('\"'\"'a'\"'\"')' program.js"),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
+  args('--to eyemind --check-proof proof.js --goal "r(X)" --goal "r(\'a\')" program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "r('a')",
@@ -957,11 +1076,14 @@ conformance('overlapping questions each need their own call table', [
 
 conformance('an overlapping question without its own call table fails', [
   spec('LS-SPEC.11.3, LS-SPEC.11.5'),
-  args("--check-proof proof.js --goal 'r(X)' --goal 'r('\"'\"'a'\"'\"')' program.js"),
+  args('--check-proof proof.js --goal "r(X)" --goal "r(\'a\')" program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "r('a')",
@@ -972,24 +1094,29 @@ conformance('an overlapping question without its own call table fails', [
 
 conformance('a proof without claims needs the call table of its question', [
   spec('LS-SPEC.11.3, LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
-    "query(r('c'))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": ["c"]}], "then": {"call": "r", "args": ["c"]}}',
+    ']}',
   ]),
   file('proof.js', [
   ]),
 ])
 
-conformance("-c checks a collection over a derived relation with one answer", [
-  spec("LS-SPEC.11.3, LS-SPEC.12, README.command-line"),
-  args("-c program.js"),
-  file('program.js', [
-    "fact(a(1))",
-    "implies(a(X), b(X))",
-    "implies(findall(X, b(X), L), all(L))",
+conformance('-c checks a collection over a derived relation with one answer', [
+  spec('LS-SPEC.11.3, LS-SPEC.12, README.command-line'),
+  args('--to eyemind -c program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "a", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}], "then": {"call": "b", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "findall", "args": [{"@id": "var:X"}, {"call": "b", "args": [{"@id": "var:X"}]}, {"@id": "var:L"}]}], "then": {"call": "all", "args": [{"@id": "var:L"}]}}',
+    ']}',
   ]),
   stdout([
     '// Checked answers: these follow from the input program and are every answer of its questions.',
@@ -1011,11 +1138,13 @@ conformance("-c checks a collection over a derived relation with one answer", [
 // 11.4 Replaying derived facts.
 conformance('each listed fact replays its recorded firing', [
   spec('LS-SPEC.11.4, LS-SPEC.12'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'implies(q(X), r(X))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "q", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1046,12 +1175,14 @@ conformance('each listed fact replays its recorded firing', [
 
 conformance('a step citing another rule fails', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'implies(p(X), r(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1067,12 +1198,14 @@ conformance('a step citing another rule fails', [
 
 conformance('a step of a listed fact citing a backward rule fails', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'implied_by(q(X), p(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1084,11 +1217,14 @@ conformance('a step of a listed fact citing a backward rule fails', [
 
 conformance('a step whose uses are not the body instance fails', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1), p(2))',
-    'implies(p(X), q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [2]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1102,11 +1238,13 @@ conformance('a step whose uses are not the body instance fails', [
 
 conformance('a step whose bindings give a variable another value fails', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1118,11 +1256,13 @@ conformance('a step whose bindings give a variable another value fails', [
 
 conformance('a step whose bindings name a variable the rule lacks fails', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1134,11 +1274,15 @@ conformance('a step whose bindings name a variable the rule lacks fails', [
 
 conformance('a variable shared by two goals cannot take two values', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1), r(1), r(2))',
-    'implies([p(X), r(X)], q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "r", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "r", "args": [2]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "r", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1150,13 +1294,15 @@ conformance('a variable shared by two goals cannot take two values', [
 
 conformance('derived facts supporting each other only through a cycle fail', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(s(1))',
-    'implies(s(X), p(X))',
-    'implies(p(X), q(X))',
-    'implies(q(X), p(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "s", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "q", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'p(1)',
@@ -1176,10 +1322,14 @@ conformance('derived facts supporting each other only through a cycle fail', [
 
 conformance('once replays its first answer', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    'fact(go(1), p(1), p(2))',
-    'implies([go(N), once(p(X))], first(X))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "go", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [2]}},',
+    '  {"@type": "Rule", "and": [{"call": "go", "args": [{"@id": "var:N"}]}, {"call": "once", "args": [{"call": "p", "args": [{"@id": "var:X"}]}]}], "then": {"call": "first", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'first(1)',
@@ -1205,11 +1355,15 @@ conformance('once replays its first answer', [
 
 conformance('once that uses a later answer fails', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(go(1), p(1), p(2))',
-    'implies([go(N), once(p(X))], first(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "go", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [2]}},',
+    '  {"@type": "Rule", "and": [{"call": "go", "args": [{"@id": "var:N"}]}, {"call": "once", "args": [{"call": "p", "args": [{"@id": "var:X"}]}]}], "then": {"call": "first", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'first(1)',
@@ -1223,11 +1377,14 @@ conformance('once that uses a later answer fails', [
 
 conformance('a negation that does not hold fails', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1), q(1))',
-    'implies([p(X), not(q(X))], ok(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "q", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "not", "args": [{"call": "q", "args": [{"@id": "var:X"}]}]}], "then": {"call": "ok", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'ok(1)',
@@ -1239,11 +1396,13 @@ conformance('a negation that does not hold fails', [
 
 conformance('arithmetic is computed, not accepted', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(n(4))',
-    'implies([n(X), is(Y, mul(X, 2))], double(X, Y))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "n", "args": [4]}},',
+    '  {"@type": "Rule", "and": [{"call": "n", "args": [{"@id": "var:X"}]}, {"call": "is", "args": [{"@id": "var:Y"}, {"call": "mul", "args": [{"@id": "var:X"}, 2]}]}], "then": {"call": "double", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'double(4, 8)',
@@ -1257,11 +1416,13 @@ conformance('arithmetic is computed, not accepted', [
 
 conformance('a control step replays the side of the disjunction it uses', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    'fact(a(1))',
-    'implies(a(X), b(X))',
-    'implies([a(X), or(q(X), b(X))], c(X))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "a", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}], "then": {"call": "b", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}, {"call": "or", "args": [{"call": "q", "args": [{"@id": "var:X"}]}, {"call": "b", "args": [{"@id": "var:X"}]}]}], "then": {"call": "c", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'b(1)',
@@ -1294,12 +1455,14 @@ conformance('a control step replays the side of the disjunction it uses', [
 
 conformance('a control step using a side that does not hold fails', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(a(1))',
-    'implies(a(X), b(X))',
-    'implies([a(X), or(q(X), b(X))], c(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "a", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}], "then": {"call": "b", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}, {"call": "or", "args": [{"call": "q", "args": [{"@id": "var:X"}]}, {"call": "b", "args": [{"@id": "var:X"}]}]}], "then": {"call": "c", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'b(1)',
@@ -1317,12 +1480,14 @@ conformance('a control step using a side that does not hold fails', [
 
 conformance('a disjunction over derived facts without its control step fails', [
   spec('LS-SPEC.11.4'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(a(1))',
-    'implies(a(X), b(X))',
-    'implies([a(X), or(q(X), b(X))], c(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "a", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}], "then": {"call": "b", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "a", "args": [{"@id": "var:X"}]}, {"call": "or", "args": [{"call": "q", "args": [{"@id": "var:X"}]}, {"call": "b", "args": [{"@id": "var:X"}]}]}], "then": {"call": "c", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'b(1)',
@@ -1339,12 +1504,15 @@ conformance('a disjunction over derived facts without its control step fails', [
 
 conformance('a halted claim with a forged step fails', [
   spec('LS-SPEC.11.4, LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1), p(2))',
-    'implies(p(X), q(X))',
-    'contradiction(q(1))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [2]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "q", "args": [1]}]}',
+    ']}',
   ]),
   file('proof.js', [
     'q(2)',
@@ -1358,11 +1526,13 @@ conformance('a halted claim with a forged step fails', [
 // 11.5 Deciding the claims.
 conformance('a check report of a valid halted proof says its claims follow from a halted program', [
   spec('LS-SPEC.11.5, LS-SPEC.12'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'contradiction(q(X))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "q", "args": [{"@id": "var:X"}]}]}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1390,12 +1560,15 @@ conformance('a check report of a valid halted proof says its claims follow from 
 
 conformance('a claim that is no answer fails', [
   spec('LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
-    'query(r(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "r('a')",
@@ -1407,12 +1580,15 @@ conformance('a claim that is no answer fails', [
 
 conformance('a claim that is no instance of a question fails', [
   spec('LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
-    'query(r(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "r('a')",
@@ -1424,11 +1600,14 @@ conformance('a claim that is no instance of a question fails', [
 
 conformance('a proof that leaves out an answer fails, though the claims follow', [
   spec('LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'query(p(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "Query", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "p('a')",
@@ -1437,10 +1616,13 @@ conformance('a proof that leaves out an answer fails, though the claims follow',
 
 conformance('a claim may repeat an answer', [
   spec('LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'query(p(X))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "Query", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "p('a')",
@@ -1467,10 +1649,13 @@ conformance('a claim may repeat an answer', [
 
 conformance('claims may come in another order than the answers', [
   spec('LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'query(p(X))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "Query", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "p('b')",
@@ -1495,10 +1680,12 @@ conformance('claims may come in another order than the answers', [
 
 conformance('a specialization of a universal answer fails', [
   spec('LS-SPEC.11.5'),
-  args("--check-proof proof.js --goal 'p(X)' program.js"),
+  args('--check-proof proof.js --goal "p(X)" program.jsonld'),
   exit(2),
-  file('program.js', [
-    "implied_by(p(X), 'true')",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "BackwardRule", "and": ["true"], "then": {"call": "p", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "p('a')",
@@ -1508,10 +1695,12 @@ conformance('a specialization of a universal answer fails', [
 
 conformance('a universal claim for a specific answer fails', [
   spec('LS-SPEC.11.5'),
-  args("--check-proof proof.js --goal 'p(X)' program.js"),
+  args('--check-proof proof.js --goal "p(X)" program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'))",
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}}',
+    ']}',
   ]),
   file('proof.js', [
     'p(A)',
@@ -1520,9 +1709,11 @@ conformance('a universal claim for a specific answer fails', [
 
 conformance('a universal claim identical up to renaming to its answer checks', [
   spec('LS-SPEC.11.5'),
-  args("--check-proof proof.js --goal 'p(X, Y)' program.js"),
-  file('program.js', [
-    "implied_by(p(X, Y), 'true')",
+  args('--to eyemind --check-proof proof.js --goal "p(X, Y)" program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "BackwardRule", "and": ["true"], "then": {"call": "p", "args": [{"@id": "var:X"}, {"@id": "var:Y"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'p(Q, R)',
@@ -1546,10 +1737,13 @@ conformance('a universal claim identical up to renaming to its answer checks', [
 
 conformance('when the conclusions are derived facts, a source fact is no required answer', [
   spec('LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    'fact(p(1), s(2))',
-    'implies(s(X), p(X))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [2]}},',
+    '  {"@type": "Rule", "and": [{"call": "s", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'p(2)',
@@ -1575,11 +1769,15 @@ conformance('when the conclusions are derived facts, a source fact is no require
 
 conformance('when the conclusions are derived facts, a derived fact left out fails', [
   spec('LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1), s(2), s(3))',
-    'implies(s(X), p(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [2]}},',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [3]}},',
+    '  {"@type": "Rule", "and": [{"call": "s", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'p(2)',
@@ -1592,12 +1790,15 @@ conformance('when the conclusions are derived facts, a derived fact left out fai
 
 conformance('a proof without claims fails when the question has answers', [
   spec('LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    "fact(p('a'), p('b'))",
-    'implied_by(r(X), p(X))',
-    'query(r(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["b"]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "r", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     "called(r(A), [r('a'), r('b')])",
@@ -1606,11 +1807,13 @@ conformance('a proof without claims fails when the question has answers', [
 
 conformance('a halted proof replays each claim', [
   spec('LS-SPEC.11.5, LS-SPEC.12'),
-  args('--check-proof proof.js program.js'),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'contradiction(q(X))',
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "q", "args": [{"@id": "var:X"}]}]}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1636,14 +1839,16 @@ conformance('a halted proof replays each claim', [
   ]),
 ])
 
-conformance("a halted proof's false without its step fails", [
+conformance('a halted proof\'s false without its step fails', [
   spec('LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'contradiction(q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "q", "args": [{"@id": "var:X"}]}]}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1652,14 +1857,16 @@ conformance("a halted proof's false without its step fails", [
   ]),
 ])
 
-conformance("a halted proof's false citing an ordinary rule fails", [
+conformance('a halted proof\'s false citing an ordinary rule fails', [
   spec('LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'contradiction(q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "q", "args": [{"@id": "var:X"}]}]}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1671,12 +1878,14 @@ conformance("a halted proof's false citing an ordinary rule fails", [
 
 conformance('a halted claim that is not derived fails', [
   spec('LS-SPEC.11.5'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'contradiction(q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "q", "args": [{"@id": "var:X"}]}]}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1690,11 +1899,13 @@ conformance('a halted claim that is not derived fails', [
 // 11.6 Nothing unused.
 conformance('a step the check does not follow fails', [
   spec('LS-SPEC.11.6'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1707,11 +1918,13 @@ conformance('a step the check does not follow fails', [
 
 conformance('a call table the check does not consult fails', [
   spec('LS-SPEC.11.6'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',
@@ -1724,13 +1937,15 @@ conformance('a call table the check does not consult fails', [
 
 conformance('a listing the check does not consult fails', [
   spec('LS-SPEC.11.6'),
-  args('--check-proof proof.js program.js'),
+  args('--check-proof proof.js program.jsonld'),
   exit(2),
-  file('program.js', [
-    'fact(p(1))',
-    'implies(p(X), q(X))',
-    'implies(p(X), s(X))',
-    'query(q(X))',
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "s", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "q", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
   ]),
   file('proof.js', [
     'q(1)',

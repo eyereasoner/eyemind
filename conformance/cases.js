@@ -15,7 +15,7 @@ class Case {
     this.path = path;
     this.line = line;
     this.spec = '';
-    this.args = 'program.js';
+    this.args = 'program.jsonld';
     this.exit = 0;
     this.stderr = null; // null: not checked; 'empty', 'nonempty', 'json' or 'prefix ...'
     this.stdoutMode = 'exact';

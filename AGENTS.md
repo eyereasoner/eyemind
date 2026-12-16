@@ -173,8 +173,9 @@ goals, and keep error messages specific and user-facing text direct.
   `stream_messages` runs that way and saves only its output; its files
   `NAME-shacl-in.ttl` and `NAME-shacl-out.ttl` are given with `--shacl-in`
   and `--shacl-out`, also in the playground.
-- `conformance/`: black-box language and proof cases from LS-SPEC.md, in its
-  JavaScript notation (01–12) and its JSON-LD notation (15–23), plus
+- `conformance/`: black-box language and proof cases from LS-SPEC.md, whose
+  programs are Logic Script files in JSON-LD (01–23), cases of the optional JavaScript
+  notation in `98-javascript-notation.js`, run through `script-cli.js`, plus
   implementation interface checks tagged `README.` with the headings of the book's command-line reference.
   Every suite has one case file per chapter of its specification, numbered as the
   chapter (`11-proof-checking.js`), holding each case in the chapter of its first
