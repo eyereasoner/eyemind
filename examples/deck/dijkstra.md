@@ -40,7 +40,7 @@ its distance so that the proof can reconstruct the settled paths.
 
 ## What we tell eyemind: the map
 
-The program is a JSON-LD document whose `statements` start with the map:
+The Logic Script file is a JSON-LD document whose `statements` start with the map:
 
 ```json
 {

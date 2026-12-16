@@ -49,7 +49,7 @@ which of the doubled multiples to add.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. The first three define
 multiplication:
 

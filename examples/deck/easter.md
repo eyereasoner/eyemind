@@ -32,7 +32,7 @@ needing a table of dates.
 
 ## What we tell eyemind: the recipe
 
-The program is a JSON-LD document, a list of `statements`. The first is the
+The Logic Script file is a JSON-LD document, a list of `statements`. The first is the
 recipe, shown here without the three long calculations in its middle:
 
 ```json

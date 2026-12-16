@@ -46,7 +46,7 @@ The picture already shows every result; the rest of this deck explains why.
 
 ## What we tell eyemind
 
-The program is a JSON-LD document with a list of `statements`, each with a
+The Logic Script file is a JSON-LD document with a list of `statements`, each with a
 `@type` that says what kind of statement it is. It has four parts:
 
 - **The operator's terms**, as 15 small statements, *triples* (facts 3–17).

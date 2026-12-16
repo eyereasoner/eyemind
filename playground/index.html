@@ -154,7 +154,7 @@
           <a href="conformance">Logic Script</a>
           <a href="conformance?suite=le">Logical English</a>
           <a href="conformance?suite=pl">Prolog</a>
-          <a href="conformance?suite=ls-jsonld">Logic Script</a>
+          <a href="conformance?suite=ls-jsonld">Logic Script (JSON-LD)</a>
         </div></details>
         <a href="../BOOK">Book</a>
         <a href="https://github.com/eyereasoner/eyemind">Repository ↗</a>
@@ -1013,7 +1013,7 @@
         ...Object.fromEntries(Object.entries(leLanguages).map(([code, { name }]) => [code, name])) };
       const formatGroups = { jsonld: 'Logic Script', pl: 'Prolog', n3: 'Notation3', srl: 'SPARQL RL', rq: 'SPARQL',
         ru: 'SPARQL Update' };
-      // A JSON-LD program is Logic Script; an RDF profile example with an
+      // A Logic Script file uses JSON-LD; an RDF profile example with an
       // output contract runs RDF.
       const profiles = ['owl2rl', 'skos', 'qudt', 'shacl', 'odrl'];
       const groupOf = (entry) => {

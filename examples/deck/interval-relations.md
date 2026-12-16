@@ -48,7 +48,7 @@ Times are in minutes after midnight: 600 is 10:00, 720 is 12:00.
 { "@type": "Fact", "then": { "call": "end_duration", "args": ["j", 960, 60] } },
 ```
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. A `Fact` states its `then`
 as true; a `call` names a relation and its `args` are its arguments. So a
 runs 10:00–12:00 and h 09:00–16:00. Slot i starts at 16:00 and lasts 120

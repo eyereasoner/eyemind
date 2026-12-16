@@ -12,7 +12,7 @@
 //                            rule set, its base graph
 //   .n3                      Notation3, compiled to an LS program
 //   .srl                     a SPARQL 1.2 RL rule set, compiled to one
-//   .jsonld                     Logic Script programs or RDF data
+//   .jsonld                     Logic Script files or RDF data
 //   .rq                      a SPARQL 1.2 query, compiled to one over the
 //                            dataset of the RDF inputs
 //   .ru                      a SPARQL Update request over the RDF inputs
@@ -67,8 +67,8 @@ export function isProgramDocument(text) {
 function notAProgram(name) {
   const where = name === '<stdin>' ? 'standard input' : name;
   return new EyemindError(/\.js$/i.test(name)
-    ? `${where}: a Logic Script program is a JSON-LD document of type Program, such as a .jsonld file; JavaScript programs are not read`
-    : `${where}: not an input eyemind reads; a Logic Script program is a JSON-LD document of type Program`);
+    ? `${where}: a Logic Script file uses JSON-LD with type Program, such as a .jsonld file; JavaScript programs are not read`
+    : `${where}: not an input eyemind reads; a Logic Script file uses JSON-LD with type Program`);
 }
 
 // What a file holds, including a SPARQL Update request in a .ru file.
@@ -176,9 +176,10 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   const unsupported = kinds.findIndex((kind, k) => kind === null && !((odrl || profiles.length) && inputs[k][1] === '<stdin>'));
   if (unsupported !== -1) throw notAProgram(inputs[unsupported][1]);
   const baseOf = (name) => base ?? io?.fileIri?.(name) ?? null;
+  const loadDocument = documentLoader(io);
   const rdf = (text, name, k, preserveNamedGraphs = false) => messageInputs?.get(name) ??
     (isLog(text, name) ? parseRdfMessages : parseRdf)(text, {
-      format: rdfFormat(name) ?? 'trig', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io), preserveNamedGraphs,
+      format: rdfFormat(name) ?? 'trig', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument, preserveNamedGraphs,
     });
   // An RDF input as a dataset: a streamed message is its own quads, and a
   // whole RDF Message Log replays in the default graph, as its envelopes and
@@ -248,26 +249,22 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const source = inputs.filter((_, k) => kinds[k] === 'rdf').map(([, name]) => name).join(', ');
     return compilePl(inputs.filter((_, k) => kinds[k] === 'pl'), io, { data: data.quads, source });
   }
-  // With an RDF profile a JSON-LD program is an output contract, and --odrl
+  // With an RDF profile a Logic Script file is an output contract, and --odrl
   // reads RDF snapshots only.
   if (kinds.includes('ls-jsonld') && !profiles.length && !odrl) {
     if (kinds.some((kind) => kind !== 'ls-jsonld' && kind !== 'rdf')) {
-      throw new EyemindError('a JSON-LD program runs with other JSON-LD programs and RDF data, not with other program formats');
+      throw new EyemindError('a Logic Script file cannot be combined with a different rule language in one run');
     }
     const data = graphs();
     const ordered = orderedLsJsonDataset(data.quads);
     const sources = [[`facts_from({ text: ${JSON.stringify(rdfDocument(ordered))} })\n`, '<RDF data>']];
-    const facts = [], library = new Set(), files = [];
-    let rdfQueries = false, termQueries = false;
+    const files = [];
     for (const [k, [text, name]] of inputs.entries()) {
       if (kinds[k] !== 'ls-jsonld') continue;
-      const compiled = compileJsonLdRules(text, { filename: name, base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io), patterns: files.at(-1)?.patterns ?? 0 });
+      const compiled = compileJsonLdRules(text, { filename: name, base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument, patterns: files.at(-1)?.patterns ?? 0 });
       files.push(Object.assign(compiled, { name }));
-      for (const fact of compiled.facts) facts.push(fact);
-      for (const name of compiled.library) library.add(name);
-      rdfQueries ||= compiled.rdfQueries;
-      termQueries ||= compiled.termQueries;
     }
+    const library = new Set(files.flatMap((file) => [...file.library]));
     const generalized = files.some((file) => file.generalized);
     if (library.size) {
       for (const file of files) {
@@ -288,11 +285,11 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     if (files.some((file) => file.rdfChecks)) sources.push([LS_JSONLD_RDF_CHECKS, '<JSON-LD RDF positions>']);
     if (files.some((file) => file.graphTerms)) sources.push([LS_JSONLD_GRAPH_TERMS, '<JSON-LD graph terms>']);
     if (library.size) sources.push([`${libraryText(library)}\n`, '<JSON-LD RDF functions>']);
-    if (rdfQueries) sources.push(["query(result_rdf(S, P, O, G))\n", '<JSON-LD queries>']);
-    if (termQueries) sources.push(["query(ls_result(T))\n", '<JSON-LD queries>']);
+    if (files.some((file) => file.rdfQueries)) sources.push(["query(result_rdf(S, P, O, G))\n", '<JSON-LD queries>']);
+    if (files.some((file) => file.termQueries)) sources.push(["query(ls_result(T))\n", '<JSON-LD queries>']);
     let text = null;
     return {
-      kind: 'ls-jsonld', program: loadSources(sources, io), prefixes: data.prefixes, compiled: { facts, origins },
+      kind: 'ls-jsonld', program: loadSources(sources, io), prefixes: data.prefixes, compiled: { facts: files.flatMap((file) => file.facts), origins },
       get text() { return text ??= sources.map(([written, , , render]) => written ?? render()).join('\n'); },
     };
   }
@@ -326,7 +323,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
       const read = iri.startsWith('file:') && io?.readFile ? io.readFile(decodeURIComponent(new URL(iri).pathname))
         : /^https?:/.test(iri) && io?.readDocument ? io.readDocument(iri) : null;
       if (read === null) throw new EyemindError(`FROM <${iri}>: no input is a graph of that name, and the document cannot be read`);
-      return parseRdf(read, { format: rdfFormat(path) ?? 'turtle', base: iri, scope: iri, loadDocument: documentLoader(io) }).quads;
+      return parseRdf(read, { format: rdfFormat(path) ?? 'turtle', base: iri, scope: iri, loadDocument }).quads;
     };
     const compiled = loadSparql(text, { base: baseOf(name), filename: name, data, load, service: endpointOf(io), context: srlContext });
     for (const warning of compiled.warnings) io?.stderr?.(`eyemind: warning: ${warning}\n`);
@@ -341,7 +338,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     if (odrl) checkOdrlInput(graph.quads);
     const source = inputs.map(([, n]) => n).join(', ');
     // SHACL shapes as contracts: what messages hold, and what is wanted.
-    const shapes = ([text, name]) => parseRdf(text, { format: rdfFormat(name) ?? 'turtle', base: baseOf(name), loadDocument: documentLoader(io) }).quads;
+    const shapes = ([text, name]) => parseRdf(text, { format: rdfFormat(name) ?? 'turtle', base: baseOf(name), loadDocument }).quads;
     if (shaclOut) graph.wanted = [...graph.wanted ?? [], ...shaclOut.flatMap((input) => shaclOutPatterns(shapes(input), input[1]))];
     graph.planned = Boolean(shaclIn || shaclOut);
     if (shaclIn) {

@@ -174,7 +174,7 @@ all as facts and small rules. Then the heart of it:
 }
 ```
 
-The program is a JSON-LD document, a list of `statements`. A `BackwardRule`
+The Logic Script file is a JSON-LD document, a list of `statements`. A `BackwardRule`
 holds its `then` when every goal of its `and` holds, worked out only when a
 question needs it; a `Rule` is a forward rule: whenever its `and` holds,
 eyemind concludes its `then`. A `call` names a relation and its `args` are

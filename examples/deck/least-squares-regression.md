@@ -37,7 +37,7 @@ them, the same criterion used here to fit a line.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. Five datasets come first,
 facts 1 to 5:
 

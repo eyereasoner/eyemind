@@ -32,7 +32,7 @@ numbers.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. It starts with two facts: a
 birth date, and the date we ask about. Writing the date down (instead of
 reading the computer's clock) means the answer and its proof are the same

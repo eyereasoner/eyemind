@@ -43,7 +43,7 @@ export const tests = {
     const changed = loadInputs([[policy[0].replace('ex:dispatcher', 'ex:traveller'), policy[1]], client]);
     assert.match(proven(changed.program).answers.join(''), /rail\/South.*rail\/post/);
     assert.equal(checkProof(changed.program, result.proof).valid, false);
-    assert.throws(() => loadInputs([client, data]), /requires exactly one LS in JSON-LD program .*policy>, found 0/);
+    assert.throws(() => loadInputs([client, data]), /requires exactly one Logic Script file declaring .*policy>, found 0/);
     assert.throws(() => loadInputs([client, policy, [policy[0], 'other.jsonld']]), /found 2/);
     assert.throws(() => load(client[0].replace('{ "@id": "ex:policy" }', '42')), /needs a program IRI/);
     assert.match(cli(['--explain', ...files]).stdout, /because .*wasAttributedTo> .*dispatcher>/);
@@ -150,7 +150,7 @@ export const tests = {
     assert.throws(() => load('{'), /JSON is malformed/);
     assert.throws(() => load(program({ '@type': 'Tabled', call: 'ls_pattern1', arity: 1 })), /reserved predicate name ls_pattern1/);
     assert.throws(() => load(program(rule({ if: triple }, call('rdf_add', 1, 2, 3)))), /cannot use an RDF function as a head/);
-    assert.throws(() => loadInputs([[program(rule({ if: triple }, triple)), 'rules.jsonld'], ['', 'rules.n3']]), /runs with other JSON-LD programs and RDF data/);
+    assert.throws(() => loadInputs([[program(rule({ if: triple }, triple)), 'rules.jsonld'], ['', 'rules.n3']]), /a Logic Script file cannot be combined with a different rule language in one run/);
   },
 
   'Logic Script table a backward cycle and collect only the reachable answers'() {
@@ -535,7 +535,7 @@ contradiction(edge(X, X))`;
     assert.match(cli([join(dir, 'reader.jsonld')]).stderr, /expected a JSON-LD proof, check report or the conclusions eyemind writes/);
   },
 
-  'a JSON-LD program is an output contract of the RDF profiles'() {
+  'a Logic Script file supplies an output contract of the RDF profiles'() {
     const contract = JSON.stringify({ '@context': [LS_JSONLD_CONTEXT_URL, { ex: EX }], '@type': 'Program', statements: [
       { '@type': 'Query', if: { '@id': 'var:x', '@type': 'ex:B' }, then: { '@id': 'var:x', '@type': 'ex:B' } }] });
     const data = `PREFIX ex: <${EX}> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> ex:a a ex:A . ex:A rdfs:subClassOf ex:B . ex:B rdfs:subClassOf ex:C .`;

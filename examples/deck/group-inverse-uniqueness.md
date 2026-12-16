@@ -40,7 +40,7 @@ for integer addition, rotations of a square, and other groups.
 
 ## What we tell eyemind: the hypothesis
 
-A program is a JSON-LD document with a list of `statements`, each with a
+A Logic Script file is a JSON-LD document with a list of `statements`, each with a
 `@type` that says what kind of statement it is. It starts with six facts:
 
 ```json

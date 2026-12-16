@@ -30,7 +30,7 @@ the model. The binary incrementer demonstrates a small instruction table.
 
 ## What we tell eyemind: the machine
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. The machine is seven facts,
 and the questions are four queries; the first:
 

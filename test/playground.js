@@ -1184,7 +1184,7 @@ query(or(q(X), r(X)))`));
     await ready(lsJsonCount);
     assert.equal(await page.evaluate('location.search'), '?suite=ls-jsonld');
     assert.equal(await page.evaluate("document.getElementById('suite-title').textContent"), 'Logic Script in JSON-LD conformance');
-    assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Logic Script');
+    assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Logic Script (JSON-LD)');
     assert.equal(await page.evaluate("document.getElementById('suite-spec').getAttribute('href')"), '../LS-SPEC#15-json-ld-notation');
     assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => node.textContent.startsWith('References: LS-SPEC.'))"));
     await runSample('isomorphic quotes', lsJsonCount);

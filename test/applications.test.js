@@ -5,7 +5,7 @@ import { loadInputs } from '../src/formats.js';
 import { writeJsonLdRules } from '../src/jsonld-rules.js';
 import { assert } from './helpers.js';
 
-// An example's JSON-LD program, or the test program of that name.
+// An example's Logic Script file, or the test fixture of that name.
 function document(name) {
   const fixture = new URL(`programs/${name}.jsonld`, import.meta.url);
   return JSON.parse(readFileSync(existsSync(fixture) ? fixture : new URL(`../examples/${name}.jsonld`, import.meta.url), 'utf8'));

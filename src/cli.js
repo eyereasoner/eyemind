@@ -18,14 +18,15 @@ import { translateRuleSet } from './srl-construct.js';
 import { SyntaxErrorWithLocation } from './srl-tokenizer.js';
 
 export const HELP = `Usage: eyemind [OPTION ...] [FILE-OR-URL ...]
-Logic Script (LS) programs are JSON-LD documents of type Program.
+Logic Script (LS) files use JSON-LD with type Program.
 Forward rules run to a fixpoint.
 Files and URLs are read by extension, a URL without one by its media type:
 .jsonld as LS (type Program) or RDF data, .ttl, .trig, .nt, .nq,
 .rdf (RDF/XML), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF data,
 .n3 as Notation3, .srl as SPARQL RL, .rq as a SPARQL
 query, .le as Logical English in its declared language, and .pl as Prolog.
-These programs and queries compile to LS.
+eyemind loads the statements in a Logic Script file into a program. It compiles
+other rule languages and queries into Logic Script.
 A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
   -p, --proof             Print a proof of the conclusions
   -c, --prove-and-check   Generate a proof and check it against the input program
@@ -55,10 +56,10 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           json-ld for Logic Script,
                           eyemind otherwise or with --goal. With --proof, --prove-and-check
                           or --check-proof, --to ls-jsonld writes the proof or the check
-                          report as Logic Script
+                          report as JSON-LD
       --all               With RDF or N3 output, write the given data too
       --program           Print the program the inputs compile to; with --to ls-jsonld,
-                          export the supported clauses as Logic Script; with
+                          write the supported clauses to a Logic Script file; with
                           --to rq, translate each rule of a .srl rule set to a
                           SPARQL CONSTRUCT query
       --odrl              Add ODRL validation and evaluation over the RDF inputs, or over
@@ -82,7 +83,7 @@ Source defaults to stdin; multiple files and URLs form one program.
 Exit codes: 0 success, 1 error, 2 invalid proof, 65 contradiction.
 `;
 
-// --program also writes the program as Logic Script, or a rule set's rules as CONSTRUCT queries.
+// --program can write a Logic Script file or a rule set's CONSTRUCT queries.
 const PROGRAM_FORMATS = ['ls-jsonld', 'rq'];
 const LIMITS = { '--max-depth': 'maxDepth', '--max-iterations': 'maxIterations', '--max-inferences': 'maxInferences' };
 const ALIASES = new Map([['-p', '--proof'], ['-c', '--prove-and-check'], ['-v', '--version'], ['-h', '--help']]);

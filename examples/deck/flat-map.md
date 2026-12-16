@@ -35,7 +35,7 @@ join the lists in order.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. These are its facts, its
 rules and the first of its three questions:
 

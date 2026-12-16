@@ -31,7 +31,7 @@ and who owns the zebra. That pair identifies the version used here.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document with a list of `statements`, each with a
+A Logic Script file is a JSON-LD document with a list of `statements`, each with a
 `@type` that says what kind of statement it is. Each house is a term
 `house` whose five `args` are its colour, nationality, pet, drink and
 cigarettes. The variable `{ "@id": "var:Houses" }` is the list of five

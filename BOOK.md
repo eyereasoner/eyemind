@@ -21,20 +21,48 @@ law or a family tree. **Mind** reads them and searches for every answer
 they justify. **Checker** takes Mind's proof and checks each answer, and
 each step behind it, against Quill's rules.
 
-You can write the rules in several languages. Logic Script (LS), eyemind's
-own language, uses JavaScript syntax. Logical English reads like careful
-everyday prose and comes in ten European languages. eyemind also reads a
-pure subset of Prolog, and the languages of the Web of data: Notation3,
-SPARQL queries and rules, SHACL and Logic Script. Each of them is
-translated into Logic Script, so every language gets the same reasoning
-and the same kind of proof. Chapter 3 explains what such a proof does and
-does not establish.
+Write a Logic Script (LS) file in JSON-LD, or use the JavaScript library
+to build a program from facts and rules stated in JavaScript.
+eyemind also compiles Logical English, a pure subset of Prolog, Notation3,
+SPARQL queries and rules, and SHACL shapes into Logic Script. All use the
+same reasoner and proof checker. Logical English reads like careful everyday
+prose and comes in ten European languages. Chapter 3 explains what a proof
+establishes.
 
 Each chapter ends with a historical background that traces where its ideas
 came from. Along the way you will meet Euler's bridges, Alcuin's goat,
 Markov's vowels and Kowalski's work on statutes. The title is a nod to
 Sterling and Shapiro's *The Art of Prolog*, which taught a generation to
 read a rule first as a statement and only then as a computation.
+
+## How eyemind works
+
+<figure>
+<img src="assets/diagrams/eyemind-workflow.svg" alt="How eyemind produces answers and checks proofs" width="560">
+<figcaption aria-hidden="true">How eyemind produces answers and checks proofs</figcaption>
+</figure>
+
+1. **Read the inputs.** A Logic Script file states facts, rules, and questions
+   in JSON-LD. Reading the file gives eyemind the statements it uses for
+   reasoning. eyemind compiles inputs such as Logical English,
+   Prolog, Notation3, and SPARQL into Logic Script. RDF inputs supply data
+   for the program. RDF profiles can add inference or validation rules.
+2. **Find the answers.** Forward rules derive facts from available
+   premises. Backward rules work from a question toward the goals that
+   can answer it. The writer puts the answers into the chosen output
+   format. When requested, the reasoner also records a proof.
+3. **Check the proof.** The checker uses the original program and the
+   proof to verify the claimed answers and the evidence they depend on.
+   It writes a check report. A saved proof can be checked in a separate
+   run with the same inputs.
+
+Try the whole route with the Socrates example after cloning the repository.
+
+```sh
+eyemind --prove-and-check examples/socrates.jsonld examples/data/socrates.jsonld
+```
+
+[Proofs you can check](#3-proofs-you-can-check) · [Command line](#command-line)
 
 ## Getting started
 
@@ -66,6 +94,7 @@ is tested and released.
 
 ## Contents
 
+- [How eyemind works](#how-eyemind-works)
 - [Part I — Reasoning you can check](#part-i--reasoning-you-can-check)
   - [1. A program is a little theory](#1-a-program-is-a-little-theory)
   - [2. What is not there](#2-what-is-not-there)
@@ -97,9 +126,9 @@ is tested and released.
 
 ## 1. A program is a little theory
 
-A program states facts, rules and questions. On the command line and in the
-playground, a Logic Script program is a JSON-LD document of type `Program`.
-Here is the Socrates syllogism using logical terms.
+A program contains facts, rules and questions. The command line and
+playground load those statements from a Logic Script file in JSON-LD with
+type `Program`. Here is the file for the Socrates syllogism.
 
 ```json
 {
@@ -500,17 +529,13 @@ refused. A check report can also be written as JSON, with `--json`.
 ### Proofs as JSON-LD
 
 A proof can also be written as a JSON-LD document, with `--proof --to ls-jsonld`.
-This *LS in JSON-LD proof* holds the same statements in the same order, each term
-written as its canonical text, so it proves exactly what the Logic Script
-proof proves. Because it is JSON-LD, it is also RDF: it can be stored next
-to the data it justifies, queried with SPARQL, or canonicalized and
-hashed. `--check-proof` reads a LS in JSON-LD proof as readily as a Logic Script
-one. It turns the LS in JSON-LD proof back into the Logic Script proof, reading
-every term on its own, so that no text hidden inside a term can change
-the shape of a statement, and then checks that proof as usual. With
-`--to ls-jsonld`, `--prove-and-check` and `--check-proof` write their check
-report as JSON-LD too, with an EARL outcome: `earl:passed` or
-`earl:failed`.
+The JSON-LD document holds the same proof statements in the same order.
+Each term is written in canonical text. The document can be stored with the
+data it justifies, queried with SPARQL, or canonicalized and hashed.
+`--check-proof` reads either serialization. For JSON-LD it parses each term
+separately before checking the proof. With `--to ls-jsonld`,
+`--prove-and-check` and `--check-proof` write a JSON-LD check report with an
+EARL outcome of `earl:passed` or `earl:failed`.
 [Proofs and check reports in Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC#23-json-ld-proofs-and-check-reports)
 
 ### Checking the translation
@@ -1262,18 +1287,18 @@ suite.
 [A TriG named graph](https://eyereasoner.github.io/eyemind/examples/deck/trig-named-graph-n3) ·
 [Notation3 test suite](https://codeberg.org/phochste/notation3tests)
 
-### Logic Script
+### Logic Script in JSON-LD
 
 ![Quill sets out two RDF facts. Mind joins them on Human and concludes that Socrates is Mortal.](assets/book/jsonld-rules/01-socrates.svg)
 
 <p aria-hidden="true"><em>Quill sets out two RDF facts. Mind joins them on Human and concludes that Socrates is Mortal.</em></p>
 
-Logic Script in JSON-LD are rules written in JSON-LD. A rule's patterns look
-just like the data they match, with variables in place of names.
+A rule in a Logic Script file can match an RDF graph. Its patterns use the
+same JSON-LD structure as the data, with variables in place of names.
 
 ### The facts and the rule
 
-The facts, `socrates.jsonld`:
+The facts, in `examples/data/socrates.jsonld`:
 
 ```json
 {
@@ -1289,7 +1314,7 @@ The facts, `socrates.jsonld`:
 }
 ```
 
-The rule, `socrates.jsonld`:
+The rule, in `examples/socrates.jsonld`:
 
 ```json
 {
@@ -1311,7 +1336,7 @@ The rule, `socrates.jsonld`:
 }
 ```
 
-`eyemind socrates.jsonld socrates.jsonld` writes the conclusion as JSON-LD:
+`eyemind examples/socrates.jsonld examples/data/socrates.jsonld` writes the conclusion as JSON-LD:
 
 ```json
 [
@@ -1341,11 +1366,10 @@ decision came about.
 [Train network](https://eyereasoner.github.io/eyemind/examples/deck/train-network) ·
 [Trusted reports](https://eyereasoner.github.io/eyemind/examples/deck/trusted-reports)
 
-`--program --to ls-jsonld` exports a program written in another rule language as
-Logic Script, as far as LS in JSON-LD can express its clauses, and `--proof --to
-ls-jsonld` writes the proof of any run as a LS in JSON-LD proof
-([chapter 3](#proofs-as-json-ld)). The Logic Script conformance suite
-runs in the browser too.
+`--program --to ls-jsonld` writes the compiled Logic Script program as
+JSON-LD when the notation can express its clauses. `--proof --to ls-jsonld`
+writes a proof as JSON-LD. The browser conformance menu has a separate
+**Logic Script (JSON-LD)** entry for this notation.
 [JSON-LD notation in the Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC#15-json-ld-notation)
 
 ### One canonical form
@@ -1775,22 +1799,18 @@ this book writes `eyemind`.
 eyemind [OPTION ...] [FILE-OR-URL ...]
 ```
 
-To migrate a trusted JavaScript program from 0.10, use the 0.10 command to
-export the clauses it states, then run that JSON-LD file with 1.0.
-Regenerate the proof against the exported program so its clause numbers
-refer to the new input.
-
-```sh
-npx --yes eyemind@0.10.15 --program --to ls-jsonld program.js > program.jsonld
-eyemind --prove-and-check program.jsonld
-```
+To migrate a trusted JavaScript program from 0.10, use that version's
+`--program` option with the JSON-LD export format listed by its `--help`.
+Save the export as `program.jsonld` and run
+`eyemind --prove-and-check program.jsonld` with 1.0. The new proof cites the
+clauses of the exported program.
 
 | Option | Meaning |
 | --- | --- |
-| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read. An extensionless URL is read by its media type. A `.jsonld` document of type `Program` is Logic Script, including on standard input. Other `.jsonld` documents, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
-| `-p`, `--proof` | Prints a proof of the conclusions instead of the conclusions themselves: a Logic Script proof, or with `--to ls-jsonld` a LS in JSON-LD proof. |
+| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read. An extensionless URL is read by its media type. A `.jsonld` document of type `Program` supplies Logic Script statements, including on standard input. Other `.jsonld` documents, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
+| `-p`, `--proof` | Prints a proof of the conclusions instead of the conclusions themselves: a Logic Script proof in text, or in JSON-LD with `--to ls-jsonld`. |
 | `-c`, `--prove-and-check` | Makes a proof, checks it, and prints the checked answers together with the check report. |
-| `--check-proof FILE` | Checks a saved proof, a Logic Script proof or a LS in JSON-LD proof, against the program given by the other files. Use `-` to read the proof from standard input. |
+| `--check-proof FILE` | Checks a saved Logic Script proof in text or JSON-LD against the program given by the other files. Use `-` to read the proof from standard input. |
 | `--json` | Prints the check report as JSON. It works only together with a mode that checks a proof. |
 | `--goal GOAL` | Asks a question after forward reasoning has finished. Repeat the option to ask several questions. |
 | `--unused` | Lists the clauses that make no difference to the conclusions. |
@@ -1802,9 +1822,9 @@ eyemind --prove-and-check program.jsonld
 | `--shacl-out FILE` | With an RDF logic profile, keeps only the rules that can conclude the triples that the SHACL shapes in `FILE` describe, together with the rules those depend on, and writes only those triples. |
 | `--stats` | Prints reasoning statistics, as JSON, on standard error. |
 | `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Limit the depth of backward search, the number of forward rounds per stratum, and the number of goals started. [Resource limits](#resource-limits) gives the defaults. |
-| `--to FORMAT` | Chooses the output format: `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (for N3 input only), `le` (Logical English, in the input's language), `pl` (for Prolog input only) or `eyemind`. SELECT and ASK queries write `sparql-json` by default and also accept `sparql-xml`; SELECT also accepts `csv` and `tsv`. SPARQL RL, ODRL, the RDF profiles, CONSTRUCT and DESCRIBE write Turtle by default, and Logic Script writes `json-ld`. Logical English, Prolog and N3 write their own formats by default. Everything else, and any run with `--goal`, writes `eyemind` terms. With `--proof`, `--prove-and-check` or `--check-proof`, `ls-jsonld` writes the proof or the check report as Logic Script. |
+| `--to FORMAT` | Chooses the output format: `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (for N3 input only), `le` (Logical English, in the input's language), `pl` (for Prolog input only) or `eyemind`. SELECT and ASK queries write `sparql-json` by default and also accept `sparql-xml`; SELECT also accepts `csv` and `tsv`. SPARQL RL, ODRL, the RDF profiles, CONSTRUCT and DESCRIBE write Turtle by default, and Logic Script writes `json-ld`. Logical English, Prolog and N3 write their own formats by default. Everything else, and any run with `--goal`, writes `eyemind` terms. With `--proof`, `--prove-and-check` or `--check-proof`, `ls-jsonld` writes the proof or check report in the Logic Script JSON-LD vocabulary. |
 | `--all` | With RDF or N3 output, writes the input data as well as the conclusions. |
-| `--program` | Prints the compiled program in the JavaScript library’s notation. With `--to ls-jsonld`, it exports the clauses Logic Script can express as a runnable JSON-LD program. With `--to rq`, it translates each rule of a `.srl` rule set into a SPARQL `CONSTRUCT` query. |
+| `--program` | Prints the compiled program in the JavaScript library’s notation. With `--to ls-jsonld`, it exports the clauses Logic Script can express in a runnable Logic Script file. With `--to rq`, it translates each rule of a `.srl` rule set into a SPARQL `CONSTRUCT` query. |
 | `--odrl` | Validates and evaluates ODRL policies, over the RDF inputs or over each message together with the other inputs. [Chapter 13](#13-policies-evidence-and-decisions) explains how ODRL combines with the other profiles. |
 | `--owl2rl` | Adds the OWL 2 RL inference rules, including those of RDFS, and reports conflicts in the RDF inputs. |
 | `--qudt` | Converts the supported QUDT and CDT quantities to SI units, recording the source of each value. |
@@ -1828,8 +1848,8 @@ ten seconds and 16 MiB, like a document that `log:semantics` reads. The
 URL it is finally served from, after any redirect, is the base IRI of its
 relative IRIs. With `--stream-messages`, a URL that holds
 a message log is read as its messages arrive, and any other URL is read
-whole as background. A Logic Script program from a URL is run just like
-a local one, so give only URLs you trust.
+whole as background. A Logic Script file read from a URL is loaded and run like
+a local file, so give only URLs you trust.
 
 With `--prove-and-check`, the reasoning limits and `--stats` apply to
 making the proof, and when the proof checks, the command exits with the
@@ -1959,7 +1979,7 @@ answer terms (`conclusions`), the rendered `answers` and `bindings`, the
 the `stats` and the `haltCode`. A run that exceeds a reasoning limit
 throws an `EyemindError`.
 
-For JSON-LD programs, use `loadInputs` from `eyemind/formats`.
+Use `loadInputs` from `eyemind/formats` to read a Logic Script file into a program.
 For JavaScript program sources, use `loadSources([[text, filename], ...],
 io)` with trusted scripts, and pass `nodeIO` from `eyemind/node` to let `facts_from(path)` read
 files. `checkProof(program, document, { goals })` checks a proof and
@@ -1974,11 +1994,10 @@ the source language, pass the run's result and the compiled document to
 proof)` checks a proof and then explains the answers in the document's
 language. `sparqlUpdate(request, { quads, namedGraphs, load })` applies a
 SPARQL Update request to a dataset, calling `load` to resolve the
-documents that the request loads. `proofToLsJson(document)` gives the LS in JSON-LD
-proof of a Logic Script proof document, `lsJsonToProof(text)` the Logic
-Script proof that a LS in JSON-LD proof holds, `isLsJsonProof(text)` whether a text is
-a LS in JSON-LD proof, and `reportToLsJson(report)` the LS in JSON-LD check report of a report
-from `checkProof`.
+documents that the request loads. `proofToLsJson(document)` serializes a
+Logic Script proof as JSON-LD. `lsJsonToProof(text)` reads that serialization
+back into proof text, and `isLsJsonProof(text)` recognizes a JSON-LD proof.
+`reportToLsJson(report)` serializes the report returned by `checkProof`.
 
 ## Format and profile APIs
 

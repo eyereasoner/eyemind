@@ -21,7 +21,7 @@ only for each integer it is given.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. Three facts, one forward
 rule and a query:
 
@@ -88,6 +88,6 @@ node bin/eyemind.js --check-proof examples/proof/squares.jsonld examples/squares
 Add an `integer` fact whose argument is
 `{ "@value": "9007199254740993", "@type": "xsd:integer" }`: its square,
 81129638414606699710187514626049, is computed exactly. An integer beyond
-2^53 is written as an `xsd:integer` value in a JSON-LD program: eyemind
+2^53 is written as an `xsd:integer` value in a Logic Script file: eyemind
 rejects a JSON number that large, which reading JSON may already have
 rounded. Logical English reads `9007199254740993` exactly as written.

@@ -46,7 +46,7 @@ assumes these three faults are the only possible causes.
 
 ## What we tell eyemind
 
-The program is a JSON-LD document: a list of `statements`, each with a
+The Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. First the faults and their
 weights:
 

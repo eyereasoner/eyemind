@@ -42,7 +42,7 @@ exactly `d`.
 
 ## What we tell eyemind
 
-The program is a JSON-LD document: a list of `statements`, each with a
+The Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. Leaving out the rules for
 `columns` and `select` (the `…`), it reads:
 

@@ -1,8 +1,9 @@
 # Logic Script conformance suite
 
 These 401 black-box cases test the
-[JSON-LD notation of Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC#15-json-ld-notation). Each case gives the adapter a `.jsonld` rule document, and most a
-JSON-LD data file, and compares the Logic Script conclusions written with
+[JSON-LD notation of Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC#15-json-ld-notation). Each case supplies a Logic Script file in JSON-LD and, where needed, a
+JSON-LD data file. The suite compares the conclusions of the loaded
+program written with
 `--to eyemind` and the exit code with the expected result. A document the
 specification rejects must fail with a message on standard error and no
 conclusions.

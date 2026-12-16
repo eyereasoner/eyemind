@@ -130,7 +130,7 @@ function rows(text) {
     .map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim().replaceAll('−', '-')));
 }
 
-// A JSON-LD program, loaded as the command line loads it.
+// Load a Logic Script file as the command line loads it.
 const program = (text, name) => loadInputs([[text, `${name}.jsonld`]]).program;
 
 function changed(name, edit, goal) {
@@ -487,7 +487,7 @@ for (const entry of MANIFEST) {
     };
   }
 
-  // A deck of a JSON-LD program shows it as the program writes it.
+  // A deck for a Logic Script file shows the answers the program writes.
   const jsonld = sourceFiles(entry).filter((file) => file.endsWith('.jsonld'));
   if (sourceFiles(entry).some((file) => /^[^/]+\.jsonld$/.test(file))) tests[`${name} deck quotes its program as written`] = () => {
     checkQuotes(name, deck(name), jsonld.map((file) => read(file)).join('\n'));
@@ -560,7 +560,7 @@ for (const entry of MANIFEST) {
         }
         const proofMode = args.some((arg) => ['--proof', '-p', '--check-proof', '--prove-and-check', '-c', '--unused'].includes(arg));
         const explicitFormat = args.includes('--to') ? args[args.indexOf('--to') + 1] : null;
-        // A JSON-LD program answers a --goal with terms, as Logic Script does.
+        // With --goal, the loaded Logic Script program answers with terms.
         const program = args.some((arg) => /^examples\/[^/]+\.jsonld$/.test(arg));
         const native = args.some((arg) => /\.(n3|srl|ls-jsonld|rq|ru|le|pl|ttl)$/.test(arg)) || (program && !args.includes('--goal'));
         if (!proofMode && (native || explicitFormat) && explicitFormat !== 'eyemind') {

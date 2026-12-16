@@ -37,7 +37,7 @@ that uses a measured disturbance.
 
 ## What we tell eyemind
 
-The program is a JSON-LD document: a list of `statements`, each with a
+The Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. First the readings, as
 facts (the program has a few more that no rule uses):
 

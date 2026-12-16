@@ -31,7 +31,7 @@ graph has significance for the audit of that graph.
 
 Each record is a *graph*: a bundle of simple statements (triples, each a
 `triple` term with a subject, a property and a value), kept together as one
-piece of data. The program is a JSON-LD document whose `statements` are its
+piece of data. The Logic Script file is a JSON-LD document whose `statements` are its
 numbered clauses:
 
 ```json

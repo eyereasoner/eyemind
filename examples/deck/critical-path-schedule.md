@@ -33,7 +33,7 @@ there is a tie for what fixes the finishing date.
 
 ## What we tell eyemind: the tasks
 
-The program is a JSON-LD document: a list of `statements`, each with a
+The Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. It starts with the tasks:
 
 ```json

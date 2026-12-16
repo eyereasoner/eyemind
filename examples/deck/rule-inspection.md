@@ -33,7 +33,7 @@ another rule of its own program as data.
 
 ## What we tell eyemind
 
-The program is a JSON-LD document; these are all its `statements`:
+The Logic Script file is a JSON-LD document; these are all its `statements`:
 
 ```json
 { "@type": "Fact", "then": { "call": "a", "args": ["b"] } },

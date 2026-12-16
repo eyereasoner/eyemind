@@ -79,7 +79,7 @@ Related specifications: [Logical English](https://eyereasoner.github.io/eyemind/
 - [13. Conformance](#13-conformance)
 - [14. Security](#14-security)
 - [15. JSON-LD Notation](#15-json-ld-notation)
-- [16. JSON-LD Program Documents](#16-json-ld-program-documents)
+- [16. Logic Script Files](#16-logic-script-files)
   - [16.1 The context](#161-the-context)
   - [16.2 Programs and statements](#162-programs-and-statements)
 - [17. JSON-LD Patterns](#17-json-ld-patterns)
@@ -89,11 +89,11 @@ Related specifications: [Logical English](https://eyereasoner.github.io/eyemind/
   - [17.4 Goals](#174-goals)
   - [17.5 Logical terms](#175-logical-terms)
   - [17.6 Graph terms](#176-graph-terms)
-- [18. Evaluation of JSON-LD Programs](#18-evaluation-of-json-ld-programs)
+- [18. Evaluating the Loaded Program](#18-evaluating-the-loaded-program)
   - [18.1 Rules and queries](#181-rules-and-queries)
   - [18.2 Controls and primitives](#182-controls-and-primitives)
   - [18.3 RDF functions](#183-rdf-functions)
-- [19. Semantics of JSON-LD Programs](#19-semantics-of-json-ld-programs)
+- [19. Meaning of the Loaded Program](#19-meaning-of-the-loaded-program)
   - [19.1 Documents and their datasets](#191-documents-and-their-datasets)
   - [19.2 Terms and interpretations](#192-terms-and-interpretations)
   - [19.3 Solutions](#193-solutions)
@@ -101,7 +101,7 @@ Related specifications: [Logical English](https://eyereasoner.github.io/eyemind/
   - [19.5 Models](#195-models)
   - [19.6 Answers and conclusions](#196-answers-and-conclusions)
   - [19.7 Relation to other languages](#197-relation-to-other-languages)
-- [20. Compilation of JSON-LD Programs](#20-compilation-of-json-ld-programs)
+- [20. Loading Logic Script Files](#20-loading-logic-script-files)
 - [21. Export to JSON-LD](#21-export-to-json-ld)
 - [22. JSON-LD Conclusions](#22-json-ld-conclusions)
 - [23. JSON-LD Proofs and Check Reports](#23-json-ld-proofs-and-check-reports)
@@ -122,8 +122,9 @@ Related specifications: [Logical English](https://eyereasoner.github.io/eyemind/
 
 This specification defines Logic Script's terms, program syntax, semantics,
 evaluation, data documents, proof documents and proof checking.
-Logic Script programs have a JavaScript notation and a [JSON-LD
-notation](#15-json-ld-notation). Conclusions, proofs and check reports
+A Logic Script program is a collection of statements. JavaScript
+statement calls and [Logic Script files in JSON-LD](#15-json-ld-notation)
+both supply statements to that program. Conclusions, proofs and check reports
 are data documents. A reader MUST read their expressions without execution.
 
 The requirements apply to any conforming implementation. The program
@@ -333,7 +334,7 @@ own code point; a valid surrogate pair denotes one supplementary code point.
 
 ### 3.1 Scripts
 
-A Logic Script program consists of one or more non-strict JavaScript scripts.
+One or more non-strict JavaScript scripts can state a Logic Script program.
 Each script may use JavaScript declarations, expressions, functions and control flow to
 construct its clauses. No import is required for the statements and term
 constructors defined here. Clauses are stated in the order their statement
@@ -2035,7 +2036,7 @@ disagrees with this specification, this specification governs.
 ## 14. Security
 
 Programs written as JavaScript scripts execute code and require the
-caller's trust. JSON-LD programs, proofs, reports, goals and
+caller's trust. Logic Script files, proofs, reports, goals and
 `facts_from` input MUST be read as data without executing code. A deployment accepting untrusted documents SHOULD
 bound their size, nesting depth, processing time and memory, in addition to
 the reasoning bounds of [Section 8.3](#83-resource-bounds). A regular expression can take time exponential in
@@ -2045,10 +2046,9 @@ claims described in [Section 11.1](#111-what-a-checked-proof-establishes).
 
 ## 15. JSON-LD Notation
 
-Logic Script programs can be written as JSON-LD, using the Logic Script
-vocabulary.
-A program’s meaning depends on its RDF dataset. Equivalent JSON-LD
-serializations describe the same program.
+A Logic Script file uses the Logic Script vocabulary in JSON-LD. The
+loader interprets its RDF dataset as program statements. Equivalent
+JSON-LD serializations describe the same program.
 
 This specification defines the Logic Script RDF vocabulary. JSON-LD provides the syntax, the context and the conversion to RDF. A processor first
 reads a rule document as ordinary JSON-LD, and only then interprets its
@@ -2066,13 +2066,15 @@ RFC 8174) gives them. When this specification calls something an *error*,
 the processor must stop and report it before it returns any result. How an
 error is worded and shown is up to the implementation.
 
-## 16. JSON-LD Program Documents
+<a id="16-json-ld-program-documents"></a>
 
-A rule document is a JSON-LD document of media type `application/ld+json`.
-Its file extension can be `.jsonld` or `.jsonld`. It holds one program: a list of statements, in
-order. The statements are facts, rules, queries, constraints and table
-declarations. A run takes one or more rule documents, and optionally RDF
-datasets with the data to reason about.
+## 16. Logic Script Files
+
+A Logic Script file is a JSON-LD document with extension `.jsonld` and
+media type `application/ld+json`. It supplies an ordered list of
+statements: facts, rules, queries, constraints and table declarations.
+A run loads one or more such files into a program. Optional RDF inputs
+supply the data to reason about.
 
 This specification writes IRIs with three prefixes:
 
@@ -2203,9 +2205,9 @@ wrapped as `proof_record(Record)`, as in [Section 3.4](#34-statements).
 Use the procedure in [Section 11](#11-proof-checking) to verify a proof
 against its source program.
 
-**Combining programs.** A program can identify itself with an IRI in
-`@id`. Each `ls:requires` value on a program MUST be an IRI identifying
-exactly one program among the supplied rule documents. The processor
+**Combining files.** The `Program` node in a Logic Script file can have
+an IRI in `@id`. Each `ls:requires` value MUST be an IRI identifying the
+`Program` node of exactly one supplied Logic Script file. The processor
 MUST reject a missing or ambiguous requirement. Requirements check
 membership only. They neither retrieve documents nor change their order.
 Mutual requirements are allowed. All documents share the same relations
@@ -2503,14 +2505,14 @@ digit. An implementation rejects the program otherwise.
 - The RDF functions of [Section 18.3](#183-rdf-functions) are provided by the
   compiler. They cannot be heads or table declarations.
 
-**Source relations.** Two read-only goals inspect the supplied LS in JSON-LD
-documents. They MUST NOT be defined in heads or table declarations.
+**Source relations.** Two read-only goals inspect the RDF datasets of the
+supplied Logic Script files. They MUST NOT be defined in heads or table declarations.
 
 - `ls_statement(Program, Index, Statement, Type)` holds for each entry
-  in the program's statements list. The index is a one-based integer.
-  The program and statement are their RDF nodes, including document-scoped
-  blank nodes when unnamed. Type is the statement's type IRI.
-- `ls_source(Program, S, P, O, G)` holds for each quad in the program's
+  in the file's statements list. The index is a one-based integer.
+  `Program` and `Statement` are the corresponding RDF nodes. Unnamed nodes
+  are blank nodes scoped to the file. Type is the statement's type IRI.
+- `ls_source(Program, S, P, O, G)` holds for each quad in the file's
   JSON-LD dataset, including annotations, list cells and pattern graphs.
   The default graph is the LS atom `default_graph`. A `var:` IRI in a
   source quad is an IRI value. Join the object of `ls:if` or `ls:then`
@@ -2646,7 +2648,9 @@ node's graph. This rule makes everything Bob says hold:
 In ordinary `.jsonld` input, a `quote` node is just data: a blank node with
 a `ls:quote` triple, not a graph term.
 
-## 18. Evaluation of JSON-LD Programs
+<a id="18-evaluation-of-json-ld-programs"></a>
+
+## 18. Evaluating the Loaded Program
 
 This section says how a run proceeds: what is derived, in what order, and
 which values a rule can produce.
@@ -2725,9 +2729,11 @@ graph argument whose record is a blank node, each record gives one value,
 so equal values from different records all count. To count distinct terms,
 use an explicit aggregate such as `rdf_count_distinct`.
 
-## 19. Semantics of JSON-LD Programs
+<a id="19-semantics-of-json-ld-programs"></a>
 
-[Section 18](#18-evaluation-of-json-ld-programs) says how a program runs. This section says what
+## 19. Meaning of the Loaded Program
+
+[Section 18](#18-evaluating-the-loaded-program) says how a program runs. This section says what
 it means. In plain words:
 
 - a document stands for the RDF it expands to;
@@ -2744,7 +2750,7 @@ program of statements. LS in JSON-LD follows
 [LS Section 7](#7-semantics),
 over a Herbrand base of quads and logical atoms. For programs with
 operational controls, or goals that depend on what is bound, the compiled LS
-program of [Section 20](#20-compilation-of-json-ld-programs) decides the search and the
+program of [Section 20](#20-loading-logic-script-files) decides the search and the
 results. Graph terms follow the Notation3 semantics of graph terms, as
 defined by the Notation3 Semantics of the W3C Notation 3 Community Group
 and by Arndt and Champin's "Notation3: Graph Terms for RDF".
@@ -2755,8 +2761,8 @@ and by Arndt and Champin's "Notation3: Graph Terms for RDF".
 
 ### 19.1 Documents and their datasets
 
-Two documents that differ only in layout, in their prefix names, or in the
-labels of their blank nodes, are the same program.
+Two files that differ only in layout, prefix names, or blank node labels
+describe the same program.
 
 The meaning of a rule document depends only on the RDF dataset that JSON-LD
 gives it. These do not change it:
@@ -2836,7 +2842,7 @@ when they have the same triples.
 - closed graph terms.
 
 Each RDF term has one representation
-([Section 20](#20-compilation-of-json-ld-programs)). Two RDF terms are the same term
+([Section 20](#20-loading-logic-script-files)). Two RDF terms are the same term
 exactly when they are equal as RDF terms. Matching compares terms, not
 values. `"01"^^xsd:integer` and `"1"^^xsd:integer` are different terms, and
 so are `"1.0"^^xsd:decimal` and `1`; a pattern holding one does not match
@@ -3160,10 +3166,12 @@ the same set however often a rule matched. SPARQL RL states rules as a
 template over a `WHERE` pattern, as a LS in JSON-LD `Rule` does over `if` and `and`,
 and both rank negation after what it depends on.
 
-## 20. Compilation of JSON-LD Programs
+<a id="20-compilation-of-json-ld-programs"></a>
 
-eyemind reads a JSON-LD program as Logic Script statements and uses LS
-evaluation and proof checking. This section says how, for implementers.
+## 20. Loading Logic Script Files
+
+eyemind loads the statements in a Logic Script file into the program
+used for evaluation and proof checking.
 
 **Data.** RDF input quads become `rdf(S, P, O, G)` facts:
 
@@ -3551,7 +3559,7 @@ never takes a blank node of the graph term it matches.
 }
 ```
 
-The example catalog links JSON-LD programs to their answers, checked
+The example catalog links Logic Script files to their answers, checked
 proofs and decks. Many illustrate RDF patterns against companion data. Five of them can be compared
 directly with the examples they port.
 [Examples](https://eyereasoner.github.io/eyemind/examples/)

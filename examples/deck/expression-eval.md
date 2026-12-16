@@ -40,7 +40,7 @@ by first evaluating its children.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document with a list of `statements`, each with a
+A Logic Script file is a JSON-LD document with a list of `statements`, each with a
 `@type` that says what kind of statement it is. Every part of the formula
 gets a name, called a **node**. These are the facts, numbered 1 to 8:
 

@@ -49,7 +49,7 @@ applies level X with base 2, and subtracts 3 again.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. The first one defines A(X, Y):
 
 ```json

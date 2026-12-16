@@ -32,7 +32,7 @@ route finite.
 
 ## What we tell eyemind: the data
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. This one holds 7,698
 airports and 37,505 one-way connections, one statement per line:
 

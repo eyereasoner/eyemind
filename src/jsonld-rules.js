@@ -653,7 +653,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       error('write patterns as JSON-LD graphs in if and then, and ordered goals in and; see LS-SPEC Section 17');
     }
   }
-  if (programs.length !== 1) error('expected one Logic Script Program');
+  if (programs.length !== 1) error('expected one node of type Program in the Logic Script file');
 
   // Graph terms: nodes with a quote field. A graph term may span several
   // graphs, one per item of its quote array, and its level is its quote
@@ -1205,7 +1205,7 @@ export function lsJsonCatalogue(files) {
   for (const file of files) {
     for (const iri of file.requires) {
       const matches = files.filter((other) => identity(other.program) === identity(iri));
-      if (matches.length !== 1) throw new EyemindError(`${file.name}: requires exactly one LS in JSON-LD program <${iri.args[0]}>, found ${matches.length}`);
+      if (matches.length !== 1) throw new EyemindError(`${file.name}: requires exactly one Logic Script file declaring <${iri.args[0]}>, found ${matches.length}`);
     }
   }
   const lines = [];

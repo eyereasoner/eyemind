@@ -48,7 +48,7 @@ and illustrates the geometry of comparing them.
 
 ## What we tell eyemind
 
-The program is a JSON-LD document whose `statements` start with the
+The Logic Script file is a JSON-LD document whose `statements` start with the
 measured coordinates, in centimetres, and the threshold:
 
 ```json

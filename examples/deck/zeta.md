@@ -33,7 +33,7 @@ evaluating the function at complex points.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. Forward rules (`Rule`)
 tabulate what many computations share, once: the factorials
 up to 80 and Borwein's exact sums d₀, …, d₄₀ with their float weights.

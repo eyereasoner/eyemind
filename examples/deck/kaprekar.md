@@ -49,7 +49,7 @@ order ignored) once. Leaving out the ten where all digits are equal (0000,
 
 ## What we tell eyemind
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. One step of the routine is
 a backward rule:
 

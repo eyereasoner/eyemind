@@ -235,8 +235,8 @@ ${body}
   'JavaScript documents given as programs get a format error'() {
     const ran = cli(['test/programs/socrates-proof.js']);
     assert.equal(ran.code, 1);
-    assert.match(ran.stderr, /a Logic Script program is a JSON-LD document of type Program/);
-    assert.match(cli([], "fact(p('a'))\n").stderr, /standard input:.*JSON-LD document of type Program/);
+    assert.match(ran.stderr, /a Logic Script file uses JSON-LD with type Program/);
+    assert.match(cli([], "fact(p('a'))\n").stderr, /standard input:.*JSON-LD with type Program/);
   },
 
   'an option written where a value belongs says the value is missing'() {

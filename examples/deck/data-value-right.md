@@ -60,7 +60,7 @@ components.
 | `individual_enforcement` | enforcing the right oneself, before a court |
 | `value_share` | receiving a share of the value one's data creates |
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. Seven `Fact` statements name
 the components, each with its meaning. Nine more record an existing provision
 with the component it anchors, how far (`"full"` or `"partial"`), and why.

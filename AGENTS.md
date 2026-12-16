@@ -4,8 +4,8 @@ eyemind is a dependency-free reasoner for Logic Script (LS), a rule language
 with JavaScript syntax, forward and backward reasoning, and checkable proofs.
 It reads and writes RDF in every common syntax, and reads Notation3 (N3),
 SPARQL queries and updates, SPARQL RL (SRL), Logic Script in JSON-LD and SHACL.
-Logic Script input programs are JSON-LD documents of type `Program`, saved
-as `.jsonld` files. The JavaScript library also states programs from scripts.
+Logic Script files use JSON-LD with type `Program` and the `.jsonld`
+extension. Loading them supplies statements to the reasoner. The JavaScript library also states programs from scripts.
 LS text conclusions, proofs and check reports are JavaScript expressions that a
 reader turns back into terms without running them. N3, SRL and SPARQL query
 inputs write the same JavaScript proofs, citing the clauses of their compiled
@@ -129,7 +129,7 @@ goals, and keep error messages specific and user-facing text direct.
   styled by `assets/nav.css` and closed and kept on screen by `assets/nav.js`.
 - `examples/`: runnable examples, listed in `examples/manifest.json` with
   their description and halt code. An entry can list its
-  source files in order; one that lists none is the Logic Script program
+  source files in order; one that lists none is the Logic Script file
   `NAME.jsonld`, a JSON-LD document of type `Program`. RDF examples pair Turtle or TriG data in
   `examples/data/` with companion N3 rules directly in `examples/`.
   An RDF profile example is one `.ttl` file directly in `examples/`, named
@@ -142,7 +142,7 @@ goals, and keep error messages specific and user-facing text direct.
   `examples/output/`,
   `examples/proof/` and `examples/check/` hold each one's saved conclusions,
   proof and check report; `examples/deck/` a card deck per example. Outputs
-  use the input format’s default (`.jsonld` for a Logic Script program, `.n3`, `.le`, `.ttl`, or `.srj` for a SPARQL query; `.txt` for the text
+  use the input format’s default (`.jsonld` for a Logic Script input file, `.n3`, `.le`, `.ttl`, or `.srj` for a SPARQL query; `.txt` for the text
   report); proofs and check reports are `.jsonld` for every example. Every file of an example is named after the example, and the
   name of an N3, SRL or SPARQL query example ends in `-n3`, `-srl` or `-rq`: `socrates.jsonld`,
   `socrates-n3.n3` and `socrates-srl.srl` with

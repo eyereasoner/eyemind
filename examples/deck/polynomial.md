@@ -36,7 +36,7 @@ front of each power of x, highest power first. Each number is a **complex
 number**: an ordinary part plus a multiple of *i*. It is written
 `[Real, Imaginary]`; for ordinary numbers the second part is 0.
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. It ends with two queries;
 the first:
 

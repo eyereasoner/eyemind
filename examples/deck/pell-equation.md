@@ -34,7 +34,7 @@ simple case x² − 2y² = 1 to generate one solution from another.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. It starts with six facts:
 
 ```json

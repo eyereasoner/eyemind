@@ -32,7 +32,7 @@ treats the chain declaration as data and uses one rule to follow it.
 
 ## What we tell eyemind: the data
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. It starts with four facts:
 
 ```json

@@ -33,7 +33,7 @@ made out of ordinary Logic Script terms.
 
 ## What we tell eyemind: the data
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. Everything here is written
 as ordinary nested terms: a `call` names a term and its `args` are its
 parts.

@@ -178,7 +178,7 @@ export const tests = {
     assert.ok(checkProof(loaded.program, result.proof).valid);
   },
 
-  'replay loads ordinary RDF facts into a JSON-LD program'() {
+  'replay adds ordinary RDF facts to the loaded Logic Script program'() {
     const js = `query(rdf(S, iri('${MESSAGE_NS}offset'), N, 'default_graph'))`;
     const loaded = loadInputs([[writeJsonLdRules(loadText(js).sources), 'rules.jsonld'], [V + A + 'MESSAGE\n' + A, 'data.trig']]);
     assert.equal(run(loaded.program).answers.length, 2);

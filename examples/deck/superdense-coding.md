@@ -49,7 +49,7 @@ So computing in this theory is ordinary rule-following plus counting.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. This one starts with small
 tables of facts, statements 1 to 17 (most are left out here):
 

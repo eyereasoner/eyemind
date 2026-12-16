@@ -46,7 +46,7 @@ The **syndrome** is **S1 + 2S2 + 4S4**, a number from 0 to 7. Zero means no
 error was found; any other value is the position of the flipped bit, which
 the correction rule flips back.
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. Each statement is one
 numbered **clause**. It starts with the three packets and the bit checks:
 

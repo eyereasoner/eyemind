@@ -51,7 +51,7 @@ the list gets one item shorter, until it is empty.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. These are the six
 statements that define the three jobs:
 

@@ -33,7 +33,7 @@ comfort of the route.
 
 ## What we tell eyemind: the map
 
-The program is a JSON-LD document, a list of `statements`. Four facts give
+The Logic Script file is a JSON-LD document, a list of `statements`. Four facts give
 the possible drives, each written like this:
 
 ```json

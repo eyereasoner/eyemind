@@ -33,7 +33,7 @@ export const tests = {
       assert.match(metadata.description, /reasoner/, path);
     }
     assert.equal(JSON.parse(document('package.json')).name, 'eyemind');
-    assert.match(cli(['--help']).stdout, /Logic Script \(LS\) programs are JSON-LD documents of type Program/);
+    assert.match(cli(['--help']).stdout, /Logic Script \(LS\) files use JSON-LD with type Program/);
     assert.match(document('_layouts/default.html'), /eyemind · Logic Script with checked proofs/);
   },
 
@@ -75,7 +75,7 @@ export const tests = {
         Conformance: [`Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance' : 'conformance')}`,
           `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`,
           `Prolog ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=pl' : 'conformance?suite=pl')}`,
-          `Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=ls-jsonld' : 'conformance?suite=ls-jsonld')}`],
+          `Logic Script (JSON-LD) ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=ls-jsonld' : 'conformance?suite=ls-jsonld')}`],
       }, path);
       assert.match(document(path), /nav\.css/, path);
       assert.match(document(path), /nav\.js/, path);
@@ -419,7 +419,7 @@ ${query.replace('NAME', 'total')} total ${result}.`;
       const languages = { le: 'Logical English', pl: 'Prolog', n3: 'Notation3', srl: 'SPARQL RL', jsonld: 'Logic Script', rq: 'SPARQL', ru: 'SPARQL Update' };
       // An RDF profile example may give a JSON-LD output contract; its input is RDF.
       const profile = ['owl2rl', 'skos', 'qudt', 'shacl', 'odrl'].some((flag) => entry[flag]);
-      const native = files.find((file) => /\.(le|pl|n3|srl|ls-jsonld|rq|ru)$/.test(file) || (!profile && /^[^/]+\.jsonld$/.test(file)));
+      const native = files.find((file) => /\.(le|pl|n3|srl|rq|ru)$/.test(file) || (!profile && /^[^/]+\.jsonld$/.test(file)));
       const code = native?.endsWith('.le') ? leLanguage(document(`examples/${native}`)) : null;
       const input = code === 'nl' ? 'Logisch Nederlands' : leLanguages[code]?.name ?? (native ? languages[native.split('.').at(-1)]
         : files.some((file) => /\.(ttl|trig|nt|nq)$/.test(file)) ? 'RDF' : 'Logic Script');

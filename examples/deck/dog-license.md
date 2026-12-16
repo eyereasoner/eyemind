@@ -34,7 +34,7 @@ see all of an owner's dogs before it can count them.
 
 ## What we tell eyemind
 
-The program is a JSON-LD document; these are all its `statements`:
+The Logic Script file is a JSON-LD document; these are all its `statements`:
 
 ```json
 { "@type": "Fact", "then": { "call": "owns", "args": ["alice", "dog1"] } },

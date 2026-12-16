@@ -53,7 +53,7 @@ ex:obs1 ex:observedBy ex:sensor1 ;
 ex:obs1 ex:debugOnly "drop me 1" .
 ```
 
-`observations-owl2rl.jsonld` is the output contract, a JSON-LD program of
+`observations-owl2rl.jsonld` is the output contract, a Logic Script file with
 seven `Query` statements, one for each kind of triple a message should
 yield:
 

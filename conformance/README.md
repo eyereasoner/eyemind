@@ -22,7 +22,7 @@ and the [Prolog suite](https://eyereasoner.github.io/eyemind/pl-conformance/)
 have their own runners and manifests.
 
 The Logic Script specification cases exercise the JavaScript library notation
-through a suite runner. The released command reads JSON-LD programs as
+through a suite runner. The released command reads Logic Script files as
 described in the [book](https://eyereasoner.github.io/eyemind/BOOK#command-line).
 
 ## Coverage

@@ -66,7 +66,7 @@ export const outputExtension = (entry) => entry.output ??
     sourceFiles(entry).some((file) => file.endsWith('.srl')) ? 'ttl' : 'js');
 // Every file of an example, sources, data and artifacts alike, is named
 // after the example, with the input language's extension in the name.
-// A Logic Script program among an example's files: a .jsonld file in
+// A Logic Script input among an example's files: a .jsonld file in
 // examples/ itself, not a data file under examples/data/.
 export const isProgramFile = (file) => /\.jsonld$/.test(file) || /^[^/]+\.jsonld$/.test(file);
 const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|ls-jsonld|rq|ru|le|pl)$/.test(file) || isProgramFile(file));

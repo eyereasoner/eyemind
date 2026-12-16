@@ -38,7 +38,7 @@ between hours in the same way, at the lowest cost.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document with a list of `statements`, each with a
+A Logic Script file is a JSON-LD document with a list of `statements`, each with a
 `@type` that says what kind of statement it is. The limits and the four
 slots are facts:
 

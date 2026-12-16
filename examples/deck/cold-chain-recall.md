@@ -36,7 +36,7 @@ at each handover in this example check that.
 
 ## What we tell eyemind: the data
 
-The program is a JSON-LD document whose `statements` are numbered from 1,
+The Logic Script file is a JSON-LD document whose `statements` are numbered from 1,
 each one a **clause** of the program. The first eleven are facts:
 
 ```json

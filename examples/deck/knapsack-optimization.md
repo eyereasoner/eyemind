@@ -41,7 +41,7 @@ whole. The example compares combinations of such choices.
 
 ## What we tell eyemind: the data
 
-A program is a JSON-LD document with a list of `statements`, each with a
+A Logic Script file is a JSON-LD document with a list of `statements`, each with a
 `@type` that says what kind of statement it is:
 
 ```json

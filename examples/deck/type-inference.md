@@ -31,7 +31,7 @@ that constraint at work on expressions and their environments.
 
 ## What we tell eyemind: the programs
 
-A program is a JSON-LD document: a list of `statements`, each with a
+A Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. The first six are `Fact`s,
 statements whose `then` is true outright, one per small program:
 

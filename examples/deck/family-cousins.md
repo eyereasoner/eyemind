@@ -48,7 +48,7 @@ common ancestor Adam, and compares those numbers.
 Who is whose parent, where generation 0 starts, and which branch four of the
 grandchildren belong to:
 
-The program is a JSON-LD document: a list of `statements`, each with a
+The Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is.
 
 ```json

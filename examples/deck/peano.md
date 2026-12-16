@@ -46,7 +46,7 @@ arithmetic is used anywhere in this example.
 
 ## What we tell eyemind
 
-The program is a JSON-LD document: a list of `statements`, each with a
+The Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. Three relations are defined
 by a fact and a backward rule each:
 

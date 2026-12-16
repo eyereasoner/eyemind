@@ -57,7 +57,7 @@ results **for research**, only with the patient's **consent**, only
 things are forbidden outright: passing the data on for **marketing**, and
 any use by the **US partner**.
 
-The program is a JSON-LD document: a list of `statements`, each with a
+The Logic Script file is a JSON-LD document: a list of `statements`, each with a
 `@type` that says what kind of statement it is. The policy is stored as
 data: 24 small sentences `t(subject, predicate, object)`, each a `Fact`
 whose `then` `call`s `t` with three `args`, and the conditions of its rules

@@ -35,7 +35,7 @@ with its own illustrative weights.
 
 ## What we tell eyemind: the clauses
 
-The program is a JSON-LD document whose `statements` start with the clauses:
+The Logic Script file is a JSON-LD document whose `statements` start with the clauses:
 
 ```json
 {

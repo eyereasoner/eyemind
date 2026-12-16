@@ -47,7 +47,7 @@ a variable there and treat the property name like any other value.
 
 ## What we tell eyemind
 
-A program is a JSON-LD document with a list of `statements`. This one has
+A Logic Script file is a JSON-LD document with a list of `statements`. This one has
 four facts, one rule and two queries:
 
 ```json
