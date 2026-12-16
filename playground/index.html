@@ -154,7 +154,7 @@
           <a href="conformance">Logic Script</a>
           <a href="conformance?suite=le">Logical English</a>
           <a href="conformance?suite=pl">Prolog</a>
-          <a href="conformance?suite=jrl">JSON-LD Rules</a>
+          <a href="conformance?suite=ls-jsonld">Logic Script</a>
         </div></details>
         <a href="../BOOK">Book</a>
         <a href="https://github.com/eyereasoner/eyemind">Repository ↗</a>
@@ -218,7 +218,7 @@
                 <option value="--prove-and-check">--prove-and-check · Checked answers</option>
                 <option value="--check-proof">--check-proof FILE · Check a saved proof</option>
                 <option value="--unused">--unused · Clauses that make no difference</option>
-                <option value="--explain">--explain · Explain LE or JRL answers</option>
+                <option value="--explain">--explain · Explain LE or LS in JSON-LD answers</option>
                 <option value="--stream-messages">--stream-messages · Independent RDF Messages</option>
               </select>
             </label>
@@ -343,7 +343,7 @@
         const ends = new RegExp(syntaxPhrases(phrases, ['resources', 'scenarios', 'includes', 'states', 'is'], '[ \\t]+'));
         return [code, sentenceTokens(sections, words, ends, locale)];
       }));
-      // JSON, JSON-LD and JSON-LD Rules: a key colored apart from a string
+      // JSON, JSON-LD and Logic Script: a key colored apart from a string
       // value, numbers, and true, false and null.
       const jsonTokens = new RegExp([
         /(?<keyword>"(?:[^"\\\n]|\\.)*"(?=\s*:))/,
@@ -364,7 +364,7 @@
           const code = leLanguage(text);
           return code === 'nl' ? lnTokens : localizedTokens[code] ?? leTokens;
         }
-        if (/\.(?:jsonld|jrl|json|srj)$/.test(filename)) return jsonTokens;
+        if (/\.(?:jsonld|json|srj)$/.test(filename)) return jsonTokens;
         return filename.endsWith('.pl') ? plTokens : jsTokens;
       }
 
@@ -872,7 +872,7 @@
         const name = source.name.trim() || '-';
         const mode = byId('mode').value;
         const defaultOutput = mode === '' && !byId('goal').value.trim();
-        const answerFormat = defaultOutput ? (/\.(?:jrl|jsonld)$/i.test(name) ? 'jsonld' : name.match(/\.(le|pl)$/i)?.[1].toLowerCase()) : undefined;
+        const answerFormat = defaultOutput ? (/\.(?:jsonld)$/i.test(name) ? 'jsonld' : name.match(/\.(le|pl)$/i)?.[1].toLowerCase()) : undefined;
         const jsonReport = byId('json').checked && ['--check-proof', '--prove-and-check'].includes(mode);
         const messages = byId('messages');
         outputName = args.includes('--proof') || args.includes('-p') ? 'proof.js' : 'output.js';
@@ -981,7 +981,7 @@
               else if (stateUrl !== null) applyState(normalizeState(JSON.parse((await fetchSource(stateUrl, '', signal)).text)));
               else {
                 applyState(normalizeState({ source: { name: '-', text: defaultProgram } }));
-                await loadExample(example.replace(/\.(?:js|n3|srl|jrl|jsonld|rq|ttl|trig)$/, ''), signal);
+                await loadExample(example.replace(/\.(?:js|n3|srl|jsonld|rq|ttl|trig)$/, ''), signal);
               }
               sharedLoaded = true;
               setShareStatus('Opened shared playground. Changes save locally.');

@@ -43,11 +43,13 @@ export const tests = {
     const f = fixture();
     try {
       f.put('manifest.ttl', '<> mf:include <core/manifest.ttl>, <branch.ttl>.');
-      f.put('branch.ttl', '<> mf:include (<core/manifest.ttl> <manifest.ttl>).');
+      f.put('branch.ttl', '<> mf:include (<core/manifest.ttl>).');
       assert.equal(shaclCases(f).length, 1);
       assert.equal(shaclCases(f)[0].group, 'core');
       assert.throws(() => shaclResource(SHACL_BASE + '%2e%2e/escape.ttl', f.mirror), /escapes/);
       assert.throws(() => shaclResource('https://unmirrored.example/manifest.ttl', f.mirror), /outside/);
+      f.put('branch.ttl', '<> mf:include <manifest.ttl>.');
+      assert.throws(() => shaclCases(f), /cyclic manifest include/);
       f.put('manifest.ttl', '<> mf:include <missing.ttl>.');
       assert.throws(() => shaclCases(f), /ENOENT/);
     } finally { f.close(); }

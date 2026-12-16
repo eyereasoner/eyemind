@@ -40,7 +40,7 @@ conflict reports are conclusions too; exit code 0 means evaluation completed.
 
 ```sh
 node bin/eyemind.js --qudt examples/quantities-qudt.ttl
-node bin/eyemind.js --qudt --program --to jrl examples/quantities-qudt.ttl > /tmp/quantities-qudt.jsonld
+node bin/eyemind.js --qudt --program --to ls-jsonld examples/quantities-qudt.ttl > /tmp/quantities-qudt.jsonld
 node bin/eyemind.js --to turtle /tmp/quantities-qudt.jsonld
 node bin/eyemind.js --qudt --check-proof examples/proof/quantities-qudt.jsonld examples/quantities-qudt.ttl
 ```

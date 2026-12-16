@@ -26,7 +26,7 @@
 // and a failure names the seed that reproduces it. EYEMIND_PROPERTY_SCALE
 // multiplies the number of cases for a deeper search.
 import { readFileSync } from 'node:fs';
-import { EyemindError, Program, Struct, Var, checkProof, jrlToProof, proofToJrl, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
+import { EyemindError, Program, Struct, Var, checkProof, lsJsonToProof, proofToLsJson, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
 import { apply } from '../src/arith.js';
 import { compareText, identity } from '../src/terms.js';
 import { artifactKinds, artifactPath, loadExample, readManifest, sourceFiles } from '../tools/corpus.js';
@@ -259,14 +259,14 @@ function forgeExample(entry, text, count) {
     if (seen.has(document)) return;
     seen.add(document);
     tried++;
-    // The same forgery as a JRL proof must check exactly as it does here.
-    let viaJrl;
+    // The same forgery as a LS in JSON-LD proof must check exactly as it does here.
+    let viaLsJson;
     try {
-      viaJrl = checkProof(example.program, jrlToProof(proofToJrl(document))).valid;
+      viaLsJson = checkProof(example.program, lsJsonToProof(proofToLsJson(document))).valid;
     } catch (error) {
       if (error instanceof assert.AssertionError) throw error;
       assert.ok(error instanceof EyemindError, `${error.stack}\n${document}`);
-      viaJrl = false;
+      viaLsJson = false;
     }
     let report;
     try {
@@ -275,11 +275,11 @@ function forgeExample(entry, text, count) {
       // A checker error is a rejection too, but it must be one of eyemind's.
       if (error instanceof assert.AssertionError) throw error;
       assert.ok(error instanceof EyemindError, `${error.stack}\n${document}`);
-      assert.equal(viaJrl, false, `its JRL proof was checked\n${document}`);
+      assert.equal(viaLsJson, false, `its LS in JSON-LD proof was checked\n${document}`);
       rejected++;
       return;
     }
-    assert.equal(viaJrl, report.valid, `its JRL proof checks differently\n${document}`);
+    assert.equal(viaLsJson, report.valid, `its LS in JSON-LD proof checks differently\n${document}`);
     if (!report.valid) {
       rejected++;
       return;
@@ -1246,7 +1246,7 @@ const allProofs = process.env.EYEMIND_PROOF_FORGERIES_ALL === '1';
 for (const entry of readManifest()) {
   if ((!allProofs && !proofSamples.has(entry.name)) || !artifactKinds(entry).includes('proof')) continue;
   const path = artifactPath('proof', entry);
-  const text = jrlToProof(readFileSync(path, 'utf8'));
+  const text = lsJsonToProof(readFileSync(path, 'utf8'));
   // Proofs over 200 KB are too slow to mutate many times.
   if (text.length <= 200000) {
     const count = text.length <= 12000 ? 30 : text.length <= 40000 ? 15 : text.length <= 100000 ? 8 : 4;

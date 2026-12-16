@@ -84,6 +84,36 @@ RDF, SPARQL RL, SPARQL query and SPARQL Update release gate. The `--strict` opti
 fails for every non-passing SHACL case.
 Missing resources or malformed manifests fail either mode.
 
+The SPARQL 1.2 RL runner follows the root manifest and uses each case's type
+to select grammar, well-formedness, stratification or evaluation. A negative
+static test must be rejected at its own stage.
+Evaluation runs through the eyemind command's entry point and compares the
+inference graph by RDF graph isomorphism, preserving literal lexical forms
+and datatypes. A normal reasoning run performs every stage. Running full
+validation on the cached 394-case root manifest's static inputs rejects 19
+positive syntax inputs and three positive well-formedness inputs during
+later checks.
+The report also covers the 18 cases from the translation note's manifest.
+
+Run [Patrick Hochstenbach's srltests](https://codeberg.org/phochste/srltests)
+from its checkout with the eyemind source checkout's `bin/eyemind.js`
+available on PATH as `eyemind`.
+
+```sh
+node ./src/tester.js all --reasoner eyemind ./spec/manifest-sparql-rl.ttl
+```
+
+When that checkout's `src/tester.js` and `spec/manifest-sparql-rl.ttl`
+are present, eyemind matches a single rule file under `spec/` to its
+manifest entry and runs the requested static check. Evaluation cases go
+through the ordinary command-line entry point, and srltests compares their
+RDF output with the expected graph.
+
+The Turtle manifest readers follow nested includes and validate RDF lists.
+Missing resources, invalid list links and duplicate W3C test IDs fail the
+run. The SPARQL query and Update suites omit cases marked withdrawn or
+rejected upstream.
+
 Every `npm test` scores the cached SPARQL 1.0, 1.1 and 1.2 query
 manifests listed in [upstream.json](upstream.json). Positive syntax cases
 must parse and negative cases must be rejected for syntax or static

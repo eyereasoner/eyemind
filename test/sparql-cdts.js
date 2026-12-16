@@ -17,7 +17,8 @@ export const CDTS_MANIFESTS = ['list-functions', 'map-functions', 'fold', 'unfol
   .map((dir) => `${CDTS_BASE}${dir}/manifest.ttl`);
 
 export function cdtsCases({ mirror = cachePaths().cdts } = {}) {
-  return sparqlCases({ mirror: join(mirror, CDTS_PATH), manifests: CDTS_MANIFESTS, base: CDTS_BASE });
+  // The upstream ORDER BY manifest lists order-map-03 twice.
+  return sparqlCases({ mirror: join(mirror, CDTS_PATH), manifests: CDTS_MANIFESTS, base: CDTS_BASE, allowRepeatedEntries: true });
 }
 
 export const scoreCdtsCase = scoreSparqlCase;

@@ -2,8 +2,8 @@
 // independently reproduce those artifacts and check their proofs.
 import { readFileSync } from 'node:fs';
 import { basename, isAbsolute, join } from 'node:path';
-import { checkProof, jrlToProof, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
-import { documentTerms } from '../src/jrl-proofs.js';
+import { checkProof, lsJsonToProof, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
+import { documentTerms } from '../src/ls-jsonld-proofs.js';
 import { main } from '../src/cli.js';
 import { leLanguage } from '../src/le-languages.js';
 import { RDF_PROFILES, loadInputs } from '../src/formats.js';
@@ -562,7 +562,7 @@ for (const entry of MANIFEST) {
         const explicitFormat = args.includes('--to') ? args[args.indexOf('--to') + 1] : null;
         // A JSON-LD program answers a --goal with terms, as Logic Script does.
         const program = args.some((arg) => /^examples\/[^/]+\.jsonld$/.test(arg));
-        const native = args.some((arg) => /\.(n3|srl|jrl|rq|ru|le|pl|ttl)$/.test(arg)) || (program && !args.includes('--goal'));
+        const native = args.some((arg) => /\.(n3|srl|ls-jsonld|rq|ru|le|pl|ttl)$/.test(arg)) || (program && !args.includes('--goal'));
         if (!proofMode && (native || explicitFormat) && explicitFormat !== 'eyemind') {
           assert.equal(result.code, entry.halt_code ?? 0, result.stderr);
           const saved = explicitFormat === 'jelly' ? readFileSync(artifactPath('output', entry), 'latin1')
@@ -602,7 +602,7 @@ for (const entry of MANIFEST) {
               }
             }
           } else if (proof) {
-            const saved = jrlToProof(readFileSync(artifactPath('proof', entry), 'utf8'));
+            const saved = lsJsonToProof(readFileSync(artifactPath('proof', entry), 'utf8'));
             const records = (text) => readTerms(text).map(([term]) => write(term));
             assert.deepEqual(records(result.stdout), records(saved));
           }

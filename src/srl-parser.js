@@ -19,6 +19,8 @@ import {
   XSD_DOUBLE,
 } from './srl-term.js';
 
+export class SrlWellFormednessError extends SyntaxErrorWithLocation {}
+
 class Parser {
   constructor(source, options = {}) {
     this.tokens = Array.isArray(source) ? source : tokenize(source, options);
@@ -151,7 +153,10 @@ class Parser {
   bodyBlankNodeVariable(label) {
     if (this.blockLabels) {
       const at = this.blockLabels.get(label);
-      if (at !== undefined && at !== this.block) throw this.error(`the blank node _:${label} is used in two triple pattern blocks of the rule body`);
+      if (at !== undefined && at !== this.block && !this.options.syntaxOnly) {
+        const token = { filename: this.options.filename, ...this.peek() };
+        throw new SrlWellFormednessError(`the blank node _:${label} is used in two triple pattern blocks of the rule body`, token);
+      }
       this.blockLabels.set(label, this.block);
     }
     if (!this.bodyBnodeLabels) this.bodyBnodeLabels = new Map();

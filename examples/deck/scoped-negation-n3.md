@@ -114,7 +114,7 @@ node bin/eyemind.js --check-proof examples/proof/scoped-negation-n3.jsonld examp
 To inspect a fresh compilation:
 
 ```sh
-node bin/eyemind.js --program --to jrl examples/scoped-negation-n3.n3 > /tmp/scoped-negation.jsonld
+node bin/eyemind.js --program --to ls-jsonld examples/scoped-negation-n3.n3 > /tmp/scoped-negation.jsonld
 node bin/eyemind.js --to eyemind /tmp/scoped-negation.jsonld
 ```
 

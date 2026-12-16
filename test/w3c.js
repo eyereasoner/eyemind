@@ -12,14 +12,16 @@
 // result whether its action is inconsistent, under its regime and recognized
 // datatypes: a positive test must, a negative one must not.
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import assert from 'node:assert/strict';
-import { Struct, loadText, write } from '../src/index.js';
+import { EyemindError, Struct, write } from '../src/index.js';
 import { rdfEntails } from '../src/entailment.js';
 import { DEFAULT_GRAPH, parseRdf, rdfFormat, writeRdf } from '../src/rdf.js';
-import { compileRuleSet, parseRuleSet, readRuleSet, reasonSrl } from '../src/srl.js';
+import { compileRuleSet, parseRuleSet, readRuleSet, SrlError } from '../src/srl.js';
 import { BASE_GRAPH, translateRuleSet } from '../src/srl-construct.js';
 import { main } from '../src/cli.js';
+import { SrlWellFormednessError } from '../src/srl-parser.js';
+import { SyntaxErrorWithLocation } from '../src/srl-tokenizer.js';
+import { manifestEntries, mirroredPath, MF, RDF, uri } from './manifest.js';
 import { cachePaths } from '../tools/test-cache.js';
 
 export const W3C_BASE = 'https://w3c.github.io/rdf-tests/';
@@ -44,45 +46,28 @@ export const RDF_MANIFESTS = [
   'rdf/rdf12/rdf-semantics/manifest.ttl',
 ].map((path) => W3C_BASE + path);
 
-const MF = 'http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#';
 const RDFT = 'http://www.w3.org/ns/rdftest#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
-
-const local = (url) => join(MIRROR, ...url.slice(W3C_BASE.length).replace(/#.*$/, '').split('/'));
-const read = (url) => readFileSync(local(url), 'utf8');
+const XSD_BOOLEAN = 'http://www.w3.org/2001/XMLSchema#boolean';
+const read = (url) => readFileSync(mirroredPath(MIRROR, W3C_BASE, url), 'utf8');
 
 // The cases of a manifest, in its entry order.
-export function manifestCases(manifest, { mirror = MIRROR } = {}) {
-  const path = join(mirror, ...manifest.slice(W3C_BASE.length).replace(/#.*$/, '').split('/'));
-  const { quads } = parseRdf(readFileSync(path, 'utf8'), { format: 'turtle', base: manifest });
-  const index = new Map();
-  for (const [s, p, o] of quads) {
-    const k = `${write(s)} ${p.args[0]}`;
-    if (!index.has(k)) index.set(k, []);
-    index.get(k).push(o);
-  }
-  const objects = (s, p) => index.get(`${write(s)} ${p}`) ?? [];
-  const list = (head) => {
-    const items = [];
-    for (let node = head; node && !(node.name === 'iri' && node.args[0] === `${RDF}nil`); node = objects(node, `${RDF}rest`)[0]) {
-      items.push(objects(node, `${RDF}first`)[0]);
-    }
-    return items;
-  };
-  const entries = quads.filter((q) => q[1].args[0] === `${MF}entries`).flatMap((q) => list(q[2]));
-  return entries.map((entry) => {
-    const types = objects(entry, `${RDF}type`).map((t) => t.args[0]);
-    const type = types.find((t) => t.startsWith(RDFT))?.slice(RDFT.length) ?? types.find((t) => t.startsWith(MF))?.slice(MF.length) ?? 'unknown';
-    const name = objects(entry, `${MF}name`)[0]?.args[0] ?? entry.args[0];
-    const result = objects(entry, `${MF}result`)[0];
+export function manifestCases(root, { mirror = MIRROR } = {}) {
+  return manifestEntries([root], (url) => mirroredPath(mirror, W3C_BASE, url)).map(({ entry, manifest, id, objects, one, list }) => {
+    const types = objects(entry, RDF + 'type').map(uri);
+    const type = types.find((t) => t?.startsWith(RDFT))?.slice(RDFT.length) ?? types.find((t) => t?.startsWith(MF))?.slice(MF.length);
+    const name = objects(entry, MF + 'name')[0]?.args[0] ?? id;
+    const action = uri(one(entry, MF + 'action'));
+    if (!type || !action) throw new Error(`invalid RDF test type or action: ${id}`);
+    const result = /EntailmentTest|C14N/.test(type) || (/Eval/.test(type) && !type.includes('Negative'))
+      ? one(entry, MF + 'result') : undefined;
+    // An entailment test's result false is the inconsistency of its action.
+    const inconsistent = result?.name === 'literal' && result.args[1]?.args[0] === XSD_BOOLEAN && ['false', '0'].includes(result.args[0]);
+    if (result && !uri(result) && !(type.endsWith('EntailmentTest') && inconsistent)) throw new Error(`invalid RDF test result: ${id}`);
     return {
-      id: entry.args[0], name, type, manifest,
-      action: objects(entry, `${MF}action`)[0]?.args[0],
-      // An entailment test's result false is the inconsistency of its action.
-      result: result?.name === 'iri' ? result.args[0] : result === undefined ? undefined : false,
+      id, name, type, manifest, action, result: inconsistent ? false : uri(result) ?? undefined,
       ...(type.endsWith('EntailmentTest') ? {
-        regime: objects(entry, `${MF}entailmentRegime`)[0].args[0],
-        datatypes: list(objects(entry, `${MF}recognizedDatatypes`)[0]).map((t) => t.args[0]),
+        regime: one(entry, MF + 'entailmentRegime').args[0],
+        datatypes: list(objects(entry, MF + 'recognizedDatatypes')[0] ?? new Struct('iri', [RDF + 'nil'])).map(uri),
       } : {}),
     };
   });
@@ -102,13 +87,14 @@ const parseUrl = (url, format) => parseRdf(read(url), { format, base: url, scope
 export function runCase(c) {
   const format = formatOf(c.type, c.action);
   if (/NegativeSyntax|NegativeEval/.test(c.type)) {
-    let accepted = true;
+    const source = read(c.action);
     try {
-      parseUrl(c.action, format);
-    } catch {
-      accepted = false;
+      parseRdf(source, { format, base: c.action, scope: c.action });
+    } catch (error) {
+      if (error instanceof EyemindError) return;
+      throw error;
     }
-    if (accepted) throw new Error('accepted, but the test expects a syntax error');
+    throw new Error('accepted, but the test expects a syntax error');
   } else if (/EntailmentTest/.test(c.type)) {
     const action = parseUrl(c.action, rdfFormat(c.action));
     const options = { regime: c.regime, datatypes: c.datatypes };
@@ -199,7 +185,7 @@ export function runManifests(manifests = RDF_MANIFESTS) {
 // also analyze and compile it, and a stratification test loads the compiled
 // program, which eyemind stratifies itself; evaluation tests reason over a
 // rule set and its data and compare the inference graph with the expected
-// one, numeric literals by value.
+// one as an RDF graph.
 export const SRL_BASE = 'https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql-rl/';
 const SRL_MIRROR = cachePaths().srl;
 const SRLT = 'http://www.w3.org/ns/sparql-rl-tests#';
@@ -209,105 +195,112 @@ const SRLT = 'http://www.w3.org/ns/sparql-rl-tests#';
 // IRIs of where they are published.
 export const SRL_TRANSLATIONS_BASE = 'https://w3c.github.io/data-shapes/sparql12-rl/example-translations/';
 export const srlLocal = (url) => (url.startsWith(SRL_TRANSLATIONS_BASE) ? `${SRL_BASE}translations/${url.slice(SRL_TRANSLATIONS_BASE.length)}` : url);
-const srlRead = (url) => readFileSync(join(SRL_MIRROR, ...srlLocal(url).slice(SRL_BASE.length).replace(/#.*$/, '').split('/')), 'utf8');
-
-// A manifest of the SPARQL 1.2 RL suite, indexed by subject and predicate.
-function manifestGraph(url, mirror) {
-  const path = join(mirror, ...srlLocal(url).slice(SRL_BASE.length).replace(/#.*$/, '').split('/'));
-  const { quads } = parseRdf(readFileSync(path, 'utf8'), { format: 'turtle', base: url });
-  const index = new Map();
-  for (const [s, p, o] of quads) {
-    const k = `${write(s)} ${p.args[0]}`;
-    if (!index.has(k)) index.set(k, []);
-    index.get(k).push(o);
-  }
-  const objects = (s, p) => index.get(`${write(s)} ${p}`) ?? [];
-  const list = (head) => {
-    const items = [];
-    for (let node = head; node && !(node.name === 'iri' && node.args[0] === `${RDF}nil`); node = objects(node, `${RDF}rest`)[0]) {
-      items.push(objects(node, `${RDF}first`)[0]);
-    }
-    return items;
-  };
-  const entries = () => quads.filter((q) => q[1].args[0] === `${MF}entries`).flatMap((q) => list(q[2]));
-  return { quads, objects, list, entries };
-}
+const srlPath = (mirror, url) => mirroredPath(mirror, SRL_BASE, srlLocal(url));
+const srlRead = (url) => readFileSync(srlPath(SRL_MIRROR, url), 'utf8');
+const SRL_PHASES = new Map([
+  ['RulesPositiveSyntaxTest', 'syntax'], ['RulesNegativeSyntaxTest', 'syntax'],
+  ['RulesPositiveWellFormednessTest', 'well-formedness'], ['RulesNegativeWellFormednessTest', 'well-formedness'],
+  ['RulesPositiveStratificationTest', 'stratification'], ['RulesNegativeStratificationTest', 'stratification'],
+]);
 
 export function sparqlRlCases({ mirror = SRL_MIRROR } = {}) {
-  const root = `${SRL_BASE}manifest-sparql-rl.ttl`;
-  const graph = (url) => manifestGraph(url, mirror);
-  const top = graph(root);
-  const includes = top.quads.filter((q) => q[1].args[0] === `${MF}include`).flatMap((q) => top.list(q[2])).map((t) => t.args[0]);
+  const roots = [`${SRL_BASE}manifest-sparql-rl.ttl`];
   const translations = `${SRL_TRANSLATIONS_BASE}manifest.ttl`;
-  if (existsSync(join(mirror, 'translations', 'manifest.ttl'))) includes.push(translations);
-  const cases = [];
-  for (const manifest of includes) {
-    const g = graph(manifest);
-    const section = manifest === translations ? 'translations' : manifest.split('/').slice(-2, -1)[0];
-    for (const entry of g.entries()) {
-      const type = g.objects(entry, `${RDF}type`).map((t) => t.args[0]).find((t) => t.startsWith(SRLT));
-      if (!type) continue;
-      const action = g.objects(entry, `${MF}action`)[0];
-      const c = { section, manifest, id: entry.args[0], name: g.objects(entry, `${MF}name`)[0]?.args[0] ?? entry.args[0], type: type.slice(SRLT.length) };
-      if (c.type === 'RulesEvalTest') {
-        c.ruleset = g.objects(action, `${SRLT}ruleset`)[0].args[0];
-        c.data = g.objects(action, `${SRLT}data`).map((t) => t.args[0]);
-        c.result = g.objects(entry, `${MF}result`)[0].args[0];
-      } else if (c.type === 'RulesPositiveTranslationTest') {
-        // The data to compare the queries over shares the rule file's stem.
-        c.action = action.args[0];
-        c.result = g.objects(entry, `${MF}result`)[0].args[0];
-        const stem = c.action.replace(/\.srl$/, '');
-        c.data = [`${stem}-data.ttl`, `${stem}-data.trig`].filter((url) => existsSync(join(mirror, ...srlLocal(url).slice(SRL_BASE.length).split('/'))));
-      } else c.action = action.args[0];
-      cases.push(c);
-    }
-  }
-  return cases;
+  if (existsSync(srlPath(mirror, translations))) roots.push(translations);
+  return readSparqlRlCases(roots, (url) => srlPath(mirror, url));
 }
 
-export function runSparqlRlCase(c) {
+export function readSparqlRlCases(roots, local) {
+  return manifestEntries(roots, local).map(({ entry, id, manifest, objects, one }) => {
+    const types = objects(entry, RDF + 'type').map(uri).filter((t) => t?.startsWith(SRLT));
+    if (types.length !== 1) throw new Error(`expected one SPARQL RL test type: ${id}`);
+    const type = types[0].slice(SRLT.length);
+    const section = manifest === `${SRL_TRANSLATIONS_BASE}manifest.ttl` ? 'translations' : manifest.split('/').slice(-2, -1)[0];
+    const c = { section, manifest, id, name: objects(entry, MF + 'name')[0]?.args[0] ?? id, type };
+    const action = one(entry, MF + 'action');
+    if (type === 'RulesEvalTest') {
+      c.ruleset = uri(one(action, SRLT + 'ruleset'));
+      c.data = objects(action, SRLT + 'data').map(uri);
+      c.result = uri(one(entry, MF + 'result'));
+      if (!c.ruleset || c.data.includes(null) || !c.result) throw new Error(`invalid SPARQL RL evaluation fixtures: ${id}`);
+    } else {
+      c.action = uri(action);
+      if (!c.action) throw new Error(`invalid SPARQL RL action: ${id}`);
+      if (type === 'RulesPositiveTranslationTest') {
+        c.result = uri(one(entry, MF + 'result'));
+        if (!c.result) throw new Error(`invalid SPARQL RL translation result: ${id}`);
+        // The data to compare the queries over shares the rule file's stem.
+        const stem = c.action.replace(/\.srl$/, '');
+        c.data = [`${stem}-data.ttl`, `${stem}-data.trig`].filter((url) => existsSync(local(url)));
+      } else if (!SRL_PHASES.has(type)) {
+        throw new Error(`unsupported SPARQL RL test type ${type}: ${id}`);
+      }
+    }
+    return c;
+  });
+}
+
+export function runSparqlRlCase(c, { mirror = SRL_MIRROR } = {}) {
+  const read = (url) => readFileSync(srlPath(mirror, url), 'utf8');
   if (c.type === 'RulesPositiveTranslationTest') {
     // The rule's query gives the graph the published query gives over the
     // example's data; the text of the queries may differ.
-    const translated = translateRuleSet(readRuleSet(srlRead(c.action), { base: c.action, filename: c.action }));
+    const translated = translateRuleSet(readRuleSet(read(c.action), { base: c.action, filename: c.action }));
     if (translated.length !== 1) throw new Error(`${c.action} holds ${translated.length} rules, not one`);
     if (c.data.length !== 1) throw new Error(`${c.action} has no example data`);
-    const files = { [`data.${c.data[0].slice(c.data[0].lastIndexOf('.') + 1)}`]: srlRead(c.data[0]) };
-    const expected = construct(srlRead(c.result), files);
+    const files = { [`data.${c.data[0].slice(c.data[0].lastIndexOf('.') + 1)}`]: read(c.data[0]) };
+    const expected = construct(read(c.result), files);
     const actual = construct(translated[0], files);
-    if (!isomorphic(actual.map(byValue), expected.map(byValue))) throw new Error(`the translated query gives another graph\n${translated[0]}`);
+    if (!isomorphic(actual, expected)) throw new Error(`the translated query gives another graph\n${translated[0]}`);
     return;
   }
   if (c.type === 'RulesEvalTest') {
-    const data = c.data.flatMap((url) => parseRdf(srlRead(url), { format: 'turtle', base: url, scope: url }).quads);
-    const expected = parseRdf(srlRead(c.result), { format: 'turtle', base: c.result, scope: 'expected' }).quads.map(byValue);
-    const actual = reasonSrl(srlRead(c.ruleset), { base: c.ruleset, filename: c.ruleset, data }).quads.map(byValue);
+    const [ruleset, ...data] = [c.ruleset, ...c.data];
+    const files = new Map([ruleset, ...data].map((url) => [url, read(url)]));
+    const expected = parseRdf(read(c.result), { format: rdfFormat(c.result) ?? 'turtle', base: c.result, scope: 'expected' }).quads;
+    const output = command([...files.keys(), '--to', 'turtle'], (url) => files.get(url) ?? read(url));
+    const actual = parseRdf(output, { format: 'turtle', base: c.ruleset, scope: 'actual' }).quads;
     if (!isomorphic(actual, expected)) {
       const show = (qs) => qs.map((q) => q.slice(0, 3).map((t) => write(t)).join(' ')).sort().join('\n') || '(empty)';
       throw new Error(`the inference graph differs\nexpected:\n${show(expected)}\nactual:\n${show(actual)}`);
     }
     return;
   }
-  const source = srlRead(c.action);
-  const options = { base: c.action, filename: c.action };
-  const attempt = c.type.includes('Syntax')
-    ? () => parseRuleSet(source, options)
-    : () => {
-      const stratification = c.type.includes('Stratification');
-      const { program } = compileRuleSet(readRuleSet(source, { ...options, checkStratification: stratification }));
-      if (stratification) loadText(program, 'compiled.js');
-    };
-  if (/Positive|Eval/.test(c.type)) attempt();
-  else {
-    let accepted = true;
-    try {
-      attempt();
-    } catch {
-      accepted = false;
-    }
-    if (accepted) throw new Error('accepted, but the test expects the rule set to be rejected');
+  const { phase, rejection } = checkSparqlRlStage(c, read);
+  if (c.type.includes('Positive')) {
+    if (rejection) throw rejection;
+  } else if (!rejection) throw new Error(`accepted, but the test expects rejection at ${phase}`);
+}
+
+// Run a static stage and distinguish its rejection from an earlier failure.
+export function checkSparqlRlStage(c, read) {
+  const phase = SRL_PHASES.get(c.type);
+  if (!phase) throw new Error(`unsupported SPARQL RL test type ${c.type}`);
+  const source = read(c.action);
+  const options = { base: c.action, filename: c.action, resolve: read };
+  const syntax = () => parseRuleSet(source, { ...options, syntaxOnly: true });
+  const wellFormed = () => readRuleSet(source, { ...options, checkStratification: false });
+  // A negative case must reach the stage named by its type.
+  if (phase !== 'syntax') syntax();
+  if (phase === 'stratification') wellFormed();
+  const attempt = phase === 'syntax' ? syntax : phase === 'well-formedness' ? wellFormed : () => readRuleSet(source, options);
+  try {
+    attempt();
+  } catch (error) {
+    if ((phase === 'syntax' && error instanceof SyntaxErrorWithLocation) ||
+        (phase === 'well-formedness' && (error instanceof SrlError || error instanceof SrlWellFormednessError)) ||
+        (phase === 'stratification' && error instanceof SrlError)) return { phase, rejection: error };
+    throw error;
   }
+  return { phase, rejection: null };
+}
+
+// Run the CLI over supplied documents without starting a process for each case.
+function command(args, readFile) {
+  const out = [], err = [];
+  const code = main(args, { stdin: () => '', stdout: (text) => out.push(text), stderr: (text) => err.push(text), readFile, fileIri: (name) => URL.canParse(name) ? name : null });
+  if (code !== 0) throw new Error(`eyemind exited with code ${code}: ${err.join('').trim()}`);
+  return out.join('');
 }
 
 // A numeric literal compared by value: 5.0 and 5.00 are one decimal.
@@ -326,13 +319,8 @@ function byValue(quad) {
 // A SPARQL query run by the command line over files given as text; the
 // RDF answer as quads.
 function construct(query, files, scope = 'answer') {
-  const out = [];
-  const err = [];
-  const names = Object.keys(files);
-  const code = main([...names, 'query.rq'], { stdin: () => '', stdout: (text) => out.push(text), stderr: (text) => err.push(text),
-    readFile: (path) => (path === 'query.rq' ? query : files[path]) });
-  if (code !== 0) throw new Error(`the query failed: ${err.join('').trim()}\n${query}`);
-  return parseRdf(out.join(''), { format: 'turtle', scope }).quads;
+  const answer = command([...Object.keys(files), 'query.rq'], (path) => path === 'query.rq' ? query : files[path]);
+  return parseRdf(answer, { format: 'turtle', scope }).quads;
 }
 
 // The rules of an evaluation test translated to CONSTRUCT queries, by the

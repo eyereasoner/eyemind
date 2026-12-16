@@ -24,7 +24,7 @@ import { normalizeGoal } from './goals.js';
 import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
 import { checkProof, checkReport, verdictText } from './proof.js';
 import { readTerm, readTerms } from './reader.js';
-import { documentTerms } from './jrl-proofs.js';
+import { documentTerms } from './ls-jsonld-proofs.js';
 import { EMPTY, EyemindError, Struct, Tail, Var, conjunction, keyName } from './terms.js';
 import { RESERVED_CALLS, RESERVED_WORDS, write } from './writer.js';
 

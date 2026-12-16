@@ -2,7 +2,7 @@
 // check report, its saved proof checks from disk, and a tampered one does not.
 import { readFileSync, readdirSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
-import { checkProof, jrlToProof, publicReport, readTerms, run, write } from '../src/index.js';
+import { checkProof, lsJsonToProof, publicReport, readTerms, run, write } from '../src/index.js';
 import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, checkText, cliOutput, exampleLimits, loadExampleInputs, outputExtension, outputText, proofText, readManifest, sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
 import { RDF_PROFILES } from '../src/formats.js';
@@ -60,7 +60,7 @@ function checkCheck(entry) {
   try {
     const { program } = stateOf(entry);
     const proved = provedOf(entry);
-    const saved = jrlToProof(read(artifactPath('proof', entry)));
+    const saved = lsJsonToProof(read(artifactPath('proof', entry)));
     assert.equal(checkText(proved.proofReport), read(artifactPath('check', entry)), CHANGED('check'));
     // The saved proof, checked from scratch, gives the same report.
     const again = checkProof(program, saved);
@@ -75,9 +75,9 @@ function checkCheck(entry) {
 export const tests = {
   'the manifest covers every source, artifact and deck'() {
     const examples = join(ROOT, 'examples');
-    const sources = readdirSync(examples).filter((name) => /\.(js|n3|srl|jrl|jsonld|rq|ru|le|ln|pl|ttl|trig)$/.test(name));
-    assert.ok(sources.every((file) => !/\.(n3|srl|jrl|rq|ru|ln|pl)$/.test(file) || /-(n3|srl|jrl|rq|ru|ln|pl)\.\1$/.test(file)),
-      'N3, SRL, JRL, SPARQL and Prolog source names repeat the extension, as in NAME-ru.ru');
+    const sources = readdirSync(examples).filter((name) => /\.(js|n3|srl|ls-jsonld|jsonld|rq|ru|le|ln|pl|ttl|trig)$/.test(name));
+    assert.ok(sources.every((file) => !/\.(n3|srl|ls-jsonld|rq|ru|ln|pl)$/.test(file) || /-(n3|srl|ls-jsonld|rq|ru|ln|pl)\.\1$/.test(file)),
+      'N3, SRL, LS_JSONLD, SPARQL and Prolog source names repeat the extension, as in NAME-ru.ru');
     assert.ok(sources.every((file) => !/^(n3-|rdf12-)/.test(file)));
     sources.push(...readdirSync(join(examples, 'data')).map((name) => `data/${name}`));
     assert.deepEqual(sources.sort(), MANIFEST.flatMap(sourceFiles).sort());
@@ -96,8 +96,8 @@ export const tests = {
       const ran = cli(sources);
       assert.equal(ran.code, entry.halt_code ?? 0, ran.stderr);
       assert.equal(ran.stdout, read(artifactPath('output', entry)));
-      assert.equal(cli(['--proof', '--to', 'jrl', ...sources]).stdout, read(artifactPath('proof', entry)));
-      const checked = cli(['--to', 'jrl', '--check-proof', relative(ROOT, artifactPath('proof', entry)), ...sources]);
+      assert.equal(cli(['--proof', '--to', 'ls-jsonld', ...sources]).stdout, read(artifactPath('proof', entry)));
+      const checked = cli(['--to', 'ls-jsonld', '--check-proof', relative(ROOT, artifactPath('proof', entry)), ...sources]);
       assert.equal(checked.code, 0, checked.stderr);
       assert.equal(checked.stdout, read(artifactPath('check', entry)));
     }
@@ -106,7 +106,7 @@ export const tests = {
     for (const name of ['integrity', 'annotation-n3', 'distances-srl', 'socrates-en-le',
       'handicap-card', 'quantities-qudt', 'thesaurus-skos', 'people-shacl']) {
       const entry = MANIFEST.find((item) => item.name === name);
-      const checked = cli(['--prove-and-check', '--to', 'jrl', ...inputs(entry)]);
+      const checked = cli(['--prove-and-check', '--to', 'ls-jsonld', ...inputs(entry)]);
       assert.equal(checked.code, entry.halt_code ?? 0, checked.stderr);
       assert.equal(checked.stdout, read(artifactPath('check', entry)));
     }
@@ -132,7 +132,7 @@ for (const entry of MANIFEST) {
   checkedFormats.add(format);
   tests[`examples/check/${entry.name}.jsonld checked answers agree with the proof and conclusions`] = () => {
     const { answers } = JSON.parse(read(artifactPath('check', entry)));
-    const claims = readTerms(jrlToProof(read(artifactPath('proof', entry)))).map(([term]) => term)
+    const claims = readTerms(lsJsonToProof(read(artifactPath('proof', entry)))).map(([term]) => term)
       .filter((term) => !['step', 'derived', 'called'].includes(term.name));
     assert.deepEqual(answers, claims.map((term) => write(term)));
     const output = read(artifactPath('output', entry));

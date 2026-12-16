@@ -144,7 +144,7 @@ node bin/eyemind.js --check-proof examples/proof/french-cities-n3.jsonld example
 To inspect the compilation:
 
 ```sh
-node bin/eyemind.js --program --to jrl examples/french-cities-n3.n3 > /tmp/french-cities.jsonld
+node bin/eyemind.js --program --to ls-jsonld examples/french-cities-n3.n3 > /tmp/french-cities.jsonld
 node bin/eyemind.js --to eyemind /tmp/french-cities.jsonld
 ```
 

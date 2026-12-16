@@ -2,7 +2,6 @@
 // Report comparison follows the suite's full-compliance rules: top-level
 // results, retained messages, expanded paths and a multiset of results.
 import { readFileSync } from 'node:fs';
-import { resolve, sep } from 'node:path';
 import { run, readTerm, write } from '../src/index.js';
 import { Struct } from '../src/terms.js';
 import { parseRdf } from '../src/rdf.js';
@@ -11,11 +10,10 @@ import { compileRdfLogic } from '../src/rdf-logic.js';
 import { executeShaclRules } from '../src/shacl-rules.js';
 import { shaclOrder } from '../src/shacl-ui.js';
 import { cachePaths } from '../tools/test-cache.js';
+import { graph, manifestEntries, mirroredPath, MF, RDF, uri } from './manifest.js';
 
 export const SHACL_BASE = 'https://w3c.github.io/data-shapes/shacl12-test-suite/tests/';
 export const SHACL_PATH = 'shacl12-test-suite/tests';
-const MF = 'http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const SH = 'http://www.w3.org/ns/shacl#';
 const SHT = 'http://www.w3.org/ns/shacl-test#';
 const RDFS = 'http://www.w3.org/2000/01/rdf-schema#';
@@ -23,69 +21,24 @@ const RDFS = 'http://www.w3.org/2000/01/rdf-schema#';
 const SUPPORTED = new Set(['Core', 'NodeExpr', 'SPARQLValidation', 'SPARQLNodeExpr', 'SPARQLCustomFunctions', 'InferenceRules'].map((n) => SHT + n));
 // The orderings of SHACL UI ordering tests.
 const ORDERINGS = { PresentationOrder: 'presentation', RolePrecedence: 'role', TableColumnOrder: 'columns' };
-const uri = (term) => term?.name === 'iri' ? term.args[0] : null;
 const same = (a, b) => write(a) === write(b);
 
 export function shaclResource(url, mirror = cachePaths().shacl) {
-  if (!url.startsWith(SHACL_BASE)) throw new Error(`SHACL resource outside the cached suite: ${url}`);
-  const path = resolve(mirror, decodeURIComponent(url.slice(SHACL_BASE.length).replace(/#.*$/, '')));
-  if (!path.startsWith(resolve(mirror) + sep)) throw new Error(`SHACL resource escapes the cache: ${url}`);
-  return path;
-}
-
-function graph(quads) {
-  const index = new Map();
-  for (const [s, p, o] of quads) {
-    const key = write(s);
-    if (!index.has(key)) index.set(key, new Map());
-    const properties = index.get(key);
-    if (!properties.has(uri(p))) properties.set(uri(p), []);
-    if (!properties.get(uri(p)).some((t) => same(t, o))) properties.get(uri(p)).push(o);
-  }
-  const objects = (s, p) => index.get(write(s))?.get(p) ?? [];
-  const one = (s, p) => {
-    const values = objects(s, p);
-    if (values.length !== 1) throw new Error(`${write(s)} needs one <${p}>, found ${values.length}`);
-    return values[0];
-  };
-  const list = (head) => {
-    const items = [], seen = new Set();
-    for (let at = head; uri(at) !== RDF + 'nil'; at = one(at, RDF + 'rest')) {
-      if (seen.has(write(at))) throw new Error(`cyclic manifest list at ${write(at)}`);
-      seen.add(write(at)); items.push(one(at, RDF + 'first'));
-    }
-    return items;
-  };
-  const properties = (s) => [...(index.get(write(s)) ?? new Map())].map(([p, objects]) => [p, objects]);
-  return { objects, one, list, properties };
+  return mirroredPath(mirror, SHACL_BASE, url);
 }
 
 export function shaclCases({ mirror = cachePaths().shacl } = {}) {
-  const cases = [], visited = new Set(), ids = new Set();
-  const walk = (manifest) => {
-    if (visited.has(manifest)) return;
-    visited.add(manifest);
-    const { quads } = parseRdf(readFileSync(shaclResource(manifest, mirror), 'utf8'), { base: manifest, scope: manifest });
-    const g = graph(quads);
-    for (const [, p, o] of quads) if (uri(p) === MF + 'include') {
-      for (const item of uri(o) && uri(o) !== RDF + 'nil' ? [o] : g.list(o)) walk(uri(item));
-    }
-    for (const [, p, o] of quads) if (uri(p) === MF + 'entries') for (const entry of g.list(o)) {
-      const id = uri(entry);
-      if (!id || ids.has(id)) throw new Error(`invalid or duplicate SHACL test ID: ${write(entry)}`);
-      ids.add(id);
-      const action = g.one(entry, MF + 'action');
-      const data = g.objects(action, SHT + 'dataGraph').map(uri);
-      const shapes = g.objects(action, SHT + 'shapesGraph').map(uri);
-      const type = g.objects(entry, RDF + 'type').map(uri).find((t) => t?.startsWith(SHT));
-      cases.push({ id, actionNode: action, name: g.objects(entry, MF + 'name')[0]?.args[0] ?? g.objects(entry, RDFS + 'label')[0]?.args[0] ?? id,
-        manifest, group: manifest.slice(SHACL_BASE.length).split('/')[0], type: type?.slice(SHT.length) ?? 'unknown',
-        requires: g.objects(entry, MF + 'requires').map(uri), status: uri(g.objects(entry, MF + 'status')[0]),
-        data, shapes, expected: g.one(entry, MF + 'result') });
-    }
-  };
-  walk(SHACL_BASE + 'manifest.ttl');
-  return cases;
+  return manifestEntries([SHACL_BASE + 'manifest.ttl'], (url) => shaclResource(url, mirror)).map((g) => {
+    const { entry, id, manifest } = g;
+    const action = g.one(entry, MF + 'action');
+    const data = g.objects(action, SHT + 'dataGraph').map(uri);
+    const shapes = g.objects(action, SHT + 'shapesGraph').map(uri);
+    const type = g.objects(entry, RDF + 'type').map(uri).find((t) => t?.startsWith(SHT));
+    return { id, actionNode: action, name: g.objects(entry, MF + 'name')[0]?.args[0] ?? g.objects(entry, RDFS + 'label')[0]?.args[0] ?? id,
+      manifest, group: manifest.slice(SHACL_BASE.length).split('/')[0], type: type?.slice(SHT.length) ?? 'unknown',
+      requires: g.objects(entry, MF + 'requires').map(uri), status: uri(g.objects(entry, MF + 'status')[0]),
+      data, shapes, expected: g.one(entry, MF + 'result') };
+  });
 }
 
 const FIELDS = ['focusNode', 'resultSeverity', 'sourceConstraintComponent', 'sourceShape', 'value'];

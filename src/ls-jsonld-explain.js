@@ -1,4 +1,4 @@
-// Explain a checked JRL claim through the source statements behind its
+// Explain a checked LS in JSON-LD claim through the source statements behind its
 // clauses. Forward steps supply their own premises. For a backward answer
 // recover one matching body from the certificate, with the original call's
 // bindings: asking with the answer already bound could change a control.
@@ -25,7 +25,7 @@ function show(term) {
   }
 }
 
-export function explainJrl({ program, compiled }, document) {
+export function explainLsJson({ program, compiled }, document) {
   const report = checkProof(program, document);
   if (!report.valid) throw new EyemindError(`cannot explain an invalid proof: ${report.failures[0]?.detail ?? 'check failed'}`);
   const { claims, certificate, stepOf } = readProof(document);

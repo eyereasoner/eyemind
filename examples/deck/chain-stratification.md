@@ -30,7 +30,7 @@ out the examiner relation being a subproperty of participation, of
 `rdfs:subPropertyOf` or of `rdf:type`. Since L4 can conclude any triple,
 the rules have no strata; eyemind accepts them because every chain of rule
 applications that could make a teacher a student satisfies a
-contradiction. The checks JSON-LD Rules add to a head's terms are fixed
+contradiction. The checks Logic Script add to a head's terms are fixed
 before any rule fires, so the analysis reads them as primitives.
 [Notation3 version](https://eyereasoner.github.io/eyemind/examples/deck/chain-stratification-n3)
 

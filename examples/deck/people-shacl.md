@@ -40,7 +40,7 @@ conflict reports are conclusions too; exit code 0 means evaluation completed.
 
 ```sh
 node bin/eyemind.js --shacl examples/people-shacl.ttl
-node bin/eyemind.js --shacl --program --to jrl examples/people-shacl.ttl > /tmp/people-shacl.jsonld
+node bin/eyemind.js --shacl --program --to ls-jsonld examples/people-shacl.ttl > /tmp/people-shacl.jsonld
 node bin/eyemind.js --to turtle /tmp/people-shacl.jsonld
 node bin/eyemind.js --shacl --check-proof examples/proof/people-shacl.jsonld examples/people-shacl.ttl
 ```

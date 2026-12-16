@@ -91,7 +91,7 @@ models a real legal eligibility test.
 
 ```sh
 node bin/eyemind.js --odrl examples/handicap-card.ttl
-node bin/eyemind.js --odrl --program --to jrl examples/handicap-card.ttl > /tmp/handicap-card.jsonld
+node bin/eyemind.js --odrl --program --to ls-jsonld examples/handicap-card.ttl > /tmp/handicap-card.jsonld
 node bin/eyemind.js --to eyemind /tmp/handicap-card.jsonld
 node bin/eyemind.js --odrl --proof examples/handicap-card.ttl
 node bin/eyemind.js --odrl --check-proof examples/proof/handicap-card.jsonld examples/handicap-card.ttl

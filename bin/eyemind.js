@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // The eyemind command: run rule programs and check their proofs.
-import { readFileSync, writeSync } from 'node:fs';
+import { existsSync, readFileSync, writeSync } from 'node:fs';
+import { join, resolve, sep } from 'node:path';
 import { main } from '../src/cli.js';
 import { nodeIO } from '../src/node.js';
 import { streamMessages } from '../src/node-messages.js';
@@ -21,11 +22,26 @@ function write(fd, text) {
   }
 }
 
-const code = await main(process.argv.slice(2), {
+const args = process.argv.slice(2);
+const io = {
   ...nodeIO,
   streamMessages,
   stdout: (text) => write(1, text),
   stderr: (text) => write(2, text),
   stdin: () => readFileSync(0, 'utf8'),
-});
-process.exitCode = code;
+};
+
+// The independent runner supplies only a rule file for static manifest cases.
+// Keep this checkout-only integration scoped to its spec directory.
+let code;
+if (args.length === 1 && !args[0].startsWith('-') && /\.srl$/i.test(args[0])) {
+  const spec = resolve('spec');
+  const file = resolve(args[0]);
+  const manifest = join(spec, 'manifest-sparql-rl.ttl');
+  const adapter = new URL('../tools/srltests-eyemind.js', import.meta.url);
+  if (file.startsWith(spec + sep) && existsSync('src/tester.js') && existsSync(manifest) && existsSync(adapter)) {
+    const { checkSrltestsInput } = await import(adapter);
+    code = checkSrltestsInput(file, manifest, io.stderr);
+  }
+}
+process.exitCode = code ?? await main(args, io);

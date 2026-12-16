@@ -7,8 +7,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { loadCases } from '../conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
-import { loadCases as loadJrlCases } from '../jrl-conformance/run.js';
-import { documentTerms, jrlToProof, proofToJrl } from '../src/jrl-proofs.js';
+import { loadCases as loadLsJsonCases } from '../ls-jsonld-conformance/run.js';
+import { documentTerms, lsJsonToProof, proofToLsJson } from '../src/ls-jsonld-proofs.js';
 import { writeJsonLdRules } from '../src/jsonld-rules.js';
 import { loadText } from '../src/lang.js';
 import { artifactPath, readManifest, sourceFiles } from '../tools/corpus.js';
@@ -225,7 +225,6 @@ export const tests = [
     assert.ok(groups.Prolog.includes('socrates-pl') && !groups.Prolog.includes('socrates-pl-le'));
     assert.ok(groups['SPARQL RL'].includes('socrates-srl'));
     assert.ok(groups['Logic Script'].includes('family') && groups['Logic Script'].includes('age'));
-    assert.ok(!('JSON-LD Rules' in groups));
     // The format filter lists Logic Script, then the inputs compiled to it.
     const formats = await page.evaluate(`[...document.getElementById('example-format').children]
       .map((child) => child.tagName === 'OPTGROUP' ? [child.label, [...child.children].map((o) => o.value)] : child.value)`);
@@ -294,7 +293,7 @@ export const tests = [
     await p.select('mode', '');
   }, { extended: true }],
 
-  ['JSON-LD Rules and their JSON-LD output are colored as JSON', async (page, base) => {
+  ['Logic Script and their JSON-LD output are colored as JSON', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=critical-path`);
     const colored = (selector, kind) => page.evaluate(`[...document.querySelectorAll('${selector} .highlight .${kind}')].map((node) => node.textContent)`);
@@ -306,7 +305,7 @@ export const tests = [
     assert.ok((await page.evaluate("[...document.querySelectorAll('.editor > .highlight .t-keyword')].map((node) => node.textContent)")).includes('"@id"'));
   }],
 
-  ['JRL explains the policy and the accepted report in separate files', async (page, base) => {
+  ['LS in JSON-LD explains the policy and the accepted report in separate files', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=trusted-reports`);
     await p.select('mode', '--explain');
@@ -889,7 +888,7 @@ vraag scores is:
       await p.select('mode', '--proof');
       await p.run();
       const document = await p.output();
-      assert.equal(jrlToProof(proofToJrl(document)), jrlToProof(readFileSync(artifactPath('proof', entry), 'utf8')));
+      assert.equal(lsJsonToProof(proofToLsJson(document)), lsJsonToProof(readFileSync(artifactPath('proof', entry), 'utf8')));
       await page.evaluate(`(() => {
         HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
         document.getElementById('save-output').click();
@@ -1180,15 +1179,15 @@ query(or(q(X), r(X)))`));
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Prolog');
     assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => node.textContent.startsWith('References: PL-SPEC.'))"));
     await runSample('the first program', plCount);
-    await p.follow('#jrl-suite', new URL('conformance?suite=jrl', base).href);
-    const jrlCount = loadJrlCases().length;
-    await ready(jrlCount);
-    assert.equal(await page.evaluate('location.search'), '?suite=jrl');
-    assert.equal(await page.evaluate("document.getElementById('suite-title').textContent"), 'JSON-LD Rules (JRL) conformance');
-    assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'JSON-LD Rules');
+    await p.follow('#ls-jsonld-suite', new URL('conformance?suite=ls-jsonld', base).href);
+    const lsJsonCount = loadLsJsonCases().length;
+    await ready(lsJsonCount);
+    assert.equal(await page.evaluate('location.search'), '?suite=ls-jsonld');
+    assert.equal(await page.evaluate("document.getElementById('suite-title').textContent"), 'Logic Script in JSON-LD conformance');
+    assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Logic Script');
     assert.equal(await page.evaluate("document.getElementById('suite-spec').getAttribute('href')"), '../LS-SPEC#15-json-ld-notation');
     assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => node.textContent.startsWith('References: LS-SPEC.'))"));
-    await runSample('isomorphic quotes', jrlCount);
+    await runSample('isomorphic quotes', lsJsonCount);
     await p.follow('nav a[href="./"]', base);
     await p.until("document.getElementById('input') && !document.getElementById('run').disabled", 'return to the playground');
   }],

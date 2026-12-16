@@ -36,7 +36,7 @@ is found once. A forward rule counts the models per suspect with
 killer in some model and the others in none. Queries report the counts and
 the verdict as RDF, and one model in full as a logical witness. The counts
 are logical facts, so the RDF data stays as given. The witness comes from
-the first model that `once` finds in JRL search order.
+the first model that `once` finds in LS in JSON-LD search order.
 [Logic Script version](https://eyereasoner.github.io/eyemind/examples/deck/aunt-agatha)
 
 ## What eyemind concludes

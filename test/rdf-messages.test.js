@@ -189,7 +189,7 @@ export const tests = {
     const m = `<${MESSAGE_NS}>`;
     const rq = `PREFIX : <http://example.org/> PREFIX m: ${m}
       SELECT ?n ?s ?o WHERE { ?e m:offset ?n ; m:payload ?g . ?g m:triple <<( ?s :p ?o )>> }`;
-    const jrl = JSON.stringify({ '@context': ['https://eyereasoner.github.io/eyemind/logic-script.jsonld', { ex: 'http://example.org/', m: MESSAGE_NS }],
+    const lsJson = JSON.stringify({ '@context': ['https://eyereasoner.github.io/eyemind/logic-script.jsonld', { ex: 'http://example.org/', m: MESSAGE_NS }],
       '@type': 'Program', statements: [{ '@type': 'Query',
         if: { '@id': 'var:e', 'm:offset': { '@id': 'var:n' }, 'm:payload': { '@id': 'var:g' } },
         and: [{ call: 'rdf', args: [{ '@id': 'var:g' }, { '@id': 'm:triple' }, { call: 'triple', args: [{ '@id': 'var:s' }, { '@id': 'ex:p' }, { '@id': 'var:o' }] }, 'default_graph'] }],
@@ -203,7 +203,7 @@ export const tests = {
       'the knowledge base messages includes:\n' +
       'message a number N says a thing A links to a target B\nif an envelope E has offset N\nand E carries a payload P\nand P contains the triple (A, ex:p, B).\n\n' +
       'scenario s is:\n\nquery q is:\nmessage which number says which thing links to which target.\n';
-    for (const rules of [[rq, 'q.rq'], [jrl, 'q.jrl'], [pl, 'q.pl'], [le, 'q.le']]) {
+    for (const rules of [[rq, 'q.rq'], [lsJson, 'q.jsonld'], [pl, 'q.pl'], [le, 'q.le']]) {
       const loaded = loadInputs([rules, log]);
       const result = run(loaded.program, { proof: true });
       const text = result.answers.join('\n');

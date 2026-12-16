@@ -1,11 +1,11 @@
 // The eyemind command line.
 import { COMPILED_LIMITS, run, unusedClauses } from './engine.js';
 import { OUTPUT_FORMATS, RDF_PROFILES, defaultFormat, inputKind, isLog, loadInputs, loadMessageReasoner, rdfMessageFormat, scopeOf, writeConclusions, writeUpdateDataset } from './formats.js';
-import { explainJrl } from './jrl-explain.js';
+import { explainLsJson } from './ls-jsonld-explain.js';
 import { explainLe } from './le-explain.js';
 import { RdfMessageReader, writeRdfMessages } from './messages.js';
 import { checkProof, checkReport, publicReport } from './proof.js';
-import { isJrlProof, jrlToProof, proofToJrl, reportToJrl } from './jrl-proofs.js';
+import { isLsJsonProof, lsJsonToProof, proofToLsJson, reportToLsJson } from './ls-jsonld-proofs.js';
 import { parseRdf, rdfFormat, writeRdf } from './rdf.js';
 import { programText } from './specialize.js';
 import { writeJsonLdRules } from './jsonld-rules.js';
@@ -23,19 +23,19 @@ Forward rules run to a fixpoint.
 Files and URLs are read by extension, a URL without one by its media type:
 .jsonld as LS (type Program) or RDF data, .ttl, .trig, .nt, .nq,
 .rdf (RDF/XML), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF data,
-.n3 as Notation3, .srl as SPARQL RL, .jrl as JSON-LD Rules, .rq as a SPARQL
+.n3 as Notation3, .srl as SPARQL RL, .rq as a SPARQL
 query, .le as Logical English in its declared language, and .pl as Prolog.
 These programs and queries compile to LS.
 A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
   -p, --proof             Print a proof of the conclusions
   -c, --prove-and-check   Generate a proof and check it against the input program
-      --check-proof FILE  Check a proof, an LS or a JRL proof, and print its answers and
+      --check-proof FILE  Check a Logic Script proof in text or JSON-LD and print its answers and
                           verdict (- for stdin)
       --json              Print the check report as JSON instead
       --goal GOAL         Ask a backward goal after forward reasoning; with
                           --check-proof, the goal the proof answers
       --unused            List the clauses that make no difference to the conclusions
-      --explain           Explain Logical English answers or trace JRL answers
+      --explain           Explain Logical English answers or trace Logic Script answers
                           from the checked proof to their source statements
       --review-le         Warn about ambiguous English variable wording without running the rules
       --tabling           Table the calls of Logical English
@@ -52,13 +52,13 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           also take sparql-json or sparql-xml. SELECT takes csv and tsv.
                           The defaults are le for LE, pl for Prolog, n3 for N3, sparql-json for SELECT and ASK,
                           turtle for SRL, ODRL, RDF logic profiles, CONSTRUCT and DESCRIBE,
-                          json-ld for JSON-LD Rules,
+                          json-ld for Logic Script,
                           eyemind otherwise or with --goal. With --proof, --prove-and-check
-                          or --check-proof, --to jrl writes the proof or the check
-                          report as JSON-LD Rules
+                          or --check-proof, --to ls-jsonld writes the proof or the check
+                          report as Logic Script
       --all               With RDF or N3 output, write the given data too
-      --program           Print the program the inputs compile to; with --to jrl,
-                          export the supported clauses as JSON-LD Rules; with
+      --program           Print the program the inputs compile to; with --to ls-jsonld,
+                          export the supported clauses as Logic Script; with
                           --to rq, translate each rule of a .srl rule set to a
                           SPARQL CONSTRUCT query
       --odrl              Add ODRL validation and evaluation over the RDF inputs, or over
@@ -82,8 +82,8 @@ Source defaults to stdin; multiple files and URLs form one program.
 Exit codes: 0 success, 1 error, 2 invalid proof, 65 contradiction.
 `;
 
-// --program also writes the program as JSON-LD Rules, or a rule set's rules as CONSTRUCT queries.
-const PROGRAM_FORMATS = ['jrl', 'rq'];
+// --program also writes the program as Logic Script, or a rule set's rules as CONSTRUCT queries.
+const PROGRAM_FORMATS = ['ls-jsonld', 'rq'];
 const LIMITS = { '--max-depth': 'maxDepth', '--max-iterations': 'maxIterations', '--max-inferences': 'maxInferences' };
 const ALIASES = new Map([['-p', '--proof'], ['-c', '--prove-and-check'], ['-v', '--version'], ['-h', '--help']]);
 
@@ -173,7 +173,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
           proofFile = value;
         } else if (arg === '--to') {
           if (!OUTPUT_FORMATS.includes(value) && !PROGRAM_FORMATS.includes(value)) {
-            throw new UsageError(`--to takes one of ${OUTPUT_FORMATS.join(', ')}, or jrl or rq with --program, not ${value}`);
+            throw new UsageError(`--to takes one of ${OUTPUT_FORMATS.join(', ')}, or ls-jsonld or rq with --program, not ${value}`);
           }
           format = value;
         } else if (arg === '--base') {
@@ -217,10 +217,10 @@ export function main(argv, io, { load = loadInputs } = {}) {
     // The shapes are contracts for the run, not inputs of the program.
     const shapes = Object.fromEntries(Object.entries(shapeFiles).map(([option, names]) =>
       [option, names.length ? names.map((name) => [readSource(name, io), name]) : null]));
-    if (format === 'jrl' && (!(printProgram || options.proof || proveAndCheck || proofFile !== null) || streamMessages)) {
-      throw new UsageError('--to jrl writes a program, a proof or a check report as JSON-LD Rules; use it with --program, --proof, --prove-and-check or --check-proof');
+    if (format === 'ls-jsonld' && (!(printProgram || options.proof || proveAndCheck || proofFile !== null) || streamMessages)) {
+      throw new UsageError('--to ls-jsonld writes a program, a proof or a check report as Logic Script; use it with --program, --proof, --prove-and-check or --check-proof');
     }
-    if (format === 'jrl' && asJson) throw new UsageError('--json and --to jrl both choose the format of the check report; use one of them');
+    if (format === 'ls-jsonld' && asJson) throw new UsageError('--json and --to ls-jsonld both choose the format of the check report; use one of them');
     if (format === 'rq' && (!printProgram || streamMessages)) throw new UsageError('--to rq writes the rules of a .srl rule set as SPARQL CONSTRUCT queries; use it with --program');
     if (!files.length) files.push('-');
     if (files.filter((file) => file === '-').length > 1) throw new UsageError('stdin can only be read once');
@@ -309,18 +309,18 @@ export function main(argv, io, { load = loadInputs } = {}) {
       return 0;
     }
     let document = proofFile === null ? null : readSource(proofFile, io);
-    // A JRL proof is read as the LS proof document it holds; one that cannot
+    // A LS in JSON-LD proof is read as the LS proof document it holds; one that cannot
     // be read fails its check, as a malformed LS proof does.
     let unreadable = null;
-    if (document !== null && isJrlProof(document)) {
+    if (document !== null && isLsJsonProof(document)) {
       try {
-        document = jrlToProof(document);
+        document = lsJsonToProof(document);
       } catch (error) {
         if (!(error instanceof EyemindError)) throw error;
         [document, unreadable] = ['', error.message];
       }
     }
-    const report = (checked) => (format === 'jrl' ? `${JSON.stringify(reportToJrl(checked), null, 2)}\n`
+    const report = (checked) => (format === 'ls-jsonld' ? `${JSON.stringify(reportToLsJson(checked), null, 2)}\n`
       : asJson ? `${JSON.stringify(publicReport(checked), null, 2)}\n` : checkReport(checked));
     const sources = new Map(updateDocuments.map((file) => [io.fileIri?.(file), file]));
     const updateIO = sources.size ? { ...io, loadUpdateDocument(iri) {
@@ -350,7 +350,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
         stdout(translateRuleSet(loaded.compiled.ruleSet, { source: files.find((file) => inputKind(file) === 'srl') }).join('\n'));
         return 0;
       }
-      stdout(format === 'jrl' ? writeJsonLdRules(program.sources) : loaded.text);
+      stdout(format === 'ls-jsonld' ? writeJsonLdRules(program.sources) : loaded.text);
       return 0;
     }
     // Compiled inputs have larger default bounds.
@@ -367,10 +367,10 @@ export function main(argv, io, { load = loadInputs } = {}) {
       return 0;
     }
     if (explain) {
-      if (loaded.kind !== 'le' && loaded.kind !== 'jrl') throw new UsageError('--explain explains the answers of Logical English (.le) inputs and JSON-LD Rules (.jrl) inputs');
+      if (loaded.kind !== 'le' && loaded.kind !== 'ls-jsonld') throw new UsageError('--explain explains the answers of Logical English (.le) inputs and Logic Script (.jsonld) inputs');
       // The explanations are read from the proof, which is checked first.
       const result = run(program, { ...options, proof: true });
-      stdout(loaded.kind === 'jrl' ? explainJrl(loaded, result.proof) : explainLe(loaded, result.proof));
+      stdout(loaded.kind === 'ls-jsonld' ? explainLsJson(loaded, result.proof) : explainLe(loaded, result.proof));
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
       return result.haltCode || 0;
     }
@@ -390,7 +390,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       throw new EyemindError(`--shacl: validation failed: a SPARQL solution of the shape ${shape} binds ?failure to true for the focus node ${focus}`);
     }
     // Answers to goals are eyemind terms unless an output format is asked.
-    const written = options.proof ? (format === 'jrl' ? `${JSON.stringify(proofToJrl(result.proof), null, 2)}\n` : result.proof) : writeConclusions(loaded, result, {
+    const written = options.proof ? (format === 'ls-jsonld' ? `${JSON.stringify(proofToLsJson(result.proof), null, 2)}\n` : result.proof) : writeConclusions(loaded, result, {
       format: format ?? (goals.length ? 'eyemind' : defaultFormat(loaded.kind)), all, blankNodePrefix: io.blankNodePrefix,
     });
     // The answers of each streamed message say which message they are of.

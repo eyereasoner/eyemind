@@ -10,7 +10,7 @@ export { readGoal } from './goals.js';
 export { FloatLiteral, build, loadSources, loadText, toTerm } from './lang.js';
 export { Program } from './program.js';
 export { checkProof, checkReport, publicReport, verdictText } from './proof.js';
-export { isJrlProof, jrlToProof, proofToJrl, reportToJrl } from './jrl-proofs.js';
+export { isLsJsonProof, lsJsonToProof, proofToLsJson, reportToLsJson } from './ls-jsonld-proofs.js';
 export { readTerm, readTerms } from './reader.js';
 export { EyemindError, Struct, Var } from './terms.js';
 export { write } from './writer.js';

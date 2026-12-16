@@ -40,7 +40,7 @@ conflict reports are conclusions too; exit code 0 means evaluation completed.
 
 ```sh
 node bin/eyemind.js --skos examples/thesaurus-skos.ttl
-node bin/eyemind.js --skos --program --to jrl examples/thesaurus-skos.ttl > /tmp/thesaurus-skos.jsonld
+node bin/eyemind.js --skos --program --to ls-jsonld examples/thesaurus-skos.ttl > /tmp/thesaurus-skos.jsonld
 node bin/eyemind.js --to turtle /tmp/thesaurus-skos.jsonld
 node bin/eyemind.js --skos --check-proof examples/proof/thesaurus-skos.jsonld examples/thesaurus-skos.ttl
 ```

@@ -5,14 +5,14 @@ import { uniqueNames } from '../conformance/cases.js';
 import { executeMemory } from '../conformance/memory.js';
 import { HERE as LE_HERE, loadCases as loadLeCases, readManifest as readLeManifest } from '../le-conformance/run.js';
 import { HERE as PL_HERE, loadCases as loadPlCases, readManifest as readPlManifest } from '../pl-conformance/run.js';
-import { HERE as JRL_HERE, loadCases as loadJrlCases, readManifest as readJrlManifest } from '../jrl-conformance/run.js';
+import { HERE as LS_JSONLD_HERE, loadCases as loadLsJsonCases, readManifest as readLsJsonManifest } from '../ls-jsonld-conformance/run.js';
 import { ROOT, assert } from './helpers.js';
 
 const suites = [
   [HERE, readManifest, loadCases],
   [LE_HERE, readLeManifest, loadLeCases],
   [PL_HERE, readPlManifest, loadPlCases],
-  [JRL_HERE, readJrlManifest, loadJrlCases],
+  [LS_JSONLD_HERE, readLsJsonManifest, loadLsJsonCases],
 ];
 const headingSlugs = (file, before) => {
   const text = readFileSync(join(ROOT, file), 'utf8');
@@ -44,7 +44,7 @@ export const tests = {
 
   'JSON-LD conformance cites the JSON-LD sections of the Logic Script specification'() {
     const sections = new Set(behavioralSections('LS-SPEC.md', 15, 23).map((id) => `LS-SPEC.${id}`));
-    const tags = tagsOf(loadJrlCases());
+    const tags = tagsOf(loadLsJsonCases());
     for (const tag of tags) assert.ok(sections.has(tag), `unknown JSON-LD section ${tag}`);
   },
 

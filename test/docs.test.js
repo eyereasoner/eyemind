@@ -75,7 +75,7 @@ export const tests = {
         Conformance: [`Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance' : 'conformance')}`,
           `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`,
           `Prolog ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=pl' : 'conformance?suite=pl')}`,
-          `JSON-LD Rules ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=jrl' : 'conformance?suite=jrl')}`],
+          `Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=ls-jsonld' : 'conformance?suite=ls-jsonld')}`],
       }, path);
       assert.match(document(path), /nav\.css/, path);
       assert.match(document(path), /nav\.js/, path);
@@ -94,9 +94,9 @@ export const tests = {
   'documents link the book, the specification and the decks through GitHub Pages'() {
     for (const path of ['README.md', ...specifications, 'conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
       for (const [, target] of document(path).matchAll(/\]\(([^)#][^)]*)\)/g)) {
-        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:(?:LS|LE|PL|JRL)-SPEC|GUIDE|BOOK)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
+        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:(?:LS|LE|PL|LS_JSONLD)-SPEC|GUIDE|BOOK)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
           `${path}: ${target} should be a https://eyereasoner.github.io/eyemind/ link`);
-        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:(?:LS|LE|PL|JRL)-SPEC|GUIDE|BOOK)\.md|conformance\/?$)/, `${path}: ${target}`);
+        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:(?:LS|LE|PL|LS_JSONLD)-SPEC|GUIDE|BOOK)\.md|conformance\/?$)/, `${path}: ${target}`);
       }
     }
   },
@@ -245,7 +245,7 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     const defined = new Set([...section.matchAll(/^\| `([a-z_]+)\(/gm)].map((match) => match[1]));
     assert.deepEqual([...defined].sort(),
       ['args', 'exit', 'file', 'spec', 'stderr', 'stdin', 'stdout', 'stdout_json', 'stdout_text']);
-    for (const suite of ['conformance', 'le-conformance', 'pl-conformance', 'jrl-conformance']) {
+    for (const suite of ['conformance', 'le-conformance', 'pl-conformance', 'ls-jsonld-conformance']) {
       const manifest = JSON.parse(document(`${suite}/manifest.json`));
       for (const entry of manifest) {
         assert.deepEqual(Object.keys(entry).sort(), ['file', 'spec', 'topic'], JSON.stringify(entry));
@@ -364,10 +364,10 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     }
   },
 
-  'the JSON-LD Rules chapter derives and checks the Socrates conclusion'() {
+  'the Logic Script chapter derives and checks the Socrates conclusion'() {
     assert.ok(JSON.parse(document('package.json')).files.includes('LS-SPEC.md'));
     const [data, source, expected] = blocks(book, '### The facts and the rule', 'json');
-    const loaded = loadInputs([[source, 'socrates.jrl'], [data, 'socrates.jsonld']]);
+    const loaded = loadInputs([[source, 'socrates.jsonld'], [data, 'socrates.jsonld']]);
     const result = run(loaded.program, { proof: true });
     assert.deepEqual(JSON.parse(writeConclusions(loaded, result, { format: 'json-ld' })), JSON.parse(expected));
     assert.ok(checkProof(loaded.program, result.proof).valid);
@@ -416,10 +416,10 @@ ${query.replace('NAME', 'total')} total ${result}.`;
       const title = deck.match(/^# (.+)$/m)[1];
       for (const file of files) assert.ok(deck.includes(`/examples/${file})`), file);
       assert.ok(deck.includes(`/playground/#example=${entry.name})`), entry.name);
-      const languages = { le: 'Logical English', pl: 'Prolog', n3: 'Notation3', srl: 'SPARQL RL', jrl: 'Logic Script', jsonld: 'Logic Script', rq: 'SPARQL', ru: 'SPARQL Update' };
+      const languages = { le: 'Logical English', pl: 'Prolog', n3: 'Notation3', srl: 'SPARQL RL', jsonld: 'Logic Script', rq: 'SPARQL', ru: 'SPARQL Update' };
       // An RDF profile example may give a JSON-LD output contract; its input is RDF.
       const profile = ['owl2rl', 'skos', 'qudt', 'shacl', 'odrl'].some((flag) => entry[flag]);
-      const native = files.find((file) => /\.(le|pl|n3|srl|jrl|rq|ru)$/.test(file) || (!profile && /^[^/]+\.jsonld$/.test(file)));
+      const native = files.find((file) => /\.(le|pl|n3|srl|ls-jsonld|rq|ru)$/.test(file) || (!profile && /^[^/]+\.jsonld$/.test(file)));
       const code = native?.endsWith('.le') ? leLanguage(document(`examples/${native}`)) : null;
       const input = code === 'nl' ? 'Logisch Nederlands' : leLanguages[code]?.name ?? (native ? languages[native.split('.').at(-1)]
         : files.some((file) => /\.(ttl|trig|nt|nq)$/.test(file)) ? 'RDF' : 'Logic Script');

@@ -52,7 +52,7 @@
       <a id="nav-ls-suite" href="conformance" aria-current="page">Logic Script</a>
       <a id="nav-le-suite" href="conformance?suite=le">Logical English</a>
       <a id="nav-pl-suite" href="conformance?suite=pl">Prolog</a>
-      <a id="nav-jrl-suite" href="conformance?suite=jrl">JSON-LD Rules</a>
+      <a id="nav-ls-jsonld-suite" href="conformance?suite=ls-jsonld">Logic Script</a>
     </div></details>
     <a href="../BOOK">Book</a>
     <a href="https://github.com/eyereasoner/eyemind">Repository ↗</a>
@@ -64,7 +64,7 @@
       <p class="suite-links"><a id="ls-suite" href="conformance" aria-current="page">Logic Script</a> ·
         <a id="le-suite" href="conformance?suite=le">Logical English</a> ·
         <a id="pl-suite" href="conformance?suite=pl">Prolog</a> ·
-        <a id="jrl-suite" href="conformance?suite=jrl">JSON-LD Rules</a></p>
+        <a id="ls-jsonld-suite" href="conformance?suite=ls-jsonld">Logic Script</a></p>
       <p>Run the <a id="suite-guide" href="../conformance/">Logic Script suite</a> in your
         browser. Cases cite the <a id="suite-spec" href="../LS-SPEC">Logic Script specification</a>
         or the <a href="../BOOK#command-line">command-line reference</a>.</p>
@@ -106,7 +106,7 @@
     const other = {
       le: { title: 'Logical English (LE) conformance', guide: 'Logical English suite', spec: 'Logical English reference', page: 'LE-SPEC' },
       pl: { title: 'Prolog conformance', guide: 'Prolog suite', spec: 'Prolog reference', page: 'PL-SPEC' },
-      jrl: { title: 'JSON-LD Rules (JRL) conformance', guide: 'JSON-LD Rules suite', spec: 'Logic Script JSON-LD notation', page: 'LS-SPEC#15-json-ld-notation' },
+      'ls-jsonld': { title: 'Logic Script in JSON-LD conformance', guide: 'Logic Script suite', spec: 'Logic Script JSON-LD notation', page: 'LS-SPEC#15-json-ld-notation' },
     };
     const chosen = new URLSearchParams(location.search).get('suite');
     const named = Object.hasOwn(other, chosen) ? chosen : null;

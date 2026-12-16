@@ -16,7 +16,7 @@ import {
   isGroundButAnonymous, key, listFromItems, properListItems, unify,
 } from './terms.js';
 import { DIGESTS, utf8 } from './digest.js';
-import { canonicalGraph, closedGraph } from './jrl-graph.js';
+import { canonicalGraph, closedGraph } from './ls-jsonld-graph.js';
 import { floatText, write } from './writer.js';
 import { isXmlContent } from './xml.js';
 

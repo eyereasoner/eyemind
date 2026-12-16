@@ -125,7 +125,7 @@ From the repository root:
 
 ```sh
 node bin/eyemind.js examples/family-n3.n3
-node bin/eyemind.js --program --to jrl examples/family-n3.n3 > /tmp/family.jsonld
+node bin/eyemind.js --program --to ls-jsonld examples/family-n3.n3 > /tmp/family.jsonld
 node bin/eyemind.js --to eyemind /tmp/family.jsonld
 ```
 

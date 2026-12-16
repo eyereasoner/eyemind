@@ -1,26 +1,26 @@
-// JSON-LD Rules (.jrl): rules whose patterns are JSON-LD graphs.
+// Logic Script (.jsonld): rules whose patterns are JSON-LD graphs.
 // A statement's if and then are anonymous named graphs written as ordinary
 // node objects; its and list holds ordered Logic Script goals. Queries
 // project through private predicates without asserting their answers.
 import { DEFAULT_GRAPH, parseRdf, writeRdf } from './rdf.js';
 import { canonicalize } from './rdfc.js';
-import { canonicalGraph } from './jrl-graph.js';
+import { canonicalGraph } from './ls-jsonld-graph.js';
 import { EMPTY, EyemindError, Struct, Var, compareText, identity, isGround, listFromItems, properListItems } from './terms.js';
 import { floatText, quote, write } from './writer.js';
 
-export const JRL = 'https://eyereasoner.github.io/eyemind/logic-script#';
-export const JRL_CONTEXT_URL = 'https://eyereasoner.github.io/eyemind/logic-script.jsonld';
+export const LS_JSONLD = 'https://eyereasoner.github.io/eyemind/logic-script#';
+export const LS_JSONLD_CONTEXT_URL = 'https://eyereasoner.github.io/eyemind/logic-script.jsonld';
 const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
-const VARIABLE = `${JRL}var/`;
+const VARIABLE = `${LS_JSONLD}var/`;
 
-// The published context, also served at JRL_CONTEXT_URL. A run never
+// The published context, also served at LS_JSONLD_CONTEXT_URL. A run never
 // fetches it: the processor supplies this copy for that URL.
-export const JRL_CONTEXT = {
+export const LS_JSONLD_CONTEXT = {
   '@context': {
     '@version': 1.1,
     '@protected': true,
-    ls: JRL,
+    ls: LS_JSONLD,
     var: VARIABLE,
     rdf: RDF,
     rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
@@ -133,8 +133,8 @@ const STATEMENTS = new Set(['Fact', 'Rule', 'RestrictedRule', 'BackwardRule', 'Q
 // The relations the compiled program states itself, by name and arity.
 const PRIVATE = new Set(['rdf/4', 'result_rdf/4', 'ls_result/1']);
 const SYNTAX = new Set(['call', 'args', 'list', 'tail']);
-const QUOTE = `${JRL}quote`;
-const UNQUOTE = `${JRL}unquote`;
+const QUOTE = `${LS_JSONLD}quote`;
+const UNQUOTE = `${LS_JSONLD}unquote`;
 const RDF_FUNCTIONS = new Map([
   ['rdf_add', ['srl_add', 3]], ['rdf_sub', ['srl_sub', 3]], ['rdf_mul', ['srl_mul', 3]], ['rdf_div', ['srl_div', 3]],
   ['rdf_equal', ['srl_equal', 3]], ['rdf_order', ['srl_order', 3]],
@@ -143,7 +143,7 @@ const RDF_FUNCTIONS = new Map([
 
 // Derived resources may be witnesses, and a call can construct an arbitrary
 // LS term. Check the RDF representation before exposing such a binding.
-export const JRL_RDF_CHECKS = String.raw`implied_by(ls_iri(iri(I)), ls_iri_text(I))
+export const LS_JSONLD_RDF_CHECKS = String.raw`implied_by(ls_iri(iri(I)), ls_iri_text(I))
 implied_by(ls_iri_text(I), [is_atom(I), regex_match('^[A-Za-z][A-Za-z0-9+.-]*:', I)])
 implied_by(ls_resource(X), ls_iri(X))
 fact(ls_resource(bnode(_, _)), ls_resource(skolem(_, _, _)))
@@ -164,7 +164,7 @@ fact(ls_graph('default_graph'))
 // Explicit quote patterns match their triples in both directions. Local
 // blank nodes take distinct labels, and captures take closed values in
 // their standalone canonical form, even when they match a nested quote.
-export const JRL_GRAPH_TERMS = String.raw`implied_by(ls_quoted(G, P, Ls), [is_nonvar(G), ls_qm(G, G, P), ls_qblanks(Ls), ls_qdistinct(Ls)])
+export const LS_JSONLD_GRAPH_TERMS = String.raw`implied_by(ls_quoted(G, P, Ls), [is_nonvar(G), ls_qm(G, G, P), ls_qblanks(Ls), ls_qdistinct(Ls)])
 implied_by(ls_qm(_, T, P), [is_var(P), unify(T, P)])
 implied_by(ls_qm(G, T, P), [is_nonvar(P), functor(P, N, A), once(or(and(unify(N, 'ls_capture'), unify(A, 1), unify(K, 'capture')), or(and(unify(N, 'graph'), unify(A, 1), unify(K, 'graph')), unify(K, 'term')))), ls_qm_(K, G, T, P)])
 implied_by(ls_qm_('capture', G, T, ls_capture(V)), ls_qvalue(G, T, V))
@@ -202,7 +202,7 @@ implied_by(ls_qown(graph(Ts), L), [findall(1, ls_qchild(Ts, L), [_, _, ..._])])
 implied_by(ls_qchild(Ts, L), [ls_qmember(rdf(S, P, O), Ts), ls_qmember(T, [S, P, O]), once(ls_qcontains(T, L))])
 implied_by(ls_qcontains(graph(Ts), L), [ls_qmember(rdf(S, P, O), Ts), ls_qmember(T, [S, P, O]), or(identical(T, qbnode(L)), ls_qcontains(T, L))])
 implied_by(ls_qplace(G, X, Y), [functor(X, N, A), once(or(and(unify(N, 'qbnode'), unify(A, 1), unify(K, 'local')), or(and(unify(A, 0), unify(K, 'atomic')), unify(K, 'term')))), ls_qplace_(K, G, X, Y)])
-implied_by(ls_qplace_('local', G, qbnode(L), Y), once(or(and(ls_qown(G, L), term_text(f(G, L), T), digest('sha256', T, D), unify(Y, bnode('<JSON-LD Rules unquoted>', D))), unify(Y, qbnode(L)))))
+implied_by(ls_qplace_('local', G, qbnode(L), Y), once(or(and(ls_qown(G, L), term_text(f(G, L), T), digest('sha256', T, D), unify(Y, bnode('<Logic Script unquoted>', D))), unify(Y, qbnode(L)))))
 fact(ls_qplace_('atomic', _, X, X))
 implied_by(ls_qplace_('term', G, X, Y), [univ(X, [N, ...As]), ls_qplaces(G, As, Bs), univ(Y, [N, ...Bs])])
 fact(ls_qplaces(_, [], []))
@@ -260,7 +260,7 @@ function waiting(premises, given) {
 
 // JSON-LD's unordered graph contents give the same clauses even when a
 // control can observe which match the search finds first.
-export function orderedJrlDataset(quads) {
+export function orderedLsJsonDataset(quads) {
   const { issued } = canonicalize(quads);
   const rename = (term) => {
     if (isBlank(term)) return new Struct('bnode', [term.args[0], issued.get(write(term))]);
@@ -283,7 +283,7 @@ export function orderedJrlDataset(quads) {
 // nodes for canonicalization to follow.
 export function orderedProgramDataset(quads) {
   const write = blankWriter();
-  const STATEMENTS_LIST = `${JRL}statements`, FIRST = `${RDF}first`, REST = `${RDF}rest`;
+  const STATEMENTS_LIST = `${LS_JSONLD}statements`, FIRST = `${RDF}first`, REST = `${RDF}rest`;
   const blanksOf = (term, out = []) => {
     if (isBlank(term)) out.push(write(term));
     else if (term instanceof Struct && term.name === 'triple') term.args.forEach((arg) => blanksOf(arg, out));
@@ -342,7 +342,7 @@ export function orderedProgramDataset(quads) {
   // values of one field, or two triple patterns in one pattern graph. A
   // logical term is a tree whose lists give its order, so a part of calls,
   // arguments and variables keeps the order it was read in.
-  const STRUCTURE = new Set([`${JRL}call`, `${JRL}args`, `${JRL}list`, `${JRL}tail`, `${JRL}arity`, FIRST, REST]);
+  const STRUCTURE = new Set([`${LS_JSONLD}call`, `${LS_JSONLD}args`, `${LS_JSONLD}list`, `${LS_JSONLD}tail`, `${LS_JSONLD}arity`, FIRST, REST]);
   const fixedOrder = (part) => {
     const fields = new Set(), patterns = new Map();
     for (const [subject, predicate, , graph] of part) {
@@ -443,7 +443,7 @@ function directProgram(text, { base, patterns }) {
   let generalized = false, rdfQueries = false, termQueries = false;
   try {
     only(document, ['@context', '@type', 'statements', 'comment']);
-    if (document['@context'] !== JRL_CONTEXT_URL || document['@type'] !== 'Program' || !comment(document.comment)) indirect();
+    if (document['@context'] !== LS_JSONLD_CONTEXT_URL || document['@type'] !== 'Program' || !comment(document.comment)) indirect();
     if (!Array.isArray(document.statements)) indirect();
     const checkName = (name, arity, role, nested) => {
       const key = `${name}/${arity}`;
@@ -488,11 +488,11 @@ function directProgram(text, { base, patterns }) {
       only(value, ['@value', '@type']);
       const [lexical, type] = [value['@value'], value['@type']];
       if (typeof lexical !== 'string') indirect();
-      if (['Float', 'ls:Float', `${JRL}Float`].includes(type)) {
+      if (['Float', 'ls:Float', `${LS_JSONLD}Float`].includes(type)) {
         const number = Number(lexical);
         return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(lexical) && Number.isFinite(number) ? number : indirect();
       }
-      if (['String', 'ls:String', `${JRL}String`].includes(type)) return new Struct('literal', [lexical, new Struct('datatype', [`${XSD}string`])]);
+      if (['String', 'ls:String', `${LS_JSONLD}String`].includes(type)) return new Struct('literal', [lexical, new Struct('datatype', [`${XSD}string`])]);
       if (['xsd:integer', `${XSD}integer`].includes(type) && /^-?(?:0|[1-9][0-9]*)$/.test(lexical)) return BigInt(lexical);
       return indirect();
     };
@@ -511,7 +511,7 @@ function directProgram(text, { base, patterns }) {
       if (typeof kind !== 'string' || !Object.hasOwn(FIELDS, kind)) indirect();
       only(node, ['@type', 'comment', ...FIELDS[kind]]);
       if (!comment(node.comment)) indirect();
-      statements.push({ node: new Struct('bnode', ['<JSON-LD program>', `s${i + 1}`]), type: new Struct('iri', [JRL + kind]), kind, index: i + 1, start: stated.length });
+      statements.push({ node: new Struct('bnode', ['<JSON-LD program>', `s${i + 1}`]), type: new Struct('iri', [LS_JSONLD + kind]), kind, index: i + 1, start: stated.length });
       if (kind === 'FactsFrom') {
         const location = node.document;
         if (typeof location !== 'string' || PREFIXES.test(location) || location.startsWith('_:') || /[\s<>"{}|\\^`%#?]/.test(location)) indirect();
@@ -622,7 +622,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   const identity = keyOf;
   const error = (message) => { throw new EyemindError(`${filename}: ${message}`); };
   const loader = (url) => {
-    if (url === JRL_CONTEXT_URL) return { document: JRL_CONTEXT, documentUrl: url };
+    if (url === LS_JSONLD_CONTEXT_URL) return { document: LS_JSONLD_CONTEXT, documentUrl: url };
     if (!loadDocument) throw new EyemindError(`cannot read the context ${url}`);
     return loadDocument(url);
   };
@@ -648,12 +648,12 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     if (!fields.has(property)) fields.set(property, new Map());
     fields.get(property).set(identity(object), object);
     if (g !== DEFAULT) continue;
-    if (property === `${RDF}type` && isIri(object) && object.args[0] === `${JRL}Program`) programs.push(subject);
-    if (property === `${JRL}where` || property === `${JRL}subject`) {
+    if (property === `${RDF}type` && isIri(object) && object.args[0] === `${LS_JSONLD}Program`) programs.push(subject);
+    if (property === `${LS_JSONLD}where` || property === `${LS_JSONLD}subject`) {
       error('write patterns as JSON-LD graphs in if and then, and ordered goals in and; see LS-SPEC Section 17');
     }
   }
-  if (programs.length !== 1) error('expected one JSON-LD Rules Program');
+  if (programs.length !== 1) error('expected one Logic Script Program');
 
   // Graph terms: nodes with a quote field. A graph term may span several
   // graphs, one per item of its quote array, and its level is its quote
@@ -671,11 +671,11 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   // their statement. Each graph argument of a call has its own scope.
   const referrers = new Map(), statementNodes = new Set(), calls = new Set(), containers = new Map();
   for (const [subject, predicate, object, graph] of quads) {
-    if (predicate.args[0] === `${JRL}graph`) containers.set(identity(object), identity(graph));
+    if (predicate.args[0] === `${LS_JSONLD}graph`) containers.set(identity(object), identity(graph));
     if (identity(graph) !== DEFAULT) continue;
-    if (predicate.args[0] === `${JRL}call`) calls.add(identity(subject));
+    if (predicate.args[0] === `${LS_JSONLD}call`) calls.add(identity(subject));
     if (!referrers.has(identity(object))) referrers.set(identity(object), identity(subject));
-    if (predicate.args[0] === `${RDF}type` && isIri(object) && STATEMENTS.has(object.args[0].slice(JRL.length))) statementNodes.add(identity(subject));
+    if (predicate.args[0] === `${RDF}type` && isIri(object) && STATEMENTS.has(object.args[0].slice(LS_JSONLD.length))) statementNodes.add(identity(subject));
   }
   const scopeOf = (g) => {
     const seen = new Set();
@@ -735,7 +735,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   const mark = (node, g) => consumed.add(`${g} ${identity(node)}`);
 
   function list(node, property, at, { empty = false, optional = false, g = DEFAULT } = {}) {
-    let cell = value(node, JRL + property, at, optional, g);
+    let cell = value(node, LS_JSONLD + property, at, optional, g);
     const items = [], visited = new Set(), location = `${at} ${property}`;
     if (cell === undefined) return items;
     while (!isIri(cell) || cell.args[0] !== `${RDF}nil`) {
@@ -817,7 +817,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     const objects = new Set(own.map(([, , object]) => identity(object)));
     const heads = [];
     for (const [subject] of own) {
-      if (consumed.has(`${g} ${identity(subject)}`) || !fieldsOf(subject, g).has(`${JRL}call`)) continue;
+      if (consumed.has(`${g} ${identity(subject)}`) || !fieldsOf(subject, g).has(`${LS_JSONLD}call`)) continue;
       if (role === 'if') error(`${at} puts a call in a graph pattern; list calls in and`);
       if (objects.has(identity(subject))) continue;
       heads.push(term(subject, at, { g, role }));
@@ -833,7 +833,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
         heads.push(new Struct('ls_unquote', [isQuote(object, g) ? graphTermOf(object, g, at, role, null) : variable(object, at, role), graphTerm]));
         continue;
       }
-      if (property === `${JRL}graph`) {
+      if (property === `${LS_JSONLD}graph`) {
         if (graphTerm !== DEFAULT_GRAPH) error(`${at} nests a graph inside a graph`);
         if (!isGraphName(object)) error(`${at} graph needs a JSON-LD graph`);
         // One anonymous graph name covers every triple and the named
@@ -846,8 +846,8 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
         if (role === 'if' && label instanceof Var) heads.push(new Struct('not', [new Struct('unify', [label, DEFAULT_GRAPH])]));
         continue;
       }
-      if (isQuote(subject, g) && property.startsWith(JRL) && SYNTAX.has(property.slice(JRL.length))) error(`${at} mixes quote with call or list fields`);
-      if (property.startsWith(JRL) && !property.startsWith(VARIABLE)) error(`${at} uses the reserved property ${property}`);
+      if (isQuote(subject, g) && property.startsWith(LS_JSONLD) && SYNTAX.has(property.slice(LS_JSONLD.length))) error(`${at} mixes quote with call or list fields`);
+      if (property.startsWith(LS_JSONLD) && !property.startsWith(VARIABLE)) error(`${at} uses the reserved property ${property}`);
       if (consumed.has(`${g} ${identity(object)}`) && !isQuote(object, g)) error(`${at} uses a call as an RDF object`);
       const matches = [];
       const place = (field) => isQuote(field, g) ? graphTermOf(field, g, at, role, matches) : variable(field, at, role);
@@ -869,7 +869,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   function quoted(node, g, at, role, form) {
     const key = `${g} ${identity(node)}`;
     if (form.terms.has(key)) return form.terms.get(key);
-    if (['call', 'list'].some((field) => fieldsOf(node, g).has(JRL + field))) error(`${at} mixes quote with call or list fields`);
+    if (['call', 'list'].some((field) => fieldsOf(node, g).has(LS_JSONLD + field))) error(`${at} mixes quote with call or list fields`);
     mark(node, g);
     const items = [];
     for (const name of values(node, QUOTE, g)) {
@@ -880,9 +880,9 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       for (const [subject, predicate, object] of triples.get(q)) {
         const property = predicate.args[0];
         if (property === QUOTE) continue;
-        if (property === `${JRL}graph`) error(`${at} a graph term holds triples, not named graphs`);
-        if (['call', 'list'].some((field) => fieldsOf(subject, q).has(JRL + field))) error(`${at} a graph term holds triples, not calls`);
-        if (property.startsWith(JRL) && !property.startsWith(VARIABLE)) error(`${at} uses the reserved property ${property}`);
+        if (property === `${LS_JSONLD}graph`) error(`${at} a graph term holds triples, not named graphs`);
+        if (['call', 'list'].some((field) => fieldsOf(subject, q).has(LS_JSONLD + field))) error(`${at} a graph term holds triples, not calls`);
+        if (property.startsWith(LS_JSONLD) && !property.startsWith(VARIABLE)) error(`${at} uses the reserved property ${property}`);
         items.push(new Struct('rdf', [subject, predicate, object].map((field) => inner(field, q))));
       }
     }
@@ -987,7 +987,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   function term(node, at, context) {
     const { g = DEFAULT, role = 'if' } = context;
     const fields = fieldsOf(node, g);
-    const forms = ['call', 'list'].filter((field) => fields?.has(JRL + field));
+    const forms = ['call', 'list'].filter((field) => fields?.has(LS_JSONLD + field));
     if (forms.length > 1) error(`${at} mixes call and list fields`);
     if (forms.length && fields.has(QUOTE)) error(`${at} mixes quote with call or list fields`);
     const [form] = forms;
@@ -995,18 +995,18 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       const key = `${g} ${identity(node)}`;
       if (active.has(key)) error(`${at} has a cyclic term`);
       for (const property of fields.keys()) {
-        if (property.startsWith(JRL) && !SYNTAX.has(property.slice(JRL.length))) error(`${at} uses the reserved property ${property}`);
+        if (property.startsWith(LS_JSONLD) && !SYNTAX.has(property.slice(LS_JSONLD.length))) error(`${at} uses the reserved property ${property}`);
       }
       active.add(key);
       mark(node, g);
       let result;
       if (form === 'list') {
         const items = list(node, 'list', at, { empty: true, g }).map((item) => term(item, at, context));
-        const tail = value(node, `${JRL}tail`, at, true, g);
+        const tail = value(node, `${LS_JSONLD}tail`, at, true, g);
         if (tail !== undefined && !items.length) error(`${at} needs a list item before its tail`);
         result = listFromItems(items, tail === undefined ? EMPTY : term(tail, at, context));
       } else {
-        const name = nameOf(value(node, `${JRL}call`, at, false, g), at);
+        const name = nameOf(value(node, `${LS_JSONLD}call`, at, false, g), at);
         const args = list(node, 'args', at, { empty: true, optional: true, g }).map((item) => term(item, at, { ...context, nested: true }));
         checkName(name, args.length, at, role, context.nested);
         const builtin = RDF_FUNCTIONS.get(name);
@@ -1026,8 +1026,8 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     if (isQuote(node, g)) return graphTermOf(node, g, at, role, null);
     if (isBlank(node) && fieldsOf(node, g)?.size) error(`${at} needs a call, a list, a graph pattern or a var: variable`);
     if (datatype(node, `${XSD}string`)) return node.args[0];
-    if (datatype(node, `${JRL}String`)) return new Struct('literal', [node.args[0], new Struct('datatype', [`${XSD}string`])]);
-    if (datatype(node, `${JRL}Float`)) {
+    if (datatype(node, `${LS_JSONLD}String`)) return new Struct('literal', [node.args[0], new Struct('datatype', [`${XSD}string`])]);
+    if (datatype(node, `${LS_JSONLD}Float`)) {
       const [lexical] = node.args, number = Number(lexical);
       if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(lexical) || !Number.isFinite(number)) error(`${at} needs a finite float`);
       return number;
@@ -1040,39 +1040,39 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     ? heads.sort(byText) : heads;
 
   const [program] = programs, statements = [];
-  const requires = values(program, `${JRL}requires`);
+  const requires = values(program, `${LS_JSONLD}requires`);
   if (!requires.every(isIri)) error('ls:requires needs a program IRI');
   for (const [index, node] of list(program, 'statements', 'Program', { empty: true }).entries()) {
     const at = `statement ${index + 1}`;
     statement = { blanks: new Map(), terms: new Map(), locals: 0, graphTerms: 0, label: `s${index + 1}` };
     const type = value(node, `${RDF}type`, at);
-    const kind = isIri(type) && type.args[0].startsWith(JRL) ? type.args[0].slice(JRL.length) : null;
+    const kind = isIri(type) && type.args[0].startsWith(LS_JSONLD) ? type.args[0].slice(LS_JSONLD.length) : null;
     if (!STATEMENTS.has(kind)) error(`${at} must be a Fact, Rule, RestrictedRule, BackwardRule, Query, Contradiction, Tabled or FactsFrom statement`);
     statements.push({ node, type, kind, index: index + 1, start: lines.length });
     // FactsFrom states every expression of a document of terms as a fact,
     // reading the document as data and never running it.
     if (kind === 'FactsFrom') {
-      const document = value(node, `${JRL}document`, at);
+      const document = value(node, `${LS_JSONLD}document`, at);
       if (!isIri(document) || !/^(?:file|https?):/.test(document.args[0])) error(`${at} needs the document to read, a file or an HTTP(S) IRI`);
       const location = document.args[0].startsWith('file:') ? decodeURIComponent(new URL(document.args[0]).pathname) : document.args[0];
       lines.push(`facts_from(${quote(location)})`);
       continue;
     }
     if (kind === 'Tabled') {
-      const name = nameOf(value(node, `${JRL}call`, at), at);
+      const name = nameOf(value(node, `${LS_JSONLD}call`, at), at);
       if (RDF_FUNCTIONS.has(name)) error(`${at} cannot table an RDF function`);
-      const arity = value(node, `${JRL}arity`, at);
+      const arity = value(node, `${LS_JSONLD}arity`, at);
       if (typeof arity !== 'bigint' || arity < 0n) error(`${at} table arity needs a nonnegative integer`);
       if (`${name}/${arity}` !== 'rdf/4') checkName(name, arity, at, 'head');
       lines.push(`tabled(${quote(name)}, ${source(arity)})`);
       continue;
     }
-    const graphsOf = (property) => values(node, JRL + property).map((name) => {
+    const graphsOf = (property) => values(node, LS_JSONLD + property).map((name) => {
       if (!isGraphName(name)) error(`${at} ${property} needs a JSON-LD graph of node objects`);
       return name;
     });
     if (kind === 'Fact') {
-      if (values(node, `${JRL}if`).length || values(node, `${JRL}and`).length) error(`${at} a Fact has only then`);
+      if (values(node, `${LS_JSONLD}if`).length || values(node, `${LS_JSONLD}and`).length) error(`${at} a Fact has only then`);
       const heads = callHeads(graphsOf('then').flatMap((name) => patternGraph(name, `${at} then`, 'fact')));
       if (!heads.length) error(`${at} needs facts in then`);
       for (const head of heads) {
@@ -1097,7 +1097,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     const premises = [...matched, ...ordered];
     if (!premises.length) error(`${at} needs a premise in if or and`);
     if (kind === 'Contradiction') {
-      if (values(node, `${JRL}then`).length) error(`${at} a Contradiction has no then`);
+      if (values(node, `${LS_JSONLD}then`).length) error(`${at} a Contradiction has no then`);
       lines.push(`contradiction([${waiting(premises, []).map(source).join(', ')}])`);
       continue;
     }
@@ -1200,12 +1200,12 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
 
 // A requirement checks the supplied documents only. The optional source
 // relations hold their syntax as data, separate from the working dataset.
-export function jrlCatalogue(files) {
+export function lsJsonCatalogue(files) {
   const requested = new Set(files.flatMap((file) => [...file.inspection]));
   for (const file of files) {
     for (const iri of file.requires) {
       const matches = files.filter((other) => identity(other.program) === identity(iri));
-      if (matches.length !== 1) throw new EyemindError(`${file.name}: requires exactly one JRL program <${iri.args[0]}>, found ${matches.length}`);
+      if (matches.length !== 1) throw new EyemindError(`${file.name}: requires exactly one LS in JSON-LD program <${iri.args[0]}>, found ${matches.length}`);
     }
   }
   const lines = [];
@@ -1237,7 +1237,7 @@ function headChecks(args, places, bound) {
 // graph term of a graph is a blank node whose quote is a named graph of its
 // triples, and the term's own blank nodes are blank nodes of that graph.
 export function graphTermWriter() {
-  const scope = '<JSON-LD Rules graph terms>', known = new Map();
+  const scope = '<Logic Script graph terms>', known = new Map();
   return function expand(quad) {
     const added = [];
     const place = (term, graph, owner) => {
@@ -1261,30 +1261,30 @@ export function graphTermWriter() {
 // Preserve a logical answer alongside RDF output using canonical LS data
 // text. The answer nodes have a scope that no companion RDF file uses.
 export function logicalAnswer(term, index) {
-  const node = new Struct('bnode', ['<JSON-LD Rules answers>', `answer${index}`]);
+  const node = new Struct('bnode', ['<Logic Script answers>', `answer${index}`]);
   const iri = (value) => new Struct('iri', [value]);
   const value = term instanceof Struct && term.name === 'ls_result' ? term.args[0] : term;
   return [
-    new Struct('rdf', [node, iri(`${RDF}type`), iri(`${JRL}Answer`), DEFAULT_GRAPH]),
-    new Struct('rdf', [node, iri(`${JRL}term`), new Struct('literal', [write(value), new Struct('datatype', [`${XSD}string`])]), DEFAULT_GRAPH]),
+    new Struct('rdf', [node, iri(`${RDF}type`), iri(`${LS_JSONLD}Answer`), DEFAULT_GRAPH]),
+    new Struct('rdf', [node, iri(`${LS_JSONLD}term`), new Struct('literal', [write(value), new Struct('datatype', [`${XSD}string`])]), DEFAULT_GRAPH]),
   ];
 }
 
-// A program as a JSON-LD Rules document: every statement of the loaded
-// program, whatever its input language, as the JRL statement that states
+// A program as a Logic Script document: every statement of the loaded
+// program, whatever its input language, as the LS in JSON-LD statement that states
 // the same clauses. Facts that a JSON-LD graph writes exactly are graph
 // patterns; other quads, and every rule's quad head, are calls to rdf/4,
 // which state a quad as LS does. The compiler's own relations are renamed.
 const EMULATED = 'emulated_';
-const CONTEXT_PREFIXES = new Set(Object.keys(JRL_CONTEXT['@context']).filter((name) => !name.startsWith('@')));
+const CONTEXT_PREFIXES = new Set(Object.keys(LS_JSONLD_CONTEXT['@context']).filter((name) => !name.startsWith('@')));
 const isList = (term) => term instanceof Struct && term.name === '.' && term.args.length === 2;
 const writable = (iri) => typeof iri === 'string' && /^[A-Za-z][A-Za-z0-9+.-]*:[^\s<>"{}|\\^`]*$/.test(iri) &&
-  !CONTEXT_PREFIXES.has(iri.slice(0, iri.indexOf(':'))) && !iri.startsWith(JRL);
+  !CONTEXT_PREFIXES.has(iri.slice(0, iri.indexOf(':'))) && !iri.startsWith(LS_JSONLD);
 
 export function writeJsonLdRules(sources) {
   const statements = [];
   const exportName = (name) => {
-    if (RDF_FUNCTIONS.has(name)) throw new EyemindError(`cannot export ${name} to JSON-LD Rules: that name denotes a JRL RDF function`);
+    if (RDF_FUNCTIONS.has(name)) throw new EyemindError(`cannot export ${name} to Logic Script: that name denotes a LS in JSON-LD RDF function`);
     return name;
   };
   for (const statement of sources) {
@@ -1295,7 +1295,7 @@ export function writeJsonLdRules(sources) {
     };
     collect(statement.head);
     statement.body.forEach(collect);
-    // An LS name JRL cannot spell gets one of its own, unused in the statement.
+    // An LS name LS in JSON-LD cannot spell gets one of its own, unused in the statement.
     const variableName = (v) => {
       if (v.name === '_' || v.name.startsWith('_#')) return '_';
       if (/^(?:[A-Za-z][A-Za-z0-9_]*|_[0-9]+)$/.test(v.name)) return v.name;
@@ -1365,20 +1365,20 @@ export function writeJsonLdRules(sources) {
       case 'contradiction': statements.push({ '@type': 'Contradiction', and }); break;
       case 'tabled': statements.push({ '@type': 'Tabled', call: exportName(statement.head.args[0]), arity: Number(statement.head.args[1]) }); break;
       case 'query':
-        // A compiled program's reported quads or terms: a JRL query reports
+        // A compiled program's reported quads or terms: a LS in JSON-LD query reports
         // the quad, or the term, its renamed relation holds.
         if (statement.body.length === 1 && reported instanceof Struct && ['result_rdf/4', 'ls_result/1'].includes(`${reported.name}/${reported.args.length}`)) {
-          if (reported.name === 'ls_result') throw new EyemindError('this program is already JSON-LD Rules');
+          if (reported.name === 'ls_result') throw new EyemindError('this program is already Logic Script');
           statements.push({ '@type': 'Query', and, then: { call: 'rdf', args: reported.args.map(term) } });
         } else {
           // LS reports a query of several goals as and(and(G1, G2), G3).
           statements.push({ '@type': 'Query', and, then: head(statement.body.reduce((left, goal) => new Struct('and', [left, goal]))) });
         }
         break;
-      default: throw new EyemindError(`a ${statement.kind} statement has no JSON-LD Rules form`);
+      default: throw new EyemindError(`a ${statement.kind} statement has no Logic Script form`);
     }
   }
   // One statement a line keeps a long program readable and diffable.
-  return `{\n  "@context": ${JSON.stringify(JRL_CONTEXT_URL)},\n  "@type": "Program",\n  "statements": [\n` +
+  return `{\n  "@context": ${JSON.stringify(LS_JSONLD_CONTEXT_URL)},\n  "@type": "Program",\n  "statements": [\n` +
     `${statements.map((statement) => `    ${JSON.stringify(statement)}`).join(',\n')}\n  ]\n}\n`;
 }

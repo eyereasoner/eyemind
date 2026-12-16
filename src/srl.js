@@ -47,9 +47,10 @@ import { CDT, cdtCall, mentionsCdt } from './cdt.js';
 export class SrlError extends Error {}
 
 // A rule set as data blocks and rules: { baseIRI, prefixes, imports, data,
-// rules }.
-export function parseRuleSet(text, { base = null, filename = '<input>' } = {}) {
-  return new Parser(String(text), { baseIRI: base, filename, strictGrammar: true }).parseProgram();
+// rules }. syntaxOnly leaves the rule body's blank-node scope check to the
+// well-formedness stage.
+export function parseRuleSet(text, { base = null, filename = '<input>', syntaxOnly = false } = {}) {
+  return new Parser(String(text), { baseIRI: base, filename, strictGrammar: true, syntaxOnly }).parseProgram();
 }
 
 // A rule set with its imports resolved and its rules analyzed. resolve(IRI,

@@ -12,7 +12,7 @@
 //                            rule set, its base graph
 //   .n3                      Notation3, compiled to an LS program
 //   .srl                     a SPARQL 1.2 RL rule set, compiled to one
-//   .jrl                     JSON-LD rules and queries over RDF data
+//   .jsonld                     Logic Script programs or RDF data
 //   .rq                      a SPARQL 1.2 query, compiled to one over the
 //                            dataset of the RDF inputs
 //   .ru                      a SPARQL Update request over the RDF inputs
@@ -33,7 +33,7 @@ import { readTerms } from './reader.js';
 import { DEFAULT_GRAPH, extensionOf, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
 import { resultToN3, compileSources, readN3Data } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
-import { compileJsonLdRules, graphTermWriter, programJson, jrlCatalogue, JRL, JRL_CONTEXT, JRL_CONTEXT_URL, JRL_GRAPH_TERMS, JRL_RDF_CHECKS, logicalAnswer, orderedJrlDataset } from './jsonld-rules.js';
+import { compileJsonLdRules, graphTermWriter, programJson, lsJsonCatalogue, LS_JSONLD, LS_JSONLD_CONTEXT, LS_JSONLD_CONTEXT_URL, LS_JSONLD_GRAPH_TERMS, LS_JSONLD_RDF_CHECKS, logicalAnswer, orderedLsJsonDataset } from './jsonld-rules.js';
 import { libraryText } from './srl-functions.js';
 import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
 import { sparqlUpdate } from './sparql-update.js';
@@ -50,14 +50,16 @@ export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quad
 export { RDF_PROFILES };
 
 // A compact program has a Program type. An expanded program can be one
-// node of the default graph and uses the full IRI for the type.
+// node in the graph. The compiler validates where the Program is stated.
 export function isProgramDocument(text) {
   if (!/^\s*[[{]/.test(text)) return false;
   const document = programJson(text);
   const hasType = (node, type) => [node?.['@type']].flat().includes(type);
-  if (hasType(document, 'Program') || hasType(document, `${JRL}Program`)) return true;
-  const graph = Array.isArray(document) ? document : document?.['@id'] === undefined ? document?.['@graph'] : null;
-  return Array.isArray(graph) && graph.some((node) => hasType(node, `${JRL}Program`));
+  if (hasType(document, 'Program') || hasType(document, 'ls:Program') || hasType(document, `${LS_JSONLD}Program`)) return true;
+  const graph = Array.isArray(document) ? document : document?.['@graph'];
+  if (!Array.isArray(graph)) return false;
+  if (graph.some((node) => hasType(node, 'Program') || hasType(node, 'ls:Program') || hasType(node, `${LS_JSONLD}Program`))) return true;
+  return graph.length === 0 && [].concat(document?.['@context']).includes(LS_JSONLD_CONTEXT_URL);
 }
 
 // An input that is no program eyemind reads: a JavaScript file, or text
@@ -72,7 +74,7 @@ function notAProgram(name) {
 // What a file holds, including a SPARQL Update request in a .ru file.
 export function inputKind(name) {
   if (rdfFormat(name)) return 'rdf';
-  return { n3: 'n3', srl: 'srl', jrl: 'jrl', rq: 'sparql', ru: 'sparql-update', le: 'le', pl: 'pl' }[extensionOf(name)] ?? null;
+  return { n3: 'n3', srl: 'srl', rq: 'sparql', ru: 'sparql-update', le: 'le', pl: 'pl' }[extensionOf(name)] ?? null;
 }
 
 export function rdfMessageFormat(name) {
@@ -98,7 +100,7 @@ export function loadInputs(inputs, io = null, options = {}) {
 // The RDF inputs of the logic profiles as one graph, and the output contract
 // a Logic Script input states, if any.
 function profileGraph(inputs, kinds, rdf, baseOf, switches, io) {
-  const contract = (k, name) => kinds[k] === 'jrl' && name !== '<stdin>';
+  const contract = (k, name) => kinds[k] === 'ls-jsonld' && name !== '<stdin>';
   if (inputs.some(([, name], k) => kinds[k] !== 'rdf' && !contract(k, name) && name !== '<stdin>')) {
     throw new EyemindError(`${switches} takes RDF inputs, and a Logic Script output contract; standard input is Turtle`);
   }
@@ -139,7 +141,7 @@ export function isLog(text, name) {
   return isRdfMessageLog(text);
 }
 
-// The remote contexts of a JSON-LD input: the published JSON-LD Rules
+// The remote contexts of a JSON-LD input: the published Logic Script
 // context is supplied without retrieving it, as for a rule document; a file:
 // IRI is read as a file, an HTTP(S) one as the documents of N3 are.
 // SERVICE queries an endpoint where the host can (node.js), and is not
@@ -148,7 +150,7 @@ const endpointOf = (io) => (io?.queryEndpoint ? (endpoint, query) => io.queryEnd
 
 function documentLoader(io) {
   return (url) => {
-    if (url === JRL_CONTEXT_URL) return { document: JRL_CONTEXT, documentUrl: url };
+    if (url === LS_JSONLD_CONTEXT_URL) return { document: LS_JSONLD_CONTEXT, documentUrl: url };
     if (url.startsWith('file:') && io?.readFile) return { document: io.readFile(decodeURIComponent(new URL(url).pathname)), documentUrl: url };
     if (/^https?:/.test(url) && io?.readDocument) return { document: io.readDocument(url), documentUrl: url };
     throw new EyemindError(`cannot read the context ${url}`);
@@ -170,7 +172,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   const switches = profiles.map((p) => '--' + p).join(' ');
   const kinds = inputs.map(([text, name]) => messageInputs?.has(name) ||
     (inputKind(name) === 'n3' && isRdfMessageLog(text)) ? 'rdf'
-    : (rdfFormat(name) === 'json-ld' || name === '<stdin>') && isProgramDocument(text) ? 'jrl' : inputKind(name));
+    : (rdfFormat(name) === 'json-ld' || name === '<stdin>') && isProgramDocument(text) ? 'ls-jsonld' : inputKind(name));
   const unsupported = kinds.findIndex((kind, k) => kind === null && !((odrl || profiles.length) && inputs[k][1] === '<stdin>'));
   if (unsupported !== -1) throw notAProgram(inputs[unsupported][1]);
   const baseOf = (name) => base ?? io?.fileIri?.(name) ?? null;
@@ -248,17 +250,17 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   }
   // With an RDF profile a JSON-LD program is an output contract, and --odrl
   // reads RDF snapshots only.
-  if (kinds.includes('jrl') && !profiles.length && !odrl) {
-    if (kinds.some((kind) => kind !== 'jrl' && kind !== 'rdf')) {
+  if (kinds.includes('ls-jsonld') && !profiles.length && !odrl) {
+    if (kinds.some((kind) => kind !== 'ls-jsonld' && kind !== 'rdf')) {
       throw new EyemindError('a JSON-LD program runs with other JSON-LD programs and RDF data, not with other program formats');
     }
     const data = graphs();
-    const ordered = orderedJrlDataset(data.quads);
+    const ordered = orderedLsJsonDataset(data.quads);
     const sources = [[`facts_from({ text: ${JSON.stringify(rdfDocument(ordered))} })\n`, '<RDF data>']];
     const facts = [], library = new Set(), files = [];
     let rdfQueries = false, termQueries = false;
     for (const [k, [text, name]] of inputs.entries()) {
-      if (kinds[k] !== 'jrl') continue;
+      if (kinds[k] !== 'ls-jsonld') continue;
       const compiled = compileJsonLdRules(text, { filename: name, base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io), patterns: files.at(-1)?.patterns ?? 0 });
       files.push(Object.assign(compiled, { name }));
       for (const fact of compiled.facts) facts.push(fact);
@@ -272,7 +274,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
         if (file.named.size) throw new EyemindError(`${file.name}: uses reserved predicate name ${file.named.values().next().value} beside an RDF function`);
       }
     }
-    const catalogue = jrlCatalogue(files);
+    const catalogue = lsJsonCatalogue(files);
     const origins = new Map();
     let ordinal = ordered.length;
     for (const file of files) {
@@ -283,14 +285,14 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
       for (const info of file.origins) origins.set(++ordinal, { ...info, file: file.name });
     }
     if (catalogue) sources.push([catalogue, '<JSON-LD source catalogue>']);
-    if (files.some((file) => file.rdfChecks)) sources.push([JRL_RDF_CHECKS, '<JSON-LD RDF positions>']);
-    if (files.some((file) => file.graphTerms)) sources.push([JRL_GRAPH_TERMS, '<JSON-LD graph terms>']);
+    if (files.some((file) => file.rdfChecks)) sources.push([LS_JSONLD_RDF_CHECKS, '<JSON-LD RDF positions>']);
+    if (files.some((file) => file.graphTerms)) sources.push([LS_JSONLD_GRAPH_TERMS, '<JSON-LD graph terms>']);
     if (library.size) sources.push([`${libraryText(library)}\n`, '<JSON-LD RDF functions>']);
     if (rdfQueries) sources.push(["query(result_rdf(S, P, O, G))\n", '<JSON-LD queries>']);
     if (termQueries) sources.push(["query(ls_result(T))\n", '<JSON-LD queries>']);
     let text = null;
     return {
-      kind: 'jrl', program: loadSources(sources, io), prefixes: data.prefixes, compiled: { facts, origins },
+      kind: 'ls-jsonld', program: loadSources(sources, io), prefixes: data.prefixes, compiled: { facts, origins },
       get text() { return text ??= sources.map(([written, , , render]) => written ?? render()).join('\n'); },
     };
   }
@@ -416,9 +418,9 @@ function importResolver(io) {
 }
 
 // Default output: LE for LE, Prolog for Prolog, N3 for N3, Turtle for SRL and the RDF logic
-// extensions, JSON-LD for JRL, a SPARQL query's own, TriG for Update, and eyemind's own text for LS.
+// extensions, JSON-LD for LS_JSONLD, a SPARQL query's own, TriG for Update, and eyemind's own text for LS.
 // A SPARQL query's own: SPARQL JSON results, or Turtle for CONSTRUCT and DESCRIBE.
-export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', pl: 'pl', n3: 'n3', srl: 'turtle', jrl: 'json-ld', odrl: 'turtle', sparql: 'sparql', 'sparql-update': 'trig' })[kind] ?? 'eyemind';
+export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', pl: 'pl', n3: 'n3', srl: 'turtle', 'ls-jsonld': 'json-ld', odrl: 'turtle', sparql: 'sparql', 'sparql-update': 'trig' })[kind] ?? 'eyemind';
 
 export function writeUpdateDataset({ quads, namedGraphs, prefixes }, { format = 'trig', blankNodePrefix = '' } = {}) {
   const populated = new Set(quads.map((quad) => write(quad[3])));
@@ -450,9 +452,9 @@ export function writeConclusions(loaded, result, { format, all = false, blankNod
   } else {
     // Ground conclusions need not be written and read back.
     const terms = result.conclusions?.every((term) => isGround(term)) ? result.conclusions : null;
-    const jrl = loaded.kind === 'jrl';
-    const facts = jrl && all ? loaded.compiled.facts : [];
-    quads = conclusionQuads(terms ?? result.answers, all ? loaded.text : null, facts, terms !== null, jrl);
+    const lsJson = loaded.kind === 'ls-jsonld';
+    const facts = lsJson && all ? loaded.compiled.facts : [];
+    quads = conclusionQuads(terms ?? result.answers, all ? loaded.text : null, facts, terms !== null, lsJson);
   }
   return writeRdf(quads, { format, prefixes: loaded.kind === 'n3' ? Object.fromEntries(loaded.prefixes) : loaded.prefixes, blankNodePrefix });
 }
@@ -461,11 +463,11 @@ export function writeConclusions(loaded, result, { format, all = false, blankNod
 // result_rdf/4, as quads; given, the program's own rdf facts come first.
 // The answers are terms, or else their texts, which name their variables as
 // the run's answers do.
-function conclusionQuads(answers, given, facts = [], terms = false, jrl = false) {
+function conclusionQuads(answers, given, facts = [], terms = false, lsJson = false) {
   const quads = [];
   const seen = new Set();
-  // A JSON-LD Rules graph term is written as RDF the way a rule document writes it.
-  const expand = jrl ? graphTermWriter() : (quad) => [quad];
+  // A Logic Script graph term is written as RDF the way a rule document writes it.
+  const expand = lsJson ? graphTermWriter() : (quad) => [quad];
   const add = (t) => {
     for (const quad of expand(t.args.length === 3 ? [...t.args, DEFAULT_GRAPH] : t.args)) {
       const key = identity(new Struct('quad', quad));
@@ -483,12 +485,12 @@ function conclusionQuads(answers, given, facts = [], terms = false, jrl = false)
   let answerIndex = 0;
   const logical = new Set();
   function addConclusion(t, text) {
-    if (t === 'false' && !jrl) return;
-    const triple = !jrl && t instanceof Struct && ['rdf', 'result', 'inf'].includes(t.name) && t.args.length === 3;
+    if (t === 'false' && !lsJson) return;
+    const triple = !lsJson && t instanceof Struct && ['rdf', 'result', 'inf'].includes(t.name) && t.args.length === 3;
     const quad = t instanceof Struct && ['rdf', 'result_rdf'].includes(t.name) && t.args.length === 4;
     if (triple || quad) {
       add(t);
-    } else if (jrl) {
+    } else if (lsJson) {
       const key = identity(t instanceof Struct && t.name === 'ls_result' ? t.args[0] : t);
       if (logical.has(key)) return;
       logical.add(key);

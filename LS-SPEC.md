@@ -646,7 +646,7 @@ the goal still has an unbound variable, it waits instead
 A character is a Unicode code point. Every primitive except `atom_concat`
 and `regex_find` has at most one solution.
 
-`rdf_canonical_graph/2` accepts `graph(Ts)` or a JRL compiler template
+`rdf_canonical_graph/2` accepts `graph(Ts)` or a LS in JSON-LD compiler template
 `rdf_quote_template(Ts)`, with `Ts` a proper list of `rdf(S, P, O)` terms. It
 encodes the graph as RDF in the default graph. The root is
 `<urn:eyemind:quote:root>` and nested graphs and triple records are
@@ -2046,12 +2046,11 @@ claims described in [Section 11.1](#111-what-a-checked-proof-establishes).
 ## 15. JSON-LD Notation
 
 Logic Script programs can be written as JSON-LD, using the Logic Script
-vocabulary. The JSON-LD notation is also called JSON-LD Rules (JRL).
+vocabulary.
 A program’s meaning depends on its RDF dataset. Equivalent JSON-LD
 serializations describe the same program.
 
-JRL is an RDF vocabulary, defined by this specification. JSON-LD does the
-rest: the syntax, the context and the conversion to RDF. A processor first
+This specification defines the Logic Script RDF vocabulary. JSON-LD provides the syntax, the context and the conversion to RDF. A processor first
 reads a rule document as ordinary JSON-LD, and only then interprets its
 statements. So any two documents that expand to the same RDF dataset
 describe the same program.
@@ -2070,7 +2069,7 @@ error is worded and shown is up to the implementation.
 ## 16. JSON-LD Program Documents
 
 A rule document is a JSON-LD document of media type `application/ld+json`.
-Its file extension can be `.jsonld` or `.jrl`. It holds one program: a list of statements, in
+Its file extension can be `.jsonld` or `.jsonld`. It holds one program: a list of statements, in
 order. The statements are facts, rules, queries, constraints and table
 declarations. A run takes one or more rule documents, and optionally RDF
 datasets with the data to reason about.
@@ -2110,7 +2109,7 @@ offline.
 | `Float`, `String` | `ls:Float`, `ls:String` | |
 | `comment` | `rdfs:comment` | |
 | `Proof`, `CheckReport` | `ls:Proof`, `ls:CheckReport`, each with the terms of [Section 23](#23-json-ld-proofs-and-check-reports) in a type-scoped context | |
-| `jrl`, `var`, `rdf`, `rdfs`, `xsd` | prefixes | |
+| `ls-jsonld`, `var`, `rdf`, `rdfs`, `xsd` | prefixes | |
 
 A document usually adds terms for its own data, in an array after the
 published context:
@@ -2292,12 +2291,12 @@ two statements are two unrelated variables.
 JSON-LD turns each document into an RDF dataset, in which one label is one
 blank node throughout that document, in all of its graphs. Two documents
 never share a blank node, even under the same label: RDF merges the graphs
-of different documents, keeping their blank nodes apart. JRL keeps this
+of different documents, keeping their blank nodes apart. LS in JSON-LD keeps this
 meaning for the blank nodes that are data: those of input data and those of
 `Fact` statements.
 
 A rule document also uses blank nodes in patterns, in heads and in graph
-terms. JRL reads these as SPARQL reads the blank nodes of a query: not as
+terms. LS in JSON-LD reads these as SPARQL reads the blank nodes of a query: not as
 nodes of the data, but as names whose scope is one statement, or a part of
 one statement.
 
@@ -2495,7 +2494,7 @@ digit. An implementation rejects the program otherwise.
 **Reserved names.**
 
 - In calls: the name `.`, the relations `result_rdf/4` and `ls_result/1`,
-  and names beginning with `jrl_`, except for the two source relations
+  and names beginning with `ls_`, except for the two source relations
   below when used as goals.
 - In calls, when the program calls an RDF function: names beginning with
   `srl_`.
@@ -2504,7 +2503,7 @@ digit. An implementation rejects the program otherwise.
 - The RDF functions of [Section 18.3](#183-rdf-functions) are provided by the
   compiler. They cannot be heads or table declarations.
 
-**Source relations.** Two read-only goals inspect the supplied JRL
+**Source relations.** Two read-only goals inspect the supplied LS in JSON-LD
 documents. They MUST NOT be defined in heads or table declarations.
 
 - `ls_statement(Program, Index, Statement, Type)` holds for each entry
@@ -2741,7 +2740,7 @@ it means. In plain words:
   to the names of their own blank nodes.
 
 Formally, JSON-LD gives the document's RDF dataset, and the dataset gives a
-program of statements. JRL follows
+program of statements. LS in JSON-LD follows
 [LS Section 7](#7-semantics),
 over a Herbrand base of quads and logical atoms. For programs with
 operational controls, or goals that depend on what is bound, the compiled LS
@@ -2817,7 +2816,7 @@ A quad pattern's subject or object can be a **graph term pattern**
 `⟨F, E⟩`. `F` is the set of its triples, whose terms can again be graph
 term patterns, and `E` is the set of the blank nodes scoped to it
 ([Section 17.2](#172-variables-and-blank-nodes)). This is the graph `(U, E, F)` of the
-Notation3 abstract syntax with `U` empty. A JRL graph term has no universal
+Notation3 abstract syntax with `U` empty. A LS in JSON-LD graph term has no universal
 variables of its own: a `var:` variable in it is scoped to the statement,
 as a `?x` variable belongs to the outermost graph in Notation3 (Arndt and
 Champin, Definition 4.4 and the surrounding discussion).
@@ -2828,7 +2827,7 @@ Values are compared as written, not by what they mean. `"01"` and `"1"` are
 two different integer terms here, and two graph terms are the same only
 when they have the same triples.
 
-**Terms.** The terms of JRL are:
+**Terms.** The terms of LS in JSON-LD are:
 
 - the RDF terms of the inputs and the heads;
 - the ground LS terms of
@@ -2868,7 +2867,7 @@ that two IRIs name the same thing, a graph term holding one is not the
 graph term holding the other. Arndt and Champin explain why Notation3
 chooses opaque graph terms over transparent ones ([Section 17](#17-json-ld-patterns)). The
 Notation3 Semantics gets opacity by mapping a graph term to a copy of
-itself, rather than interpreting its triples one by one. JRL has no
+itself, rather than interpreting its triples one by one. LS in JSON-LD has no
 equality reasoning of its own, so this matters for programs that add it
 with rules.
 
@@ -2896,7 +2895,7 @@ triples it quotes.
   RDF Semantics: a graph, and the same graph with its blank nodes replaced
   by fresh constants, entail the same graphs without those constants.
 - A named graph of the dataset is a separate set of quads that patterns
-  reach by its name. JRL gives it no further meaning: no quad of one graph
+  reach by its name. LS in JSON-LD gives it no further meaning: no quad of one graph
   follows from those of another, and the default graph is not their union.
 
 ### 19.3 Solutions
@@ -3020,7 +3019,7 @@ implication. Their direction only decides how search uses it.
 
 These sentences give a rule the meaning Notation3 gives `log:implies`
 between graph terms: whenever the premises hold, the conclusions hold
-(Arndt and Champin, Definition 5.29). A JRL rule is a statement of the
+(Arndt and Champin, Definition 5.29). A LS in JSON-LD rule is a statement of the
 program, not a triple of the data, so its premises and conclusions are
 patterns, not graph terms that the data could also mention.
 
@@ -3061,7 +3060,7 @@ picks.
 
 Negation makes a program nonmonotonic: an added input quad can remove a
 conclusion that relied on its absence. RDF and its entailment regimes are
-monotonic and assume an open world. JRL instead reasons about the quads its
+monotonic and assume an open world. LS in JSON-LD instead reasons about the quads its
 model holds, just as SPARQL queries the dataset it is given.
 
 `M` can be infinite, for example when witnesses or arithmetic keep making
@@ -3114,7 +3113,7 @@ value.
 
 This section is informative.
 
-| Notion | JRL | LS | Notation3 | SPARQL and SPARQL RL |
+| Notion | LS in JSON-LD | LS | Notation3 | SPARQL and SPARQL RL |
 | --- | --- | --- | --- | --- |
 | Universal variable | `var:x` | `X` | `?x` | `?x` |
 | Variable of a premise only | blank node | a body-only variable | blank node | blank node of a pattern |
@@ -3125,28 +3124,28 @@ This section is informative.
 | Negation | `not` of a pattern | `not` | `log:notIncludes` | `NOT EXISTS` |
 | Constraint | `Contradiction` | `contradiction` | rule with conclusion `false` | |
 
-**Notation3.** A JRL graph term is a Notation3 formula written in JSON-LD.
+**Notation3.** A LS in JSON-LD graph term is a Notation3 formula written in JSON-LD.
 It has the meaning the Notation3 Semantics gives formulas: closed, opaque,
 and compared up to isomorphism. Three differences remain:
 
-- A JRL graph term has no universal variables of its own.
+- A LS in JSON-LD graph term has no universal variables of its own.
 - Matching compares graph terms as wholes, while Notation3's
   `log:includes` asks whether one formula includes another.
 - In Notation3 text, a blank node label is scoped to the innermost formula
   it is written in, so `_:x :knows :p . :p :says { _:x a :Genius }` has two
-  blank nodes (Arndt and Champin’s discussion of blank nodes). In JRL the scope is the
+  blank nodes (Arndt and Champin’s discussion of blank nodes). In LS in JSON-LD the scope is the
   innermost graph term that holds *all* occurrences of the label
   ([Section 17.2](#172-variables-and-blank-nodes)), so the same label there is
   one blank node of the outer graph term; the inner one needs a label of its
   own.
 
-**Named graphs and triple terms.** A JRL named graph is a graph of the
+**Named graphs and triple terms.** A LS in JSON-LD named graph is a graph of the
 dataset, which patterns query by name, as in SPARQL. Arndt and Champin note
 that "for named graphs, there is so far no agreement about their
 semantics"; their graph terms are values, not graphs of a dataset. An RDF
 triple term is different again:
 
-| | RDF triple term | JRL graph term |
+| | RDF triple term | LS in JSON-LD graph term |
 | --- | --- | --- |
 | Holds | a single triple | a whole graph |
 | Position | object only | any |
@@ -3156,14 +3155,14 @@ triple term is different again:
 As Arndt and Champin put it, "A singleton N3 graph term is not the same as
 a triple term in RDF 1.2" (see the paper’s section on triple terms).
 
-**SPARQL RL.** A JRL witness depends on the rule's frontier, so a closure is
+**SPARQL RL.** A LS in JSON-LD witness depends on the rule's frontier, so a closure is
 the same set however often a rule matched. SPARQL RL states rules as a
-template over a `WHERE` pattern, as a JRL `Rule` does over `if` and `and`,
+template over a `WHERE` pattern, as a LS in JSON-LD `Rule` does over `if` and `and`,
 and both rank negation after what it depends on.
 
 ## 20. Compilation of JSON-LD Programs
 
-eyemind turns a JRL program into a Logic Script program, and uses LS
+eyemind reads a JSON-LD program as Logic Script statements and uses LS
 evaluation and proof checking. This section says how, for implementers.
 
 **Data.** RDF input quads become `rdf(S, P, O, G)` facts:
@@ -3226,11 +3225,11 @@ unordered graph fields.
 - An unquoting head compiles to a clause of its own,
   `implies([Premises, ls_unquoted(G, U_s, U_p, U_o)], [rdf(U_s, U_p, U_o, Graph)])`.
   `ls_unquoted` gives each eligible triple of the graph term `G`, with each
-  of its own blank nodes `qbnode(L)` as `bnode('<JSON-LD Rules unquoted>', D)`,
+  of its own blank nodes `qbnode(L)` as `bnode('<Logic Script unquoted>', D)`,
   where `D` is the lowercase hexadecimal SHA-256 digest of the canonical
   text of `f(G, L)`.
 
-The [JSON-LD Rules conformance suite](https://github.com/eyereasoner/eyemind/tree/main/jrl-conformance)
+The [Logic Script conformance suite](https://github.com/eyereasoner/eyemind/tree/main/ls-jsonld-conformance)
 tests these rules as black-box cases.
 
 **Proofs.** Proofs cite clauses of the compiled LS program. The LS checker
@@ -3240,16 +3239,16 @@ apply. For example, a run can derive a witness with a guarded
 `RestrictedRule`; a proof request fails if it needs to certify that firing.
 [LS proof documents and checking](#10-proof-documents)
 
-A proof can also be written as a JRL proof document, and a check report as
-a JRL check report ([Section 23](#23-json-ld-proofs-and-check-reports)).
+A proof can also be written as a LS in JSON-LD proof document, and a check report as
+a LS in JSON-LD check report ([Section 23](#23-json-ld-proofs-and-check-reports)).
 
 ## 21. Export to JSON-LD
 
-Every LS statement form has a JRL counterpart. The exporter works on
+Every LS statement form has a LS in JSON-LD counterpart. The exporter works on
 compiled LS clauses, so it also exports programs written in the other input
 languages.
 
-| LS statement | JRL statement |
+| LS statement | LS in JSON-LD statement |
 | --- | --- |
 | `fact(T)` | `Fact` with `then` `T` |
 | `implies(Body, Heads)` | `Rule` with `and` `Body` and `then` `Heads` |
@@ -3261,7 +3260,7 @@ languages.
 
 An LS term becomes the term form of [Section 17.5](#175-logical-terms):
 
-| LS term | JRL term |
+| LS term | LS in JSON-LD term |
 | --- | --- |
 | a variable | a `var:` IRI |
 | an atom | a string |
@@ -3274,7 +3273,7 @@ An LS term becomes the term form of [Section 17.5](#175-logical-terms):
 A compiler's own relations, such as `result_rdf/4`, are renamed, and a
 compiled query of `result_rdf/4` becomes a `Query` with an `rdf/4` head.
 
-`eyemind --program --to jrl` writes the supported clauses one statement per
+`eyemind --program --to ls-jsonld` writes the supported clauses one statement per
 line. Each fact has its own statement, in source order.
 
 - Ground facts that a JSON-LD graph can write exactly become graph
@@ -3285,9 +3284,9 @@ line. Each fact has its own statement, in source order.
 The output stands for the compiled clauses, so its result format and proof
 clause numbers can differ from those of the source input.
 
-The command reports an error for an LS compound name reserved for JRL RDF
+The command reports an error for an LS compound name reserved for LS in JSON-LD RDF
 functions, such as a user-defined `rdf_add/3`, and for re-exporting an LS
-program with a JRL logical-result query. Streamed RDF Messages and SPARQL
+program with a LS in JSON-LD logical-result query. Streamed RDF Messages and SPARQL
 Update requests are outside the exporter.
 
 ## 22. JSON-LD Conclusions
@@ -3316,7 +3315,7 @@ describes output selection and how to include the input facts.
 
 ## 23. JSON-LD Proofs and Check Reports
 
-A JRL proof is the LS proof of a run written as a JSON-LD document. It
+A LS in JSON-LD proof is the LS proof of a run written as a JSON-LD document. It
 holds the statements of the LS proof document in the same order, so it
 establishes exactly what that proof establishes:
 [LS Section 10](#10-proof-documents) defines a proof document and
@@ -3369,7 +3368,7 @@ the nodes inside it, so they never constrain a program's own context. As
 RDF, a proof is a `ls:Proof` node whose `ls:statements` list holds typed
 nodes, and every term is a string literal.
 
-A processor writes the JRL proof of an LS proof document by this table, so
+A processor writes the LS in JSON-LD proof of an LS proof document by this table, so
 that reading it back ([Section 23.2](#232-reading-a-proof)) gives the same
 statements. The comments of the LS document are not kept.
 
@@ -3557,7 +3556,7 @@ proofs and decks. Many illustrate RDF patterns against companion data. Five of t
 directly with the examples they port.
 [Examples](https://eyereasoner.github.io/eyemind/examples/)
 
-| JRL | Original | Comparison |
+| LS in JSON-LD | Original | Comparison |
 | --- | --- | --- |
 | [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-n3) | Three ancestry triples |
 | [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) | Input and inferred RDF |
@@ -3575,7 +3574,7 @@ Notation3. He sketched rules as a graph of premises beside a graph of
 conclusions, written with `@container: @graph`
 ([public-n3-dev, March 2019](https://lists.w3.org/Archives/Public/public-n3-dev/2019Mar/0002.html);
 [September 2020](https://lists.w3.org/Archives/Public/public-n3-dev/2020Sep/0001.html)).
-JRL follows that design. A pattern reuses the data's own context, nesting,
+LS in JSON-LD follows that design. A pattern reuses the data's own context, nesting,
 `@type`, `@reverse` and `@list`, and so reads like the data it matches.
 
 **Variables are IRIs.** Those sketches wrote variables as `?x`. A standard
@@ -3606,14 +3605,14 @@ describes triples. Its meaning is Notation3's, as Arndt and Champin give it:
 - compared up to isomorphism, so that the labels of blank nodes never
   matter.
 
-**Export uses logical terms.** Each LS statement form has a JRL
+**Export uses logical terms.** Each LS statement form has a LS in JSON-LD
 counterpart, and a call to `rdf/4` reaches the quads a JSON-LD graph cannot
 write. [Section 21](#21-export-to-json-ld) describes the
 exporter.
 
-**The extension.** `.jrl` states a document's role, as `.rq` does for a
+**The extension.** `.jsonld` states a document's role, as `.rq` does for a
 SPARQL query and `.srl` for SPARQL RL. The content stays plain JSON-LD:
-editors can treat `.jrl` as JSON, and any JSON-LD processor can expand it.
+editors can treat `.jsonld` as JSON, and any JSON-LD processor can expand it.
 
 ## Appendix E. JSON-LD Glossary
 
@@ -3635,7 +3634,7 @@ This appendix is informative.
 | IRI | A global name for a thing, such as `http://example.org/bob`, often abbreviated as `ex:bob`. |
 | Isomorphic | Two graph terms are isomorphic when renaming the blank nodes of one, one to one, turns it into the other ([Section 19.2](#192-terms-and-interpretations)). |
 | Literal | A value such as a string, a number or a date. |
-| Logic Script (LS) | The rule language that eyemind compiles JRL to, and whose proofs it checks. |
+| Logic Script (LS) | The rule language defined here, including its JSON-LD notation. |
 | Model | The smallest world in which the program's facts and rules hold ([Section 19.5](#195-models)). |
 | Named graph | A graph of the dataset under its own name; its triples hold ([Section 17.3](#173-named-graphs)). |
 | Pattern | Triples with variables, which match data ([Section 17.1](#171-graph-patterns)). |

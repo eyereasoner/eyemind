@@ -30,13 +30,16 @@ export function rdfmCases({ mirror = cachePaths().rdfm } = {}) {
     if (tests.length === 1) {
       // A section of round trips: pairs of given and expected messages.
       const found = blocks(part);
-      for (let i = 0; i + 1 < found.length; i += 2) {
+      if (!found.length || found.length % 2 !== 0) throw new Error(`unpaired RDF Messages fixtures in ${section}`);
+      for (let i = 0; i < found.length; i += 2) {
         cases.push({ id: `${section}: round trip ${i / 2 + 1}`, section, input: found[i], expected: found[i + 1] });
       }
     }
     for (const test of tests.slice(1)) {
-      const [input, expected] = blocks(test);
-      if (input && expected) cases.push({ id: test.slice(0, test.indexOf(' ###')), section, input, expected });
+      const id = test.slice(0, test.indexOf(' ###'));
+      const [input, expected, extra] = blocks(test);
+      if (!input || !expected || extra) throw new Error(`expected one input and one result in RDF Messages test ${id}`);
+      cases.push({ id, section, input, expected });
     }
   }
   return cases;

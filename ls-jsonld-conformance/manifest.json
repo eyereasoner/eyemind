@@ -37,6 +37,6 @@
   {
     "file": "23-proofs-and-check-reports.js",
     "spec": "LS-SPEC.23.1, LS-SPEC.23.2, LS-SPEC.23.3",
-    "topic": "Proofs and check reports: JRL proof documents, reading them back as LS proofs, and check reports"
+    "topic": "Proofs and check reports: LS in JSON-LD proof documents, reading them back as LS proofs, and check reports"
   }
 ]

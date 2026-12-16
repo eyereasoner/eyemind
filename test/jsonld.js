@@ -21,8 +21,23 @@ export const JSONLD_MANIFESTS = ['tests/toRdf-manifest.jsonld', 'tests/fromRdf-m
 const BASE = 'https://w3c.github.io/json-ld-api/';
 
 export function jsonLdCases({ mirror = cachePaths().jsonld } = {}) {
-  return JSONLD_MANIFESTS.flatMap((path) => JSON.parse(readFileSync(join(mirror, path), 'utf8')).sequence
-    .map((entry) => ({ ...entry, id: `${path.slice(6, -16)}${entry['@id']}`, types: [].concat(entry['@type']), mirror })));
+  return JSONLD_MANIFESTS.flatMap((path) => {
+    const { sequence } = JSON.parse(readFileSync(join(mirror, path), 'utf8'));
+    if (!Array.isArray(sequence) || !sequence.length) throw new Error(`no JSON-LD test entries in ${path}`);
+    const suite = path.endsWith('fromRdf-manifest.jsonld') ? 'FromRDFTest' : 'ToRDFTest';
+    const ids = new Set();
+    return sequence.map((entry) => {
+      const id = entry['@id'];
+      const types = [].concat(entry['@type']);
+      const outcomes = types.filter((type) => ['jld:PositiveEvaluationTest', 'jld:NegativeEvaluationTest', 'jld:PositiveSyntaxTest'].includes(type));
+      if (typeof id !== 'string' || ids.has(id) || !types.includes(`jld:${suite}`) || outcomes.length !== 1 ||
+          typeof entry.input !== 'string' || (outcomes[0] === 'jld:PositiveEvaluationTest' && typeof entry.expect !== 'string') ||
+          (outcomes[0] === 'jld:NegativeEvaluationTest' && typeof entry.expectErrorCode !== 'string') ||
+          (outcomes[0] === 'jld:PositiveSyntaxTest' && suite === 'FromRDFTest')) throw new Error(`invalid JSON-LD test entry ${id} in ${path}`);
+      ids.add(id);
+      return { ...entry, id: `${path.slice(6, -16)}${id}`, types, mirror };
+    });
+  });
 }
 
 // Expanded JSON-LD in a form that compares arrays in any order, but lists in theirs.
@@ -37,9 +52,9 @@ function canonical(value, list = false) {
 
 function scoreFromRdf(c, option) {
   const negative = c.types.includes('jld:NegativeEvaluationTest');
+  const quads = parseRdf(readFileSync(join(c.mirror, 'tests', c.input), 'utf8'), { format: 'n-quads', scope: 'input' }).quads;
   let output;
   try {
-    const quads = parseRdf(readFileSync(join(c.mirror, 'tests', c.input), 'utf8'), { format: 'n-quads', scope: 'input' }).quads;
     output = JSON.parse(writeRdf(quads, { format: 'json-ld', useNativeTypes: option.useNativeTypes, useRdfType: option.useRdfType,
       rdfDirection: option.rdfDirection ?? null, processingMode: option.specVersion === 'json-ld-1.0' ? 'json-ld-1.0' : option.processingMode }));
   } catch (error) {

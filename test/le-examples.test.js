@@ -1,4 +1,4 @@
-import { documentTerms } from '../src/jrl-proofs.js';
+import { documentTerms } from '../src/ls-jsonld-proofs.js';
 import { readFileSync } from 'node:fs';
 import { assert } from './helpers.js';
 import { compileLe, readTerms, run, write, writeLe } from '../src/index.js';

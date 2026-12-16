@@ -2,28 +2,26 @@
 // graphs. Compare the whole dataset so blank node joins across graphs count.
 import { readFileSync } from 'node:fs';
 import { DEFAULT_GRAPH, parseRdf, rdfFormat } from '../src/rdf.js';
-import { SparqlUnsupported } from '../src/sparql.js';
+import { SparqlError, SparqlUnsupported } from '../src/sparql.js';
 import { parseSparqlUpdate, sparqlUpdate } from '../src/sparql-update.js';
 import { SyntaxErrorWithLocation } from '../src/srl-tokenizer.js';
 import { Struct } from '../src/terms.js';
 import { write } from '../src/writer.js';
-import { SPARQL_UPDATE_MANIFESTS, sparqlManifestEntries } from './sparql.js';
+import { SPARQL_UPDATE_MANIFESTS, sparqlManifestEntries, UPDATE_TYPES } from './sparql.js';
 import { W3C_BASE, isomorphic } from './w3c.js';
 
 const UT = 'http://www.w3.org/2009/sparql/tests/test-update#';
 const LABEL = 'http://www.w3.org/2000/01/rdf-schema#label';
-const TYPES = new Set(['UpdateEvaluationTest', 'PositiveUpdateSyntaxTest', 'NegativeUpdateSyntaxTest',
-  'PositiveUpdateSyntaxTest11', 'NegativeUpdateSyntaxTest11']);
 
 export function sparqlUpdateCases({ mirror } = {}) {
-  return sparqlManifestEntries(SPARQL_UPDATE_MANIFESTS, TYPES, mirror).map(
-    ({ action, expected, iri, local, objects, id, name, type, manifest }) => {
+  return sparqlManifestEntries(SPARQL_UPDATE_MANIFESTS, UPDATE_TYPES, mirror).map(
+    ({ action, expected, iri, local, objects, one, id, name, type, manifest }) => {
       const evaluation = type === 'UpdateEvaluationTest';
       const graphs = (node) => [
         ...objects(node, `${UT}data`).map((file) => ({ file: iri(file), graph: DEFAULT_GRAPH })),
         ...objects(node, `${UT}graphData`).map((data) => {
-          const file = iri(objects(data, `${UT}graph`)[0]);
-          return { file, graph: new Struct('iri', [iri(objects(data, LABEL)[0])]) };
+          const file = iri(one(data, `${UT}graph`));
+          return { file, graph: new Struct('iri', [one(data, LABEL).args[0]]) };
         }),
       ];
       const before = evaluation ? graphs(action) : [];
@@ -68,7 +66,7 @@ export function scoreSparqlUpdateCase(c) {
     result = sparqlUpdate(text, { ...options, ...before, load });
   } catch (error) {
     if (error instanceof SparqlUnsupported) return { status: 'unsupported', message: error.message };
-    return c.fails && !(error instanceof TypeError || error instanceof ReferenceError) ? { status: 'passed' }
+    return c.fails && error instanceof SparqlError ? { status: 'passed' }
       : { status: 'failed', message: error.message };
   }
   if (c.fails) return { status: 'failed', message: 'the request succeeded but should have failed' };

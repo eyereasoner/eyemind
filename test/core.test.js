@@ -414,7 +414,7 @@ ${constraints.join('\n')}`);
   },
 
   'a relation fixed before any rule fires is a test that chain stratification reads as a primitive'() {
-    // Checks on a head's terms, as JSON-LD Rules make, by backward rules
+    // Checks on a head's terms, as Logic Script make, by backward rules
     // with a disjunction over facts: they hold or fail before any rule fires.
     const checks = `fact(name('ann'), name('tim'))
 implied_by(term(X), or(name(X), unify(X, 'Student')))`;

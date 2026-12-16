@@ -18,7 +18,7 @@ inference explicitly, using `rdf:type` for class membership.
 ## What we tell eyemind
 
 The `.jsonld` data gives Socrates the type `Human` and links `Human` to
-`Mortal` with `rdfs:subClassOf`. The `.jrl` rule's `if` and `then` are
+`Mortal` with `rdfs:subClassOf`. The `.jsonld` rule's `if` and `then` are
 JSON-LD graphs, written like that data with variables in place of names.
 `var:class` appears in both premises, so the class named in the first must
 also be the subclass in the second. The head gives the person the

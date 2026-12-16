@@ -9,7 +9,7 @@
     }
   ],
   "@type": "Program",
-  "comment": "Alice is Bob's parent and Bob is Carol's parent. Recursive JSON-LD rules establish ancestry and a query returns Alice's two descendants. The rules share the data's term definitions, so a pattern reads like the JSON-LD 1.1 (W3C) data it matches.",
+  "comment": "Alice is Bob's parent and Bob is Carol's parent. Recursive Logic Script rules establish ancestry and a query returns Alice's two descendants. The rules share the data's term definitions, so a pattern reads like the JSON-LD 1.1 (W3C) data it matches.",
 
   "statements": [
     {

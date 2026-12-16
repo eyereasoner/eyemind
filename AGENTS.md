@@ -3,7 +3,7 @@
 eyemind is a dependency-free reasoner for Logic Script (LS), a rule language
 with JavaScript syntax, forward and backward reasoning, and checkable proofs.
 It reads and writes RDF in every common syntax, and reads Notation3 (N3),
-SPARQL queries and updates, SPARQL RL (SRL), JSON-LD Rules (JRL) and SHACL.
+SPARQL queries and updates, SPARQL RL (SRL), Logic Script in JSON-LD and SHACL.
 Logic Script input programs are JSON-LD documents of type `Program`, saved
 as `.jsonld` files. The JavaScript library also states programs from scripts.
 LS text conclusions, proofs and check reports are JavaScript expressions that a
@@ -84,10 +84,10 @@ goals, and keep error messages specific and user-facing text direct.
     `rdf-xml.js` reads RDF/XML, and RDF/XML message logs, from the XML tree
     of `parseXml` in `xml.js`, and writes RDF/XML; `jsonld.js` deserializes
     JSON-LD 1.2 to RDF and serializes RDF as JSON-LD; `jsonld-rules.js`
-    compiles `.jrl` facts, rules and queries, whose patterns are JSON-LD graphs and whose ordered goals
+    compiles `.jsonld` facts, rules and queries, whose patterns are JSON-LD graphs and whose ordered goals
     call logical relations, to LS, with `quote` graph terms matched up to isomorphism as Notation3 defines them, as described in `LS-SPEC.md`; it holds the published context that
     `logic-script.jsonld` repeats for Pages, and `logic-script.html` sends the `ls:` namespace to the
-    specification; `jrl-proofs.js` writes proofs and check reports as JSON-LD Rules and reads a JRL proof back as the LS proof it holds, term by term, for the LS checker; `jelly.js` reads and
+    specification; `ls-jsonld-proofs.js` writes proofs and check reports as Logic Script and reads a LS in JSON-LD proof back as the LS proof it holds, term by term, for the LS checker; `jelly.js` reads and
     writes Jelly, with its own Protocol Buffers wire format, and reads its
     files as one character per byte. `rdfc.js` canonicalizes RDF datasets with
     RDFC-1.0, and `entailment.js` decides simple, RDF and RDFS entailment between
@@ -188,8 +188,8 @@ goals, and keep error messages specific and user-facing text direct.
   them at the end of each chapter's file, after the hand-written cases.
 - `pl-conformance/`: black-box cases from PL-SPEC.md and ISO/IEC 13211-1 queries, in the same
   format, with a separate runner and manifest; the browser runner takes `?suite=pl`.
-- `jrl-conformance/`: black-box cases from the JSON-LD sections of LS-SPEC.md, with a separate runner and manifest;
-  the browser runner takes `?suite=jrl`.
+- `ls-jsonld-conformance/`: black-box cases from the JSON-LD sections of LS-SPEC.md, with a separate runner and manifest;
+  the browser runner takes `?suite=ls-jsonld`.
 - `test/`: `run.js` runs every `*.test.js` module, all four conformance suites and
   the playground tests of `playground.js` in a headless Chrome that
   `chrome.js` starts; `browser.mjs` runs those alone and can take screenshots.
@@ -355,7 +355,7 @@ very large proofs; redirect them to a file and inspect focused parts.
 
 ## Other formats
 
-RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, JSON-LD Rules, Logical English in its ten languages
+RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, Logic Script, Logical English in its ten languages
 and Prolog are inputs of the command line, compiled to ordinary LS programs.
 They are implementation extensions described in the book,
 outside the language and proof specification. For Logical English, the upstream

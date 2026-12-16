@@ -59,7 +59,7 @@ stated beforehand. Missing information is not a contradiction.
 
 ```sh
 node bin/eyemind.js --owl2rl examples/people-owl2rl.ttl
-node bin/eyemind.js --owl2rl --program --to jrl examples/people-owl2rl.ttl > /tmp/people-owl2rl.jsonld
+node bin/eyemind.js --owl2rl --program --to ls-jsonld examples/people-owl2rl.ttl > /tmp/people-owl2rl.jsonld
 node bin/eyemind.js --to turtle /tmp/people-owl2rl.jsonld
 node bin/eyemind.js --owl2rl --proof examples/people-owl2rl.ttl
 node bin/eyemind.js --owl2rl --check-proof examples/proof/people-owl2rl.jsonld examples/people-owl2rl.ttl

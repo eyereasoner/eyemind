@@ -1,14 +1,14 @@
-// Proofs and check reports as JSON-LD Rules (JRL) documents.
+// Proofs and check reports as Logic Script in JSON-LD documents.
 //
-// A JRL proof holds the statements of an LS proof document, in their order:
+// A LS in JSON-LD proof holds the statements of an LS proof document, in their order:
 // claims, steps, listings of derived facts and call tables, each term in its
 // canonical text with the variable names the document gives it. Reading a
-// JRL proof gives back that LS proof document, which the LS checker checks,
-// so a JRL proof establishes exactly what its LS proof does. Each term is
+// LS in JSON-LD proof gives back that LS proof document, which the LS checker checks,
+// so a LS in JSON-LD proof establishes exactly what its LS proof does. Each term is
 // read on its own and written again before the statement is put together,
 // so no text inside a term can change the shape of a statement. A check
 // report holds the fields of the LS check report and its EARL outcome.
-import { JRL, JRL_CONTEXT_URL } from './jsonld-rules.js';
+import { LS_JSONLD, LS_JSONLD_CONTEXT_URL } from './jsonld-rules.js';
 import { checkReport } from './proof.js';
 import { readTerm, readTerms } from './reader.js';
 import { Env, EyemindError, isTerm, properListItems } from './terms.js';
@@ -26,10 +26,10 @@ const FIELDS = {
   CallTable: ['goal', 'answers'],
 };
 
-// The JRL proof of an LS proof document.
-export function proofToJrl(document) {
+// The LS in JSON-LD proof of an LS proof document.
+export function proofToLsJson(document) {
   const statements = readTerms(document).map(([term]) => statementOf(term));
-  return { '@context': JRL_CONTEXT_URL, '@type': 'Proof', statements };
+  return { '@context': LS_JSONLD_CONTEXT_URL, '@type': 'Proof', statements };
 }
 
 function statementOf(term) {
@@ -58,8 +58,8 @@ function statementOf(term) {
   return { '@type': kind, term: write(term) };
 }
 
-// Whether a text is a JRL proof: a JSON object of type Proof.
-export function isJrlProof(text) {
+// Whether a text is a LS in JSON-LD proof: a JSON object of type Proof.
+export function isLsJsonProof(text) {
   if (!/^\s*\{/.test(text)) return false;
   try {
     return JSON.parse(text)?.['@type'] === 'Proof';
@@ -68,25 +68,25 @@ export function isJrlProof(text) {
   }
 }
 
-// The LS proof document a JRL proof holds.
-export function jrlToProof(source) {
+// The LS proof document a LS in JSON-LD proof holds.
+export function lsJsonToProof(source) {
   let document;
   try {
     document = typeof source === 'string' ? JSON.parse(source) : source;
   } catch (error) {
-    throw new EyemindError(`a JRL proof must be JSON: ${error.message}`);
+    throw new EyemindError(`a LS in JSON-LD proof must be JSON: ${error.message}`);
   }
-  if (document === null || typeof document !== 'object' || Array.isArray(document)) throw new EyemindError('a JRL proof must be a JSON object');
+  if (document === null || typeof document !== 'object' || Array.isArray(document)) throw new EyemindError('a LS in JSON-LD proof must be a JSON object');
   const extra = Object.keys(document).filter((name) => !['@context', '@type', 'statements'].includes(name));
-  if (extra.length) throw new EyemindError(`a JRL proof has no field ${extra[0]}`);
-  if (document['@context'] !== JRL_CONTEXT_URL) throw new EyemindError(`a JRL proof's @context must be ${JRL_CONTEXT_URL}`);
-  if (document['@type'] !== 'Proof') throw new EyemindError('a JRL proof must have the @type Proof');
-  if (!Array.isArray(document.statements)) throw new EyemindError('a JRL proof must have an array of statements');
+  if (extra.length) throw new EyemindError(`a LS in JSON-LD proof has no field ${extra[0]}`);
+  if (document['@context'] !== LS_JSONLD_CONTEXT_URL) throw new EyemindError(`a LS in JSON-LD proof's @context must be ${LS_JSONLD_CONTEXT_URL}`);
+  if (document['@type'] !== 'Proof') throw new EyemindError('a LS in JSON-LD proof must have the @type Proof');
+  if (!Array.isArray(document.statements)) throw new EyemindError('a LS in JSON-LD proof must have an array of statements');
   return document.statements.map((statement, index) => statementText(statement, index + 1)).join('\n') + '\n';
 }
 
 function statementText(statement, number) {
-  const where = `statement ${number} of a JRL proof`;
+  const where = `statement ${number} of a LS in JSON-LD proof`;
   if (statement === null || typeof statement !== 'object' || Array.isArray(statement)) throw new EyemindError(`${where} must be an object`);
   const kind = statement['@type'];
   const fields = FIELDS[kind];
@@ -124,11 +124,11 @@ function termText(text, where) {
   }
 }
 
-// The JRL check report of an LS check report: its fields, and the EARL
+// The LS in JSON-LD check report of an LS check report: its fields, and the EARL
 // outcome of the check.
-export function reportToJrl(report) {
+export function reportToLsJson(report) {
   const { failureTerms, ...fields } = report; // eslint-disable-line no-unused-vars
-  return { '@context': JRL_CONTEXT_URL, '@type': 'CheckReport', outcome: report.valid ? 'earl:passed' : 'earl:failed', ...fields };
+  return { '@context': LS_JSONLD_CONTEXT_URL, '@type': 'CheckReport', outcome: report.valid ? 'earl:passed' : 'earl:failed', ...fields };
 }
 
 // The Logic Script text of a JSON-LD document eyemind writes, so that
@@ -143,7 +143,7 @@ export function documentTerms(source) {
     throw new EyemindError(`not a JSON document: ${error.message}`);
   }
   const type = document?.['@type'];
-  if (type === 'Proof') return jrlToProof(source);
+  if (type === 'Proof') return lsJsonToProof(source);
   if (type === 'CheckReport') {
     const strings = (value, field) => {
       if (!Array.isArray(value) || !value.every((item) => typeof item === 'string')) throw new EyemindError(`a check report needs ${field} as strings`);
@@ -160,8 +160,8 @@ export function documentTerms(source) {
   if (!Array.isArray(nodes)) throw new EyemindError('expected a JSON-LD proof, check report or the conclusions eyemind writes');
   const terms = [];
   for (const node of nodes) {
-    if (!(node?.['@type'] ?? []).includes(`${JRL}Answer`)) continue;
-    for (const value of node[`${JRL}term`] ?? []) {
+    if (!(node?.['@type'] ?? []).includes(`${LS_JSONLD}Answer`)) continue;
+    for (const value of node[`${LS_JSONLD}term`] ?? []) {
       if (typeof value?.['@value'] !== 'string') throw new EyemindError('an answer needs its term as a string');
       terms.push(write(readTerm(value['@value'])));
     }

@@ -1,4 +1,4 @@
-// The book's JSON-LD Rules cartoons, written to assets/book/jsonld-rules/.
+// The book's Logic Script cartoons, written to assets/book/jsonld-rules/.
 import { fileURLToPath } from 'node:url';
 import { GROUND, bubble, character, writeFrame } from '../../tools/cartoon.js';
 

@@ -8,49 +8,43 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseRdf } from '../src/rdf.js';
 import { canonicalize } from '../src/rdfc.js';
-import { write } from '../src/writer.js';
+import { EyemindError } from '../src/terms.js';
+import { manifestEntries, mirroredPath, MF, RDF, uri } from './manifest.js';
 import { cachePaths } from '../tools/test-cache.js';
 
 export const CANON_SOURCE = 'https://github.com/w3c/rdf-canon';
 export const CANON_PATH = 'tests';
 const BASE = 'https://w3c.github.io/rdf-canon/tests/';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
-const MF = 'http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#';
 const RDFC = 'https://w3c.github.io/rdf-canon/tests/vocab#';
 
 export function canonCases({ mirror = cachePaths().canon } = {}) {
   const root = join(mirror, CANON_PATH);
-  const { quads } = parseRdf(readFileSync(join(root, 'manifest.ttl'), 'utf8'), { format: 'turtle', base: `${BASE}manifest` });
-  const index = new Map();
-  const key = (s, p) => `${write(s)} ${p}`;
-  for (const [s, p, o] of quads) {
-    if (!index.has(key(s, p.args[0]))) index.set(key(s, p.args[0]), []);
-    index.get(key(s, p.args[0])).push(o);
-  }
-  const objects = (s, p) => index.get(key(s, p)) ?? [];
-  const list = (head) => {
-    const out = [];
-    for (let n = head; n && !(n.name === 'iri' && n.args[0] === `${RDF}nil`); n = objects(n, `${RDF}rest`)[0]) out.push(objects(n, `${RDF}first`)[0]);
-    return out;
-  };
-  const local = (t) => (t ? join(root, t.args[0].slice(BASE.length)) : null);
-  return quads.filter((q) => q[1].args[0] === `${MF}entries`).flatMap((q) => list(q[2])).map((entry) => ({
-    id: entry.args[0],
-    name: objects(entry, `${MF}name`)[0]?.args[0] ?? entry.args[0],
-    type: objects(entry, `${RDF}type`)[0].args[0].slice(RDFC.length),
-    hash: (objects(entry, `${RDFC}hashAlgorithm`)[0]?.args[0] ?? 'SHA256').toLowerCase(),
-    action: local(objects(entry, `${MF}action`)[0]),
-    result: local(objects(entry, `${MF}result`)[0]),
-  }));
+  const local = (url) => mirroredPath(root, BASE, url);
+  return manifestEntries([`${BASE}manifest.ttl`], local).map(({ entry, id, objects, one }) => {
+    const type = uri(one(entry, RDF + 'type'));
+    if (!['RDFC10EvalTest', 'RDFC10MapTest', 'RDFC10NegativeEvalTest'].some((name) => type === RDFC + name)) {
+      throw new Error(`unsupported RDF canonicalization test type: ${type}`);
+    }
+    const result = type === RDFC + 'RDFC10NegativeEvalTest' ? null : local(uri(one(entry, MF + 'result')));
+    return { id, name: objects(entry, MF + 'name')[0]?.args[0] ?? id, type: type.slice(RDFC.length),
+      hash: (objects(entry, RDFC + 'hashAlgorithm')[0]?.args[0] ?? 'SHA256').toLowerCase(),
+      action: local(uri(one(entry, MF + 'action'))), result };
+  });
 }
 
 // { status: 'passed' } or { status: 'failed', message }.
 export function scoreCanonCase(c) {
+  let quads;
+  try {
+    quads = parseRdf(readFileSync(c.action, 'utf8'), { format: 'n-quads', scope: 'input' }).quads;
+  } catch (error) {
+    return { status: 'failed', message: `test harness: ${error.message}` };
+  }
   let canonical;
   try {
-    canonical = canonicalize(parseRdf(readFileSync(c.action, 'utf8'), { format: 'n-quads', scope: 'input' }).quads, { hash: c.hash });
+    canonical = canonicalize(quads, { hash: c.hash });
   } catch (error) {
-    return c.type === 'RDFC10NegativeEvalTest' ? { status: 'passed' } : { status: 'failed', message: error.message };
+    return c.type === 'RDFC10NegativeEvalTest' && error instanceof EyemindError && error.message.startsWith('RDFC-1.0 stopped:') ? { status: 'passed' } : { status: 'failed', message: error.message };
   }
   if (c.type === 'RDFC10NegativeEvalTest') return { status: 'failed', message: 'the poison graph was canonicalized, not stopped' };
   const expected = readFileSync(c.result, 'utf8');

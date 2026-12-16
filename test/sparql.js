@@ -12,7 +12,6 @@
 // graph, each up to the renaming of blank nodes. A query using what eyemind
 // does not support yet is unsupported, not failed.
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { COMPILED_LIMITS, run } from '../src/engine.js';
 import { neutralTerms, parseRdf, rdfFormat, writeRdf } from '../src/rdf.js';
 import { compileSparql, loadSparql, sparqlResult, SparqlUnsupported, writeRows, writeSparql } from '../src/sparql.js';
@@ -24,6 +23,7 @@ import { write } from '../src/writer.js';
 import { Struct } from '../src/terms.js';
 import { W3C_BASE, isomorphic } from './w3c.js';
 import { cachePaths } from '../tools/test-cache.js';
+import { manifestEntries, mirroredPath, MF, RDF, uri } from './manifest.js';
 
 const SPARQL10 = ['basic', 'triple-match', 'open-world', 'algebra', 'bnode-coreference', 'optional', 'optional-filter', 'graph', 'dataset',
   'type-promotion', 'cast', 'boolean-effective-value', 'bound', 'expr-builtin', 'expr-ops', 'expr-equals', 'regex', 'i18n', 'construct', 'ask',
@@ -44,52 +44,43 @@ export const SPARQL_UPDATE_MANIFESTS = [
   ...SPARQL12.map((dir) => `sparql/sparql12/${dir}/manifest.ttl`),
 ].map((path) => W3C_BASE + path);
 
-const MF = 'http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#';
 const QT = 'http://www.w3.org/2001/sw/DataAccess/tests/test-query#';
 const DAWGT = 'http://www.w3.org/2001/sw/DataAccess/tests/test-dawg#';
 const RS = 'http://www.w3.org/2001/sw/DataAccess/tests/result-set#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const QUERY_TYPES = new Set(['QueryEvaluationTest', 'CSVResultFormatTest', 'PositiveSyntaxTest', 'PositiveSyntaxTest11', 'NegativeSyntaxTest', 'NegativeSyntaxTest11']);
+export const UPDATE_TYPES = new Set(['UpdateEvaluationTest', 'PositiveUpdateSyntaxTest', 'NegativeUpdateSyntaxTest',
+  'PositiveUpdateSyntaxTest11', 'NegativeUpdateSyntaxTest11']);
 
 // Read the selected types in manifest entry order.
-export function sparqlManifestEntries(manifests, types, mirror = cachePaths().sparql, base = W3C_BASE) {
-  const local = (url) => join(mirror, ...url.slice(base.length).replace(/#.*$/, '').split('/'));
-  return manifests.flatMap((manifest) => {
-    const { quads } = parseRdf(readFileSync(local(manifest), 'utf8'), { format: 'turtle', base: manifest });
-    const index = new Map();
-    for (const [s, p, o] of quads) {
-      const k = `${write(s)} ${p.args[0]}`;
-      if (!index.has(k)) index.set(k, []);
-      index.get(k).push(o);
-    }
-    const objects = (s, p) => index.get(`${write(s)} ${p}`) ?? [];
-    const list = (head) => {
-      const items = [];
-      for (let node = head; node && !(node.name === 'iri' && node.args[0] === `${RDF}nil`); node = objects(node, `${RDF}rest`)[0]) items.push(objects(node, `${RDF}first`)[0]);
-      return items;
+export function sparqlManifestEntries(manifests, types, mirror = cachePaths().sparql, base = W3C_BASE, options) {
+  const local = (url) => mirroredPath(mirror, base, url);
+  return manifestEntries(manifests, local, options).flatMap(({ entry, id, manifest, objects, one }) => {
+    const declared = objects(entry, RDF + 'type').map(uri).filter((t) => t?.startsWith(MF)).map((t) => t.slice(MF.length));
+    const matched = declared.filter((type) => QUERY_TYPES.has(type) || UPDATE_TYPES.has(type));
+    if (matched.length !== 1) throw new Error(`expected one supported SPARQL test type: ${id}`);
+    const [type] = matched;
+    if (!types.has(type)) return [];
+    const approval = uri(objects(entry, DAWGT + 'approval')[0]) ?? '';
+    if (['Withdrawn', 'Rejected'].some((status) => approval === DAWGT + status)) return [];
+    const iri = (term) => {
+      const url = uri(term);
+      if (!url) throw new Error(`expected an IRI in SPARQL test ${id}`);
+      return url;
     };
-    const entries = quads.filter((quad) => quad[1].args[0] === `${MF}entries`).flatMap((quad) => list(quad[2]));
-    return entries.flatMap((entry) => {
-      const type = objects(entry, `${RDF}type`).map((t) => t.args[0]).find((t) => t.startsWith(MF))?.slice(MF.length);
-      if (!types.has(type)) return [];
-      const approval = objects(entry, `${DAWGT}approval`)[0]?.args[0] ?? '';
-      if (/Withdrawn|Rejected/.test(approval)) return [];
-      const action = objects(entry, `${MF}action`)[0];
-      const iri = (t) => t.args[0];
-      return [{ id: entry.args[0], name: objects(entry, `${MF}name`)[0]?.args[0] ?? entry.args[0], type, manifest,
-        action, expected: objects(entry, `${MF}result`)[0], iri, local, objects }];
-    });
+    const action = one(entry, MF + 'action');
+    const expected = type.includes('Syntax') ? undefined : one(entry, MF + 'result');
+    return [{ id, name: objects(entry, MF + 'name')[0]?.args[0] ?? id, type, manifest, action, expected, iri, local, objects, one }];
   });
 }
 
-export function sparqlCases({ mirror, manifests = SPARQL_MANIFESTS, base } = {}) {
-  return sparqlManifestEntries(manifests, QUERY_TYPES, mirror, base).map(
-    ({ action, expected, iri, local, objects, id, name, type, manifest }) => {
+export function sparqlCases({ mirror, manifests = SPARQL_MANIFESTS, base, allowRepeatedEntries } = {}) {
+  return sparqlManifestEntries(manifests, QUERY_TYPES, mirror, base, { allowRepeatedEntries }).map(
+    ({ action, expected, iri, local, objects, one, id, name, type, manifest }) => {
       const syntax = type.includes('Syntax');
       return {
         id, name, type, manifest,
-        query: syntax ? iri(action) : iri(objects(action, `${QT}query`)[0]),
+        query: syntax ? iri(action) : iri(one(action, `${QT}query`)),
         data: syntax ? [] : objects(action, `${QT}data`).map(iri),
         graphData: syntax ? [] : objects(action, `${QT}graphData`).map(iri),
         // The SPARQL CDT suite's data made by a CONSTRUCT query and written
