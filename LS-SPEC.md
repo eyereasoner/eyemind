@@ -122,9 +122,13 @@ Related specifications: [Logical English](https://eyereasoner.github.io/eyemind/
 
 This specification defines Logic Script's terms, program syntax, semantics,
 evaluation, data documents, proof documents and proof checking.
-A Logic Script program is a collection of statements. JavaScript
-statement calls and [Logic Script files in JSON-LD](#15-json-ld-notation)
-both supply statements to that program. Conclusions, proofs and check reports
+A Logic Script program is a collection of statements. It has two notations:
+JavaScript statement calls ([Section 3](#3-program-syntax)) and Logic Script
+files in JSON-LD (Sections [15](#15-json-ld-notation)–[17](#17-json-ld-patterns)).
+Both supply statements to one program, whose goals, rules, semantics,
+evaluation and proofs are those of Sections [4](#4-goals-and-primitives)–[12](#12-check-reports).
+Sections [18](#18-evaluating-the-loaded-program)–[23](#23-json-ld-proofs-and-check-reports)
+say how these apply to RDF data and how results are written in JSON-LD. Conclusions, proofs and check reports
 are data documents. A reader MUST read their expressions without execution.
 
 The requirements apply to any conforming implementation. The program
@@ -180,6 +184,8 @@ Terms and matching:
 
 Programs:
 
+- **Logic Script file**: a JSON-LD document that states a program's
+  statements ([Section 16](#16-logic-script-files)).
 - **Clause**: a fact, a forward rule or a backward rule, numbered from 1 in
   statement order ([Section 3.5](#35-clause-constraints-and-numbering)). `fact`, `implies` and `implied_by` state
   them ([Section 3.4](#34-statements)); a query is a forward rule with the head `'true'`, and a
@@ -332,6 +338,10 @@ own code point; a valid surrogate pair denotes one supplementary code point.
 
 ## 3. Program Syntax
 
+This section defines the JavaScript notation and the statements themselves.
+Logic Script files state the same statements in JSON-LD
+([Section 16](#16-logic-script-files)).
+
 ### 3.1 Scripts
 
 One or more non-strict JavaScript scripts can state a Logic Script program.
@@ -344,7 +354,7 @@ another script, resolved as [Section 3.2](#32-names) specifies, so scripts share
 declarations.
 
 The supplied names are the statements of [Section 3.4](#34-statements), `forward`, `backward`,
-`preds`, `vars`, `struct`, `float`, the controls and primitives of [Section 4](#4-goals-and-primitives), the
+`preds`, `vars`, `struct`, `float`, the controls and primitives of [Section 4](#4-goals-and-primitives), and the
 atom `fail`. Other names are resolved as [Section 3.2](#32-names) specifies.
 
 An embedding MAY supply additional library names. Their operations and
@@ -647,7 +657,7 @@ the goal still has an unbound variable, it waits instead
 A character is a Unicode code point. Every primitive except `atom_concat`
 and `regex_find` has at most one solution.
 
-`rdf_canonical_graph/2` accepts `graph(Ts)` or a LS in JSON-LD compiler template
+`rdf_canonical_graph/2` accepts `graph(Ts)` or the template
 `rdf_quote_template(Ts)`, with `Ts` a proper list of `rdf(S, P, O)` terms. It
 encodes the graph as RDF in the default graph. The root is
 `<urn:eyemind:quote:root>` and nested graphs and triple records are
@@ -1442,12 +1452,13 @@ The conclusions of a run are, in order:
 
 Rule instances are not facts and cannot be queried as enabling predicates.
 
-The output of a run is a comment line saying which of these the conclusions
+Written as a document, the output of a run is a comment line saying which of these the conclusions
 are, followed by the canonical text ([Section 9](#9-document-syntax-and-canonical-text)) of each conclusion, one per
 line. The comment MUST say when the run halted, when the conclusions answer
 goals, when they answer `query()` rules, or when they are derived facts, and
 MUST say so when there are none. Comments are informative and MAY be worded
 differently; they are ignored when the output is read ([Section 9.1](#91-accepted-document-syntax)).
+[Section 22](#22-json-ld-conclusions) defines how conclusions are written as RDF.
 
 ### 8.7 Proof generation
 
@@ -2019,7 +2030,7 @@ program, including the clause and template rules of Sections [3](#3-program-synt
 without invoking a reasoner to complete the certificate. Implementations
 that support the JSON-LD notation MUST follow Sections
 [15](#15-json-ld-notation)–[23](#23-json-ld-proofs-and-check-reports) for that
-notation. Implementations may choose their own interfaces and test runners.
+notation; export ([Section 21](#21-export-to-json-ld)) is OPTIONAL. Implementations may choose their own interfaces and test runners.
 
 Canonical term spelling, conclusion order, proof contents and the verdict
 are required as specified. Comment wording and failures are informative.
@@ -2050,21 +2061,20 @@ A Logic Script file uses the Logic Script vocabulary in JSON-LD. The
 loader interprets its RDF dataset as program statements. Equivalent
 JSON-LD serializations describe the same program.
 
-This specification defines the Logic Script RDF vocabulary. JSON-LD provides the syntax, the context and the conversion to RDF. A processor first
-reads a rule document as ordinary JSON-LD, and only then interprets its
-statements. So any two documents that expand to the same RDF dataset
-describe the same program.
+This specification defines the Logic Script RDF vocabulary. JSON-LD
+provides the syntax, the context and the conversion to RDF. A processor
+first reads a Logic Script file as ordinary JSON-LD, and only then
+interprets its statements. So any two files that expand to the same RDF
+dataset describe the same program.
 
-A rule document identifies a program with the type `ls:Program`.
-Ordinary JSON-LD input supplies RDF data.
+A Logic Script file identifies its program with the type `ls:Program`.
+JSON-LD input without a node of that type supplies RDF data.
 [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) ·
 [JSON-LD 1.1 Processing Algorithms and API](https://www.w3.org/TR/json-ld11-api/)
 
-The words MUST, MUST NOT and the other uppercase requirement words have the
-meaning [BCP 14](https://www.rfc-editor.org/info/bcp14) (RFC 2119 and
-RFC 8174) gives them. When this specification calls something an *error*,
-the processor must stop and report it before it returns any result. How an
-error is worded and shown is up to the implementation.
+Requirement words and errors have the meaning of
+[Section 1.2](#12-requirements-and-notation). An error in a Logic Script
+file is reported before any result is returned.
 
 <a id="16-json-ld-program-documents"></a>
 
@@ -2072,7 +2082,8 @@ error is worded and shown is up to the implementation.
 
 A Logic Script file is a JSON-LD document with extension `.jsonld` and
 media type `application/ld+json`. It supplies an ordered list of
-statements: facts, rules, queries, constraints and table declarations.
+statements: facts, rules, queries, contradictions, table declarations and
+imports of saved documents.
 A run loads one or more such files into a program. Optional RDF inputs
 supply the data to reason about.
 
@@ -2097,7 +2108,7 @@ The context is published at
 terms this specification uses. It is a JSON-LD 1.1 context whose terms are
 `@protected`: a document's own context can add terms, but cannot redefine
 these. A processor MUST supply this context for that URL without fetching
-it, so rule documents, and JSON-LD data that names the context, work
+it, so Logic Script files, and JSON-LD data that names the context, work
 offline.
 
 | Term | Expands to | Container |
@@ -2111,7 +2122,8 @@ offline.
 | `Float`, `String` | `ls:Float`, `ls:String` | |
 | `comment` | `rdfs:comment` | |
 | `Proof`, `CheckReport` | `ls:Proof`, `ls:CheckReport`, each with the terms of [Section 23](#23-json-ld-proofs-and-check-reports) in a type-scoped context | |
-| `ls-jsonld`, `var`, `rdf`, `rdfs`, `xsd` | prefixes | |
+| `document` | `ls:document`, with IRI values, only within a `FactsFrom` statement | |
+| `ls`, `var`, `rdf`, `rdfs`, `xsd` | prefixes | |
 
 A document usually adds terms for its own data, in an array after the
 published context:
@@ -2182,7 +2194,7 @@ list of goals ([Section 17.4](#174-goals)).
 
 The precise rules:
 
-- The default graph of a rule document MUST have exactly one subject with
+- The default graph of a Logic Script file MUST have exactly one subject with
   `rdf:type ls:Program`.
 - That subject MUST have exactly one `ls:statements` value: the head of an
   RDF list. The list gives the order of the statements. An empty list is an
@@ -2198,8 +2210,9 @@ The precise rules:
 Other properties can annotate a statement, such as `comment`.
 
 A `FactsFrom` statement names a document by IRI. A relative IRI is resolved
-against the program’s base. eyemind accepts the Logic Script term documents
-and the JSON-LD proofs, check reports and logical conclusions it writes.
+against the program’s base. The document is one that `facts_from` reads
+([Section 3.4](#34-statements)): a document of terms, or a proof, a check
+report or logical conclusions in JSON-LD.
 The imported terms are stated as facts in order. Each proof record is
 wrapped as `proof_record(Record)`, as in [Section 3.4](#34-statements).
 Use the procedure in [Section 11](#11-proof-checking) to verify a proof
@@ -2207,7 +2220,8 @@ against its source program.
 
 **Combining files.** The `Program` node in a Logic Script file can have
 an IRI in `@id`. Each `ls:requires` value MUST be an IRI identifying the
-`Program` node of exactly one supplied Logic Script file. The processor
+`Program` node of exactly one supplied Logic Script file. The published
+context has no short name for this property. The processor
 MUST reject a missing or ambiguous requirement. Requirements check
 membership only. They neither retrieve documents nor change their order.
 Mutual requirements are allowed. All documents share the same relations
@@ -2293,12 +2307,12 @@ two statements are two unrelated variables.
 JSON-LD turns each document into an RDF dataset, in which one label is one
 blank node throughout that document, in all of its graphs. Two documents
 never share a blank node, even under the same label: RDF merges the graphs
-of different documents, keeping their blank nodes apart. LS in JSON-LD keeps this
+of different documents, keeping their blank nodes apart. A Logic Script file keeps this
 meaning for the blank nodes that are data: those of input data and those of
 `Fact` statements.
 
-A rule document also uses blank nodes in patterns, in heads and in graph
-terms. LS in JSON-LD reads these as SPARQL reads the blank nodes of a query: not as
+A Logic Script file also uses blank nodes in patterns, in heads and in graph
+terms. These are read as SPARQL reads the blank nodes of a query: not as
 nodes of the data, but as names whose scope is one statement, or a part of
 one statement.
 
@@ -2320,7 +2334,7 @@ Some consequences, for the same label used in two places:
 | Where the label is used | Result |
 | --- | --- |
 | In two `Fact` statements of one document | One node, as in RDF. |
-| In a `Fact` and in input data, or in `Fact` statements of two rule documents | Two nodes, as when RDF merges two documents. |
+| In a `Fact` and in input data, or in `Fact` statements of two Logic Script files | Two nodes, as when RDF merges two documents. |
 | In a `Fact` and in the premises of a rule | The rule's blank node is a variable. It can match any node, the `Fact`'s node included. |
 | In a `Fact` and in the head of a forward rule | The rule's blank node is a witness, a new node, never the `Fact`'s node. |
 | In the heads of two forward rules | Two witnesses, one of each rule. |
@@ -2362,16 +2376,17 @@ first two follow different rules:
     ([Section 18.1](#181-rules-and-queries)). This also holds for a variable
     introduced by a call nested inside a disjunction, a negation or a
     collection.
-- A **logical head**, a `call` node, follows LS.
+- A **logical head**, a `call` node, follows
+  [Section 8.2](#82-forward-evaluation-and-witnesses).
   - In a forward rule, a variable that the premises leave free is a witness
-    ([LS Section 7.2](#72-variables-and-witnesses)).
+    ([Section 7.2](#72-variables-and-witnesses)).
   - A backward rule, a query or a fact can hold variables, and its answers
     can contain variables.
 
 The third kind, an *unquoting head*, states the triples of a graph term
 ([Section 17.6](#176-graph-terms)).
 
-A variable in a `Fact` stands for any value, as in LS.
+A variable in a `Fact` stands for any value ([Section 7.2](#72-variables-and-witnesses)).
 
 ### 17.3 Named graphs
 
@@ -2420,7 +2435,7 @@ one of these:
 - A `list` term is a conjunction of its items.
 
 A goal that cannot run yet **waits**, and runs as soon as a later goal binds
-what it needs ([LS-SPEC Section 8.1](#81-goal-search)):
+what it needs ([Section 8.1](#81-goal-search)):
 
 - arithmetic or a comparison with an unbound input;
 - `not` of a goal with an unbound variable;
@@ -2531,7 +2546,7 @@ to reach quads that a JSON-LD graph cannot write, such as a literal with a
 variable datatype, or an RDF triple term.
 
 - As a goal, it matches a quad with any terms.
-- As a head or fact, it states the quad as written, as LS does, without the
+- As a head or fact, it states the quad as written, without the
   checks of a triple pattern. The quad may be generalized RDF, such as one
   with a literal subject. Later rules can match it, but an RDF format cannot
   write it. In a program with such a head, every triple-pattern head checks
@@ -2606,7 +2621,7 @@ never take a blank node scoped to the matched graph term.
 In a premise, a graph term MUST appear in a triple pattern, not as an
 argument of a goal. A graph term written with `quote` has the same
 identity everywhere: in a join on a variable, when unquoted, and in a
-pattern that matches it. A program that builds the underlying LS `graph/1` term itself
+pattern that matches it. A program that builds the underlying `graph/1` term itself
 can put it in that same form with `rdf_canonical_graph/2`.
 
 **Unquoting** makes a quoted claim hold. A node object whose only field is
@@ -2701,8 +2716,7 @@ Any ordinary LS goal can be written with the term forms of
 | `findall`, `findall_sorted` | Collect the instances of a template from a goal into a list, keeping repeats. |
 
 Primitive calls, such as `is`, `gt`, `identical` and `regex_match`, keep
-the argument and binding requirements they have in LS.
-[LS controls and primitives](#4-goals-and-primitives)
+the argument and binding requirements of [Section 4.3](#43-primitives).
 
 ### 18.3 RDF functions
 
@@ -2746,8 +2760,7 @@ it means. In plain words:
   to the names of their own blank nodes.
 
 Formally, JSON-LD gives the document's RDF dataset, and the dataset gives a
-program of statements. LS in JSON-LD follows
-[LS Section 7](#7-semantics),
+program of statements. Its meaning is that of [Section 7](#7-semantics),
 over a Herbrand base of quads and logical atoms. For programs with
 operational controls, or goals that depend on what is bound, the compiled LS
 program of [Section 20](#20-loading-logic-script-files) decides the search and the
@@ -2764,7 +2777,7 @@ and by Arndt and Champin's "Notation3: Graph Terms for RDF".
 Two files that differ only in layout, prefix names, or blank node labels
 describe the same program.
 
-The meaning of a rule document depends only on the RDF dataset that JSON-LD
+The meaning of a Logic Script file depends only on the RDF dataset that JSON-LD
 gives it. These do not change it:
 
 - the contexts;
@@ -2799,8 +2812,9 @@ graph. An array value gives one such graph per item. The triples of all
 the graphs of one field together form its pattern.
 
 **Abstract syntax.** The dataset gives the program's abstract syntax. A
-program is the sequence of its statements. A statement other than `Tabled`
-is a tuple `⟨kind, P, G, H⟩`:
+program is the sequence of its statements. A `FactsFrom`
+statement stands for one `Fact` per term of its document. Any other
+statement except `Tabled` is a tuple `⟨kind, P, G, H⟩`:
 
 - `P` is the **premise pattern**: the set of quad patterns of the anonymous
   graphs of `if`. A triple there is in the default graph, and a triple of a
@@ -2822,7 +2836,7 @@ A quad pattern's subject or object can be a **graph term pattern**
 `⟨F, E⟩`. `F` is the set of its triples, whose terms can again be graph
 term patterns, and `E` is the set of the blank nodes scoped to it
 ([Section 17.2](#172-variables-and-blank-nodes)). This is the graph `(U, E, F)` of the
-Notation3 abstract syntax with `U` empty. A LS in JSON-LD graph term has no universal
+Notation3 abstract syntax with `U` empty. A graph term here has no universal
 variables of its own: a `var:` variable in it is scoped to the statement,
 as a `?x` variable belongs to the outermost graph in Notation3 (Arndt and
 Champin, Definition 4.4 and the surrounding discussion).
@@ -2833,12 +2847,10 @@ Values are compared as written, not by what they mean. `"01"` and `"1"` are
 two different integer terms here, and two graph terms are the same only
 when they have the same triples.
 
-**Terms.** The terms of LS in JSON-LD are:
+**Terms.** The terms of a loaded program are:
 
 - the RDF terms of the inputs and the heads;
-- the ground LS terms of
-  [LS Section 2](#2-terms) that
-  logical terms build;
+- the ground terms of [Section 2](#2-terms) that logical terms build;
 - closed graph terms.
 
 Each RDF term has one representation
@@ -2871,9 +2883,9 @@ Graph terms are **opaque**: what a graph term stands for is fixed by its
 triples, not by what the resources in them stand for. Even if the data says
 that two IRIs name the same thing, a graph term holding one is not the
 graph term holding the other. Arndt and Champin explain why Notation3
-chooses opaque graph terms over transparent ones ([Section 17](#17-json-ld-patterns)). The
+chooses opaque graph terms over transparent ones. The
 Notation3 Semantics gets opacity by mapping a graph term to a copy of
-itself, rather than interpreting its triples one by one. LS in JSON-LD has no
+itself, rather than interpreting its triples one by one. Logic Script has no
 equality reasoning of its own, so this matters for programs that add it
 with rules.
 
@@ -2901,7 +2913,7 @@ triples it quotes.
   RDF Semantics: a graph, and the same graph with its blank nodes replaced
   by fresh constants, entail the same graphs without those constants.
 - A named graph of the dataset is a separate set of quads that patterns
-  reach by its name. LS in JSON-LD gives it no further meaning: no quad of one graph
+  reach by its name. Logic Script gives it no further meaning: no quad of one graph
   follows from those of another, and the default graph is not their union.
 
 ### 19.3 Solutions
@@ -2936,7 +2948,7 @@ The goals of `G` then extend each solution, in their order:
 
 - a graph goal extends `σ` to the solutions of its pattern in `I`;
 - a call extends `σ` as
-  [LS Section 7](#7-semantics)
+  [Section 7](#7-semantics)
   gives the meaning of that goal;
 - `not` of a goal keeps `σ` when no extension of `σ` solves the goal in `I`,
   and fails otherwise;
@@ -2948,7 +2960,7 @@ The goals of `G` then extend each solution, in their order:
 statement's variables. When a program runs, the order of `G` can affect
 the answers. For example, a primitive may need an earlier goal to supply
 its inputs, and `once` can pick an answer before a later goal rejects it
-([LS Section 7.5](#75-sets-and-operational-behavior)).
+([Section 7.5](#75-sets-and-operational-behavior)).
 
 Negation is **negation as failure**, relative to the program: `not` of a
 pattern holds when the model contains no match, not when the world is
@@ -2969,7 +2981,7 @@ as first-order sentences with Skolem functions. In each sentence:
   `sol(P, G, I)`;
 - `ȳ` are the variables of a logical head that the premises leave free,
   which LS reads universally
-  ([LS Section 7.2](#72-variables-and-witnesses)).
+  ([Section 7.2](#72-variables-and-witnesses)).
 
 | Statement | Sentence |
 | --- | --- |
@@ -2979,7 +2991,8 @@ as first-order sentences with Skolem functions. In each sentence:
 | `BackwardRule` | `∀x̄ ∀ȳ (B(x̄) ∧ ok(H, x̄) → H(x̄, ȳ))` |
 | `Query` | no sentence; it defines answers ([Section 19.6](#196-answers-and-conclusions)) |
 | `Contradiction` | `∀x̄ ¬B(x̄)` |
-| `Tabled` | no sentence; it only affects termination ([LS Section 7.6](#76-termination-and-proof-claims)) |
+| `FactsFrom` | the sentence of a `Fact` for each term it reads |
+| `Tabled` | no sentence; it only affects termination ([Section 7.6](#76-termination-and-proof-claims)) |
 
 The blank nodes of a `Fact` are constants, so a fact states ground quads.
 As in RDF, the same label in two `Fact` statements of one document is the
@@ -3025,7 +3038,7 @@ implication. Their direction only decides how search uses it.
 
 These sentences give a rule the meaning Notation3 gives `log:implies`
 between graph terms: whenever the premises hold, the conclusions hold
-(Arndt and Champin, Definition 5.29). A LS in JSON-LD rule is a statement of the
+(Arndt and Champin, Definition 5.29). A Logic Script rule is a statement of the
 program, not a triple of the data, so its premises and conclusions are
 patterns, not graph terms that the data could also mention.
 
@@ -3040,17 +3053,17 @@ everything that holds. Let the **base program** be the input quads, the
   the input quads and the facts and satisfies every rule sentence. You can
   compute it by starting from the quads and facts and adding each eligible
   head of each rule whose premises hold, until nothing changes
-  ([LS Section 7.3](#73-positive-least-model)).
+  ([Section 7.3](#73-positive-least-model)).
   This fragment is monotonic: more input quads never remove a conclusion.
 - **With negation**, the rules are ranked by their dependencies, which
   compare the compiled goals with the compiled heads
-  ([LS Section 6.1](#61-dependencies-and-stratification)).
+  ([Section 6.1](#61-dependencies-and-stratification)).
   A triple pattern depends only on heads it can match, so patterns with
   different constant properties or classes are different relations. `M` is
   then built rank by rank: each rank's least model over the model of the
   ranks below, with every negation decided by those lower ranks. When the
   negations lie on a dependency cycle, `M` is the one stable model of
-  [LS Section 7.4](#74-negation-and-collection)
+  [Section 7.4](#74-negation-and-collection)
   if the program is chain-stratified; otherwise the program is an error.
 - **With a `RestrictedRule`**, a witness is made only when no known values
   satisfy the rule's heads, as in the restricted chase. `M` is then the
@@ -3060,20 +3073,20 @@ everything that holds. Let the **base program** be the input quads, the
 Collections wait for what they depend on, and collect LS search solutions,
 including repeated derivations. `once`, rule inspection and tests of current
 bindings also depend on LS goal search. Their results follow
-[LS Sections 7.4–8](#74-negation-and-collection).
+Sections [7.4](#74-negation-and-collection)–[8](#8-evaluation-and-conclusions).
 For example, adding a new candidate can change the answer that `once`
 picks.
 
 Negation makes a program nonmonotonic: an added input quad can remove a
 conclusion that relied on its absence. RDF and its entailment regimes are
-monotonic and assume an open world. LS in JSON-LD instead reasons about the quads its
+monotonic and assume an open world. Logic Script instead reasons about the quads its
 model holds, just as SPARQL queries the dataset it is given.
 
 `M` can be infinite, for example when witnesses or arithmetic keep making
 new terms. Evaluation then does not end within its bounds
-([LS Section 8.3](#83-resource-bounds)).
+([Section 8.3](#83-resource-bounds)).
 When a `Contradiction`'s premises succeed, the run halts with the
-conclusion `'false'`, as LS specifies.
+conclusion `'false'` ([Section 8.5](#85-contradictions)).
 
 **Example.** Take the data `ex:alice ex:parent ex:bob` and
 `ex:bob ex:parent ex:carol`, and the rules `parent(x, y) → ancestor(x, y)`
@@ -3119,7 +3132,7 @@ value.
 
 This section is informative.
 
-| Notion | LS in JSON-LD | LS | Notation3 | SPARQL and SPARQL RL |
+| Notion | JSON-LD notation | JavaScript notation | Notation3 | SPARQL and SPARQL RL |
 | --- | --- | --- | --- | --- |
 | Universal variable | `var:x` | `X` | `?x` | `?x` |
 | Variable of a premise only | blank node | a body-only variable | blank node | blank node of a pattern |
@@ -3130,28 +3143,28 @@ This section is informative.
 | Negation | `not` of a pattern | `not` | `log:notIncludes` | `NOT EXISTS` |
 | Constraint | `Contradiction` | `contradiction` | rule with conclusion `false` | |
 
-**Notation3.** A LS in JSON-LD graph term is a Notation3 formula written in JSON-LD.
+**Notation3.** A graph term is a Notation3 formula written in JSON-LD.
 It has the meaning the Notation3 Semantics gives formulas: closed, opaque,
 and compared up to isomorphism. Three differences remain:
 
-- A LS in JSON-LD graph term has no universal variables of its own.
+- A graph term has no universal variables of its own.
 - Matching compares graph terms as wholes, while Notation3's
   `log:includes` asks whether one formula includes another.
 - In Notation3 text, a blank node label is scoped to the innermost formula
   it is written in, so `_:x :knows :p . :p :says { _:x a :Genius }` has two
-  blank nodes (Arndt and Champin’s discussion of blank nodes). In LS in JSON-LD the scope is the
+  blank nodes (Arndt and Champin’s discussion of blank nodes). Here the scope is the
   innermost graph term that holds *all* occurrences of the label
   ([Section 17.2](#172-variables-and-blank-nodes)), so the same label there is
   one blank node of the outer graph term; the inner one needs a label of its
   own.
 
-**Named graphs and triple terms.** A LS in JSON-LD named graph is a graph of the
+**Named graphs and triple terms.** A named graph is a graph of the
 dataset, which patterns query by name, as in SPARQL. Arndt and Champin note
 that "for named graphs, there is so far no agreement about their
 semantics"; their graph terms are values, not graphs of a dataset. An RDF
 triple term is different again:
 
-| | RDF triple term | LS in JSON-LD graph term |
+| | RDF triple term | Graph term |
 | --- | --- | --- |
 | Holds | a single triple | a whole graph |
 | Position | object only | any |
@@ -3161,17 +3174,18 @@ triple term is different again:
 As Arndt and Champin put it, "A singleton N3 graph term is not the same as
 a triple term in RDF 1.2" (see the paper’s section on triple terms).
 
-**SPARQL RL.** A LS in JSON-LD witness depends on the rule's frontier, so a closure is
+**SPARQL RL.** A witness depends on the rule's frontier, so a closure is
 the same set however often a rule matched. SPARQL RL states rules as a
-template over a `WHERE` pattern, as a LS in JSON-LD `Rule` does over `if` and `and`,
+template over a `WHERE` pattern, as a `Rule` does over `if` and `and`,
 and both rank negation after what it depends on.
 
 <a id="20-compilation-of-json-ld-programs"></a>
 
 ## 20. Loading Logic Script Files
 
-eyemind loads the statements in a Logic Script file into the program
-used for evaluation and proof checking.
+A processor loads the statements of a Logic Script file into the program
+it evaluates and checks proofs against. Proofs cite the clauses that this
+section defines, by number and variable name.
 
 **Data.** RDF input quads become `rdf(S, P, O, G)` facts:
 
@@ -3193,12 +3207,14 @@ unordered graph fields.
 - A blank node becomes a variable numbered within its statement, by kind:
   `B_1`, `B_2`, ... in a premise, and `W_1`, `W_2`, ... as a witness.
 - For each source relation called in the program, the compiler adds its
-  ground facts from all rule documents after their clauses, in document
+  ground facts from all Logic Script files after their clauses, in document
   order, statements before source quads within each document.
 - A `Rule` gives an `implies` clause per head, or one clause with several
   heads if it makes witnesses. A `RestrictedRule` gives `restricted` in the
   same way.
-- A `BackwardRule` gives `implied_by`.
+- A `BackwardRule` gives `implied_by`, a `Contradiction` gives
+  `contradiction` and a `Tabled` declaration gives `tabled`.
+- A `FactsFrom` gives one fact per term of its document.
 - A `Query` gives an `implied_by` clause per head, for `result_rdf/4` or
   `ls_result/1`. Final `query` statements report the answers from those
   predicates.
@@ -3214,7 +3230,7 @@ unordered graph fields.
 **Graph terms.** A graph value compiles to the LS term
 `graph([rdf(S, P, O), ...])`, in the canonical form of
 `rdf_canonical_graph/2`
-([LS Section 4.3](#43-primitives)).
+([Section 4.3](#43-primitives)).
 
 - Graph terms without variables are put in canonical form at compilation.
 - A head with variables puts the graph term in canonical form with their
@@ -3237,7 +3253,7 @@ unordered graph fields.
   where `D` is the lowercase hexadecimal SHA-256 digest of the canonical
   text of `f(G, L)`.
 
-The [Logic Script conformance suite](https://github.com/eyereasoner/eyemind/tree/main/ls-jsonld-conformance)
+The [Logic Script conformance suite](https://eyereasoner.github.io/eyemind/conformance/)
 tests these rules as black-box cases.
 
 **Proofs.** Proofs cite clauses of the compiled LS program. The LS checker
@@ -3247,18 +3263,19 @@ apply. For example, a run can derive a witness with a guarded
 `RestrictedRule`; a proof request fails if it needs to certify that firing.
 [LS proof documents and checking](#10-proof-documents)
 
-A proof can also be written as a LS in JSON-LD proof document, and a check report as
-a LS in JSON-LD check report ([Section 23](#23-json-ld-proofs-and-check-reports)).
+A proof and a check report can also be written in JSON-LD
+([Section 23](#23-json-ld-proofs-and-check-reports)).
 
 ## 21. Export to JSON-LD
 
-Every LS statement form has a LS in JSON-LD counterpart. The exporter works on
-compiled LS clauses, so it also exports programs written in the other input
+Every statement has a form in each notation. An exporter works on
+compiled clauses, so it also exports programs written in other input
 languages.
 
-| LS statement | LS in JSON-LD statement |
+| JavaScript notation | JSON-LD notation |
 | --- | --- |
 | `fact(T)` | `Fact` with `then` `T` |
+| `facts_from(...)` | a `Fact` for each fact it states |
 | `implies(Body, Heads)` | `Rule` with `and` `Body` and `then` `Heads` |
 | `restricted(Body, Heads)` | `RestrictedRule` |
 | `implied_by(Head, Body)` | `BackwardRule` |
@@ -3268,7 +3285,7 @@ languages.
 
 An LS term becomes the term form of [Section 17.5](#175-logical-terms):
 
-| LS term | LS in JSON-LD term |
+| Term | JSON-LD form |
 | --- | --- |
 | a variable | a `var:` IRI |
 | an atom | a string |
@@ -3281,8 +3298,7 @@ An LS term becomes the term form of [Section 17.5](#175-logical-terms):
 A compiler's own relations, such as `result_rdf/4`, are renamed, and a
 compiled query of `result_rdf/4` becomes a `Query` with an `rdf/4` head.
 
-`eyemind --program --to ls-jsonld` writes the supported clauses one statement per
-line. Each fact has its own statement, in source order.
+Each fact has its own statement, in source order.
 
 - Ground facts that a JSON-LD graph can write exactly become graph
   patterns.
@@ -3292,15 +3308,16 @@ line. Each fact has its own statement, in source order.
 The output stands for the compiled clauses, so its result format and proof
 clause numbers can differ from those of the source input.
 
-The command reports an error for an LS compound name reserved for LS in JSON-LD RDF
-functions, such as a user-defined `rdf_add/3`, and for re-exporting an LS
-program with a LS in JSON-LD logical-result query. Streamed RDF Messages and SPARQL
-Update requests are outside the exporter.
+An exporter MUST report an error for a clause it cannot express, such as one
+that uses a name reserved for an RDF function ([Section 18.3](#183-rdf-functions))
+for a relation of its own, like a user-defined `rdf_add/3`, or a compiled
+query of logical results, `ls_result/1`.
 
 ## 22. JSON-LD Conclusions
 
-A run reports its conclusions as RDF, by default as JSON-LD, or as Logic
-Script terms.
+[Section 8.6](#86-reported-conclusions) defines the conclusions of a run and
+their form as a document of terms. The conclusions of a Logic Script file can
+also be written as RDF, in JSON-LD or another RDF format.
 
 - With a query, the result is exactly the query's answers: its triples and
   logical answers.
@@ -3309,10 +3326,9 @@ Script terms.
 Both are sets: the order in which RDF is written does not change a
 conclusion.
 
-- eyemind writes expanded JSON-LD by default.
 - A logical answer in an RDF format is a blank node of type `ls:Answer`,
   with one `ls:term` value: the canonical LS data term, as a string.
-- A graph term in an RDF format is written as a rule document writes it: a
+- A graph term in an RDF format is written as a Logic Script file writes it: a
   blank node whose `ls:quote` is a named graph holding the graph term's
   triples, with the graph term's own blank nodes as blank nodes of that
   graph.
@@ -3323,11 +3339,11 @@ describes output selection and how to include the input facts.
 
 ## 23. JSON-LD Proofs and Check Reports
 
-A LS in JSON-LD proof is the LS proof of a run written as a JSON-LD document. It
-holds the statements of the LS proof document in the same order, so it
-establishes exactly what that proof establishes:
-[LS Section 10](#10-proof-documents) defines a proof document and
-[LS Section 11](#11-proof-checking) how it is checked. A check report
+A JSON-LD proof is a proof document of [Section 10](#10-proof-documents)
+written in JSON-LD. It holds the same statements in the same order, so it
+establishes exactly what that proof establishes when it is checked
+([Section 11](#11-proof-checking)). In this section, the *LS document* is
+the form in canonical text. A check report
 can be written as a JSON-LD document too.
 
 ### 23.1 Proof documents
@@ -3347,7 +3363,7 @@ of its type:
 | `Statement` | any other `step/4`, `derived/2` or `called/2` statement, such as a step whose bindings are no object | `term`: the whole statement |
 
 A variable name `N` is a JSON string. Every term is a JSON string: its
-canonical text ([LS Section 9](#9-document-syntax-and-canonical-text)),
+canonical text ([Section 9](#9-document-syntax-and-canonical-text)),
 with the variable names the LS document gives it. As in the LS document, a
 variable name is local to its statement, so one name in two fields of a
 statement is one variable. The proof of the Socrates program of [Appendix B](#appendix-b-example) is:
@@ -3376,7 +3392,7 @@ the nodes inside it, so they never constrain a program's own context. As
 RDF, a proof is a `ls:Proof` node whose `ls:statements` list holds typed
 nodes, and every term is a string literal.
 
-A processor writes the LS in JSON-LD proof of an LS proof document by this table, so
+A processor writes the JSON-LD proof of an LS proof document by this table, so
 that reading it back ([Section 23.2](#232-reading-a-proof)) gives the same
 statements. The comments of the LS document are not kept.
 
@@ -3392,7 +3408,7 @@ statements are, in order:
 - for a `CallTable`, `called(G, [A1, ...])`.
 
 It MUST read each term string on its own, as one term of the document
-syntax of [LS Section 9.1](#91-accepted-document-syntax), and write it
+syntax of [Section 9.1](#91-accepted-document-syntax), and write it
 again in canonical text before it puts the statement together, so that no
 string can change the shape of a statement. A string that is not exactly
 one term is an error. It then checks that LS document against the program,
@@ -3407,11 +3423,18 @@ is wrong, and no claim is certified.
 
 A check report is a JSON object with `@context`, the URL of the published
 context; `@type`, the string `CheckReport`; `outcome`, `earl:passed` when
-the check succeeds and `earl:failed` otherwise; and the fields of the LS
-check report in JSON: `valid`, `claims`, `steps`, `answers`, `halted`, and
-`failures`, an array of objects with a `detail` and, when a term is
-concerned, its `subject`
-([LS Section 12](#12-check-reports)). The outcome is a term of the
+the check succeeds and `earl:failed` otherwise; and these fields, which
+give the content of the check report of [Section 12](#12-check-reports):
+
+| Field | Value |
+| --- | --- |
+| `valid` | Whether the proof checks, a boolean |
+| `claims`, `steps` | How many claims and steps the proof has |
+| `answers` | An array of the canonical texts of the claims, in proof order |
+| `halted` | Whether the claims contain `'false'`, a boolean |
+| `failures` | An array of objects, each with a `detail` string and, when a term is concerned, its canonical text as `subject` |
+
+The outcome is a term of the
 W3C Evaluation and Report Language, so a report states its result as
 other test reports do.
 
@@ -3564,7 +3587,7 @@ proofs and decks. Many illustrate RDF patterns against companion data. Five of t
 directly with the examples they port.
 [Examples](https://eyereasoner.github.io/eyemind/examples/)
 
-| LS in JSON-LD | Original | Comparison |
+| Logic Script | Original | Comparison |
 | --- | --- | --- |
 | [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-n3) | Three ancestry triples |
 | [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) | Input and inferred RDF |
@@ -3582,7 +3605,7 @@ Notation3. He sketched rules as a graph of premises beside a graph of
 conclusions, written with `@container: @graph`
 ([public-n3-dev, March 2019](https://lists.w3.org/Archives/Public/public-n3-dev/2019Mar/0002.html);
 [September 2020](https://lists.w3.org/Archives/Public/public-n3-dev/2020Sep/0001.html)).
-LS in JSON-LD follows that design. A pattern reuses the data's own context, nesting,
+Logic Script files follow that design. A pattern reuses the data's own context, nesting,
 `@type`, `@reverse` and `@list`, and so reads like the data it matches.
 
 **Variables are IRIs.** Those sketches wrote variables as `?x`. A standard
@@ -3599,8 +3622,8 @@ point.
 
 **Rules are a program, not a graph of `log:implies`.** A `Program` lists its
 statements, so a document that holds both rules and data keeps them apart.
-Ordinary `.jsonld` input stays data even when it mentions this vocabulary,
-and a rule document is never mistaken for facts.
+JSON-LD input without a `Program` node stays data, even when it mentions this vocabulary,
+and a Logic Script file is never mistaken for facts.
 
 **Graph terms are quoted.** A graph term needs a syntax of its own, since a
 `graph` node already names a graph of the dataset, whose triples hold. The
@@ -3613,14 +3636,14 @@ describes triples. Its meaning is Notation3's, as Arndt and Champin give it:
 - compared up to isomorphism, so that the labels of blank nodes never
   matter.
 
-**Export uses logical terms.** Each LS statement form has a LS in JSON-LD
-counterpart, and a call to `rdf/4` reaches the quads a JSON-LD graph cannot
+**Export uses logical terms.** Each statement has a form in both
+notations, and a call to `rdf/4` reaches the quads a JSON-LD graph cannot
 write. [Section 21](#21-export-to-json-ld) describes the
 exporter.
 
-**The extension.** `.jsonld` states a document's role, as `.rq` does for a
-SPARQL query and `.srl` for SPARQL RL. The content stays plain JSON-LD:
-editors can treat `.jsonld` as JSON, and any JSON-LD processor can expand it.
+**The type states the role.** Logic Script files and JSON-LD data share the
+extension `.jsonld`; a node of type `Program` makes a document a program.
+The content stays plain JSON-LD, which any JSON-LD processor can expand.
 
 ## Appendix E. JSON-LD Glossary
 
@@ -3650,7 +3673,7 @@ This appendix is informative.
 | Quad | A triple together with the graph it is in. |
 | Scope | The part of a document in which the name of a variable or blank node means one and the same thing: a document, as in RDF, for the blank nodes of data and of `Fact` statements; otherwise a statement, a graph term or a graph argument of a call ([Section 17.2](#172-variables-and-blank-nodes)). |
 | Solution | Values for a rule's variables that make all its premises hold ([Section 19.3](#193-solutions)). |
-| Statement | One item of a program: a fact, rule, query, constraint or table declaration ([Section 16.2](#162-programs-and-statements)). |
+| Statement | One item of a program: a fact, rule, query, contradiction, table declaration or import of a saved document ([Section 16.2](#162-programs-and-statements)). |
 | Triple | One statement of data: a subject, a predicate and an object, such as `ex:bob ex:likes ex:pizza`. |
 | Unquoting | Making the triples of a graph term hold, with `unquote` ([Section 17.6](#176-graph-terms)). |
 | Variable | A `var:` name in a statement, standing for any value ([Section 17.2](#172-variables-and-blank-nodes)). |

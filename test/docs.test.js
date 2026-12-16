@@ -74,8 +74,7 @@ export const tests = {
         Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `Prolog ${page('PL-SPEC')}`],
         Conformance: [`Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance' : 'conformance')}`,
           `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`,
-          `Prolog ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=pl' : 'conformance?suite=pl')}`,
-          `Logic Script (JSON-LD) ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=ls-jsonld' : 'conformance?suite=ls-jsonld')}`],
+          `Prolog ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=pl' : 'conformance?suite=pl')}`],
       }, path);
       assert.match(document(path), /nav\.css/, path);
       assert.match(document(path), /nav\.js/, path);
@@ -245,7 +244,7 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     const defined = new Set([...section.matchAll(/^\| `([a-z_]+)\(/gm)].map((match) => match[1]));
     assert.deepEqual([...defined].sort(),
       ['args', 'exit', 'file', 'spec', 'stderr', 'stdin', 'stdout', 'stdout_json', 'stdout_text']);
-    for (const suite of ['conformance', 'le-conformance', 'pl-conformance', 'ls-jsonld-conformance']) {
+    for (const suite of ['conformance', 'le-conformance', 'pl-conformance']) {
       const manifest = JSON.parse(document(`${suite}/manifest.json`));
       for (const entry of manifest) {
         assert.deepEqual(Object.keys(entry).sort(), ['file', 'spec', 'topic'], JSON.stringify(entry));

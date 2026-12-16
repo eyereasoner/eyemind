@@ -173,7 +173,8 @@ goals, and keep error messages specific and user-facing text direct.
   `stream_messages` runs that way and saves only its output; its files
   `NAME-shacl-in.ttl` and `NAME-shacl-out.ttl` are given with `--shacl-in`
   and `--shacl-out`, also in the playground.
-- `conformance/`: black-box language and proof cases from LS-SPEC.md, plus
+- `conformance/`: black-box language and proof cases from LS-SPEC.md, in its
+  JavaScript notation (01–12) and its JSON-LD notation (15–23), plus
   implementation interface checks tagged `README.` with the headings of the book's command-line reference.
   Every suite has one case file per chapter of its specification, numbered as the
   chapter (`11-proof-checking.js`), holding each case in the chapter of its first
@@ -188,9 +189,7 @@ goals, and keep error messages specific and user-facing text direct.
   them at the end of each chapter's file, after the hand-written cases.
 - `pl-conformance/`: black-box cases from PL-SPEC.md and ISO/IEC 13211-1 queries, in the same
   format, with a separate runner and manifest; the browser runner takes `?suite=pl`.
-- `ls-jsonld-conformance/`: black-box cases from the JSON-LD sections of LS-SPEC.md, with a separate runner and manifest;
-  the browser runner takes `?suite=ls-jsonld`.
-- `test/`: `run.js` runs every `*.test.js` module, all four conformance suites and
+- `test/`: `run.js` runs every `*.test.js` module, all three conformance suites and
   the playground tests of `playground.js` in a headless Chrome that
   `chrome.js` starts; `browser.mjs` runs those alone and can take screenshots.
   `w3c.js` runs the W3C RDF and SPARQL 1.2 RL suites cached in `.cache/w3c/`,

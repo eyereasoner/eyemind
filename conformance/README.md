@@ -13,6 +13,7 @@ node conformance/run.js                                   # eyemind from this ch
 node conformance/run.js --command "/path/to/my-eyemind"   # against another implementation
 node conformance/run.js -k skolem                         # cases whose name contains "skolem"
 node conformance/run.js 11-proof-checking.js -v           # one file, listing every case
+node conformance/run.js 15-scope.js 17-patterns.js        # several files
 ```
 
 The suite also runs with `npm test -- conformance`.
@@ -21,9 +22,11 @@ The [Logical English suite](https://eyereasoner.github.io/eyemind/le-conformance
 and the [Prolog suite](https://eyereasoner.github.io/eyemind/pl-conformance/)
 have their own runners and manifests.
 
-The Logic Script specification cases exercise the JavaScript library notation
-through a suite runner. The released command reads Logic Script files as
-described in the [book](https://eyereasoner.github.io/eyemind/BOOK#command-line).
+One suite covers both notations of the language. The files `01` to `12` state
+their programs in JavaScript, which eyemind runs through its library, and the
+files `15` to `23` load Logic Script files in JSON-LD, with JSON-LD data where
+needed, as the [released command](https://eyereasoner.github.io/eyemind/BOOK#command-line)
+does. An implementation of one notation can name the files it supports.
 
 ## Coverage
 
@@ -41,10 +44,19 @@ described in the [book](https://eyereasoner.github.io/eyemind/BOOK#command-line)
 | [10-proof-documents.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/10-proof-documents.js) | LS-SPEC.10.1, LS-SPEC.10.2, LS-SPEC.10.3, LS-SPEC.11, LS-SPEC.11.3, LS-SPEC.11.4, README.command-line | 47 | Proof document structure, steps and certificates |
 | [11-proof-checking.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/11-proof-checking.js) | LS-SPEC.11, LS-SPEC.11.1, LS-SPEC.11.2, LS-SPEC.11.3, LS-SPEC.11.4, LS-SPEC.11.5, LS-SPEC.11.6, LS-SPEC.12, README.command-line | 81 | What a checked proof establishes, original questions, answering calls, replaying derived facts, deciding the claims and nothing unused |
 | [12-check-reports.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/12-check-reports.js) | LS-SPEC.12, README.command-line, README.json-check-reports | 5 | Check reports, in JSON too, and the exit codes of checks |
+| [15-scope.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/15-scope.js) | LS-SPEC.15 | 2 | Scope: any document that expands to the same dataset describes the same program |
+| [16-rule-documents.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/16-rule-documents.js) | LS-SPEC.16, LS-SPEC.16.1, LS-SPEC.16.2 | 62 | Rule documents, the published context, programs, statements and their fields |
+| [17-patterns.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/17-patterns.js) | LS-SPEC.17.1, LS-SPEC.17.2, LS-SPEC.17.3, LS-SPEC.17.4, LS-SPEC.17.5, LS-SPEC.17.6 | 169 | Graph patterns, variables and blank nodes, named graphs, goals, logical terms and graph terms |
+| [18-evaluation.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/18-evaluation.js) | LS-SPEC.18.1, LS-SPEC.18.2, LS-SPEC.18.3 | 135 | Rules and queries, controls and primitives, and every RDF function |
+| [19-semantics.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/19-semantics.js) | LS-SPEC.19.1, LS-SPEC.19.2, LS-SPEC.19.3, LS-SPEC.19.4, LS-SPEC.19.5, LS-SPEC.19.6 | 19 | Datasets, term identity, opaque graph terms, merged inputs, solutions, negation, witnesses per frontier, eligibility, models, quoted triples and answers |
+| [20-compilation-and-proofs.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/20-compilation-and-proofs.js) | LS-SPEC.20 | 3 | Compilation: the order of goals and of rule documents |
+| [22-conclusions.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/22-conclusions.js) | LS-SPEC.22 | 5 | Conclusions: set semantics and what a run reports |
+| [23-proofs-and-check-reports.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/23-proofs-and-check-reports.js) | LS-SPEC.23.1, LS-SPEC.23.2, LS-SPEC.23.3 | 6 | Proofs and check reports: JSON-LD proof documents, reading them back as LS proofs, and check reports |
 | [99-command-line.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/99-command-line.js) | README.command-line, README.json-check-reports, README.unused-clauses | 53 | Options, standard input, errors, exit codes, unused clauses and JSON check reports |
 
 Every behavioral subsection of LS-SPEC Sections 2–12 has an explicitly tagged
-case, and Section 14 has document-security cases. The suite includes every
+case, as has every one of Sections 15–20, 22 and 23 that states requirements,
+and Section 14 has document-security cases. The suite includes every
 arithmetic function, its arity errors, every control and primitive, and valid
 and forged proofs for each requirement of the check: reading the document,
 answering calls from their tables, replaying derived facts, deciding the

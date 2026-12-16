@@ -82,9 +82,9 @@ eyemind -c examples/socrates.jsonld examples/data/socrates.jsonld
 In the playground you can pick an example or write your own program, then
 view its conclusions, its proof, the report that checks the proof, or the
 clauses that no conclusion needs. You can also paste in a saved proof to
-check it, or run a log of RDF Messages one message at a time. The four
-conformance suites, for Logic Script, Logical English, Prolog and JSON-LD
-Rules, run there too, case by case.
+check it, or run a log of RDF Messages one message at a time. The three
+conformance suites, for Logic Script, Logical English and Prolog, run
+there too, case by case.
 [Browser conformance](https://eyereasoner.github.io/eyemind/playground/conformance)
 
 The commands in this book use the example files from the eyemind
@@ -1368,8 +1368,8 @@ decision came about.
 
 `--program --to ls-jsonld` writes the compiled Logic Script program as
 JSON-LD when the notation can express its clauses. `--proof --to ls-jsonld`
-writes a proof as JSON-LD. The browser conformance menu has a separate
-**Logic Script (JSON-LD)** entry for this notation.
+writes a proof as JSON-LD. The Logic Script conformance suite, which also
+runs in the browser, covers this notation.
 [JSON-LD notation in the Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC#15-json-ld-notation)
 
 ### One canonical form

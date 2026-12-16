@@ -5,14 +5,12 @@ import { uniqueNames } from '../conformance/cases.js';
 import { executeMemory } from '../conformance/memory.js';
 import { HERE as LE_HERE, loadCases as loadLeCases, readManifest as readLeManifest } from '../le-conformance/run.js';
 import { HERE as PL_HERE, loadCases as loadPlCases, readManifest as readPlManifest } from '../pl-conformance/run.js';
-import { HERE as LS_JSONLD_HERE, loadCases as loadLsJsonCases, readManifest as readLsJsonManifest } from '../ls-jsonld-conformance/run.js';
 import { ROOT, assert } from './helpers.js';
 
 const suites = [
   [HERE, readManifest, loadCases],
   [LE_HERE, readLeManifest, loadLeCases],
   [PL_HERE, readPlManifest, loadPlCases],
-  [LS_JSONLD_HERE, readLsJsonManifest, loadLsJsonCases],
 ];
 const headingSlugs = (file, before) => {
   const text = readFileSync(join(ROOT, file), 'utf8');
@@ -40,12 +38,12 @@ export const tests = {
       assert.ok(tagged.has(`LS-SPEC.${section}`), `LS-SPEC ${section} has no explicitly tagged case`);
     }
     assert.ok(tagged.has('LS-SPEC.14'), 'document security needs conformance cases');
-  },
-
-  'JSON-LD conformance cites the JSON-LD sections of the Logic Script specification'() {
-    const sections = new Set(behavioralSections('LS-SPEC.md', 15, 23).map((id) => `LS-SPEC.${id}`));
-    const tags = tagsOf(loadLsJsonCases());
-    for (const tag of tags) assert.ok(sections.has(tag), `unknown JSON-LD section ${tag}`);
+    // The JSON-LD notation: a chapter with subsections is covered by theirs.
+    // Section 19.7 is informative, and export (21) is tested with the command.
+    const notation = behavioralSections('LS-SPEC.md', 15, 23);
+    for (const section of notation.filter((id) => !['19.7', '21'].includes(id) && !notation.some((other) => other.startsWith(`${id}.`)))) {
+      assert.ok(tagged.has(`LS-SPEC.${section}`), `LS-SPEC ${section} has no explicitly tagged case`);
+    }
   },
 
   'the LE suite covers each shared grammar section and runs only LE inputs'() {
