@@ -7,7 +7,7 @@ import { MF, RDF, manifestEntries } from './manifest.js';
 import { runCase, runSparqlRlCase, sparqlRlCases, SRL_BASE, W3C_BASE } from './w3c.js';
 import { scoreCanonCase } from './rdf-canon.js';
 import { jsonLdCases } from './jsonld.js';
-import { rdfmCases, RDFM_PATH } from './rdf-messages.js';
+import { rdfmCases } from './rdf-messages.js';
 
 function withMirror(run) {
   const mirror = mkdtempSync(join(tmpdir(), 'eyemind-manifest-'));
@@ -122,8 +122,8 @@ export const tests = {
         '@id': '#missing-result', '@type': ['jld:PositiveEvaluationTest', 'jld:ToRDFTest'], input: 'input.jsonld',
       }] }));
       assert.throws(() => jsonLdCases({ mirror }), /invalid JSON-LD test entry #missing-result/);
-      mkdirSync(join(mirror, 'spec'));
-      put(RDFM_PATH, '## Parsing Tests ##\n### Missing Result ###\n```turtle\n<urn:s> <urn:p> <urn:o>.\n```\n');
+      mkdirSync(join(mirror, 'spec/serializations'), { recursive: true });
+      put('spec/serializations/turtle-tests.bs', '# Parsing Tests # {#parsing-tests}\n## Missing Result ## {#missing-result}\n```turtle\n<urn:s> <urn:p> <urn:o>.\n```\n');
       assert.throws(() => rdfmCases({ mirror }), /expected one input and one result.*Missing Result/);
     });
   },

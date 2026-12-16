@@ -1,13 +1,12 @@
 // The RDF Messages tests of the W3C RDF Stream Processing Community Group
-// (w3c-cg/rsp, spec/messages-tests.bs). The tests are written in the
-// specification's source: each ### section is a case with an input block and
+// (w3c-cg/rsp, spec/serializations/*-tests.bs). Each case has an input block and
 // either the expected messages, each a list of N-Triples or N-Quads lines or
 // "empty", or "Parse error.". The NDJSON-LD cases state their expected
 // datasets in prose, as the document a message is read as: the scorer reads
 // that document, with a stub for each remote context ({"@vocab": its IRI}),
 // so both sides interpret a context alike. A serialization round trip is
 // written and read again in every log format. Any wrong result fails the run.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseRdfMessages, writeRdfMessages } from '../src/messages.js';
 import { parseRdf, writeRdf } from '../src/rdf.js';
@@ -16,33 +15,48 @@ import { isomorphic } from './w3c.js';
 import { cachePaths } from '../tools/test-cache.js';
 
 export const RDFM_SOURCE = 'https://github.com/w3c-cg/rsp';
-export const RDFM_PATH = 'spec/messages-tests.bs';
+export const RDFM_PATHS = ['turtle', 'ndjson-ld', 'rdf-xml'].map((name) => `spec/serializations/${name}-tests.bs`);
+const LEGACY_PATH = 'spec/messages-tests.bs';
 
 const blocks = (text) => [...text.matchAll(/```(\w*)\n([\s\S]*?)```/g)].map(([, lang, body]) => ({ lang, body }));
 
 // The cases of the test document, in order: { id, section, input, expected }.
-export function rdfmCases({ mirror = cachePaths().rdfm } = {}) {
-  const source = readFileSync(join(mirror, RDFM_PATH), 'utf8');
+function documentCases(source, level) {
+  const heading = '#'.repeat(level);
+  const split = (text, marker) => text.split(new RegExp(`^${marker} `, 'm')).slice(1);
   const cases = [];
-  for (const part of source.split(/^## (?!#)/m).slice(1)) {
-    const section = part.slice(0, part.indexOf(' ##'));
-    const tests = part.split(/^### /m);
-    if (tests.length === 1) {
-      // A section of round trips: pairs of given and expected messages.
+  for (const part of split(source, heading)) {
+    const section = part.slice(0, part.indexOf(` ${heading}`));
+    if (section === 'Introduction') continue;
+    if (/^Serialization/.test(section)) {
+      // Round trips are pairs of blocks directly under their section heading.
       const found = blocks(part);
       if (!found.length || found.length % 2 !== 0) throw new Error(`unpaired RDF Messages fixtures in ${section}`);
       for (let i = 0; i < found.length; i += 2) {
         cases.push({ id: `${section}: round trip ${i / 2 + 1}`, section, input: found[i], expected: found[i + 1] });
       }
+      continue;
     }
-    for (const test of tests.slice(1)) {
-      const id = test.slice(0, test.indexOf(' ###'));
+    const tests = split(part, heading + '#');
+    if (!tests.length) throw new Error(`no RDF Messages cases in ${section}`);
+    for (const test of tests) {
+      const id = test.slice(0, test.indexOf(` ${heading}#`));
       const [input, expected, extra] = blocks(test);
       if (!input || !expected || extra) throw new Error(`expected one input and one result in RDF Messages test ${id}`);
       cases.push({ id, section, input, expected });
     }
   }
   return cases;
+}
+
+export function rdfmCases({ mirror = cachePaths().rdfm } = {}) {
+  // Caches made before the suites moved still contain the combined document.
+  const legacy = existsSync(join(mirror, LEGACY_PATH)) && !RDFM_PATHS.some((path) => existsSync(join(mirror, path)));
+  return (legacy ? [LEGACY_PATH] : RDFM_PATHS).flatMap((path) => {
+    const cases = documentCases(readFileSync(join(mirror, path), 'utf8'), legacy ? 2 : 1);
+    if (!cases.length) throw new Error(`no RDF Messages tests in ${path}`);
+    return cases;
+  });
 }
 
 const lineOf = (quad) => writeRdf([quad], { format: 'n-quads' }).trim();

@@ -19,8 +19,8 @@ const SHT = 'http://www.w3.org/ns/shacl-test#';
 const RDFS = 'http://www.w3.org/2000/01/rdf-schema#';
 // The conformance criteria eyemind implements.
 const SUPPORTED = new Set(['Core', 'NodeExpr', 'SPARQLValidation', 'SPARQLNodeExpr', 'SPARQLCustomFunctions', 'InferenceRules'].map((n) => SHT + n));
-// The orderings of SHACL UI ordering tests.
-const ORDERINGS = { PresentationOrder: 'presentation', RolePrecedence: 'role', TableColumnOrder: 'columns' };
+// RolePrecedence is the spelling used by older SHACL UI test caches.
+const ORDERINGS = { PresentationOrder: 'presentation', RoleSelection: 'role', RolePrecedence: 'role', TableColumnOrder: 'columns' };
 const same = (a, b) => write(a) === write(b);
 
 export function shaclResource(url, mirror = cachePaths().shacl) {

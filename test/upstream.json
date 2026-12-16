@@ -1,7 +1,7 @@
 {
   "notation3tests": {
     "source": "https://codeberg.org/phochste/notation3tests",
-    "revision": "dd5a82177c4ddb26392916d11c1473ff18e84f14",
+    "revision": "f0b53bd4a1f4260250817b73cef5e87048692959",
     "cases": 1163
   },
   "rdf": {
@@ -29,13 +29,13 @@
   },
   "srl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "6c5ff04017834bc6db71dec88bdbbb02402a4e5c",
+    "revision": "82630479f5b209c6fe64460f0332b905462fb789",
     "path": "shacl12-test-suite/tests/sparql-rl",
     "cases": 412
   },
   "shacl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "6c5ff04017834bc6db71dec88bdbbb02402a4e5c",
+    "revision": "82630479f5b209c6fe64460f0332b905462fb789",
     "path": "shacl12-test-suite/tests",
     "manifest": "https://w3c.github.io/data-shapes/shacl12-test-suite/tests/manifest.ttl",
     "cases": 609
@@ -55,8 +55,12 @@
   },
   "rdfm": {
     "source": "https://github.com/w3c-cg/rsp",
-    "revision": "244e2fc0fc7734a048b2434b696d990d0b4cfd41",
-    "path": "spec/messages-tests.bs",
+    "revision": "b524d06af7ca3f857854e763c9b7f9f708bd1ea8",
+    "paths": [
+      "spec/serializations/turtle-tests.bs",
+      "spec/serializations/ndjson-ld-tests.bs",
+      "spec/serializations/rdf-xml-tests.bs"
+    ],
     "cases": 35
   },
   "jsonld": {

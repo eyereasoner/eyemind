@@ -11,7 +11,7 @@
 | `.cache/sparql-cdts/` | [awslabs/SPARQL-CDTs](https://github.com/awslabs/SPARQL-CDTs), `tests/` |
 | `.cache/w3c/json-ld/` | [w3c/json-ld-api](https://github.com/w3c/json-ld-api), the `toRdf` and `fromRdf` manifests with `tests/toRdf`, `tests/fromRdf` and `tests/expand` |
 | `.cache/w3c/rdf-canon/` | [w3c/rdf-canon](https://github.com/w3c/rdf-canon), `tests/` |
-| `.cache/w3c/rdf-messages/` | [w3c-cg/rsp](https://github.com/w3c-cg/rsp), `spec/messages-tests.bs` |
+| `.cache/w3c/rdf-messages/` | [w3c-cg/rsp](https://github.com/w3c-cg/rsp), `spec/serializations/{turtle,ndjson-ld,rdf-xml}-tests.bs` |
 | `.cache/w3c/rdf-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), `rdf/` |
 | `.cache/w3c/shacl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), the SHACL 1.2 root manifest and its includes |
 | `.cache/w3c/sparql-rl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), `shacl12-test-suite/tests/sparql-rl`, and `sparql12-rl/example-translations` as `translations/` once published |
@@ -150,9 +150,9 @@ the files eyemind reads differently from upstream, with the reason; a listed
 file that passes fails the run. A wrong answer or any other error fails it.
 
 Every `npm test` also runs the RDF Messages tests of the W3C RDF Stream
-Processing Community Group. They are written in the source of their
-specification, `spec/messages-tests.bs`: each `###` section is a case with an
-input block and either the expected messages, as N-Triples or N-Quads lines
+Processing Community Group. The [test suite index](https://w3c-cg.github.io/rsp/spec/messages-tests#test-suites)
+links to the three test documents. Each parsing or error case has an input
+block and either the expected messages, as N-Triples or N-Quads lines
 or `empty`, or `Parse error.`. `test/rdf-messages.js` reads each input as one
 continuous log and compares the quads of every message; the test that blank
 nodes are scoped per message compares the two terms themselves, since their

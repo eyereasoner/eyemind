@@ -17,6 +17,7 @@ import { ROOT, assert } from './helpers.js';
 
 const raw = 'https://codeberg.org/phochste/notation3tests/raw/branch/main/';
 const SRL_PATH = 'shacl12-test-suite/tests/sparql-rl';
+const RDFM_SUITES = ['turtle', 'ndjson-ld', 'rdf-xml'];
 const text = (path) => readFileSync(path, 'utf8');
 function put(path, value) { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, value); }
 function git(path, ...args) { return execFileSync('git', ['-C', path, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim(); }
@@ -135,7 +136,20 @@ function fixture() {
   const rdfm = checkouts['rdf-messages'];
   put(join(rdfm, 'README.md'), 'upstream RDF Messages readme\n');
   put(join(rdfm, 'LICENSE.md'), 'RDF Messages license\n');
-  put(join(rdfm, 'spec/messages-tests.bs'), '## Parsing ##\n\n### One Message ###\n\n```turtle\nVERSION "1.2-messages"\n```\n\n```text\nMessage 1:\n  empty\n```\n');
+  put(join(rdfm, 'spec/messages-tests.bs'), '# Test suites per serialization # {#test-suites}\n');
+  const rdfmCases = [
+    ['turtle', 'VERSION "1.2-messages"\nMESSAGE', 'Message 1:\n  empty'],
+    ['json', '{}', 'Message 1:\n  empty'],
+    ['xml', '<rdfm:MessageLog xmlns:rdfm="https://w3c-cg.github.io/rsp/spec/messages#"/>', 'No messages.'],
+  ];
+  for (const [i, suite] of RDFM_SUITES.entries()) {
+    const [format, input, expected] = rdfmCases[i];
+    put(join(rdfm, `spec/serializations/${suite}-tests.bs`),
+      `# Introduction # {#introduction}\n\nAbout the suite.\n\n# Parsing Tests # {#parsing-tests}\n\n` +
+      '## Empty Log or Message ## {#empty}\n\n' +
+      '```' + `${format}\n${input}\n` + '```\n\n' +
+      '```text\n' + `${expected}\n` + '```\n');
+  }
   put(join(rdfm, 'spec/messages.bs'), 'the specification itself is not copied\n');
   const jsonld = checkouts['w3c-json-ld'];
   put(join(jsonld, 'README.md'), 'upstream JSON-LD readme\n');
@@ -322,7 +336,7 @@ export const tests = {
       assert.equal(info.shacl.cases, 1);
       assert.equal(info.mobibench.cases, 1);
       assert.equal(info.le.cases, 1);
-      assert.equal(info.rdfm.cases, 1);
+      assert.equal(info.rdfm.cases, RDFM_SUITES.length);
       assert.equal(info.jsonld.cases, 2);
       assert.equal(info.jelly.cases, 3);
       assert.equal(info.sparql.cases, new Set([...SPARQL_MANIFESTS, ...SPARQL_UPDATE_MANIFESTS]).size);
@@ -357,7 +371,12 @@ export const tests = {
       assert.ok(!existsSync(join(f.root, '.cache/logical-english/examples/other')));
       assert.equal(text(join(f.root, '.cache/logical-english/NOTICE')), 'LE notice\n');
       assert.equal(text(join(f.root, '.cache/logical-english/UPSTREAM.md')), 'upstream LE readme\n');
-      assert.equal(text(join(f.root, '.cache/w3c/rdf-messages/spec/messages-tests.bs')), text(join(f.checkouts['rdf-messages'], 'spec/messages-tests.bs')));
+      const rdfmPaths = RDFM_SUITES.map((suite) => `spec/serializations/${suite}-tests.bs`);
+      assert.deepEqual(info.rdfm.paths, rdfmPaths);
+      for (const path of rdfmPaths) {
+        assert.equal(text(join(f.root, '.cache/w3c/rdf-messages', path)), text(join(f.checkouts['rdf-messages'], path)));
+      }
+      assert.ok(!existsSync(join(f.root, '.cache/w3c/rdf-messages/spec/messages-tests.bs')));
       assert.ok(!existsSync(join(f.root, '.cache/w3c/rdf-messages/spec/messages.bs')));
       assert.equal(text(join(f.root, '.cache/w3c/rdf-messages/LICENSE.md')), 'RDF Messages license\n');
       assert.equal(text(join(f.root, '.cache/w3c/rdf-messages/UPSTREAM.md')), 'upstream RDF Messages readme\n');

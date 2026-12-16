@@ -8,7 +8,7 @@ import { manifestCases, RDF_MANIFESTS, sparqlRlCases, SRL_BASE, srlLocal, W3C_BA
 import { shaclCases, SHACL_BASE, SHACL_PATH } from '../test/shacl.js';
 import { mobibenchCases, MOBIBENCH_ARCHIVE, MOBIBENCH_SUBSUITE } from '../test/mobibench.js';
 import { leCases, leIncludedAddresses, LE_DOCUMENTS, LE_PATH, LE_SOURCE } from '../test/logical-english.js';
-import { rdfmCases, RDFM_PATH, RDFM_SOURCE } from '../test/rdf-messages.js';
+import { rdfmCases, RDFM_PATHS, RDFM_SOURCE } from '../test/rdf-messages.js';
 import { jsonLdCases, JSONLD_MANIFESTS, JSONLD_PATHS, JSONLD_SOURCE } from '../test/jsonld.js';
 import { jellyCases, JELLY_PATH, JELLY_SOURCE } from '../test/jelly.js';
 import { sparqlCases, SPARQL_MANIFESTS, SPARQL_UPDATE_MANIFESTS } from '../test/sparql.js';
@@ -282,16 +282,15 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     const leInfo = { source: LE_SOURCE, revision: revision(leCheckout), path: LE_PATH, cases: leTests.length };
     metadata(le, leInfo);
 
-    // The RDF Messages tests, written in the source of their specification.
+    // The RDF Messages test documents, one per serialization suite.
     log('Syncing RDF Messages tests...');
     const rdfm = join(temporary, 'rdf-messages');
-    const rdfmCheckout = checkout(RDFM_SOURCE, checkouts['rdf-messages'], join(temporary, 'rdfm-upstream'), [dirname(RDFM_PATH)]);
-    copy(join(rdfmCheckout, RDFM_PATH), join(rdfm, RDFM_PATH));
+    const rdfmCheckout = checkout(RDFM_SOURCE, checkouts['rdf-messages'], join(temporary, 'rdfm-upstream'), ['spec/serializations']);
+    for (const path of RDFM_PATHS) copy(join(rdfmCheckout, path), join(rdfm, path));
     licenses(rdfmCheckout, rdfm);
     copy(join(rdfmCheckout, 'README.md'), join(rdfm, 'UPSTREAM.md'));
     const rdfmTests = rdfmCases({ mirror: rdfm });
-    if (!rdfmTests.length) throw new Error(`no RDF Messages tests in ${RDFM_PATH}`);
-    const rdfmInfo = { source: RDFM_SOURCE, revision: revision(rdfmCheckout), path: RDFM_PATH, cases: rdfmTests.length };
+    const rdfmInfo = { source: RDFM_SOURCE, revision: revision(rdfmCheckout), paths: RDFM_PATHS, cases: rdfmTests.length };
     metadata(rdfm, rdfmInfo);
 
     // The JSON-LD toRdf and fromRdf tests, with the expansion inputs some read.

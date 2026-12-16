@@ -284,6 +284,25 @@ export const tests = {
     assert.equal(shaclOrder(graph, { context: 'role', nodeShape: at('S'), role: new Struct('iri', ['http://www.w3.org/ns/shacl-ui/LabelRole']) }).map(name).join(' '), 'l2 l1 d');
   },
 
+  'SHACL UI manifest role selection finds the shape with the requested annotation'() {
+    const f = fixture();
+    try {
+      f.put('manifest.ttl', `
+        @prefix shui: <http://www.w3.org/ns/shacl-ui/>.
+        <> mf:entries (<#test>).
+        <#test> a sht:EvalOrder;
+          mf:action [sht:shapesGraph <>; sht:orderingContext sht:RoleSelection;
+            sht:nodeShape :S; sht:propertyRole shui:LabelRole];
+          mf:result (:Name).
+        :S sh:property :Name, :Description, :Unannotated.
+        :Name sh:path :name; shui:propertyRole shui:LabelRole.
+        :Description sh:path :description; shui:propertyRole shui:DescriptionRole.
+        :Unannotated sh:path :label.`);
+      const result = runShaclCase(shaclCases(f)[0], f);
+      assert.equal(result.ok, true, result.message);
+    } finally { f.close(); }
+  },
+
   'an unsupported processor or constraint and a missing graph cannot pass an expected-failure test'() {
     const f = fixture();
     try {
