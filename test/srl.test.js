@@ -384,6 +384,27 @@ test('numeric functions and casts', () => {
   assert.equal(value('xsd:boolean(0)'), 'false');
   assert.equal(value('xsd:string(12)'), '"12"');
 });
+test('an ill-typed date or dateTime has no parts, casts or order', () => {
+  const bad = ['2023-04-42T18:06:04Z', '2023-04-31T18:06:04Z', '2023-02-29T18:06:04Z', '1900-02-29T18:06:04Z', '2023-13-01T18:06:04Z',
+    '2023-00-01T18:06:04Z', '2023-04-00T18:06:04Z', '2023-04-01T25:00:00Z', '2023-04-01T24:00:01Z', '2023-04-01T24:00:00.5Z',
+    '2023-04-01T18:60:04Z', '2023-04-01T18:06:60Z', '2023-04-01T18:06:04+14:01', '02023-04-01T18:06:04Z'];
+  for (const text of bad) {
+    for (const f of ['YEAR', 'MONTH', 'DAY', 'HOURS', 'MINUTES', 'SECONDS', 'TZ', 'TIMEZONE']) assert.equal(value(`${f}("${text}"^^xsd:dateTime)`), null, `${f} ${text}`);
+    assert.equal(value(`xsd:dateTime("${text}")`), null, text);
+    assert.equal(value(`"${text}"^^xsd:dateTime < "2090-01-01T00:00:00Z"^^xsd:dateTime`), null, text);
+  }
+  for (const text of ['2023-04-42', '2023-02-29', '2100-02-29', '2023-13-01Z', '2023-04-01+15:00']) {
+    assert.equal(value(`DAY("${text}"^^xsd:date)`), null, text);
+    assert.equal(value(`xsd:date("${text}")`), null, text);
+  }
+  for (const text of ['2024-02-29T18:06:04Z', '2000-02-29T18:06:04', '2023-12-31T23:59:59.999-14:00', '2023-04-30T24:00:00Z', '-0004-02-29T18:06:04+14:00', '12023-01-31T18:06:04Z']) {
+    assert.equal(value(`DAY("${text}"^^xsd:dateTime)`), String(Number(/-(\d\d)T/.exec(text)[1])), text);
+    assert.equal(value(`xsd:dateTime("${text}")`), `"${text}"^^xsd:dateTime`);
+  }
+  assert.equal(value('DAY("2024-02-29"^^xsd:date)'), '29');
+  assert.equal(value('xsd:date("2023-12-31+14:00")'), '"2023-12-31+14:00"^^xsd:date');
+  checked('RULE { :r :v ?v } WHERE { SET(?v := DAY("2024-02-29T18:06:04Z"^^xsd:dateTime)) }');
+});
 test('date and time functions', () => {
   const t = '"2026-11-10T13:45:30.5-05:30"^^xsd:dateTime';
   assert.equal(value(`YEAR(${t})`), '2026');

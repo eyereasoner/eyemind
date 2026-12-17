@@ -3607,6 +3607,21 @@
       "@type": "CallTable",
       "goal": "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), O)",
       "answers": [
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
         "srl_order_(literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
@@ -3629,6 +3644,9 @@
       "@type": "CallTable",
       "goal": "srl_datetime_value('2026-12-14T19:00:00Z', V, W, X)",
       "answers": [
+        "srl_datetime_value('2026-12-14T19:00:00Z', 'zoned', 1797274800, '')",
+        "srl_datetime_value('2026-12-14T19:00:00Z', 'zoned', 1797274800, '')",
+        "srl_datetime_value('2026-12-14T19:00:00Z', 'zoned', 1797274800, '')",
         "srl_datetime_value('2026-12-14T19:00:00Z', 'zoned', 1797274800, '')"
       ]
     },
@@ -3683,202 +3701,273 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', G1, H1)",
+      "goal": "srl_days(2027, 1, 1, G1)",
       "answers": [
+        "srl_days(2027, 1, 1, 20819)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_days(2026, 12, 1, H1)",
+      "answers": [
+        "srl_days(2026, 12, 1, 20788)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', I1, J1)",
+      "answers": [
+        "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', 1797278400, '')",
+        "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', 1797278400, '')",
+        "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', 1797278400, '')",
         "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', 1797278400, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_digits('20', I1)",
+      "goal": "srl_digits('20', K1)",
       "answers": [
         "srl_digits('20', 20)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_zone('Z', 'zoned', J1)",
+      "goal": "srl_zone('Z', 'zoned', L1)",
       "answers": [
         "srl_zone('Z', 'zoned', 0)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T19:00:00Z', K1, L1, _38)",
+      "goal": "srl_datetime_value('2026-12-14T19:00:00Z', M1, N1, _40)",
       "answers": [
+        "srl_datetime_value('2026-12-14T19:00:00Z', 'zoned', 1797274800, '')",
+        "srl_datetime_value('2026-12-14T19:00:00Z', 'zoned', 1797274800, '')",
+        "srl_datetime_value('2026-12-14T19:00:00Z', 'zoned', 1797274800, '')",
         "srl_datetime_value('2026-12-14T19:00:00Z', 'zoned', 1797274800, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T20:00:00Z', N1, O1, _41)",
+      "goal": "srl_datetime_value('2026-12-14T20:00:00Z', P1, Q1, _43)",
       "answers": [
+        "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', 1797278400, '')",
+        "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', 1797278400, '')",
+        "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', 1797278400, '')",
         "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', 1797278400, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), Q1)",
+      "goal": "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), S1)",
       "answers": [
         "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'false')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), R1)",
+      "goal": "srl_ebv_(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), T1)",
       "answers": [
         "srl_ebv_(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'false')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _44, T1)",
+      "goal": "srl_num(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _46, V1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_lt(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), U1)",
+      "goal": "srl_lt(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), W1)",
       "answers": [
         "srl_lt(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), V1)",
+      "goal": "srl_order(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), X1)",
       "answers": [
         "srl_order(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), W1)",
+      "goal": "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Y1)",
       "answers": [
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
         "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _49, Y1, Z1)",
+      "goal": "srl_pair(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _51, A2, B2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), A2, B2)",
+      "goal": "srl_num(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), C2, D2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), C2)",
+      "goal": "srl_boolean(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), E2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T22:00:00Z', D2, E2, F2)",
+      "goal": "srl_datetime_value('2026-12-14T22:00:00Z', F2, G2, H2)",
       "answers": [
+        "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', 1797285600, '')",
+        "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', 1797285600, '')",
+        "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', 1797285600, '')",
         "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', 1797285600, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_digits('22', G2)",
+      "goal": "srl_digits('22', I2)",
       "answers": [
         "srl_digits('22', 22)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T23:00:00Z', 'zoned', H2, I2)",
+      "goal": "srl_datetime_value('2026-12-14T23:00:00Z', 'zoned', J2, K2)",
       "answers": [
+        "srl_datetime_value('2026-12-14T23:00:00Z', 'zoned', 1797289200, '')",
+        "srl_datetime_value('2026-12-14T23:00:00Z', 'zoned', 1797289200, '')",
+        "srl_datetime_value('2026-12-14T23:00:00Z', 'zoned', 1797289200, '')",
         "srl_datetime_value('2026-12-14T23:00:00Z', 'zoned', 1797289200, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_digits('23', J2)",
+      "goal": "srl_digits('23', L2)",
       "answers": [
         "srl_digits('23', 23)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T22:00:00Z', K2, L2, _64)",
+      "goal": "srl_datetime_value('2026-12-14T22:00:00Z', M2, N2, _66)",
       "answers": [
+        "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', 1797285600, '')",
+        "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', 1797285600, '')",
+        "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', 1797285600, '')",
         "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', 1797285600, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T23:00:00Z', N2, O2, _67)",
+      "goal": "srl_datetime_value('2026-12-14T23:00:00Z', P2, Q2, _69)",
       "answers": [
+        "srl_datetime_value('2026-12-14T23:00:00Z', 'zoned', 1797289200, '')",
+        "srl_datetime_value('2026-12-14T23:00:00Z', 'zoned', 1797289200, '')",
+        "srl_datetime_value('2026-12-14T23:00:00Z', 'zoned', 1797289200, '')",
         "srl_datetime_value('2026-12-14T23:00:00Z', 'zoned', 1797289200, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), Q2)",
+      "goal": "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), S2)",
       "answers": [
         "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), R2)",
+      "goal": "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), T2)",
       "answers": [
         "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _70, T2)",
+      "goal": "srl_num(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _72, V2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_lt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), U2)",
+      "goal": "srl_lt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), W2)",
       "answers": [
         "srl_lt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), V2)",
+      "goal": "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), X2)",
       "answers": [
         "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), W2)",
+      "goal": "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Y2)",
       "answers": [
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
         "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _75, Y2, Z2)",
+      "goal": "srl_pair(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _77, A3, B3)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), A3, B3)",
+      "goal": "srl_num(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), C3, D3)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), C3)",
+      "goal": "srl_boolean(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), E3)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T20:00:00Z', D3, E3, F3)",
+      "goal": "srl_datetime_value('2026-12-14T20:00:00Z', F3, G3, H3)",
       "answers": [
+        "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', 1797278400, '')",
+        "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', 1797278400, '')",
+        "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', 1797278400, '')",
         "srl_datetime_value('2026-12-14T20:00:00Z', 'zoned', 1797278400, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', G3, H3)",
+      "goal": "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', I3, J3)",
       "answers": [
+        "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', 1797285600, '')",
+        "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', 1797285600, '')",
+        "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', 1797285600, '')",
         "srl_datetime_value('2026-12-14T22:00:00Z', 'zoned', 1797285600, '')"
       ]
     },
@@ -3905,28 +3994,28 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(I3, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(J3, iri('https://example.org/sky/hasAccessTo'), K3))",
+      "goal": "rdf(K3, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(L3, iri('https://example.org/sky/hasAccessTo'), M3))",
       "answers": [
         "rdf(skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/sky/Mira'), iri('https://example.org/sky/hasAccessTo'), iri('https://example.org/sky/Ridge')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/accessFrom'), L3)",
+      "goal": "rdf(skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/accessFrom'), N3)",
       "answers": [
         "rdf(skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/accessFrom'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/accessUntil'), M3)",
+      "goal": "rdf(skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/accessUntil'), O3)",
       "answers": [
         "rdf(skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/accessUntil'), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(N3, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/sky/Ridge'), iri('https://example.org/sky/sky'), iri('https://example.org/sky/clear')))",
+      "goal": "rdf(P3, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/sky/Ridge'), iri('https://example.org/sky/sky'), iri('https://example.org/sky/clear')))",
       "answers": [
         "rdf(iri('https://example.org/sky/early'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/sky/Ridge'), iri('https://example.org/sky/sky'), iri('https://example.org/sky/clear')))",
         "rdf(iri('https://example.org/sky/middle'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/sky/Ridge'), iri('https://example.org/sky/sky'), iri('https://example.org/sky/clear')))",
@@ -3935,320 +4024,408 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/sky/early'), iri('https://example.org/sky/from'), O3)",
+      "goal": "rdf(iri('https://example.org/sky/early'), iri('https://example.org/sky/from'), Q3)",
       "answers": [
         "rdf(iri('https://example.org/sky/early'), iri('https://example.org/sky/from'), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/sky/early'), iri('https://example.org/sky/until'), P3)",
+      "goal": "rdf(iri('https://example.org/sky/early'), iri('https://example.org/sky/until'), R3)",
       "answers": [
         "rdf(iri('https://example.org/sky/early'), iri('https://example.org/sky/until'), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_gt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Q3)",
+      "goal": "srl_gt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), S3)",
       "answers": [
         "srl_gt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), R3)",
+      "goal": "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), T3)",
       "answers": [
         "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), S3)",
+      "goal": "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), U3)",
       "answers": [
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
         "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _97, U3, V3)",
+      "goal": "srl_pair(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _99, W3, X3)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T19:30:00Z', 'zoned', W3, X3)",
+      "goal": "srl_datetime_value('2026-12-14T19:30:00Z', 'zoned', Y3, Z3)",
       "answers": [
+        "srl_datetime_value('2026-12-14T19:30:00Z', 'zoned', 1797276600, '')",
         "srl_datetime_value('2026-12-14T19:30:00Z', 'zoned', 1797276600, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_digits('30', Y3)",
+      "goal": "srl_digits('30', A4)",
       "answers": [
         "srl_digits('30', 30)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T19:30:00Z', Z3, A4, _105)",
+      "goal": "srl_datetime_value('2026-12-14T19:30:00Z', B4, C4, _107)",
       "answers": [
+        "srl_datetime_value('2026-12-14T19:30:00Z', 'zoned', 1797276600, '')",
         "srl_datetime_value('2026-12-14T19:30:00Z', 'zoned', 1797276600, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_lt(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), C4)",
+      "goal": "srl_lt(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), E4)",
       "answers": [
         "srl_lt(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), D4)",
+      "goal": "srl_order(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), F4)",
       "answers": [
         "srl_order(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), E4)",
+      "goal": "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), G4)",
       "answers": [
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
         "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _109, G4, H4)",
+      "goal": "srl_pair(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _111, I4, J4)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T20:30:00Z', 'zoned', I4, J4)",
+      "goal": "srl_datetime_value('2026-12-14T20:30:00Z', 'zoned', K4, L4)",
       "answers": [
+        "srl_datetime_value('2026-12-14T20:30:00Z', 'zoned', 1797280200, '')",
         "srl_datetime_value('2026-12-14T20:30:00Z', 'zoned', 1797280200, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T20:30:00Z', K4, L4, _116)",
+      "goal": "srl_datetime_value('2026-12-14T20:30:00Z', M4, N4, _118)",
       "answers": [
+        "srl_datetime_value('2026-12-14T20:30:00Z', 'zoned', 1797280200, '')",
         "srl_datetime_value('2026-12-14T20:30:00Z', 'zoned', 1797280200, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_lt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N4)",
+      "goal": "srl_lt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), P4)",
       "answers": [
         "srl_lt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), O4)",
+      "goal": "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Q4)",
       "answers": [
         "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), P4)",
+      "goal": "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), R4)",
       "answers": [
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
         "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _120, R4, S4)",
+      "goal": "srl_pair(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _122, T4, U4)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/sky/middle'), iri('https://example.org/sky/from'), O3)",
+      "goal": "rdf(iri('https://example.org/sky/middle'), iri('https://example.org/sky/from'), Q3)",
       "answers": [
         "rdf(iri('https://example.org/sky/middle'), iri('https://example.org/sky/from'), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/sky/middle'), iri('https://example.org/sky/until'), P3)",
+      "goal": "rdf(iri('https://example.org/sky/middle'), iri('https://example.org/sky/until'), R3)",
       "answers": [
         "rdf(iri('https://example.org/sky/middle'), iri('https://example.org/sky/until'), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_gt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Q3)",
+      "goal": "srl_gt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), S3)",
       "answers": [
         "srl_gt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), T4)",
+      "goal": "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), V4)",
       "answers": [
         "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), U4)",
+      "goal": "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), W4)",
       "answers": [
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
         "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _125, W4, X4)",
+      "goal": "srl_pair(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _127, Y4, Z4)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', Y4, Z4)",
+      "goal": "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', A5, B5)",
       "answers": [
+        "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', 1797282000, '')",
+        "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', 1797282000, '')",
+        "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', 1797282000, '')",
         "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', 1797282000, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_digits('21', A5)",
+      "goal": "srl_digits('21', C5)",
       "answers": [
         "srl_digits('21', 21)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T21:00:00Z', B5, C5, _133)",
+      "goal": "srl_datetime_value('2026-12-14T21:00:00Z', D5, E5, _135)",
       "answers": [
+        "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', 1797282000, '')",
+        "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', 1797282000, '')",
+        "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', 1797282000, '')",
         "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', 1797282000, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_lt(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), C4)",
+      "goal": "srl_lt(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), E4)",
       "answers": [
         "srl_lt(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), E5)",
+      "goal": "srl_order(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), G5)",
       "answers": [
         "srl_order(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), F5)",
+      "goal": "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), H5)",
       "answers": [
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
         "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _136, H5, I5)",
+      "goal": "srl_pair(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _138, J5, K5)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T22:30:00Z', 'zoned', J5, K5)",
+      "goal": "srl_datetime_value('2026-12-14T22:30:00Z', 'zoned', L5, M5)",
       "answers": [
+        "srl_datetime_value('2026-12-14T22:30:00Z', 'zoned', 1797287400, '')",
         "srl_datetime_value('2026-12-14T22:30:00Z', 'zoned', 1797287400, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T22:30:00Z', L5, M5, _143)",
+      "goal": "srl_datetime_value('2026-12-14T22:30:00Z', N5, O5, _145)",
       "answers": [
+        "srl_datetime_value('2026-12-14T22:30:00Z', 'zoned', 1797287400, '')",
         "srl_datetime_value('2026-12-14T22:30:00Z', 'zoned', 1797287400, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_lt(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N4)",
+      "goal": "srl_lt(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), P4)",
       "answers": [
         "srl_lt(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), O5)",
+      "goal": "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Q5)",
       "answers": [
         "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), P5)",
+      "goal": "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), R5)",
       "answers": [
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
         "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _146, R5, S5)",
+      "goal": "srl_pair(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _148, T5, U5)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), T5, U5)",
+      "goal": "srl_num(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), V5, W5)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), V5)",
+      "goal": "srl_boolean(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), X5)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T21:00:00Z', W5, X5, Y5)",
+      "goal": "srl_datetime_value('2026-12-14T21:00:00Z', Y5, Z5, A6)",
       "answers": [
+        "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', 1797282000, '')",
+        "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', 1797282000, '')",
+        "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', 1797282000, '')",
         "srl_datetime_value('2026-12-14T21:00:00Z', 'zoned', 1797282000, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/sky/late'), iri('https://example.org/sky/from'), O3)",
+      "goal": "rdf(iri('https://example.org/sky/late'), iri('https://example.org/sky/from'), Q3)",
       "answers": [
         "rdf(iri('https://example.org/sky/late'), iri('https://example.org/sky/from'), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/sky/late'), iri('https://example.org/sky/until'), P3)",
+      "goal": "rdf(iri('https://example.org/sky/late'), iri('https://example.org/sky/until'), R3)",
       "answers": [
         "rdf(iri('https://example.org/sky/late'), iri('https://example.org/sky/until'), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_gt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Q3)",
+      "goal": "srl_gt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), S3)",
       "answers": [
         "srl_gt(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_lt(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N4)",
+      "goal": "srl_lt(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), P4)",
       "answers": [
         "srl_lt(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Z5)",
+      "goal": "srl_order(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), B6)",
       "answers": [
         "srl_order(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), A6)",
+      "goal": "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), C6)",
       "answers": [
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
         "srl_order_(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _157, C6, D6)",
+      "goal": "srl_pair(literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _159, E6, F6)",
       "answers": []
     },
     {
@@ -4268,7 +4445,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(E6, iri('https://example.org/sky/at'), F6)",
+      "goal": "rdf(G6, iri('https://example.org/sky/at'), H6)",
       "answers": [
         "rdf(iri('https://example.org/sky/at2000'), iri('https://example.org/sky/at'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
         "rdf(iri('https://example.org/sky/at2030'), iri('https://example.org/sky/at'), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))",
@@ -4279,7 +4456,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(G6, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(H6, iri('https://example.org/sky/canObserveWith'), I6))",
+      "goal": "rdf(I6, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(J6, iri('https://example.org/sky/canObserveWith'), K6))",
       "answers": [
         "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/early'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/sky/Mira'), iri('https://example.org/sky/canObserveWith'), iri('https://example.org/sky/Ridge')))",
         "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/middle'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/sky/Mira'), iri('https://example.org/sky/canObserveWith'), iri('https://example.org/sky/Ridge')))"
@@ -4287,399 +4464,489 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/early'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('https://example.org/sky/observeFrom'), J6)",
+      "goal": "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/early'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('https://example.org/sky/observeFrom'), L6)",
       "answers": [
         "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/early'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('https://example.org/sky/observeFrom'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/early'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('https://example.org/sky/observeUntil'), K6)",
+      "goal": "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/early'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('https://example.org/sky/observeUntil'), M6)",
       "answers": [
         "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/early'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T19:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('https://example.org/sky/observeUntil'), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), L6)",
+      "goal": "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N6)",
       "answers": [
         "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), M6)",
+      "goal": "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), O6)",
       "answers": [
         "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N6)",
+      "goal": "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), P6)",
       "answers": [
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
         "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _170, P6, Q6)",
+      "goal": "srl_pair(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _172, R6, S6)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_and('true', 'true', R6)",
+      "goal": "srl_and('true', 'true', T6)",
       "answers": [
         "srl_and('true', 'true', literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/middle'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('https://example.org/sky/observeFrom'), J6)",
+      "goal": "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/middle'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('https://example.org/sky/observeFrom'), L6)",
       "answers": [
         "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/middle'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('https://example.org/sky/observeFrom'), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/middle'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('https://example.org/sky/observeUntil'), K6)",
+      "goal": "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/middle'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('https://example.org/sky/observeUntil'), M6)",
       "answers": [
         "rdf(skolem(42, 'Bb2', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), skolem(41, 'Bb1', [iri('https://example.org/sky/Mira'), iri('https://example.org/sky/Ridge'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/membership'), iri('https://example.org/sky/booking'), literal('2026-12-14T19:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T23:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), iri('https://example.org/sky/Orion')]), iri('https://example.org/sky/middle'), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))]), iri('https://example.org/sky/observeUntil'), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), L6)",
+      "goal": "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N6)",
       "answers": [
         "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), S6)",
+      "goal": "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), U6)",
       "answers": [
         "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), T6)",
+      "goal": "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), V6)",
       "answers": [
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
         "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _176, V6, W6)",
+      "goal": "srl_pair(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _178, X6, Y6)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_and('false', 'true', R6)",
+      "goal": "srl_and('false', 'true', T6)",
       "answers": [
         "srl_and('false', 'true', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), L6)",
+      "goal": "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N6)",
       "answers": [
         "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_lt(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), X6)",
+      "goal": "srl_lt(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Z6)",
       "answers": [
         "srl_lt(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Y6)",
+      "goal": "srl_order(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), A7)",
       "answers": [
         "srl_order(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Z6)",
+      "goal": "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), B7)",
       "answers": [
+        "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
         "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _182, B7, C7)",
+      "goal": "srl_pair(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _184, D7, E7)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), D7, E7)",
+      "goal": "srl_num(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), F7, G7)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), F7)",
+      "goal": "srl_boolean(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), H7)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T20:30:00Z', G7, H7, I7)",
+      "goal": "srl_datetime_value('2026-12-14T20:30:00Z', I7, J7, K7)",
       "answers": [
+        "srl_datetime_value('2026-12-14T20:30:00Z', 'zoned', 1797280200, '')",
         "srl_datetime_value('2026-12-14T20:30:00Z', 'zoned', 1797280200, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_and('true', 'false', R6)",
+      "goal": "srl_and('true', 'false', T6)",
       "answers": [
         "srl_and('true', 'false', literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), L6)",
+      "goal": "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N6)",
       "answers": [
         "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), J7)",
+      "goal": "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), L7)",
       "answers": [
         "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), K7)",
+      "goal": "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), M7)",
       "answers": [
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
         "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _193, M7, N7)",
+      "goal": "srl_pair(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _195, O7, P7)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_lt(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), X6)",
+      "goal": "srl_lt(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Z6)",
       "answers": [
         "srl_lt(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), O7)",
+      "goal": "srl_order(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Q7)",
       "answers": [
         "srl_order(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), P7)",
+      "goal": "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), R7)",
       "answers": [
+        "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
         "srl_order_(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _198, R7, S7)",
+      "goal": "srl_pair(literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _200, T7, U7)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), L6)",
+      "goal": "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N6)",
       "answers": [
         "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), T7)",
+      "goal": "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), V7)",
       "answers": [
         "srl_order(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), U7)",
+      "goal": "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), W7)",
       "answers": [
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
         "srl_order_(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _203, W7, X7)",
+      "goal": "srl_pair(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _205, Y7, Z7)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T20:45:00Z', 'zoned', Y7, Z7)",
+      "goal": "srl_datetime_value('2026-12-14T20:45:00Z', 'zoned', A8, B8)",
       "answers": [
+        "srl_datetime_value('2026-12-14T20:45:00Z', 'zoned', 1797281100, '')",
         "srl_datetime_value('2026-12-14T20:45:00Z', 'zoned', 1797281100, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_digits('45', A8)",
+      "goal": "srl_digits('45', C8)",
       "answers": [
         "srl_digits('45', 45)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T20:45:00Z', B8, C8, _211)",
+      "goal": "srl_datetime_value('2026-12-14T20:45:00Z', D8, E8, _213)",
       "answers": [
+        "srl_datetime_value('2026-12-14T20:45:00Z', 'zoned', 1797281100, '')",
         "srl_datetime_value('2026-12-14T20:45:00Z', 'zoned', 1797281100, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_lt(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), X6)",
+      "goal": "srl_lt(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Z6)",
       "answers": [
         "srl_lt(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), E8)",
+      "goal": "srl_order(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), G8)",
       "answers": [
         "srl_order(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), F8)",
+      "goal": "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), H8)",
       "answers": [
+        "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
         "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _214, H8, I8)",
+      "goal": "srl_pair(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _216, J8, K8)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), J8, K8)",
+      "goal": "srl_num(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), L8, M8)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), L8)",
+      "goal": "srl_boolean(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N8)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_datetime_value('2026-12-14T20:45:00Z', M8, N8, O8)",
+      "goal": "srl_datetime_value('2026-12-14T20:45:00Z', O8, P8, Q8)",
       "answers": [
+        "srl_datetime_value('2026-12-14T20:45:00Z', 'zoned', 1797281100, '')",
         "srl_datetime_value('2026-12-14T20:45:00Z', 'zoned', 1797281100, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), L6)",
+      "goal": "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N6)",
       "answers": [
         "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), P8)",
+      "goal": "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), R8)",
       "answers": [
         "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Q8)",
+      "goal": "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), S8)",
       "answers": [
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')",
         "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _225, S8, T8)",
+      "goal": "srl_pair(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _227, U8, V8)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_lt(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), X6)",
+      "goal": "srl_lt(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Z6)",
       "answers": [
         "srl_lt(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), U8)",
+      "goal": "srl_order(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), W8)",
       "answers": [
         "srl_order(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), V8)",
+      "goal": "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), X8)",
       "answers": [
+        "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
+        "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')",
         "srl_order_(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _230, X8, Y8)",
+      "goal": "srl_pair(literal('2026-12-14T20:45:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _232, Z8, A9)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), L6)",
+      "goal": "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N6)",
       "answers": [
         "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_lt(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), X6)",
+      "goal": "srl_lt(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Z6)",
       "answers": [
         "srl_lt(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T20:30:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), L6)",
+      "goal": "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N6)",
       "answers": [
         "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), Z8)",
+      "goal": "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), B9)",
       "answers": [
         "srl_order(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), A9)",
+      "goal": "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), C9)",
       "answers": [
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
+        "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')",
         "srl_order_(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), '=')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _235, C9, D9)",
+      "goal": "srl_pair(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), _237, E9, F9)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), L6)",
+      "goal": "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N6)",
       "answers": [
         "srl_le(literal('2026-12-14T20:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), L6)",
+      "goal": "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), N6)",
       "answers": [
         "srl_le(literal('2026-12-14T21:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('2026-12-14T22:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]

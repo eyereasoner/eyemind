@@ -198,16 +198,18 @@ function fixture() {
   put(join(srltests, 'LICENSE'), 'srltests license\n');
   put(join(srltests, 'src/tester.js'), '// not copied\n');
   put(join(srltests, 'manifest.ttl'), `@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
-    <> mf:include (<tests/family/manifest.ttl> <spec/eval/manifest.ttl>).\n`);
-  put(join(srltests, 'tests/family/manifest.ttl'), `@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+    <> mf:include (<tests/family/manifest.ttl> <tests/again/manifest.ttl> <spec/eval/manifest.ttl>).\n`);
+  // The second manifest repeats the test IDs of the first.
+  for (const dir of ['family', 'again']) put(join(srltests, 'tests', dir, 'manifest.ttl'), `@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
     @prefix srlt: <http://www.w3.org/ns/sparql-rl-tests#>.
-    <> mf:entries (<#same> <#other>).
-    <#same> a srlt:RulesEvalTest; mf:name "same"; mf:action [ srlt:ruleset <r.srl>; srlt:data <d.ttl> ]; mf:result <same.ttl>.
-    <#other> a srlt:RulesNegativeEvalTest; mf:name "other"; mf:action [ srlt:ruleset <r.srl>; srlt:data <d.ttl> ]; mf:result <other.ttl>.\n`);
-  put(join(srltests, 'tests/family/r.srl'), 'RULE { ?x <urn:q> ?y } WHERE { ?x <urn:p> ?y }\r\n');
-  put(join(srltests, 'tests/family/d.ttl'), '<urn:a> <urn:p> <urn:b> .\n');
-  put(join(srltests, 'tests/family/same.ttl'), '<urn:a> <urn:q> <urn:b> .\n');
-  put(join(srltests, 'tests/family/other.ttl'), '<urn:a> <urn:q> <urn:c> .\n');
+    @prefix : <urn:test:>.
+    <> mf:entries (:same :other).
+    :same a srlt:RulesEvalTest; mf:name "same"; mf:action [ srlt:ruleset <r.srl>; srlt:data <d.ttl> ]; mf:result <same.ttl>.
+    :other a srlt:RulesNegativeEvalTest; mf:name "other"; mf:action [ srlt:ruleset <r.srl>; srlt:data <d.ttl> ]; mf:result <other.ttl>.\n`);
+  for (const dir of ['family', 'again']) put(join(srltests, 'tests', dir, 'r.srl'), 'RULE { ?x <urn:q> ?y } WHERE { ?x <urn:p> ?y }\r\n');
+  for (const dir of ['family', 'again']) put(join(srltests, 'tests', dir, 'd.ttl'), '<urn:a> <urn:p> <urn:b> .\n');
+  for (const dir of ['family', 'again']) put(join(srltests, 'tests', dir, 'same.ttl'), '<urn:a> <urn:q> <urn:b> .\n');
+  for (const dir of ['family', 'again']) put(join(srltests, 'tests', dir, 'other.ttl'), '<urn:a> <urn:q> <urn:c> .\n');
   const canon = checkouts['w3c-rdf-canon'];
   put(join(canon, 'README.md'), 'upstream RDF canonicalization readme\n');
   put(join(canon, 'LICENSE.md'), 'RDF canonicalization license\n');
@@ -356,7 +358,7 @@ export const tests = {
       assert.equal(info.jsonld.cases, 2);
       assert.equal(info.jelly.cases, 3);
       assert.equal(info.sparql.cases, new Set([...SPARQL_MANIFESTS, ...SPARQL_UPDATE_MANIFESTS]).size);
-      assert.equal(info.srltests.cases, 2);
+      assert.equal(info.srltests.cases, 4);
       assert.equal(info.cdts.cases, CDTS_MANIFESTS.length);
       assert.equal(info.canon.cases, 1);
       for (const [name, path] of [['notation3tests', '.cache/notation3tests'], ['w3c-rdf', '.cache/w3c/rdf-tests'], ['w3c-sparql-rl', '.cache/w3c/sparql-rl'],
@@ -410,10 +412,11 @@ export const tests = {
       assert.equal(text(join(mirror, 'LICENSE')), 'srltests license\n');
       assert.equal(text(join(mirror, 'UPSTREAM.md')), 'upstream srltests readme\n');
       const cases = srltestsCases({ mirror });
-      assert.deepEqual(cases.map((c) => scoreSrltestsCase(c, { mirror }).status), ['passed', 'passed']);
+      assert.deepEqual(cases.map((c) => scoreSrltestsCase(c, { mirror }).status), ['passed', 'passed', 'passed', 'passed']);
+      assert.deepEqual(cases.map((c) => c.id), ['family', 'family', 'again', 'again'].map((dir) => `tests/${dir}/r.srl`));
       // Each kind fails on the graph the other one expects.
-      const swapped = cases.map((c, i) => ({ ...c, result: cases[1 - i].result }));
-      assert.deepEqual(swapped.map((c) => scoreSrltestsCase(c, { mirror }).status), ['failed', 'failed']);
+      const swapped = cases.map((c, i) => ({ ...c, result: cases[i ^ 1].result }));
+      assert.deepEqual(swapped.map((c) => scoreSrltestsCase(c, { mirror }).status), ['failed', 'failed', 'failed', 'failed']);
       assert.equal(text(join(f.root, '.cache/sparql-cdts/tests/fold/query.rq')), 'ASK {}\r\n');
       assert.ok(!existsSync(join(f.root, '.cache/sparql-cdts/spec')));
       assert.equal(text(join(f.root, '.cache/sparql-cdts/LICENSE')), 'SPARQL CDTs license\n');

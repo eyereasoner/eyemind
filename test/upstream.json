@@ -1,12 +1,12 @@
 {
   "notation3tests": {
     "source": "https://codeberg.org/phochste/notation3tests",
-    "revision": "f0b53bd4a1f4260250817b73cef5e87048692959",
+    "revision": "e7096246a4bc40079155f31164680ecb035d9e13",
     "cases": 1163
   },
   "rdf": {
     "source": "https://github.com/w3c/rdf-tests",
-    "revision": "5a757a566e106f930935714f77ed818a96070d16",
+    "revision": "4b0bef73c2b75781222d379fa325609481b3c9a9",
     "manifests": [
       "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-n-triples/manifest.ttl",
       "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-triples/syntax/manifest.ttl",
@@ -29,13 +29,13 @@
   },
   "srl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "82630479f5b209c6fe64460f0332b905462fb789",
+    "revision": "33b7720f7d44fcd5a904b41e353983fbbdfee94e",
     "path": "shacl12-test-suite/tests/sparql-rl",
     "cases": 412
   },
   "shacl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "82630479f5b209c6fe64460f0332b905462fb789",
+    "revision": "33b7720f7d44fcd5a904b41e353983fbbdfee94e",
     "path": "shacl12-test-suite/tests",
     "manifest": "https://w3c.github.io/data-shapes/shacl12-test-suite/tests/manifest.ttl",
     "cases": 609
@@ -49,7 +49,7 @@
   },
   "le": {
     "source": "https://github.com/LogicalContractsOrg/LogicalEnglish2",
-    "revision": "c73c1842a0b5b1574e732e7c09ce88c482009b28",
+    "revision": "031212ccd89582fea6dde74d69ffc2abeafbb335",
     "path": "examples/moreExamples",
     "cases": 81
   },
@@ -80,7 +80,7 @@
   },
   "sparql": {
     "source": "https://github.com/w3c/rdf-tests",
-    "revision": "5a757a566e106f930935714f77ed818a96070d16",
+    "revision": "4b0bef73c2b75781222d379fa325609481b3c9a9",
     "manifests": [
       "https://w3c.github.io/rdf-tests/sparql/sparql10/basic/manifest.ttl",
       "https://w3c.github.io/rdf-tests/sparql/sparql10/triple-match/manifest.ttl",
@@ -156,9 +156,9 @@
   },
   "srltests": {
     "source": "https://codeberg.org/phochste/srltests",
-    "revision": "8e82eb058960b16dc5dc1d0646c26a3af894a7f0",
+    "revision": "49d13ff1b53fd3b8018b0a33b32ca038a9553a2a",
     "path": "tests",
-    "cases": 32
+    "cases": 35
   },
   "cdts": {
     "source": "https://github.com/awslabs/SPARQL-CDTs",

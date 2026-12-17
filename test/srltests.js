@@ -24,7 +24,10 @@ export function srltestsCases({ mirror = cachePaths().srltests } = {}) {
   const { list } = graph(quads);
   const included = quads.filter(([, p]) => uri(p) === `${MF}include`).flatMap(([, , head]) => list(head)).map(uri);
   const manifests = included.filter((url) => !url?.startsWith(`${SRLTESTS_BASE}spec/`));
-  return readSparqlRlCases(manifests, local);
+  // Test IDs repeat from one manifest to another, so each is read on its own,
+  // and a case is named by its rule file.
+  return manifests.flatMap((manifest) => readSparqlRlCases([manifest], local))
+    .map((c) => ({ ...c, id: (c.ruleset ?? c.action).slice(SRLTESTS_BASE.length) }));
 }
 
 export function scoreSrltestsCase(c, { mirror = cachePaths().srltests } = {}) {

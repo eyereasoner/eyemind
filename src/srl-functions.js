@@ -227,9 +227,13 @@ implied_by(srl_order_(literal(X, datatype('${XSD}dateTime')), literal(Y, datatyp
 implied_by(srl_order_(literal(X, datatype('${XSD}dateTime')), literal(Y, datatype('${XSD}dateTime')), O), [srl_datetime_value(X, J, A, _), srl_datetime_value(Y, K, B, _), not_identical(J, K),
   or([lt(add(A, 50400), B), unify(O, '<')], [gt(sub(A, 50400), B), unify(O, '>')])])
 // srl_datetime_value(L, Kind, S, F): the dateTime L as whole seconds S and
-// the digits F of their fraction, Kind 'zoned' or 'local'.
-implied_by(srl_datetime_value(L, Kind, S, F), [regex_find('^(-?[0-9]{4,})-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})(?:\\.([0-9]*?)0*)?(Z|[+-][0-9]{2}:[0-9]{2})?$', L, [_, Y0, Mo0, D0, H0, Mi0, S0, F, Z]),
+// the digits F of their fraction, Kind 'zoned' or 'local'. It fails for a
+// text outside XSD's lexical space: a day its month does not have, an hour
+// 24 other than 24:00:00, or a timezone beyond 14:00.
+implied_by(srl_datetime_value(L, Kind, S, F), [regex_find('^(-?(?:[1-9][0-9]{3,}|0[0-9]{3}))-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-4]):([0-5][0-9]):([0-5][0-9])(?:\\.([0-9]*?)0*)?(Z|[+-](?:0[0-9]|1[0-3]):[0-5][0-9]|[+-]14:00)?$', L, [_, Y0, Mo0, D0, H0, Mi0, S0, F, Z]),
   srl_digits(Y0, Y), srl_digits(Mo0, Mo), srl_digits(D0, D), srl_digits(H0, H), srl_digits(Mi0, Mi), srl_digits(S0, Sec), srl_zone(Z, Kind, Offset), srl_days(Y, Mo, D, Days),
+  or(lt(H, 24), [eq(Mi, 0), eq(Sec, 0), identical(F, '')]),
+  or(le(D, 28), [is(Y1, add(Y, floordiv(Mo, 12))), is(Mo1, add(mod(Mo, 12), 1)), srl_days(Y1, Mo1, 1, Next), srl_days(Y, Mo, 1, First), le(add(First, D), Next)]),
   is(S, sub(add(mul(Days, 86400), add(mul(H, 3600), add(mul(Mi, 60), Sec))), Offset))])
 implied_by(srl_digits(A, N), [atom_chars(A, Cs), number_chars(N, Cs)])
 fact(srl_zone('', 'local', 0), srl_zone('Z', 'zoned', 0))
@@ -486,9 +490,10 @@ implied_by(srl_round(T, R), [srl_num(T, K, X), srl_unary('round', X, V), srl_mak
   srl_datetime: {
     text: String.raw`
 // The parts of an xsd:dateTime or xsd:date: [Year, Month, Day, Hours,
-// Minutes, Seconds, Zone], each as text, '' where absent.
-implied_by(srl_dt_parts(literal(L, datatype('${XSD}dateTime')), G), regex_find('^(-?\\d{4,})-(\\d\\d)-(\\d\\d)T(\\d\\d):(\\d\\d):(\\d\\d(?:\\.\\d+)?)(Z|[+-]\\d\\d:\\d\\d)?$', L, [_, ...G]))
-implied_by(srl_dt_parts(literal(L, datatype('${XSD}date')), [Y, M, D, '', '', '', Z]), regex_find('^(-?\\d{4,})-(\\d\\d)-(\\d\\d)(Z|[+-]\\d\\d:\\d\\d)?$', L, [_, Y, M, D, Z]))
+// Minutes, Seconds, Zone], each as text, '' where absent. An ill-typed
+// literal, such as a 42nd of April, has none, so its functions are errors.
+implied_by(srl_dt_parts(literal(L, datatype('${XSD}dateTime')), G), [srl_datetime_value(L, _, _, _), regex_find('^(-?\\d{4,})-(\\d\\d)-(\\d\\d)T(\\d\\d):(\\d\\d):(\\d\\d(?:\\.\\d+)?)(Z|[+-]\\d\\d:\\d\\d)?$', L, [_, ...G])])
+implied_by(srl_dt_parts(literal(L, datatype('${XSD}date')), [Y, M, D, '', '', '', Z]), [srl_date_text(L), regex_find('^(-?\\d{4,})-(\\d\\d)-(\\d\\d)(Z|[+-]\\d\\d:\\d\\d)?$', L, [_, Y, M, D, Z])])
 implied_by(srl_dt_int(T, I, N), [srl_dt_parts(T, G), srl_nth(I, G, A), atom_length(A, K), gt(K, 0), atom_chars(A, Cs), number_chars(N, Cs)])
 implied_by(srl_year(T, N), srl_dt_int(T, 1, N))
 implied_by(srl_month(T, N), srl_dt_int(T, 2, N))
@@ -507,7 +512,15 @@ implied_by(srl_zone_text(H, 0, D), [gt(H, 0), srl_int_text(H, A), atom_concat('P
 implied_by(srl_zone_text(0, M, D), [gt(M, 0), srl_int_text(M, A), atom_concat('PT', A, P), atom_concat(P, 'M', D)])
 implied_by(srl_zone_text(H, M, D), [gt(H, 0), gt(M, 0), srl_int_text(H, A), srl_int_text(M, B), atom_concat('PT', A, P), atom_concat(P, 'H', Q), atom_concat(Q, B, R), atom_concat(R, 'M', D)])
 implied_by(srl_int_text(N, A), [number_chars(N, Cs), atom_chars(A, Cs)])`,
-    needs: ['srl_nth'],
+    needs: ['srl_nth', 'srl_order', 'srl_date_text'],
+  },
+
+  srl_date_text: {
+    text: String.raw`
+// srl_date_text(L): L is the text of an xsd:date, which names a day as the
+// dateTime of its midnight does.
+implied_by(srl_date_text(L), [regex_find('^(-?[0-9]{4,}-[0-9]{2}-[0-9]{2})(Z|[+-][0-9]{2}:[0-9]{2})?$', L, [_, Day, Z]), atom_concat(Day, 'T00:00:00', A), atom_concat(A, Z, B), srl_datetime_value(B, _, _, _)])`,
+    needs: ['srl_order'],
   },
 
   // Casts to XSD datatypes.
@@ -536,13 +549,13 @@ implied_by(srl_cast_(D, literal(L, datatype('${XSD}string')), R), [srl_float_typ
 implied_by(srl_cast_('${XSD}boolean', T, R), [srl_boolean(T, B), srl_bool(B, R)])
 implied_by(srl_cast_('${XSD}boolean', T, R), [srl_num(T, _, V), srl_value_zero(V, X), or([eq(X, 0), unify(B, 'false')], [ne(X, 0), unify(B, 'true')]), srl_bool(B, R)])
 implied_by(srl_cast_('${XSD}boolean', literal(L, datatype('${XSD}string')), R), [or([srl_true_text(L), unify(B, 'true')], [srl_false_text(L), unify(B, 'false')]), srl_bool(B, R)])
-implied_by(srl_cast_('${XSD}dateTime', literal(L, datatype(D)), literal(L, datatype('${XSD}dateTime'))), [srl_text_or_datetime(D), regex_match('^-?\\d{4,}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)?$', L)])
-implied_by(srl_cast_('${XSD}date', literal(L, datatype(D)), literal(L, datatype('${XSD}date'))), [srl_text_or_date(D), regex_match('^-?\\d{4,}-\\d\\d-\\d\\d(?:Z|[+-]\\d\\d:\\d\\d)?$', L)])
+implied_by(srl_cast_('${XSD}dateTime', literal(L, datatype(D)), literal(L, datatype('${XSD}dateTime'))), [srl_text_or_datetime(D), srl_datetime_value(L, _, _, _)])
+implied_by(srl_cast_('${XSD}date', literal(L, datatype(D)), literal(L, datatype('${XSD}date'))), [srl_text_or_date(D), srl_date_text(L)])
 fact(srl_text_or_datetime('${XSD}string'), srl_text_or_datetime('${XSD}dateTime'), srl_text_or_date('${XSD}string'), srl_text_or_date('${XSD}date'))
 fact(srl_float_type('${XSD}decimal', 'decimal'), srl_float_type('${XSD}float', 'float'), srl_float_type('${XSD}double', 'double'))
 fact(srl_float_kind_double('float'), srl_float_kind_double('double'))
 fact(srl_bit('true', 1), srl_bit('false', 0))`,
-    needs: ['srl_make', 'srl_equal', 'srl_bool'],
+    needs: ['srl_make', 'srl_equal', 'srl_bool', 'srl_order', 'srl_date_text'],
   },
 
   // Aggregates.
