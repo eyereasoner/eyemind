@@ -38,7 +38,7 @@
       Markdown there is rendered here as .html pages, so those links stay.
       The capture is whitespace-trimmed because it rebuilds <pre> blocks too.
     {% endcomment %}
-    {%- assign folders = 'src/,test/,examples/,tools/,conformance/,bin/' | split: ',' -%}
+    {%- assign folders = 'src/,test/,examples/,tools/,ls-conformance/,bin/' | split: ',' -%}
     {%- assign local = site.baseurl | append: '/' -%}
     {%- assign local_size = local | size -%}
     {%- assign parts = content | split: 'href="' -%}

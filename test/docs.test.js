@@ -4,7 +4,7 @@ import { basename, join } from 'node:path';
 import { checkProof, checkReport, compileLe, compilePl, loadText, run, writeLe, writePl } from '../src/index.js';
 import { loadInputs, writeConclusions } from '../src/formats.js';
 import { leLanguage, leLanguages } from '../src/le-languages.js';
-import { parseCases } from '../conformance/run.js';
+import { parseCases } from '../ls-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
@@ -24,7 +24,7 @@ const specifications = ['LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md'];
 
 export const tests = {
   'public descriptions name Logic Script as the language and eyemind as the reasoner'() {
-    for (const path of ['README.md', ...specifications, 'AGENTS.md', 'examples/README.md', 'conformance/README.md']) {
+    for (const path of ['README.md', ...specifications, 'AGENTS.md', 'examples/README.md', 'ls-conformance/README.md']) {
       assert.match(document(path), /Logic Script \(LS\)/, path);
     }
     for (const path of ['package.json', '.zenodo.json']) {
@@ -91,7 +91,7 @@ export const tests = {
   },
 
   'documents link the book, the specification and the decks through GitHub Pages'() {
-    for (const path of ['README.md', ...specifications, 'conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
+    for (const path of ['README.md', ...specifications, 'ls-conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
       for (const [, target] of document(path).matchAll(/\]\(([^)#][^)]*)\)/g)) {
         assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:(?:LS|LE|PL|LS_JSONLD)-SPEC|GUIDE|BOOK)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
           `${path}: ${target} should be a https://eyereasoner.github.io/eyemind/ link`);
@@ -104,15 +104,15 @@ export const tests = {
     for (const path of ['playground/index.html', 'playground/conformance.html']) {
       const page = document(path).replace(/<nav\b[\s\S]*?<\/nav>/, '');
       assert.doesNotMatch(page, />\s*Back to\b/i, path);
-      assert.doesNotMatch(page, /href="https:\/\/github\.com\/eyereasoner\/eyemind\/tree\/main\/conformance/, path);
+      assert.doesNotMatch(page, /href="https:\/\/github\.com\/eyereasoner\/eyemind\/tree\/main\/ls-conformance/, path);
     }
-    assert.match(document('playground/conformance.html'), /id="suite-guide" href="\.\.\/conformance\/">Logic Script suite<\/a>/);
+    assert.match(document('playground/conformance.html'), /id="suite-guide" href="\.\.\/ls-conformance\/">Logic Script suite<\/a>/);
   },
 
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
     const sources = ['README.md', 'BOOK.md', ...specifications, 'AGENTS.md',
-      ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'pl-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'book/cartoons']
+      ...['src', 'bin', 'tools', 'test', 'ls-conformance', 'le-conformance', 'pl-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'book/cartoons']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))
         .filter((path) => path !== 'src/qudt-catalog.js')];
     for (const path of sources) {
@@ -240,11 +240,11 @@ ${query.replace('NAME', 'total')} total ${result}.`;
   },
 
   'the harness guide defines the conformance manifest and every setting the cases use'() {
-    const section = document('conformance/README.md').split('## Case format\n')[1].split(/\n## /)[0];
+    const section = document('ls-conformance/README.md').split('## Case format\n')[1].split(/\n## /)[0];
     const defined = new Set([...section.matchAll(/^\| `([a-z_]+)\(/gm)].map((match) => match[1]));
     assert.deepEqual([...defined].sort(),
       ['args', 'exit', 'file', 'spec', 'stderr', 'stdin', 'stdout', 'stdout_json', 'stdout_text']);
-    for (const suite of ['conformance', 'le-conformance', 'pl-conformance']) {
+    for (const suite of ['ls-conformance', 'le-conformance', 'pl-conformance']) {
       const manifest = JSON.parse(document(`${suite}/manifest.json`));
       for (const entry of manifest) {
         assert.deepEqual(Object.keys(entry).sort(), ['file', 'spec', 'topic'], JSON.stringify(entry));

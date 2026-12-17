@@ -2241,7 +2241,7 @@ runs the RDF reasoning and Jelly codec benchmarks.
 
 Each language's conformance suite accepts `--command`, so it can test
 another implementation as well.
-[Logic Script](https://eyereasoner.github.io/eyemind/conformance/) ·
+[Logic Script](https://eyereasoner.github.io/eyemind/ls-conformance/) ·
 [Logical English](https://eyereasoner.github.io/eyemind/le-conformance/) ·
 [Prolog](https://eyereasoner.github.io/eyemind/pl-conformance/)
 

@@ -63,7 +63,7 @@
       <p class="suite-links"><a id="ls-suite" href="conformance" aria-current="page">Logic Script</a> ·
         <a id="le-suite" href="conformance?suite=le">Logical English</a> ·
         <a id="pl-suite" href="conformance?suite=pl">Prolog</a></p>
-      <p>Run the <a id="suite-guide" href="../conformance/">Logic Script suite</a> in your
+      <p>Run the <a id="suite-guide" href="../ls-conformance/">Logic Script suite</a> in your
         browser. Cases cite the <a id="suite-spec" href="../LS-SPEC">Logic Script specification</a>
         or the <a href="../BOOK#command-line">command-line reference</a>.</p>
     </div>
@@ -88,7 +88,7 @@
         <p class="hint">Each case runs eyemind's command line on the files it names, in a directory of its own, and
           compares the result with the language specification or the command-line reference, as each
           case's references indicate. In an expected line, <code>…</code> matches unspecified text. Run the same
-          cases through another implementation's command adapter with <code id="adapter-command">node conformance/run.js --command "…"</code>.</p>
+          cases through another implementation's command adapter with <code id="adapter-command">node ls-conformance/run.js --command "…"</code>.</p>
       </div>
     </section>
   </main>
@@ -107,7 +107,7 @@
     };
     const chosen = new URLSearchParams(location.search).get('suite');
     const named = Object.hasOwn(other, chosen) ? chosen : null;
-    const suite = named ? `${named}-conformance` : 'conformance';
+    const suite = `${named ?? 'ls'}-conformance`;
     if (named) {
       $('#suite-title').textContent = other[named].title;
       $('#ls-suite').removeAttribute('aria-current');
@@ -135,7 +135,7 @@
     let queue = [];
     let running = false;
     let started = 0;
-    const worker = new Worker('../conformance/worker.js', { type: 'module' });
+    const worker = new Worker('../ls-conformance/worker.js', { type: 'module' });
 
     worker.onmessage = ({ data }) => {
       if (data.type === 'ready') loadCases();

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Run the eyemind conformance suite against an implementation.
 //
-//     node conformance/run.js                          every case, in this process
-//     node conformance/run.js --command "my-eyemind"    against another implementation
-//     node conformance/run.js -k skolem 07-semantics.js
+//     node ls-conformance/run.js                          every case, in this process
+//     node ls-conformance/run.js --command "my-eyemind"    against another implementation
+//     node ls-conformance/run.js -k skolem 07-semantics.js
 //
-// The case format is described in conformance/README.md.
+// The case format is described in ls-conformance/README.md.
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { loadCases as load, mainCommand, readManifest as manifest } from '../conformance/run.js';
+import { loadCases as load, mainCommand, readManifest as manifest } from '../ls-conformance/run.js';
 
 export const HERE = fileURLToPath(new URL('.', import.meta.url));
 export const readManifest = () => manifest(HERE);

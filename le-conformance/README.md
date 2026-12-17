@@ -16,9 +16,9 @@ npm test -- le-conformance                                # the LE section of th
 ```
 
 [Run the LE suite in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
-The [shared case format](https://eyereasoner.github.io/eyemind/conformance/#case-format)
+The [shared case format](https://eyereasoner.github.io/eyemind/ls-conformance/#case-format)
 defines the manifest, settings and pass criteria. The
-[Logic Script suite](https://eyereasoner.github.io/eyemind/conformance/) has
+[Logic Script suite](https://eyereasoner.github.io/eyemind/ls-conformance/) has
 its own runner and manifest.
 
 ## Coverage

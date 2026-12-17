@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { executeMemory } from '../conformance/memory.js';
+import { executeMemory } from '../ls-conformance/memory.js';
 import { EyemindError, VERSION, loadText, readTerm } from '../src/index.js';
 import { main } from '../src/cli.js';
 import { writeJsonLdRules } from '../src/jsonld-rules.js';

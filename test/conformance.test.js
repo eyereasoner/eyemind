@@ -1,8 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { HERE, check, loadCases, parseCases, readManifest } from '../conformance/run.js';
-import { uniqueNames } from '../conformance/cases.js';
-import { executeMemory } from '../conformance/memory.js';
+import { HERE, check, loadCases, parseCases, readManifest } from '../ls-conformance/run.js';
+import { uniqueNames } from '../ls-conformance/cases.js';
+import { executeMemory } from '../ls-conformance/memory.js';
 import { HERE as LE_HERE, loadCases as loadLeCases, readManifest as readLeManifest } from '../le-conformance/run.js';
 import { HERE as PL_HERE, loadCases as loadPlCases, readManifest as readPlManifest } from '../pl-conformance/run.js';
 import { ROOT, assert } from './helpers.js';

@@ -9,7 +9,7 @@ import { leLanguage } from '../src/le-languages.js';
 import { RDF_PROFILES, loadInputs } from '../src/formats.js';
 import { nodeIO } from '../src/node.js';
 import { Env, properListItems, unify } from '../src/terms.js';
-import { shellSplit } from '../conformance/run.js';
+import { shellSplit } from '../ls-conformance/run.js';
 import { parseN3 } from '../src/n3-parser.js';
 import { tripleToEyemind } from '../src/n3-writer.js';
 import { parseRdfMessages } from '../src/messages.js';

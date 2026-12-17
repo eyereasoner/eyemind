@@ -121,7 +121,7 @@ goals, and keep error messages specific and user-facing text direct.
 - `playground/index.html`: hand-written browser playground; it runs `src/`
   in a module worker, with no build step. `playground.html` redirects older
   shared links to the directory URL, preserving their query and fragment.
-  `playground/conformance.html` and `conformance/worker.js` run the shared suite in a browser.
+  `playground/conformance.html` and `ls-conformance/worker.js` run the shared suite in a browser.
 - `_config.yml`, `_layouts/default.html`, `assets/docs.css`: GitHub Pages
   renders the Markdown documents with one masthead (Playground,
   Examples, Specification, Conformance, Book, Repository; the logo links home), the same nav the playground shows.
@@ -173,7 +173,7 @@ goals, and keep error messages specific and user-facing text direct.
   `stream_messages` runs that way and saves only its output; its files
   `NAME-shacl-in.ttl` and `NAME-shacl-out.ttl` are given with `--shacl-in`
   and `--shacl-out`, also in the playground.
-- `conformance/`: black-box language and proof cases from LS-SPEC.md, whose
+- `ls-conformance/`: black-box language and proof cases from LS-SPEC.md, whose
   programs are Logic Script files in JSON-LD (01–23), cases of the optional JavaScript
   notation in `98-javascript-notation.js`, run through `script-cli.js`, plus
   implementation interface checks tagged `README.` with the headings of the book's command-line reference.
@@ -181,9 +181,9 @@ goals, and keep error messages specific and user-facing text direct.
   chapter (`11-proof-checking.js`), holding each case in the chapter of its first
   `spec` tag (`LS-SPEC.11.3`); `99-command-line.js` holds the interface checks.
   Each case file is an eyemind document of `conformance(Name, [Setting, ...])` terms, listed in
-  order by `manifest.json` and read by `conformance/run.js`; `cases.js` parses
+  order by `manifest.json` and read by `ls-conformance/run.js`; `cases.js` parses
   and compares cases for the Node runner and the browser `worker.js`, which
-  runs them in memory through `memory.js`. `conformance/README.md` describes the format.
+  runs them in memory through `memory.js`. `ls-conformance/README.md` describes the format.
 - `le-conformance/`: black-box cases from LE-SPEC.md, with a separate runner
   and manifest. It uses the same case format and browser worker. The
   table-driven cases come from `tools/le-conformance-cases.js`, which writes
@@ -287,7 +287,7 @@ node bin/eyemind.js --check-proof /tmp/proof.js examples/age.jsonld
 node bin/eyemind.js --unused examples/policy-risk.jsonld
 node bin/eyemind.js --explain examples/british-citizenship-en.le
 npm test                                              # unit, examples, conformance, MobiBench, command line, playground
-npm test -- unit conformance                          # these sections, plus the upstream suites and W3C EARL
+npm test -- unit ls-conformance                       # these sections, plus the upstream suites and W3C EARL
 npm test -- -k skolem                                 # only tests whose line contains "skolem", no upstream suites
 npm test -- w3c                                       # only the upstream suites and W3C EARL
 npm test -- playground                                # the playground in a headless Chrome
@@ -295,7 +295,7 @@ EYEMIND_PROPERTY_SCALE=20 npm test -- -k properties   # deeper generated tests
 EYEMIND_CLI_ALL=1 npm test -- cli                     # every case through the command, as CI runs it
 EYEMIND_PROOF_FORGERIES_ALL=1 npm test -- unit -k 'a forged proof of examples'
 node test/browser.mjs                               # extended browser workflows as well as the default checks
-node conformance/run.js 11-proof-checking.js -v
+node ls-conformance/run.js 11-proof-checking.js -v
 node tools/update-examples.js [NAME ...]
 npm run sync
 npm run bench

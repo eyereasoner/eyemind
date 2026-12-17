@@ -9,9 +9,10 @@
 //     npm test -- -k skolem          only tests whose line contains "skolem"
 //     npm test -- w3c                only the upstream suites and EARL reports
 //
-// Sections: unit, examples, conformance, cli, playground. The playground
-// section needs Chrome (CHROME names it when it is not on the PATH); without
-// one it says so and runs nothing. Each test prints OK or FAIL, its
+// Sections: unit, examples, ls-conformance, le-conformance, pl-conformance,
+// mobibench, cli, playground. The playground section needs Chrome (CHROME
+// names it when it is not on the PATH); without one it says so and runs
+// nothing. Each test prints OK or FAIL, its
 // number, what it tests and how long it took; each section and the whole run
 // end with a total. A run without -k, or with w3c, also runs the upstream
 // suites (W3C, srltests, SPARQL CDTs, Jelly, Logical English 2, RDF Messages) and writes
@@ -29,8 +30,8 @@ import { cpus, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { VERSION } from '../src/index.js';
-import { check, execute, loadCases, shellSplit } from '../conformance/run.js';
-import { isScriptCase } from '../conformance/script-cli.js';
+import { check, execute, loadCases, shellSplit } from '../ls-conformance/run.js';
+import { isScriptCase } from '../ls-conformance/script-cli.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { RDF_MANIFESTS, manifestCases, runCase, runSparqlRlCase, sparqlRlCases } from './w3c.js';
@@ -55,9 +56,9 @@ import { shaclSummary } from '../tools/shacltests.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE);
-const SECTIONS = ['unit', 'examples', 'conformance', 'le-conformance', 'pl-conformance', 'mobibench', 'cli', 'playground'];
+const SECTIONS = ['unit', 'examples', 'ls-conformance', 'le-conformance', 'pl-conformance', 'mobibench', 'cli', 'playground'];
 const TITLES = {
-  unit: 'Unit tests', examples: 'Examples', conformance: 'Logic Script conformance',
+  unit: 'Unit tests', examples: 'Examples', 'ls-conformance': 'Logic Script conformance',
   'le-conformance': 'Logical English conformance', 'pl-conformance': 'Prolog conformance', mobibench: 'MobiBench OWL 2 RL',
   cli: 'Command-line cases through the eyemind command',
   playground: 'Playground in a headless Chrome',
@@ -291,7 +292,7 @@ async function runThroughCommandLine(reporter) {
       writeFileSync(join(directory, name), text);
     }
     const started = performance.now();
-    const entry = isScriptCase(item) ? 'conformance/script-process.js' : 'bin/eyemind.js';
+    const entry = isScriptCase(item) ? 'ls-conformance/script-process.js' : 'bin/eyemind.js';
     const child = spawn(process.execPath, [join(ROOT, entry), ...shellSplit(item.args)], { cwd: directory, env });
     const out = [];
     const err = [];
@@ -435,7 +436,7 @@ async function runSections(reporter, sections, pattern, full) {
       reporter.endSection(section, ms);
       continue;
     }
-    if (section === 'conformance') runInProcess(reporter, loadCases());
+    if (section === 'ls-conformance') runInProcess(reporter, loadCases());
     else if (section === 'le-conformance') runInProcess(reporter, loadLeCases());
     else if (section === 'pl-conformance') runInProcess(reporter, loadPlCases());
     else if (section === 'mobibench') await runMobibench(reporter);

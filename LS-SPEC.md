@@ -3301,7 +3301,7 @@ unordered graph fields.
   where `D` is the lowercase hexadecimal SHA-256 digest of the canonical
   text of `f(G, L)`.
 
-The [Logic Script conformance suite](https://eyereasoner.github.io/eyemind/conformance/)
+The [Logic Script conformance suite](https://eyereasoner.github.io/eyemind/ls-conformance/)
 tests these rules as black-box cases.
 
 **Proofs.** Proofs cite clauses of the compiled program. The checker

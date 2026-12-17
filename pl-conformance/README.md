@@ -19,7 +19,7 @@ npm test -- pl-conformance                                # the Prolog section o
 ```
 
 [Run the Prolog suite in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl).
-The [shared case format](https://eyereasoner.github.io/eyemind/conformance/#case-format)
+The [shared case format](https://eyereasoner.github.io/eyemind/ls-conformance/#case-format)
 defines the manifest, settings and pass criteria.
 
 ## Coverage
