@@ -397,13 +397,46 @@ test('an ill-typed date or dateTime has no parts, casts or order', () => {
     assert.equal(value(`DAY("${text}"^^xsd:date)`), null, text);
     assert.equal(value(`xsd:date("${text}")`), null, text);
   }
-  for (const text of ['2024-02-29T18:06:04Z', '2000-02-29T18:06:04', '2023-12-31T23:59:59.999-14:00', '2023-04-30T24:00:00Z', '-0004-02-29T18:06:04+14:00', '12023-01-31T18:06:04Z']) {
+  for (const text of ['2024-02-29T18:06:04Z', '2000-02-29T18:06:04', '2023-12-31T23:59:59.999-14:00', '-0004-02-29T18:06:04+14:00', '12023-01-31T18:06:04Z']) {
     assert.equal(value(`DAY("${text}"^^xsd:dateTime)`), String(Number(/-(\d\d)T/.exec(text)[1])), text);
     assert.equal(value(`xsd:dateTime("${text}")`), `"${text}"^^xsd:dateTime`);
   }
   assert.equal(value('DAY("2024-02-29"^^xsd:date)'), '29');
   assert.equal(value('xsd:date("2023-12-31+14:00")'), '"2023-12-31+14:00"^^xsd:date');
   checked('RULE { :r :v ?v } WHERE { SET(?v := DAY("2024-02-29T18:06:04Z"^^xsd:dateTime)) }');
+});
+test('dates compare by the midnight they start at', () => {
+  const compared = (a, op, b) => value(`"${a}"^^xsd:date ${op} "${b}"^^xsd:date`);
+  for (const bad of ['2023-04-42', '2023-02-29', '2023-13-01Z', '2023-04-01+15:00']) {
+    for (const op of ['<', '<=', '>', '>=', '=', '!=']) {
+      assert.equal(compared(bad, op, '2090-01-01'), null, `${bad} ${op}`);
+      assert.equal(compared('2090-01-01', op, bad), null, `${op} ${bad}`);
+    }
+  }
+  for (const op of ['=', '!=']) assert.equal(value(`"2023-04-42T00:00:00Z"^^xsd:dateTime ${op} "2090-01-01T00:00:00Z"^^xsd:dateTime`), null, op);
+  assert.equal(compared('2023-04-01', '<', '2023-04-02'), 'true');
+  assert.equal(compared('2023-04-01', '>=', '2023-04-02'), 'false');
+  assert.equal(compared('-0044-03-15', '<', '-0043-03-15'), 'true');
+  assert.equal(compared('9999-12-31', '<', '10000-01-01'), 'true');
+  assert.equal(compared('2023-04-01+10:00', '<', '2023-04-01Z'), 'true');
+  assert.equal(compared('2023-04-01Z', '=', '2023-04-01+00:00'), 'true');
+  assert.equal(compared('2023-04-01', '=', '2023-04-02'), 'false');
+  assert.equal(compared('2023-04-01', '!=', '2023-04-02'), 'true');
+  assert.equal(compared('2023-04-01', '<', '2023-04-02Z'), 'true');
+  // With a timezone on one side only, dates this close have no order.
+  assert.equal(compared('2023-04-01', '<', '2023-04-01Z'), null);
+  checked('RULE { :r :v ?v } WHERE { SET(?v := "2023-04-01+10:00"^^xsd:date < "2023-04-01Z"^^xsd:date) }');
+});
+test('the hour 24 is midnight of the next day', () => {
+  const parts = (text) => ['YEAR', 'MONTH', 'DAY', 'HOURS', 'MINUTES'].map((f) => value(`${f}("${text}"^^xsd:dateTime)`)).join(' ');
+  assert.equal(parts('1999-12-31T24:00:00'), '2000 1 1 0 0');
+  assert.equal(parts('2024-02-28T24:00:00Z'), '2024 2 29 0 0');
+  assert.equal(parts('2023-02-28T24:00:00Z'), '2023 3 1 0 0');
+  assert.equal(parts('2023-04-30T24:00:00.0-05:00'), '2023 5 1 0 0');
+  assert.equal(parts('-0002-12-31T24:00:00Z'), '-1 1 1 0 0');
+  assert.equal(value('TZ("2024-02-29T24:00:00-05:00"^^xsd:dateTime)'), '"-05:00"');
+  assert.equal(value('STR("2024-02-29T24:00:00Z"^^xsd:dateTime)'), '"2024-02-29T24:00:00Z"');
+  checked('RULE { :r :v ?v } WHERE { SET(?v := YEAR("1999-12-31T24:00:00"^^xsd:dateTime)) }');
 });
 test('date and time functions', () => {
   const t = '"2026-11-10T13:45:30.5-05:30"^^xsd:dateTime';

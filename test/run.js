@@ -64,7 +64,7 @@ const TITLES = {
   playground: 'Playground in a headless Chrome',
 };
 const COUNTED = {
-  unit: 'unit tests', examples: 'example tests', conformance: 'Logic Script conformance cases',
+  unit: 'unit tests', examples: 'example tests', 'ls-conformance': 'Logic Script conformance cases',
   'le-conformance': 'Logical English conformance cases', 'pl-conformance': 'Prolog conformance cases', mobibench: 'MobiBench OWL 2 RL cases',
   cli: 'command-line cases through the eyemind command', playground: 'playground tests',
 };

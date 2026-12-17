@@ -180,7 +180,10 @@ implied_by(srl_equal_(A, B, 'false'), [srl_node(A), srl_term(B)])
 implied_by(srl_equal_(A, B, 'false'), [srl_term(A), srl_node(B)])
 implied_by(srl_equal_(literal(X, datatype('${XSD}dateTime')), literal(Y, datatype('${XSD}dateTime')), T), [srl_order(literal(X, datatype('${XSD}dateTime')), literal(Y, datatype('${XSD}dateTime')), O),
   or([identical(O, '='), unify(T, 'true')], [not_identical(O, '='), unify(T, 'false')])])
-implied_by(srl_equal_(literal(_, datatype(D)), literal(_, datatype(D)), 'false'), srl_ordered_type(D))
+implied_by(srl_equal_(literal(X, datatype('${XSD}date')), literal(Y, datatype('${XSD}date')), T), [srl_date_start(X, A), srl_date_start(Y, B), srl_equal_(literal(A, datatype('${XSD}dateTime')), literal(B, datatype('${XSD}dateTime')), T)])
+// Two dateTime values without an order differ, and an ill-typed one has no value to compare.
+implied_by(srl_equal_(literal(X, datatype('${XSD}dateTime')), literal(Y, datatype('${XSD}dateTime')), 'false'), [srl_datetime_value(X, _, _, _), srl_datetime_value(Y, _, _, _)])
+implied_by(srl_equal_(literal(_, datatype(D)), literal(_, datatype(D)), 'false'), [srl_ordered_type(D), not_identical(D, '${XSD}dateTime'), not_identical(D, '${XSD}date')])
 implied_by(srl_boolean(literal(L, datatype('${XSD}boolean')), 'true'), srl_true_text(L))
 implied_by(srl_boolean(literal(L, datatype('${XSD}boolean')), 'false'), srl_false_text(L))
 fact(srl_true_text('true'), srl_true_text('1'), srl_false_text('false'), srl_false_text('0'))
@@ -214,12 +217,14 @@ implied_by(srl_ne(A, B, R), [srl_equal(A, B, T), srl_flip(T, F), srl_bool(F, R)]
     text: String.raw`
 // srl_order(A, B, O): O is '<', '=' or '>' when A and B are ordered:
 // numbers by value, simple strings by code point, booleans with false
-// first, and date and time values of one datatype by their lexical forms.
+// first, dates by the midnight they start at, and the other date and time
+// values of one datatype, dateTime apart, by their lexical forms.
 implied_by(srl_order(A, B, O), once(srl_order_(A, B, O)))
 implied_by(srl_order_(A, B, O), [srl_pair(A, B, _, X, Y), srl_value_compare(X, Y, O)])
 implied_by(srl_order_(literal(X, datatype('${XSD}string')), literal(Y, datatype('${XSD}string')), O), compare(O, X, Y))
 implied_by(srl_order_(A, B, O), [srl_boolean(A, X), srl_boolean(B, Y), compare(O, X, Y)])
-implied_by(srl_order_(literal(X, datatype(D)), literal(Y, datatype(D)), O), [srl_ordered_type(D), not_identical(D, '${XSD}dateTime'), compare(O, X, Y)])
+implied_by(srl_order_(literal(X, datatype(D)), literal(Y, datatype(D)), O), [srl_ordered_type(D), not_identical(D, '${XSD}dateTime'), not_identical(D, '${XSD}date'), compare(O, X, Y)])
+implied_by(srl_order_(literal(X, datatype('${XSD}date')), literal(Y, datatype('${XSD}date')), O), [srl_date_start(X, A), srl_date_start(Y, B), srl_order_(literal(A, datatype('${XSD}dateTime')), literal(B, datatype('${XSD}dateTime')), O)])
 // dateTime values compare by the instant they name when both have a
 // timezone or neither has; with one of each, only when they are more than
 // 14 hours apart, as XSD orders them.
@@ -252,7 +257,7 @@ fact(srl_gt_('unordered', 'false'))
 fact(srl_gt_('<', 'false'), srl_gt_('=', 'false'), srl_gt_('>', 'true'))
 fact(srl_ge_('unordered', 'false'))
 fact(srl_ge_('<', 'false'), srl_ge_('=', 'true'), srl_ge_('>', 'true'))`,
-    needs: ['srl_equal'],
+    needs: ['srl_equal', 'srl_date_text'],
   },
   srl_lt: { text: compare('srl_lt'), needs: ['srl_order', 'srl_bool'] },
   srl_le: { text: compare('srl_le'), needs: ['srl_order', 'srl_bool'] },
@@ -492,8 +497,14 @@ implied_by(srl_round(T, R), [srl_num(T, K, X), srl_unary('round', X, V), srl_mak
 // The parts of an xsd:dateTime or xsd:date: [Year, Month, Day, Hours,
 // Minutes, Seconds, Zone], each as text, '' where absent. An ill-typed
 // literal, such as a 42nd of April, has none, so its functions are errors.
-implied_by(srl_dt_parts(literal(L, datatype('${XSD}dateTime')), G), [srl_datetime_value(L, _, _, _), regex_find('^(-?\\d{4,})-(\\d\\d)-(\\d\\d)T(\\d\\d):(\\d\\d):(\\d\\d(?:\\.\\d+)?)(Z|[+-]\\d\\d:\\d\\d)?$', L, [_, ...G])])
+// The hour 24 is midnight of the next day, as XPath's functions read it.
+implied_by(srl_dt_parts(literal(L, datatype('${XSD}dateTime')), G), [srl_datetime_value(L, _, _, _), regex_find('^(-?\\d{4,})-(\\d\\d)-(\\d\\d)T(\\d\\d):(\\d\\d):(\\d\\d(?:\\.\\d+)?)(Z|[+-]\\d\\d:\\d\\d)?$', L, [_, Y, M, D, H, ...R]),
+  or([not_identical(H, '24'), unify(G, [Y, M, D, H, ...R])], [identical(H, '24'), srl_next_day(Y, M, D, Y1, M1, D1), unify(G, [Y1, M1, D1, '00', ...R])])])
 implied_by(srl_dt_parts(literal(L, datatype('${XSD}date')), [Y, M, D, '', '', '', Z]), [srl_date_text(L), regex_find('^(-?\\d{4,})-(\\d\\d)-(\\d\\d)(Z|[+-]\\d\\d:\\d\\d)?$', L, [_, Y, M, D, Z])])
+// srl_next_day: the day after a valid one, its parts as text.
+implied_by(srl_next_day(Y0, M0, D0, Y3, M3, D3), [srl_digits(Y0, Y), srl_digits(M0, M), srl_digits(D0, D), is(Y1, add(Y, floordiv(M, 12))), is(M1, add(mod(M, 12), 1)), is(D1, add(D, 1)),
+  srl_days(Y, M, D1, Day), srl_days(Y1, M1, 1, Next), or([lt(Day, Next), unify([Y2, M2, D2], [Y, M, D1])], [eq(Day, Next), unify([Y2, M2, D2], [Y1, M1, 1])]),
+  srl_int_text(Y2, Y3), srl_int_text(M2, M3), srl_int_text(D2, D3)])
 implied_by(srl_dt_int(T, I, N), [srl_dt_parts(T, G), srl_nth(I, G, A), atom_length(A, K), gt(K, 0), atom_chars(A, Cs), number_chars(N, Cs)])
 implied_by(srl_year(T, N), srl_dt_int(T, 1, N))
 implied_by(srl_month(T, N), srl_dt_int(T, 2, N))
@@ -517,9 +528,10 @@ implied_by(srl_int_text(N, A), [number_chars(N, Cs), atom_chars(A, Cs)])`,
 
   srl_date_text: {
     text: String.raw`
-// srl_date_text(L): L is the text of an xsd:date, which names a day as the
-// dateTime of its midnight does.
-implied_by(srl_date_text(L), [regex_find('^(-?[0-9]{4,}-[0-9]{2}-[0-9]{2})(Z|[+-][0-9]{2}:[0-9]{2})?$', L, [_, Day, Z]), atom_concat(Day, 'T00:00:00', A), atom_concat(A, Z, B), srl_datetime_value(B, _, _, _)])`,
+// srl_date_start(L, M): the xsd:date L starts at the midnight M, the text of
+// a dateTime; srl_date_text(L): L names a day of the calendar.
+implied_by(srl_date_start(L, M), [regex_find('^(-?[0-9]{4,}-[0-9]{2}-[0-9]{2})(Z|[+-][0-9]{2}:[0-9]{2})?$', L, [_, Day, Z]), atom_concat(Day, 'T00:00:00', A), atom_concat(A, Z, M)])
+implied_by(srl_date_text(L), [srl_date_start(L, M), srl_datetime_value(M, _, _, _)])`,
     needs: ['srl_order'],
   },
 

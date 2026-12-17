@@ -4,11 +4,11 @@
   "statements": [
     {
       "@type": "Claim",
-      "term": "result_rdf(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')"
+      "term": "result_rdf(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')"
     },
     {
       "@type": "Claim",
-      "term": "result_rdf(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+      "term": "result_rdf(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
     },
     {
       "@type": "Claim",
@@ -344,12 +344,12 @@
     },
     {
       "@type": "Step",
-      "fact": "result_rdf(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
-      "by": "clause(893)",
+      "fact": "result_rdf(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+      "by": "clause(898)",
       "bindings": [
         {
           "variable": "S",
-          "value": "skolem(714, 'Report', ['default_graph'])"
+          "value": "skolem(719, 'Report', ['default_graph'])"
         },
         {
           "variable": "P",
@@ -365,17 +365,17 @@
         }
       ],
       "uses": [
-        "ent_report(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')"
+        "ent_report(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')"
       ]
     },
     {
       "@type": "Step",
-      "fact": "ent_report(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
-      "by": "clause(716)",
+      "fact": "ent_report(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+      "by": "clause(721)",
       "bindings": [
         {
           "variable": "Report",
-          "value": "skolem(714, 'Report', ['default_graph'])"
+          "value": "skolem(719, 'Report', ['default_graph'])"
         },
         {
           "variable": "G",
@@ -383,13 +383,13 @@
         }
       ],
       "uses": [
-        "sh_report(skolem(714, 'Report', ['default_graph']), 'default_graph')"
+        "sh_report(skolem(719, 'Report', ['default_graph']), 'default_graph')"
       ]
     },
     {
       "@type": "Step",
-      "fact": "sh_report(skolem(714, 'Report', ['default_graph']), 'default_graph')",
-      "by": "clause(714)",
+      "fact": "sh_report(skolem(719, 'Report', ['default_graph']), 'default_graph')",
+      "by": "clause(719)",
       "bindings": [
         {
           "variable": "G",
@@ -397,7 +397,7 @@
         },
         {
           "variable": "Report",
-          "value": "skolem(714, 'Report', ['default_graph'])"
+          "value": "skolem(719, 'Report', ['default_graph'])"
         }
       ],
       "uses": [
@@ -432,12 +432,12 @@
     },
     {
       "@type": "Step",
-      "fact": "result_rdf(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
-      "by": "clause(893)",
+      "fact": "result_rdf(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "by": "clause(898)",
       "bindings": [
         {
           "variable": "S",
-          "value": "skolem(714, 'Report', ['default_graph'])"
+          "value": "skolem(719, 'Report', ['default_graph'])"
         },
         {
           "variable": "P",
@@ -453,17 +453,17 @@
         }
       ],
       "uses": [
-        "ent_report(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+        "ent_report(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
       ]
     },
     {
       "@type": "Step",
-      "fact": "ent_report(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
-      "by": "clause(717)",
+      "fact": "ent_report(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')",
+      "by": "clause(722)",
       "bindings": [
         {
           "variable": "Report",
-          "value": "skolem(714, 'Report', ['default_graph'])"
+          "value": "skolem(719, 'Report', ['default_graph'])"
         },
         {
           "variable": "G",
@@ -471,14 +471,14 @@
         }
       ],
       "uses": [
-        "sh_report(skolem(714, 'Report', ['default_graph']), 'default_graph')",
+        "sh_report(skolem(719, 'Report', ['default_graph']), 'default_graph')",
         "not(sh_any('default_graph'))"
       ]
     },
     {
       "@type": "Step",
       "fact": "sh_focus_0(iri('https://example.org/package-holiday#r1State'), 'sh_target')",
-      "by": "clause(845)",
+      "by": "clause(850)",
       "bindings": [
         {
           "variable": "F",
@@ -492,7 +492,7 @@
     {
       "@type": "Step",
       "fact": "sh_target_0(iri('https://example.org/package-holiday#r1State'))",
-      "by": "clause(843)",
+      "by": "clause(848)",
       "bindings": [
         {
           "variable": "F",
@@ -506,7 +506,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r1State'), iri('https://eyereasoner.github.io/eyemind/odrl#State'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -529,7 +529,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_0(iri('https://example.org/package-holiday#r2State'), 'sh_target')",
-      "by": "clause(845)",
+      "by": "clause(850)",
       "bindings": [
         {
           "variable": "F",
@@ -543,7 +543,7 @@
     {
       "@type": "Step",
       "fact": "sh_target_0(iri('https://example.org/package-holiday#r2State'))",
-      "by": "clause(843)",
+      "by": "clause(848)",
       "bindings": [
         {
           "variable": "F",
@@ -557,7 +557,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r2State'), iri('https://eyereasoner.github.io/eyemind/odrl#State'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -580,7 +580,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_0(iri('https://example.org/package-holiday#r3State'), 'sh_target')",
-      "by": "clause(845)",
+      "by": "clause(850)",
       "bindings": [
         {
           "variable": "F",
@@ -594,7 +594,7 @@
     {
       "@type": "Step",
       "fact": "sh_target_0(iri('https://example.org/package-holiday#r3State'))",
-      "by": "clause(843)",
+      "by": "clause(848)",
       "bindings": [
         {
           "variable": "F",
@@ -608,7 +608,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r3State'), iri('https://eyereasoner.github.io/eyemind/odrl#State'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -631,7 +631,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_0(iri('https://example.org/package-holiday#r4State'), 'sh_target')",
-      "by": "clause(845)",
+      "by": "clause(850)",
       "bindings": [
         {
           "variable": "F",
@@ -645,7 +645,7 @@
     {
       "@type": "Step",
       "fact": "sh_target_0(iri('https://example.org/package-holiday#r4State'))",
-      "by": "clause(843)",
+      "by": "clause(848)",
       "bindings": [
         {
           "variable": "F",
@@ -659,7 +659,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r4State'), iri('https://eyereasoner.github.io/eyemind/odrl#State'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -682,7 +682,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_0(iri('https://example.org/package-holiday#r5State'), 'sh_target')",
-      "by": "clause(845)",
+      "by": "clause(850)",
       "bindings": [
         {
           "variable": "F",
@@ -696,7 +696,7 @@
     {
       "@type": "Step",
       "fact": "sh_target_0(iri('https://example.org/package-holiday#r5State'))",
-      "by": "clause(843)",
+      "by": "clause(848)",
       "bindings": [
         {
           "variable": "F",
@@ -710,7 +710,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r5State'), iri('https://eyereasoner.github.io/eyemind/odrl#State'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -733,7 +733,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_0(iri('https://example.org/package-holiday#r6State'), 'sh_target')",
-      "by": "clause(845)",
+      "by": "clause(850)",
       "bindings": [
         {
           "variable": "F",
@@ -747,7 +747,7 @@
     {
       "@type": "Step",
       "fact": "sh_target_0(iri('https://example.org/package-holiday#r6State'))",
-      "by": "clause(843)",
+      "by": "clause(848)",
       "bindings": [
         {
           "variable": "F",
@@ -761,7 +761,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r6State'), iri('https://eyereasoner.github.io/eyemind/odrl#State'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -784,7 +784,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_0(iri('https://example.org/package-holiday#r7State'), 'sh_target')",
-      "by": "clause(845)",
+      "by": "clause(850)",
       "bindings": [
         {
           "variable": "F",
@@ -798,7 +798,7 @@
     {
       "@type": "Step",
       "fact": "sh_target_0(iri('https://example.org/package-holiday#r7State'))",
-      "by": "clause(843)",
+      "by": "clause(848)",
       "bindings": [
         {
           "variable": "F",
@@ -812,7 +812,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r7State'), iri('https://eyereasoner.github.io/eyemind/odrl#State'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -835,7 +835,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_0(iri('https://example.org/package-holiday#r8State'), 'sh_target')",
-      "by": "clause(845)",
+      "by": "clause(850)",
       "bindings": [
         {
           "variable": "F",
@@ -849,7 +849,7 @@
     {
       "@type": "Step",
       "fact": "sh_target_0(iri('https://example.org/package-holiday#r8State'))",
-      "by": "clause(843)",
+      "by": "clause(848)",
       "bindings": [
         {
           "variable": "F",
@@ -863,7 +863,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r8State'), iri('https://eyereasoner.github.io/eyemind/odrl#State'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -886,7 +886,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_1(iri('https://example.org/package-holiday#r1State'), sh_via(0, iri('https://example.org/package-holiday#r1State'), 'sh_target'))",
-      "by": "clause(849)",
+      "by": "clause(854)",
       "bindings": [
         {
           "variable": "F",
@@ -909,7 +909,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_1(iri('https://example.org/package-holiday#r2State'), sh_via(0, iri('https://example.org/package-holiday#r2State'), 'sh_target'))",
-      "by": "clause(849)",
+      "by": "clause(854)",
       "bindings": [
         {
           "variable": "F",
@@ -932,7 +932,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_1(iri('https://example.org/package-holiday#r3State'), sh_via(0, iri('https://example.org/package-holiday#r3State'), 'sh_target'))",
-      "by": "clause(849)",
+      "by": "clause(854)",
       "bindings": [
         {
           "variable": "F",
@@ -955,7 +955,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_1(iri('https://example.org/package-holiday#r4State'), sh_via(0, iri('https://example.org/package-holiday#r4State'), 'sh_target'))",
-      "by": "clause(849)",
+      "by": "clause(854)",
       "bindings": [
         {
           "variable": "F",
@@ -978,7 +978,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_1(iri('https://example.org/package-holiday#r5State'), sh_via(0, iri('https://example.org/package-holiday#r5State'), 'sh_target'))",
-      "by": "clause(849)",
+      "by": "clause(854)",
       "bindings": [
         {
           "variable": "F",
@@ -1001,7 +1001,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_1(iri('https://example.org/package-holiday#r6State'), sh_via(0, iri('https://example.org/package-holiday#r6State'), 'sh_target'))",
-      "by": "clause(849)",
+      "by": "clause(854)",
       "bindings": [
         {
           "variable": "F",
@@ -1024,7 +1024,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_1(iri('https://example.org/package-holiday#r7State'), sh_via(0, iri('https://example.org/package-holiday#r7State'), 'sh_target'))",
-      "by": "clause(849)",
+      "by": "clause(854)",
       "bindings": [
         {
           "variable": "F",
@@ -1047,7 +1047,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_1(iri('https://example.org/package-holiday#r8State'), sh_via(0, iri('https://example.org/package-holiday#r8State'), 'sh_target'))",
-      "by": "clause(849)",
+      "by": "clause(854)",
       "bindings": [
         {
           "variable": "F",
@@ -1070,7 +1070,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_0(iri('https://example.org/package-holiday#r1State'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(859)",
+      "by": "clause(864)",
       "bindings": [
         {
           "variable": "X",
@@ -1089,7 +1089,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_0(iri('https://example.org/package-holiday#r2State'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(859)",
+      "by": "clause(864)",
       "bindings": [
         {
           "variable": "X",
@@ -1108,7 +1108,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_0(iri('https://example.org/package-holiday#r3State'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(859)",
+      "by": "clause(864)",
       "bindings": [
         {
           "variable": "X",
@@ -1127,7 +1127,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_0(iri('https://example.org/package-holiday#r4State'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(859)",
+      "by": "clause(864)",
       "bindings": [
         {
           "variable": "X",
@@ -1146,7 +1146,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_0(iri('https://example.org/package-holiday#r5State'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(859)",
+      "by": "clause(864)",
       "bindings": [
         {
           "variable": "X",
@@ -1165,7 +1165,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_0(iri('https://example.org/package-holiday#r6State'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(859)",
+      "by": "clause(864)",
       "bindings": [
         {
           "variable": "X",
@@ -1184,7 +1184,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_0(iri('https://example.org/package-holiday#r7State'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(859)",
+      "by": "clause(864)",
       "bindings": [
         {
           "variable": "X",
@@ -1203,7 +1203,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_0(iri('https://example.org/package-holiday#r8State'), iri('https://example.org/package-holiday#otherPerson'))",
-      "by": "clause(859)",
+      "by": "clause(864)",
       "bindings": [
         {
           "variable": "X",
@@ -1222,7 +1222,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_2(iri('https://example.org/package-holiday#r1State'), sh_via(0, iri('https://example.org/package-holiday#r1State'), 'sh_target'))",
-      "by": "clause(853)",
+      "by": "clause(858)",
       "bindings": [
         {
           "variable": "F",
@@ -1245,7 +1245,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_2(iri('https://example.org/package-holiday#r2State'), sh_via(0, iri('https://example.org/package-holiday#r2State'), 'sh_target'))",
-      "by": "clause(853)",
+      "by": "clause(858)",
       "bindings": [
         {
           "variable": "F",
@@ -1268,7 +1268,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_2(iri('https://example.org/package-holiday#r3State'), sh_via(0, iri('https://example.org/package-holiday#r3State'), 'sh_target'))",
-      "by": "clause(853)",
+      "by": "clause(858)",
       "bindings": [
         {
           "variable": "F",
@@ -1291,7 +1291,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_2(iri('https://example.org/package-holiday#r4State'), sh_via(0, iri('https://example.org/package-holiday#r4State'), 'sh_target'))",
-      "by": "clause(853)",
+      "by": "clause(858)",
       "bindings": [
         {
           "variable": "F",
@@ -1314,7 +1314,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_2(iri('https://example.org/package-holiday#r5State'), sh_via(0, iri('https://example.org/package-holiday#r5State'), 'sh_target'))",
-      "by": "clause(853)",
+      "by": "clause(858)",
       "bindings": [
         {
           "variable": "F",
@@ -1337,7 +1337,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_2(iri('https://example.org/package-holiday#r6State'), sh_via(0, iri('https://example.org/package-holiday#r6State'), 'sh_target'))",
-      "by": "clause(853)",
+      "by": "clause(858)",
       "bindings": [
         {
           "variable": "F",
@@ -1360,7 +1360,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_2(iri('https://example.org/package-holiday#r7State'), sh_via(0, iri('https://example.org/package-holiday#r7State'), 'sh_target'))",
-      "by": "clause(853)",
+      "by": "clause(858)",
       "bindings": [
         {
           "variable": "F",
@@ -1383,7 +1383,7 @@
     {
       "@type": "Step",
       "fact": "sh_focus_2(iri('https://example.org/package-holiday#r8State'), sh_via(0, iri('https://example.org/package-holiday#r8State'), 'sh_target'))",
-      "by": "clause(853)",
+      "by": "clause(858)",
       "bindings": [
         {
           "variable": "F",
@@ -1406,7 +1406,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_1(iri('https://example.org/package-holiday#r1State'), 90)",
-      "by": "clause(876)",
+      "by": "clause(881)",
       "bindings": [
         {
           "variable": "X",
@@ -1425,7 +1425,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_1(iri('https://example.org/package-holiday#r2State'), 20)",
-      "by": "clause(876)",
+      "by": "clause(881)",
       "bindings": [
         {
           "variable": "X",
@@ -1444,7 +1444,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_1(iri('https://example.org/package-holiday#r3State'), 10)",
-      "by": "clause(876)",
+      "by": "clause(881)",
       "bindings": [
         {
           "variable": "X",
@@ -1463,7 +1463,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_1(iri('https://example.org/package-holiday#r4State'), 5)",
-      "by": "clause(876)",
+      "by": "clause(881)",
       "bindings": [
         {
           "variable": "X",
@@ -1482,7 +1482,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_1(iri('https://example.org/package-holiday#r5State'), 12)",
-      "by": "clause(876)",
+      "by": "clause(881)",
       "bindings": [
         {
           "variable": "X",
@@ -1501,7 +1501,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_1(iri('https://example.org/package-holiday#r6State'), 12)",
-      "by": "clause(876)",
+      "by": "clause(881)",
       "bindings": [
         {
           "variable": "X",
@@ -1520,7 +1520,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_1(iri('https://example.org/package-holiday#r7State'), -2)",
-      "by": "clause(876)",
+      "by": "clause(881)",
       "bindings": [
         {
           "variable": "X",
@@ -1539,7 +1539,7 @@
     {
       "@type": "Step",
       "fact": "sh_path_1(iri('https://example.org/package-holiday#r8State'), 40)",
-      "by": "clause(876)",
+      "by": "clause(881)",
       "bindings": [
         {
           "variable": "X",
@@ -1558,7 +1558,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#StateShape'), iri('http://www.w3.org/ns/shacl#NodeShape'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1581,7 +1581,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#Evaluation'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1604,7 +1604,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#terms'), iri('http://www.w3.org/ns/odrl/2/Set'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1627,7 +1627,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#cancellation'), iri('http://www.w3.org/ns/odrl/2/Permission'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1650,7 +1650,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#conditions'), iri('http://www.w3.org/ns/odrl/2/LogicalConstraint'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1673,7 +1673,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#byLeadTraveller'), iri('http://www.w3.org/ns/odrl/2/Constraint'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1696,7 +1696,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#beforeDeparture'), iri('http://www.w3.org/ns/odrl/2/Constraint'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1719,7 +1719,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r1'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1742,7 +1742,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r2'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1765,7 +1765,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r3'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1788,7 +1788,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r4'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1811,7 +1811,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r5'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1834,7 +1834,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r6'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1857,7 +1857,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r7'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1880,7 +1880,7 @@
     {
       "@type": "Step",
       "fact": "sh_instance(iri('https://example.org/package-holiday#r8'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'), 'default_graph')",
-      "by": "clause(683)",
+      "by": "clause(688)",
       "bindings": [
         {
           "variable": "X",
@@ -1903,7 +1903,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#EvaluationReport'))",
-      "by": "clause(1102)",
+      "by": "clause(1107)",
       "bindings": [
         {
           "variable": "E",
@@ -1917,7 +1917,7 @@
     {
       "@type": "Step",
       "fact": "odrl_evaluation(iri('https://example.org/package-holiday#evaluation'))",
-      "by": "clause(902)",
+      "by": "clause(907)",
       "bindings": [
         {
           "variable": "E",
@@ -1931,7 +1931,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#evaluation'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Evaluation'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -1953,7 +1953,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#policy'), iri('https://example.org/package-holiday#terms'))",
-      "by": "clause(1103)",
+      "by": "clause(1108)",
       "bindings": [
         {
           "variable": "E",
@@ -1972,7 +1972,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#policy'), iri('https://example.org/package-holiday#terms'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -1994,7 +1994,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#conflictStrategy'), iri('http://www.w3.org/ns/odrl/2/prohibit'))",
-      "by": "clause(1104)",
+      "by": "clause(1109)",
       "bindings": [
         {
           "variable": "E",
@@ -2013,7 +2013,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#conflictStrategy'), iri('http://www.w3.org/ns/odrl/2/prohibit'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2035,7 +2035,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2063,7 +2063,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1'), 'request')",
-      "by": "clause(905)",
+      "by": "clause(910)",
       "bindings": [
         {
           "variable": "E",
@@ -2082,7 +2082,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r1'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2104,7 +2104,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2126,7 +2126,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r1'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2154,7 +2154,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r1'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2176,7 +2176,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r1'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2204,7 +2204,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r1'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2226,7 +2226,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r1'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2254,7 +2254,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r1'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2276,7 +2276,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r1'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk1'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2304,7 +2304,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r1'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk1'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2326,7 +2326,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r1'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r1State'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2354,7 +2354,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r1'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r1State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2376,7 +2376,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2404,7 +2404,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2'), 'request')",
-      "by": "clause(905)",
+      "by": "clause(910)",
       "bindings": [
         {
           "variable": "E",
@@ -2423,7 +2423,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r2'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2445,7 +2445,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2467,7 +2467,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r2'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2495,7 +2495,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r2'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2517,7 +2517,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r2'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2545,7 +2545,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r2'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2567,7 +2567,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r2'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2595,7 +2595,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r2'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2617,7 +2617,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r2'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk2'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2645,7 +2645,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r2'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk2'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2667,7 +2667,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r2'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r2State'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2695,7 +2695,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r2'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r2State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2717,7 +2717,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2745,7 +2745,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3'), 'request')",
-      "by": "clause(905)",
+      "by": "clause(910)",
       "bindings": [
         {
           "variable": "E",
@@ -2764,7 +2764,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r3'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2786,7 +2786,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2808,7 +2808,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r3'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2836,7 +2836,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r3'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2858,7 +2858,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r3'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2886,7 +2886,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r3'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2908,7 +2908,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r3'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2936,7 +2936,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r3'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -2958,7 +2958,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r3'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk3'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -2986,7 +2986,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r3'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk3'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3008,7 +3008,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r3'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r3State'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3036,7 +3036,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r3'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r3State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3058,7 +3058,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3086,7 +3086,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4'), 'request')",
-      "by": "clause(905)",
+      "by": "clause(910)",
       "bindings": [
         {
           "variable": "E",
@@ -3105,7 +3105,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r4'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3127,7 +3127,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3149,7 +3149,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r4'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3177,7 +3177,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r4'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3199,7 +3199,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r4'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3227,7 +3227,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r4'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3249,7 +3249,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r4'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3277,7 +3277,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r4'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3299,7 +3299,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r4'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk4'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3327,7 +3327,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r4'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk4'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3349,7 +3349,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r4'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r4State'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3377,7 +3377,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r4'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r4State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3399,7 +3399,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3427,7 +3427,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5'), 'request')",
-      "by": "clause(905)",
+      "by": "clause(910)",
       "bindings": [
         {
           "variable": "E",
@@ -3446,7 +3446,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r5'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3468,7 +3468,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r5'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3490,7 +3490,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r5'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3518,7 +3518,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r5'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3540,7 +3540,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r5'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3568,7 +3568,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r5'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3590,7 +3590,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r5'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3618,7 +3618,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r5'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3640,7 +3640,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r5'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk5'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3668,7 +3668,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r5'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk5'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3690,7 +3690,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r5'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r5State'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3718,7 +3718,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r5'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r5State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3740,7 +3740,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r6'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3768,7 +3768,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6'), 'request')",
-      "by": "clause(905)",
+      "by": "clause(910)",
       "bindings": [
         {
           "variable": "E",
@@ -3787,7 +3787,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r6'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3809,7 +3809,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r6'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3831,7 +3831,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r6'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3859,7 +3859,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r6'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3881,7 +3881,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r6'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3909,7 +3909,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r6'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3931,7 +3931,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r6'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -3959,7 +3959,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r6'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -3981,7 +3981,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r6'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk6'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4009,7 +4009,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r6'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk6'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4031,7 +4031,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r6'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r6State'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4059,7 +4059,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r6'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r6State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4081,7 +4081,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r7'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4109,7 +4109,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r7'), 'request')",
-      "by": "clause(905)",
+      "by": "clause(910)",
       "bindings": [
         {
           "variable": "E",
@@ -4128,7 +4128,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r7'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4150,7 +4150,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r7'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4172,7 +4172,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r7'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4200,7 +4200,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r7'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4222,7 +4222,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r7'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4250,7 +4250,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r7'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4272,7 +4272,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r7'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4300,7 +4300,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r7'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4322,7 +4322,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r7'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk7'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4350,7 +4350,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r7'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk7'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4372,7 +4372,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r7'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r7State'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4400,7 +4400,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r7'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r7State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4422,7 +4422,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r8'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4450,7 +4450,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r8'), 'request')",
-      "by": "clause(905)",
+      "by": "clause(910)",
       "bindings": [
         {
           "variable": "E",
@@ -4469,7 +4469,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r8'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4491,7 +4491,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r8'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#Request'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4513,7 +4513,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r8'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4541,7 +4541,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r8'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4563,7 +4563,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r8'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4591,7 +4591,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r8'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4613,7 +4613,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r8'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4641,7 +4641,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r8'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4663,7 +4663,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r8'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk8'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4691,7 +4691,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r8'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk8'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4713,7 +4713,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r8'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r8State'))",
-      "by": "clause(1109)",
+      "by": "clause(1114)",
       "bindings": [
         {
           "variable": "E",
@@ -4741,7 +4741,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r8'), iri('https://eyereasoner.github.io/eyemind/odrl#state'), iri('https://example.org/package-holiday#r8State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -4763,7 +4763,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#validationStatus'), iri('https://eyereasoner.github.io/eyemind/odrl#Valid'))",
-      "by": "clause(1105)",
+      "by": "clause(1110)",
       "bindings": [
         {
           "variable": "E",
@@ -4778,7 +4778,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r7'), iri('https://eyereasoner.github.io/eyemind/odrl#unmetConstraint'), iri('https://example.org/package-holiday#conditions'))",
-      "by": "clause(1114)",
+      "by": "clause(1119)",
       "bindings": [
         {
           "variable": "E",
@@ -4812,7 +4812,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r7'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#conditions'), 'unmet', iri('https://eyereasoner.github.io/eyemind/odrl#UnsatisfiedLogicalConstraint'), iri('http://www.w3.org/ns/odrl/2/and'))",
-      "by": "clause(1073)",
+      "by": "clause(1078)",
       "bindings": [
         {
           "variable": "E",
@@ -4917,7 +4917,7 @@
     {
       "@type": "Step",
       "fact": "odrl_candidate(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r7'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1057)",
+      "by": "clause(1062)",
       "bindings": [
         {
           "variable": "E",
@@ -4967,7 +4967,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(906)",
+      "by": "clause(911)",
       "bindings": [
         {
           "variable": "E",
@@ -4990,7 +4990,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#terms'), 'policy')",
-      "by": "clause(904)",
+      "by": "clause(909)",
       "bindings": [
         {
           "variable": "E",
@@ -5009,7 +5009,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#terms'), iri('http://www.w3.org/ns/odrl/2/permission'), iri('https://example.org/package-holiday#cancellation'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -5031,7 +5031,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#cancellation'), iri('http://www.w3.org/ns/odrl/2/assignee'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -5053,7 +5053,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#cancellation'), iri('http://www.w3.org/ns/odrl/2/action'), iri('https://example.org/package-holiday#cancel'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -5075,7 +5075,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#cancellation'), iri('http://www.w3.org/ns/odrl/2/target'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -5097,7 +5097,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#cancellation'), iri('http://www.w3.org/ns/odrl/2/constraint'), iri('https://example.org/package-holiday#conditions'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -5119,7 +5119,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#conditions'), 'logical')",
-      "by": "clause(910)",
+      "by": "clause(915)",
       "bindings": [
         {
           "variable": "E",
@@ -5138,7 +5138,7 @@
     {
       "@type": "Step",
       "fact": "odrl_root_constraint(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#conditions'))",
-      "by": "clause(909)",
+      "by": "clause(914)",
       "bindings": [
         {
           "variable": "E",
@@ -5169,7 +5169,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#conditions'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/odrl/2/LogicalConstraint'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -5191,7 +5191,7 @@
     {
       "@type": "Step",
       "fact": "odrl_logical(iri('https://example.org/package-holiday#conditions'), iri('http://www.w3.org/ns/odrl/2/and'), [iri('https://example.org/package-holiday#byLeadTraveller'), iri('https://example.org/package-holiday#beforeDeparture')])",
-      "by": "clause(1005)",
+      "by": "clause(1010)",
       "bindings": [
         {
           "variable": "C",
@@ -5244,7 +5244,7 @@
     {
       "@type": "Step",
       "fact": "odrl_list(bnode('package-holiday-odrl.ttl', 'list3'), [], [iri('https://example.org/package-holiday#byLeadTraveller'), iri('https://example.org/package-holiday#beforeDeparture')])",
-      "by": "clause(1003)",
+      "by": "clause(1008)",
       "bindings": [
         {
           "variable": "Cell",
@@ -5295,7 +5295,7 @@
     {
       "@type": "Step",
       "fact": "odrl_list(bnode('package-holiday-odrl.ttl', 'list4'), [bnode('package-holiday-odrl.ttl', 'list3')], [iri('https://example.org/package-holiday#beforeDeparture')])",
-      "by": "clause(1003)",
+      "by": "clause(1008)",
       "bindings": [
         {
           "variable": "Cell",
@@ -5346,7 +5346,7 @@
     {
       "@type": "Step",
       "fact": "odrl_list(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), [bnode('package-holiday-odrl.ttl', 'list4'), bnode('package-holiday-odrl.ttl', 'list3')], [])",
-      "by": "clause(1002)",
+      "by": "clause(1007)",
       "bindings": [
         {
           "variable": "Seen",
@@ -5369,7 +5369,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r8'), iri('https://eyereasoner.github.io/eyemind/odrl#unmetConstraint'), iri('https://example.org/package-holiday#conditions'))",
-      "by": "clause(1114)",
+      "by": "clause(1119)",
       "bindings": [
         {
           "variable": "E",
@@ -5403,7 +5403,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r8'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#conditions'), 'unmet', iri('https://eyereasoner.github.io/eyemind/odrl#UnsatisfiedLogicalConstraint'), iri('http://www.w3.org/ns/odrl/2/and'))",
-      "by": "clause(1073)",
+      "by": "clause(1078)",
       "bindings": [
         {
           "variable": "E",
@@ -5508,7 +5508,7 @@
     {
       "@type": "Step",
       "fact": "odrl_candidate(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r8'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1057)",
+      "by": "clause(1062)",
       "bindings": [
         {
           "variable": "E",
@@ -5558,7 +5558,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r1'), iri('https://eyereasoner.github.io/eyemind/odrl#permission'), iri('https://example.org/package-holiday#cancellation'))",
-      "by": "clause(1110)",
+      "by": "clause(1115)",
       "bindings": [
         {
           "variable": "E",
@@ -5584,7 +5584,7 @@
     {
       "@type": "Step",
       "fact": "odrl_applies(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1083)",
+      "by": "clause(1088)",
       "bindings": [
         {
           "variable": "E",
@@ -5616,7 +5616,7 @@
     {
       "@type": "Step",
       "fact": "odrl_candidate(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1057)",
+      "by": "clause(1062)",
       "bindings": [
         {
           "variable": "E",
@@ -5666,7 +5666,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r2'), iri('https://eyereasoner.github.io/eyemind/odrl#permission'), iri('https://example.org/package-holiday#cancellation'))",
-      "by": "clause(1110)",
+      "by": "clause(1115)",
       "bindings": [
         {
           "variable": "E",
@@ -5692,7 +5692,7 @@
     {
       "@type": "Step",
       "fact": "odrl_applies(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1083)",
+      "by": "clause(1088)",
       "bindings": [
         {
           "variable": "E",
@@ -5724,7 +5724,7 @@
     {
       "@type": "Step",
       "fact": "odrl_candidate(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1057)",
+      "by": "clause(1062)",
       "bindings": [
         {
           "variable": "E",
@@ -5774,7 +5774,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r3'), iri('https://eyereasoner.github.io/eyemind/odrl#permission'), iri('https://example.org/package-holiday#cancellation'))",
-      "by": "clause(1110)",
+      "by": "clause(1115)",
       "bindings": [
         {
           "variable": "E",
@@ -5800,7 +5800,7 @@
     {
       "@type": "Step",
       "fact": "odrl_applies(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1083)",
+      "by": "clause(1088)",
       "bindings": [
         {
           "variable": "E",
@@ -5832,7 +5832,7 @@
     {
       "@type": "Step",
       "fact": "odrl_candidate(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1057)",
+      "by": "clause(1062)",
       "bindings": [
         {
           "variable": "E",
@@ -5882,7 +5882,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r4'), iri('https://eyereasoner.github.io/eyemind/odrl#permission'), iri('https://example.org/package-holiday#cancellation'))",
-      "by": "clause(1110)",
+      "by": "clause(1115)",
       "bindings": [
         {
           "variable": "E",
@@ -5908,7 +5908,7 @@
     {
       "@type": "Step",
       "fact": "odrl_applies(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1083)",
+      "by": "clause(1088)",
       "bindings": [
         {
           "variable": "E",
@@ -5940,7 +5940,7 @@
     {
       "@type": "Step",
       "fact": "odrl_candidate(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1057)",
+      "by": "clause(1062)",
       "bindings": [
         {
           "variable": "E",
@@ -5990,7 +5990,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r5'), iri('https://eyereasoner.github.io/eyemind/odrl#permission'), iri('https://example.org/package-holiday#cancellation'))",
-      "by": "clause(1110)",
+      "by": "clause(1115)",
       "bindings": [
         {
           "variable": "E",
@@ -6016,7 +6016,7 @@
     {
       "@type": "Step",
       "fact": "odrl_applies(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1083)",
+      "by": "clause(1088)",
       "bindings": [
         {
           "variable": "E",
@@ -6048,7 +6048,7 @@
     {
       "@type": "Step",
       "fact": "odrl_candidate(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1057)",
+      "by": "clause(1062)",
       "bindings": [
         {
           "variable": "E",
@@ -6098,7 +6098,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r6'), iri('https://eyereasoner.github.io/eyemind/odrl#permission'), iri('https://example.org/package-holiday#cancellation'))",
-      "by": "clause(1110)",
+      "by": "clause(1115)",
       "bindings": [
         {
           "variable": "E",
@@ -6124,7 +6124,7 @@
     {
       "@type": "Step",
       "fact": "odrl_applies(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1083)",
+      "by": "clause(1088)",
       "bindings": [
         {
           "variable": "E",
@@ -6156,7 +6156,7 @@
     {
       "@type": "Step",
       "fact": "odrl_candidate(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1057)",
+      "by": "clause(1062)",
       "bindings": [
         {
           "variable": "E",
@@ -6206,7 +6206,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#conflictCount'), 0)",
-      "by": "clause(1120)",
+      "by": "clause(1125)",
       "bindings": [
         {
           "variable": "E",
@@ -6250,7 +6250,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r1'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -6273,7 +6273,7 @@
     {
       "@type": "Step",
       "fact": "odrl_decision(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1'), iri('https://eyereasoner.github.io/eyemind/odrl#Allowed'))",
-      "by": "clause(1099)",
+      "by": "clause(1104)",
       "bindings": [
         {
           "variable": "E",
@@ -6295,7 +6295,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained_kind(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1'), 'permission')",
-      "by": "clause(1092)",
+      "by": "clause(1097)",
       "bindings": [
         {
           "variable": "E",
@@ -6325,7 +6325,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1090)",
+      "by": "clause(1095)",
       "bindings": [
         {
           "variable": "E",
@@ -6371,7 +6371,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r1'), iri('https://eyereasoner.github.io/eyemind/odrl#decision'), iri('https://eyereasoner.github.io/eyemind/odrl#Allowed'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -6394,7 +6394,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r2'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -6417,7 +6417,7 @@
     {
       "@type": "Step",
       "fact": "odrl_decision(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2'), iri('https://eyereasoner.github.io/eyemind/odrl#Allowed'))",
-      "by": "clause(1099)",
+      "by": "clause(1104)",
       "bindings": [
         {
           "variable": "E",
@@ -6439,7 +6439,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained_kind(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2'), 'permission')",
-      "by": "clause(1092)",
+      "by": "clause(1097)",
       "bindings": [
         {
           "variable": "E",
@@ -6469,7 +6469,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1090)",
+      "by": "clause(1095)",
       "bindings": [
         {
           "variable": "E",
@@ -6515,7 +6515,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r2'), iri('https://eyereasoner.github.io/eyemind/odrl#decision'), iri('https://eyereasoner.github.io/eyemind/odrl#Allowed'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -6538,7 +6538,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r3'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -6561,7 +6561,7 @@
     {
       "@type": "Step",
       "fact": "odrl_decision(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3'), iri('https://eyereasoner.github.io/eyemind/odrl#Allowed'))",
-      "by": "clause(1099)",
+      "by": "clause(1104)",
       "bindings": [
         {
           "variable": "E",
@@ -6583,7 +6583,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained_kind(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3'), 'permission')",
-      "by": "clause(1092)",
+      "by": "clause(1097)",
       "bindings": [
         {
           "variable": "E",
@@ -6613,7 +6613,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1090)",
+      "by": "clause(1095)",
       "bindings": [
         {
           "variable": "E",
@@ -6659,7 +6659,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r3'), iri('https://eyereasoner.github.io/eyemind/odrl#decision'), iri('https://eyereasoner.github.io/eyemind/odrl#Allowed'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -6682,7 +6682,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r4'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -6705,7 +6705,7 @@
     {
       "@type": "Step",
       "fact": "odrl_decision(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4'), iri('https://eyereasoner.github.io/eyemind/odrl#Allowed'))",
-      "by": "clause(1099)",
+      "by": "clause(1104)",
       "bindings": [
         {
           "variable": "E",
@@ -6727,7 +6727,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained_kind(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4'), 'permission')",
-      "by": "clause(1092)",
+      "by": "clause(1097)",
       "bindings": [
         {
           "variable": "E",
@@ -6757,7 +6757,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1090)",
+      "by": "clause(1095)",
       "bindings": [
         {
           "variable": "E",
@@ -6803,7 +6803,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r4'), iri('https://eyereasoner.github.io/eyemind/odrl#decision'), iri('https://eyereasoner.github.io/eyemind/odrl#Allowed'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -6826,7 +6826,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r5'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -6849,7 +6849,7 @@
     {
       "@type": "Step",
       "fact": "odrl_decision(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5'), iri('https://eyereasoner.github.io/eyemind/odrl#Allowed'))",
-      "by": "clause(1099)",
+      "by": "clause(1104)",
       "bindings": [
         {
           "variable": "E",
@@ -6871,7 +6871,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained_kind(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5'), 'permission')",
-      "by": "clause(1092)",
+      "by": "clause(1097)",
       "bindings": [
         {
           "variable": "E",
@@ -6901,7 +6901,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1090)",
+      "by": "clause(1095)",
       "bindings": [
         {
           "variable": "E",
@@ -6947,7 +6947,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r5'), iri('https://eyereasoner.github.io/eyemind/odrl#decision'), iri('https://eyereasoner.github.io/eyemind/odrl#Allowed'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -6970,7 +6970,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r6'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -6993,7 +6993,7 @@
     {
       "@type": "Step",
       "fact": "odrl_decision(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6'), iri('https://eyereasoner.github.io/eyemind/odrl#Allowed'))",
-      "by": "clause(1099)",
+      "by": "clause(1104)",
       "bindings": [
         {
           "variable": "E",
@@ -7015,7 +7015,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained_kind(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6'), 'permission')",
-      "by": "clause(1092)",
+      "by": "clause(1097)",
       "bindings": [
         {
           "variable": "E",
@@ -7045,7 +7045,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6'), iri('https://example.org/package-holiday#terms'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(1090)",
+      "by": "clause(1095)",
       "bindings": [
         {
           "variable": "E",
@@ -7091,7 +7091,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r6'), iri('https://eyereasoner.github.io/eyemind/odrl#decision'), iri('https://eyereasoner.github.io/eyemind/odrl#Allowed'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -7114,7 +7114,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r7'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -7137,7 +7137,7 @@
     {
       "@type": "Step",
       "fact": "odrl_decision(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r7'), iri('https://eyereasoner.github.io/eyemind/odrl#NotApplicable'))",
-      "by": "clause(1101)",
+      "by": "clause(1106)",
       "bindings": [
         {
           "variable": "E",
@@ -7159,7 +7159,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r7'), iri('https://eyereasoner.github.io/eyemind/odrl#decision'), iri('https://eyereasoner.github.io/eyemind/odrl#NotApplicable'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -7182,7 +7182,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#request'), iri('https://example.org/package-holiday#r8'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -7205,7 +7205,7 @@
     {
       "@type": "Step",
       "fact": "odrl_decision(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r8'), iri('https://eyereasoner.github.io/eyemind/odrl#NotApplicable'))",
-      "by": "clause(1101)",
+      "by": "clause(1106)",
       "bindings": [
         {
           "variable": "E",
@@ -7227,7 +7227,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#r8'), iri('https://eyereasoner.github.io/eyemind/odrl#decision'), iri('https://eyereasoner.github.io/eyemind/odrl#NotApplicable'))",
-      "by": "clause(1107)",
+      "by": "clause(1112)",
       "bindings": [
         {
           "variable": "E",
@@ -7250,7 +7250,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#canHappen'), iri('https://example.org/package-holiday#r1'))",
-      "by": "clause(1108)",
+      "by": "clause(1113)",
       "bindings": [
         {
           "variable": "E",
@@ -7268,7 +7268,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#canHappen'), iri('https://example.org/package-holiday#r2'))",
-      "by": "clause(1108)",
+      "by": "clause(1113)",
       "bindings": [
         {
           "variable": "E",
@@ -7286,7 +7286,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#canHappen'), iri('https://example.org/package-holiday#r3'))",
-      "by": "clause(1108)",
+      "by": "clause(1113)",
       "bindings": [
         {
           "variable": "E",
@@ -7304,7 +7304,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#canHappen'), iri('https://example.org/package-holiday#r4'))",
-      "by": "clause(1108)",
+      "by": "clause(1113)",
       "bindings": [
         {
           "variable": "E",
@@ -7322,7 +7322,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#canHappen'), iri('https://example.org/package-holiday#r5'))",
-      "by": "clause(1108)",
+      "by": "clause(1113)",
       "bindings": [
         {
           "variable": "E",
@@ -7340,7 +7340,7 @@
     {
       "@type": "Step",
       "fact": "rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#canHappen'), iri('https://example.org/package-holiday#r6'))",
-      "by": "clause(1108)",
+      "by": "clause(1113)",
       "bindings": [
         {
           "variable": "E",
@@ -7358,7 +7358,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#StateShape'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#NodeShape'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7380,7 +7380,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#StateShape'), iri('http://www.w3.org/ns/shacl#targetClass'), iri('https://eyereasoner.github.io/eyemind/odrl#State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7402,7 +7402,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#StateShape'), iri('http://www.w3.org/ns/shacl#property'), bnode('package-holiday-odrl.ttl', 'b1'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7424,7 +7424,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'b1'), iri('http://www.w3.org/ns/shacl#path'), iri('https://example.org/package-holiday#requesterRole'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7446,7 +7446,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'b1'), iri('http://www.w3.org/ns/shacl#minCount'), 1)",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7468,7 +7468,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'b1'), iri('http://www.w3.org/ns/shacl#maxCount'), 1)",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7490,7 +7490,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'list1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7512,7 +7512,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'list1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('package-holiday-odrl.ttl', 'list2'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7534,7 +7534,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'list2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/package-holiday#otherPerson'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7556,7 +7556,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'list2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7578,7 +7578,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'b1'), iri('http://www.w3.org/ns/shacl#in'), bnode('package-holiday-odrl.ttl', 'list1'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7600,7 +7600,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#StateShape'), iri('http://www.w3.org/ns/shacl#property'), bnode('package-holiday-odrl.ttl', 'b2'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7622,7 +7622,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'b2'), iri('http://www.w3.org/ns/shacl#path'), iri('https://example.org/package-holiday#daysBeforeDeparture'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7644,7 +7644,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'b2'), iri('http://www.w3.org/ns/shacl#minCount'), 1)",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7666,7 +7666,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'b2'), iri('http://www.w3.org/ns/shacl#maxCount'), 1)",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7688,7 +7688,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'b2'), iri('http://www.w3.org/ns/shacl#datatype'), iri('http://www.w3.org/2001/XMLSchema#integer'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7710,7 +7710,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#terms'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/odrl/2/Set'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7732,7 +7732,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#terms'), iri('http://www.w3.org/ns/odrl/2/profile'), iri('https://eyereasoner.github.io/eyemind/odrl#SnapshotProfile'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7754,7 +7754,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#terms'), iri('http://www.w3.org/ns/odrl/2/assigner'), iri('https://example.org/package-holiday#sunTrips'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7776,7 +7776,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#cancellation'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/odrl/2/Permission'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7798,7 +7798,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'list3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/package-holiday#byLeadTraveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7820,7 +7820,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'list3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('package-holiday-odrl.ttl', 'list4'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7842,7 +7842,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'list4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/package-holiday#beforeDeparture'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7864,7 +7864,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(bnode('package-holiday-odrl.ttl', 'list4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7886,7 +7886,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#conditions'), iri('http://www.w3.org/ns/odrl/2/and'), bnode('package-holiday-odrl.ttl', 'list3'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7908,7 +7908,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#byLeadTraveller'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/odrl/2/Constraint'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7930,7 +7930,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#byLeadTraveller'), iri('http://www.w3.org/ns/odrl/2/leftOperand'), iri('https://example.org/package-holiday#requesterRole'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7952,7 +7952,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#byLeadTraveller'), iri('http://www.w3.org/ns/odrl/2/operator'), iri('http://www.w3.org/ns/odrl/2/eq'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7974,7 +7974,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#byLeadTraveller'), iri('http://www.w3.org/ns/odrl/2/rightOperand'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -7996,7 +7996,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#beforeDeparture'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/odrl/2/Constraint'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8018,7 +8018,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#beforeDeparture'), iri('http://www.w3.org/ns/odrl/2/leftOperand'), iri('https://example.org/package-holiday#daysBeforeDeparture'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8040,7 +8040,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#beforeDeparture'), iri('http://www.w3.org/ns/odrl/2/operator'), iri('http://www.w3.org/ns/odrl/2/gt'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8062,7 +8062,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#beforeDeparture'), iri('http://www.w3.org/ns/odrl/2/rightOperand'), 0)",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8084,7 +8084,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r1State'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8106,7 +8106,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r1State'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk1'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8128,7 +8128,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r1State'), iri('https://example.org/package-holiday#requesterRole'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8150,7 +8150,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r1State'), iri('https://example.org/package-holiday#daysBeforeDeparture'), 90)",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8172,7 +8172,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r2State'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8194,7 +8194,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r2State'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk2'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8216,7 +8216,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r2State'), iri('https://example.org/package-holiday#requesterRole'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8238,7 +8238,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r2State'), iri('https://example.org/package-holiday#daysBeforeDeparture'), 20)",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8260,7 +8260,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r3State'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8282,7 +8282,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r3State'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk3'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8304,7 +8304,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r3State'), iri('https://example.org/package-holiday#requesterRole'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8326,7 +8326,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r3State'), iri('https://example.org/package-holiday#daysBeforeDeparture'), 10)",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8348,7 +8348,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r4State'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8370,7 +8370,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r4State'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk4'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8392,7 +8392,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r4State'), iri('https://example.org/package-holiday#requesterRole'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8414,7 +8414,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r4State'), iri('https://example.org/package-holiday#daysBeforeDeparture'), 5)",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8436,7 +8436,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r5State'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8458,7 +8458,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r5State'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk5'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8480,7 +8480,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r5State'), iri('https://example.org/package-holiday#requesterRole'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8502,7 +8502,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r5State'), iri('https://example.org/package-holiday#daysBeforeDeparture'), 12)",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8524,7 +8524,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r6State'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8546,7 +8546,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r6State'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk6'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8568,7 +8568,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r6State'), iri('https://example.org/package-holiday#requesterRole'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8590,7 +8590,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r6State'), iri('https://example.org/package-holiday#daysBeforeDeparture'), 12)",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8612,7 +8612,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r7State'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8634,7 +8634,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r7State'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk7'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8656,7 +8656,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r7State'), iri('https://example.org/package-holiday#requesterRole'), iri('https://example.org/package-holiday#leadTraveller'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8678,7 +8678,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r7State'), iri('https://example.org/package-holiday#daysBeforeDeparture'), -2)",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8700,7 +8700,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r8State'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#State'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8722,7 +8722,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r8State'), iri('https://eyereasoner.github.io/eyemind/odrl#subject'), iri('https://example.org/package-holiday#bk8'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8744,7 +8744,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r8State'), iri('https://example.org/package-holiday#requesterRole'), iri('https://example.org/package-holiday#otherPerson'))",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8766,7 +8766,7 @@
     {
       "@type": "Step",
       "fact": "odrl_input(iri('https://example.org/package-holiday#r8State'), iri('https://example.org/package-holiday#daysBeforeDeparture'), 40)",
-      "by": "clause(1122)",
+      "by": "clause(1127)",
       "bindings": [
         {
           "variable": "S",
@@ -8788,7 +8788,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#evaluation'), 'evaluation')",
-      "by": "clause(903)",
+      "by": "clause(908)",
       "bindings": [
         {
           "variable": "E",
@@ -8802,7 +8802,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#cancellation'), 'permission')",
-      "by": "clause(908)",
+      "by": "clause(913)",
       "bindings": [
         {
           "variable": "E",
@@ -8828,7 +8828,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1State'), 'state')",
-      "by": "clause(914)",
+      "by": "clause(919)",
       "bindings": [
         {
           "variable": "E",
@@ -8851,7 +8851,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2State'), 'state')",
-      "by": "clause(914)",
+      "by": "clause(919)",
       "bindings": [
         {
           "variable": "E",
@@ -8874,7 +8874,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3State'), 'state')",
-      "by": "clause(914)",
+      "by": "clause(919)",
       "bindings": [
         {
           "variable": "E",
@@ -8897,7 +8897,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4State'), 'state')",
-      "by": "clause(914)",
+      "by": "clause(919)",
       "bindings": [
         {
           "variable": "E",
@@ -8920,7 +8920,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5State'), 'state')",
-      "by": "clause(914)",
+      "by": "clause(919)",
       "bindings": [
         {
           "variable": "E",
@@ -8943,7 +8943,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6State'), 'state')",
-      "by": "clause(914)",
+      "by": "clause(919)",
       "bindings": [
         {
           "variable": "E",
@@ -8966,7 +8966,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r7State'), 'state')",
-      "by": "clause(914)",
+      "by": "clause(919)",
       "bindings": [
         {
           "variable": "E",
@@ -8989,7 +8989,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r8State'), 'state')",
-      "by": "clause(914)",
+      "by": "clause(919)",
       "bindings": [
         {
           "variable": "E",
@@ -9012,7 +9012,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#cancel'), 'action')",
-      "by": "clause(915)",
+      "by": "clause(920)",
       "bindings": [
         {
           "variable": "E",
@@ -9043,7 +9043,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#byLeadTraveller'), 'constraint')",
-      "by": "clause(912)",
+      "by": "clause(917)",
       "bindings": [
         {
           "variable": "E",
@@ -9075,7 +9075,7 @@
     {
       "@type": "Step",
       "fact": "odrl_node(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#beforeDeparture'), 'constraint')",
-      "by": "clause(912)",
+      "by": "clause(917)",
       "bindings": [
         {
           "variable": "E",
@@ -9107,7 +9107,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#conditions'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'), iri('http://www.w3.org/ns/odrl/2/and'))",
-      "by": "clause(1073)",
+      "by": "clause(1078)",
       "bindings": [
         {
           "variable": "E",
@@ -9212,7 +9212,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#conditions'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'), iri('http://www.w3.org/ns/odrl/2/and'))",
-      "by": "clause(1073)",
+      "by": "clause(1078)",
       "bindings": [
         {
           "variable": "E",
@@ -9317,7 +9317,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#conditions'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'), iri('http://www.w3.org/ns/odrl/2/and'))",
-      "by": "clause(1073)",
+      "by": "clause(1078)",
       "bindings": [
         {
           "variable": "E",
@@ -9422,7 +9422,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#conditions'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'), iri('http://www.w3.org/ns/odrl/2/and'))",
-      "by": "clause(1073)",
+      "by": "clause(1078)",
       "bindings": [
         {
           "variable": "E",
@@ -9527,7 +9527,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#conditions'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'), iri('http://www.w3.org/ns/odrl/2/and'))",
-      "by": "clause(1073)",
+      "by": "clause(1078)",
       "bindings": [
         {
           "variable": "E",
@@ -9632,7 +9632,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#conditions'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'), iri('http://www.w3.org/ns/odrl/2/and'))",
-      "by": "clause(1073)",
+      "by": "clause(1078)",
       "bindings": [
         {
           "variable": "E",
@@ -9737,7 +9737,7 @@
     {
       "@type": "Step",
       "fact": "odrl_entity(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#traveller'))",
-      "by": "clause(917)",
+      "by": "clause(922)",
       "bindings": [
         {
           "variable": "E",
@@ -9768,7 +9768,7 @@
     {
       "@type": "Step",
       "fact": "odrl_entity(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#package'))",
-      "by": "clause(919)",
+      "by": "clause(924)",
       "bindings": [
         {
           "variable": "E",
@@ -9799,7 +9799,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -9854,7 +9854,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), [iri('https://example.org/package-holiday#leadTraveller')])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -9899,7 +9899,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -9949,7 +9949,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -10004,7 +10004,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), [90])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -10049,7 +10049,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r1'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -10099,7 +10099,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -10154,7 +10154,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), [iri('https://example.org/package-holiday#leadTraveller')])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -10199,7 +10199,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -10249,7 +10249,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -10304,7 +10304,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), [20])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -10349,7 +10349,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r2'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -10399,7 +10399,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -10454,7 +10454,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), [iri('https://example.org/package-holiday#leadTraveller')])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -10499,7 +10499,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -10549,7 +10549,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -10604,7 +10604,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), [10])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -10649,7 +10649,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r3'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -10699,7 +10699,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -10754,7 +10754,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), [iri('https://example.org/package-holiday#leadTraveller')])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -10799,7 +10799,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -10849,7 +10849,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -10904,7 +10904,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), [5])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -10949,7 +10949,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r4'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -10999,7 +10999,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -11054,7 +11054,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), [iri('https://example.org/package-holiday#leadTraveller')])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -11099,7 +11099,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -11149,7 +11149,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -11204,7 +11204,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), [12])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -11249,7 +11249,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r5'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -11299,7 +11299,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -11354,7 +11354,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), [iri('https://example.org/package-holiday#leadTraveller')])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -11399,7 +11399,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -11449,7 +11449,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -11504,7 +11504,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), [12])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -11549,7 +11549,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r6'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -11599,7 +11599,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r7'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -11654,7 +11654,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r7'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), [iri('https://example.org/package-holiday#leadTraveller')])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -11699,7 +11699,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r7'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -11749,7 +11749,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r8'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), 'met', iri('https://eyereasoner.github.io/eyemind/odrl#Satisfied'))",
-      "by": "clause(1065)",
+      "by": "clause(1070)",
       "bindings": [
         {
           "variable": "E",
@@ -11804,7 +11804,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r8'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), [40])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -11849,7 +11849,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r8'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -11899,7 +11899,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r7'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), 'unmet', iri('https://eyereasoner.github.io/eyemind/odrl#Unsatisfied'))",
-      "by": "clause(1066)",
+      "by": "clause(1071)",
       "bindings": [
         {
           "variable": "E",
@@ -11954,7 +11954,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r7'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'), [-2])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -11999,7 +11999,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r7'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#beforeDeparture'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -12049,7 +12049,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r8'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), 'unmet', iri('https://eyereasoner.github.io/eyemind/odrl#Unsatisfied'))",
-      "by": "clause(1066)",
+      "by": "clause(1071)",
       "bindings": [
         {
           "variable": "E",
@@ -12104,7 +12104,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r8'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'), [iri('https://example.org/package-holiday#otherPerson')])",
-      "by": "clause(1060)",
+      "by": "clause(1065)",
       "bindings": [
         {
           "variable": "E",
@@ -12149,7 +12149,7 @@
     {
       "@type": "Step",
       "fact": "odrl_atomic(iri('https://example.org/package-holiday#evaluation'), iri('https://example.org/package-holiday#r8'), iri('https://example.org/package-holiday#cancellation'), iri('https://example.org/package-holiday#byLeadTraveller'))",
-      "by": "clause(1059)",
+      "by": "clause(1064)",
       "bindings": [
         {
           "variable": "E",
@@ -12200,23 +12200,23 @@
       "@type": "Listing",
       "pattern": "result_rdf(P, Q, R, S)",
       "facts": [
-        "result_rdf(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
-        "result_rdf(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+        "result_rdf(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+        "result_rdf(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "ent_report(P, Q, R, S)",
       "facts": [
-        "ent_report(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
-        "ent_report(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+        "ent_report(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+        "ent_report(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "sh_report(P, Q)",
       "facts": [
-        "sh_report(skolem(714, 'Report', ['default_graph']), 'default_graph')"
+        "sh_report(skolem(719, 'Report', ['default_graph']), 'default_graph')"
       ]
     },
     {
@@ -12793,23 +12793,23 @@
       "@type": "CallTable",
       "goal": "result_rdf(A, B, C, D)",
       "answers": [
-        "result_rdf(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
-        "result_rdf(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+        "result_rdf(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+        "result_rdf(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "ent_report(E, F, G, H)",
       "answers": [
-        "ent_report(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
-        "ent_report(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
+        "ent_report(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')",
+        "ent_report(skolem(719, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "sh_report(I, J)",
       "answers": [
-        "sh_report(skolem(714, 'Report', ['default_graph']), 'default_graph')"
+        "sh_report(skolem(719, 'Report', ['default_graph']), 'default_graph')"
       ]
     },
     {
