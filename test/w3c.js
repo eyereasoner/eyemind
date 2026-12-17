@@ -218,7 +218,7 @@ export function readSparqlRlCases(roots, local) {
     const section = manifest === `${SRL_TRANSLATIONS_BASE}manifest.ttl` ? 'translations' : manifest.split('/').slice(-2, -1)[0];
     const c = { section, manifest, id, name: objects(entry, MF + 'name')[0]?.args[0] ?? id, type };
     const action = one(entry, MF + 'action');
-    if (type === 'RulesEvalTest') {
+    if (type === 'RulesEvalTest' || type === 'RulesNegativeEvalTest') {
       c.ruleset = uri(one(action, SRLT + 'ruleset'));
       c.data = objects(action, SRLT + 'data').map(uri);
       c.result = uri(one(entry, MF + 'result'));
@@ -240,8 +240,8 @@ export function readSparqlRlCases(roots, local) {
   });
 }
 
-export function runSparqlRlCase(c, { mirror = SRL_MIRROR } = {}) {
-  const read = (url) => readFileSync(srlPath(mirror, url), 'utf8');
+export function runSparqlRlCase(c, { mirror = SRL_MIRROR, local = (url) => srlPath(mirror, url) } = {}) {
+  const read = (url) => readFileSync(local(url), 'utf8');
   if (c.type === 'RulesPositiveTranslationTest') {
     // The rule's query gives the graph the published query gives over the
     // example's data; the text of the queries may differ.
@@ -254,12 +254,16 @@ export function runSparqlRlCase(c, { mirror = SRL_MIRROR } = {}) {
     if (!isomorphic(actual, expected)) throw new Error(`the translated query gives another graph\n${translated[0]}`);
     return;
   }
-  if (c.type === 'RulesEvalTest') {
+  if (c.type === 'RulesEvalTest' || c.type === 'RulesNegativeEvalTest') {
     const [ruleset, ...data] = [c.ruleset, ...c.data];
     const files = new Map([ruleset, ...data].map((url) => [url, read(url)]));
     const expected = parseRdf(read(c.result), { format: rdfFormat(c.result) ?? 'turtle', base: c.result, scope: 'expected' }).quads;
     const output = command([...files.keys(), '--to', 'turtle'], (url) => files.get(url) ?? read(url));
     const actual = parseRdf(output, { format: 'turtle', base: c.ruleset, scope: 'actual' }).quads;
+    if (c.type === 'RulesNegativeEvalTest') {
+      if (isomorphic(actual, expected)) throw new Error('the inference graph is the one the test rules out');
+      return;
+    }
     if (!isomorphic(actual, expected)) {
       const show = (qs) => qs.map((q) => q.slice(0, 3).map((t) => write(t)).join(' ')).sort().join('\n') || '(empty)';
       throw new Error(`the inference graph differs\nexpected:\n${show(expected)}\nactual:\n${show(actual)}`);

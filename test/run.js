@@ -14,7 +14,7 @@
 // one it says so and runs nothing. Each test prints OK or FAIL, its
 // number, what it tests and how long it took; each section and the whole run
 // end with a total. A run without -k, or with w3c, also runs the upstream
-// suites (W3C, SPARQL CDTs, Jelly, Logical English 2, RDF Messages) and writes
+// suites (W3C, srltests, SPARQL CDTs, Jelly, Logical English 2, RDF Messages) and writes
 // the EARL reports; a -k run leaves them out, to answer in seconds. A whole run
 // also reports Notation3 progress and prints the combined table and writes
 // it to REPORT.md.
@@ -48,6 +48,7 @@ import { jellyCases, scoreJellyCase } from './jelly.js';
 import { sparqlCases, scoreSparqlCase } from './sparql.js';
 import { sparqlUpdateCases, scoreSparqlUpdateCase } from './sparql-update.js';
 import { cdtsCases, scoreCdtsCase } from './sparql-cdts.js';
+import { srltestsCases, scoreSrltestsCase } from './srltests.js';
 import { canonCases, scoreCanonCase } from './rdf-canon.js';
 import { scoreUpstreamCases } from './upstream-cases.js';
 import { shaclSummary } from '../tools/shacltests.js';
@@ -472,6 +473,7 @@ async function upstreamSuites(reporter, full, code) {
   const sparql = sparqlRows('W3C SPARQL query tests', sparqlCases(), scoreSparqlCase);
   const updates = sparqlRows('W3C SPARQL Update tests', sparqlUpdateCases(), scoreSparqlUpdateCase);
   const cdts = sparqlRows('SPARQL CDTs tests', cdtsCases(), scoreCdtsCase);
+  const srltests = srltestsRows();
   const reports = join(ROOT, 'reports');
   writeEarlReports(reports, w3c.rdf, w3c.srl, shacl, [...sparql.results, ...updates.results]);
   checkCompleteEarlReports(reports);
@@ -487,11 +489,11 @@ async function upstreamSuites(reporter, full, code) {
   let qudt = [];
   if (full) {
     qudt = qudtRows(reporter);
-    printReport([...reporter.rows, ...w3c.rows, canon.row, jsonld.row, jelly.row, sparql.row, updates.row, cdts.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt], (performance.now() - reporter.started) / 1000);
+    printReport([...reporter.rows, ...w3c.rows, srltests.row, canon.row, jsonld.row, jelly.row, sparql.row, updates.row, cdts.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt], (performance.now() - reporter.started) / 1000);
   }
   // SHACL is a scored implementation subset, like Notation3. Missing support
   // is reported honestly; broken manifests/resources still fail the test run.
-  if (brokenHarness.length || le.failed || rdfm.failed || jsonld.failed || jelly.failed || canon.failed || sparql.failed || updates.failed || cdts.failed) return 1;
+  if (brokenHarness.length || srltests.failed || le.failed || rdfm.failed || jsonld.failed || jelly.failed || canon.failed || sparql.failed || updates.failed || cdts.failed) return 1;
   return code || (passed === total && qudt.every((row) => row.passed === row.cases) ? 0 : 1);
 }
 
@@ -526,6 +528,22 @@ function jsonLdRows() {
   const seconds = (performance.now() - started) / 1000;
   console.log(`${counts.passed}/${cases.length} passed; ${counts.failed} failed`);
   return { failed: counts.failed, row: { suite: 'W3C JSON-LD toRdf and fromRdf', cases: cases.length, passed: counts.passed, seconds } };
+}
+
+// Patrick Hochstenbach's SPARQL 1.2 RL tests: any wrong result fails.
+function srltestsRows() {
+  console.log(`\n${paint('33', '== srltests')}`);
+  const started = performance.now();
+  const counts = { passed: 0, failed: 0 };
+  const cases = srltestsCases();
+  for (const c of cases) {
+    const { status, message } = scoreSrltestsCase(c);
+    counts[status]++;
+    if (status === 'failed') console.error(`${c.id}: ${message}`);
+  }
+  const seconds = (performance.now() - started) / 1000;
+  console.log(`${counts.passed}/${cases.length} passed; ${counts.failed} failed`);
+  return { failed: counts.failed, row: { suite: 'srltests', cases: cases.length, passed: counts.passed, seconds } };
 }
 
 // The Jelly-RDF tests: any wrong result fails.

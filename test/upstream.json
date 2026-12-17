@@ -154,6 +154,12 @@
     ],
     "cases": 1278
   },
+  "srltests": {
+    "source": "https://codeberg.org/phochste/srltests",
+    "revision": "8e82eb058960b16dc5dc1d0646c26a3af894a7f0",
+    "path": "tests",
+    "cases": 32
+  },
   "cdts": {
     "source": "https://github.com/awslabs/SPARQL-CDTs",
     "revision": "e0a746561ad6a2db0f70fdcccb57eadea04f50c8",

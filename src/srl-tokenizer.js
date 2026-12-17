@@ -53,7 +53,9 @@ function tokenize(source, filenameOrOptions = '<input>') {
     let value = '';
     const start = i;
     while (i < source.length && isDigitCode(source.charCodeAt(i))) { i += 1; column += 1; }
-    if (source[i] === '.' && isDigitCode(source.charCodeAt(i + 1))) {
+    // DOUBLE admits an exponent directly after the dot, as in `4.e2`; any
+    // other dot without a digit after it ends the triple.
+    if (source[i] === '.' && (isDigitCode(source.charCodeAt(i + 1)) || /^[eE][+-]?[0-9]/.test(source.slice(i + 1, i + 4)))) {
       i += 1; column += 1;
       while (i < source.length && isDigitCode(source.charCodeAt(i))) { i += 1; column += 1; }
     }

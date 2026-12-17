@@ -250,6 +250,13 @@ test('arithmetic keeps SPARQL numeric types', () => {
   assert.equal(value('123456789012345678901234567890 + 1'), '123456789012345678901234567891');
   assert.equal(value('xsd:decimal(1.0e22)'), '10000000000000000000000.0');
 });
+test('a double may have an exponent directly after its dot', () => {
+  assert.equal(value('4.e2 + 0'), '"400.0"^^xsd:double');
+  assert.equal(value('3.E-2 + 0'), '"0.03"^^xsd:double');
+  assert.equal(value('-2.e+2 + 0'), '"-200.0"^^xsd:double');
+  const r = checked('RULE { :r :ok true } WHERE { :my :p 4.e2. :my :p 1.e001. }', { data: [[`${P}:my :p 4.e2 , 1.e001 .`, 'data.ttl']] });
+  assert.ok(r.turtle.includes(':r :ok true .'));
+});
 test('decimals preserve exact values through arithmetic, comparisons, casts and rounding', () => {
   const cases = [
     ['0.1 + 0.2', '0.3'], ['0.3 - 0.1', '0.2'], ['0.1 * 0.2', '0.02'],

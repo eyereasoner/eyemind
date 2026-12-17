@@ -208,6 +208,8 @@ goals, and keep error messages specific and user-facing text direct.
   `.cache/w3c/json-ld/`, `jelly.js` the Jelly-RDF tests, cached in
   `.cache/jelly/`, and `rdf-canon.js` the RDF Dataset Canonicalization tests,
   cached in `.cache/w3c/rdf-canon/`; a wrong result fails.
+  `srltests.js` runs Patrick Hochstenbach's SPARQL 1.2 RL tests, phochste/srltests,
+  cached in `.cache/srltests/`; a wrong result fails.
   `sparql.js` scores the W3C SPARQL 1.0, 1.1 and 1.2 query tests, with the
   result format tests, cached in
   `.cache/w3c/sparql-tests/`, as coverage: a feature not supported yet is
@@ -230,7 +232,7 @@ goals, and keep error messages specific and user-facing text direct.
   reports, and `report.js`
   writes `REPORT.md`, the table a whole `npm test` run ends with.
   `notation3-worker.js` is the reusable process the Notation3 scorer runs cases in.
-  `sync.js`, run with `npm run sync`, stages and refreshes all twelve upstream
+  `sync.js`, run with `npm run sync`, stages and refreshes all thirteen upstream
   test caches and records their revisions, and regenerates
   `src/qudt-catalog.js` from the latest QUDT release with `qudt-catalog.js`;
   `sync-notation3tests.js` also

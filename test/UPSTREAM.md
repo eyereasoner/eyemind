@@ -1,6 +1,6 @@
 # Upstream test suites
 
-`npm test` uses twelve suites in Git-ignored `.cache/`:
+`npm test` uses thirteen suites in Git-ignored `.cache/`:
 
 | Cache directory | Upstream |
 | --- | --- |
@@ -9,6 +9,7 @@
 | `.cache/mobibench/` | [william-vw/mobibench](https://github.com/william-vw/mobibench), the OWL 2 RL subsuite of `web/res/owl/conf/testsuite-owl2-rdfbased.zip` |
 | `.cache/notation3tests/` | [phochste/notation3tests](https://codeberg.org/phochste/notation3tests) |
 | `.cache/sparql-cdts/` | [awslabs/SPARQL-CDTs](https://github.com/awslabs/SPARQL-CDTs), `tests/` |
+| `.cache/srltests/` | [phochste/srltests](https://codeberg.org/phochste/srltests), `tests/` and the root manifest |
 | `.cache/w3c/json-ld/` | [w3c/json-ld-api](https://github.com/w3c/json-ld-api), the `toRdf` and `fromRdf` manifests with `tests/toRdf`, `tests/fromRdf` and `tests/expand` |
 | `.cache/w3c/rdf-canon/` | [w3c/rdf-canon](https://github.com/w3c/rdf-canon), `tests/` |
 | `.cache/w3c/rdf-messages/` | [w3c-cg/rsp](https://github.com/w3c-cg/rsp), `spec/serializations/{turtle,ndjson-ld,rdf-xml}-tests.bs` |
@@ -18,7 +19,7 @@
 | `.cache/w3c/sparql-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), the SPARQL 1.0, 1.1 and 1.2 query and Update test directories of `sparql/` |
 
 A normal run reuses the cache without checking upstream. If the cache is
-missing or incomplete, the runner downloads all twelve suites before importing
+missing or incomplete, the runner downloads all thirteen suites before importing
 the tests. This first run needs Git and network access. File inventories let
 the runner detect missing inputs instead of silently skipping their cases.
 
@@ -58,7 +59,7 @@ changes and run `npm test` after syncing; every run writes the
 Local Git checkouts can supply any of the sources:
 
 ```sh
-npm run sync -- --notation3tests /path/to/notation3tests --w3c-rdf /path/to/rdf-tests --w3c-sparql-rl /path/to/data-shapes --mobibench /path/to/mobibench --logical-english /path/to/LogicalEnglish2 --rdf-messages /path/to/rsp --w3c-json-ld /path/to/json-ld-api --jelly /path/to/jelly-protobuf --sparql-cdts /path/to/SPARQL-CDTs --w3c-rdf-canon /path/to/rdf-canon --qudt /path/to/qudt-public-repo
+npm run sync -- --notation3tests /path/to/notation3tests --srltests /path/to/srltests --w3c-rdf /path/to/rdf-tests --w3c-sparql-rl /path/to/data-shapes --mobibench /path/to/mobibench --logical-english /path/to/LogicalEnglish2 --rdf-messages /path/to/rsp --w3c-json-ld /path/to/json-ld-api --jelly /path/to/jelly-protobuf --sparql-cdts /path/to/SPARQL-CDTs --w3c-rdf-canon /path/to/rdf-canon --qudt /path/to/qudt-public-repo
 ```
 
 A QUDT checkout is used at the release it has checked out. The data-shapes
@@ -95,9 +96,17 @@ positive syntax inputs and three positive well-formedness inputs during
 later checks.
 The report also covers the 18 cases from the translation note's manifest.
 
-Run [Patrick Hochstenbach's srltests](https://codeberg.org/phochste/srltests)
-from its checkout with the eyemind source checkout's `bin/eyemind.js`
-available on PATH as `eyemind`.
+Every `npm test` without `-k`, and `npm test -- w3c`, also runs the cases of
+[Patrick Hochstenbach's srltests](https://codeberg.org/phochste/srltests)
+the same way. They use the W3C suite's vocabulary with one more type, a
+negative evaluation test, which must run and give another inference graph
+than the one it names. The root manifest's includes select the cases, except
+those under `spec/`, where a checkout links the W3C suite that is cached on
+its own. A wrong result fails the run. They have no EARL report.
+
+To run srltests with its own tester instead, start it from its checkout,
+with the eyemind source checkout's `bin/eyemind.js` available on PATH as
+`eyemind`.
 
 ```sh
 node ./src/tester.js all --reasoner eyemind ./spec/manifest-sparql-rl.ttl

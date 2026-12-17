@@ -14,6 +14,7 @@ import { jellyCases, JELLY_PATH, JELLY_SOURCE } from '../test/jelly.js';
 import { sparqlCases, SPARQL_MANIFESTS, SPARQL_UPDATE_MANIFESTS } from '../test/sparql.js';
 import { sparqlUpdateCases } from '../test/sparql-update.js';
 import { cdtsCases, CDTS_BASE, CDTS_MANIFESTS, CDTS_PATH, CDTS_SOURCE } from '../test/sparql-cdts.js';
+import { srltestsCases, SRLTESTS_BASE, SRLTESTS_MANIFEST, SRLTESTS_PATH, SRLTESTS_SOURCE } from '../test/srltests.js';
 import { canonCases, CANON_PATH, CANON_SOURCE } from '../test/rdf-canon.js';
 import { syncBenchmarks } from './sync-bench.js';
 import { syncNotation3Tests } from './sync-notation3tests.js';
@@ -31,10 +32,10 @@ const SRL_TRANSLATIONS = 'sparql12-rl/example-translations';
 const SPARQL_TEST_MANIFESTS = [...new Set([...SPARQL_MANIFESTS, ...SPARQL_UPDATE_MANIFESTS])];
 const MOBIBENCH_SOURCE = 'https://github.com/william-vw/mobibench';
 const suiteNames = { notation3tests: 'Notation3', rdf: 'W3C RDF', srl: 'W3C SPARQL 1.2 RL',
-  shacl: 'W3C SHACL 1.2', mobibench: 'MobiBench OWL 2 RL', le: 'Logical English 2 examples', rdfm: 'RDF Messages', jsonld: 'W3C JSON-LD', jelly: 'Jelly-RDF', sparql: 'W3C SPARQL', cdts: 'SPARQL CDTs',
+  shacl: 'W3C SHACL 1.2', mobibench: 'MobiBench OWL 2 RL', le: 'Logical English 2 examples', rdfm: 'RDF Messages', jsonld: 'W3C JSON-LD', jelly: 'Jelly-RDF', sparql: 'W3C SPARQL', srltests: 'srltests', cdts: 'SPARQL CDTs',
   canon: 'W3C RDF Dataset Canonicalization' };
 const help = `Usage: npm run sync [-- OPTIONS]
-Refresh notation3tests, W3C RDF, SPARQL query, SPARQL 1.2 RL, SHACL 1.2,
+Refresh notation3tests, srltests, W3C RDF, SPARQL query, SPARQL 1.2 RL, SHACL 1.2,
 JSON-LD, MobiBench, the Logical English 2 examples, the RDF Messages tests,
 the Jelly-RDF tests, the SPARQL CDTs tests and the RDF Dataset
 Canonicalization tests from upstream,
@@ -44,6 +45,7 @@ npm ci, and RiverBench message streams.
 Shows counts, revisions and changes compared with the local cache and catalog.
 Requires Git, npm and network access. Optional local Git checkouts:
   --notation3tests PATH    notation3tests repository
+  --srltests PATH          srltests repository
   --w3c-rdf PATH           w3c/rdf-tests repository, for RDF and SPARQL
   --w3c-sparql-rl PATH     w3c/data-shapes repository
   --w3c-shacl PATH         w3c/data-shapes repository (defaults to the SRL checkout)
@@ -179,6 +181,20 @@ function publish(items, temporary) {
     }
     throw error;
   }
+}
+
+// The SPARQL RL tests of srltests, without the W3C suite its root manifest
+// also includes.
+export function syncSrltests({ checkout: supplied = null, destination, temporary }) {
+  const source = checkout(SRLTESTS_SOURCE, supplied, join(temporary, 'srltests-upstream'), [SRLTESTS_PATH]);
+  for (const path of [SRLTESTS_PATH, SRLTESTS_MANIFEST]) copy(join(source, path), join(destination, path));
+  licenses(source, destination);
+  copy(join(source, 'README.md'), join(destination, 'UPSTREAM.md'));
+  const cases = srltestsCases({ mirror: destination });
+  validate(cases, SRLTESTS_BASE, destination);
+  const info = { source: SRLTESTS_SOURCE, revision: revision(source), path: SRLTESTS_PATH, cases: cases.length };
+  metadata(destination, info);
+  return info;
 }
 
 export async function syncTestSuites({ root = ROOT, checkouts = {}, log = console.log } = {}) {
@@ -321,6 +337,10 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     const jellyInfo = { source: JELLY_SOURCE, revision: revision(jellyCheckout), path: JELLY_PATH, cases: jellyTests.length };
     metadata(jelly, jellyInfo);
 
+    log('Syncing srltests...');
+    const srltests = join(temporary, 'srltests');
+    const srltestsInfo = syncSrltests({ checkout: checkouts.srltests, destination: srltests, temporary });
+
     // The SPARQL CDTs tests, in the manifest vocabulary of the SPARQL tests.
     log('Syncing SPARQL CDTs...');
     const cdts = join(temporary, 'sparql-cdts');
@@ -349,8 +369,8 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     metadata(canon, canonInfo);
 
     const targets = cachePaths(root);
-    const stages = { notation3tests: n3, rdf, srl, shacl, mobibench, le, rdfm, jsonld, jelly, sparql, cdts, canon };
-    const info = { notation3tests: notation3, rdf: rdfInfo, srl: srlInfo, shacl: shaclInfo, mobibench: mobibenchInfo, le: leInfo, rdfm: rdfmInfo, jsonld: jsonldInfo, jelly: jellyInfo, sparql: sparqlInfo, cdts: cdtsInfo, canon: canonInfo };
+    const stages = { notation3tests: n3, rdf, srl, shacl, mobibench, le, rdfm, jsonld, jelly, sparql, srltests, cdts, canon };
+    const info = { notation3tests: notation3, rdf: rdfInfo, srl: srlInfo, shacl: shaclInfo, mobibench: mobibenchInfo, le: leInfo, rdfm: rdfmInfo, jsonld: jsonldInfo, jelly: jellyInfo, sparql: sparqlInfo, srltests: srltestsInfo, cdts: cdtsInfo, canon: canonInfo };
     const suites = Object.keys(info).map((name) => ({ stage: stages[name], target: targets[name],
       ...suiteReport(suiteNames[name], info[name], stages[name], targets[name]) }));
     const provenance = join(temporary, 'upstream.json');
@@ -447,7 +467,7 @@ export async function main(argv) {
   for (let i = 0; i < argv.length; i++) {
     const option = argv[i];
     if (['--help', '-h'].includes(option)) { console.log(help); return 0; }
-    if (!['--notation3tests', '--w3c-rdf', '--w3c-sparql-rl', '--w3c-shacl', '--mobibench', '--logical-english', '--rdf-messages', '--w3c-json-ld', '--jelly', '--sparql-cdts', '--w3c-rdf-canon', '--qudt'].includes(option)) throw new Error(`unknown sync option ${option}; use --help`);
+    if (!['--notation3tests', '--srltests', '--w3c-rdf', '--w3c-sparql-rl', '--w3c-shacl', '--mobibench', '--logical-english', '--rdf-messages', '--w3c-json-ld', '--jelly', '--sparql-cdts', '--w3c-rdf-canon', '--qudt'].includes(option)) throw new Error(`unknown sync option ${option}; use --help`);
     if (!argv[i + 1] || argv[i + 1].startsWith('--')) throw new Error(`${option} needs a checkout path`);
     checkouts[option.slice(2)] = argv[++i];
   }

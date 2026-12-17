@@ -12,6 +12,7 @@ import { syncNotation3Tests } from '../tools/sync-notation3tests.js';
 import { benchCache, RDFJS_ENTRY, RDFJS_FIXTURE, syncBenchmarks } from '../tools/sync-bench.js';
 import { RDF_MANIFESTS, W3C_BASE } from './w3c.js';
 import { SPARQL_MANIFESTS, SPARQL_UPDATE_MANIFESTS } from './sparql.js';
+import { scoreSrltestsCase, srltestsCases } from './srltests.js';
 import { CDTS_MANIFESTS } from './sparql-cdts.js';
 import { ROOT, assert } from './helpers.js';
 
@@ -56,7 +57,7 @@ function zip(entries) {
 function fixture() {
   const temporary = mkdtempSync(join(tmpdir(), 'eyemind-sync-test-'));
   const root = join(temporary, 'project');
-  const checkouts = Object.fromEntries(['notation3tests', 'w3c-rdf', 'w3c-sparql-rl', 'mobibench', 'logical-english', 'rdf-messages', 'w3c-json-ld', 'jelly', 'sparql-cdts', 'w3c-rdf-canon'].map((name) => [name, join(temporary, name)]));
+  const checkouts = Object.fromEntries(['notation3tests', 'w3c-rdf', 'w3c-sparql-rl', 'mobibench', 'logical-english', 'rdf-messages', 'w3c-json-ld', 'jelly', 'srltests', 'sparql-cdts', 'w3c-rdf-canon'].map((name) => [name, join(temporary, name)]));
   for (const path of Object.values(checkouts)) mkdirSync(path, { recursive: true });
   const n3 = checkouts.notation3tests;
   put(join(n3, 'LICENSE'), 'fixture license\n');
@@ -192,6 +193,21 @@ function fixture() {
     put(join(cdts, 'tests', dir, 'empty.ttl'), '');
     put(join(cdts, 'tests', dir, 'true.srx'), '<sparql xmlns="http://www.w3.org/2005/sparql-results#"><head/><boolean>true</boolean></sparql>\n');
   }
+  const srltests = checkouts.srltests;
+  put(join(srltests, 'README.md'), 'upstream srltests readme\n');
+  put(join(srltests, 'LICENSE'), 'srltests license\n');
+  put(join(srltests, 'src/tester.js'), '// not copied\n');
+  put(join(srltests, 'manifest.ttl'), `@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+    <> mf:include (<tests/family/manifest.ttl> <spec/eval/manifest.ttl>).\n`);
+  put(join(srltests, 'tests/family/manifest.ttl'), `@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+    @prefix srlt: <http://www.w3.org/ns/sparql-rl-tests#>.
+    <> mf:entries (<#same> <#other>).
+    <#same> a srlt:RulesEvalTest; mf:name "same"; mf:action [ srlt:ruleset <r.srl>; srlt:data <d.ttl> ]; mf:result <same.ttl>.
+    <#other> a srlt:RulesNegativeEvalTest; mf:name "other"; mf:action [ srlt:ruleset <r.srl>; srlt:data <d.ttl> ]; mf:result <other.ttl>.\n`);
+  put(join(srltests, 'tests/family/r.srl'), 'RULE { ?x <urn:q> ?y } WHERE { ?x <urn:p> ?y }\r\n');
+  put(join(srltests, 'tests/family/d.ttl'), '<urn:a> <urn:p> <urn:b> .\n');
+  put(join(srltests, 'tests/family/same.ttl'), '<urn:a> <urn:q> <urn:b> .\n');
+  put(join(srltests, 'tests/family/other.ttl'), '<urn:a> <urn:q> <urn:c> .\n');
   const canon = checkouts['w3c-rdf-canon'];
   put(join(canon, 'README.md'), 'upstream RDF canonicalization readme\n');
   put(join(canon, 'LICENSE.md'), 'RDF canonicalization license\n');
@@ -209,7 +225,7 @@ function fixture() {
     git(path, '-c', 'user.name=Sync fixture', '-c', 'user.email=sync@example.org', 'commit', '-qm', 'Test suite fixture');
     revisions[name] = git(path, 'rev-parse', 'HEAD');
   }
-  for (const path of ['.cache/notation3tests', '.cache/w3c/rdf-tests', '.cache/w3c/sparql-rl', '.cache/w3c/shacl', '.cache/mobibench', '.cache/logical-english', '.cache/w3c/rdf-messages', '.cache/w3c/json-ld', '.cache/jelly', '.cache/w3c/sparql-tests', '.cache/sparql-cdts', '.cache/w3c/rdf-canon']) put(join(root, path, 'stale'), 'old mirror');
+  for (const path of ['.cache/notation3tests', '.cache/w3c/rdf-tests', '.cache/w3c/sparql-rl', '.cache/w3c/shacl', '.cache/mobibench', '.cache/logical-english', '.cache/w3c/rdf-messages', '.cache/w3c/json-ld', '.cache/jelly', '.cache/w3c/sparql-tests', '.cache/srltests', '.cache/sparql-cdts', '.cache/w3c/rdf-canon']) put(join(root, path, 'stale'), 'old mirror');
   put(join(root, 'unrelated.txt'), 'keep me');
   return { temporary, root, checkouts, revisions };
 }
@@ -265,10 +281,10 @@ export const tests = {
       assert.ok(logs.includes('      A tests/added.n3'));
       assert.ok(logs.includes('      M documents.json'));
       assert.ok(logs.includes('      D tests/negative.n3'));
-      assert.equal(logs.filter((line) => line === '    No cached file changes').length, 11);
+      assert.equal(logs.filter((line) => line === '    No cached file changes').length, 12);
       logs.length = 0;
       await syncTestSuites({ root: f.root, checkouts: f.checkouts, log });
-      assert.equal(logs.filter((line) => line === '    No cached file changes').length, 12);
+      assert.equal(logs.filter((line) => line === '    No cached file changes').length, 13);
     } finally { rmSync(f.temporary, { recursive: true, force: true }); }
   },
 
@@ -326,7 +342,7 @@ export const tests = {
     } finally { rmSync(f.temporary, { recursive: true, force: true }); }
   },
 
-  async 'sync refreshes all twelve mirrors from local Git checkouts with exact bytes, fixtures and revisions'() {
+  async 'sync refreshes all thirteen mirrors from local Git checkouts with exact bytes, fixtures and revisions'() {
     const f = fixture();
     try {
       const info = await syncTestSuites({ root: f.root, checkouts: f.checkouts, log() {} });
@@ -340,11 +356,12 @@ export const tests = {
       assert.equal(info.jsonld.cases, 2);
       assert.equal(info.jelly.cases, 3);
       assert.equal(info.sparql.cases, new Set([...SPARQL_MANIFESTS, ...SPARQL_UPDATE_MANIFESTS]).size);
+      assert.equal(info.srltests.cases, 2);
       assert.equal(info.cdts.cases, CDTS_MANIFESTS.length);
       assert.equal(info.canon.cases, 1);
       for (const [name, path] of [['notation3tests', '.cache/notation3tests'], ['w3c-rdf', '.cache/w3c/rdf-tests'], ['w3c-sparql-rl', '.cache/w3c/sparql-rl'],
         ['w3c-sparql-rl', '.cache/w3c/shacl'], ['mobibench', '.cache/mobibench'], ['logical-english', '.cache/logical-english'], ['rdf-messages', '.cache/w3c/rdf-messages'], ['w3c-json-ld', '.cache/w3c/json-ld'], ['jelly', '.cache/jelly'], ['w3c-rdf', '.cache/w3c/sparql-tests'],
-        ['sparql-cdts', '.cache/sparql-cdts'], ['w3c-rdf-canon', '.cache/w3c/rdf-canon']]) {
+        ['srltests', '.cache/srltests'], ['sparql-cdts', '.cache/sparql-cdts'], ['w3c-rdf-canon', '.cache/w3c/rdf-canon']]) {
         assert.ok(!existsSync(join(f.root, path, 'stale')));
         assert.equal(JSON.parse(text(join(f.root, path, 'upstream.json'))).revision, f.revisions[name]);
       }
@@ -387,6 +404,16 @@ export const tests = {
       assert.ok(existsSync(join(f.root, '.cache/jelly/test/rdf/v1_2/to_jelly/pos_001/stream_options.jelly')));
       assert.ok(!existsSync(join(f.root, '.cache/jelly/test/rdf/v1_2/generator')));
       assert.equal(text(join(f.root, '.cache/jelly/LICENSE')), 'Jelly license\n');
+      const mirror = join(f.root, '.cache/srltests');
+      assert.equal(text(join(mirror, 'tests/family/r.srl')), 'RULE { ?x <urn:q> ?y } WHERE { ?x <urn:p> ?y }\r\n');
+      assert.ok(!existsSync(join(mirror, 'src')));
+      assert.equal(text(join(mirror, 'LICENSE')), 'srltests license\n');
+      assert.equal(text(join(mirror, 'UPSTREAM.md')), 'upstream srltests readme\n');
+      const cases = srltestsCases({ mirror });
+      assert.deepEqual(cases.map((c) => scoreSrltestsCase(c, { mirror }).status), ['passed', 'passed']);
+      // Each kind fails on the graph the other one expects.
+      const swapped = cases.map((c, i) => ({ ...c, result: cases[1 - i].result }));
+      assert.deepEqual(swapped.map((c) => scoreSrltestsCase(c, { mirror }).status), ['failed', 'failed']);
       assert.equal(text(join(f.root, '.cache/sparql-cdts/tests/fold/query.rq')), 'ASK {}\r\n');
       assert.ok(!existsSync(join(f.root, '.cache/sparql-cdts/spec')));
       assert.equal(text(join(f.root, '.cache/sparql-cdts/LICENSE')), 'SPARQL CDTs license\n');
@@ -400,13 +427,13 @@ export const tests = {
     } finally { rmSync(f.temporary, { recursive: true, force: true }); }
   },
 
-  async 'a failure in one suite leaves all twelve previous mirrors intact'() {
+  async 'a failure in one suite leaves all thirteen previous mirrors intact'() {
     const f = fixture();
     try {
       const manifest = join(f.checkouts['w3c-sparql-rl'], 'shacl12-test-suite/tests/core/manifest.ttl');
       put(manifest, text(manifest).replace('sht:dataGraph <>', 'sht:dataGraph <missing.ttl>'));
       await assert.rejects(syncTestSuites({ root: f.root, checkouts: f.checkouts, log() {} }), /missing\.ttl/);
-      for (const path of ['.cache/notation3tests', '.cache/w3c/rdf-tests', '.cache/w3c/sparql-rl', '.cache/w3c/shacl', '.cache/mobibench', '.cache/logical-english', '.cache/w3c/rdf-messages', '.cache/w3c/json-ld', '.cache/jelly', '.cache/w3c/sparql-tests', '.cache/sparql-cdts', '.cache/w3c/rdf-canon']) {
+      for (const path of ['.cache/notation3tests', '.cache/w3c/rdf-tests', '.cache/w3c/sparql-rl', '.cache/w3c/shacl', '.cache/mobibench', '.cache/logical-english', '.cache/w3c/rdf-messages', '.cache/w3c/json-ld', '.cache/jelly', '.cache/w3c/sparql-tests', '.cache/srltests', '.cache/sparql-cdts', '.cache/w3c/rdf-canon']) {
         assert.equal(text(join(f.root, path, 'stale')), 'old mirror');
         assert.ok(!existsSync(join(f.root, path, 'upstream.json')));
       }
@@ -474,6 +501,7 @@ export const tests = {
     const help = run('--help');
     assert.equal(help.status, 0, help.stderr);
     assert.match(help.stdout, /--notation3tests PATH/);
+    assert.match(help.stdout, /--srltests PATH/);
     assert.match(help.stdout, /--w3c-rdf PATH/);
     assert.match(help.stdout, /--w3c-sparql-rl PATH/);
     assert.match(help.stdout, /--w3c-shacl PATH/);
