@@ -119,8 +119,7 @@ goals, and keep error messages specific and user-facing text direct.
     `odrl.js`.
 - `bin/eyemind.js`: the `eyemind` command.
 - `playground/index.html`: hand-written browser playground; it runs `src/`
-  in a module worker, with no build step. `playground.html` redirects older
-  shared links to the directory URL, preserving their query and fragment.
+  in a module worker, with no build step.
   `playground/conformance.html` and `ls-conformance/worker.js` run the shared suite in a browser.
 - `_config.yml`, `_layouts/default.html`, `assets/docs.css`: GitHub Pages
   renders the Markdown documents with one masthead (Playground,

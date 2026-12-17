@@ -28,7 +28,7 @@ the same meaning, mapping each graph term to an isomorphic copy of itself,
 so that two graph terms that are not isomorphic never mean the same thing.
 This example follows both: its Acme Corporation rule is the Lois Lane test
 in a newsroom.
-[Notation3 Semantics](https://w3c-cg.github.io/N3/spec/semantics.html)
+[Notation3 Semantics](https://w3c-cg.github.io/N3/spec/semantics)
 
 ## What we tell eyemind
 

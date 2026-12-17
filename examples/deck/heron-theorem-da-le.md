@@ -10,7 +10,7 @@ Hvilke tripler danner trekanter, og hvad er deres areal?
 
 ## Historisk baggrund
 
-I Metrica I.8 beregner Heron arealet ud fra de tre sider. Hans trekant med siderne 7, 8 og 9 indgår også her. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08-el.html)
+I Metrica I.8 beregner Heron arealet ud fra de tre sider. Hans trekant med siderne 7, 8 og 9 indgår også her. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)
 
 ## Hvad vi fortæller eyemind
 

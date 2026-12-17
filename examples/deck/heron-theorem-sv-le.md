@@ -10,7 +10,7 @@ Vilka tripplar bildar trianglar och vilka areor har de?
 
 ## Historisk bakgrund
 
-I Metrica I.8 beräknar Heron arean från tre sidlängder. Hans triangel med sidorna 7, 8 och 9 finns också här. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08-el.html)
+I Metrica I.8 beräknar Heron arean från tre sidlängder. Hans triangel med sidorna 7, 8 och 9 finns också här. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)
 
 ## Vad vi berättar för eyemind
 

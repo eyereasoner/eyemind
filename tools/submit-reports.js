@@ -20,7 +20,7 @@ const RDF12 = ['turtle', 'trig', 'n-triples', 'n-quads', 'xml'];
 export const TARGETS = [
   {
     repo: 'w3c/data-shapes', base: 'gh-pages', subject: 'SHACL 1.2 and SPARQL 1.2 RL',
-    page: 'https://w3c.github.io/data-shapes/shacl12-test-suite/reports.html',
+    page: 'https://w3c.github.io/data-shapes/shacl12-test-suite/reports',
     files: [
       { report: 'w3c-shacl-earl.ttl', path: 'shacl12-test-suite/reports/eyemind-shacl12-earl.ttl', prefix: 'https://w3c.github.io/data-shapes/shacl12-test-suite/tests/' },
       { report: 'w3c-sparql-rl-earl.ttl', path: 'shacl12-test-suite/reports/sparql-rl/eyemind-sparql-rl-earl.ttl', prefix: 'https://w3c.github.io/rdf-tests/sparql-rl/' },

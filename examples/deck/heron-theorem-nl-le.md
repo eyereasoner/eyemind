@@ -10,7 +10,7 @@ Welke drietallen vormen een driehoek en hoe groot is zijn oppervlakte?
 
 ## Historische achtergrond
 
-Heron berekende in Metrica I.8 de oppervlakte uit de drie zijden. Het voorbeeld gebruikt net als Heron een driehoek met zijden 7, 8 en 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08-el.html)
+Heron berekende in Metrica I.8 de oppervlakte uit de drie zijden. Het voorbeeld gebruikt net als Heron een driehoek met zijden 7, 8 en 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)
 
 ## Wat we eyemind vertellen
 

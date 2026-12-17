@@ -10,7 +10,7 @@ Que ternos de comprimentos formam um triângulo e que área têm?
 
 ## Contexto histórico
 
-Em Metrica I.8, Herão calcula a área a partir dos três lados. O exemplo retoma o seu triângulo de lados 7, 8 e 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08-el.html)
+Em Metrica I.8, Herão calcula a área a partir dos três lados. O exemplo retoma o seu triângulo de lados 7, 8 e 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)
 
 ## O que dizemos ao eyemind
 

@@ -1468,7 +1468,7 @@ as literals, such as `"[1, 'two', null]"^^cdt:List` and `"{'max':
 `cdt:merge`. `FOLD` builds a list or a map from a group of results, and
 `UNFOLD` takes one apart. eyemind compiles them to Logic Script rules over
 the literals, so their proofs check like any other.
-[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest.html)
+[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest)
 
 ![Mind moves a station reading of 19 degrees from the current graph to a history graph and puts the corrected 18 in its place, and says: one operation after another.](assets/book/sparql/02-update.svg)
 
@@ -1508,7 +1508,7 @@ literal forms and defining SPARQL operations to build and read them.
 [SPARQL 1.2 Query publication history](https://www.w3.org/standards/history/sparql12-query/) ·
 [SPARQL 1.2 RL publication history](https://www.w3.org/standards/history/sparql12-rl/) ·
 [Hartig et al., *Datatypes for Lists and Maps in RDF Literals*](https://2024.eswc-conferences.org/wp-content/uploads/2024/05/77770226.pdf) ·
-[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest.html)
+[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest)
 
 ## 11. Vocabularies that promise more
 

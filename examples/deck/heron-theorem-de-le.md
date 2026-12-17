@@ -10,7 +10,7 @@ Welche drei Längen bilden ein Dreieck und wie groß ist sein Flächeninhalt?
 
 ## Historischer Hintergrund
 
-In Metrica I.8 berechnet Heron den Flächeninhalt aus den drei Seiten. Sein Dreieck mit den Seiten 7, 8 und 9 kommt auch hier vor. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08-el.html)
+In Metrica I.8 berechnet Heron den Flächeninhalt aus den drei Seiten. Sein Dreieck mit den Seiten 7, 8 und 9 kommt auch hier vor. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)
 
 ## Was wir eyemind mitteilen
 

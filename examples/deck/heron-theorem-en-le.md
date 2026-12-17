@@ -17,7 +17,7 @@ line or the longest side cannot be reached by the other two?
 Proposition 8 in Book I of Heron of Alexandria's *Metrica* gives an area
 method from the three sides alone. It works through sides 7, 8 and 9,
 forming the product 720 and taking its square root. The same triple
-appears here as the scalene case. [Heron, *Metrica* I.8](https://geometor.github.io/heron/metrica/book_01/prop_08-el.html)
+appears here as the scalene case. [Heron, *Metrica* I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)
 
 ## What we tell eyemind
 

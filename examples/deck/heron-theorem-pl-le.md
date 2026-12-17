@@ -10,7 +10,7 @@ Które trójki długości tworzą trójkąty i jakie są ich pola?
 
 ## Tło historyczne
 
-W Metryce I.8 Heron oblicza pole z długości trzech boków. Przykład zawiera jego trójkąt o bokach 7, 8 i 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08-el.html)
+W Metryce I.8 Heron oblicza pole z długości trzech boków. Przykład zawiera jego trójkąt o bokach 7, 8 i 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)
 
 ## Co mówimy eyemind
 

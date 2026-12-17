@@ -109,6 +109,15 @@ export const tests = {
     assert.match(document('playground/conformance.html'), /id="suite-guide" href="\.\.\/ls-conformance\/">Logic Script suite<\/a>/);
   },
 
+  'links to GitHub Pages sites leave out the .html extension'() {
+    const files = ['README.md', 'BOOK.md', ...specifications, 'AGENTS.md', '_layouts/default.html',
+      ...['src', 'bin', 'tools', 'test', 'ls-conformance', 'le-conformance', 'pl-conformance', 'bench', 'playground', 'reports', 'examples', 'examples/deck']
+        .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))];
+    for (const path of files) {
+      for (const [link] of document(path).matchAll(/https?:\/\/[\w.-]+\.github\.io\/[^\s"'<>)\]]+/g)) assert.doesNotMatch(link, /\.html(?:#|$|[.,;])/, `${path}: ${link}`);
+    }
+  },
+
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
     const sources = ['README.md', 'BOOK.md', ...specifications, 'AGENTS.md',

@@ -26,7 +26,7 @@ Olaf Hartig and Gregory Todd Williams proposed the SPARQL CDTs: lists and
 maps as RDF literals with the datatypes `cdt:List` and `cdt:Map`, with
 functions, the FOLD aggregate and the UNFOLD operator in SPARQL. A series of
 measurements thus stays one value in the graph.
-[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest.html)
+[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest)
 
 ## What we tell eyemind
 

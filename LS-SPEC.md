@@ -2806,7 +2806,7 @@ defined by the Notation3 Semantics of the W3C Notation 3 Community Group
 and by Arndt and Champin's "Notation3: Graph Terms for RDF".
 [RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/) ·
 [SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/) ·
-[Notation3 Semantics](https://w3c-cg.github.io/N3/spec/semantics.html) ·
+[Notation3 Semantics](https://w3c-cg.github.io/N3/spec/semantics) ·
 [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
 
 ### 19.1 Documents and their datasets

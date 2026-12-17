@@ -28,7 +28,7 @@ listes et des maps comme littéraux RDF avec les types de données
 `cdt:List` et `cdt:Map`, avec des fonctions, l’agrégat FOLD et
 l’opérateur UNFOLD en SPARQL. Une série de mesures reste ainsi une seule
 valeur dans le graphe.
-[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest.html)
+[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest)
 
 ## Ce que nous indiquons à eyemind
 

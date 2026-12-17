@@ -1,6 +1,6 @@
 // SPARQL CDTs: cdt:List and cdt:Map literals, the functions on them, the
 // FOLD aggregate and the UNFOLD operator, after the SPARQL-CDTs proposal
-// (https://awslabs.github.io/SPARQL-CDTs/spec/latest.html).
+// (https://awslabs.github.io/SPARQL-CDTs/spec/latest).
 //
 // A list or map stays an RDF literal, literal(Lexical, datatype(IRI)), as
 // the data holds it. The rules below read its lexical form when a function,

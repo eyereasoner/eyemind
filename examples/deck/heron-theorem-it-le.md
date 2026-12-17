@@ -10,7 +10,7 @@ Quali terne di lunghezze formano un triangolo e quale area hanno?
 
 ## Contesto storico
 
-In Metrica I.8, Erone calcola l’area a partire dai tre lati. L’esempio riprende il suo triangolo di lati 7, 8 e 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08-el.html)
+In Metrica I.8, Erone calcola l’area a partire dai tre lati. L’esempio riprende il suo triangolo di lati 7, 8 e 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)
 
 ## Che cosa diciamo a eyemind
 

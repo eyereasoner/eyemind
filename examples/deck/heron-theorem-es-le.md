@@ -10,7 +10,7 @@
 
 ## Contexto histórico
 
-En Metrica I.8, Herón calcula el área a partir de los tres lados. El ejemplo usa su triángulo de lados 7, 8 y 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08-el.html)
+En Metrica I.8, Herón calcula el área a partir de los tres lados. El ejemplo usa su triángulo de lados 7, 8 y 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)
 
 ## Qué le decimos a eyemind
 

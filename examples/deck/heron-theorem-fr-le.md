@@ -10,7 +10,7 @@ Quels triplets de longueurs définissent un triangle et quelle est son aire ?
 
 ## Contexte historique
 
-Dans Metrica I.8, Héron calcule l’aire à partir des trois côtés. L’exemple reprend son triangle de côtés 7, 8 et 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08-el.html)
+Dans Metrica I.8, Héron calcule l’aire à partir des trois côtés. L’exemple reprend son triangle de côtés 7, 8 et 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)
 
 ## Ce que nous indiquons à eyemind
 

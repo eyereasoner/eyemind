@@ -701,7 +701,7 @@ string is its text, an `xsd:date` is a date, an integer type is an integer,
 binary floats. An `xsd:boolean` written as `true` or `1` matches `true`
 in an LE rule. Both `false` and `0` match `false`. A boolean literal
 with an invalid spelling keeps its RDF term. A
-[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest.html) list,
+[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest) list,
 a well-formed `cdt:List` literal, is the list of its elements' values, and a
 `cdt:Map` literal is the list of its `[key, value]` pairs; `null` is the
 name `null`. A rule reads them with the list conditions, as in
@@ -1749,7 +1749,7 @@ tekst, getallen worden waarden en `xsd:date` wordt een datum. Een
 `xsd:boolean` met `true` of `1` komt overeen met `ja` in een regel.
 `false` en `0` komen overeen met `nee`. Met aanhalingstekens zijn
 `"ja"` en `"nee"` tekst. Een goedgevormde `cdt:List`-literal van de
-[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest.html) wordt
+[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest) wordt
 de lijst van de waarden van zijn elementen. Een `cdt:Map`-literal wordt de
 lijst van zijn `[sleutel, waarde]`-paren, en `null` de naam `null`. Een
 regel leest ze met de lijstvoorwaarden, zoals `[T, W] zit in de tabel` in

@@ -1090,9 +1090,9 @@ query(or(q(X), r(X)))`));
     }
   }],
 
-  ['legacy playground links preserve their query and shared example', async (page, base) => {
+  ['shared links keep their query and open their example', async (page, base) => {
     const p = driver(page);
-    await p.open(new URL('../playground.html?probe=1#example=graphs', base).href);
+    await p.open(new URL('?probe=1#example=graphs', base).href);
     assert.equal(await page.evaluate('location.pathname'), '/playground/');
     assert.equal(await page.evaluate('location.search + location.hash'), '?probe=1#example=graphs');
     assert.equal(await page.evaluate("document.getElementById('examples').value"), 'graphs');

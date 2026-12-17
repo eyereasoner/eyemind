@@ -20,7 +20,7 @@ Database reasoning has long distinguished a record's absence from a positive
 assertion. Reiter made absence-based reasoning explicit in his work on the
 closed-world assumption. Here N3's scoped test searches for a hold after the
 positive rules have had the chance to derive one.
-[Reiter, On Closed World Data Bases](https://www.cs.ubc.ca/tr/1977/tr-77-16) · [Notation3 log vocabulary](https://w3c.github.io/N3/ns/log.html)
+[Reiter, On Closed World Data Bases](https://www.cs.ubc.ca/tr/1977/tr-77-16) · [Notation3 log vocabulary](https://w3c.github.io/N3/ns/log)
 
 ---
 

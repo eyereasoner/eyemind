@@ -35,7 +35,8 @@
     {% comment %}
       Pages serves source files raw (a .js file as a script) and has no
       folder listings, so links into the source folders open the repository.
-      Markdown there is rendered here as .html pages, so those links stay.
+      Markdown there is rendered here as pages, which Pages links with .html
+      and serves without it, so links within the site drop the extension.
       The capture is whitespace-trimmed because it rebuilds <pre> blocks too.
     {% endcomment %}
     {%- assign folders = 'src/,test/,examples/,tools/,ls-conformance/,bin/' | split: ',' -%}
@@ -53,6 +54,8 @@
         {%- assign suffix = path | split: '#' | first | slice: -5, 5 -%}
         {%- if folders contains folder and suffix != '.html' -%}
           href="https://github.com/eyereasoner/eyemind/blob/main/{{ path }}{{ part | remove_first: url }}
+        {%- elsif head == local and suffix == '.html' -%}
+          href="{{ part | replace_first: '.html', '' }}
         {%- else -%}
           href="{{ part }}
         {%- endif -%}
