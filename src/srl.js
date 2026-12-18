@@ -43,6 +43,7 @@ import { readTerms } from './reader.js';
 import { Env, Struct, Var, conjunction, identity, isGround, properListItems } from './terms.js';
 import { write } from './writer.js';
 import { CDT, cdtCall, mentionsCdt } from './cdt.js';
+import { XSD } from './namespaces.js';
 
 export class SrlError extends Error {}
 
@@ -90,7 +91,6 @@ function withImports(program, { filename, resolve, seen }) {
   return merged;
 }
 
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
 
 // A term or atom text as a JavaScript string literal.
 const q = (text) => JSON.stringify(text);

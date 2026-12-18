@@ -47,6 +47,8 @@ goals, and keep error messages specific and user-facing text direct.
   - `cli.js`: the command line, with no Node imports so the playground's
     worker runs it too. `node.js`: Node's file access for it. `index.js`:
     library API. `version.js`: the version, synced from `package.json`.
+    `namespaces.js`: the namespace IRIs (RDF, RDFS, XSD, OWL, SHACL, SKOS)
+    the modules share.
   - `rdf-logic.js` combines explicit RDF profiles over one working graph,
     and reasons over streamed messages with a background graph, planning
     the rules by property and class from trusted SHACL shapes;

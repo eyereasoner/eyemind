@@ -22,13 +22,12 @@
 // has no value, so a function of it is an error, which is a goal that fails.
 
 import { Struct, listFromItems } from './terms.js';
+import { RDF, XSD } from './namespaces.js';
 
 export const CDT = 'http://w3id.org/awslabs/neptune/SPARQL-CDTs/';
 export const CDT_LIST = `${CDT}List`;
 export const CDT_MAP = `${CDT}Map`;
 
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const q = (text) => JSON.stringify(text);
 const LIST = `datatype(${q(CDT_LIST)})`;
 const MAP = `datatype(${q(CDT_MAP)})`;

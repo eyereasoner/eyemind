@@ -8,14 +8,11 @@ import { RDF_DATATYPES } from './rdf-values.js';
 import { NODE_COMMON, isIri, nodeExpressions } from './shacl-expr.js';
 import { shaclSparql } from './shacl-sparql.js';
 import { compileRules } from './shacl-rules.js';
+import { RDF, RDFS, SH, XSD } from './namespaces.js';
 // The entry point eyemind/shacl also gives SHACL rules and UI orderings.
 export { shaclRules } from './shacl-rules.js';
 export { shaclOrder } from './shacl-ui.js';
 
-const SH = 'http://www.w3.org/ns/shacl#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
-const RDFS = 'http://www.w3.org/2000/01/rdf-schema#';
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const uri = (u) => new Struct('iri', [u]);
 const iri = (u) => write(uri(u));
 const sh = (n) => iri(SH + n);

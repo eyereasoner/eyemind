@@ -27,7 +27,7 @@ import { Program, Source } from './program.js';
 import { readTerm } from './reader.js';
 import { Struct, Var, conjunction, copyResolved, isGround, listFromItems, properListItems } from './terms.js';
 import { write } from './writer.js';
-import { N3SyntaxError, parseN3, typedLiteral, LOG, XSD } from './n3-parser.js';
+import { N3SyntaxError, parseN3, typedLiteral, LOG, RDF, XSD } from './n3-parser.js';
 import { triplesFromEyemind, triplesFromTerms, termToEyemind, tripleToEyemind, writeN3 } from './n3-writer.js';
 import { documentIris, readDocuments } from './n3-documents.js';
 
@@ -61,7 +61,7 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
   const values = [...SCOPED_OBJECT].some((p) => usesPredicate(doc.triples, p)) ? statedValues(doc.triples) : [];
   // Only a document that mentions rdf:first, rdf:rest or rdf:nil can write a
   // list out as triples, so only its built-ins read lists that way.
-  const views = ['first', 'rest', 'nil'].some((name) => mentions(doc.triples, `${RDF_NS}${name}`));
+  const views = ['first', 'rest', 'nil'].some((name) => mentions(doc.triples, `${RDF}${name}`));
   const { triples, term: witnessed } = withWitnesses(doc.triples);
   const rulesAsTriples = doc.triples.some((x) => {
     if (x.p.t !== 'iri' || (!RULE_PREDICATES.has(x.p.v) && x.p.v !== `${LOG}query`) || !isFormulaLike(x.s) || !isFormulaLike(x.o)) return false;
@@ -86,9 +86,9 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
     }
   }
   if (views) rules.push([
-    `implied_by(rdf([H, ..._], iri('${RDF_NS}first'), H), 'true')`,
-    `implied_by(rdf([_, ...T], iri('${RDF_NS}rest'), R), n3_list_rest(T, R))`,
-    `fact(n3_list_rest([], iri('${RDF_NS}nil')))`,
+    `implied_by(rdf([H, ..._], iri('${RDF}first'), H), 'true')`,
+    `implied_by(rdf([_, ...T], iri('${RDF}rest'), R), n3_list_rest(T, R))`,
+    `fact(n3_list_rest([], iri('${RDF}nil')))`,
     `implied_by(n3_list_rest([H, ...T], [H, ...T]), 'true')`,
   ]);
   // Patterns read from data need the same Unicode adaptation as patterns
@@ -324,13 +324,13 @@ function statedValues(triples) {
   const values = [];
   const expand = (t, seen = new Set()) => {
     if (t.t === 'list') return { ...t, items: t.items.map((x) => expand(x, seen)) };
-    if (t.t === 'iri' && t.v === `${RDF_NS}nil`) return { t: 'list', items: [] };
+    if (t.t === 'iri' && t.v === `${RDF}nil`) return { t: 'list', items: [] };
     if (t.t !== 'bnode') return t;
     const key = bnodeKey(t);
     if (seen.has(key)) return t;
     const same = (x) => x.s.t === 'bnode' && bnodeKey(x.s) === key && x.p.t === 'iri';
-    const first = triples.find((x) => same(x) && x.p.v === `${RDF_NS}first`);
-    const rest = triples.find((x) => same(x) && x.p.v === `${RDF_NS}rest`);
+    const first = triples.find((x) => same(x) && x.p.v === `${RDF}first`);
+    const rest = triples.find((x) => same(x) && x.p.v === `${RDF}rest`);
     if (!first || !rest) return t;
     const next = new Set([...seen, key]);
     const tail = expand(rest.o, next);
@@ -588,7 +588,6 @@ function withPattern(x, where) {
 }
 
 const SCOPED_SUBJECT = new Set([`${LOG}includes`, `${LOG}notIncludes`]);
-const RDF_NS = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 // The argument positions where a built-in takes a list, which may be written
 // out as rdf:first and rdf:rest triples.
 const LIST_SUBJECT = new Set([
@@ -1168,7 +1167,7 @@ export function compileSources(sources, { base = '', baseOf, readFile = null, re
 // and executing a second language. Other N3 constructs use the full compiler;
 // the JavaScript display remains available and keeps the same clause lines.
 function plainProgram(doc) {
-  const listIris = new Set(['first', 'rest', 'nil'].map((name) => `${RDF_NS}${name}`));
+  const listIris = new Set(['first', 'rest', 'nil'].map((name) => `${RDF}${name}`));
   const constant = (t) => ['iri', 'literal', 'int', 'float'].includes(t.t) && !(t.t === 'iri' && listIris.has(t.v));
   const ordinary = (x) => x.p.t === 'iri' && [x.s, x.p, x.o].every((t) => constant(t) || (t.t === 'var' && (t.scope ?? 0) === 0));
   const facts = [];
@@ -1290,7 +1289,7 @@ export function rdfTermToN3(t) {
     case 'bnode': return { t: 'bnode', v: `${a}.${b}`, scope: 0 };
     case 'triple': return { t: 'triple', s: rdfTermToN3(a), p: rdfTermToN3(b), o: rdfTermToN3(c) };
     case 'literal':
-      if (b.name === 'lang') return { t: 'literal', v: a, lang: b.args[0], dir: b.args[1] ?? null, dt: `${RDF_NS}langString` };
+      if (b.name === 'lang') return { t: 'literal', v: a, lang: b.args[0], dir: b.args[1] ?? null, dt: `${RDF}langString` };
       return typedLiteral(a, b.args[0]);
     default: throw new N3CompileError(`${write(t)} is no RDF term`);
   }

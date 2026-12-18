@@ -1,9 +1,8 @@
 // Datatype tests and value arithmetic are ordinary LS. Exact decimals reuse
 // the SPARQL library, so certificates do not trust JavaScript conversions.
 import { libraryText } from './srl-functions.js';
+import { RDF, XSD } from './namespaces.js';
 
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const bounds = [
   ['integer', null, null], ['long', '-9223372036854775808', '9223372036854775807'],
   ['int', '-2147483648', '2147483647'], ['short', '-32768', '32767'], ['byte', '-128', '127'],

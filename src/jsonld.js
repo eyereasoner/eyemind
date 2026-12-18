@@ -7,9 +7,8 @@
 // Errors carry the code the specification names.
 // https://w3c.github.io/json-ld-api/
 import { resolveIriRef } from './rdf-prelude.js';
+import { RDF, XSD } from './namespaces.js';
 
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const KEYWORDS = new Set(['@base', '@container', '@context', '@direction', '@graph', '@id', '@import', '@included', '@index',
   '@json', '@language', '@list', '@nest', '@none', '@prefix', '@propagate', '@protected', '@reverse', '@set', '@type', '@value',
   '@version', '@vocab']);

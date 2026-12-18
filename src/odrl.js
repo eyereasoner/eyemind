@@ -7,9 +7,9 @@ import { DEFAULT_GRAPH } from './rdf.js';
 import { loadText } from './lang.js';
 import { write } from './writer.js';
 import { DPV, DPV_PROPERTIES, dpvRules } from './dpv.js';
+import { RDF } from './namespaces.js';
 
 export const ODRL_EVAL = 'https://eyereasoner.github.io/eyemind/odrl#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 
 function isOdrlEvaluation(quads) {
   return quads.some(([, predicate, object]) => predicate instanceof Struct && predicate.name === 'iri' &&

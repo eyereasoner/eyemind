@@ -16,9 +16,8 @@
 
 import { decimalRules } from './srl-decimal.js';
 import { CDT_DEFINITIONS } from './cdt.js';
+import { RDF, XSD } from './namespaces.js';
 
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 
 const INTEGER_TYPES = ['integer', 'int', 'long', 'short', 'byte', 'nonNegativeInteger', 'positiveInteger',
   'nonPositiveInteger', 'negativeInteger', 'unsignedLong', 'unsignedInt', 'unsignedShort', 'unsignedByte'];

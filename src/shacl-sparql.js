@@ -10,12 +10,8 @@
 import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
 import { compileSparqlConstruct, compileSparqlGoals, SPARQL_LIBRARY } from './sparql.js';
+import { OWL, RDF, RDFS, SH, XSD } from './namespaces.js';
 
-const SH = 'http://www.w3.org/ns/shacl#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
-const RDFS = 'http://www.w3.org/2000/01/rdf-schema#';
-const OWL = 'http://www.w3.org/2002/07/owl#';
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const isIri = (t) => t instanceof Struct && t.name === 'iri';
 const isBlank = (t) => t instanceof Struct && t.name === 'bnode';
 const isString = (t) => t instanceof Struct && t.name === 'literal' && t.args[1]?.name === 'datatype' && t.args[1].args[0] === XSD + 'string';

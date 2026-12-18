@@ -8,8 +8,8 @@
 import { resolveIriRef } from './rdf-prelude.js';
 import { Struct } from './terms.js';
 import { isNcName, isXmlContent, parseXml } from './xml.js';
+import { RDF } from './namespaces.js';
 
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const XML = 'http://www.w3.org/XML/1998/namespace';
 const ITS = 'http://www.w3.org/2005/11/its';
 

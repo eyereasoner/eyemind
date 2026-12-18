@@ -8,12 +8,9 @@
 import { DEFAULT_GRAPH } from './rdf.js';
 import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
+import { RDF, RDFS, SH, XSD } from './namespaces.js';
 
-const SH = 'http://www.w3.org/ns/shacl#';
 const SHUI = 'http://www.w3.org/ns/shacl-ui/';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
-const RDFS = 'http://www.w3.org/2000/01/rdf-schema#';
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
 
 // An ordering of shapes: context is 'presentation' (of nodeShape),
 // 'role' (the property shapes of nodeShape with role, by precedence) or

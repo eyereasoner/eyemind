@@ -7,11 +7,10 @@ import { canonicalize } from './rdfc.js';
 import { canonicalGraph } from './ls-jsonld-graph.js';
 import { EMPTY, EyemindError, Struct, Var, compareText, identity, isGround, listFromItems, properListItems } from './terms.js';
 import { floatText, quote, write } from './writer.js';
+import { RDF, XSD } from './namespaces.js';
 
 export const LS_JSONLD = 'https://eyereasoner.github.io/eyemind/logic-script#';
 export const LS_JSONLD_CONTEXT_URL = 'https://eyereasoner.github.io/eyemind/logic-script.jsonld';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const VARIABLE = `${LS_JSONLD}var/`;
 
 // The published context, also served at LS_JSONLD_CONTEXT_URL. A run never

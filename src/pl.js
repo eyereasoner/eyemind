@@ -9,7 +9,7 @@
 // does, unless they are recursive; then they run forward too, each gated by
 // the demand facts its callers derive, so that every call is answered once
 // (the magic-set transformation), as a table would answer it.
-import { EMPTY, EyemindError, Struct, Var, conjunction, listFromItems } from './terms.js';
+import { EMPTY, EyemindError, Struct, Var, conjunction, isGround, listFromItems } from './terms.js';
 import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
 import { PRIMITIVE_KEYS } from './builtins.js';
 import { loadText } from './lang.js';
@@ -1829,12 +1829,6 @@ function substitute(term, values) {
   return term;
 }
 
-function isGroundTerm(term) {
-  if (term instanceof Var) return false;
-  if (term instanceof Struct) return term.args.every(isGroundTerm);
-  return true;
-}
-
 // The output of a Prolog run: each query's answers and each goal check's
 // result, in order; without requests, the facts the rules derive.
 export function writePl(result, loaded) {
@@ -1875,7 +1869,7 @@ export function writePl(result, loaded) {
       for (let t = list; t instanceof Struct && t.name === '.'; t = t.args[1]) items.push(t.args[0]);
       const values = new Map(request.variables.map((v, i) => [v.name, items[i]]));
       const shown = plain ? request.variables : request.variables.filter((v) => !v.name.startsWith('_'));
-      const open = shown.filter((v) => !isGroundTerm(values.get(v.name)));
+      const open = shown.filter((v) => !isGround(values.get(v.name)));
       if (open.length) {
         throw new EyemindError(`${request.file}: line ${request.line}: Prolog: an answer of query ${request.n} leaves ${open.map((v) => v.name.replace(/'$/, '')).join(', ')} unbound`);
       }

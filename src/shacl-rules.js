@@ -17,11 +17,8 @@ import { readTerm } from './reader.js';
 import { executionContext } from './srl.js';
 import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
+import { RDF, RDFS, SH, XSD } from './namespaces.js';
 
-const SH = 'http://www.w3.org/ns/shacl#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
-const RDFS = 'http://www.w3.org/2000/01/rdf-schema#';
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const BASE = new Struct('iri', ['urn:graph:base']);
 // An iteration bound, beyond which a rule set is reported as not terminating.
 const MAX_ITERATIONS = 1000;

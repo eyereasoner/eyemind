@@ -6,7 +6,8 @@
 // rdf.js), graph null for the default graph.
 // https://w3id.org/jelly/1.2.0/specification/serialization
 
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
+import { RDF } from './namespaces.js';
+
 const XSD_STRING = 'http://www.w3.org/2001/XMLSchema#string';
 const MAX_ROWS = 2 ** 27 - 1;
 const MAX_DEPTH = 64;

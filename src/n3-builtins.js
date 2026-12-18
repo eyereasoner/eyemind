@@ -6,8 +6,8 @@
 // derivation. A definition lists the helpers it needs; the compiler copies
 // the definitions a program uses, and their helpers, into the program.
 
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
+import { RDF, XSD } from './namespaces.js';
+
 const LOG = 'http://www.w3.org/2000/10/swap/log#';
 const MATH = 'http://www.w3.org/2000/10/swap/math#';
 const STRING = 'http://www.w3.org/2000/10/swap/string#';

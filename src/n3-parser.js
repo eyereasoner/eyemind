@@ -20,10 +20,11 @@
 //   { t: 'triple', s, p, o }              an RDF 1.2 triple term
 // A triple is { s, p, o }.
 
-export const XSD = 'http://www.w3.org/2001/XMLSchema#';
-export const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
+import { OWL, RDF, XSD } from './namespaces.js';
+import { isPnChars, isPnCharsBase } from './rdf-lexer.js';
+
+export { OWL, RDF, XSD };
 export const LOG = 'http://www.w3.org/2000/10/swap/log#';
-export const OWL = 'http://www.w3.org/2002/07/owl#';
 
 export class N3SyntaxError extends SyntaxError {
   constructor(message, line) {
@@ -37,19 +38,6 @@ const IRIREF = /<(?:[^\u0000-\u0020\s<>"{}|^`\\]|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f
 const PUNCT = ['^^', '=>', '<=', '<-', '.', ';', ',', '[', ']', '(', ')', '{', '}', '=', '!', '^'];
 const punctuation = new Map();
 for (const p of PUNCT) punctuation.set(p[0], [...(punctuation.get(p[0]) || []), p]);
-
-function isPnCharsBase(c) {
-  const code = c.charCodeAt(0);
-  if (code < 128) return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
-  return /[A-Za-zÀ-ÖØ-öø-˿Ͱ-ͽͿ-῿‌-‍⁰-↏Ⰰ-⿯、-퟿豈-﷏ﷰ-�]/u.test(c) ||
-    (c.codePointAt(0) >= 0x10000 && c.codePointAt(0) <= 0xEFFFF);
-}
-const isPnCharsU = (c) => isPnCharsBase(c) || c === '_';
-const isPnChars = (c) => {
-  const code = c.charCodeAt(0);
-  if (code < 128) return (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || (code >= 48 && code <= 57) || c === '_' || c === '-';
-  return isPnCharsU(c) || /[·̀-ͯ‿-⁀]/u.test(c);
-};
 
 function decodeEscapes(text, line) {
   let out = '';

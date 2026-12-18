@@ -1,10 +1,8 @@
 // Positive SKOS Core entailments, W3C SKOS Reference sections 3–10.
 // https://www.w3.org/TR/skos-reference/ . Integrity constraints and SKOS-XL
 // are outside this profile. In particular, broader and closeMatch are not transitive.
-const SKOS = 'http://www.w3.org/2004/02/skos/core#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
-const RDFS = 'http://www.w3.org/2000/01/rdf-schema#';
-const OWL = 'http://www.w3.org/2002/07/owl#';
+import { OWL, RDF, RDFS, SKOS } from './namespaces.js';
+
 const iri = (s) => `iri(${JSON.stringify(s)})`;
 const k = (s) => iri(SKOS + s);
 // Each entailment is its own rule with the property as a constant, so the

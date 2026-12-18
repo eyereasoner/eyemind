@@ -8,10 +8,8 @@
 import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
 import { DEFINITIONS } from './srl-functions.js';
+import { RDF, SH, XSD } from './namespaces.js';
 
-const SH = 'http://www.w3.org/ns/shacl#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const SHNEX = 'http://www.w3.org/ns/shacl-node-expr#';
 export const SPARQL = 'http://www.w3.org/ns/sparql#';
 const TRUE = `literal('true', datatype('${XSD}boolean'))`;

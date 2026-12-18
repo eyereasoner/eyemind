@@ -17,6 +17,7 @@ import { run } from './engine.js';
 import { Specializer, shape } from './specialize.js';
 import { Env, EyemindError, Struct, Var, freshTerm, identity, key, unify } from './terms.js';
 import { CONTROL_KEYS, Program } from './program.js';
+import { OWL, RDF, RDFS, SH } from './namespaces.js';
 
 const ENTAILMENT = 'https://eyereasoner.github.io/eyemind/entailment#';
 export const RDF_PROFILES = ['owl2rl', 'qudt', 'skos', 'shacl'];
@@ -64,8 +65,6 @@ export function compileRdfLogic({ quads, prefixes, shapes = quads, wanted = null
       ...(selected.has('shacl') ? { sh: 'http://www.w3.org/ns/shacl#' } : {}) }, compiled: null };
 }
 
-const SH = 'http://www.w3.org/ns/shacl#';
-const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const XSD_INTEGER = 'http://www.w3.org/2001/XMLSchema#integer';
 const TARGETS = ['targetClass', 'targetNode', 'targetSubjectsOf', 'targetObjectsOf'];
 
@@ -182,7 +181,6 @@ export const shaclIn = (quads, name) => shapePatterns(quads, name, true);
 export const shaclOut = (quads, name) => shapePatterns(quads, name, false).patterns;
 
 const RDF_TYPE = RDF + 'type';
-const RDFS = 'http://www.w3.org/2000/01/rdf-schema#', OWL = 'http://www.w3.org/2002/07/owl#';
 // Schema properties and property types whose rules can only fire when the
 // background has them.
 const SCHEMA = new Set([...['domain', 'range', 'subClassOf', 'subPropertyOf'].map((n) => RDFS + n),

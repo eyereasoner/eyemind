@@ -26,10 +26,10 @@
 // with no keys and no aggregations is left out.
 import { RDF_TYPE } from './srl-term.js';
 import { canonicalBuiltinName } from './srl-builtin-names.js';
+import { XSD } from './namespaces.js';
 
 export const BASE_GRAPH = 'urn:srl:base-graph';
 
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const BARE = { [`${XSD}integer`]: /^[+-]?[0-9]+$/, [`${XSD}decimal`]: /^[+-]?[0-9]*\.[0-9]+$/,
   [`${XSD}double`]: /^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)[eE][+-]?[0-9]+$/ };
 

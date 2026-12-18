@@ -46,12 +46,12 @@ import { Env, EyemindError, Struct, TermIds, isGround, properListItems } from '.
 import { readTerms } from './reader.js';
 import { COMPILED_LIMITS, run } from './engine.js';
 import { write } from './writer.js';
+import { XSD } from './namespaces.js';
 
 export class SparqlError extends SrlError {}
 // A query that uses what eyemind does not support yet.
 export class SparqlUnsupported extends SparqlError {}
 
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const q = (text) => JSON.stringify(text);
 const conj = (goals) => (goals.length === 0 ? "'true'" : goals.length === 1 ? goals[0] : `[${goals.join(', ')}]`);
 const branch = (goals) => (goals.length === 0 ? "'true'" : `[${goals.join(', ')}]`);

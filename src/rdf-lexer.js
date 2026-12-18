@@ -1436,4 +1436,4 @@ function lex(inputText, opts = {}) {
   return tokens;
 }
 
-export { Token, N3SyntaxError, lex };
+export { Token, N3SyntaxError, isPnChars, isPnCharsBase, lex };

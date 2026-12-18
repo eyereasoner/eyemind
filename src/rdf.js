@@ -26,8 +26,8 @@ import { Blank, GraphTerm, Iri, ListTerm, Literal, RDF_NS, clearParserCaches, li
 import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
 import { CDT_LIST, CDT_MAP, exportCdtLexical, importCdtLexical } from './cdt.js';
+import { XSD } from './namespaces.js';
 
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const RDF_TYPE = `${RDF_NS}type`;
 export const DEFAULT_GRAPH = 'default_graph';
 

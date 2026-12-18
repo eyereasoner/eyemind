@@ -21,11 +21,11 @@ import { DEFAULT_GRAPH, literalOf } from './rdf.js';
 import { cdtTerm, cdtValue } from './cdt.js';
 import { dutchOpener, leLanguage, leLanguages } from './le-languages.js';
 import { readTerm } from './reader.js';
-import { EMPTY, EyemindError, Struct, Var, conjunction, keyArity, keyName, listFromItems, variables } from './terms.js';
+import { EMPTY, EyemindError, Struct, Var, conjunction, isGround, keyArity, keyName, listFromItems, variables } from './terms.js';
 import { write } from './writer.js';
+import { XSD } from './namespaces.js';
 
 const st = (name, ...args) => new Struct(name, args);
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
 // The triple terms of a replayed RDF Message payload.
 const PAYLOAD_TRIPLE = 'https://eyereasoner.github.io/eyemind/vocab/message#triple';
 const BOOLEAN_DATATYPE = `${XSD}boolean`;
@@ -2325,10 +2325,10 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
     let headTerm = compiler.relation(head.name, head.args);
     // A function in the conclusion is asked after the conditions.
     const headCalls = scope.pre.splice(0);
-    if (kind === 'ontology clause' && ifAt < 0 && head.name === 'is_a' && head.args.every(isGround)) kinds.push({ term: headTerm, line, file });
+    if (kind === 'ontology clause' && ifAt < 0 && head.name === 'is_a' && head.args.every((arg) => isGround(arg))) kinds.push({ term: headTerm, line, file });
     if (ifAt < 0) {
       // A ground fact of the knowledge base is stated in every scenario.
-      if (compiler.scenario instanceof Var && !headCalls.length && head.args.every(isGround)) {
+      if (compiler.scenario instanceof Var && !headCalls.length && head.args.every((arg) => isGround(arg))) {
         for (const scenario of scenarios) {
           emit('fact', new Struct(headTerm.name, [scenario, ...headTerm.args.slice(1)]), [], line, file);
           pending.at(-1).kb = true;
@@ -3002,12 +3002,6 @@ function renameApart(goal) {
 function flattenGoal(goal) {
   if (goal instanceof Struct && goal.name === 'and' && goal.args.length === 2) return [...flattenGoal(goal.args[0]), ...flattenGoal(goal.args[1])];
   return [goal];
-}
-
-function isGround(term) {
-  if (term instanceof Var) return false;
-  if (term instanceof Struct) return term.args.every(isGround);
-  return true;
 }
 
 // Explicit constructors keep quoted names, floats and reserved JS names safe.
