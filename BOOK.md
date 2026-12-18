@@ -2266,167 +2266,87 @@ dry run.
 
 ## How eyemind is developed
 
-eyemind is developed with agentic coding tools. Such a tool does more than
-suggest code. It runs commands, reads files and logs, edits code, runs the
-tests and looks at the results, and it repeats this in a loop inside the
-repository. The author took great benefit of this in the research and
-development of eyemind. This section explains why the approach works, why
-the same tool handles languages as different as JavaScript, Notation3 and
-Prolog, and where its limits lie. Most of the explanation is ordinary
-software engineering: fast feedback, reliable checks, small changes and a
-clear division between deciding and doing.
+eyemind is developed with agentic coding tools. Such a tool runs commands,
+reads files and logs, edits code, runs the tests and inspects the results,
+in a loop inside the repository. The research and development of eyemind
+benefited greatly from this. The languages of Parts II and IV, the
+reasoner, the proof checker, the command line, the library and the
+playground would have been far beyond the time of one maintainer without
+an agent doing much of the reading, writing and checking. Most of what
+makes this work is ordinary software engineering.
 
-### Reading
+### Reading and checking
 
-Much of software engineering is reading rather than writing. Engineers
-read the code around a change, the history of a file, stack traces, long
-CI logs, the documentation of a dependency and sometimes its source. This
-is slow work for people, and it is where an agent has a clear advantage.
-It reads quickly and completely, and it does not skip the tenth log file
-or the release notes. When the cause of a problem is written down
-somewhere, for instance as one error line among many jobs that were merely
-cancelled, an agent often finds it in minutes where a person might spend
-an afternoon.
+Much of software engineering is reading: the code around a change, the
+history of a file, stack traces, CI logs, the documentation and source of
+dependencies. An agent reads all of it quickly, so a cause that is written
+down somewhere, such as one error line among many cancelled jobs, is found
+in minutes. It then works in a loop: form a hypothesis, make a change, run
+something that could show the change is wrong, and read the result.
+Because checks cost it little effort, it can afford those that people
+tend to skip, such as repeating a benchmark or comparing two versions of a
+dependency on the same workload.
 
-### Feedback
+### Tests, guardrails and small steps
 
-An agent works in a loop. It forms a hypothesis, makes a change, runs
-something that could show the change is wrong, and reads the result before
-deciding what to do next. The essential step is the check. An agent that
-only edits code is a fast typist, while one that builds the project, runs
-the tests, starts the program and compares its output with a reference is
-doing engineering. Because checking costs an agent little effort, it can
-also afford checks that people tend to skip, such as repeating a benchmark
-several times or comparing two versions of a dependency on the same
-workload.
+The work of an agent is as reliable as the checks it has to pass. Tests
+define correct behaviour, coverage points at untested cases, linters and
+type checkers catch whole classes of mistakes, and CI repeats everything
+in a clean environment. Hooks, protected branches and release checks stop
+mistakes, provided the agent looks for the cause of a refusal instead of
+bypassing it. Pushing, merging, publishing and other actions that are hard
+to undo are proposed and confirmed first. Changes are made and tested one
+at a time, and risky experiments happen in a scratch copy, so a wrong step
+is caught at the next check.
 
-### Tests and continuous integration
+### Decisions and context
 
-The work of an agent is only as reliable as the checks it has to pass,
-which is true of any contributor. Tests define what correct behaviour
-means more precisely than any instruction can. Coverage measurements point
-at cases nobody has tested, linters and type checkers catch whole classes
-of mistakes before a test runs, and continuous integration repeats
-everything in a clean environment. A well-tested project therefore gets
-much better results from an agent than a poorly tested one, and improving
-the tests is usually the most useful preparation for working with agents.
+An agent is good at investigating a problem and at carrying out a
+decision. It is less reliable at deciding what suits a project, such as
+which platforms to support or whether some machinery is worth its upkeep.
+The agent reports what it found and the options, the maintainer decides,
+and the agent implements and verifies the decision. An agent knows only
+what it can read, so written instructions on how to build, test and
+release, on conventions and constraints, and on the reasons behind earlier
+decisions make a large difference. They help every new contributor in the
+same way.
 
-### Guardrails and confirmation
+### Programming languages
 
-Pre-commit hooks, protected branches and release checks exist because
-people make mistakes, and they catch the mistakes of agents in the same
-way. That only works if the agent treats a refusal as information and
-looks for its cause instead of bypassing it. Actions that leave the
-repository or are hard to undo, such as pushing, merging, publishing a
-package, deleting something or writing to other people, should be
-proposed and confirmed before they happen. Where there is a choice, a
-reversible option is better, such as a branch instead of a direct push,
-or disabling a setting instead of deleting it.
+The model behind an agent was trained on a large amount of source code in
+many languages, together with documentation, specifications, tutorials,
+discussions and test suites. It learned how programs are structured, what
+constructs mean and which mistakes are common. Much of this transfers,
+since variables, functions, recursion and data structures appear in
+almost every language, and related languages share deeper ideas: facts,
+rules, unification and backtracking connect Prolog, Datalog and
+Notation3. For less common languages there is less training material, and
+dialects get mixed up or a built-in is assumed that does not exist. The
+loop makes up for this: the agent reads the specification or the
+interpreter, runs the program and compares the result with a reference
+implementation, so a wrong assumption shows up as a failing run.
 
-### Small steps
+### Limits
 
-Agents make mistakes, so the aim is to keep each mistake cheap. That is
-the familiar discipline of small batches. Each logical change is made and
-tested on its own, risky experiments happen in a scratch copy rather than
-in the user's working tree, and dependency updates are merged one at a
-time so that a failure points at its cause. A short prototype that shows
-an approach works is written before the full implementation. In such a
-setup a wrong step is caught at the next check and costs minutes rather
-than days.
+An agent tends to fix one problem after another without asking whether
+the setup itself is the problem, so the maintainer has to say when
+something should be simpler. It can state a guess in the same tone as a
+fact, so its claims need evidence such as output or measurements. Commands
+that discard uncommitted changes are as dangerous for it as for people,
+problems in the local environment, such as an old installation or a stale
+cache, are found late, and too many questions cost the maintainer's
+attention while too few leave decisions to the agent.
 
-### Division of work
+### eyemind's checks
 
-An agent is good at investigating a problem and at carrying out a decision
-once it has been made. It is less reliable at deciding what suits a
-project, such as which platforms to support, which dependencies to keep or
-whether some piece of infrastructure is worth its upkeep. Those questions
-depend on goals and users that the owner of the project knows best.
-Sessions work well when the agent reports what it found and what the
-options are, the person makes the decision, often in a sentence, and the
-agent implements and verifies it.
-
-### Written context
-
-An agent knows only what it can read in the repository and in the
-conversation. Written instructions on how to build, test and release the
-project, its conventions, its constraints and the reasons behind earlier
-decisions therefore make a large difference to the quality of its work. A
-note that the machine has little memory, or that releases go through a
-particular script, prevents mistakes that would otherwise be repeated.
-Such documentation is not written for agents alone, since it helps every
-new contributor in the same way.
-
-### Language understanding
-
-The model behind an agent was trained on a very large amount of text,
-including source code in many programming languages together with
-documentation, specifications, tutorials, discussions and test suites.
-From this it learned more than syntax. It learned how programs in each
-language are usually structured, what common constructs mean and which
-mistakes are typical. Much of this knowledge transfers, because variables,
-scope, functions, recursion and data structures appear in almost every
-language, and related languages share deeper ideas. Facts, rules,
-unification and backtracking connect Prolog with Datalog, and both with
-rule languages such as Notation3.
-
-### Less common languages
-
-For widely used languages such as JavaScript this knowledge is deep. For
-less common ones, such as Notation3 or a particular Prolog dialect, there
-is less training material, and the model is more likely to mix up
-dialects, assume a built-in that does not exist or misjudge an edge case
-of the semantics. The agentic loop makes up for much of this. The agent
-can read the specification or the source of the interpreter, run the
-program and compare the result with a reference implementation. A wrong
-assumption then appears as a failing run instead of a convincing answer.
-The knowledge proposes, and the running system decides.
-
-### Where it goes wrong
-
-Agents have typical weaknesses. They tend to fix one problem after another
-without asking whether the setup itself is the problem, so a person
-usually has to say that something should be simpler. They can state a
-guess in the same tone as a fact, which is why it helps to ask what a
-claim rests on. Commands that discard uncommitted changes are as dangerous
-for them as for people. Problems in the user's own environment, such as an
-old installation or a stale cache, are found late. Finally, too many
-questions tire the person, while too few let the agent decide things that
-were not its to decide.
-
-### The development of eyemind
-
-eyemind is a dependency-free reasoner for Logic Script, a rule language
-with JavaScript syntax, forward and backward reasoning and checkable
-proofs. It also reads RDF in its common syntaxes, Notation3, SPARQL
-queries and updates, SPARQL RL, SHACL, Logical English in ten languages
-and a pure subset of Prolog, compiling each to Logic Script. Building and
-maintaining that range of front ends, together with a reasoning engine, a
-proof checker, a command line, a library and a browser playground, would
-have been far beyond the time of one maintainer without an agent doing
-much of the reading, writing and checking.
-
-### How the work is done
-
-What makes this possible is the discipline around the agent rather than
-the agent alone. The specification comes first, and the conformance
-suites are written from it, never from eyemind's own output. The W3C and
-other upstream test suites decide what is correct for RDF, SPARQL and
-SHACL, and the published Logical English examples decide it for Logical
-English. The proof checker never calls the engine, and forged proofs must
-be rejected. Saved example outputs are regenerated and compared after
-every change, and each release runs the full test suite first. Written
+For eyemind, the checks around the agent matter more than the agent
+itself. The specification comes first, and the conformance suites are
+written from it, never from eyemind's own output. The W3C and other
+upstream test suites decide what is correct for RDF, SPARQL and SHACL, and
+the published Logical English examples decide it for Logical English. As
+chapter 3 explains, the proof checker never calls the engine, so a forged
+proof fails. Saved example outputs are regenerated and compared after
+every change, and each release runs the full test suite first, as
+described under [Testing and releasing](#testing-and-releasing). Written
 project instructions give the agent this context in every session, while
 the direction stays with the maintainer.
-
-### In practice
-
-Working well with agents mostly means doing what already makes software
-projects healthy. Correctness should be checkable by tests, a
-specification and continuous integration. How to build, test and release
-the project should be written down, together with its constraints.
-Guardrails should stay in place, and the agent should not bypass them.
-Outward or irreversible actions should be confirmed, and work should
-proceed in small, reversible steps. Claims should come with evidence such
-as output, logs or measurements. The person should keep the decisions
-about direction, and say so when something has become more complicated
-than it needs to be.
