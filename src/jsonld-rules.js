@@ -609,49 +609,22 @@ function inexactInteger(value) {
   return null;
 }
 
-export function compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first = 0, direct = true }) {
-  const inexact = inexactInteger(programJson(text) ?? null);
-  if (inexact !== null) {
-    throw new EyemindError(`${filename}: the JSON number ${BigInt(inexact)} is an integer beyond 2^53, where JSON numbers are not exact; ` +
-      `write it as {"@value": "...", "@type": "xsd:integer"}`);
-  }
-  if (direct) {
-    const compiled = directProgram(text, { base, patterns: first });
-    // The source relations read a program's dataset: it is made on demand.
-    if (compiled) {
-      return Object.defineProperty(compiled, 'quads', {
-        get: () => compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first, direct: false }).quads,
-      });
-    }
-  }
-  const identity = keyOf;
-  const error = (message) => { throw new EyemindError(`${filename}: ${message}`); };
-  const loader = (url) => {
-    if (url === LS_JSONLD_CONTEXT_URL) return { document: LS_JSONLD_CONTEXT, documentUrl: url };
-    if (!loadDocument) throw new EyemindError(`cannot read the context ${url}`);
-    return loadDocument(url);
-  };
-  let quads;
-  try {
-    quads = orderedProgramDataset(parseRdf(text, { format: 'json-ld', base, scope, loadDocument: loader }).quads);
-  } catch (cause) {
-    error(cause.message);
-  }
-
-  // The fields of every node, per graph, and each graph's triples in the
-  // canonical N-Quads order.
+// A program's dataset, indexed for compiling: the fields of every node, per
+// graph, each graph's triples in the canonical N-Quads order, and its Program
+// nodes.
+function indexDataset(quads, error) {
+  const DEFAULT = keyOf(DEFAULT_GRAPH);
   const graphs = new Map(), triples = new Map(), programs = [];
-  const DEFAULT = identity(DEFAULT_GRAPH);
   for (const quad of quads) {
     const [subject, predicate, object, graph] = quad;
-    const g = identity(graph), key = identity(subject), property = predicate.args[0];
+    const g = keyOf(graph), key = keyOf(subject), property = predicate.args[0];
     if (!graphs.has(g)) { graphs.set(g, new Map()); triples.set(g, []); }
     triples.get(g).push(quad);
     const nodes = graphs.get(g);
     if (!nodes.has(key)) nodes.set(key, new Map());
     const fields = nodes.get(key);
     if (!fields.has(property)) fields.set(property, new Map());
-    fields.get(property).set(identity(object), object);
+    fields.get(property).set(keyOf(object), object);
     if (g !== DEFAULT) continue;
     if (property === `${RDF}type` && isIri(object) && object.args[0] === `${LS_JSONLD}Program`) programs.push(subject);
     if (property === `${LS_JSONLD}where` || property === `${LS_JSONLD}subject`) {
@@ -667,20 +640,20 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   const levels = new Map(), quoteNodes = new Map();
   for (const [subject, predicate, object, graph] of quads) {
     if (predicate.args[0] !== QUOTE) continue;
-    const level = `${identity(graph)} ${identity(subject)}`;
-    levels.set(identity(object), level);
-    quoteNodes.set(level, identity(graph));
+    const level = `${keyOf(graph)} ${keyOf(subject)}`;
+    levels.set(keyOf(object), level);
+    quoteNodes.set(level, keyOf(graph));
   }
-  const isQuote = (node, g) => quoteNodes.has(`${g} ${identity(node)}`);
+  const isQuote = (node, g) => quoteNodes.has(`${g} ${keyOf(node)}`);
   // Follow named graphs to their enclosing pattern, then list cells to
   // their statement. Each graph argument of a call has its own scope.
   const referrers = new Map(), statementNodes = new Set(), calls = new Set(), containers = new Map();
   for (const [subject, predicate, object, graph] of quads) {
-    if (predicate.args[0] === `${LS_JSONLD}graph`) containers.set(identity(object), identity(graph));
-    if (identity(graph) !== DEFAULT) continue;
-    if (predicate.args[0] === `${LS_JSONLD}call`) calls.add(identity(subject));
-    if (!referrers.has(identity(object))) referrers.set(identity(object), identity(subject));
-    if (predicate.args[0] === `${RDF}type` && isIri(object) && STATEMENTS.has(object.args[0].slice(LS_JSONLD.length))) statementNodes.add(identity(subject));
+    if (predicate.args[0] === `${LS_JSONLD}graph`) containers.set(keyOf(object), keyOf(graph));
+    if (keyOf(graph) !== DEFAULT) continue;
+    if (predicate.args[0] === `${LS_JSONLD}call`) calls.add(keyOf(subject));
+    if (!referrers.has(keyOf(object))) referrers.set(keyOf(object), keyOf(subject));
+    if (predicate.args[0] === `${RDF}type` && isIri(object) && STATEMENTS.has(object.args[0].slice(LS_JSONLD.length))) statementNodes.add(keyOf(subject));
   }
   const scopeOf = (g) => {
     const seen = new Set();
@@ -710,17 +683,51 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   };
   const homes = new Map();
   for (const [subject, , object, graph] of quads) {
-    const g = identity(graph);
+    const g = keyOf(graph);
     if (g === DEFAULT) continue;
     const chain = ancestry(g);
     for (const node of [subject, object]) {
-      if (!isBlank(node) || isQuote(node, g) || triples.has(identity(node))) continue;
-      const key = `${chain.at(-1)} ${identity(node)}`, home = homes.get(key);
+      if (!isBlank(node) || isQuote(node, g) || triples.has(keyOf(node))) continue;
+      const key = `${chain.at(-1)} ${keyOf(node)}`, home = homes.get(key);
       const ancestors = home === undefined ? null : new Set(ancestry(home));
       homes.set(key, ancestors ? chain.find((at) => ancestors.has(at)) : chain[0]);
     }
   }
-  const isLocal = (node, g) => isBlank(node) && quoteNodes.has(homes.get(`${ancestry(g).at(-1)} ${identity(node)}`));
+  const isLocal = (node, g) => isBlank(node) && quoteNodes.has(homes.get(`${ancestry(g).at(-1)} ${keyOf(node)}`));
+  return { graphs, triples, programs, isQuote, isLocal };
+}
+
+export function compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first = 0, direct = true }) {
+  const inexact = inexactInteger(programJson(text) ?? null);
+  if (inexact !== null) {
+    throw new EyemindError(`${filename}: the JSON number ${BigInt(inexact)} is an integer beyond 2^53, where JSON numbers are not exact; ` +
+      `write it as {"@value": "...", "@type": "xsd:integer"}`);
+  }
+  if (direct) {
+    const compiled = directProgram(text, { base, patterns: first });
+    // The source relations read a program's dataset: it is made on demand.
+    if (compiled) {
+      return Object.defineProperty(compiled, 'quads', {
+        get: () => compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first, direct: false }).quads,
+      });
+    }
+  }
+  const identity = keyOf;
+  const error = (message) => { throw new EyemindError(`${filename}: ${message}`); };
+  const loader = (url) => {
+    if (url === LS_JSONLD_CONTEXT_URL) return { document: LS_JSONLD_CONTEXT, documentUrl: url };
+    if (!loadDocument) throw new EyemindError(`cannot read the context ${url}`);
+    return loadDocument(url);
+  };
+  let quads;
+  try {
+    quads = orderedProgramDataset(parseRdf(text, { format: 'json-ld', base, scope, loadDocument: loader }).quads);
+  } catch (cause) {
+    error(cause.message);
+  }
+
+  const DEFAULT = identity(DEFAULT_GRAPH);
+  const { graphs, triples, programs, isQuote, isLocal } = indexDataset(quads, error);
 
   const fieldsOf = (node, g = DEFAULT) => graphs.get(g)?.get(identity(node));
   function values(node, property, g = DEFAULT) {

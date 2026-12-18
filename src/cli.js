@@ -96,6 +96,177 @@ function readSource(path, io) {
   return path === '-' ? io.stdin() : io.readFile(path);
 }
 
+// The command line's options and inputs, or { help } or { version } when it
+// asks for one of these first.
+function parseArguments(argv) {
+  const files = [];
+  const options = {};
+  const goals = [];
+  let proofFile = null;
+  let stats = false;
+  let asJson = false;
+  let unused = false;
+  let explain = false;
+  let reviewLe = false;
+  let proveAndCheck = false;
+  let format = null;
+  let all = false;
+  let printProgram = false;
+  let base = null;
+  let streamMessages = false;
+  let odrl = false;
+  let tabling = false;
+  const updateDocuments = [];
+  const rdfLogic = {};
+  const shapeFiles = { shaclIn: [], shaclOut: [] };
+  const filePositions = new Set();
+  for (let i = 0; i < argv.length; i++) {
+    const arg = ALIASES.get(argv[i]) ?? argv[i];
+    if (arg === '--help') return { help: true };
+    if (arg === '--version') return { version: true };
+    if (arg === '--proof') {
+      options.proof = true;
+    } else if (arg === '--prove-and-check') {
+      proveAndCheck = true;
+    } else if (arg === '--stats') {
+      stats = true;
+    } else if (arg === '--json') {
+      asJson = true;
+    } else if (arg === '--unused') {
+      unused = true;
+    } else if (arg === '--explain') {
+      explain = true;
+    } else if (arg === '--review-le') {
+      reviewLe = true;
+    } else if (arg === '--all') {
+      all = true;
+    } else if (arg === '--program') {
+      printProgram = true;
+    } else if (arg === '--odrl') {
+      odrl = true;
+    } else if (arg === '--tabling') {
+      tabling = true;
+    } else if (arg.startsWith('--') && RDF_PROFILES.includes(arg.slice(2))) {
+      rdfLogic[arg.slice(2)] = true;
+    } else if (arg === '--stream-messages') {
+      streamMessages = true;
+    } else if (arg === '--check-proof' || arg === '--goal' || arg === '--to' || arg === '--base' || arg === '--load-document' || arg === '--shacl-in' || arg === '--shacl-out' || Object.hasOwn(LIMITS, arg)) {
+      i++;
+      if (i >= argv.length) throw new UsageError(`${arg} needs a value`);
+      const value = argv[i];
+      // An option in the value's place means the value was left out, as in
+      // --check-proof --json proof.js; reading the option as a file
+      // name would only fail later with a puzzling message.
+      if (/^--./.test(value) || ALIASES.has(value)) {
+        throw new UsageError(`${arg} needs a value right after it, not the option ${value}`);
+      }
+      if (arg === '--check-proof') {
+        proofFile = value;
+      } else if (arg === '--to') {
+        if (!OUTPUT_FORMATS.includes(value) && !PROGRAM_FORMATS.includes(value)) {
+          throw new UsageError(`--to takes one of ${OUTPUT_FORMATS.join(', ')}, or ls-jsonld or rq with --program, not ${value}`);
+        }
+        format = value;
+      } else if (arg === '--base') {
+        base = value;
+      } else if (arg === '--load-document') {
+        if (!rdfFormat(value) || isLog('', value)) throw new UsageError('--load-document takes an RDF document');
+        updateDocuments.push(value);
+      } else if (arg === '--goal') {
+        goals.push(value);
+      } else if (arg === '--shacl-in' || arg === '--shacl-out') {
+        shapeFiles[arg === '--shacl-in' ? 'shaclIn' : 'shaclOut'].push(value);
+      } else {
+        const number = /^[0-9]+$/.test(value.trim()) ? Number(value.trim()) : 0;
+        if (!Number.isSafeInteger(number) || number < 1) throw new UsageError(`${arg} needs a positive safe integer`);
+        options[LIMITS[arg]] = number;
+      }
+    } else if (arg.startsWith('-') && arg !== '-') {
+      throw new UsageError(`unknown option ${arg}`);
+    } else {
+      files.push(arg);
+      filePositions.add(i);
+    }
+  }
+  return {
+    files, options, goals, proofFile, stats, asJson, unused, explain, reviewLe, proveAndCheck, format, all,
+    printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles, filePositions,
+  };
+}
+
+// Run each message of the RDF Message Logs among the inputs on its own: with
+// an RDF logic profile by a reasoner specialized to each message's shape,
+// otherwise by running the command line again on the message.
+function runMessageStream(parsed, argv, shapes, io) {
+  const stdout = (text) => io.stdout(text);
+  const stderr = (text) => io.stderr(text);
+  const { files, options, proofFile, stats, unused, proveAndCheck, format, printProgram, base, odrl, tabling, rdfLogic, filePositions } = parsed;
+  const profiles = RDF_PROFILES.filter((p) => rdfLogic[p]);
+  if (odrl && profiles.length) throw new UsageError(`--odrl with ${profiles.map((p) => '--' + p).join(' ')} cannot be combined with --stream-messages`);
+  if (proofFile !== null || options.proof || proveAndCheck || unused || (printProgram && !profiles.length)) {
+    throw new UsageError('--stream-messages cannot be combined with --proof, --check-proof, --prove-and-check or --unused, ' +
+      'nor with --program without an RDF logic profile; replay the whole log to prove its conclusions');
+  }
+  if (profiles.length && format !== null && !RDF_FORMATS.includes(format)) {
+    throw new UsageError(`--stream-messages with ${profiles.map((p) => '--' + p).join(' ')} writes ${RDF_FORMATS.join(', ')}, not ${format}`);
+  }
+  const args = argv.filter((arg, i) => arg !== '--stream-messages' && !filePositions.has(i));
+  let messageNumber = 0;
+  // The logic profiles close the other inputs once and reason over each
+  // message with rules specialized to its shape (rdf-logic.js).
+  let reasoner = null;
+  const infer = (inputs, message) => {
+    reasoner ??= loadMessageReasoner(inputs.map(([path, text]) => [text, path === '-' ? '<stdin>' : path]), io, { base, tabling, ...rdfLogic, ...shapes, limits: { ...COMPILED_LIMITS, ...options } });
+    const result = reasoner.infer(message.quads, { ...COMPILED_LIMITS, ...options });
+    messageNumber++;
+    if (printProgram) {
+      if (result.sources) stdout(`// The rules specialized for message ${message.index} and those shaped like it, without their facts.\n${programText(result.sources)}`);
+      else if (!result.specialized && messageNumber === 1) stdout(`// These rules are not specialized: ${reasoner.reason ?? 'a message has a shape they cannot be specialized to'}.\n`);
+      return 0;
+    }
+    const prefixes = { ...reasoner.prefixes, ...message.prefixes };
+    // A Jelly log per message, all of quads, so that they concatenate.
+    stdout(format === 'jelly' ? writeRdfMessages([result.quads], { format, prefixes, physicalType: 'quads' })
+      : writeRdf(result.quads, { format: format ?? 'turtle', prefixes, blankNodePrefix: `m${messageNumber}_` }));
+    if (stats) stderr(`${JSON.stringify({ message: message.index, specialized: result.specialized, dropped: result.dropped, conforms: result.conforms, ...result.stats })}\n`);
+    return result.haltCode || 0;
+  };
+  const request = {
+    files, base,
+    scope: (name, index = files.indexOf(name)) => scopeOf(files.map((f) => ['', f]), name, index),
+    run: (inputs, name, message) => profiles.length ? infer(inputs, message) : main([...args, ...inputs.map(([path]) => path), name], {
+      ...io,
+      // Each result is serialized separately; keep its blank labels
+      // distinct without retaining nodes from previous messages.
+      blankNodePrefix: `m${++messageNumber}_`,
+      // Every rule language reads the message's own quads, with no envelope.
+      messageInputs: new Map([[name === '-' ? '<stdin>' : name, { quads: message.quads, prefixes: message.prefixes, messages: [message] }]]),
+      messageIndex: message.index,
+      readFile: (path) => path === name ? '' : inputs.find(([p]) => p === path)?.[1] ?? io.readFile(path),
+      stdin: () => name === '-' ? '' : io.stdin(),
+    }),
+  };
+  if (io.streamMessages) return io.streamMessages(request, io);
+  // Hosts such as the playground already hold their inputs as text.
+  // Node supplies the incremental file/HTTP implementation instead.
+  const sources = files.map((name, index) => ({ name, index, text: readSource(name, io) }));
+  const logs = sources.filter(({ name, text }) => isLog(text, name));
+  if (!logs.length) throw new UsageError('--stream-messages needs an RDF Message Log: VERSION "*-messages", an rdfm:MessageLog in RDF/XML, NDJSON-LD (.ndjson), or Jelly messages');
+  const inputs = sources.filter((source) => !logs.includes(source)).map(({ name, text }) => [name, text]);
+  for (const { name, text, index } of logs) {
+    let code = 0;
+    const scope = request.scope(name, index);
+    const reader = new RdfMessageReader({ format: rdfMessageFormat(name), base: base ?? io.fileIri?.(name), scope, onMessage: (message) => {
+      code = request.run(inputs, name, message);
+      return code === 0;
+    } });
+    reader.write(text);
+    reader.finish();
+    if (code) return code;
+  }
+  return 0;
+}
+
 // Run the command line; returns the exit code. io writes and reads: stdout,
 // stderr, stdin and readFile, which may also read HTTP(S) URLs, and may check
 // syntax (see node.js).
@@ -103,101 +274,19 @@ export function main(argv, io, { load = loadInputs } = {}) {
   const stdout = (text) => io.stdout(text);
   const stderr = (text) => io.stderr(text);
   try {
-    const files = [];
-    const options = {};
-    const goals = [];
-    let proofFile = null;
-    let stats = false;
-    let asJson = false;
-    let unused = false;
-    let explain = false;
-    let reviewLe = false;
-    let proveAndCheck = false;
-    let format = null;
-    let all = false;
-    let printProgram = false;
-    let base = null;
-    let streamMessages = false;
-    let odrl = false;
-    let tabling = false;
-    const updateDocuments = [];
-    const rdfLogic = {};
-    const shapeFiles = { shaclIn: [], shaclOut: [] };
-    const filePositions = new Set();
-    for (let i = 0; i < argv.length; i++) {
-      const arg = ALIASES.get(argv[i]) ?? argv[i];
-      if (arg === '--help') {
-        stdout(HELP);
-        return 0;
-      }
-      if (arg === '--version') {
-        stdout(`eyemind v${VERSION}\n`);
-        return 0;
-      }
-      if (arg === '--proof') {
-        options.proof = true;
-      } else if (arg === '--prove-and-check') {
-        proveAndCheck = true;
-      } else if (arg === '--stats') {
-        stats = true;
-      } else if (arg === '--json') {
-        asJson = true;
-      } else if (arg === '--unused') {
-        unused = true;
-      } else if (arg === '--explain') {
-        explain = true;
-      } else if (arg === '--review-le') {
-        reviewLe = true;
-      } else if (arg === '--all') {
-        all = true;
-      } else if (arg === '--program') {
-        printProgram = true;
-      } else if (arg === '--odrl') {
-        odrl = true;
-      } else if (arg === '--tabling') {
-        tabling = true;
-      } else if (arg.startsWith('--') && RDF_PROFILES.includes(arg.slice(2))) {
-        rdfLogic[arg.slice(2)] = true;
-      } else if (arg === '--stream-messages') {
-        streamMessages = true;
-      } else if (arg === '--check-proof' || arg === '--goal' || arg === '--to' || arg === '--base' || arg === '--load-document' || arg === '--shacl-in' || arg === '--shacl-out' || Object.hasOwn(LIMITS, arg)) {
-        i++;
-        if (i >= argv.length) throw new UsageError(`${arg} needs a value`);
-        const value = argv[i];
-        // An option in the value's place means the value was left out, as in
-        // --check-proof --json proof.js; reading the option as a file
-        // name would only fail later with a puzzling message.
-        if (/^--./.test(value) || ALIASES.has(value)) {
-          throw new UsageError(`${arg} needs a value right after it, not the option ${value}`);
-        }
-        if (arg === '--check-proof') {
-          proofFile = value;
-        } else if (arg === '--to') {
-          if (!OUTPUT_FORMATS.includes(value) && !PROGRAM_FORMATS.includes(value)) {
-            throw new UsageError(`--to takes one of ${OUTPUT_FORMATS.join(', ')}, or ls-jsonld or rq with --program, not ${value}`);
-          }
-          format = value;
-        } else if (arg === '--base') {
-          base = value;
-        } else if (arg === '--load-document') {
-          if (!rdfFormat(value) || isLog('', value)) throw new UsageError('--load-document takes an RDF document');
-          updateDocuments.push(value);
-        } else if (arg === '--goal') {
-          goals.push(value);
-        } else if (arg === '--shacl-in' || arg === '--shacl-out') {
-          shapeFiles[arg === '--shacl-in' ? 'shaclIn' : 'shaclOut'].push(value);
-        } else {
-          const number = /^[0-9]+$/.test(value.trim()) ? Number(value.trim()) : 0;
-          if (!Number.isSafeInteger(number) || number < 1) throw new UsageError(`${arg} needs a positive safe integer`);
-          options[LIMITS[arg]] = number;
-        }
-      } else if (arg.startsWith('-') && arg !== '-') {
-        throw new UsageError(`unknown option ${arg}`);
-      } else {
-        files.push(arg);
-        filePositions.add(i);
-      }
+    const parsed = parseArguments(argv);
+    if (parsed.help) {
+      stdout(HELP);
+      return 0;
     }
+    if (parsed.version) {
+      stdout(`eyemind v${VERSION}\n`);
+      return 0;
+    }
+    const {
+      files, options, goals, proofFile, stats, asJson, unused, explain, reviewLe, proveAndCheck, format, all,
+      printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles,
+    } = parsed;
     if (asJson && proofFile === null && !proveAndCheck) throw new UsageError('--json requires --check-proof or --prove-and-check');
     if (proveAndCheck && (proofFile !== null || options.proof)) {
       throw new UsageError('--prove-and-check cannot be combined with --proof or --check-proof');
@@ -243,72 +332,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       if (format && !['trig', 'n-quads'].includes(format)) throw new UsageError('SPARQL Update writes trig or n-quads');
     }
     if (updateDocuments.length && !updating) throw new UsageError('--load-document requires a .ru request');
-    if (streamMessages) {
-      const profiles = RDF_PROFILES.filter((p) => rdfLogic[p]);
-      if (odrl && profiles.length) throw new UsageError(`--odrl with ${profiles.map((p) => '--' + p).join(' ')} cannot be combined with --stream-messages`);
-      if (proofFile !== null || options.proof || proveAndCheck || unused || (printProgram && !profiles.length)) {
-        throw new UsageError('--stream-messages cannot be combined with --proof, --check-proof, --prove-and-check or --unused, ' +
-          'nor with --program without an RDF logic profile; replay the whole log to prove its conclusions');
-      }
-      if (profiles.length && format !== null && !RDF_FORMATS.includes(format)) {
-        throw new UsageError(`--stream-messages with ${profiles.map((p) => '--' + p).join(' ')} writes ${RDF_FORMATS.join(', ')}, not ${format}`);
-      }
-      const args = argv.filter((arg, i) => arg !== '--stream-messages' && !filePositions.has(i));
-      let messageNumber = 0;
-      // The logic profiles close the other inputs once and reason over each
-      // message with rules specialized to its shape (rdf-logic.js).
-      let reasoner = null;
-      const infer = (inputs, message) => {
-        reasoner ??= loadMessageReasoner(inputs.map(([path, text]) => [text, path === '-' ? '<stdin>' : path]), io, { base, tabling, ...rdfLogic, ...shapes, limits: { ...COMPILED_LIMITS, ...options } });
-        const result = reasoner.infer(message.quads, { ...COMPILED_LIMITS, ...options });
-        messageNumber++;
-        if (printProgram) {
-          if (result.sources) stdout(`// The rules specialized for message ${message.index} and those shaped like it, without their facts.\n${programText(result.sources)}`);
-          else if (!result.specialized && messageNumber === 1) stdout(`// These rules are not specialized: ${reasoner.reason ?? 'a message has a shape they cannot be specialized to'}.\n`);
-          return 0;
-        }
-        const prefixes = { ...reasoner.prefixes, ...message.prefixes };
-        // A Jelly log per message, all of quads, so that they concatenate.
-        stdout(format === 'jelly' ? writeRdfMessages([result.quads], { format, prefixes, physicalType: 'quads' })
-          : writeRdf(result.quads, { format: format ?? 'turtle', prefixes, blankNodePrefix: `m${messageNumber}_` }));
-        if (stats) stderr(`${JSON.stringify({ message: message.index, specialized: result.specialized, dropped: result.dropped, conforms: result.conforms, ...result.stats })}\n`);
-        return result.haltCode || 0;
-      };
-      const request = {
-        files, base,
-        scope: (name, index = files.indexOf(name)) => scopeOf(files.map((f) => ['', f]), name, index),
-        run: (inputs, name, message) => profiles.length ? infer(inputs, message) : main([...args, ...inputs.map(([path]) => path), name], {
-          ...io,
-          // Each result is serialized separately; keep its blank labels
-          // distinct without retaining nodes from previous messages.
-          blankNodePrefix: `m${++messageNumber}_`,
-          // Every rule language reads the message's own quads, with no envelope.
-          messageInputs: new Map([[name === '-' ? '<stdin>' : name, { quads: message.quads, prefixes: message.prefixes, messages: [message] }]]),
-          messageIndex: message.index,
-          readFile: (path) => path === name ? '' : inputs.find(([p]) => p === path)?.[1] ?? io.readFile(path),
-          stdin: () => name === '-' ? '' : io.stdin(),
-        }),
-      };
-      if (io.streamMessages) return io.streamMessages(request, io);
-      // Hosts such as the playground already hold their inputs as text.
-      // Node supplies the incremental file/HTTP implementation instead.
-      const sources = files.map((name, index) => ({ name, index, text: readSource(name, io) }));
-      const logs = sources.filter(({ name, text }) => isLog(text, name));
-      if (!logs.length) throw new UsageError('--stream-messages needs an RDF Message Log: VERSION "*-messages", an rdfm:MessageLog in RDF/XML, NDJSON-LD (.ndjson), or Jelly messages');
-      const inputs = sources.filter((source) => !logs.includes(source)).map(({ name, text }) => [name, text]);
-      for (const { name, text, index } of logs) {
-        let code = 0;
-        const scope = request.scope(name, index);
-        const reader = new RdfMessageReader({ format: rdfMessageFormat(name), base: base ?? io.fileIri?.(name), scope, onMessage: (message) => {
-          code = request.run(inputs, name, message);
-          return code === 0;
-        } });
-        reader.write(text);
-        reader.finish();
-        if (code) return code;
-      }
-      return 0;
-    }
+    if (streamMessages) return runMessageStream(parsed, argv, shapes, io);
     let document = proofFile === null ? null : readSource(proofFile, io);
     // A LS in JSON-LD proof is read as the LS proof document it holds; one that cannot
     // be read fails its check, as a malformed LS proof does.
