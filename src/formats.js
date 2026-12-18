@@ -39,7 +39,8 @@ import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql
 import { sparqlUpdate } from './sparql-update.js';
 import { checkOdrlInput, compileOdrl } from './odrl.js';
 import { compileRdfLogic, messageReasoner, RDF_PROFILES, shaclIn as shaclInPatterns, shaclOut as shaclOutPatterns } from './rdf-logic.js';
-import { compileLe, writeLe } from './le.js';
+import { compileLe } from './le.js';
+import { writeLe } from './le-answers.js';
 import { isLeModel } from './le-model.js';
 import { compilePl, writePl } from './pl.js';
 import { write } from './writer.js';

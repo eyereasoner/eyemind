@@ -36,7 +36,8 @@ goals, and keep error messages specific and user-facing text direct.
     `inspection.js`: source rule inspection through `implies/2` and `implied_by/2` goals.
   - `engine.js`: backward search as an explicit machine, the tables of
     tabled calls, semi-naive forward rounds, Skolem terms, proof recording,
-    making a proof's certificate, unused clauses. `common.js`: renaming clauses apart, head matching and
+    unused clauses. `certify.js`: a run's certificate, the call tables and
+    listings its proof is checked by. `common.js`: renaming clauses apart, head matching and
     variant tests, shared by the engine and the proof checker.
   - `proof.js`: proof rendering, reading and check reports; the checker
     never calls the engine. `closure.js`: answering calls from a proof's
@@ -65,18 +66,19 @@ goals, and keep error messages specific and user-facing text direct.
     `shacl-ui.js` computes SHACL 1.2 UI orderings.
     `qudt-catalog.js` is QUDT's unit catalog, generated; never edit it.
   - `owl2rl.js`: explicit `--owl2rl` inference, including RDFS, and OWL conflict reports, compiled to standalone LS.
-  - `le.js`: Logical English (`.le`) compiled to LS, and its answers as `.le` sentences; `LE-SPEC.md`
+  - `le.js`: Logical English (`.le`) compiled to LS, reading documents with the tokens and templates
+    of `le-words.js`; `le-answers.js` writes its answers as `.le` sentences. `LE-SPEC.md`
     says what it reads of the core that LE 1.0 and Logical English 2 share, and how
     `the RDF properties are:` makes RDF triples, also of streamed messages, sentences of templates.
     `le-languages.js`: the vocabularies of the localized `.le` languages, selected by a document's
     first sentence (`de doeltaal is: prolog.`, `la langue cible est: prolog.`, ...): English, Dutch,
     Portuguese, Spanish, French, Italian, German, Swedish, Danish and Polish.
-    `LE-SPEC.md` describes them; `le.js` matches a Scandinavian definite suffix and Polish cases by stem, when a phrase refers back to a variable.
+    `LE-SPEC.md` describes them; `le-words.js` matches a Scandinavian definite suffix and Polish cases by stem, when a phrase refers back to a variable.
     `le-model.js` lowers quantity models with units, formulas and scenario
     checks to ordinary LE. `le-explain.js`: `--explain`, each LE answer
     explained in English from its checked proof.
   - `pl.js`: Prolog (`.pl`), a pure subset with set semantics, compiled to LS, and its answers as a
-    Prolog document; `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
+    Prolog document; `pl-reader.js` reads its text. `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
     demand-driven rules backward, and recursive ones forward behind demand facts (magic sets),
     split into supplementary links; a negation over a demand its consumer derives gets its own copy.
   - `formats.js`: inputs by extension and output with `--to`. `rdf.js`:

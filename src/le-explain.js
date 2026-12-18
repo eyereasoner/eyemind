@@ -9,7 +9,7 @@
 import { Reliance, Settler, Unsettled } from './closure.js';
 import { freshClause, variant } from './common.js';
 import { callQuestions } from './fidelity.js';
-import { answerHeading, leValue, sentence } from './le.js';
+import { answerHeading, leValue, sentence } from './le-answers.js';
 import { checkProof, readProof } from './proof.js';
 import { Env, EyemindError, Struct, Var, copyResolved, deref, freshTerm, isAnonymous, isGround, key, unify, variables } from './terms.js';
 import { write } from './writer.js';
