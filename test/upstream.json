@@ -6,7 +6,7 @@
   },
   "rdf": {
     "source": "https://github.com/w3c/rdf-tests",
-    "revision": "4b0bef73c2b75781222d379fa325609481b3c9a9",
+    "revision": "ab6f47a1c81b1259d579233ec8be4afd35842e33",
     "manifests": [
       "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-n-triples/manifest.ttl",
       "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-triples/syntax/manifest.ttl",
@@ -80,7 +80,7 @@
   },
   "sparql": {
     "source": "https://github.com/w3c/rdf-tests",
-    "revision": "4b0bef73c2b75781222d379fa325609481b3c9a9",
+    "revision": "ab6f47a1c81b1259d579233ec8be4afd35842e33",
     "manifests": [
       "https://w3c.github.io/rdf-tests/sparql/sparql10/basic/manifest.ttl",
       "https://w3c.github.io/rdf-tests/sparql/sparql10/triple-match/manifest.ttl",
@@ -156,7 +156,7 @@
   },
   "srltests": {
     "source": "https://codeberg.org/phochste/srltests",
-    "revision": "3769e9c56a9d44533414b565a7547b6fd077f9c6",
+    "revision": "efb1040e9a933365c666c9da34b99a0f4770301b",
     "path": "tests",
     "cases": 52
   },
