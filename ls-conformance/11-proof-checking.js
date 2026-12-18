@@ -1956,3 +1956,21 @@ conformance('a listing the check does not consult fails', [
     'step(s(1), clause(3), {X: 1}, [p(1)])',
   ]),
 ])
+
+conformance('an order resting on a backward rule over derived facts cannot be established', [
+  spec('LS-SPEC.11.3'),
+  args('--to eyemind --proof --goal "all(L)" program.jsonld'),
+  exit(1),
+  stderr('nonempty'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [2]}},',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "s", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "r", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "findall", "args": [{"@id": "var:X"}, {"call": "q", "args": [{"@id": "var:X"}]}, {"@id": "var:L"}]}], "then": {"call": "all", "args": [{"@id": "var:L"}]}}',
+    ']}',
+  ]),
+  stdout([]),
+])

@@ -2194,11 +2194,10 @@ conformance('only the first of two forward rules deriving a fact is cited', [
   ]),
 ])
 
-conformance('a proof is refused when a findall order rests on derived facts', [
-  spec('LS-SPEC.8.7, LS-SPEC.11.1, LS-SPEC.11.3'),
+conformance('a proof certifies a findall order resting on derived facts', [
+  spec('LS-SPEC.8.7, LS-SPEC.11.3'),
   args('--to eyemind --proof --goal "all(L)" program.jsonld'),
-  exit(1),
-  stderr('nonempty'),
+  exit(0),
   file('program.jsonld', [
     '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
     '  {"@type": "Fact", "then": {"call": "s", "args": [1]}},',
@@ -2207,7 +2206,20 @@ conformance('a proof is refused when a findall order rests on derived facts', [
     '  {"@type": "BackwardRule", "and": [{"call": "findall", "args": [{"@id": "var:X"}, {"call": "p", "args": [{"@id": "var:X"}]}, {"@id": "var:L"}]}], "then": {"call": "all", "args": [{"@id": "var:L"}]}}',
     ']}',
   ]),
-  stdout([]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    'all([1, 2])',
+    '',
+    '// Steps: each derived fact and what it rests on: the clause or control that',
+    '// justifies it, the bindings and the goals it uses.',
+    'step(p(1), clause(3), {X: 1}, [s(1)])',
+    'step(p(2), clause(3), {X: 2}, [s(2)])',
+    '',
+    '// Certificate: the derived facts and every answer of each call the questions make.',
+    'derived(p(A), [p(1), p(2)])',
+    'called(all(A), [all([1, 2])])',
+    'called(p(B), [p(1), p(2)])',
+  ]),
 ])
 
 conformance('a state test in a backward rule is answered through its call table', [
@@ -2243,10 +2255,10 @@ conformance('compare/3 of terms that are not ground cannot be established', [
   ]),
 ])
 
-conformance('once over a derived relation with several answers cannot be established', [
-  spec('LS-SPEC.8.7, LS-SPEC.11.1, LS-SPEC.11.3'),
+conformance('once over a derived relation takes the first fact derived, which a recomputed round certifies', [
+  spec('LS-SPEC.8.7, LS-SPEC.11.3'),
   args('--check-proof proof.js --goal "first(X)" program.jsonld'),
-  exit(2),
+  exit(0),
   file('program.jsonld', [
     '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
     '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
@@ -2262,5 +2274,27 @@ conformance('once over a derived relation with several answers cannot be establi
     'derived(q(A), [q(1), q(2)])',
     'called(first(A), [first(1)])',
     'called(q(B), [q(1), q(2)])',
+  ]),
+])
+
+conformance('a proof that lists derived facts out of the order derived fails, though its tables agree', [
+  spec('LS-SPEC.11.3'),
+  args('--check-proof proof.js --goal "first(X)" program.jsonld'),
+  exit(2),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [2]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "once", "args": [{"call": "q", "args": [{"@id": "var:X"}]}]}], "then": {"call": "first", "args": [{"@id": "var:X"}]}}',
+    ']}',
+  ]),
+  file('proof.js', [
+    'first(2)',
+    'step(q(2), clause(3), {X: 2}, [p(2)])',
+    'step(q(1), clause(3), {X: 1}, [p(1)])',
+    'derived(q(A), [q(2), q(1)])',
+    'called(first(A), [first(2)])',
+    'called(q(B), [q(2), q(1)])',
   ]),
 ])

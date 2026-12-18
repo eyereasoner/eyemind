@@ -1794,8 +1794,8 @@ A checked proof does not establish:
 The proof format cannot establish these results, so their proofs do not
 check:
 
-- a first answer or collection requiring uncertified answer order
-  ([Section 11.3](#113-answering-calls));
+- a first answer or collection requiring an answer order that is not
+  certified ([Section 11.3](#113-answering-calls));
 - a firing of a restricted rule with a guard
   ([Section 7.2](#72-variables-and-witnesses));
 - `compare/3` on terms that are not ground, since renaming a table need not
@@ -1866,13 +1866,55 @@ through the table of a tabled call: a cycle through one is the fixpoint of
 
 A table has **certified answer order** exactly when it is the table of a
 tabled call, whose order is that of its answers; when it has at most one
-distinct answer; or when its expansion consults no listing and every table
-it depends on has certified answer order. A search whose `once` or
-`findall`, or whose `findall_sorted` with a result that is not ground,
-consults a table without certified answer order cannot be established:
-support and closure do not establish the order in which forward facts were
-published. A `findall_sorted` of ground items depends on the solutions and
-how often each occurs, not on their order.
+distinct answer; or when every listing its expansion consults has certified
+order and every table it depends on has certified answer order. A search
+whose `once` or `findall`, or whose `findall_sorted` with a result that is
+not ground, consults a table without certified answer order cannot be
+established. A `findall_sorted` of ground items depends on the solutions
+and how often each occurs, not on their order.
+
+Support and closure do not show the order in which forward facts were
+published, so that order is shown by recomputing the rounds that published
+them. The **cone** of a relation that forward rules conclude is the
+smallest set of such relations that holds it and every such relation that
+a forward rule concluding a member concludes or calls in its body, inside
+controls included. A listing has **certified order** when the forward
+evaluation of its relation's cone, recomputed as follows, derives exactly
+the facts of the cone's listings, each listing in its order:
+
+- The forward rules with a head of a member run as
+  [Section 8.2](#82-forward-evaluation-and-witnesses) runs them: stratum by
+  stratum in increasing rank, in rounds until one derives nothing, the
+  rules of a round in clause order.
+- A rule searches its body ([Section 8.1](#81-goal-search)) over the facts
+  derived before it in its round. A goal of a member is answered by the
+  facts of its listing derived so far, in listing order, then by the
+  program's facts of its relation, in clause order; any other goal as
+  this section answers it from the certificate.
+- All of a rule's solutions are found before any is published. Each
+  solution's heads, its witnesses bound to their Skolem terms, are taken
+  in stated order; a head that is no member, or is identical to a fact
+  derived before or to a ground fact of the program, is skipped. Every
+  other head MUST be the next fact of its relation's listing not yet
+  derived.
+- Once the rounds of the highest stratum end, every fact of the cone's
+  listings MUST have been derived.
+
+No other forward rule concludes a fact these rules read, so these are the
+run's own rounds for the cone. Its listings, and the call tables the
+recomputation consults, are consulted by the search that needs the order.
+The order cannot be established when the program has rule templates, chain
+strata or inspection goals; when a rule of the cone is restricted; when a
+member is tabled, has a backward rule, or has a listed fact that is not
+ground; when a body calls a variable; or when a call table the
+recomputation consults depends on a listing, whose facts are those of the
+whole run rather than of that point.
+
+For example, with `fact(s(2), s(1))`, `implies(s(X), p(X))` and
+`implied_by(all(L), findall(X, p(X), L))`, the question `all(L)` is
+answered by `all([2, 1])`: the listing `derived(p(A), [p(2), p(1)])` has
+certified order, since the rule's one round derives `p(2)`, then `p(1)`. A
+proof whose listing, table and claims all hold `[1, 2]` instead fails.
 
 Every consulted listing MUST be closed. Each of its facts has its
 relation's name and arity and is ground, unless the program inspects source
@@ -2021,8 +2063,9 @@ collection over a relation the halt left unfinished cannot be established.
 ### 11.6 Nothing unused
 
 Every statement of a proof MUST be used by its check: each step followed by
-a replay, each call table consulted by a search, an expansion, a closure or
-a replay, and each listing consulted by one of those. A step, table or
+a replay, each call table consulted by a search, an expansion, a closure, a
+replay or the recomputation of an order, and each listing consulted by one
+of those. A step, table or
 listing the check does not use fails it, so a proof carries no unchecked
 evidence.
 

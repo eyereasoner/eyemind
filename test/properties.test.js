@@ -12,6 +12,9 @@
 //   programs, forward and backward, and every proof of it checks; leaving out
 //   a clause no derivation cites, or stating the clauses in another order,
 //   does not change the fixpoint.
+// - findall over the derived facts of random stratified programs gives them in
+//   the order a direct reading of the specification derives them in, and
+//   every proof, which must certify that order, checks.
 // - A random program that classic stratification rejects but chain
 //   stratification accepts has a stable model as its result, the same
 //   whatever the order of its rules or of rule applications, every proof of
@@ -413,6 +416,95 @@ function naiveModel({ facts, rules }) {
   while (forward.map(fire).some(Boolean));
   for (const name of ['b0', 'b1']) for (const rule of rules.filter((item) => item.head[0] === name)) fire(rule);
   return model;
+}
+
+// Whether two atoms of a random program unify, each renamed apart.
+function unifiable([nameA, argsA], [nameB, argsB]) {
+  if (nameA !== nameB) return false;
+  const bound = new Map();
+  const walk = (item) => {
+    while (bound.has(item)) item = bound.get(item);
+    return item;
+  };
+  const side = (tag, arg) => (RULE_VARIABLES.includes(arg) ? `${tag}:${arg}` : `'${arg}`);
+  return argsA.every((arg, i) => {
+    const a = walk(side('a', arg));
+    const b = walk(side('b', argsB[i]));
+    if (a === b) return true;
+    if (a.includes(':')) bound.set(a, b);
+    else if (b.includes(':')) bound.set(b, a);
+    else return false;
+    return true;
+  });
+}
+
+// The rank of each forward rule of a random program, as LS-SPEC Section 6.1
+// stratifies them: a body atom depends on each forward rule whose head
+// unifies with it, and a negated atom on the source facts it matches, one
+// rank up.
+function ruleRanks({ facts, rules }) {
+  const forward = rules.filter((rule) => rule.kind === 'implies');
+  const ranks = new Map(forward.map((rule) => [rule, 0]));
+  for (let changed = true; changed;) {
+    changed = false;
+    for (const rule of forward) {
+      let rank = rule.negated.some((atom) => facts.some((fact) => unifiable(atom, fact))) ? 1 : 0;
+      for (const atom of rule.body) {
+        for (const other of forward) if (unifiable(atom, other.head)) rank = Math.max(rank, ranks.get(other));
+      }
+      if (rank > ranks.get(rule)) {
+        ranks.set(rule, rank);
+        changed = true;
+      }
+    }
+  }
+  return ranks;
+}
+
+// The facts of f0 and f1 in the order a run derives them, read directly from
+// LS-SPEC Section 8.2: stratum by stratum, rounds until one adds nothing,
+// each rule in clause order finding all its solutions, its body searched
+// left to right over the facts in the order derived, before publishing them.
+function derivationOrder(generated) {
+  const ranks = ruleRanks(generated);
+  const derived = { f0: [], f1: [] };
+  const seen = new Set();
+  const tuples = (name) => (name.startsWith('e')
+    ? generated.facts.filter(([fact]) => fact === name).map(([, args]) => args) : derived[name]);
+  const solutions = (body, binding) => {
+    if (!body.length) return [binding];
+    const [[name, args], ...rest] = body;
+    const found = [];
+    for (const values of tuples(name)) {
+      const next = { ...binding };
+      if (args.every((arg, i) => {
+        if (!RULE_VARIABLES.includes(arg)) return arg === values[i];
+        next[arg] ??= values[i];
+        return next[arg] === values[i];
+      })) found.push(...solutions(rest, next));
+    }
+    return found;
+  };
+  for (const rank of [...new Set(ranks.values())].sort((a, b) => a - b)) {
+    for (let changed = true; changed;) {
+      changed = false;
+      for (const [rule, ruleRank] of ranks) {
+        if (ruleRank !== rank) continue;
+        const ground = (binding, args) => args.map((arg) => (RULE_VARIABLES.includes(arg) ? binding[arg] : arg));
+        const heads = solutions(rule.body, {})
+          .filter((binding) => !rule.negated.some(([name, args]) => tuples(name).some((values) => values.join(' ') === ground(binding, args).join(' '))))
+          .map((binding) => ground(binding, rule.head[1]));
+        for (const head of heads) {
+          const id = `${rule.head[0]} ${head.join(' ')}`;
+          if (seen.has(id)) continue;
+          seen.add(id);
+          derived[rule.head[0]].push(head);
+          changed = true;
+        }
+      }
+    }
+  }
+  return derived;
 }
 
 // The circular proof a forger would write for an atom that only a cycle of
@@ -955,6 +1047,26 @@ implies(implied_by(H, B), backward_rule(H, B))`);
     });
     assert.ok(left >= 50, `only ${left} uncited clauses left out`);
     assert.ok(complete >= 50, `only ${complete} proofs had their answers shown complete`);
+  },
+
+  'findall over derived facts takes the order LS-SPEC Section 8.2 derives them in, which their proof certifies'() {
+    let ordered = 0;
+    forSeeds(100, (r) => {
+      const generated = randomProgram(r);
+      const source = programText(generated);
+      const order = derivationOrder(generated);
+      const loaded = program(source);
+      const goals = ['findall(X, f1(X), L)', 'findall([X, Y], f0(X, Y), L)'];
+      const result = run(loaded, { goals, proof: true });
+      const quoted = (args) => args.map((arg) => `'${arg}'`);
+      assert.deepEqual(result.answers.map((answer) => write(readTerm(answer).args[2])),
+        [`[${order.f1.map((args) => quoted(args).join(', ')).join(', ')}]`,
+          `[${order.f0.map((args) => `[${quoted(args).join(', ')}]`).join(', ')}]`], source);
+      const report = checkProof(loaded, result.proof, { goals });
+      assert.ok(report.valid, `${JSON.stringify(report.failures)}\n${source}`);
+      if (order.f0.length > 1 || order.f1.length > 1) ordered++;
+    });
+    assert.ok(ordered >= 25 * SCALE, `only ${ordered} programs derived facts in an order that counts`);
   },
 
   'forward rules computing with bound inputs agree with a naive fixpoint and their answers check as complete'() {

@@ -270,8 +270,10 @@ export const tests = {
     assert.deepEqual(result.answers, ["q('c')", "q('a')", "q('b')", "sorted(['a', 'b', 'c'])"]);
     // A reordered sorted list is no answer.
     rejected(loaded, result.proof.replaceAll("['a', 'b', 'c']", "['b', 'a', 'c']"));
-    // The order-sensitive findall over the same derived facts cannot be certified.
-    throwsMatching(() => run(program(`${sorted}\nimplies(findall(X, q(X), L), plain(L))`), { proof: true }), /cannot certify/);
+    // The order-sensitive findall over the same derived facts takes the order
+    // derived, which recomputing their round certifies.
+    const plain = checked(`${sorted}\nimplies(findall(X, q(X), L), plain(L))`);
+    assert.ok(plain.result.answers.includes("plain(['c', 'a', 'b'])"));
     // Repeated solutions stay, and items equal up to variables keep their order.
     assert.deepEqual(run(program("fact(r(2), r(1), r(2))\nquery(findall_sorted(X, r(X), L))")).answers,
       ['findall_sorted(A, r(A), [1, 2, 2])']);

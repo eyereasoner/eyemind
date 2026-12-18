@@ -462,7 +462,11 @@ answer to every inner call from its table in the certificate. It checks
 each table the same way, so a wrong table shows up as a disagreement. It
 also requires every list of derived facts to be complete under the rules,
 so a missing fact shows up too, and it replays each recorded rule firing
-from scratch. Checker writes its report as a document as well:
+from scratch. When an answer depends on the order in which facts were
+derived, as a `findall` or a `once` over them does, Checker also reruns the
+rounds of the forward rules that derived them, over the listed facts, and
+requires each list to be in the order those rounds derive it. Checker
+writes its report as a document as well:
 
 ```js
 // Checked answers: these follow from the input program and are every answer of its questions.
@@ -498,9 +502,9 @@ The check fails and exits with code 2. Leaving out an answer fails in the
 same way, as does a step that cites the wrong clause or a step that the
 check never uses. Checker never asks Mind to fill a gap. eyemind checks
 every proof before it gives it to you, and when the proof format cannot
-certify a result, for instance because the result depends on the order in
-which facts were derived, eyemind refuses to give a proof rather than hand
-you one that has not been checked.
+certify a result, for instance because it rests on a `restricted` firing,
+eyemind refuses to give a proof rather than hand you one that has not been
+checked.
 [Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking)
 
 ### Questions, halts and limits
@@ -514,9 +518,9 @@ it stops with an error rather than returning a partial answer.
 
 The proof format does not certify results that it cannot establish:
 
-- a first answer or a collection whose order rests on derived facts with
-  more than one answer, since a listing does not record the order in which
-  facts were derived;
+- a first answer or a collection whose order rests on derived facts that
+  rule templates, chain strata, inspection, `restricted` rules, tabled
+  calls or backward rules over derived facts help derive;
 - a `restricted` firing with a guard, since its witness depends on which
   facts were known when it fired;
 - `compare/3` on terms that are not ground;

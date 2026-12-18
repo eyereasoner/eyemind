@@ -238,8 +238,26 @@ export const tests = {
     invalid(document.replaceAll("'late'", "'early'").replace("unify('early', 'early')", "unify('early', 'late')"), null, source);
   },
 
-  'a first answer or collection whose order rests on derived facts cannot be certified'() {
-    throwsMatching(() => run(program('fact(a(1), a(2))\nimplies(a(X), b(X))\nimplies(findall(X, b(X), L), all(L))'), { proof: true }), /cannot certify/);
+  'a first answer or collection whose order rests on derived facts is certified by recomputing their rounds'() {
+    const source = program('fact(a(2), a(1))\nimplies(a(X), b(X))\nimplies(findall(X, b(X), L), all(L))');
+    const result = run(source, { proof: true });
+    assert.deepEqual(result.answers, ['b(2)', 'b(1)', 'all([2, 1])']);
+    assert.ok(result.proofReport.valid);
+    // A listing, table, steps and claims that all agree on another order fail.
+    const swapped = result.proof.replaceAll('[b(2), b(1)]', '[b(1), b(2)]').replaceAll('[2, 1]', '[1, 2]')
+      .replace('b(2)\nb(1)\n', 'b(1)\nb(2)\n')
+      .replace('step(b(2), clause(3), {X: 2}, [a(2)])\nstep(b(1), clause(3), {X: 1}, [a(1)])',
+        'step(b(1), clause(3), {X: 1}, [a(1)])\nstep(b(2), clause(3), {X: 2}, [a(2)])');
+    assert.notEqual(swapped, result.proof);
+    invalid(swapped, /derived facts of b\/1 are not in the order derived/, source);
+    // A first answer over derived facts is the first one derived.
+    const first = run(program('fact(a(2), a(1))\nimplies(a(X), b(X))\nimplies(once(b(X)), first(X))'), { proof: true });
+    assert.deepEqual(first.answers, ['b(2)', 'b(1)', 'first(2)']);
+    assert.ok(first.proofReport.valid);
+    // A backward rule over derived facts answers with the facts of the whole
+    // run, not of the round that consults it, so that order is not certified.
+    throwsMatching(() => run(program('fact(s(2), s(1))\nimplies(s(X), p(X))\nimplied_by(r(X), p(X))\nimplies(r(X), q(X))\n' +
+      'implies(findall(X, q(X), L), all(L))'), { proof: true }), /cannot certify/);
     // With one answer, the order cannot matter.
     assert.ok(run(program('fact(a(1))\nimplies(a(X), b(X))\nimplies(findall(X, b(X), L), all(L))'), { proof: true }).proofReport.valid);
     // A sorted collection of ground items does not depend on their order.

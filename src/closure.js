@@ -10,8 +10,11 @@
 // no forward rule derives a fact of that relation the listing leaves out; its
 // facts' own firings are replayed separately. Nothing is searched for.
 //
-// The order of derived facts cannot be checked this way, so a collection or
-// a once/1 whose answers rest on a listing cannot be established.
+// Closure does not show the order in which facts were derived. When a
+// collection or a once/1 needs that order, the forward rounds of the relations
+// it rests on are recomputed over the listings, each body searched over the
+// facts listed before that point, and must publish the listed facts in their
+// listed order (orderedListing).
 //
 // The table of a call to a tabled relation holds its answers once each, in
 // the standard order, so its order never rests on a listing, and tables may
@@ -20,6 +23,7 @@
 // replay shows (fidelity.js).
 import { PRIMITIVE_KEYS, isWhenGround, primitive, waits } from './builtins.js';
 import { freshClause, sameVariant, text, variant } from './common.js';
+import { subgoals } from './goals.js';
 import { INSPECTION_KEYS } from './inspection.js';
 import { bucketEntries, positionIndexes } from './program.js';
 import { Lettering, write } from './writer.js';
@@ -80,6 +84,34 @@ export function plainGenerators(program, clause) {
   });
 }
 
+// No tables whose order must be certified, and no evidence for one.
+const NO_EVIDENCE = Object.freeze([]);
+
+// Binds a rule's witnesses to the Skolem terms a forward round gives them
+// for the solution in env (LS-SPEC Section 8.2); witnesses holds their names
+// in the renamed rule.
+function skolemize(rule, head, names, witnesses, env) {
+  const values = [];
+  for (const variable of variables(head).values()) {
+    if (witnesses.has(variable.name)) continue;
+    const value = copyResolved(variable, env);
+    if (!isGround(value)) throw new Unsettled();
+    values.push(value);
+  }
+  const firing = listFromItems(values);
+  for (const name of rule.witnessNames) unify(names.get(name), new Struct('skolem', [BigInt(rule.id), name, firing]), env);
+}
+
+// The relations a goal calls, those inside controls included; a variable
+// called as a goal is unsettled, since its relation is not known.
+function calledKeys(goal, out = new Set()) {
+  if (goal instanceof Var) throw new Unsettled();
+  const inner = subgoals(goal);
+  if (inner !== null) for (const part of inner) calledKeys(part, out);
+  else if (isCallable(goal)) out.add(key(goal));
+  return out;
+}
+
 // Adds the tables and listings an outcome of answers() consulted to used,
 // { tables, listings }: those it lists, and those of its summaries. A
 // summary merged before is skipped with everything below it, so calls that
@@ -118,6 +150,9 @@ export class Settler {
     this.listings = new Map();
     this.serial = 0;
     this.variant = (term) => variant(term, true);
+    // While forward rounds are recomputed: the number of listed facts of each
+    // relation derived so far (orderedListing).
+    this.state = null;
   }
 
   // A check repeatedly consults the same source relations in a fixed program.
@@ -157,12 +192,18 @@ export class Settler {
       // summaries; any other is walked below, to say what fails.
       this.checkInOrder(root);
       const summaries = [...root.tables].map((item) => this.summary(`t:${item}`));
-      if (summaries.every((item) => item.sound) && [...root.ordered].every((item) => this.exactness.get(item))) {
+      let evidence = null;
+      if (summaries.every((item) => item.sound)) {
+        const orders = summaries.some((item) => item.orders.length) ? [...root.ordered, ...summaries.flatMap((item) => item.orders)] : root.ordered;
+        evidence = this.certifyOrder(orders);
+      }
+      if (Array.isArray(evidence)) {
+        const all = [...summaries, ...evidence];
         const listings = new Set();
-        for (const item of summaries) for (const goalKey of item.listings) listings.add(goalKey);
-        const inspected = root.inspected || summaries.some((item) => item.inspected);
-        const tabled = summaries.some((item) => item.tabled);
-        return { ...outcome, listings: [...listings], summaries, inspected, tabled, answers: found };
+        for (const item of all) for (const goalKey of item.listings) listings.add(goalKey);
+        const inspected = root.inspected || all.some((item) => item.inspected);
+        const tabled = all.some((item) => item.tabled);
+        return { ...outcome, listings: [...listings], summaries: all, inspected, tabled, answers: found };
       }
     }
     let unsettled = false;
@@ -200,7 +241,18 @@ export class Settler {
     }
     if (root.inspected) outcome.inspected = true;
     if (outcome.failures.length || outcome.failed) return { ...outcome, status: 'failed' };
-    if (unsettled || [...ordered].some((item) => !this.exactness.get(item))) return { ...outcome, status: 'unsettled' };
+    const evidence = unsettled ? null : this.certifyOrder(ordered);
+    if (evidence?.failure) {
+      outcome.failures.push([evidence.failure, call]);
+      return { ...outcome, status: 'failed' };
+    }
+    if (evidence === null) return { ...outcome, status: 'unsettled' };
+    // The listings and tables that certify an order are consulted as well.
+    outcome.summaries = evidence;
+    for (const item of evidence) for (const goalKey of item.listings) listings.add(goalKey);
+    outcome.listings = [...listings];
+    if (evidence.some((item) => item.inspected)) outcome.inspected = true;
+    if (evidence.some((item) => item.tabled)) outcome.tabled = true;
     return { ...outcome, answers: found };
   }
 
@@ -285,9 +337,20 @@ export class Settler {
       let sound = [...children].every((child) => child.sound) &&
         entries.every((entry) => entry.failure === null && !entry.unsettled && entry.reliance !== null);
       if (sound && this.checkDependencies(tables) !== null) sound = false;
-      if (sound) sound = entries.every((entry) => [...entry.reliance.ordered].every((item) => this.exactness.get(item)));
+      // The tables whose answer order counts and is not certified without
+      // derived facts: certifyOrder decides them, outside this walk.
+      let orders = NO_EVIDENCE;
+      if (sound) {
+        let pending = null;
+        for (const entry of entries) {
+          for (const item of entry.reliance.ordered) if (!this.exactness.get(item)) (pending ??= new Set()).add(item);
+        }
+        for (const child of children) for (const item of child.orders) (pending ??= new Set()).add(item);
+        if (pending !== null) orders = [...pending];
+      }
       const result = {
         tables,
+        orders,
         children: [...children],
         listings,
         inspected: members.some((node, i) => node.startsWith('t:') && entries[i].reliance?.inspected) ||
@@ -368,6 +431,8 @@ export class Settler {
         if (unify(goal, freshTerm(source.term, `inspect${++this.serial}`), env)) yield;
         env.undo(mark);
       }
+    } else if (this.state !== null && this.state.has(goalKey)) {
+      yield* this.prefix(goal, env, goalKey);
     } else if (this.factsOnly(goalKey)) {
       // Facts alone are scanned where they stand, with no table needed.
       yield* this.expand(goal, env, reliance);
@@ -376,7 +441,15 @@ export class Settler {
       const callKey = this.variant(call);
       let entry = this.tables.get(callKey);
       if (entry === undefined) {
-        const answers = this.source.answers(call);
+        // A table holds the answers of the whole run, not of a point in it.
+        const state = this.state;
+        this.state = null;
+        let answers;
+        try {
+          answers = this.source.answers(call);
+        } finally {
+          this.state = state;
+        }
         if (answers === null) throw new Unsettled();
         entry = { call, answers, checked: false, failure: null, subject: call, unsettled: false, reported: false, reliance: null };
         this.tables.set(callKey, entry);
@@ -611,19 +684,7 @@ export class Settler {
     const env = new Env();
     for (const _ of this.solveAll(body, 0, env, reliance)) { // eslint-disable-line no-unused-vars
       const mark = env.mark();
-      if (witnesses.size) {
-        const values = [];
-        for (const variable of variables(head).values()) {
-          if (witnesses.has(variable.name)) continue;
-          const value = copyResolved(variable, env);
-          if (!isGround(value)) throw new Unsettled();
-          values.push(value);
-        }
-        const firing = listFromItems(values);
-        for (const name of rule.witnessNames) {
-          unify(names.get(name), new Struct('skolem', [BigInt(rule.id), name, firing]), env);
-        }
-      }
+      if (witnesses.size) skolemize(rule, head, names, witnesses, env);
       for (const item of heads) {
         const conclusion = copyResolved(item, env);
         // Only a program that inspects source rules derives patterns; whether
@@ -636,6 +697,187 @@ export class Settler {
       env.undo(mark);
     }
     return null;
+  }
+
+  // The evidence that each table of items has certified answer order
+  // (LS-SPEC Section 11.3): an array; null when it cannot be established;
+  // { failure } when a listing is not in the order derived. A table has it when it does without
+  // derived facts (checkDependencies), or when every listing its expansion
+  // reads has certified order and so does every table it depends on. The
+  // evidence is the summaries of the listings and tables that certified the
+  // listings' order, which an outcome consults with its own.
+  certifyOrder(items) {
+    let open = false;
+    for (const item of items) {
+      if (!this.exactness.get(item)) {
+        open = true;
+        break;
+      }
+    }
+    if (!open) return NO_EVIDENCE;
+    const evidence = [];
+    const seen = new Set();
+    const visited = new Set();
+    const pending = [...items];
+    while (pending.length) {
+      const item = pending.pop();
+      if (visited.has(item) || this.exactness.get(item)) continue;
+      visited.add(item);
+      const entry = this.tables.get(item);
+      if (!entry || entry.reliance === null) return null;
+      for (const goalKey of entry.reliance.listings) {
+        const order = this.orderedListing(goalKey);
+        if (order.failure !== null) return { failure: order.failure };
+        if (!order.ordered) return null;
+        for (const node of order.consulted) {
+          if (seen.has(node)) continue;
+          seen.add(node);
+          const summary = this.summary(node);
+          // A table a recomputation consults holds the answers of the whole
+          // run, so it may not rest on derived facts, which change during it.
+          if (!summary.sound || (node.startsWith('t:') && summary.listings.size)) return null;
+          evidence.push(summary);
+          pending.push(...summary.orders);
+        }
+      }
+      pending.push(...entry.reliance.tables);
+    }
+    return evidence;
+  }
+
+  // Whether the facts listed for a relation are in the order the run derived
+  // them: { ordered, consulted, failure }, consulted the listings ('l:') and
+  // tables ('t:') the recomputation read. Decided once for all the relations
+  // of one recomputation.
+  orderedListing(goalKey) {
+    const orders = this.orders ??= new Map();
+    if (orders.has(goalKey)) return orders.get(goalKey);
+    // A relation met again while its own order is recomputed is not ordered.
+    orders.set(goalKey, { ordered: false, consulted: [], failure: null });
+    let result;
+    try {
+      result = this.recompute(goalKey);
+    } catch (error) {
+      if (!(error instanceof Unsettled || error instanceof EyemindError)) {
+        // Decided again once whatever interrupted it is dealt with.
+        orders.delete(goalKey);
+        throw error;
+      }
+      result = { ordered: false, consulted: [], failure: null, relations: [goalKey] };
+    }
+    for (const relation of result.relations) orders.set(relation, result);
+    return result;
+  }
+
+  // Recompute the forward evaluation of a relation and of every derived
+  // relation the rules concluding them read, stratum by stratum and round by
+  // round as LS-SPEC Section 8.2 runs it: each rule in clause order searches
+  // the facts derived before it in that round, all its solutions are found
+  // before any is published, and each conclusion that is new must be the
+  // next listed fact of its relation. Rounds of a stratum end with one that
+  // derives nothing, and every listed fact must have been derived. Other
+  // relations derive nothing these relations read, so these are the run's
+  // own rounds for them. Not established: templates, restricted rules, chain
+  // strata, inspection, and relations with backward rules or tabled calls.
+  recompute(goalKey) {
+    const program = this.program;
+    if (program.layered || program.hasTemplates || program.inspectionEnabled) throw new Unsettled();
+    const relations = new Set([goalKey]);
+    const rules = new Set();
+    for (const pending = [goalKey]; pending.length;) {
+      const relation = pending.pop();
+      for (const rule of program.forward) {
+        if (rules.has(rule) || !rule.plainHeads.some((head) => isCallable(head) && key(head) === relation)) continue;
+        if (rule.restricted || rule.guard !== null || rule.parentId !== null || rule.templates.length || rule.captures !== null) throw new Unsettled();
+        rules.add(rule);
+        const read = new Set(rule.plainHeads.filter((head) => isCallable(head)).map((head) => key(head)));
+        for (const goal of rule.body) calledKeys(goal, read);
+        for (const item of read) {
+          if (this.derivedKeys.has(item) && !relations.has(item)) {
+            relations.add(item);
+            pending.push(item);
+          }
+        }
+      }
+    }
+    for (const relation of relations) {
+      if (program.tabled.has(relation) || (program.groups.get(relation) || []).some((clause) => clause.body.length || clause.parentId !== null)) throw new Unsettled();
+    }
+    const listed = new Map([...relations].map((relation) => [relation, this.listing(relation)]));
+    if ([...listed.values()].some((entry) => !entry.ground)) throw new Unsettled();
+    const failed = (failure) => ({ ordered: false, consulted: [], failure, relations: [...relations] });
+    const counts = new Map([...relations].map((relation) => [relation, 0]));
+    const published = new Set();
+    const reliance = new Reliance();
+    const strata = new Map();
+    for (const rule of program.forward) {
+      if (!rules.has(rule)) continue;
+      const rank = program.strata.get(rule.id) || 0;
+      if (!strata.has(rank)) strata.set(rank, []);
+      strata.get(rank).push(rule);
+    }
+    for (const rank of [...strata.keys()].sort((a, b) => a - b)) {
+      for (let changed = true; changed;) {
+        changed = false;
+        for (const rule of strata.get(rank)) {
+          const [head, body, names] = freshClause(rule, `order${++this.serial}`);
+          const witnesses = new Set(rule.witnessNames.map((name) => names.get(name).name));
+          const env = new Env();
+          const found = [];
+          this.state = new Map(counts);
+          try {
+            for (const _ of this.solveAll(body, 0, env, reliance)) { // eslint-disable-line no-unused-vars
+              const mark = env.mark();
+              if (witnesses.size) skolemize(rule, head, names, witnesses, env);
+              found.push(...flattenConjunction(copyResolved(head, env)));
+              env.undo(mark);
+            }
+          } finally {
+            this.state = null;
+          }
+          for (const conclusion of found) {
+            if (!isCallable(conclusion) || !relations.has(key(conclusion))) continue;
+            const id = identity(conclusion);
+            if (published.has(id) || program.groundFactKeys.has(id)) continue;
+            const relation = key(conclusion);
+            const facts = listed.get(relation).facts;
+            const at = counts.get(relation);
+            if (at >= facts.length || identity(facts[at]) !== id) {
+              const [derived, listing] = shown(conclusion, facts[at] ?? 'nothing');
+              return failed(`derived facts of ${relation} are not in the order derived: clause ${rule.id} derives ${derived} where the listing has ${listing}`);
+            }
+            counts.set(relation, at + 1);
+            published.add(id);
+            changed = true;
+          }
+        }
+      }
+    }
+    for (const [relation, entry] of listed) {
+      if (counts.get(relation) < entry.facts.length) {
+        return failed(`derived facts of ${relation} list ${shown(entry.facts[counts.get(relation)])}, which no forward round derives`);
+      }
+    }
+    const consulted = [...[...relations].map((relation) => `l:${relation}`), ...[...reliance.tables].map((item) => `t:${item}`)];
+    return { ordered: true, consulted, failure: null, relations: [...relations] };
+  }
+
+  // A goal of a relation whose rounds are being recomputed, answered as the
+  // search at that point of the run answers it: the facts derived so far, in
+  // the order derived, then the program's facts in clause order.
+  * prefix(goal, env, goalKey) {
+    const mark = env.mark();
+    const facts = this.listings.get(goalKey).facts;
+    const count = this.state.get(goalKey);
+    for (let i = 0; i < count; i++) {
+      if (unify(goal, facts[i], env)) yield;
+      env.undo(mark);
+    }
+    for (const clause of this.program.groups.get(goalKey) || []) {
+      const [head] = freshClause(clause, `clause${++this.serial}`);
+      if (unify(goal, head, env)) yield;
+      env.undo(mark);
+    }
   }
 
   // Whether a table is that of a call to a tabled relation.
