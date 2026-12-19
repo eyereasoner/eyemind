@@ -6,13 +6,14 @@
 //   .js and standard input   a Logic Script (LS) program
 //   .ttl .trig .nt .nq       RDF 1.2 data, and RDF/XML (.rdf), JSON-LD
 //   .rdf .jsonld .ndjson     (.jsonld), NDJSON-LD logs (.ndjson) and Jelly
-//   .jelly                   (.jelly): with a program, rdf(S, P, O, G) facts;
+//   .jelly .yamlld           (.jelly) and, as an experimental extension,
+//                            YAML-LD (.yamlld): with a program, rdf(S, P, O, G) facts;
 //                            with an N3 document, default triples and
 //                            graph:content formulas for named graphs; with a
 //                            rule set, its base graph
 //   .n3                      Notation3, compiled to an LS program
 //   .srl                     a SPARQL 1.2 RL rule set, compiled to one
-//   .jsonld                     Logic Script files or RDF data
+//   .jsonld .yamlld          Logic Script files or RDF data
 //   .rq                      a SPARQL 1.2 query, compiled to one over the
 //                            dataset of the RDF inputs
 //   .ru                      a SPARQL Update request over the RDF inputs
@@ -31,6 +32,7 @@ import { EyemindError, Struct, identity, isGround } from './terms.js';
 import { loadSources } from './lang.js';
 import { readTerms } from './reader.js';
 import { DEFAULT_GRAPH, extensionOf, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
+import { isYamlMessageLog, yamlLdJson } from './yaml.js';
 import { resultToN3, compileSources, readN3Data } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
 import { compileJsonLdRules, graphTermWriter, programJson, lsJsonCatalogue, LS_JSONLD, LS_JSONLD_CONTEXT, LS_JSONLD_CONTEXT_URL, LS_JSONLD_GRAPH_TERMS, LS_JSONLD_RDF_CHECKS, logicalAnswer, orderedLsJsonDataset } from './jsonld-rules.js';
@@ -138,6 +140,8 @@ function outputContract(text, name, io, base) {
 export function isLog(text, name) {
   const format = rdfMessageFormat(name);
   if (format === 'ndjson-ld') return true;
+  // A YAML-LD stream of several documents, one message each.
+  if (format === 'yaml-ld') return isYamlMessageLog(text);
   if (format === 'jelly') return isJellyMessages(text);
   return isRdfMessageLog(text);
 }
@@ -171,9 +175,23 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   }
   const options = { owl2rl, qudt, skos, shacl }, profiles = RDF_PROFILES.filter((p) => options[p]);
   const switches = profiles.map((p) => '--' + p).join(' ');
-  const kinds = inputs.map(([text, name]) => messageInputs?.has(name) ||
+  // A YAML-LD program is read as the JSON-LD document its YAML represents.
+  const yamlPrograms = new Set();
+  inputs = inputs.map(([text, name], k) => {
+    if (rdfFormat(name) !== 'yaml-ld' || messageInputs?.has(name) || isYamlMessageLog(text)) return [text, name];
+    let json;
+    try {
+      json = yamlLdJson(text);
+    } catch (error) {
+      throw new EyemindError(`${name}: ${error.message}`);
+    }
+    if (!isProgramDocument(json)) return [text, name];
+    yamlPrograms.add(k);
+    return [json, name];
+  });
+  const kinds = inputs.map(([text, name], k) => messageInputs?.has(name) ||
     (inputKind(name) === 'n3' && isRdfMessageLog(text)) ? 'rdf'
-    : (rdfFormat(name) === 'json-ld' || name === '<stdin>') && isProgramDocument(text) ? 'ls-jsonld' : inputKind(name));
+    : (rdfFormat(name) === 'json-ld' || name === '<stdin>' || yamlPrograms.has(k)) && isProgramDocument(text) ? 'ls-jsonld' : inputKind(name));
   const unsupported = kinds.findIndex((kind, k) => kind === null && !((odrl || profiles.length) && inputs[k][1] === '<stdin>'));
   if (unsupported !== -1) throw notAProgram(inputs[unsupported][1]);
   const baseOf = (name) => base ?? io?.fileIri?.(name) ?? null;

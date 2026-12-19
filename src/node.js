@@ -13,7 +13,7 @@ const isUrl = (name) => /^https?:\/\//i.test(name);
 // The media types an input URL without an extension is asked for, most
 // preferred first.
 const ACCEPT = 'text/turtle, application/trig;q=0.9, application/n-triples;q=0.9, application/n-quads;q=0.9, ' +
-  'application/ld+json;q=0.8, application/rdf+xml;q=0.8, text/n3;q=0.7, */*;q=0.1';
+  'application/ld+json;q=0.8, application/rdf+xml;q=0.8, text/n3;q=0.7, application/ld+yaml;q=0.6, */*;q=0.1';
 
 // The inputs read from URLs in this run, each fetched once: its text and the
 // URL it was finally served from, the base of its relative IRIs.

@@ -7,6 +7,7 @@ import { rdfTermToN3 } from './n3.js';
 import { termToEyemind, tripleToEyemind } from './n3-writer.js';
 import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
+import { YamlDocumentSplitter, yamlLdJson } from './yaml.js';
 
 export const MESSAGE_NS = 'https://eyereasoner.github.io/eyemind/vocab/message#';
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
@@ -39,7 +40,7 @@ function trivia(s, at, final) {
 // context are retained; onMessage runs before reading any further input.
 export class RdfMessageReader {
   constructor({ format = 'trig', base = null, scope = 'messages', onMessage = () => {}, probe = false, loadDocument = null } = {}) {
-    if (!['turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'ndjson-ld', 'jelly'].includes(format)) throw new EyemindError(`RDF Messages do not support the format ${format}`);
+    if (!['turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'ndjson-ld', 'jelly', 'yaml-ld'].includes(format)) throw new EyemindError(`RDF Messages do not support the format ${format}`);
     this.format = format;
     this.loadDocument = loadDocument;
     this.context = undefined;
@@ -61,6 +62,8 @@ export class RdfMessageReader {
     this.stopped = false;
     this.hasPayload = false;
     this.directive = false;
+    // A YAML-LD log: one message per YAML document of the stream.
+    this.yaml = format === 'yaml-ld' ? new YamlDocumentSplitter((text) => this.yamlDocument(text)) : null;
   }
 
   write(text) {
@@ -74,11 +77,12 @@ export class RdfMessageReader {
     this.buffer += text;
     // An RDF/XML log is one XML document, and a Jelly stream is read whole.
     if (this.format === 'rdf-xml' || this.format === 'jelly') return;
-    if (this.format === 'ndjson-ld') {
+    if (this.format === 'ndjson-ld' || this.yaml) {
       for (let end = this.buffer.indexOf('\n'); end >= 0 && !this.stopped; end = this.buffer.indexOf('\n')) {
-        const line = this.buffer.slice(0, end);
+        const line = this.buffer.slice(0, end).replace(/\r$/, '');
         this.buffer = this.buffer.slice(end + 1);
-        this.ndjsonLine(line.replace(/\r$/, ''));
+        if (this.yaml) this.yaml.line(line);
+        else this.ndjsonLine(line);
       }
       return;
     }
@@ -113,6 +117,12 @@ export class RdfMessageReader {
     }
     if (this.format === 'ndjson-ld') {
       if (this.buffer !== '') this.ndjsonLine(this.buffer.replace(/\r$/, ''));
+      this.buffer = '';
+      return;
+    }
+    if (this.yaml) {
+      if (this.buffer !== '') this.yaml.line(this.buffer.replace(/\r$/, ''));
+      this.yaml.flush();
       this.buffer = '';
       return;
     }
@@ -163,6 +173,23 @@ export class RdfMessageReader {
     let quads = [];
     try {
       if (document) quads = parseRdf(JSON.stringify(document), { format: 'json-ld', base: this.base, scope: `${this.scope}#message${number}`, loadDocument: this.loadDocument }).quads;
+    } catch (error) {
+      throw new EyemindError(`RDF Message Log message ${number}: ${error.message}`);
+    }
+    this.isLog = true;
+    this.stopped = this.onMessage({ quads, prefixes: {}, base: this.base, index: ++this.index }) === false;
+  }
+
+  // A document of a YAML-LD log, an experimental extension: one message, as
+  // the JSON-LD document it represents, with its own context.
+  // https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld
+  yamlDocument(text) {
+    if (this.stopped) return;
+    const number = this.index + 1;
+    let quads = [];
+    try {
+      const json = yamlLdJson(text);
+      if (json !== 'null') quads = parseRdf(json, { format: 'json-ld', base: this.base, scope: `${this.scope}#message${number}`, loadDocument: this.loadDocument }).quads;
     } catch (error) {
       throw new EyemindError(`RDF Message Log message ${number}: ${error.message}`);
     }

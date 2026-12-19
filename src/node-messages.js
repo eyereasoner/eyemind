@@ -7,6 +7,7 @@ import { rdfMessageFormat } from './formats.js';
 import { rdfFormat, servedAs } from './rdf.js';
 import { RdfMessageReader } from './messages.js';
 import { isJellyMessages } from './jelly.js';
+import { YamlLogProbe } from './yaml.js';
 
 const remote = (name) => /^https?:/.test(name);
 
@@ -15,7 +16,8 @@ async function messageFile(name) {
   if (/\.js$/i.test(name)) return false;
   if (rdfMessageFormat(name) === 'ndjson-ld') return true;
   if (rdfMessageFormat(name) === 'jelly') return isJellyMessages(readFileSync(name));
-  const probe = new RdfMessageReader({ probe: true });
+  // A YAML-LD stream is a log once a second document opens.
+  const probe = rdfMessageFormat(name) === 'yaml-ld' ? new YamlLogProbe() : new RdfMessageReader({ probe: true });
   for await (const text of createReadStream(name, { encoding: 'utf8' })) {
     probe.write(text);
     if (probe.isLog) return true;
@@ -64,7 +66,7 @@ async function remoteInput(name) {
   const chunks = source.body[Symbol.asyncIterator]();
   const seen = [];
   let isLog = source.format === 'jelly' || source.format === 'ndjson-ld' ? true : /\.js$/i.test(new URL(name).pathname) ? false : null;
-  const probe = new RdfMessageReader({ probe: true });
+  const probe = source.format === 'yaml-ld' || rdfFormat(name) === 'yaml-ld' ? new YamlLogProbe() : new RdfMessageReader({ probe: true });
   while (isLog === null) {
     const { value, done } = await chunks.next();
     if (done) {
@@ -99,7 +101,7 @@ export async function streamMessages(request, io) {
       } else if (await messageFile(name)) logs.push({ name, index });
       else inputs.push([name, io.readFile(name)]);
     }
-    if (!logs.length) throw new Error('--stream-messages needs an RDF Message Log: VERSION "*-messages", an rdfm:MessageLog in RDF/XML, NDJSON-LD (.ndjson), or Jelly messages');
+    if (!logs.length) throw new Error('--stream-messages needs an RDF Message Log: VERSION "*-messages", an rdfm:MessageLog in RDF/XML, NDJSON-LD (.ndjson), Jelly messages, or several YAML-LD documents (.yamlld)');
     for (const { name, index, source: opened } of logs) {
       const source = opened ?? await openSource(name);
       const scope = request.scope(name, index);

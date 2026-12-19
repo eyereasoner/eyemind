@@ -23,6 +23,7 @@ Forward rules run to a fixpoint.
 Files and URLs are read by extension, a URL without one by its media type:
 .jsonld as LS (type Program) or RDF data, .ttl, .trig, .nt, .nq,
 .rdf (RDF/XML), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF data,
+.yamlld as YAML-LD, like .jsonld (experimental; several documents are a log),
 .n3 as Notation3, .srl as SPARQL RL, .rq as a SPARQL
 query, .le as Logical English in its declared language, and .pl as Prolog.
 eyemind loads the statements in a Logic Script file into a program. It compiles
@@ -251,7 +252,7 @@ function runMessageStream(parsed, argv, shapes, io) {
   // Node supplies the incremental file/HTTP implementation instead.
   const sources = files.map((name, index) => ({ name, index, text: readSource(name, io) }));
   const logs = sources.filter(({ name, text }) => isLog(text, name));
-  if (!logs.length) throw new UsageError('--stream-messages needs an RDF Message Log: VERSION "*-messages", an rdfm:MessageLog in RDF/XML, NDJSON-LD (.ndjson), or Jelly messages');
+  if (!logs.length) throw new UsageError('--stream-messages needs an RDF Message Log: VERSION "*-messages", an rdfm:MessageLog in RDF/XML, NDJSON-LD (.ndjson), Jelly messages, or several YAML-LD documents (.yamlld)');
   const inputs = sources.filter((source) => !logs.includes(source)).map(({ name, text }) => [name, text]);
   for (const { name, text, index } of logs) {
     let code = 0;

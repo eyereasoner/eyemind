@@ -27,18 +27,20 @@ import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
 import { CDT_LIST, CDT_MAP, exportCdtLexical, importCdtLexical } from './cdt.js';
 import { XSD } from './namespaces.js';
+import { yamlLdJson } from './yaml.js';
 
 const RDF_TYPE = `${RDF_NS}type`;
 export const DEFAULT_GRAPH = 'default_graph';
 
 const FORMATS = { ttl: 'turtle', turtle: 'turtle', trig: 'trig', nt: 'n-triples', ntriples: 'n-triples', nq: 'n-quads', nquads: 'n-quads',
-  rdf: 'rdf-xml', rdfxml: 'rdf-xml', jsonld: 'json-ld', ndjson: 'ndjson-ld', jelly: 'jelly' };
+  rdf: 'rdf-xml', rdfxml: 'rdf-xml', jsonld: 'json-ld', ndjson: 'ndjson-ld', jelly: 'jelly', yamlld: 'yaml-ld' };
 
 // The media types a server can give for a URL whose path has no extension,
 // and the extension each stands for.
 const MEDIA_TYPES = { 'text/turtle': 'ttl', 'application/trig': 'trig', 'application/n-triples': 'nt', 'application/n-quads': 'nq',
   'application/rdf+xml': 'rdf', 'application/ld+json': 'jsonld', 'application/x-ndjson': 'ndjson', 'application/x-jelly-rdf': 'jelly',
-  'text/n3': 'n3', 'application/sparql-query': 'rq', 'application/sparql-update': 'ru' };
+  'text/n3': 'n3', 'application/sparql-query': 'rq', 'application/sparql-update': 'ru',
+  'application/ld+yaml': 'yamlld', 'application/rdfm+yaml': 'yamlld' };
 const served = new Map();
 
 // Record the media type a URL was served as, for a URL whose path names no
@@ -105,6 +107,8 @@ function parseRdfData(text, { format = 'turtle', base = null, scope = 'rdf', ...
     if (format === 'rdf-xml') return parseRdfXml(text, { base, scope, graph: DEFAULT_GRAPH, literal: (...args) => cdtScoped(xmlLiteralTerm(...args), scope) });
     if (format === 'ndjson-ld') throw new SyntaxError('an NDJSON-LD log is read with parseRdfMessages, which keeps its messages apart');
     if (format === 'json-ld') return { quads: neutralToTerms(jsonLdToRdf(text, { ...jsonld, base }), scope), prefixes: {}, base };
+    // YAML-LD, an experimental extension, is the JSON-LD document its YAML represents.
+    if (format === 'yaml-ld') return { quads: neutralToTerms(jsonLdToRdf(yamlLdJson(text), { ...jsonld, base }), scope), prefixes: {}, base };
     checkRdfSyntax(text, format);
     assertRdf12SurfaceSyntax(text, format);
     // TriG graph blocks reach the parser as triples of a predicate no document

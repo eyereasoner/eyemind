@@ -98,7 +98,10 @@ goals, and keep error messages specific and user-facing text direct.
     writes Jelly, with its own Protocol Buffers wire format, and reads its
     files as one character per byte. `rdfc.js` canonicalizes RDF datasets with
     RDFC-1.0, and `entailment.js` decides simple, RDF and RDFS entailment between
-    graphs, with recognized datatypes.
+    graphs, with recognized datatypes. `yaml.js`, an experimental extension, reads
+    YAML-LD (`.yamlld`) as the JSON text of the JSON-LD documents its YAML 1.2
+    represents, by the YAML-LD 1.0 Working Draft, and splits a stream of several
+    documents into the messages of an RDF Message Log.
     `n3.js`, `n3-parser.js`, `n3-builtins.js`,
     `n3-writer.js`, `n3-documents.js`: Notation3 compiled to a program.
     `messages.js`: incremental RDF Message parsing, NDJSON-LD logs included,

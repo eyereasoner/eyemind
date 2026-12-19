@@ -1647,7 +1647,7 @@ triples the consumer asked for, and SHACL input shapes, given with
 `--shacl-in`, describe the messages in advance, so the rules are ready
 before the first message arrives. Logs can come from files, from standard
 input or over HTTP(S), in Turtle, TriG, N-Triples, N-Quads, RDF/XML,
-NDJSON-LD or Jelly. All RDF Messages test cases in the repository's
+NDJSON-LD, Jelly or, experimentally, YAML-LD. All RDF Messages test cases in the repository's
 recorded run pass.
 [Sensor observations](https://eyereasoner.github.io/eyemind/examples/deck/observations-owl2rl) ·
 [Shape planning](https://eyereasoner.github.io/eyemind/examples/deck/shape-planning-owl2rl) ·
@@ -1812,7 +1812,7 @@ clauses of the exported program.
 
 | Option | Meaning |
 | --- | --- |
-| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read. An extensionless URL is read by its media type. A `.jsonld` document of type `Program` supplies Logic Script statements, including on standard input. Other `.jsonld` documents, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
+| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read. An extensionless URL is read by its media type. A `.jsonld` document of type `Program` supplies Logic Script statements, including on standard input. Other `.jsonld` documents, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.yamlld`, an experimental extension, is YAML-LD read as the JSON-LD document it represents, a Logic Script file or RDF data, and a stream of several YAML documents is a message log; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
 | `-p`, `--proof` | Prints a proof of the conclusions instead of the conclusions themselves: a Logic Script proof in text, or in JSON-LD with `--to ls-jsonld`. |
 | `-c`, `--prove-and-check` | Makes a proof, checks it, and prints the checked answers together with the check report. |
 | `--check-proof FILE` | Checks a saved Logic Script proof in text or JSON-LD against the program given by the other files. Use `-` to read the proof from standard input. |
@@ -2073,8 +2073,25 @@ Inside eyemind, RDF terms look like this:
 | Triple term | `triple(S, P, O)` |
 | Default graph, named graph | `'default_graph'`, `iri(Name)` |
 
+As an experimental extension, eyemind also reads `.yamlld` files, served
+as `application/ld+yaml` from a URL: YAML-LD, which writes the JSON-LD
+data model in YAML 1.2, following the
+[YAML-LD 1.0 Working Draft](https://www.w3.org/TR/yaml-ld-10/). Each
+YAML document becomes the JSON-LD document it represents, so a `.yamlld`
+file is RDF data or, with type `Program`, a Logic Script file, and it can
+carry `#` comments. Plain scalars take the types of the YAML Core Schema,
+integers stay exact as in JSON, and what YAML-LD makes an error is one: a
+tag outside the Core Schema, an infinite or NaN number, a mapping key that
+is not a string, an alias that would make a cycle, or aliases that expand
+past a million nodes. A stream of several documents is read as an RDF
+Message Log, one message per document, as the RDF Messages Community
+Group's [YAML-LD serialization](https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld)
+defines it, also served as `application/rdfm+yaml`. YAML-LD 1.0 itself
+refuses such a stream, and the two drafts have yet to agree; eyemind writes
+no YAML-LD.
+
 RDF Message logs can be written in Turtle, TriG, N-Triples, N-Quads,
-RDF/XML, NDJSON-LD or Jelly. With `--stream-messages`, eyemind reasons
+RDF/XML, NDJSON-LD, Jelly or, experimentally, YAML-LD. With `--stream-messages`, eyemind reasons
 over each message as it arrives, together with the background graph.
 Notation3 rules run over the same data.
 [RDF Messages and streaming](#12-messages-that-keep-coming) ·
