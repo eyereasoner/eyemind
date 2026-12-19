@@ -24,6 +24,7 @@ Files and URLs are read by extension, a URL without one by its media type:
 .jsonld as LS (type Program) or RDF data, .ttl, .trig, .nt, .nq,
 .rdf (RDF/XML), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF data,
 .yamlld as YAML-LD, like .jsonld (experimental; several documents are a log),
+.html as RDF data from its JSON-LD and YAML-LD script elements,
 .n3 as Notation3, .srl as SPARQL RL, .rq as a SPARQL
 query, .le as Logical English in its declared language, and .pl as Prolog.
 eyemind loads the statements in a Logic Script file into a program. It compiles

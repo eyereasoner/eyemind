@@ -10,6 +10,7 @@ import { isLog } from '../src/formats.js';
 import { RdfMessageReader, parseRdfMessages, writeRdfMessages } from '../src/messages.js';
 import { parseRdf, rdfFormat, servedAs, writeRdf } from '../src/rdf.js';
 import { isYamlMessageLog, yamlDocuments, yamlLdJson, yamlText } from '../src/yaml.js';
+import { htmlJsonLd, htmlScripts } from '../src/html.js';
 import { assert, cli, isomorphic } from './helpers.js';
 
 const json = (text) => JSON.parse(yamlLdJson(text));
@@ -197,5 +198,34 @@ export const tests = {
     const streamed = cli(['--to', 'yaml-ld', '--stream-messages', join(dir, 'alert.n3'), join(dir, 'readings.yamlld')]);
     assert.equal(streamed.code, 0, streamed.stderr);
     assert.deepEqual(parseRdfMessages(streamed.stdout, { format: 'yaml-ld' }).messages.map(({ quads: q }) => q.length), [0, 1]);
+  },
+
+  'an HTML page is RDF data from its JSON-LD and YAML-LD scripts, read as written'() {
+    const page = '<!doctype html><html><head><base href="http://example.org/">\n' +
+      '<!-- <script type="application/ld+yaml">"@id": hidden</script> -->\n' +
+      '<script type="application/ld+json" id="first">{"@id": "ann", "http://example.org/parent": {"@id": "bob"}}</script>\n' +
+      '<script type="text/javascript">not data</script>\n' +
+      '<SCRIPT TYPE="application/ld+yaml; profile=x" id="second">\n    "@id": bob\n    http://example.org/parent: {"@id": cid}\n</SCRIPT>\n' +
+      '</head><body></body></html>\n';
+    assert.equal(rdfFormat('page.html'), 'html');
+    assert.deepEqual(htmlScripts(page).scripts.map(({ kind, id }) => [kind, id]), [['json', 'first'], ['yaml', 'second']]);
+    assert.equal(htmlScripts(page).base, 'http://example.org/');
+    assert.deepEqual(htmlJsonLd(page).document, { '@id': 'ann', 'http://example.org/parent': { '@id': 'bob' } });
+    assert.deepEqual(htmlJsonLd(page, { fragment: 'second' }).document, { '@id': 'bob', 'http://example.org/parent': { '@id': 'cid' } });
+    assert.equal(htmlJsonLd(page, { extractAllScripts: true }).document.length, 2);
+    assert.deepEqual(parseRdf(page, { format: 'html' }).quads.map((quad) => quad.slice(0, 3).map((term) => write(term)).join(' ')).sort(), [
+      "iri('http://example.org/ann') iri('http://example.org/parent') iri('http://example.org/bob')",
+      "iri('http://example.org/bob') iri('http://example.org/parent') iri('http://example.org/cid')"]);
+    assert.throws(() => htmlJsonLd('<p>no data</p>'), /no JSON-LD or YAML-LD script/);
+    assert.throws(() => htmlJsonLd(page, { fragment: 'third' }), /no JSON-LD or YAML-LD script with the id third/);
+    // A YAML-LD script holds one document.
+    assert.throws(() => htmlJsonLd('<script type="application/ld+yaml">a: 1\n---\nb: 2\n</script>', { extractAllScripts: true }), /stream of 2 documents/);
+  },
+
+  'the Extended Profile reads tag directives and tags, which leave values as the Core Schema reads them'() {
+    const text = '%TAG !xsd! http://www.w3.org/2001/XMLSchema%23\n---\na: !xsd!integer 123\nb: !xsd!date "2022-08-08"\nc: !!int 7\nd: !local x\n';
+    assert.deepEqual(JSON.parse(yamlLdJson(text, { extended: true })), { a: 123, b: '2022-08-08', c: 7, d: 'x' });
+    assert.match(failure(text), /no tag directives/);
+    assert.throws(() => yamlLdJson('a: !undeclared!x 1\n', { extended: true }), /the tag !undeclared!x is outside the YAML Core Schema/);
   },
 };

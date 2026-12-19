@@ -1812,7 +1812,7 @@ clauses of the exported program.
 
 | Option | Meaning |
 | --- | --- |
-| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read. An extensionless URL is read by its media type. A `.jsonld` document of type `Program` supplies Logic Script statements, including on standard input. Other `.jsonld` documents, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.yamlld`, an experimental extension, is YAML-LD read as the JSON-LD document it represents, a Logic Script file or RDF data, and a stream of several YAML documents is a message log; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
+| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read. An extensionless URL is read by its media type. A `.jsonld` document of type `Program` supplies Logic Script statements, including on standard input. Other `.jsonld` documents, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.yamlld`, an experimental extension, is YAML-LD read as the JSON-LD document it represents, a Logic Script file or RDF data, and a stream of several YAML documents is a message log; `.html` is RDF data from the JSON-LD and YAML-LD script elements of a page; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
 | `-p`, `--proof` | Prints a proof of the conclusions instead of the conclusions themselves: a Logic Script proof in text, or in JSON-LD with `--to ls-jsonld`. |
 | `-c`, `--prove-and-check` | Makes a proof, checks it, and prints the checked answers together with the check report. |
 | `--check-proof FILE` | Checks a saved Logic Script proof in text or JSON-LD against the program given by the other files. Use `-` to read the proof from standard input. |
@@ -2090,9 +2090,12 @@ defines it, also served as `application/rdfm+yaml`. YAML-LD 1.0 itself
 refuses such a stream, and the two drafts have yet to agree. `--to yaml-ld`
 writes the JSON-LD that `--to json-ld` writes as one YAML document, opened
 by `---`, and with `--stream-messages` one document per message, which
-together form such a log. Every `npm test` scores the YAML-LD input against
-the W3C YAML-LD tests, as coverage: YAML-LD in HTML, compaction, flattening,
-framing and the informative Extended Profile are not supported.
+together form such a log. An `.html` page, or a URL served as `text/html`,
+is RDF data too: the JSON-LD and YAML-LD of all its `<script>` elements of
+type `application/ld+json` or `application/ld+yaml`, each read as written,
+whitespace included, against the base its `<base>` element sets, as JSON-LD
+1.1 and YAML-LD 1.0 embed them; a fragment selects the script with that id.
+Every `npm test` scores the YAML-LD input against the W3C YAML-LD tests.
 
 RDF Message logs can be written in Turtle, TriG, N-Triples, N-Quads,
 RDF/XML, NDJSON-LD, Jelly or, experimentally, YAML-LD. With `--stream-messages`, eyemind reasons

@@ -381,6 +381,17 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     for (const c of yamlldTests) for (const path of [c.input, c.expect, c.context, c.frame].filter(Boolean)) {
       if (!existsSync(join(yamlld, YAMLLD_PATH, path))) throw new Error(`the YAML-LD test ${c.id} names the missing file ${path}`);
     }
+    // The remote contexts its inputs name, saved so that test runs read no network.
+    const remote = {};
+    for (const c of yamlldTests) {
+      for (const [, url] of readFileSync(join(yamlld, YAMLLD_PATH, c.input), 'utf8').matchAll(/"@context"\s*:\s*"?(https?:\/\/[^\s",\]}]+)/g)) {
+        if (url.startsWith('https://w3c.github.io/yaml-ld/') || remote[url]) continue;
+        const response = await fetch(url, { headers: { accept: 'application/ld+json, application/ld+yaml;q=0.9' }, signal: AbortSignal.timeout(20000) });
+        if (!response.ok) throw new Error(`the YAML-LD test ${c.id} names the context ${url}, which answers HTTP ${response.status}`);
+        remote[url] = { url: response.url, type: response.headers.get('content-type'), text: await response.text() };
+      }
+    }
+    if (Object.keys(remote).length) writeFileSync(join(yamlld, 'documents.json'), `${JSON.stringify(remote, null, 2)}\n`);
     const yamlldInfo = { source: YAMLLD_SOURCE, revision: revision(yamlldCheckout), manifests: [YAMLLD_MANIFEST], cases: yamlldTests.length };
     metadata(yamlld, yamlldInfo);
 

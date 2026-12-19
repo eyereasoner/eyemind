@@ -28,19 +28,20 @@ import { write } from './writer.js';
 import { CDT_LIST, CDT_MAP, exportCdtLexical, importCdtLexical } from './cdt.js';
 import { XSD } from './namespaces.js';
 import { yamlLdJson, yamlText } from './yaml.js';
+import { htmlJsonLd } from './html.js';
 
 const RDF_TYPE = `${RDF_NS}type`;
 export const DEFAULT_GRAPH = 'default_graph';
 
 const FORMATS = { ttl: 'turtle', turtle: 'turtle', trig: 'trig', nt: 'n-triples', ntriples: 'n-triples', nq: 'n-quads', nquads: 'n-quads',
-  rdf: 'rdf-xml', rdfxml: 'rdf-xml', jsonld: 'json-ld', ndjson: 'ndjson-ld', jelly: 'jelly', yamlld: 'yaml-ld' };
+  rdf: 'rdf-xml', rdfxml: 'rdf-xml', jsonld: 'json-ld', ndjson: 'ndjson-ld', jelly: 'jelly', yamlld: 'yaml-ld', html: 'html' };
 
 // The media types a server can give for a URL whose path has no extension,
 // and the extension each stands for.
 const MEDIA_TYPES = { 'text/turtle': 'ttl', 'application/trig': 'trig', 'application/n-triples': 'nt', 'application/n-quads': 'nq',
   'application/rdf+xml': 'rdf', 'application/ld+json': 'jsonld', 'application/x-ndjson': 'ndjson', 'application/x-jelly-rdf': 'jelly',
   'text/n3': 'n3', 'application/sparql-query': 'rq', 'application/sparql-update': 'ru',
-  'application/ld+yaml': 'yamlld', 'application/rdfm+yaml': 'yamlld' };
+  'application/ld+yaml': 'yamlld', 'application/rdfm+yaml': 'yamlld', 'text/html': 'html' };
 const served = new Map();
 
 // Record the media type a URL was served as, for a URL whose path names no
@@ -109,6 +110,12 @@ function parseRdfData(text, { format = 'turtle', base = null, scope = 'rdf', ...
     if (format === 'json-ld') return { quads: neutralToTerms(jsonLdToRdf(text, { ...jsonld, base }), scope), prefixes: {}, base };
     // YAML-LD, an experimental extension, is the JSON-LD document its YAML represents.
     if (format === 'yaml-ld') return { quads: neutralToTerms(jsonLdToRdf(yamlLdJson(text), { ...jsonld, base }), scope), prefixes: {}, base };
+    // An HTML page: the JSON-LD and YAML-LD of all its scripts, as one document.
+    if (format === 'html') {
+      const page = htmlJsonLd(text, { extractAllScripts: true });
+      const pageBase = page.base === null ? base : new URL(page.base, base ?? undefined).href;
+      return { quads: neutralToTerms(jsonLdToRdf(page.document, { ...jsonld, base: pageBase }), scope), prefixes: {}, base: pageBase };
+    }
     checkRdfSyntax(text, format);
     assertRdf12SurfaceSyntax(text, format);
     // TriG graph blocks reach the parser as triples of a predicate no document

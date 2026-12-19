@@ -4,13 +4,16 @@
 // expansion, and compares the result with the expected document, arrays in
 // any order except lists; a toRdf case compares the dataset with the
 // expected N-Quads; a negative case expects the error code it names. YAML-LD
-// in HTML, compaction, flattening, framing and the informative Extended
-// Profile are not supported, and count as coverage, as do cases whose
-// expected result needs what JSON-LD 1.1 makes an error.
+// in HTML, compaction, flattening and framing are not supported, and count as
+// coverage, as do cases whose expected result needs what JSON-LD 1.1 or YAML
+// 1.2 makes an error. The informative Extended Profile's cases read its tags,
+// which leave values as the Core Schema reads them, as their expected
+// results show.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { jsonLdExpand, jsonLdToRdf } from '../src/jsonld.js';
 import { neutralToTerms, parseRdf } from '../src/rdf.js';
+import { htmlJsonLd } from '../src/html.js';
 import { decodeYamlLd, yamlLdJson } from '../src/yaml.js';
 import { cachePaths } from '../tools/test-cache.js';
 import { isomorphic } from './helpers.js';
@@ -19,6 +22,11 @@ export const YAMLLD_SOURCE = 'https://github.com/w3c/yaml-ld';
 export const YAMLLD_PATH = 'tests';
 export const YAMLLD_MANIFEST = 'tests/manifest.jsonld';
 const BASE = 'https://w3c.github.io/yaml-ld/';
+// Cases whose expected result contradicts the normative YAML-LD 1.0, by
+// what they expect; a case that passes counts as passed all the same.
+const DISPUTED = {
+  '#cir-scalar-other-2-positive': 'it expects 123.456e78 to be a string, where the YAML 1.2 Core Schema, which YAML-LD requires and #core-float-scientific tests, makes it a float',
+};
 const TYPES = ['jld:ExpandTest', 'jld:ToRDFTest', 'jld:CompactTest', 'jld:FlattenTest', 'jld:FrameTest'];
 
 export function yamlLdCases({ mirror = cachePaths().yamlld } = {}) {
@@ -52,13 +60,14 @@ function canonical(value, list = false) {
 // 'passed', 'failed' or 'unsupported', with a message.
 export function scoreYamlLdCase(c) {
   const option = c.option ?? {};
-  if (option.normative === false || option.extendedYAML) return { status: 'unsupported', message: 'the informative Extended Profile' };
-  if (c.input.endsWith('.html')) return { status: 'unsupported', message: 'YAML-LD in HTML' };
   const toRdf = c.types.includes('jld:ToRDFTest');
   if (!toRdf && !c.types.includes('jld:ExpandTest')) return { status: 'unsupported', message: 'compaction, flattening and framing' };
   const file = (path) => join(c.mirror, YAMLLD_PATH, path);
-  // Contexts are files of the mirror, a YAML-LD one read as eyemind reads it.
+  // Contexts are files of the mirror, a YAML-LD one read as eyemind reads it,
+  // or the remote documents sync saved.
+  const remote = existsSync(join(c.mirror, 'documents.json')) ? JSON.parse(readFileSync(join(c.mirror, 'documents.json'), 'utf8')) : {};
   const loadDocument = (iri) => {
+    if (remote[iri]) return { document: remote[iri].text, documentUrl: remote[iri].url ?? iri };
     const path = iri.startsWith(BASE) ? join(c.mirror, iri.slice(BASE.length).replace(/#.*$/, '')) : null;
     if (!path || !existsSync(path)) throw new Error(`no document ${iri}`);
     const text = readFileSync(path, 'utf8');
@@ -68,7 +77,14 @@ export function scoreYamlLdCase(c) {
   const negative = c.types.includes('jld:NegativeEvaluationTest');
   let actual;
   try {
-    const document = yamlLdJson(decodeYamlLd(readFileSync(file(c.input))));
+    const extended = option.extendedYAML === true;
+    const text = decodeYamlLd(readFileSync(file(c.input)));
+    let document;
+    if (c.input.endsWith('.html')) {
+      const page = htmlJsonLd(text, { extractAllScripts: option.extractAllScripts === true, extended });
+      document = page.document;
+      if (page.base !== null) options.base = new URL(page.base, options.base).href;
+    } else document = yamlLdJson(text, { extended });
     actual = toRdf ? neutralToTerms(jsonLdToRdf(document, options), 'actual') : jsonLdExpand(document, options);
   } catch (error) {
     const code = error.code ?? error.message;
@@ -85,9 +101,11 @@ export function scoreYamlLdCase(c) {
   const text = readFileSync(file(c.expect), 'utf8');
   if (toRdf) {
     const expected = parseRdf(text, { format: 'n-quads', scope: 'expected' }).quads;
-    return isomorphic(actual, expected) ? { status: 'passed' } : { status: 'failed', message: 'the dataset differs from the expected one' };
+    if (isomorphic(actual, expected)) return { status: 'passed' };
+    if (DISPUTED[c.id]) return { status: 'unsupported', message: `disputed: ${DISPUTED[c.id]}` };
+    return { status: 'failed', message: 'the dataset differs from the expected one' };
   }
-  const expected = JSON.parse(c.expect.endsWith('.yamlld') ? yamlLdJson(text) : text);
+  const expected = JSON.parse(c.expect.endsWith('.yamlld') ? yamlLdJson(text, { extended: option.extendedYAML === true }) : text);
   return canonical(actual) === canonical(jsonLdExpand(expected, options)) ? { status: 'passed' }
     : { status: 'failed', message: `the expansion differs from the expected one: ${JSON.stringify(actual)}` };
 }

@@ -37,7 +37,10 @@ const FLOW_INDICATORS = ',[]{}';
 const separates = (c) => c === undefined || c === ' ' || c === '\t' || c === '\n';
 
 class YamlParser {
-  constructor(text) {
+  // extended reads the tags of the informative YAML-LD Extended Profile.
+  constructor(text, { extended = false } = {}) {
+    this.extended = extended;
+    this.handles = new Map();
     this.text = String(text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
     this.pos = 0;
     this.anchors = new Map();
@@ -142,6 +145,8 @@ class YamlParser {
       }
       const value = this.blockNode(-1, false, true);
       if (value !== EMPTY || explicit) documents.push(value === EMPTY ? null : value);
+      // Tag directives hold for one document.
+      this.handles = new Map();
       this.finishLine();
       if (this.nextContent() === null) break;
       if (this.marker() === '...') {
@@ -157,7 +162,12 @@ class YamlParser {
   directive() {
     const end = this.text.indexOf('\n', this.pos);
     const line = this.text.slice(this.pos, end < 0 ? this.text.length : end).replace(/\s+#.*$/, '').trim();
-    if (/^%TAG\b/.test(line)) this.error('YAML-LD needs no tag directives; tags outside the YAML Core Schema are errors');
+    if (/^%TAG\b/.test(line)) {
+      if (!this.extended) this.error('YAML-LD needs no tag directives; tags outside the YAML Core Schema are errors');
+      const [, handle, prefix] = /^%TAG[ \t]+(!(?:[A-Za-z0-9-]*!)?)[ \t]+(\S+)$/.exec(line) ?? [];
+      if (!handle) this.error(`a malformed tag directive: ${line}`);
+      this.handles.set(handle, decodeURIComponent(prefix));
+    }
     if (/^%YAML\b/.test(line) && !/^%YAML[ \t]+1\.\d+$/.test(line)) this.error(`unsupported YAML version: ${line}`);
     this.pos = end < 0 ? this.text.length : end + 1;
   }
@@ -219,7 +229,7 @@ class YamlParser {
       if (end < 0) this.error('a verbatim tag needs its closing >');
       this.pos = end + 1;
       const tag = this.text.slice(start + 2, end);
-      if (!CORE_TAGS.has(tag)) this.error(`the tag ${tag} is outside the YAML Core Schema`, start);
+      if (!CORE_TAGS.has(tag) && !this.extended) this.error(`the tag ${tag} is outside the YAML Core Schema`, start);
       return tag;
     }
     this.pos++;
@@ -227,9 +237,13 @@ class YamlParser {
     const text = this.text.slice(start, this.pos);
     if (text === '!') return '!';
     const name = /^!!([A-Za-z]+)$/.exec(text)?.[1];
-    const tag = name ? `tag:yaml.org,2002:${name}` : null;
-    if (!tag || !CORE_TAGS.has(tag)) this.error(`the tag ${text} is outside the YAML Core Schema`, start);
-    return tag;
+    const core = name ? `tag:yaml.org,2002:${name}` : null;
+    if (core && CORE_TAGS.has(core)) return core;
+    // The Extended Profile: a declared handle, the secondary handle or a
+    // local tag names a tag outside the Core Schema.
+    const [, handle, suffix] = /^(!(?:[A-Za-z0-9-]*!)?)(.*)$/.exec(text);
+    if (!this.extended || (handle.length > 2 && !this.handles.has(handle))) this.error(`the tag ${text} is outside the YAML Core Schema`, start);
+    return `${this.handles.get(handle) ?? (handle === '!!' ? 'tag:yaml.org,2002:' : '!')}${suffix}`;
   }
 
   // A node's content at the current position: an alias, a flow collection,
@@ -606,6 +620,9 @@ class YamlParser {
 
   // A node's value with its tag applied; an anchor names it for aliases.
   apply({ anchor, tag }, value) {
+    // A tag outside the Core Schema, read in the Extended Profile, leaves
+    // its node as the Core Schema reads it.
+    if (tag !== null && tag !== '!' && !CORE_TAGS.has(tag)) tag = null;
     let result;
     if (value === EMPTY) result = tag === 'tag:yaml.org,2002:str' || tag === '!' ? '' : this.resolve({ text: '', plain: true }, tag);
     else if (Array.isArray(value)) {
@@ -665,9 +682,10 @@ function jsonText(value) {
 }
 
 // The documents of a YAML stream, as JSON text each. The top-level node of a
-// YAML-LD document is a mapping, a sequence or null.
-export function yamlDocuments(text) {
-  return new YamlParser(text).stream().map((document) => {
+// YAML-LD document is a mapping, a sequence or null. With extended, tags of
+// the informative Extended Profile are read, without changing the values.
+export function yamlDocuments(text, { extended = false } = {}) {
+  return new YamlParser(text, { extended }).stream().map((document) => {
     if (document !== null && typeof document !== 'object') {
       throw new YamlLdError('the top-level node of a YAML-LD document is a mapping, a sequence or null');
     }
@@ -677,8 +695,8 @@ export function yamlDocuments(text) {
 
 // The JSON text of a YAML-LD document. A stream holds one document, or none,
 // which is null; a stream of several is an RDF Message Log.
-export function yamlLdJson(text) {
-  const documents = yamlDocuments(text);
+export function yamlLdJson(text, options = {}) {
+  const documents = yamlDocuments(text, options);
   if (documents.length > 1) {
     throw new YamlLdError(`a YAML-LD stream of ${documents.length} documents is an RDF Message Log, read one message per document`);
   }
