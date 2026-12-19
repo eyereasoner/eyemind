@@ -2014,7 +2014,7 @@ profiles:
 
 | Import | Gives |
 | --- | --- |
-| `eyemind/rdf` | `parseRdf(text, { format, base })` and `writeRdf(quads, { format, prefixes })`, RDF to and from eyemind terms |
+| `eyemind/rdf` | `parseRdf(text, { format, base })` and `writeRdf(quads, { format, prefixes })`, RDF to and from eyemind terms; `jsonLdExpand`, `jsonLdCompact`, `jsonLdFlatten` and `jsonLdFrame`, the forms of a JSON-LD document |
 | `eyemind/messages` | `parseRdfMessages(text)`, `RdfMessageReader` and `writeRdfMessages(messages)`, for RDF Message logs |
 | `eyemind/formats` | `loadInputs(inputs, io, options)` and `loadMessageReasoner(inputs, io, options)`, the command line's loading of `[text, name]` inputs with the options of the RDF profiles, such as `{ qudt: true, shaclIn, shaclOut }` |
 | `eyemind/cli` | `main(argv, io)`, the command line itself, with `io` as in `eyemind/node` |
@@ -2061,6 +2061,13 @@ itself is read from its file, or fetched in the same way as Notation3
 documents. As the specification prescribes, JSON-LD keeps a base direction
 only with the `rdfDirection` option. `writeRdf` writes expanded JSON-LD,
 and accepts the options `useNativeTypes`, `useRdfType` and `rdfDirection`.
+The library also gives a JSON-LD document's other forms:
+`jsonLdExpand(input, options)`, `jsonLdCompact(input, context, options)`,
+`jsonLdFlatten(input, context, options)` and `jsonLdFrame(input, frame,
+options)`, which follow the JSON-LD 1.1 API and
+[JSON-LD 1.1 Framing](https://www.w3.org/TR/json-ld11-framing/). Every
+`npm test` runs the W3C JSON-LD API and framing tests against them, and a
+wrong result fails it.
 
 Inside eyemind, RDF terms look like this:
 

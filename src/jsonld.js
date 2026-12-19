@@ -15,6 +15,8 @@ const KEYWORDS = new Set(['@base', '@container', '@context', '@direction', '@gra
 const CONTAINERS = ['@graph', '@id', '@index', '@language', '@list', '@set', '@type'];
 const TERM_KEYS = new Set(['@id', '@reverse', '@container', '@context', '@direction', '@index', '@language', '@nest', '@prefix', '@protected', '@type']);
 const MAX_REMOTE = 32;
+// The keywords of a frame, kept by frame expansion.
+const FRAMING = new Set(['@default', '@embed', '@explicit', '@omitDefault', '@requireAll']);
 
 export class JsonLdError extends Error {
   constructor(code, message = code) {
@@ -42,10 +44,16 @@ function newContext(base, mode) {
 }
 const cloneContext = (c) => ({ ...c, terms: new Map(c.terms) });
 
+// The state of one run: its options, the remote contexts it loaded, and the
+// blank node labels it issued.
+export function jsonLdState(options = {}) {
+  return { options, contexts: new Map(), blanks: new Map(), counter: 0 };
+}
+
 // Options: base, processingMode, expandContext, loadDocument(url) returning
 // { document, documentUrl }.
 export function jsonLdToRdf(input, options = {}) {
-  const state = { options, contexts: new Map(), blanks: new Map(), counter: 0 };
+  const state = jsonLdState(options);
   const expanded = expandDocument(state, input, options);
   const nodeMap = { '@default': {} };
   nodes(state, expanded, nodeMap, '@default');
@@ -55,7 +63,7 @@ export function jsonLdToRdf(input, options = {}) {
 // The expanded form of a JSON-LD document, as the Expansion Algorithm gives
 // it: an array of node objects.
 export function jsonLdExpand(input, options = {}) {
-  return expandDocument({ options, contexts: new Map(), blanks: new Map(), counter: 0 }, input, options);
+  return expandDocument(jsonLdState(options), input, options);
 }
 
 function expandDocument(state, input, options) {
@@ -371,6 +379,7 @@ function expand(state, active, property, element, baseUrl, fromMap) {
   const scoped = definition && 'context' in definition ? definition : null;
   if (isScalar(element)) {
     if (property === null || property === '@graph') return null;
+    if (FRAMING.has(property)) return element;
     if (scoped) active = processContext(state, active, scoped.context, scoped.baseUrl);
     return expandValue(state, active, property, element);
   }
@@ -423,8 +432,12 @@ function expand(state, active, property, element, baseUrl, fromMap) {
   const nests = [];
   entries(state, active, typeScoped, property, element, baseUrl, inputType, result, nests);
   nested(nests, element, active);
-  // A node whose @id is ignored, such as an unknown keyword, is dropped.
-  if (!('@id' in result) && Object.keys(element).some((k) => expandIri(state, active, k, false, true) === '@id')) return null;
+  // A node whose @id is ignored, an IRI in the form of a keyword, is a
+  // reference to nothing, which the node map skips.
+  if (!('@id' in result) && Object.keys(element).some((k) => expandIri(state, active, k, false, true) === '@id')) {
+    return property === null || property === '@graph' ? null : { '@id': null };
+  }
+  if ('@value' in result && state.frame) return result;
   if ('@value' in result) {
     const keys = Object.keys(result);
     if (keys.some((k) => !['@direction', '@index', '@language', '@type', '@value'].includes(k))) fail('invalid value object');
@@ -441,8 +454,9 @@ function expand(state, active, property, element, baseUrl, fromMap) {
     if (Object.keys(result).some((k) => k !== '@set' && k !== '@list' && k !== '@index')) fail('invalid set or list object');
     if ('@set' in result) return result['@set'];
   }
-  if (Object.keys(result).length === 1 && '@language' in result) return null;
-  return dropTop(result, property);
+  if (Object.keys(result).length === 1 && '@language' in result && !state.frame) return null;
+  // A frame keeps its free-floating nodes: {} matches every node.
+  return state.frame ? result : dropTop(result, property);
 }
 
 function dropTop(result, property) {
@@ -458,6 +472,18 @@ function entries(state, active, typeScoped, property, element, baseUrl, inputTyp
   for (const key of sortedKeys(element)) {
     const value = element[key];
     if (key === '@context') continue;
+    if (state.frame && FRAMING.has(key)) {
+      // A default is data, expanded without the frame's wildcards.
+      if (key === '@default') {
+        state.frame = false;
+        try {
+          result[key] = asArray(expand(state, active, '@default', value, baseUrl, false) ?? []);
+        } finally {
+          state.frame = true;
+        }
+      } else result[key] = asArray(value);
+      continue;
+    }
     const expandedProperty = expandIri(state, active, key, false, true);
     if (expandedProperty === null || (!expandedProperty.includes(':') && !isKeyword(expandedProperty))) continue;
     if (isKeyword(expandedProperty)) {
@@ -466,13 +492,29 @@ function entries(state, active, typeScoped, property, element, baseUrl, inputTyp
       let expanded;
       switch (expandedProperty) {
         case '@id':
+          if (state.frame) {
+            // A frame matches an empty map, any node, or one of several IRIs.
+            const wildcard = isMap(value) && !Object.keys(value).length;
+            if (!wildcard && typeof value !== 'string' && !(Array.isArray(value) && value.every((v) => typeof v === 'string'))) fail('invalid @id value');
+            expanded = wildcard ? [{}] : asArray(value).map((v) => expandIri(state, active, v, true, false));
+            break;
+          }
           if (typeof value !== 'string') fail('invalid @id value');
           expanded = expandIri(state, active, value, true, false);
           break;
         case '@type':
+          if (state.frame && isMap(value)) {
+            // A wildcard, or a default type.
+            const keys = Object.keys(value);
+            if (keys.length === 0) expanded = [{}];
+            else if (keys.length === 1 && keys[0] === '@default' && asArray(value[keys[0]]).every((v) => typeof v === 'string')) {
+              expanded = [{ '@default': asArray(value[keys[0]]).map((v) => expandIri(state, typeScoped, v, true, true)) }];
+            } else fail('invalid type value');
+            break;
+          }
           if (!(typeof value === 'string' || (Array.isArray(value) && value.every((v) => typeof v === 'string')))) fail('invalid type value');
           expanded = asArray(value).map((v) => expandIri(state, typeScoped, v, true, true));
-          if (!Array.isArray(value)) expanded = expanded[0];
+          if (!Array.isArray(value) && !state.frame) expanded = expanded[0];
           if ('@type' in result) expanded = [...asArray(result['@type']), ...asArray(expanded)];
           break;
         case '@graph':
@@ -489,6 +531,10 @@ function entries(state, active, typeScoped, property, element, baseUrl, inputTyp
           break;
         }
         case '@value':
+          if (state.frame) {
+            result['@value'] = asArray(value);
+            continue;
+          }
           if (inputType === '@json') {
             if (active.mode === 'json-ld-1.0') fail('invalid value object value');
             expanded = value;
@@ -497,6 +543,10 @@ function entries(state, active, typeScoped, property, element, baseUrl, inputTyp
           result['@value'] = expanded;
           continue;
         case '@language':
+          if (state.frame) {
+            expanded = asArray(value).map((v) => (typeof v === 'string' ? v.toLowerCase() : v));
+            break;
+          }
           if (typeof value !== 'string') fail('invalid language-tagged string');
           expanded = value.toLowerCase();
           break;
@@ -640,8 +690,9 @@ function nodes(state, element, map, graphName, subject = null, property = null, 
     else list['@list'].push(result);
     return;
   }
+  if (element['@id'] === null) return;
   let id = element['@id'];
-  if (id === undefined || id === null) id = blank(state, null);
+  if (id === undefined) id = blank(state, null);
   else if (isBlank(id)) id = blank(state, id);
   const node = graph[id] ??= { '@id': id };
   if (isMap(subject)) {
@@ -919,3 +970,7 @@ function rdfToObject(o, { useNativeTypes, rdfDirection, processingMode, id }) {
   if (type !== null) result['@type'] = type;
   return result;
 }
+
+// For jsonld-forms.js, which compacts, flattens and frames with the same
+// contexts, expansion and node maps.
+export { absolute, asArray, expandDocument, expandIri, fail, isBlank, isGraph, isKeyword, isList, isMap, isValue, newContext, nodes, processContext };

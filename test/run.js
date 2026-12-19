@@ -517,9 +517,9 @@ function logicalEnglishRows() {
   return { failed: counts.failed, row: { suite: 'Logical English 2 examples (coverage)', cases: cases.length, passed: counts.passed, known: counts.known, seconds, coverage: true } };
 }
 
-// The JSON-LD toRdf and fromRdf tests: any wrong result fails.
+// The JSON-LD API and framing tests: any wrong result fails.
 function jsonLdRows() {
-  console.log(`\n${paint('33', '== W3C JSON-LD toRdf and fromRdf')}`);
+  console.log(`\n${paint('33', '== W3C JSON-LD API and framing')}`);
   const started = performance.now();
   const counts = { passed: 0, failed: 0 };
   const cases = jsonLdCases();
@@ -530,7 +530,7 @@ function jsonLdRows() {
   }
   const seconds = (performance.now() - started) / 1000;
   console.log(`${counts.passed}/${cases.length} passed; ${counts.failed} failed`);
-  return { failed: counts.failed, row: { suite: 'W3C JSON-LD toRdf and fromRdf', cases: cases.length, passed: counts.passed, seconds } };
+  return { failed: counts.failed, row: { suite: 'W3C JSON-LD API and framing', cases: cases.length, passed: counts.passed, seconds } };
 }
 
 // Patrick Hochstenbach's SPARQL 1.2 RL tests: any wrong result fails.

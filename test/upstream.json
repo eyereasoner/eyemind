@@ -68,9 +68,20 @@
     "revision": "fd4f7eb41f679fb73a54923143c473c3a1d06093",
     "manifests": [
       "tests/toRdf-manifest.jsonld",
-      "tests/fromRdf-manifest.jsonld"
+      "tests/fromRdf-manifest.jsonld",
+      "tests/expand-manifest.jsonld",
+      "tests/compact-manifest.jsonld",
+      "tests/flatten-manifest.jsonld",
+      "tests/html-manifest.jsonld"
     ],
-    "cases": 522
+    "cases": 1330,
+    "framing": {
+      "source": "https://github.com/w3c/json-ld-framing",
+      "revision": "3bf782ba9a40dd1b143435abe386d38df64f2b47",
+      "manifests": [
+        "tests/frame-manifest.jsonld"
+      ]
+    }
   },
   "jelly": {
     "source": "https://github.com/Jelly-RDF/jelly-protobuf",

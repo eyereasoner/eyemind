@@ -52,7 +52,7 @@ export function htmlJsonLd(html, { extractAllScripts = false, fragment = null, e
     try {
       return JSON.parse(content);
     } catch (error) {
-      throw new YamlLdError(`a JSON-LD script is not JSON: ${error.message}`);
+      throw new YamlLdError(`a JSON-LD script is not JSON: ${error.message}`, 'invalid script element');
     }
   };
   if (fragment !== null) {

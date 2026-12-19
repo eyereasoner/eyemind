@@ -9,7 +9,7 @@ import { shaclCases, SHACL_BASE, SHACL_PATH } from '../test/shacl.js';
 import { mobibenchCases, MOBIBENCH_ARCHIVE, MOBIBENCH_SUBSUITE } from '../test/mobibench.js';
 import { leCases, leIncludedAddresses, LE_DOCUMENTS, LE_PATH, LE_SOURCE } from '../test/logical-english.js';
 import { rdfmCases, RDFM_PATHS, RDFM_SOURCE } from '../test/rdf-messages.js';
-import { jsonLdCases, JSONLD_MANIFESTS, JSONLD_PATHS, JSONLD_SOURCE } from '../test/jsonld.js';
+import { FRAMING_MANIFEST, FRAMING_PATHS, FRAMING_SOURCE, jsonLdCases, JSONLD_MANIFESTS, JSONLD_PATHS, JSONLD_SOURCE } from '../test/jsonld.js';
 import { jellyCases, JELLY_PATH, JELLY_SOURCE } from '../test/jelly.js';
 import { sparqlCases, SPARQL_MANIFESTS, SPARQL_UPDATE_MANIFESTS } from '../test/sparql.js';
 import { sparqlUpdateCases } from '../test/sparql-update.js';
@@ -51,6 +51,7 @@ Requires Git, npm and network access. Optional local Git checkouts:
   --w3c-sparql-rl PATH     w3c/data-shapes repository
   --w3c-shacl PATH         w3c/data-shapes repository (defaults to the SRL checkout)
   --w3c-json-ld PATH       w3c/json-ld-api repository
+  --w3c-json-ld-framing PATH  w3c/json-ld-framing repository
   --jelly PATH             Jelly-RDF/jelly-protobuf repository
   --mobibench PATH         william-vw/mobibench repository
   --logical-english PATH   LogicalContractsOrg/LogicalEnglish2 repository
@@ -311,18 +312,22 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     const rdfmInfo = { source: RDFM_SOURCE, revision: revision(rdfmCheckout), paths: RDFM_PATHS, cases: rdfmTests.length };
     metadata(rdfm, rdfmInfo);
 
-    // The JSON-LD toRdf and fromRdf tests, with the expansion inputs some read.
+    // The JSON-LD API tests, and the framing tests in framing/.
     log('Syncing W3C JSON-LD...');
     const jsonld = join(temporary, 'json-ld');
     const jsonldCheckout = checkout(JSONLD_SOURCE, checkouts['w3c-json-ld'], join(temporary, 'jsonld-upstream'), JSONLD_PATHS);
     for (const path of [...JSONLD_PATHS, ...JSONLD_MANIFESTS]) copy(join(jsonldCheckout, path), join(jsonld, path));
     licenses(jsonldCheckout, jsonld);
     copy(join(jsonldCheckout, 'README.md'), join(jsonld, 'UPSTREAM.md'));
+    const framingCheckout = checkout(FRAMING_SOURCE, checkouts['w3c-json-ld-framing'], join(temporary, 'framing-upstream'), FRAMING_PATHS);
+    for (const path of [...FRAMING_PATHS, FRAMING_MANIFEST]) copy(join(framingCheckout, path), join(jsonld, 'framing', path));
+    licenses(framingCheckout, join(jsonld, 'framing'));
     const jsonldTests = jsonLdCases({ mirror: jsonld });
-    for (const c of jsonldTests) for (const path of [c.input, c.expect].filter(Boolean)) {
-      if (!existsSync(join(jsonld, 'tests', path))) throw new Error(`the JSON-LD test ${c.id} names the missing file ${path}`);
+    for (const c of jsonldTests) for (const path of [c.input, c.expect, c.context, c.frame].filter(Boolean)) {
+      if (!existsSync(join(c.mirror, 'tests', path.replace(/#.*$/, '')))) throw new Error(`the JSON-LD test ${c.id} names the missing file ${path}`);
     }
-    const jsonldInfo = { source: JSONLD_SOURCE, revision: revision(jsonldCheckout), manifests: JSONLD_MANIFESTS, cases: jsonldTests.length };
+    const jsonldInfo = { source: JSONLD_SOURCE, revision: revision(jsonldCheckout), manifests: JSONLD_MANIFESTS, cases: jsonldTests.length,
+      framing: { source: FRAMING_SOURCE, revision: revision(framingCheckout), manifests: [FRAMING_MANIFEST] } };
     metadata(jsonld, jsonldInfo);
 
     // The Jelly-RDF conformance tests, without the scripts that generate them.
@@ -494,7 +499,7 @@ export async function main(argv) {
   for (let i = 0; i < argv.length; i++) {
     const option = argv[i];
     if (['--help', '-h'].includes(option)) { console.log(help); return 0; }
-    if (!['--notation3tests', '--srltests', '--w3c-rdf', '--w3c-sparql-rl', '--w3c-shacl', '--mobibench', '--logical-english', '--rdf-messages', '--w3c-json-ld', '--jelly', '--sparql-cdts', '--w3c-rdf-canon', '--w3c-yaml-ld', '--qudt'].includes(option)) throw new Error(`unknown sync option ${option}; use --help`);
+    if (!['--notation3tests', '--srltests', '--w3c-rdf', '--w3c-sparql-rl', '--w3c-shacl', '--mobibench', '--logical-english', '--rdf-messages', '--w3c-json-ld', '--w3c-json-ld-framing', '--jelly', '--sparql-cdts', '--w3c-rdf-canon', '--w3c-yaml-ld', '--qudt'].includes(option)) throw new Error(`unknown sync option ${option}; use --help`);
     if (!argv[i + 1] || argv[i + 1].startsWith('--')) throw new Error(`${option} needs a checkout path`);
     checkouts[option.slice(2)] = argv[++i];
   }

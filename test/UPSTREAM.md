@@ -10,7 +10,7 @@
 | `.cache/notation3tests/` | [phochste/notation3tests](https://codeberg.org/phochste/notation3tests) |
 | `.cache/sparql-cdts/` | [awslabs/SPARQL-CDTs](https://github.com/awslabs/SPARQL-CDTs), `tests/` |
 | `.cache/srltests/` | [phochste/srltests](https://codeberg.org/phochste/srltests), `tests/` and the root manifest |
-| `.cache/w3c/json-ld/` | [w3c/json-ld-api](https://github.com/w3c/json-ld-api), the `toRdf` and `fromRdf` manifests with `tests/toRdf`, `tests/fromRdf` and `tests/expand` |
+| `.cache/w3c/json-ld/` | [w3c/json-ld-api](https://github.com/w3c/json-ld-api), the `toRdf`, `fromRdf`, `expand`, `compact`, `flatten` and `html` manifests with their directories; and in `framing/`, [w3c/json-ld-framing](https://github.com/w3c/json-ld-framing), the `frame` manifest with `tests/frame` |
 | `.cache/w3c/rdf-canon/` | [w3c/rdf-canon](https://github.com/w3c/rdf-canon), `tests/` |
 | `.cache/w3c/rdf-messages/` | [w3c-cg/rsp](https://github.com/w3c-cg/rsp), `spec/serializations/{turtle,ndjson-ld,rdf-xml}-tests.bs` |
 | `.cache/w3c/rdf-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), `rdf/` |
@@ -60,7 +60,7 @@ changes and run `npm test` after syncing; every run writes the
 Local Git checkouts can supply any of the sources:
 
 ```sh
-npm run sync -- --notation3tests /path/to/notation3tests --srltests /path/to/srltests --w3c-rdf /path/to/rdf-tests --w3c-sparql-rl /path/to/data-shapes --mobibench /path/to/mobibench --logical-english /path/to/LogicalEnglish2 --rdf-messages /path/to/rsp --w3c-json-ld /path/to/json-ld-api --jelly /path/to/jelly-protobuf --sparql-cdts /path/to/SPARQL-CDTs --w3c-rdf-canon /path/to/rdf-canon --w3c-yaml-ld /path/to/yaml-ld --qudt /path/to/qudt-public-repo
+npm run sync -- --notation3tests /path/to/notation3tests --srltests /path/to/srltests --w3c-rdf /path/to/rdf-tests --w3c-sparql-rl /path/to/data-shapes --mobibench /path/to/mobibench --logical-english /path/to/LogicalEnglish2 --rdf-messages /path/to/rsp --w3c-json-ld /path/to/json-ld-api --w3c-json-ld-framing /path/to/json-ld-framing --jelly /path/to/jelly-protobuf --sparql-cdts /path/to/SPARQL-CDTs --w3c-rdf-canon /path/to/rdf-canon --w3c-yaml-ld /path/to/yaml-ld --qudt /path/to/qudt-public-repo
 ```
 
 A QUDT checkout is used at the release it has checked out. The data-shapes
@@ -173,15 +173,22 @@ sides, so the cases test how contexts carry from message to message. A
 serialization round trip is written and read again in every log format that
 can hold its messages. A wrong result fails the run.
 
-Every `npm test` also runs the `toRdf` and `fromRdf` tests of the W3C
-JSON-LD API. A `toRdf` case deserializes its input and compares the dataset
-with the expected N-Quads, or expects the error code it names; remote
+Every `npm test` also runs the tests of the W3C JSON-LD 1.1 API (`toRdf`,
+`fromRdf`, `expand`, `compact`, `flatten` and HTML script extraction) and of
+JSON-LD 1.1 Framing. A `toRdf` case deserializes its input and compares the
+dataset with the expected N-Quads, or expects the error code it names; remote
 contexts are files of the mirror, read through the document loader of
-`parseRdf`. A case for JSON-LD 1.0 runs in that processing mode, the others in
-`json-ld-1.2`; the two that produce generalized RDF, with blank node
-predicates that eyemind's N-Quads reader rejects, are compared line by line.
-A `fromRdf` case serializes N-Quads as JSON-LD and compares the expanded
-document, arrays in any order except lists. A wrong result fails the run.
+`parseRdf`. A case runs in `json-ld-1.2` unless it names another processing
+mode; the two that produce generalized RDF, with blank node predicates that
+eyemind's N-Quads reader rejects, are compared line by line. A `fromRdf` case
+serializes N-Quads as JSON-LD, and an `expand`, `compact`, `flatten` or `frame`
+case gives that form of its input; the result is compared with the expected
+document, arrays in any order except lists. An HTML case reads the script its
+URL's fragment selects, the first, or for `toRdf` all of them. A case for
+JSON-LD 1.0 processors, whose `specVersion` is `json-ld-1.0`, does not apply
+to eyemind's JSON-LD 1.1 processor and is left out, as the test vocabulary
+defines `specVersion`; an entry the manifest repeats word for word runs once.
+A wrong result fails the run.
 The W3C RDF suite includes the RDF 1.1 and RDF 1.2 RDF/XML manifests, the
 RDF 1.2 N-Triples and N-Quads canonicalization tests, whose canonical form
 must equal the expected text, and the RDF 1.1 and RDF 1.2 entailment tests,
@@ -197,11 +204,13 @@ Every `npm test` also scores the W3C YAML-LD tests, for the experimental
 YAML-LD input, as coverage: an expand case reads its input as eyemind reads a
 `.yamlld` file, strict UTF-8, then YAML, then JSON-LD expansion, and compares
 the result with the expected document, arrays in any order except lists; a
-toRdf case compares the dataset; a negative case expects its error code.
-YAML-LD in HTML, compaction, flattening, framing and the informative Extended
-Profile are counted as unsupported, and so is a case whose expected result
-reads a remote context document without `@context`, which JSON-LD 1.1 makes an
-invalid remote context. A wrong result fails the run.
+toRdf case compares the dataset; a compact, flatten or frame case compares
+that form of its input; a negative case expects its error code. YAML-LD in
+HTML is read from its script elements, and the cases of the informative
+Extended Profile with its tags. A case whose expected result reads a remote
+context document without `@context`, which JSON-LD 1.1 makes an invalid remote
+context, or needs a float that YAML 1.2 reads otherwise, is counted as
+unsupported. A wrong result fails the run.
 
 Every `npm test` also runs the Jelly-RDF conformance tests: the "from Jelly"
 tests of Jelly-RDF 1.2 and of Jelly-RDF 1.0 and 1.1, which a Jelly-RDF 1.2

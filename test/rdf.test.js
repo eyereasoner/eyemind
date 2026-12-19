@@ -1,7 +1,7 @@
 // RDF 1.2 read into eyemind terms and written back. The test runner evaluates
 // the complete W3C manifests separately when it writes the EARL reports.
 import { Struct, write } from '../src/index.js';
-import { DEFAULT_GRAPH, parseRdf, rdfDocument, rdfFormat, writeRdf } from '../src/rdf.js';
+import { DEFAULT_GRAPH, jsonLdCompact, jsonLdFlatten, jsonLdFrame, parseRdf, rdfDocument, rdfFormat, writeRdf } from '../src/rdf.js';
 import { assert, isomorphic } from './helpers.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -183,6 +183,24 @@ export const tests = {
     const quads = parseRdf(text, { format: 'json-ld', scope: 'd' }).quads;
     assert.equal(quads.filter((q) => q[3] !== DEFAULT_GRAPH).map((q) => write(q[0])).join(), "iri('http://e/b')");
     assert.ok(!quads.some((q) => write(q[2]).includes('hello')));
+  },
+
+  'JSON-LD compacts, flattens and frames a document with a context'() {
+    const context = { '@context': { '@vocab': 'http://e/', knows: { '@type': '@id' }, toString: 'http://e/toString' } };
+    const input = [{ '@id': 'http://e/a', '@type': ['http://e/Person'], 'http://e/knows': [{ '@id': 'http://e/b' }],
+      'http://e/toString': [{ '@value': 'x' }] }, { '@id': 'http://e/b', 'http://e/name': [{ '@value': 'B' }] }];
+    assert.deepEqual(jsonLdCompact(input, context, { base: 'http://e/doc' }), { '@context': context['@context'],
+      '@graph': [{ '@id': 'a', '@type': 'Person', knows: 'b', toString: 'x' }, { '@id': 'b', name: 'B' }] });
+    // A keyword-like relative reference keeps its ./ when compacted.
+    assert.deepEqual(jsonLdCompact([{ 'http://e/p': [{ '@id': 'http://e/@x' }] }], { '@context': { '@base': 'http://e/' } }, { base: 'http://e/' })['http://e/p'],
+      { '@id': './@x' });
+    const nested = { '@id': 'http://e/a', 'http://e/knows': { '@id': 'http://e/b', 'http://e/name': 'B' } };
+    assert.deepEqual(jsonLdFlatten(nested, context, { base: 'http://e/doc' })['@graph'], [{ '@id': 'a', knows: 'b' }, { '@id': 'b', name: 'B' }]);
+    // A frame embeds what a node refers to, and gives a property it lacks its default.
+    const frame = { '@context': context['@context'], '@type': 'Person', age: { '@default': 'unknown' } };
+    assert.deepEqual(jsonLdFrame(input, frame), { '@context': context['@context'], '@id': 'http://e/a', '@type': 'Person', age: 'unknown',
+      knows: { '@id': 'http://e/b', name: 'B' }, toString: 'x' });
+    assert.throws(() => jsonLdFrame(input, { '@embed': '@last' }), /invalid @embed value/);
   },
 
   'writing and reading again gives the same dataset'() {

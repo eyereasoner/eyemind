@@ -30,6 +30,10 @@ import { XSD } from './namespaces.js';
 import { yamlLdJson, yamlText } from './yaml.js';
 import { htmlJsonLd } from './html.js';
 
+// The JSON-LD forms of a document, for the library.
+export { jsonLdExpand } from './jsonld.js';
+export { jsonLdCompact, jsonLdFlatten, jsonLdFrame } from './jsonld-forms.js';
+
 const RDF_TYPE = `${RDF_NS}type`;
 export const DEFAULT_GRAPH = 'default_graph';
 

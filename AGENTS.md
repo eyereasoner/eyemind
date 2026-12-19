@@ -88,7 +88,8 @@ goals, and keep error messages specific and user-facing text direct.
     `rdf-prelude.js`) after the strict token pass of `rdf-syntax.js`;
     `rdf-xml.js` reads RDF/XML, and RDF/XML message logs, from the XML tree
     of `parseXml` in `xml.js`, and writes RDF/XML; `jsonld.js` deserializes
-    JSON-LD 1.2 to RDF and serializes RDF as JSON-LD; `jsonld-rules.js`
+    JSON-LD 1.2 to RDF and serializes RDF as JSON-LD, and `jsonld-forms.js` compacts,
+    flattens and frames JSON-LD documents; `jsonld-rules.js`
     compiles `.jsonld` facts, rules and queries, whose patterns are JSON-LD graphs and whose ordered goals
     call logical relations, to LS, with `quote` graph terms matched up to isomorphism as Notation3 defines them, as described in `LS-SPEC.md`; it holds the published context that
     `logic-script.jsonld` repeats for Pages, and `logic-script.html` sends the `ls:` namespace to the
@@ -217,7 +218,8 @@ goals, and keep error messages specific and user-facing text direct.
   cached in `.cache/logical-english/`, as coverage at the end of every `npm test`.
   `rdf-messages.js` scores the RDF Messages tests, cached in
   `.cache/w3c/rdf-messages/`, the same way.
-  `jsonld.js` runs the JSON-LD `toRdf` and `fromRdf` tests, cached in
+  `jsonld.js` runs the JSON-LD API tests (`toRdf`, `fromRdf`, `expand`, `compact`,
+  `flatten` and HTML) and the JSON-LD framing tests, cached in
   `.cache/w3c/json-ld/`, `jelly.js` the Jelly-RDF tests, cached in
   `.cache/jelly/`, and `rdf-canon.js` the RDF Dataset Canonicalization tests,
   cached in `.cache/w3c/rdf-canon/`; a wrong result fails.

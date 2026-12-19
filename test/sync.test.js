@@ -57,7 +57,7 @@ function zip(entries) {
 function fixture() {
   const temporary = mkdtempSync(join(tmpdir(), 'eyemind-sync-test-'));
   const root = join(temporary, 'project');
-  const checkouts = Object.fromEntries(['notation3tests', 'w3c-rdf', 'w3c-sparql-rl', 'mobibench', 'logical-english', 'rdf-messages', 'w3c-json-ld', 'jelly', 'srltests', 'sparql-cdts', 'w3c-rdf-canon', 'w3c-yaml-ld'].map((name) => [name, join(temporary, name)]));
+  const checkouts = Object.fromEntries(['notation3tests', 'w3c-rdf', 'w3c-sparql-rl', 'mobibench', 'logical-english', 'rdf-messages', 'w3c-json-ld', 'w3c-json-ld-framing', 'jelly', 'srltests', 'sparql-cdts', 'w3c-rdf-canon', 'w3c-yaml-ld'].map((name) => [name, join(temporary, name)]));
   for (const path of Object.values(checkouts)) mkdirSync(path, { recursive: true });
   const n3 = checkouts.notation3tests;
   put(join(n3, 'LICENSE'), 'fixture license\n');
@@ -164,7 +164,26 @@ function fixture() {
     name: 'fixture', input: 'fromRdf/t1-in.nq', expect: 'fromRdf/t1-out.jsonld' }] }));
   put(join(jsonld, 'tests/fromRdf/t1-in.nq'), '<http://e/s> <http://e/p> "o" .\n');
   put(join(jsonld, 'tests/fromRdf/t1-out.jsonld'), '[{"@id": "http://e/s", "http://e/p": [{"@value": "o"}]}]\n');
-  put(join(jsonld, 'tests/compact/ignored.jsonld'), '{}\n');
+  // One case of each other API manifest, and of the framing manifest.
+  const one = (kind, entry) => JSON.stringify({ sequence: [{ '@id': '#t1', '@type': ['jld:PositiveEvaluationTest', `jld:${kind}`], name: 'fixture', ...entry }] });
+  put(join(jsonld, 'tests/expand-manifest.jsonld'), one('ExpandTest', { input: 'expand/e1-in.jsonld', expect: 'expand/e1-out.jsonld' }));
+  put(join(jsonld, 'tests/expand/e1-out.jsonld'), '[]\n');
+  put(join(jsonld, 'tests/compact-manifest.jsonld'), one('CompactTest', { input: 'compact/c1-in.jsonld', context: 'compact/c1-context.jsonld', expect: 'compact/c1-out.jsonld' }));
+  for (const name of ['c1-in', 'c1-context', 'c1-out']) put(join(jsonld, `tests/compact/${name}.jsonld`), '{}\n');
+  put(join(jsonld, 'tests/flatten-manifest.jsonld'), one('FlattenTest', { input: 'flatten/f1-in.jsonld', expect: 'flatten/f1-out.jsonld' }));
+  put(join(jsonld, 'tests/flatten/f1-in.jsonld'), '{}\n');
+  put(join(jsonld, 'tests/flatten/f1-out.jsonld'), '[]\n');
+  put(join(jsonld, 'tests/html-manifest.jsonld'), JSON.stringify({ sequence: [{ '@id': '#t1', '@type': ['jld:PositiveEvaluationTest', 'jld:ExpandTest', 'jld:HtmlTest'],
+    name: 'fixture', input: 'html/h1-in.html', expect: 'html/h1-out.jsonld' }] }));
+  put(join(jsonld, 'tests/html/h1-in.html'), '<script type="application/ld+json">{}</script>\n');
+  put(join(jsonld, 'tests/html/h1-out.jsonld'), '[]\n');
+  put(join(jsonld, 'tests/remote-doc/ignored.jsonld'), '{}\n');
+  const framing = checkouts['w3c-json-ld-framing'];
+  put(join(framing, 'README.md'), 'upstream framing readme\n');
+  put(join(framing, 'LICENSE.md'), 'Framing license\n');
+  put(join(framing, 'tests/frame-manifest.jsonld'), one('FrameTest', { input: 'frame/t1-in.jsonld', frame: 'frame/t1-frame.jsonld', expect: 'frame/t1-out.jsonld' }));
+  for (const name of ['t1-in', 't1-frame']) put(join(framing, `tests/frame/${name}.jsonld`), '{}\n');
+  put(join(framing, 'tests/frame/t1-out.jsonld'), '{"@graph": []}\n');
   const jelly = checkouts.jelly;
   put(join(jelly, 'README.md'), 'upstream Jelly readme\n');
   put(join(jelly, 'LICENSE'), 'Jelly license\n');
@@ -364,7 +383,8 @@ export const tests = {
       assert.equal(info.mobibench.cases, 1);
       assert.equal(info.le.cases, 1);
       assert.equal(info.rdfm.cases, RDFM_SUITES.length);
-      assert.equal(info.jsonld.cases, 2);
+      assert.equal(info.jsonld.cases, 7);
+      assert.equal(info.jsonld.framing.revision, f.revisions['w3c-json-ld-framing']);
       assert.equal(info.jelly.cases, 3);
       assert.equal(info.sparql.cases, new Set([...SPARQL_MANIFESTS, ...SPARQL_UPDATE_MANIFESTS]).size);
       assert.equal(info.srltests.cases, 4);
@@ -411,7 +431,10 @@ export const tests = {
       assert.equal(text(join(f.root, '.cache/w3c/rdf-messages/UPSTREAM.md')), 'upstream RDF Messages readme\n');
       assert.equal(text(join(f.root, '.cache/w3c/json-ld/tests/toRdf/t1-out.nq')), '<http://e/s> <http://e/p> "o" .\n');
       assert.ok(existsSync(join(f.root, '.cache/w3c/json-ld/tests/expand/e1-in.jsonld')));
-      assert.ok(!existsSync(join(f.root, '.cache/w3c/json-ld/tests/compact')));
+      assert.ok(existsSync(join(f.root, '.cache/w3c/json-ld/tests/compact/c1-context.jsonld')));
+      assert.ok(!existsSync(join(f.root, '.cache/w3c/json-ld/tests/remote-doc')));
+      assert.equal(text(join(f.root, '.cache/w3c/json-ld/framing/tests/frame/t1-out.jsonld')), '{"@graph": []}\n');
+      assert.equal(text(join(f.root, '.cache/w3c/json-ld/framing/LICENSE.md')), 'Framing license\n');
       assert.equal(text(join(f.root, '.cache/w3c/json-ld/LICENSE.md')), 'JSON-LD license\n');
       assert.ok(existsSync(join(f.root, '.cache/jelly/test/rdf/v1_2/to_jelly/pos_001/stream_options.jelly')));
       assert.ok(!existsSync(join(f.root, '.cache/jelly/test/rdf/v1_2/generator')));
