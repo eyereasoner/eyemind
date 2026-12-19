@@ -1827,7 +1827,7 @@ clauses of the exported program.
 | `--shacl-out FILE` | With an RDF logic profile, keeps only the rules that can conclude the triples that the SHACL shapes in `FILE` describe, together with the rules those depend on, and writes only those triples. |
 | `--stats` | Prints reasoning statistics, as JSON, on standard error. |
 | `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Limit the depth of backward search, the number of forward rounds per stratum, and the number of goals started. [Resource limits](#resource-limits) gives the defaults. |
-| `--to FORMAT` | Chooses the output format: `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (for N3 input only), `le` (Logical English, in the input's language), `pl` (for Prolog input only) or `eyemind`. SELECT and ASK queries write `sparql-json` by default and also accept `sparql-xml`; SELECT also accepts `csv` and `tsv`. SPARQL RL, ODRL, the RDF profiles, CONSTRUCT and DESCRIBE write Turtle by default, and Logic Script writes `json-ld`. Logical English, Prolog and N3 write their own formats by default. Everything else, and any run with `--goal`, writes `eyemind` terms. With `--proof`, `--prove-and-check` or `--check-proof`, `ls-jsonld` writes the proof or check report in the Logic Script JSON-LD vocabulary. |
+| `--to FORMAT` | Chooses the output format: `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `yaml-ld` (experimental), `jelly`, `n3` (for N3 input only), `le` (Logical English, in the input's language), `pl` (for Prolog input only) or `eyemind`. SELECT and ASK queries write `sparql-json` by default and also accept `sparql-xml`; SELECT also accepts `csv` and `tsv`. SPARQL RL, ODRL, the RDF profiles, CONSTRUCT and DESCRIBE write Turtle by default, and Logic Script writes `json-ld`. Logical English, Prolog and N3 write their own formats by default. Everything else, and any run with `--goal`, writes `eyemind` terms. With `--proof`, `--prove-and-check` or `--check-proof`, `ls-jsonld` writes the proof or check report in the Logic Script JSON-LD vocabulary. |
 | `--all` | With RDF or N3 output, writes the input data as well as the conclusions. |
 | `--program` | Prints the compiled program in the JavaScript library’s notation. With `--to ls-jsonld`, it exports the clauses Logic Script can express in a runnable Logic Script file. With `--to rq`, it translates each rule of a `.srl` rule set into a SPARQL `CONSTRUCT` query. |
 | `--odrl` | Validates and evaluates ODRL policies, over the RDF inputs or over each message together with the other inputs. [Chapter 13](#13-policies-evidence-and-decisions) explains how ODRL combines with the other profiles. |
@@ -2087,8 +2087,10 @@ past a million nodes. A stream of several documents is read as an RDF
 Message Log, one message per document, as the RDF Messages Community
 Group's [YAML-LD serialization](https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld)
 defines it, also served as `application/rdfm+yaml`. YAML-LD 1.0 itself
-refuses such a stream, and the two drafts have yet to agree; eyemind writes
-no YAML-LD.
+refuses such a stream, and the two drafts have yet to agree. `--to yaml-ld`
+writes the JSON-LD that `--to json-ld` writes as one YAML document, opened
+by `---`, and with `--stream-messages` one document per message, which
+together form such a log.
 
 RDF Message logs can be written in Turtle, TriG, N-Triples, N-Quads,
 RDF/XML, NDJSON-LD, Jelly or, experimentally, YAML-LD. With `--stream-messages`, eyemind reasons

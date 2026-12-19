@@ -49,7 +49,7 @@ import { write } from './writer.js';
 import { isRdfMessageLog, parseRdfMessages, replayMessages } from './messages.js';
 import { isJellyMessages } from './jelly.js';
 
-export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'jelly', 'n3', 'le', 'pl', ...RESULT_FORMATS];
+export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'yaml-ld', 'jelly', 'n3', 'le', 'pl', ...RESULT_FORMATS];
 export { RDF_PROFILES };
 
 // A compact program has a Program type. An expanded program can be one

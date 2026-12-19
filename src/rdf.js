@@ -27,7 +27,7 @@ import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
 import { CDT_LIST, CDT_MAP, exportCdtLexical, importCdtLexical } from './cdt.js';
 import { XSD } from './namespaces.js';
-import { yamlLdJson } from './yaml.js';
+import { yamlLdJson, yamlText } from './yaml.js';
 
 const RDF_TYPE = `${RDF_NS}type`;
 export const DEFAULT_GRAPH = 'default_graph';
@@ -515,6 +515,8 @@ function assertLineSyntax(text) {
 export function writeRdf(quads, { format = 'turtle', prefixes = {}, blankNodePrefix = '', emptyGraphs = [], blankLabel = null, ...jsonld } = {}) {
   if (emptyGraphs.length && format !== 'trig') throw new EyemindError(`${format} cannot represent empty named graphs; write trig`);
   if (format === 'json-ld') return neutralWrite(() => `${JSON.stringify(rdfToJsonLd(neutralQuads(quads, blankNodePrefix), jsonld), null, 2)}\n`);
+  // YAML-LD, an experimental extension: the same JSON-LD, as one YAML document.
+  if (format === 'yaml-ld') return neutralWrite(() => yamlText(rdfToJsonLd(neutralQuads(quads, blankNodePrefix), jsonld)));
   // Jelly is bytes.
   if (format === 'jelly') return neutralWrite(() => writeJelly(neutralQuads(quads, blankNodePrefix), { namespaces: prefixes, ...jsonld }));
   if (format === 'rdf-xml') return neutralWrite(() => writeRdfXml(neutralQuads(quads, blankNodePrefix), prefixes));

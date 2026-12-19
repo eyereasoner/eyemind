@@ -431,6 +431,8 @@ export function writeRdfMessages(messages, { format = 'trig', prefixes = {}, phy
   if (format === 'ndjson-ld') {
     return messages.map((quads) => `${quads.length ? JSON.stringify({ '@graph': JSON.parse(writeRdf(quads, { format: 'json-ld' })) }) : '{}'}\n`).join('');
   }
+  // One YAML-LD document per message, each opened by ---.
+  if (format === 'yaml-ld') return messages.map((quads) => writeRdf(quads, { format })).join('');
   if (format === 'rdf-xml') {
     let version = '1.0';
     const parts = messages.map((quads) => {

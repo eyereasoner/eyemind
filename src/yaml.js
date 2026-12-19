@@ -645,6 +645,49 @@ export function yamlLdJson(text) {
   return documents[0] ?? 'null';
 }
 
+// A JSON value written as a YAML-LD document, block style, opened by ---
+// so that documents written one after another form a stream. A string is
+// written plain only where the YAML Core Schema reads it back as the same
+// string, and in double quotes otherwise.
+export function yamlText(value) {
+  return `---\n${yamlNode(value, 0)}`;
+}
+
+const PLAIN_UNSAFE = /^(?:null|Null|NULL|~|true|True|TRUE|false|False|FALSE|[-+]?[0-9]+|0o[0-7]+|0x[0-9a-fA-F]+|[-+]?(?:\.[0-9]+|[0-9]+(?:\.[0-9]*)?)(?:[eE][-+]?[0-9]+)?|[-+]?\.(?:inf|Inf|INF)|\.(?:nan|NaN|NAN))$/;
+
+function yamlScalar(value) {
+  if (value === null) return 'null';
+  if (typeof value === 'boolean') return String(value);
+  if (typeof value === 'bigint') return value.toString();
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value)) throw new EyemindError('YAML-LD has no infinite or NaN numbers');
+    return Object.is(value, -0) ? '-0.0' : JSON.stringify(value);
+  }
+  const text = String(value);
+  const plain = text !== '' && !PLAIN_UNSAFE.test(text) && !/^[-?:,[\]{}#&*!|>'"%@`\s]/.test(text) && !/^(?:---|\.\.\.)/.test(text) &&
+    !/\s$|: |:$| #|[\u0000-\u001f\u007f-\u009f\u2028\u2029\ufeff\ud800-\udfff]/.test(text);
+  return plain ? text : JSON.stringify(text);
+}
+
+// A node starting at column indent, its first line without indentation.
+function yamlNode(value, indent) {
+  const pad = ' '.repeat(indent);
+  if (Array.isArray(value)) {
+    if (!value.length) return '[]\n';
+    return value.map((item, i) => `${i ? pad : ''}- ${yamlNode(item, indent + 2)}`).join('');
+  }
+  if (value !== null && typeof value === 'object') {
+    const entries = value instanceof Map ? [...value] : Object.entries(value);
+    if (!entries.length) return '{}\n';
+    return entries.map(([key, item], i) => {
+      const nested = item !== null && typeof item === 'object' && (Array.isArray(item) ? item.length : (item instanceof Map ? item.size : Object.keys(item).length));
+      const rest = nested ? `\n${' '.repeat(indent + 2)}${yamlNode(item, indent + 2)}` : ` ${yamlNode(item, indent)}`;
+      return `${i ? pad : ''}${yamlScalar(key)}:${rest}`;
+    }).join('');
+  }
+  return `${yamlScalar(value)}\n`;
+}
+
 // Splits a YAML stream into the text of each document at its document
 // markers, which YAML forbids anywhere else at the start of a line, so a log
 // is read one message at a time. A document opened by --- counts even when

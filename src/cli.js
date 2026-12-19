@@ -50,7 +50,8 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
       --max-inferences N  Bound goals started
                           (1000000 for LS, 1000000000 for compiled inputs)
       --to FORMAT         Write the conclusions as turtle, trig, n-triples, n-quads,
-                          rdf-xml, json-ld, jelly, n3, le, pl or eyemind. SELECT and ASK
+                          rdf-xml, json-ld, yaml-ld (experimental), jelly, n3, le, pl
+                          or eyemind. SELECT and ASK
                           also take sparql-json or sparql-xml. SELECT takes csv and tsv.
                           The defaults are le for LE, pl for Prolog, n3 for N3, sparql-json for SELECT and ASK,
                           turtle for SRL, ODRL, RDF logic profiles, CONSTRUCT and DESCRIBE,
@@ -89,7 +90,7 @@ const PROGRAM_FORMATS = ['ls-jsonld', 'rq'];
 const LIMITS = { '--max-depth': 'maxDepth', '--max-iterations': 'maxIterations', '--max-inferences': 'maxInferences' };
 const ALIASES = new Map([['-p', '--proof'], ['-c', '--prove-and-check'], ['-v', '--version'], ['-h', '--help']]);
 
-const RDF_FORMATS = ['turtle', 'trig', 'n-triples', 'n-quads', 'jelly'];
+const RDF_FORMATS = ['turtle', 'trig', 'n-triples', 'n-quads', 'jelly', 'yaml-ld'];
 
 class UsageError extends Error {}
 

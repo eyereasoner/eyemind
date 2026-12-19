@@ -7,9 +7,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { write } from '../src/index.js';
 import { isLog } from '../src/formats.js';
-import { RdfMessageReader } from '../src/messages.js';
-import { parseRdf, rdfFormat, servedAs } from '../src/rdf.js';
-import { isYamlMessageLog, yamlDocuments, yamlLdJson } from '../src/yaml.js';
+import { RdfMessageReader, parseRdfMessages, writeRdfMessages } from '../src/messages.js';
+import { parseRdf, rdfFormat, servedAs, writeRdf } from '../src/rdf.js';
+import { isYamlMessageLog, yamlDocuments, yamlLdJson, yamlText } from '../src/yaml.js';
 import { assert, cli, isomorphic } from './helpers.js';
 
 const json = (text) => JSON.parse(yamlLdJson(text));
@@ -150,5 +150,49 @@ export const tests = {
     bad.write('a: 1\n---\nb: .nan\n');
     assert.throws(() => bad.finish(), /RDF Message Log message 2: YAML-LD line 2: YAML-LD has no infinite or NaN numbers/);
     assert.equal(readFileSync(join(dir, 'readings.yamlld'), 'utf8'), log);
+  },
+
+  'YAML-LD written by eyemind reads back as the same JSON, whatever its strings'() {
+    // Strings the Core Schema would read otherwise, or YAML would misread, are quoted.
+    const strings = ['', 'true', 'No', '~', 'null', '42', '-1', '0x1F', '1e3', '.5', '.inf', '.NaN', ' lead', 'trail ', 'a: b', 'a:', 'x #y',
+      '#c', '- dash', '? q', '---', '... end', '@id', '"q"', "'s'", '[x]', '{x}', '%d', '*a', '&a', '!t', '|', '>', 'line\nbreak', 'tab\t',
+      '\u2028', 'é ünicode', 'http://example.org/a#b', 'Hairdryer DRY 2000'];
+    const value = [{ '@id': 'http://example.org/a', list: strings, keys: Object.fromEntries(strings.map((text, i) => [text, i])),
+      nested: [[1, 2], [], [{}], { a: [], b: {} }], numbers: [0, -0.5, 1.5e300, 12345678901234], flags: [true, false, null] }];
+    const text = yamlText(value);
+    assert.match(text, /^---\n- "@id": http:\/\/example\.org\/a\n/);
+    assert.match(text, /- Hairdryer DRY 2000\n/);
+    assert.deepEqual(JSON.parse(yamlLdJson(text)), value);
+    // Random strings of awkward characters round-trip too.
+    let seed = 7;
+    const next = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const pieces = [' ', ':', '#', '-', '?', '"', "'", '\\', '\n', 'a', '1', '.', '@', '[', '{', ',', '!', '&', '*', '|', '>', '%', 'é', 'x y'];
+    for (let n = 0; n < 500; n++) {
+      const random = Array.from({ length: 1 + Math.floor(next() * 6) }, () => pieces[Math.floor(next() * pieces.length)]).join('');
+      assert.deepEqual(JSON.parse(yamlLdJson(yamlText({ [random]: [random] }))), { [random]: [random] }, JSON.stringify(random));
+    }
+  },
+
+  '--to yaml-ld writes the conclusions as YAML-LD, and streamed messages as a YAML-LD log'() {
+    for (const args of [['examples/socrates.jsonld', 'examples/data/socrates.jsonld'], ['--owl2rl', 'examples/people-owl2rl.ttl']]) {
+      const yaml = cli(['--to', 'yaml-ld', ...args]);
+      const jsonld = cli(['--to', 'json-ld', ...args]);
+      assert.equal(yaml.code, 0, yaml.stderr);
+      assert.ok(isomorphic(parseRdf(yaml.stdout, { format: 'yaml-ld' }).quads, parseRdf(jsonld.stdout, { format: 'json-ld' }).quads), args.join(' '));
+    }
+    const quads = parseRdf('_:x <http://example.org/p> "a: b" .\n<http://example.org/s> <http://example.org/q> _:x .', { format: 'n-triples' }).quads;
+    assert.ok(isomorphic(parseRdf(writeRdf(quads, { format: 'yaml-ld' }), { format: 'yaml-ld' }).quads, quads));
+    // A log of messages, one document each, an empty message included.
+    const log = writeRdfMessages([quads, [], quads.slice(0, 1)], { format: 'yaml-ld' });
+    assert.equal(isYamlMessageLog(log), true);
+    assert.deepEqual(parseRdfMessages(log, { format: 'yaml-ld' }).messages.map(({ quads: q }) => q.length), [2, 0, 1]);
+    const dir = mkdtempSync(join(tmpdir(), 'eyemind-yaml-ld-out-'));
+    writeFileSync(join(dir, 'readings.yamlld'), '"@context": {"ex": "http://example.org/"}\n"@id": ex:r1\nex:t: 21\n---\n' +
+      '"@context": {"ex": "http://example.org/"}\n"@id": ex:r2\nex:t: 35\n');
+    writeFileSync(join(dir, 'alert.n3'), '@prefix ex: <http://example.org/>.\n@prefix math: <http://www.w3.org/2000/10/swap/math#>.\n' +
+      '{ ?r ex:t ?t. ?t math:greaterThan 30 } => { ?r ex:alert true }.\n');
+    const streamed = cli(['--to', 'yaml-ld', '--stream-messages', join(dir, 'alert.n3'), join(dir, 'readings.yamlld')]);
+    assert.equal(streamed.code, 0, streamed.stderr);
+    assert.deepEqual(parseRdfMessages(streamed.stdout, { format: 'yaml-ld' }).messages.map(({ quads: q }) => q.length), [0, 1]);
   },
 };
