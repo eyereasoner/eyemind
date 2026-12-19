@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 import { EyemindError } from './terms.js';
 import { rdfFormat, servedAs } from './rdf.js';
+import { YamlLdError, decodeYamlLd } from './yaml.js';
 
 const isUrl = (name) => /^https?:\/\//i.test(name);
 
@@ -52,11 +53,23 @@ function savedDocument(iri) {
   return document;
 }
 
+// A YAML-LD file's text, which must be UTF-8.
+function yamlFile(path) {
+  try {
+    return decodeYamlLd(readFileSync(path));
+  } catch (error) {
+    if (error instanceof YamlLdError) throw new YamlLdError(`${path}: ${error.message}`, error.code);
+    throw error;
+  }
+}
+
 export const nodeIO = {
   // A Jelly file is binary: read as one character per byte, which jelly.js
   // takes back as bytes.
   // An HTTP(S) URL is read too, as a file is.
-  readFile: (path) => isUrl(path) ? readUrl(path).text : readFileSync(path, /\.jelly$/i.test(path) ? 'latin1' : 'utf8'),
+  // YAML-LD is UTF-8 only; other text is read as UTF-8, Jelly as bytes.
+  readFile: (path) => isUrl(path) ? readUrl(path).text
+    : /\.yamlld$/i.test(path) ? yamlFile(path) : readFileSync(path, /\.jelly$/i.test(path) ? 'latin1' : 'utf8'),
   // The loader is synchronous. Fetch in a child before compilation, with
   // bounds on its time and output; no I/O happens during proof checking.
   readDocument(iri) {

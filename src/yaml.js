@@ -18,6 +18,15 @@ import { EyemindError } from './terms.js';
 const MAX_NODES = 1000000;
 const MAX_DEPTH = 1000;
 
+// A YAML-LD error, with the code YAML-LD 1.0 gives it: mapping-key-error,
+// invalid encoding, or else loading document failed.
+export class YamlLdError extends EyemindError {
+  constructor(message, code = 'loading document failed') {
+    super(message);
+    this.code = code;
+  }
+}
+
 // No content where a node could stand: an empty node, which is null.
 const EMPTY = Symbol('empty');
 
@@ -36,9 +45,9 @@ class YamlParser {
     this.depth = 0;
   }
 
-  error(message, at = this.pos) {
+  error(message, at = this.pos, code = undefined) {
     const line = this.text.slice(0, at).split('\n').length;
-    throw new EyemindError(`YAML-LD line ${line}: ${message}`);
+    throw new YamlLdError(`YAML-LD line ${line}: ${message}`, code);
   }
 
   get char() {
@@ -162,14 +171,17 @@ class YamlParser {
     try {
       this.skipInline();
       let properties = this.properties();
-      if (this.pos >= this.text.length || this.char === '\n') {
+      // The content, or more properties, on later lines.
+      while (this.pos >= this.text.length || this.char === '\n') {
         this.finishLine();
         const indent = this.nextContent();
         const sequence = indent === parentIndent && sameIndentSequence && this.isSequenceEntry(this.pos + indent);
         if (indent === null || this.marker() || (indent <= parentIndent && !sequence)) return this.apply(properties, EMPTY);
         this.pos += indent;
-        if (!properties.anchor && !properties.tag) properties = this.properties();
-        return this.apply(properties, this.content(parentIndent, true));
+        if (properties.anchor || properties.tag) return this.apply(properties, this.content(parentIndent, true));
+        properties = this.properties();
+        if (!properties.anchor && !properties.tag) return this.apply(properties, this.content(parentIndent, true));
+        inline = true;
       }
       return this.apply(properties, this.content(parentIndent, inline));
     } finally {
@@ -228,7 +240,7 @@ class YamlParser {
     if (c === '*') return this.alias();
     if (c === '[' || c === '{') {
       const value = this.flowCollection();
-      if (this.implicitKeyFollows()) this.error('a mapping key must be a string');
+      if (this.implicitKeyFollows()) this.error('a mapping key must be a string', this.pos, 'mapping-key-error');
       return value;
     }
     if (c === '|' || c === '>') return this.blockScalar(parentIndent);
@@ -236,7 +248,10 @@ class YamlParser {
       if (!inline) this.error('a sequence cannot start on the line of its key');
       return this.sequence(column);
     }
-    if (c === '?' && separates(this.text[this.pos + 1])) this.error('YAML-LD keys are strings; complex keys with ? are not read');
+    if (c === '?' && separates(this.text[this.pos + 1])) {
+      if (!inline) this.error('a mapping cannot start on the line of its key');
+      return this.mapping(column, this.explicitKey(column));
+    }
     const start = this.pos;
     const scalar = c === '"' || c === "'" ? this.quoted() : this.plain(parentIndent, false);
     if (this.implicitKeyFollows()) {
@@ -252,10 +267,26 @@ class YamlParser {
     return this.text[at] === ':' && separates(this.text[at + 1]);
   }
 
+  // An explicit key, ? Key, its value on a later line, : Value, at the same
+  // column. Like any YAML-LD key, it must be a string.
+  explicitKey(column) {
+    const at = this.pos;
+    this.pos++;
+    const key = this.blockNode(column, false, true);
+    if (typeof key !== 'string') this.error('a mapping key must be a string', at, 'mapping-key-error');
+    this.finishLine();
+    const indent = this.nextContent();
+    if (indent !== column || this.text[this.pos + indent] !== ':' || !separates(this.text[this.pos + indent + 1])) {
+      this.error('an explicit key needs its : value on the next line', at);
+    }
+    this.pos += indent;
+    return key;
+  }
+
   keyOf(scalar, at) {
     if (scalar.multiline) this.error('a mapping key fits on one line', at);
     const key = this.resolve(scalar, null);
-    if (typeof key !== 'string') this.error(`a mapping key must be a string; quote ${scalar.text}`, at);
+    if (typeof key !== 'string') this.error(`a mapping key must be a string; quote ${scalar.text}`, at, 'mapping-key-error');
     return key;
   }
 
@@ -281,7 +312,10 @@ class YamlParser {
         this.pos -= indent;
         break;
       }
-      if (c === '?' && separates(this.text[this.pos + 1])) this.error('YAML-LD keys are strings; complex keys with ? are not read');
+      if (c === '?' && separates(this.text[this.pos + 1])) {
+        key = this.explicitKey(column);
+        continue;
+      }
       const scalar = c === '"' || c === "'" ? this.quoted() : this.plain(column, true);
       if (!this.implicitKeyFollows()) this.error('a mapping entry needs a key followed by a colon', at);
       key = this.keyOf(scalar, at);
@@ -529,7 +563,7 @@ class YamlParser {
           this.flowSpace(start);
           if (this.char !== ',' && this.char !== close) value = this.flowNode(start);
         }
-        if (typeof node !== 'string') this.error('a mapping key must be a string', at);
+        if (typeof node !== 'string') this.error('a mapping key must be a string', at, 'mapping-key-error');
         if (map.has(node)) this.error(`the key ${JSON.stringify(node)} is used twice`, at);
         map.set(node, value);
       } else {
@@ -630,9 +664,15 @@ function jsonText(value) {
   return `{${[...value].map(([key, item]) => `${JSON.stringify(key)}:${jsonText(item)}`).join(',')}}`;
 }
 
-// The documents of a YAML stream, as JSON text each.
+// The documents of a YAML stream, as JSON text each. The top-level node of a
+// YAML-LD document is a mapping, a sequence or null.
 export function yamlDocuments(text) {
-  return new YamlParser(text).stream().map(jsonText);
+  return new YamlParser(text).stream().map((document) => {
+    if (document !== null && typeof document !== 'object') {
+      throw new YamlLdError('the top-level node of a YAML-LD document is a mapping, a sequence or null');
+    }
+    return jsonText(document);
+  });
 }
 
 // The JSON text of a YAML-LD document. A stream holds one document, or none,
@@ -640,9 +680,18 @@ export function yamlDocuments(text) {
 export function yamlLdJson(text) {
   const documents = yamlDocuments(text);
   if (documents.length > 1) {
-    throw new EyemindError(`a YAML-LD stream of ${documents.length} documents is an RDF Message Log, read one message per document`);
+    throw new YamlLdError(`a YAML-LD stream of ${documents.length} documents is an RDF Message Log, read one message per document`);
   }
   return documents[0] ?? 'null';
+}
+
+// The text of a YAML-LD file's bytes, which must be UTF-8.
+export function decodeYamlLd(bytes) {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    throw new YamlLdError('a YAML-LD stream is encoded in UTF-8', 'invalid encoding');
+  }
 }
 
 // A JSON value written as a YAML-LD document, block style, opened by ---

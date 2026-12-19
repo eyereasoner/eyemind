@@ -48,6 +48,8 @@ export const tests = {
     assert.deepEqual(json(document), JSON.parse(document));
     assert.equal(yamlLdJson('%YAML 1.2\n---\na: 1\n...\n'), '{"a":1}');
     assert.equal(yamlLdJson('# only a comment\n'), 'null');
+    // An explicit key, and node properties on a line of their own.
+    assert.deepEqual(json('? a\n: 1\nb:\n  &x\n  c: 2\nd: *x\n'), { a: 1, b: { c: 2 }, d: { c: 2 } });
   },
 
   'YAML-LD refuses what YAML-LD 1.0 makes an error, with the line'() {
@@ -64,7 +66,8 @@ export const tests = {
       ['a: [1, 2\n', /a flow collection is not closed/],
       ['a: "x\n', /a quoted scalar is not closed/],
       ['a:\n\tb: 1\n', /line 2: tabs cannot indent YAML/],
-      ['? x\n: y\n', /complex keys/],
+      ['? [a, b]\n: y\n', /a mapping key must be a string/],
+      ['root\n', /the top-level node of a YAML-LD document is a mapping, a sequence or null/],
       ['i: !!int x\n', /"x" is not a valid !!int/],
       ['a: 1\n---\nb: 2\n', /a YAML-LD stream of 2 documents is an RDF Message Log/],
     ]) assert.match(failure(text), message, text);

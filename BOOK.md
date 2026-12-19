@@ -2090,7 +2090,9 @@ defines it, also served as `application/rdfm+yaml`. YAML-LD 1.0 itself
 refuses such a stream, and the two drafts have yet to agree. `--to yaml-ld`
 writes the JSON-LD that `--to json-ld` writes as one YAML document, opened
 by `---`, and with `--stream-messages` one document per message, which
-together form such a log.
+together form such a log. Every `npm test` scores the YAML-LD input against
+the W3C YAML-LD tests, as coverage: YAML-LD in HTML, compaction, flattening,
+framing and the informative Extended Profile are not supported.
 
 RDF Message logs can be written in Turtle, TriG, N-Triples, N-Quads,
 RDF/XML, NDJSON-LD, Jelly or, experimentally, YAML-LD. With `--stream-messages`, eyemind reasons

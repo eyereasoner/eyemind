@@ -29,13 +29,13 @@
   },
   "srl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "33b7720f7d44fcd5a904b41e353983fbbdfee94e",
+    "revision": "41980211ea54266a7d882ecd82844e99ba3d8bc4",
     "path": "shacl12-test-suite/tests/sparql-rl",
     "cases": 412
   },
   "shacl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "33b7720f7d44fcd5a904b41e353983fbbdfee94e",
+    "revision": "41980211ea54266a7d882ecd82844e99ba3d8bc4",
     "path": "shacl12-test-suite/tests",
     "manifest": "https://w3c.github.io/data-shapes/shacl12-test-suite/tests/manifest.ttl",
     "cases": 609
@@ -178,5 +178,13 @@
     "revision": "5ffaaa13c0e19a2a2f9e60d0ecd9efaf3edab633",
     "path": "tests",
     "cases": 86
+  },
+  "yamlld": {
+    "source": "https://github.com/w3c/yaml-ld",
+    "revision": "4aca1801adbb511be7aef63b4d758bbf8920275d",
+    "manifests": [
+      "tests/manifest.jsonld"
+    ],
+    "cases": 94
   }
 }

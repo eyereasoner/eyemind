@@ -154,10 +154,12 @@ export function isLog(text, name) {
 const endpointOf = (io) => (io?.queryEndpoint ? (endpoint, query) => io.queryEndpoint(endpoint, query) : null);
 
 function documentLoader(io) {
+  // A context in YAML-LD is the JSON-LD document its YAML represents.
+  const loaded = (document, url) => ({ document: rdfFormat(url) === 'yaml-ld' ? JSON.parse(yamlLdJson(document)) : document, documentUrl: url });
   return (url) => {
     if (url === LS_JSONLD_CONTEXT_URL) return { document: LS_JSONLD_CONTEXT, documentUrl: url };
-    if (url.startsWith('file:') && io?.readFile) return { document: io.readFile(decodeURIComponent(new URL(url).pathname)), documentUrl: url };
-    if (/^https?:/.test(url) && io?.readDocument) return { document: io.readDocument(url), documentUrl: url };
+    if (url.startsWith('file:') && io?.readFile) return loaded(io.readFile(decodeURIComponent(new URL(url).pathname)), url);
+    if (/^https?:/.test(url) && io?.readDocument) return loaded(io.readDocument(url), url);
     throw new EyemindError(`cannot read the context ${url}`);
   };
 }

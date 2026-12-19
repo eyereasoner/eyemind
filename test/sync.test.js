@@ -57,7 +57,7 @@ function zip(entries) {
 function fixture() {
   const temporary = mkdtempSync(join(tmpdir(), 'eyemind-sync-test-'));
   const root = join(temporary, 'project');
-  const checkouts = Object.fromEntries(['notation3tests', 'w3c-rdf', 'w3c-sparql-rl', 'mobibench', 'logical-english', 'rdf-messages', 'w3c-json-ld', 'jelly', 'srltests', 'sparql-cdts', 'w3c-rdf-canon'].map((name) => [name, join(temporary, name)]));
+  const checkouts = Object.fromEntries(['notation3tests', 'w3c-rdf', 'w3c-sparql-rl', 'mobibench', 'logical-english', 'rdf-messages', 'w3c-json-ld', 'jelly', 'srltests', 'sparql-cdts', 'w3c-rdf-canon', 'w3c-yaml-ld'].map((name) => [name, join(temporary, name)]));
   for (const path of Object.values(checkouts)) mkdirSync(path, { recursive: true });
   const n3 = checkouts.notation3tests;
   put(join(n3, 'LICENSE'), 'fixture license\n');
@@ -220,6 +220,15 @@ function fixture() {
     <manifest#test001c> a rdfc:RDFC10EvalTest; mf:name "fixture"; mf:action <rdfc10/test001-in.nq>; mf:result <rdfc10/test001-rdfc10.nq>.\n`);
   put(join(canon, 'tests/rdfc10/test001-in.nq'), '_:e0 <http://example.org/p> _:e0 .\r\n');
   put(join(canon, 'tests/rdfc10/test001-rdfc10.nq'), '_:c14n0 <http://example.org/p> _:c14n0 .\n');
+  const yamlld = checkouts['w3c-yaml-ld'];
+  put(join(yamlld, 'README.md'), 'upstream YAML-LD readme\n');
+  put(join(yamlld, 'LICENSE.md'), 'YAML-LD license\n');
+  put(join(yamlld, 'spec/index.html'), 'the specification is not copied\n');
+  put(join(yamlld, 'tests/manifest.jsonld'), JSON.stringify({ sequence: [{ '@id': '#t1', '@type': ['jld:PositiveEvaluationTest', 'jld:ExpandTest'],
+    name: 'fixture', input: 'cases/t1-in.yamlld', expect: 'cases/t1-out.yamlld' }] }));
+  put(join(yamlld, 'tests/cases/t1-in.yamlld'), '"@id": http://e/s\nhttp://e/p: o\n');
+  put(join(yamlld, 'tests/cases/t1-out.yamlld'), '- "@id": http://e/s\n  http://e/p:\n  - "@value": o\n');
+  put(join(yamlld, 'tests/generate_index.js'), '// the index script is not copied\n');
   const revisions = {};
   for (const [name, path] of Object.entries(checkouts)) {
     git(path, 'init', '-q');
@@ -227,7 +236,7 @@ function fixture() {
     git(path, '-c', 'user.name=Sync fixture', '-c', 'user.email=sync@example.org', 'commit', '-qm', 'Test suite fixture');
     revisions[name] = git(path, 'rev-parse', 'HEAD');
   }
-  for (const path of ['.cache/notation3tests', '.cache/w3c/rdf-tests', '.cache/w3c/sparql-rl', '.cache/w3c/shacl', '.cache/mobibench', '.cache/logical-english', '.cache/w3c/rdf-messages', '.cache/w3c/json-ld', '.cache/jelly', '.cache/w3c/sparql-tests', '.cache/srltests', '.cache/sparql-cdts', '.cache/w3c/rdf-canon']) put(join(root, path, 'stale'), 'old mirror');
+  for (const path of ['.cache/notation3tests', '.cache/w3c/rdf-tests', '.cache/w3c/sparql-rl', '.cache/w3c/shacl', '.cache/mobibench', '.cache/logical-english', '.cache/w3c/rdf-messages', '.cache/w3c/json-ld', '.cache/jelly', '.cache/w3c/sparql-tests', '.cache/srltests', '.cache/sparql-cdts', '.cache/w3c/rdf-canon', '.cache/w3c/yaml-ld']) put(join(root, path, 'stale'), 'old mirror');
   put(join(root, 'unrelated.txt'), 'keep me');
   return { temporary, root, checkouts, revisions };
 }
@@ -283,10 +292,10 @@ export const tests = {
       assert.ok(logs.includes('      A tests/added.n3'));
       assert.ok(logs.includes('      M documents.json'));
       assert.ok(logs.includes('      D tests/negative.n3'));
-      assert.equal(logs.filter((line) => line === '    No cached file changes').length, 12);
+      assert.equal(logs.filter((line) => line === '    No cached file changes').length, 13);
       logs.length = 0;
       await syncTestSuites({ root: f.root, checkouts: f.checkouts, log });
-      assert.equal(logs.filter((line) => line === '    No cached file changes').length, 13);
+      assert.equal(logs.filter((line) => line === '    No cached file changes').length, 14);
     } finally { rmSync(f.temporary, { recursive: true, force: true }); }
   },
 
@@ -344,7 +353,7 @@ export const tests = {
     } finally { rmSync(f.temporary, { recursive: true, force: true }); }
   },
 
-  async 'sync refreshes all thirteen mirrors from local Git checkouts with exact bytes, fixtures and revisions'() {
+  async 'sync refreshes all fourteen mirrors from local Git checkouts with exact bytes, fixtures and revisions'() {
     const f = fixture();
     try {
       const info = await syncTestSuites({ root: f.root, checkouts: f.checkouts, log() {} });
@@ -361,9 +370,10 @@ export const tests = {
       assert.equal(info.srltests.cases, 4);
       assert.equal(info.cdts.cases, CDTS_MANIFESTS.length);
       assert.equal(info.canon.cases, 1);
+      assert.equal(info.yamlld.cases, 1);
       for (const [name, path] of [['notation3tests', '.cache/notation3tests'], ['w3c-rdf', '.cache/w3c/rdf-tests'], ['w3c-sparql-rl', '.cache/w3c/sparql-rl'],
         ['w3c-sparql-rl', '.cache/w3c/shacl'], ['mobibench', '.cache/mobibench'], ['logical-english', '.cache/logical-english'], ['rdf-messages', '.cache/w3c/rdf-messages'], ['w3c-json-ld', '.cache/w3c/json-ld'], ['jelly', '.cache/jelly'], ['w3c-rdf', '.cache/w3c/sparql-tests'],
-        ['srltests', '.cache/srltests'], ['sparql-cdts', '.cache/sparql-cdts'], ['w3c-rdf-canon', '.cache/w3c/rdf-canon']]) {
+        ['srltests', '.cache/srltests'], ['sparql-cdts', '.cache/sparql-cdts'], ['w3c-rdf-canon', '.cache/w3c/rdf-canon'], ['w3c-yaml-ld', '.cache/w3c/yaml-ld']]) {
         assert.ok(!existsSync(join(f.root, path, 'stale')));
         assert.equal(JSON.parse(text(join(f.root, path, 'upstream.json'))).revision, f.revisions[name]);
       }
@@ -406,6 +416,10 @@ export const tests = {
       assert.ok(existsSync(join(f.root, '.cache/jelly/test/rdf/v1_2/to_jelly/pos_001/stream_options.jelly')));
       assert.ok(!existsSync(join(f.root, '.cache/jelly/test/rdf/v1_2/generator')));
       assert.equal(text(join(f.root, '.cache/jelly/LICENSE')), 'Jelly license\n');
+      assert.equal(text(join(f.root, '.cache/w3c/yaml-ld/tests/cases/t1-in.yamlld')), '"@id": http://e/s\nhttp://e/p: o\n');
+      assert.equal(text(join(f.root, '.cache/w3c/yaml-ld/UPSTREAM.md')), 'upstream YAML-LD readme\n');
+      assert.ok(!existsSync(join(f.root, '.cache/w3c/yaml-ld/tests/generate_index.js')));
+      assert.ok(!existsSync(join(f.root, '.cache/w3c/yaml-ld/spec')));
       const mirror = join(f.root, '.cache/srltests');
       assert.equal(text(join(mirror, 'tests/family/r.srl')), 'RULE { ?x <urn:q> ?y } WHERE { ?x <urn:p> ?y }\r\n');
       assert.ok(!existsSync(join(mirror, 'src')));
@@ -430,13 +444,13 @@ export const tests = {
     } finally { rmSync(f.temporary, { recursive: true, force: true }); }
   },
 
-  async 'a failure in one suite leaves all thirteen previous mirrors intact'() {
+  async 'a failure in one suite leaves all fourteen previous mirrors intact'() {
     const f = fixture();
     try {
       const manifest = join(f.checkouts['w3c-sparql-rl'], 'shacl12-test-suite/tests/core/manifest.ttl');
       put(manifest, text(manifest).replace('sht:dataGraph <>', 'sht:dataGraph <missing.ttl>'));
       await assert.rejects(syncTestSuites({ root: f.root, checkouts: f.checkouts, log() {} }), /missing\.ttl/);
-      for (const path of ['.cache/notation3tests', '.cache/w3c/rdf-tests', '.cache/w3c/sparql-rl', '.cache/w3c/shacl', '.cache/mobibench', '.cache/logical-english', '.cache/w3c/rdf-messages', '.cache/w3c/json-ld', '.cache/jelly', '.cache/w3c/sparql-tests', '.cache/srltests', '.cache/sparql-cdts', '.cache/w3c/rdf-canon']) {
+      for (const path of ['.cache/notation3tests', '.cache/w3c/rdf-tests', '.cache/w3c/sparql-rl', '.cache/w3c/shacl', '.cache/mobibench', '.cache/logical-english', '.cache/w3c/rdf-messages', '.cache/w3c/json-ld', '.cache/jelly', '.cache/w3c/sparql-tests', '.cache/srltests', '.cache/sparql-cdts', '.cache/w3c/rdf-canon', '.cache/w3c/yaml-ld']) {
         assert.equal(text(join(f.root, path, 'stale')), 'old mirror');
         assert.ok(!existsSync(join(f.root, path, 'upstream.json')));
       }

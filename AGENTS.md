@@ -229,7 +229,8 @@ goals, and keep error messages specific and user-facing text direct.
   `sparql-update.js` scores the W3C SPARQL Update tests of the same cache as
   coverage, comparing whole datasets.
   `sparql-cdts.js` scores the SPARQL CDTs tests of awslabs/SPARQL-CDTs, cached
-  in `.cache/sparql-cdts/`, the same way.
+  in `.cache/sparql-cdts/`, the same way, and `yaml-ld.js` the W3C YAML-LD tests,
+  cached in `.cache/w3c/yaml-ld/`, for the experimental YAML-LD input.
   `helpers.js` holds what the test modules share.
   `UPSTREAM.md` describes the cache and `upstream.json` records its provenance.
   N3 and SRL examples and their saved artifacts live in `examples/`.
@@ -246,7 +247,7 @@ goals, and keep error messages specific and user-facing text direct.
   reports, and `report.js`
   writes `REPORT.md`, the table a whole `npm test` run ends with.
   `notation3-worker.js` is the reusable process the Notation3 scorer runs cases in.
-  `sync.js`, run with `npm run sync`, stages and refreshes all thirteen upstream
+  `sync.js`, run with `npm run sync`, stages and refreshes all fourteen upstream
   test caches and records their revisions, and regenerates
   `src/qudt-catalog.js` from the latest QUDT release with `qudt-catalog.js`;
   `sync-notation3tests.js` also

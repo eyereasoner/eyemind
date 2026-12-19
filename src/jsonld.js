@@ -46,6 +46,19 @@ const cloneContext = (c) => ({ ...c, terms: new Map(c.terms) });
 // { document, documentUrl }.
 export function jsonLdToRdf(input, options = {}) {
   const state = { options, contexts: new Map(), blanks: new Map(), counter: 0 };
+  const expanded = expandDocument(state, input, options);
+  const nodeMap = { '@default': {} };
+  nodes(state, expanded, nodeMap, '@default');
+  return toRdf(state, nodeMap, options);
+}
+
+// The expanded form of a JSON-LD document, as the Expansion Algorithm gives
+// it: an array of node objects.
+export function jsonLdExpand(input, options = {}) {
+  return expandDocument({ options, contexts: new Map(), blanks: new Map(), counter: 0 }, input, options);
+}
+
+function expandDocument(state, input, options) {
   const document = typeof input === 'string' ? parseJson(input) : input;
   const base = options.base ?? null;
   let active = newContext(base, options.processingMode ?? 'json-ld-1.2');
@@ -55,12 +68,9 @@ export function jsonLdToRdf(input, options = {}) {
     if (isMap(ctx) && '@context' in ctx) ctx = ctx['@context'];
     active = processContext(state, active, ctx, base);
   }
-  let expanded = expand(state, active, null, document, base, false);
-  if (isMap(expanded) && Object.keys(expanded).length === 1 && '@graph' in expanded) expanded = expanded['@graph'];
-  expanded = expanded == null ? [] : asArray(expanded);
-  const nodeMap = { '@default': {} };
-  nodes(state, expanded, nodeMap, '@default');
-  return toRdf(state, nodeMap, options);
+  const expanded = expand(state, active, null, document, base, false);
+  if (isMap(expanded) && Object.keys(expanded).length === 1 && '@graph' in expanded) return expanded['@graph'];
+  return expanded == null ? [] : asArray(expanded);
 }
 
 function parseJson(text) {

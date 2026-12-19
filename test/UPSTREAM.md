@@ -1,6 +1,6 @@
 # Upstream test suites
 
-`npm test` uses thirteen suites in Git-ignored `.cache/`:
+`npm test` uses fourteen suites in Git-ignored `.cache/`:
 
 | Cache directory | Upstream |
 | --- | --- |
@@ -17,9 +17,10 @@
 | `.cache/w3c/shacl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), the SHACL 1.2 root manifest and its includes |
 | `.cache/w3c/sparql-rl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), `shacl12-test-suite/tests/sparql-rl`, and `sparql12-rl/example-translations` as `translations/` once published |
 | `.cache/w3c/sparql-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), the SPARQL 1.0, 1.1 and 1.2 query and Update test directories of `sparql/` |
+| `.cache/w3c/yaml-ld/` | [w3c/yaml-ld](https://github.com/w3c/yaml-ld), `tests/` without the script that indexes it |
 
 A normal run reuses the cache without checking upstream. If the cache is
-missing or incomplete, the runner downloads all thirteen suites before importing
+missing or incomplete, the runner downloads all fourteen suites before importing
 the tests. This first run needs Git and network access. File inventories let
 the runner detect missing inputs instead of silently skipping their cases.
 
@@ -59,7 +60,7 @@ changes and run `npm test` after syncing; every run writes the
 Local Git checkouts can supply any of the sources:
 
 ```sh
-npm run sync -- --notation3tests /path/to/notation3tests --srltests /path/to/srltests --w3c-rdf /path/to/rdf-tests --w3c-sparql-rl /path/to/data-shapes --mobibench /path/to/mobibench --logical-english /path/to/LogicalEnglish2 --rdf-messages /path/to/rsp --w3c-json-ld /path/to/json-ld-api --jelly /path/to/jelly-protobuf --sparql-cdts /path/to/SPARQL-CDTs --w3c-rdf-canon /path/to/rdf-canon --qudt /path/to/qudt-public-repo
+npm run sync -- --notation3tests /path/to/notation3tests --srltests /path/to/srltests --w3c-rdf /path/to/rdf-tests --w3c-sparql-rl /path/to/data-shapes --mobibench /path/to/mobibench --logical-english /path/to/LogicalEnglish2 --rdf-messages /path/to/rsp --w3c-json-ld /path/to/json-ld-api --jelly /path/to/jelly-protobuf --sparql-cdts /path/to/SPARQL-CDTs --w3c-rdf-canon /path/to/rdf-canon --w3c-yaml-ld /path/to/yaml-ld --qudt /path/to/qudt-public-repo
 ```
 
 A QUDT checkout is used at the release it has checked out. The data-shapes
@@ -191,6 +192,16 @@ Every `npm test` also runs the W3C RDF Dataset Canonicalization tests with
 N-Quads as text, map cases the identifiers issued for the input's blank node
 labels, and the negative case, a poison graph, must stop at the work limit.
 A wrong result fails the run.
+
+Every `npm test` also scores the W3C YAML-LD tests, for the experimental
+YAML-LD input, as coverage: an expand case reads its input as eyemind reads a
+`.yamlld` file, strict UTF-8, then YAML, then JSON-LD expansion, and compares
+the result with the expected document, arrays in any order except lists; a
+toRdf case compares the dataset; a negative case expects its error code.
+YAML-LD in HTML, compaction, flattening, framing and the informative Extended
+Profile are counted as unsupported, and so is a case whose expected result
+reads a remote context document without `@context`, which JSON-LD 1.1 makes an
+invalid remote context. A wrong result fails the run.
 
 Every `npm test` also runs the Jelly-RDF conformance tests: the "from Jelly"
 tests of Jelly-RDF 1.2 and of Jelly-RDF 1.0 and 1.1, which a Jelly-RDF 1.2
