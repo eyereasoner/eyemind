@@ -102,7 +102,10 @@ goals, and keep error messages specific and user-facing text direct.
     graphs, with recognized datatypes. `yaml.js` reads
     YAML-LD (`.yamlld`) as the JSON text of the JSON-LD documents its YAML 1.2
     represents, by the YAML-LD 1.0 Working Draft, and splits a stream of several
-    documents into the messages of an RDF Message Log. `html.js` reads the JSON-LD
+    documents into the messages of an RDF Message Log. `cbor.js` reads and writes
+    CBOR data items, and `cbor-ld.js` converts CBOR-LD (`.cborld`, `.cbor`) and
+    JSON-LD with registry entries 0 and 1 of the CBOR-LD 1.0 Working Draft.
+    `html.js` reads the JSON-LD
     and YAML-LD script elements of an HTML page (`.html`) as JSON-LD 1.1 embeds them.
     `n3.js`, `n3-parser.js`, `n3-builtins.js`,
     `n3-writer.js`, `n3-documents.js`: Notation3 compiled to a program.

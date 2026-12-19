@@ -1,6 +1,6 @@
 {
   "title": "eyemind",
-  "description": "A dependency-free Logic Script (LS) reasoner with checkable proofs. It reads LS, Logical English (LE), Prolog, Notation3 (N3), SPARQL RL (SRL), SPARQL and SHACL, and reads and writes RDF as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD and Jelly. LS is a rule language with JavaScript syntax. eyemind includes a command-line interface, a JavaScript library, and a browser playground.",
+  "description": "A dependency-free Logic Script (LS) reasoner with checkable proofs. It reads Logical English, Prolog, Notation3, SPARQL RL, SPARQL and SHACL, and reads and writes RDF as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly. LS is a rule language with JavaScript syntax. eyemind includes a command-line interface, a JavaScript library, and a browser playground.",
   "creators": [
     {
       "name": "Jos De Roo",

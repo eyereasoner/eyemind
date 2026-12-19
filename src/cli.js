@@ -9,6 +9,7 @@ import { isLsJsonProof, lsJsonToProof, proofToLsJson, reportToLsJson } from './l
 import { parseRdf, rdfFormat, writeRdf } from './rdf.js';
 import { programText } from './specialize.js';
 import { writeJsonLdRules } from './jsonld-rules.js';
+import { decodeCborLd, encodeCborLd, isCborLd } from './cbor-ld.js';
 import { readTerm } from './reader.js';
 import { EyemindError } from './terms.js';
 import { write } from './writer.js';
@@ -24,6 +25,7 @@ Files and URLs are read by extension, a URL without one by its media type:
 .jsonld as LS (type Program) or RDF data, .ttl, .trig, .nt, .nq,
 .rdf (RDF/XML), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF data,
 .yamlld as YAML-LD, like .jsonld (several documents are a log),
+.cborld or .cbor as CBOR-LD, like .jsonld,
 .html as RDF data from its JSON-LD and YAML-LD script elements,
 .n3 as Notation3, .srl as SPARQL RL, .rq as a SPARQL
 query, .le as Logical English in its declared language, and .pl as Prolog.
@@ -51,17 +53,18 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
       --max-inferences N  Bound goals started
                           (1000000 for LS, 1000000000 for compiled inputs)
       --to FORMAT         Write the conclusions as turtle, trig, n-triples, n-quads,
-                          rdf-xml, json-ld, yaml-ld, jelly, n3, le, pl
+                          rdf-xml, json-ld, yaml-ld, cbor-ld, jelly, n3, le, pl
                           or eyemind. SELECT and ASK
                           also take sparql-json or sparql-xml. SELECT takes csv and tsv.
                           The defaults are le for LE, pl for Prolog, n3 for N3, sparql-json for SELECT and ASK,
                           turtle for SRL, ODRL, RDF logic profiles, CONSTRUCT and DESCRIBE,
                           json-ld for Logic Script,
                           eyemind otherwise or with --goal. With --proof, --prove-and-check
-                          or --check-proof, --to ls-jsonld writes the proof or the check
-                          report as JSON-LD
+                          or --check-proof, --to ls-jsonld or cbor-ld writes the proof
+                          or check report in the Logic Script vocabulary
       --all               With RDF or N3 output, write the given data too
-      --program           Print the program the inputs compile to; with --to ls-jsonld,
+      --program           Print the program the inputs compile to; with --to ls-jsonld
+                          or --to cbor-ld,
                           write the supported clauses to a Logic Script file; with
                           --to rq, translate each rule of a .srl rule set to a
                           SPARQL CONSTRUCT query
@@ -210,6 +213,7 @@ function runMessageStream(parsed, argv, shapes, io) {
     throw new UsageError('--stream-messages cannot be combined with --proof, --check-proof, --prove-and-check or --unused, ' +
       'nor with --program without an RDF logic profile; replay the whole log to prove its conclusions');
   }
+  if (format === 'cbor-ld') throw new UsageError('--stream-messages needs an RDF Message Log output format; CBOR-LD writes individual documents');
   if (profiles.length && format !== null && !RDF_FORMATS.includes(format)) {
     throw new UsageError(`--stream-messages with ${profiles.map((p) => '--' + p).join(' ')} writes ${RDF_FORMATS.join(', ')}, not ${format}`);
   }
@@ -313,7 +317,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
     if (format === 'ls-jsonld' && (!(printProgram || options.proof || proveAndCheck || proofFile !== null) || streamMessages)) {
       throw new UsageError('--to ls-jsonld writes a program, a proof or a check report as Logic Script; use it with --program, --proof, --prove-and-check or --check-proof');
     }
-    if (format === 'ls-jsonld' && asJson) throw new UsageError('--json and --to ls-jsonld both choose the format of the check report; use one of them');
+    if (['ls-jsonld', 'cbor-ld'].includes(format) && asJson) throw new UsageError(`--json and --to ${format} both choose the format of the check report; use one of them`);
     if (format === 'rq' && (!printProgram || streamMessages)) throw new UsageError('--to rq writes the rules of a .srl rule set as SPARQL CONSTRUCT queries; use it with --program');
     if (!files.length) files.push('-');
     if (files.filter((file) => file === '-').length > 1) throw new UsageError('stdin can only be read once');
@@ -340,15 +344,17 @@ export function main(argv, io, { load = loadInputs } = {}) {
     // A LS in JSON-LD proof is read as the LS proof document it holds; one that cannot
     // be read fails its check, as a malformed LS proof does.
     let unreadable = null;
-    if (document !== null && isLsJsonProof(document)) {
+    const binaryProof = document !== null && (rdfFormat(proofFile) === 'cbor-ld' || isCborLd(document));
+    const cborld = (value) => encodeCborLd(value, { loadDocument: documentLoader(io) });
+    if (document !== null && (binaryProof || isLsJsonProof(document))) {
       try {
-        document = lsJsonToProof(document);
+        document = lsJsonToProof(binaryProof ? decodeCborLd(document, { loadDocument: documentLoader(io), base: io.fileIri?.(proofFile) }) : document);
       } catch (error) {
         if (!(error instanceof EyemindError)) throw error;
         [document, unreadable] = ['', error.message];
       }
     }
-    const report = (checked) => (format === 'ls-jsonld' ? `${JSON.stringify(reportToLsJson(checked), null, 2)}\n`
+    const report = (checked) => (format === 'cbor-ld' ? cborld(reportToLsJson(checked)) : format === 'ls-jsonld' ? `${JSON.stringify(reportToLsJson(checked), null, 2)}\n`
       : asJson ? `${JSON.stringify(publicReport(checked), null, 2)}\n` : checkReport(checked));
     const sources = new Map(updateDocuments.map((file) => [io.fileIri?.(file), file]));
     const updateIO = sources.size ? { ...io, loadUpdateDocument(iri) {
@@ -378,7 +384,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
         stdout(translateRuleSet(loaded.compiled.ruleSet, { source: files.find((file) => inputKind(file) === 'srl') }).join('\n'));
         return 0;
       }
-      stdout(format === 'ls-jsonld' ? writeJsonLdRules(program.sources) : loaded.text);
+      stdout(format === 'cbor-ld' ? cborld(writeJsonLdRules(program.sources)) : format === 'ls-jsonld' ? writeJsonLdRules(program.sources) : loaded.text);
       return 0;
     }
     // Compiled inputs have larger default bounds.
@@ -418,7 +424,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       throw new EyemindError(`--shacl: validation failed: a SPARQL solution of the shape ${shape} binds ?failure to true for the focus node ${focus}`);
     }
     // Answers to goals are eyemind terms unless an output format is asked.
-    const written = options.proof ? (format === 'ls-jsonld' ? `${JSON.stringify(proofToLsJson(result.proof), null, 2)}\n` : result.proof) : writeConclusions(loaded, result, {
+    const written = options.proof ? (format === 'cbor-ld' ? cborld(proofToLsJson(result.proof)) : format === 'ls-jsonld' ? `${JSON.stringify(proofToLsJson(result.proof), null, 2)}\n` : result.proof) : writeConclusions(loaded, result, {
       format: format ?? (goals.length ? 'eyemind' : defaultFormat(loaded.kind)), all, blankNodePrefix: io.blankNodePrefix,
     });
     // The answers of each streamed message say which message they are of.

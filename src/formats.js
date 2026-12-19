@@ -13,7 +13,7 @@
 //                            rule set, its base graph
 //   .n3                      Notation3, compiled to an LS program
 //   .srl                     a SPARQL 1.2 RL rule set, compiled to one
-//   .jsonld .yamlld          Logic Script files or RDF data
+//   .jsonld .yamlld .cborld Logic Script files or RDF data; .cbor too
 //   .rq                      a SPARQL 1.2 query, compiled to one over the
 //                            dataset of the RDF inputs
 //   .ru                      a SPARQL Update request over the RDF inputs
@@ -33,6 +33,7 @@ import { loadSources } from './lang.js';
 import { readTerms } from './reader.js';
 import { DEFAULT_GRAPH, extensionOf, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
 import { isYamlMessageLog, yamlLdJson } from './yaml.js';
+import { decodeCborLd, isCborLd } from './cbor-ld.js';
 import { resultToN3, compileSources, readN3Data } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
 import { compileJsonLdRules, graphTermWriter, programJson, lsJsonCatalogue, LS_JSONLD, LS_JSONLD_CONTEXT, LS_JSONLD_CONTEXT_URL, LS_JSONLD_GRAPH_TERMS, LS_JSONLD_RDF_CHECKS, logicalAnswer, orderedLsJsonDataset } from './jsonld-rules.js';
@@ -49,7 +50,7 @@ import { write } from './writer.js';
 import { isRdfMessageLog, parseRdfMessages, replayMessages } from './messages.js';
 import { isJellyMessages } from './jelly.js';
 
-export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'yaml-ld', 'jelly', 'n3', 'le', 'pl', ...RESULT_FORMATS];
+export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'yaml-ld', 'cbor-ld', 'jelly', 'n3', 'le', 'pl', ...RESULT_FORMATS];
 export { RDF_PROFILES };
 
 // A compact program has a Program type. An expanded program can be one
@@ -143,6 +144,7 @@ export function isLog(text, name) {
   // A YAML-LD stream of several documents, one message each.
   if (format === 'yaml-ld') return isYamlMessageLog(text);
   if (format === 'jelly') return isJellyMessages(text);
+  if (format === 'cbor-ld') return false;
   return isRdfMessageLog(text);
 }
 
@@ -154,14 +156,25 @@ export function isLog(text, name) {
 const endpointOf = (io) => (io?.queryEndpoint ? (endpoint, query) => io.queryEndpoint(endpoint, query) : null);
 
 export function documentLoader(io) {
+  const activeCborContexts = new Set();
   // A context in YAML-LD is the JSON-LD document its YAML represents.
-  const loaded = (document, url) => ({ document: rdfFormat(url) === 'yaml-ld' ? JSON.parse(yamlLdJson(document)) : document, documentUrl: url });
-  return (url) => {
+  const loaded = (document, url) => {
+    const format = rdfFormat(url);
+    if (format === 'yaml-ld') document = JSON.parse(yamlLdJson(document));
+    if (format === 'cbor-ld') {
+      if (activeCborContexts.has(url) || activeCborContexts.size >= 32) throw new EyemindError(`recursive CBOR-LD context ${url}`);
+      activeCborContexts.add(url);
+      try { document = decodeCborLd(document, { loadDocument, base: url }); } finally { activeCborContexts.delete(url); }
+    }
+    return { document, documentUrl: url };
+  };
+  const loadDocument = (url) => {
     if (url === LS_JSONLD_CONTEXT_URL) return { document: LS_JSONLD_CONTEXT, documentUrl: url };
     if (url.startsWith('file:') && io?.readFile) return loaded(io.readFile(decodeURIComponent(new URL(url).pathname)), url);
     if (/^https?:/.test(url) && io?.readDocument) return loaded(io.readDocument(url), url);
     throw new EyemindError(`cannot read the context ${url}`);
   };
+  return loadDocument;
 }
 
 // The reasoner the logic profiles run each RDF Message with, given the
@@ -177,31 +190,38 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   }
   const options = { owl2rl, qudt, skos, shacl }, profiles = RDF_PROFILES.filter((p) => options[p]);
   const switches = profiles.map((p) => '--' + p).join(' ');
-  // A YAML-LD program is read as the JSON-LD document its YAML represents.
-  const yamlPrograms = new Set();
+  const baseOf = (name) => base ?? io?.fileIri?.(name) ?? null;
+  const loadDocument = documentLoader(io);
+  // Read alternate serializations of a Logic Script program as JSON-LD.
+  const ldPrograms = new Set();
+  const cborData = new Map();
   inputs = inputs.map(([text, name], k) => {
-    if (rdfFormat(name) !== 'yaml-ld' || messageInputs?.has(name) || isYamlMessageLog(text)) return [text, name];
+    const format = rdfFormat(name) ?? (name === '<stdin>' && isCborLd(text) ? 'cbor-ld' : null);
+    if (!['yaml-ld', 'cbor-ld'].includes(format) || messageInputs?.has(name) || format === 'yaml-ld' && isYamlMessageLog(text)) return [text, name];
     let json;
     try {
-      json = yamlLdJson(text);
+      json = format === 'yaml-ld' ? yamlLdJson(text) : JSON.stringify(decodeCborLd(text, { base: baseOf(name), loadDocument }));
     } catch (error) {
       throw new EyemindError(`${name}: ${error.message}`);
     }
-    if (!isProgramDocument(json)) return [text, name];
-    yamlPrograms.add(k);
+    if (!isProgramDocument(json)) {
+      if (format === 'cbor-ld') cborData.set(k, json);
+      return [text, name];
+    }
+    ldPrograms.add(k);
     return [json, name];
   });
   const kinds = inputs.map(([text, name], k) => messageInputs?.has(name) ||
     (inputKind(name) === 'n3' && isRdfMessageLog(text)) ? 'rdf'
-    : (rdfFormat(name) === 'json-ld' || name === '<stdin>' || yamlPrograms.has(k)) && isProgramDocument(text) ? 'ls-jsonld' : inputKind(name));
+    : (rdfFormat(name) === 'json-ld' || name === '<stdin>' || ldPrograms.has(k)) && isProgramDocument(text) ? 'ls-jsonld' : cborData.has(k) ? 'rdf' : inputKind(name));
   const unsupported = kinds.findIndex((kind, k) => kind === null && !((odrl || profiles.length) && inputs[k][1] === '<stdin>'));
   if (unsupported !== -1) throw notAProgram(inputs[unsupported][1]);
-  const baseOf = (name) => base ?? io?.fileIri?.(name) ?? null;
-  const loadDocument = documentLoader(io);
-  const rdf = (text, name, k, preserveNamedGraphs = false) => messageInputs?.get(name) ??
+  const rdf = (text, name, k, preserveNamedGraphs = false) => messageInputs?.get(name) ?? (cborData.has(k) ? parseRdf(cborData.get(k), {
+    format: 'json-ld', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument, preserveNamedGraphs,
+  }) :
     (isLog(text, name) ? parseRdfMessages : parseRdf)(text, {
       format: rdfFormat(name) ?? 'trig', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument, preserveNamedGraphs,
-    });
+    }));
   // An RDF input as a dataset: a streamed message is its own quads, and a
   // whole RDF Message Log replays in the default graph, as its envelopes and
   // the triple terms of each payload, in every rule language; Notation3

@@ -45,7 +45,7 @@ export function earlReport(results, { title = 'eyemind EARL report', date = new 
   const tested = suite ? ` Run against ${suite.name} at ${suite.source} commit ${suite.revision} with npm test.` : '';
   add(subject, `${DOAP}description`, literal('eyemind, a dependency-free Logic Script (LS) reasoner in JavaScript with checkable proofs. It reads LS, ' +
     'Logical English (LE), Prolog, Notation3 (N3), SPARQL RL (SRL), Logic Script in JSON-LD, SPARQL and SHACL, and reads and writes RDF ' +
-    `as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD and Jelly.${tested} ` +
+    `as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.${tested} ` +
     'An untested case uses what eyemind does not implement.'));
   add(subject, `${DOAP}release`, release);
   add(release, `${DOAP}name`, literal(`eyemind ${version}`));

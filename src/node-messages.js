@@ -15,6 +15,7 @@ async function messageFile(name) {
   if (name === '-') return true;
   if (/\.js$/i.test(name)) return false;
   if (rdfMessageFormat(name) === 'ndjson-ld') return true;
+  if (rdfMessageFormat(name) === 'cbor-ld') return false;
   if (rdfMessageFormat(name) === 'jelly') return isJellyMessages(readFileSync(name));
   // A YAML-LD stream is a log once a second document opens.
   const yaml = rdfMessageFormat(name) === 'yaml-ld';
@@ -32,7 +33,7 @@ async function messageFile(name) {
 // Text decodes across chunk boundaries; YAML-LD requires valid UTF-8.
 // Jelly is binary, one character for each byte.
 async function* decodeChunks(body, format) {
-  const decoder = format === 'jelly' ? null : new TextDecoder('utf-8', { fatal: format === 'yaml-ld' });
+  const decoder = ['jelly', 'cbor-ld'].includes(format) ? null : new TextDecoder('utf-8', { fatal: format === 'yaml-ld' });
   const decode = (bytes, stream) => format === 'yaml-ld' ? decodeYamlLd(bytes, { decoder, stream }) : decoder.decode(bytes, { stream });
   if (body) for await (const bytes of body) yield decoder ? decode(bytes, true) : Buffer.from(bytes).toString('latin1');
   const tail = decoder ? decode(undefined, false) : '';
@@ -75,7 +76,7 @@ async function remoteInput(name) {
   const source = await openSource(name);
   const chunks = source.body[Symbol.asyncIterator]();
   const seen = [];
-  let isLog = source.format === 'jelly' || source.format === 'ndjson-ld' ? true : /\.js$/i.test(new URL(name).pathname) ? false : null;
+  let isLog = source.format === 'jelly' || source.format === 'ndjson-ld' ? true : source.format === 'cbor-ld' ? false : /\.js$/i.test(new URL(name).pathname) ? false : null;
   const probe = source.format === 'yaml-ld' || rdfFormat(name) === 'yaml-ld' ? new YamlLogProbe() : new RdfMessageReader({ probe: true });
   while (isLog === null) {
     const { value, done } = await chunks.next();
