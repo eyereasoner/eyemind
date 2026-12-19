@@ -63,7 +63,10 @@ export class RdfMessageReader {
     this.hasPayload = false;
     this.directive = false;
     // A YAML-LD log: one message per YAML document of the stream.
-    this.yaml = format === 'yaml-ld' ? new YamlDocumentSplitter((text) => this.yamlDocument(text)) : null;
+    this.yaml = format === 'yaml-ld' ? new YamlDocumentSplitter((text) => {
+      this.yamlDocument(text);
+      return !this.stopped;
+    }) : null;
   }
 
   write(text) {
@@ -74,15 +77,18 @@ export class RdfMessageReader {
       for (let i = 0; i < text.length; i += 0x8000) chunk += String.fromCharCode(...text.subarray(i, i + 0x8000));
       text = chunk;
     }
+    if (this.yaml) {
+      this.yaml.write(text);
+      return;
+    }
     this.buffer += text;
     // An RDF/XML log is one XML document, and a Jelly stream is read whole.
     if (this.format === 'rdf-xml' || this.format === 'jelly') return;
-    if (this.format === 'ndjson-ld' || this.yaml) {
+    if (this.format === 'ndjson-ld') {
       for (let end = this.buffer.indexOf('\n'); end >= 0 && !this.stopped; end = this.buffer.indexOf('\n')) {
         const line = this.buffer.slice(0, end).replace(/\r$/, '');
         this.buffer = this.buffer.slice(end + 1);
-        if (this.yaml) this.yaml.line(line);
-        else this.ndjsonLine(line);
+        this.ndjsonLine(line);
       }
       return;
     }
@@ -121,9 +127,7 @@ export class RdfMessageReader {
       return;
     }
     if (this.yaml) {
-      if (this.buffer !== '') this.yaml.line(this.buffer.replace(/\r$/, ''));
-      this.yaml.flush();
-      this.buffer = '';
+      this.yaml.finish();
       return;
     }
     if (this.format === 'rdf-xml') {
@@ -180,8 +184,8 @@ export class RdfMessageReader {
     this.stopped = this.onMessage({ quads, prefixes: {}, base: this.base, index: ++this.index }) === false;
   }
 
-  // A document of a YAML-LD log, an experimental extension: one message, as
-  // the JSON-LD document it represents, with its own context.
+  // A document of a YAML-LD log: one message, as the JSON-LD document it
+  // represents, with its own context.
   // https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld
   yamlDocument(text) {
     if (this.stopped) return;

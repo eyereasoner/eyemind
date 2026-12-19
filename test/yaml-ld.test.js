@@ -1,17 +1,19 @@
-// YAML-LD input, an experimental extension: YAML 1.2 read as the JSON-LD
+// YAML-LD input: YAML 1.2 read as the JSON-LD
 // document it represents (https://www.w3.org/TR/yaml-ld-10/), and a stream of
 // several documents as an RDF Message Log, one message per document
 // (https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld).
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createServer } from 'node:http';
+import { execFile } from 'node:child_process';
 import { write } from '../src/index.js';
 import { isLog } from '../src/formats.js';
 import { RdfMessageReader, parseRdfMessages, writeRdfMessages } from '../src/messages.js';
 import { parseRdf, rdfFormat, servedAs, writeRdf } from '../src/rdf.js';
 import { isYamlMessageLog, yamlDocuments, yamlLdJson, yamlText } from '../src/yaml.js';
 import { htmlJsonLd, htmlScripts } from '../src/html.js';
-import { assert, cli, isomorphic } from './helpers.js';
+import { ROOT, assert, cli, command, isomorphic } from './helpers.js';
 
 const json = (text) => JSON.parse(yamlLdJson(text));
 const failure = (text) => {
@@ -51,20 +53,31 @@ export const tests = {
     assert.equal(yamlLdJson('# only a comment\n'), 'null');
     // An explicit key, and node properties on a line of their own.
     assert.deepEqual(json('? a\n: 1\nb:\n  &x\n  c: 2\nd: *x\n'), { a: 1, b: { c: 2 }, d: { c: 2 } });
+    assert.deepEqual(json('list: [a: 1, b: [2, 3], c:, d]\n'), { list: [{ a: 1 }, { b: [2, 3] }, { c: null }, 'd'] });
+    // Chomping applies to actual line breaks, including at the end of input.
+    for (const style of ['|', '|+', '>', '>+']) {
+      assert.equal(json(`value: ${style}\n  text`).value, 'text');
+      assert.equal(json(`value: ${style}\n  text\n`).value, 'text\n');
+    }
+    assert.equal(json('value: |\n  text\n   \n').value, 'text\n \n');
   },
 
   'YAML-LD refuses what YAML-LD 1.0 makes an error, with the line'() {
     for (const [text, message] of [
       ['a: .inf\n', /no infinite or NaN numbers/],
       ['a: .NaN\n', /no infinite or NaN numbers/],
+      [`a: !!float ${'9'.repeat(400)}\n`, /no infinite or NaN numbers/],
       ['a: !foo x\n', /the tag !foo is outside the YAML Core Schema/],
       ['a: !!binary aGk=\n', /the tag !!binary is outside the YAML Core Schema/],
       ['%TAG ! tag:example.org,2000:\n---\na: 1\n', /no tag directives/],
       ['1: x\n', /a mapping key must be a string; quote 1/],
       ['a: 1\na: 2\n', /line 2: the key "a" is used twice/],
       ['a: &x [*x]\n', /names no anchor before it, or would make a cycle/],
+      ['a: &x 1\nb: &x [*x]\n', /names no anchor before it, or would make a cycle/],
       ['a: b: c\n', /cannot start on the line of its key/],
       ['a: [1, 2\n', /a flow collection is not closed/],
+      ['a: [1,,2]\n', /a flow sequence entry needs a node/],
+      ['a: [1: x]\n', /a mapping key must be a string/],
       ['a: "x\n', /a quoted scalar is not closed/],
       ['a:\n\tb: 1\n', /line 2: tabs cannot indent YAML/],
       ['? [a, b]\n: y\n', /a mapping key must be a string/],
@@ -76,6 +89,8 @@ export const tests = {
     const levels = ['a: &a [x,x,x,x,x,x,x,x,x,x]'];
     for (const [i, name] of ['b', 'c', 'd', 'e', 'f', 'g'].entries()) levels.push(`${name}: &${name} [${Array(10).fill(`*${'abcdef'[i]}`).join(',')}]`);
     assert.match(failure(`${levels.join('\n')}\n`), /expands to more than 1000000 nodes/);
+    // An anchor cannot reach from one document into the next.
+    assert.throws(() => yamlDocuments('a: &x 1\n---\nb: *x\n'), /names no anchor before it/);
   },
 
   'YAML-LD data gives the triples of the same JSON-LD document'() {
@@ -154,6 +169,73 @@ export const tests = {
     bad.write('a: 1\n---\nb: .nan\n');
     assert.throws(() => bad.finish(), /RDF Message Log message 2: YAML-LD line 2: YAML-LD has no infinite or NaN numbers/);
     assert.equal(readFileSync(join(dir, 'readings.yamlld'), 'utf8'), log);
+  },
+
+  'YAML-LD message boundaries preserve block scalars, BOMs and all YAML line endings'() {
+    const log = '\uFEFF---\n"@id": http://example.org/a\nhttp://example.org/p: |+\n  first\n\n' +
+      '---\n"@id": http://example.org/b\nhttp://example.org/p: |\n  second';
+    for (const ending of ['\n', '\r\n', '\r']) {
+      const text = log.replace(/\n/g, ending);
+      assert.ok(isYamlMessageLog(text));
+      const messages = [];
+      const reader = new RdfMessageReader({ format: 'yaml-ld', onMessage: (message) => messages.push(message) });
+      // One character at a time, even across a CRLF.
+      for (const char of text) reader.write(char);
+      reader.finish();
+      assert.deepEqual(messages.map(({ quads }) => quads[0][2].args[0]), ['first\n\n', 'second']);
+      assert.deepEqual(yamlDocuments(text).map((document) => JSON.parse(document)['http://example.org/p']), ['first\n\n', 'second']);
+    }
+    assert.equal(isYamlMessageLog('\uFEFF---\na: 1\n'), false);
+  },
+
+  async 'YAML-LD messages resolve their own external contexts and reject malformed UTF-8'() {
+    const dir = mkdtempSync(join(tmpdir(), 'eyemind-yaml-ld-context-'));
+    const context = join(dir, 'context.yamlld');
+    const log = join(dir, 'readings.yamlld');
+    writeFileSync(context, '"@context": {ex: "http://example.org/"}\n');
+    const documents = '"@context": context.yamlld\n"@id": ex:a\nex:p: one\n---\n' +
+      '"@context": context.yamlld\n"@id": ex:b\nex:p: two\n';
+    writeFileSync(log, documents);
+    for (const invoke of [cli, command]) {
+      const result = invoke(['--stream-messages', '--all', '--to', 'yaml-ld', log]);
+      assert.equal(result.code, 0, result.stderr);
+      assert.deepEqual(parseRdfMessages(result.stdout, { format: 'yaml-ld' }).messages.map(({ quads }) => quads[0][2].args[0]), ['one', 'two']);
+    }
+    const invalid = join(dir, 'invalid.yamlld');
+    writeFileSync(invalid, Buffer.concat([Buffer.from(documents), Buffer.from([0xff])]));
+    for (const args of [[invalid], ['--stream-messages', invalid]]) {
+      for (const invoke of [cli, command]) assert.match(invoke(args).stderr, /a YAML-LD stream is encoded in UTF-8/);
+    }
+    // Extensionless HTTP inputs and contexts are recognized by media type.
+    const bytes = Buffer.from(documents.replaceAll('context.yamlld', 'context').replace('one', 'é'));
+    const server = createServer((req, res) => {
+      res.writeHead(200, { 'content-type': req.url === '/context' ? 'application/ld+yaml' : 'application/rdfm+yaml' });
+      if (req.url === '/context') res.end(readFileSync(context));
+      else if (req.url === '/invalid') res.end(Buffer.concat([bytes, Buffer.from([0xff])]));
+      else {
+        const split = bytes.indexOf(Buffer.from('é')) + 1;
+        res.write(bytes.subarray(0, split));
+        setTimeout(() => res.end(bytes.subarray(split)), 10);
+      }
+    });
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const url = `http://127.0.0.1:${server.address().port}`;
+    const run = (args) => new Promise((resolve) => {
+      execFile(process.execPath, [join(ROOT, 'bin/eyemind.js'), ...args], { timeout: 15000 }, (error, stdout, stderr) => resolve({ code: error?.code ?? 0, stdout, stderr }));
+    });
+    try {
+      const result = await run(['--stream-messages', '--all', '--to', 'yaml-ld', `${url}/log`]);
+      assert.equal(result.code, 0, result.stderr);
+      assert.deepEqual(parseRdfMessages(result.stdout, { format: 'yaml-ld' }).messages.map(({ quads }) => quads[0][2].args[0]), ['é', 'two']);
+      for (const args of [[`${url}/invalid`], ['--stream-messages', `${url}/invalid`]]) {
+        const result = await run(args);
+        assert.equal(result.code, 1, result.stderr);
+        assert.match(result.stderr, /a YAML-LD stream is encoded in UTF-8/);
+      }
+    } finally {
+      server.closeAllConnections();
+      await new Promise((resolve) => server.close(resolve));
+    }
   },
 
   'YAML-LD written by eyemind reads back as the same JSON, whatever its strings'() {

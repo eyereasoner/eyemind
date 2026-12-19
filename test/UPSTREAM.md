@@ -200,9 +200,9 @@ N-Quads as text, map cases the identifiers issued for the input's blank node
 labels, and the negative case, a poison graph, must stop at the work limit.
 A wrong result fails the run.
 
-Every `npm test` also scores the W3C YAML-LD tests, for the experimental
-YAML-LD input, as coverage: an expand case reads its input as eyemind reads a
-`.yamlld` file, strict UTF-8, then YAML, then JSON-LD expansion, and compares
+Every `npm test` also scores the W3C YAML-LD tests as coverage. An expand
+case reads its input as eyemind reads a `.yamlld` file, strict UTF-8, then
+YAML, then JSON-LD expansion, and compares
 the result with the expected document, arrays in any order except lists; a
 toRdf case compares the dataset; a compact, flatten or frame case compares
 that form of its input; a negative case expects its error code. YAML-LD in
@@ -210,7 +210,9 @@ HTML is read from its script elements, and the cases of the informative
 Extended Profile with its tags. A case whose expected result reads a remote
 context document without `@context`, which JSON-LD 1.1 makes an invalid remote
 context, or needs a float that YAML 1.2 reads otherwise, is counted as
-unsupported. A wrong result fails the run.
+unsupported. The corrections to those 20 cases are in
+[w3c/yaml-ld#267](https://github.com/w3c/yaml-ld/pull/267). With the two
+proposed fixture changes, all 94 cases pass. A wrong result fails the run.
 
 Every `npm test` also runs the Jelly-RDF conformance tests: the "from Jelly"
 tests of Jelly-RDF 1.2 and of Jelly-RDF 1.0 and 1.1, which a Jelly-RDF 1.2

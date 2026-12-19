@@ -26,7 +26,7 @@
     </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-        <title>Mind juggles seven balls for Logic Script in JSON-LD, Logical English, Prolog, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD and Jelly.</title>
+        <title>Mind juggles seven balls for Logic Script in JSON-LD, Logical English, Prolog, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD and Jelly.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#mind" x="250" y="70" width="140" height="163"/>
         <circle cx="42" cy="157" r="33" fill="#c7dbff" stroke="#1d2a44" stroke-width="3"/>
@@ -43,20 +43,22 @@
         <text class="hand" font-size="11" text-anchor="middle"><tspan x="528" y="91">SPARQL</tspan></text>
         <circle cx="596" cy="148" r="28" fill="#b8e3c9" stroke="#1d2a44" stroke-width="3"/>
         <text class="hand" font-size="13" text-anchor="middle"><tspan x="596" y="153">SHACL</tspan></text>
-        <rect class="paperf" x="22" y="240" width="82" height="24" rx="5"/>
-        <text class="hand" x="63" y="257" font-size="14" text-anchor="middle">Turtle</text>
-        <rect class="paperf" x="110" y="240" width="82" height="24" rx="5"/>
-        <text class="hand" x="151" y="257" font-size="14" text-anchor="middle">TriG</text>
-        <rect class="paperf" x="198" y="240" width="82" height="24" rx="5"/>
-        <text class="hand" x="239" y="257" font-size="14" text-anchor="middle">N-Triples</text>
-        <rect class="paperf" x="286" y="240" width="82" height="24" rx="5"/>
-        <text class="hand" x="327" y="257" font-size="14" text-anchor="middle">N-Quads</text>
-        <rect class="paperf" x="374" y="240" width="82" height="24" rx="5"/>
-        <text class="hand" x="415" y="257" font-size="14" text-anchor="middle">RDF/XML</text>
-        <rect class="paperf" x="462" y="240" width="82" height="24" rx="5"/>
-        <text class="hand" x="503" y="257" font-size="14" text-anchor="middle">JSON-LD</text>
-        <rect class="paperf" x="550" y="240" width="82" height="24" rx="5"/>
-        <text class="hand" x="591" y="257" font-size="14" text-anchor="middle">Jelly</text>
+        <rect class="paperf" x="10" y="240" width="74" height="24" rx="5"/>
+        <text class="hand" x="47" y="257" font-size="13" text-anchor="middle">Turtle</text>
+        <rect class="paperf" x="88" y="240" width="74" height="24" rx="5"/>
+        <text class="hand" x="125" y="257" font-size="13" text-anchor="middle">TriG</text>
+        <rect class="paperf" x="166" y="240" width="74" height="24" rx="5"/>
+        <text class="hand" x="203" y="257" font-size="13" text-anchor="middle">N-Triples</text>
+        <rect class="paperf" x="244" y="240" width="74" height="24" rx="5"/>
+        <text class="hand" x="281" y="257" font-size="13" text-anchor="middle">N-Quads</text>
+        <rect class="paperf" x="322" y="240" width="74" height="24" rx="5"/>
+        <text class="hand" x="359" y="257" font-size="13" text-anchor="middle">RDF/XML</text>
+        <rect class="paperf" x="400" y="240" width="74" height="24" rx="5"/>
+        <text class="hand" x="437" y="257" font-size="13" text-anchor="middle">JSON-LD</text>
+        <rect class="paperf" x="478" y="240" width="74" height="24" rx="5"/>
+        <text class="hand" x="515" y="257" font-size="13" text-anchor="middle">YAML-LD</text>
+        <rect class="paperf" x="556" y="240" width="74" height="24" rx="5"/>
+        <text class="hand" x="593" y="257" font-size="13" text-anchor="middle">Jelly</text>
         <path class="paperf" d="M266 4 L374 4 Q386 4 386 16 L386 40 Q386 52 374 52 L330 52 L320 69 L314 52 L266 52 Q254 52 254 40 L254 16 Q254 4 266 4 Z"/>
         <text class="hand" x="320" y="24" font-size="14" text-anchor="middle">Rules, queries</text>
         <text class="hand" x="320" y="42" font-size="14" text-anchor="middle">and shapes.</text>

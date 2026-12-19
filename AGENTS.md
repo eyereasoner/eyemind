@@ -99,7 +99,7 @@ goals, and keep error messages specific and user-facing text direct.
     writes Jelly, with its own Protocol Buffers wire format, and reads its
     files as one character per byte. `rdfc.js` canonicalizes RDF datasets with
     RDFC-1.0, and `entailment.js` decides simple, RDF and RDFS entailment between
-    graphs, with recognized datatypes. `yaml.js`, an experimental extension, reads
+    graphs, with recognized datatypes. `yaml.js` reads
     YAML-LD (`.yamlld`) as the JSON text of the JSON-LD documents its YAML 1.2
     represents, by the YAML-LD 1.0 Working Draft, and splits a stream of several
     documents into the messages of an RDF Message Log. `html.js` reads the JSON-LD
@@ -233,7 +233,7 @@ goals, and keep error messages specific and user-facing text direct.
   coverage, comparing whole datasets.
   `sparql-cdts.js` scores the SPARQL CDTs tests of awslabs/SPARQL-CDTs, cached
   in `.cache/sparql-cdts/`, the same way, and `yaml-ld.js` the W3C YAML-LD tests,
-  cached in `.cache/w3c/yaml-ld/`, for the experimental YAML-LD input.
+  cached in `.cache/w3c/yaml-ld/`, for YAML-LD input.
   `helpers.js` holds what the test modules share.
   `UPSTREAM.md` describes the cache and `upstream.json` records its provenance.
   N3 and SRL examples and their saved artifacts live in `examples/`.

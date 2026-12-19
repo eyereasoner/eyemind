@@ -5,9 +5,9 @@
 //
 //   .js and standard input   a Logic Script (LS) program
 //   .ttl .trig .nt .nq       RDF 1.2 data, and RDF/XML (.rdf), JSON-LD
-//   .rdf .jsonld .ndjson     (.jsonld), NDJSON-LD logs (.ndjson) and Jelly
-//   .jelly .yamlld           (.jelly) and, as an experimental extension,
-//                            YAML-LD (.yamlld): with a program, rdf(S, P, O, G) facts;
+//   .rdf .jsonld .ndjson     (.jsonld), NDJSON-LD logs (.ndjson), Jelly
+//   .jelly .yamlld           (.jelly) and YAML-LD (.yamlld): with a program,
+//                            rdf(S, P, O, G) facts;
 //                            with an N3 document, default triples and
 //                            graph:content formulas for named graphs; with a
 //                            rule set, its base graph
@@ -153,7 +153,7 @@ export function isLog(text, name) {
 // supported otherwise.
 const endpointOf = (io) => (io?.queryEndpoint ? (endpoint, query) => io.queryEndpoint(endpoint, query) : null);
 
-function documentLoader(io) {
+export function documentLoader(io) {
   // A context in YAML-LD is the JSON-LD document its YAML represents.
   const loaded = (document, url) => ({ document: rdfFormat(url) === 'yaml-ld' ? JSON.parse(yamlLdJson(document)) : document, documentUrl: url });
   return (url) => {

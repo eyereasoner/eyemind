@@ -1,6 +1,6 @@
-// YAML-LD input, an experimental extension: YAML 1.2 documents read as the
-// JSON text of the JSON-LD documents they represent, following the YAML-LD
-// 1.0 Working Draft (https://www.w3.org/TR/yaml-ld-10/). Plain scalars take
+// YAML-LD input: YAML 1.2 documents read as the JSON text of the JSON-LD
+// documents they represent, following the YAML-LD 1.0 Working Draft
+// (https://www.w3.org/TR/yaml-ld-10/). Plain scalars take
 // the types of the YAML Core Schema; a tag outside it, an infinite or NaN
 // number, a key that is not a string and an alias that would make a cycle are
 // errors, and a timestamp is a string. Anchors and aliases are kept, each
@@ -13,7 +13,7 @@
 // defines it; YAML-LD 1.0 itself loads only a stream of one document.
 import { EyemindError } from './terms.js';
 
-// The nodes one stream may expand to through its aliases, and how deeply
+// The nodes one document may expand to through its aliases, and how deeply
 // collections may nest.
 const MAX_NODES = 1000000;
 const MAX_DEPTH = 1000;
@@ -145,8 +145,10 @@ class YamlParser {
       }
       const value = this.blockNode(-1, false, true);
       if (value !== EMPTY || explicit) documents.push(value === EMPTY ? null : value);
-      // Tag directives hold for one document.
+      // Tag directives, anchors and the expansion budget hold for one document.
       this.handles = new Map();
+      this.anchors.clear();
+      this.nodes = 0;
       this.finishLine();
       if (this.nextContent() === null) break;
       if (this.marker() === '...') {
@@ -213,6 +215,9 @@ class YamlParser {
         while (!separates(this.char) && !FLOW_INDICATORS.includes(this.char)) this.pos++;
         if (this.pos === start) this.error('an anchor needs a name');
         anchor = this.text.slice(start, this.pos);
+        // The new occurrence supersedes the old one immediately; an alias
+        // inside its node would make a cycle until the node is complete.
+        this.anchors.delete(anchor);
       } else if (this.char === '!' && tag === null) {
         tag = this.tag();
       } else {
@@ -505,12 +510,13 @@ class YamlParser {
     // its content, which the first nonblank line sets.
     let indent = explicit === null ? null : Math.max(parentIndent + explicit, 0);
     const lines = [];
+    let finalBreak = false;
     for (;;) {
       if (this.pos >= this.text.length) break;
       const end = this.text.indexOf('\n', this.pos);
       const raw = this.text.slice(this.pos, end < 0 ? this.text.length : end);
       const spaces = raw.length - raw.replace(/^ +/, '').length;
-      const blank = raw.trim() === '';
+      const blank = spaces === raw.length;
       if (!blank) {
         if (indent === null) {
           if (spaces <= parentIndent) break;
@@ -519,10 +525,11 @@ class YamlParser {
         if (spaces < indent || this.marker()) break;
       }
       lines.push(blank ? raw.slice(indent ?? raw.length) : raw.slice(indent));
+      finalBreak = end >= 0;
       this.pos = end < 0 ? this.text.length : end + 1;
     }
     let last = lines.length;
-    while (last > 0 && lines[last - 1].trim() === '') last--;
+    while (last > 0 && lines[last - 1] === '') last--;
     const content = lines.slice(0, last);
     const trailing = lines.length - last;
     let text;
@@ -548,9 +555,11 @@ class YamlParser {
         previousMore = more;
       }
     }
-    if (chomp === 'strip') return { text, plain: false, multiline: true };
-    if (chomp === 'clip') return { text: content.length ? `${text}\n` : '', plain: false, multiline: true };
-    return { text: content.length ? `${text}\n${'\n'.repeat(trailing)}` : '\n'.repeat(trailing), plain: false, multiline: true };
+    const lastBreak = last > 0 && (trailing > 0 || finalBreak) ? '\n' : '';
+    const trailingBreaks = trailing - (trailing > 0 && !finalBreak ? 1 : 0);
+    if (chomp !== 'strip') text += lastBreak;
+    if (chomp === 'keep') text += '\n'.repeat(trailingBreaks);
+    return { text, plain: false, multiline: true };
   }
 
   // A flow sequence or mapping, which may span lines.
@@ -568,9 +577,10 @@ class YamlParser {
         break;
       }
       const at = this.pos;
+      if (!map && this.char === ',') this.error('a flow sequence entry needs a node', at);
       const node = this.flowNode(start);
       this.flowSpace(start);
-      if (map) {
+      if (map || this.char === ':') {
         let value = null;
         if (this.char === ':') {
           this.pos++;
@@ -578,10 +588,11 @@ class YamlParser {
           if (this.char !== ',' && this.char !== close) value = this.flowNode(start);
         }
         if (typeof node !== 'string') this.error('a mapping key must be a string', at, 'mapping-key-error');
-        if (map.has(node)) this.error(`the key ${JSON.stringify(node)} is used twice`, at);
-        map.set(node, value);
+        if (map) {
+          if (map.has(node)) this.error(`the key ${JSON.stringify(node)} is used twice`, at);
+          map.set(node, value);
+        } else list.push(new Map([[node, value]]));
       } else {
-        if (this.char === ':') this.error('YAML-LD reads no single-pair mappings inside a flow sequence', at);
         list.push(node);
       }
       this.count();
@@ -657,7 +668,12 @@ class YamlParser {
       if (/^[-+]?[0-9]+$/.test(text)) integer = BigInt(text.replace(/^\+/, ''));
       else if (/^0o[0-7]+$/.test(text)) integer = BigInt(text);
       else if (/^0x[0-9a-fA-F]+$/.test(text)) integer = BigInt(text);
-      if (integer !== null) return want === 'float' ? Number(integer) : integer;
+      if (integer !== null && want !== 'float') return integer;
+      if (integer !== null) {
+        const number = Number(integer);
+        if (!Number.isFinite(number)) this.error(`YAML-LD has no infinite or NaN numbers: ${text}`);
+        return number;
+      }
       if (want !== 'int' && /^[-+]?(?:\.[0-9]+|[0-9]+(?:\.[0-9]*)?)(?:[eE][-+]?[0-9]+)?$/.test(text)) {
         const number = Number(text);
         if (!Number.isFinite(number)) this.error(`YAML-LD has no infinite or NaN numbers: ${text}`);
@@ -704,9 +720,9 @@ export function yamlLdJson(text, options = {}) {
 }
 
 // The text of a YAML-LD file's bytes, which must be UTF-8.
-export function decodeYamlLd(bytes) {
+export function decodeYamlLd(bytes, { decoder = new TextDecoder('utf-8', { fatal: true }), stream = false } = {}) {
   try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    return decoder.decode(bytes, { stream });
   } catch {
     throw new YamlLdError('a YAML-LD stream is encoded in UTF-8', 'invalid encoding');
   }
@@ -763,19 +779,46 @@ export class YamlDocumentSplitter {
   constructor(onDocument) {
     this.onDocument = onDocument;
     this.lines = [];
+    this.rest = '';
+    this.first = true;
+    this.stopped = false;
     this.explicit = false;
     this.content = false;
   }
 
-  line(line) {
+  write(text) {
+    this.rest += text;
+    for (let end = this.rest.search(/[\r\n]/); end >= 0 && !this.stopped; end = this.rest.search(/[\r\n]/)) {
+      // A CR at the end of a chunk may be the first half of a CRLF.
+      if (this.rest[end] === '\r' && end + 1 === this.rest.length) break;
+      const line = this.rest.slice(0, end);
+      this.rest = this.rest.slice(end + (this.rest.slice(end, end + 2) === '\r\n' ? 2 : 1));
+      this.line(line, '\n');
+    }
+  }
+
+  finish() {
+    if (this.stopped) return;
+    if (this.rest.endsWith('\r')) this.line(this.rest.slice(0, -1), '\n');
+    else if (this.rest !== '') this.line(this.rest, '');
+    this.rest = '';
+    this.flush();
+  }
+
+  line(line, ending) {
+    if (this.first) {
+      line = line.replace(/^\uFEFF/, '');
+      this.first = false;
+    }
     if (/^---(?:[ \t]|$)/.test(line)) {
       if (this.content || this.explicit) this.flush();
-      this.lines.push(line);
+      if (this.stopped) return;
+      this.lines.push(line + ending);
       this.explicit = true;
       if (line.replace(/^---/, '').replace(/[ \t]+#.*$/, '').trim() !== '') this.content = true;
       return;
     }
-    this.lines.push(line);
+    this.lines.push(line + ending);
     if (/^\.\.\.(?:[ \t]|$)/.test(line)) {
       this.flush();
       return;
@@ -784,7 +827,7 @@ export class YamlDocumentSplitter {
   }
 
   flush() {
-    if (this.content || this.explicit) this.onDocument(this.lines.join('\n'));
+    if (!this.stopped && (this.content || this.explicit)) this.stopped = this.onDocument(this.lines.join('')) === false;
     this.lines = [];
     this.explicit = false;
     this.content = false;
@@ -796,22 +839,15 @@ export class YamlDocumentSplitter {
 export class YamlLogProbe {
   constructor() {
     this.documents = 0;
-    this.rest = '';
     this.splitter = new YamlDocumentSplitter(() => { this.documents++; });
   }
 
   write(text) {
-    this.rest += text;
-    for (let end = this.rest.indexOf('\n'); end >= 0; end = this.rest.indexOf('\n')) {
-      this.splitter.line(this.rest.slice(0, end).replace(/\r$/, ''));
-      this.rest = this.rest.slice(end + 1);
-    }
+    this.splitter.write(text);
   }
 
   finish() {
-    if (this.rest !== '') this.splitter.line(this.rest.replace(/\r$/, ''));
-    this.rest = '';
-    this.splitter.flush();
+    this.splitter.finish();
   }
 
   get isLog() {

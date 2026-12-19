@@ -74,7 +74,7 @@ const st = (name, ...args) => new Struct(name, args);
 const iri = (v) => st('iri', v);
 
 // Read an RDF document. Options: format ('turtle', 'trig', 'n-triples',
-// 'n-quads', 'rdf-xml', 'json-ld' or 'jelly'), base (IRI) and scope (for blank
+// 'n-quads', 'rdf-xml', 'json-ld', 'yaml-ld', 'jelly' or 'html'), base (IRI) and scope (for blank
 // nodes); a Jelly stream is bytes, or a string of one character per byte;
 // JSON-LD also takes loadDocument(url), for remote contexts, and the
 // processingMode, expandContext and rdfDirection of the JSON-LD API. Returns { quads,
@@ -112,7 +112,7 @@ function parseRdfData(text, { format = 'turtle', base = null, scope = 'rdf', ...
     if (format === 'rdf-xml') return parseRdfXml(text, { base, scope, graph: DEFAULT_GRAPH, literal: (...args) => cdtScoped(xmlLiteralTerm(...args), scope) });
     if (format === 'ndjson-ld') throw new SyntaxError('an NDJSON-LD log is read with parseRdfMessages, which keeps its messages apart');
     if (format === 'json-ld') return { quads: neutralToTerms(jsonLdToRdf(text, { ...jsonld, base }), scope), prefixes: {}, base };
-    // YAML-LD, an experimental extension, is the JSON-LD document its YAML represents.
+    // YAML-LD is the JSON-LD document its YAML represents.
     if (format === 'yaml-ld') return { quads: neutralToTerms(jsonLdToRdf(yamlLdJson(text), { ...jsonld, base }), scope), prefixes: {}, base };
     // An HTML page: the JSON-LD and YAML-LD of all its scripts, as one document.
     if (format === 'html') {
@@ -526,7 +526,7 @@ function assertLineSyntax(text) {
 export function writeRdf(quads, { format = 'turtle', prefixes = {}, blankNodePrefix = '', emptyGraphs = [], blankLabel = null, ...jsonld } = {}) {
   if (emptyGraphs.length && format !== 'trig') throw new EyemindError(`${format} cannot represent empty named graphs; write trig`);
   if (format === 'json-ld') return neutralWrite(() => `${JSON.stringify(rdfToJsonLd(neutralQuads(quads, blankNodePrefix), jsonld), null, 2)}\n`);
-  // YAML-LD, an experimental extension: the same JSON-LD, as one YAML document.
+  // YAML-LD: the same JSON-LD, as one YAML document.
   if (format === 'yaml-ld') return neutralWrite(() => yamlText(rdfToJsonLd(neutralQuads(quads, blankNodePrefix), jsonld)));
   // Jelly is bytes.
   if (format === 'jelly') return neutralWrite(() => writeJelly(neutralQuads(quads, blankNodePrefix), { namespaces: prefixes, ...jsonld }));

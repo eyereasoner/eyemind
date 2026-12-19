@@ -1,6 +1,6 @@
 // The eyemind command line.
 import { COMPILED_LIMITS, run, unusedClauses } from './engine.js';
-import { OUTPUT_FORMATS, RDF_PROFILES, defaultFormat, inputKind, isLog, loadInputs, loadMessageReasoner, rdfMessageFormat, scopeOf, writeConclusions, writeUpdateDataset } from './formats.js';
+import { OUTPUT_FORMATS, RDF_PROFILES, defaultFormat, documentLoader, inputKind, isLog, loadInputs, loadMessageReasoner, rdfMessageFormat, scopeOf, writeConclusions, writeUpdateDataset } from './formats.js';
 import { explainLsJson } from './ls-jsonld-explain.js';
 import { explainLe } from './le-explain.js';
 import { RdfMessageReader, writeRdfMessages } from './messages.js';
@@ -23,7 +23,7 @@ Forward rules run to a fixpoint.
 Files and URLs are read by extension, a URL without one by its media type:
 .jsonld as LS (type Program) or RDF data, .ttl, .trig, .nt, .nq,
 .rdf (RDF/XML), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF data,
-.yamlld as YAML-LD, like .jsonld (experimental; several documents are a log),
+.yamlld as YAML-LD, like .jsonld (several documents are a log),
 .html as RDF data from its JSON-LD and YAML-LD script elements,
 .n3 as Notation3, .srl as SPARQL RL, .rq as a SPARQL
 query, .le as Logical English in its declared language, and .pl as Prolog.
@@ -51,7 +51,7 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
       --max-inferences N  Bound goals started
                           (1000000 for LS, 1000000000 for compiled inputs)
       --to FORMAT         Write the conclusions as turtle, trig, n-triples, n-quads,
-                          rdf-xml, json-ld, yaml-ld (experimental), jelly, n3, le, pl
+                          rdf-xml, json-ld, yaml-ld, jelly, n3, le, pl
                           or eyemind. SELECT and ASK
                           also take sparql-json or sparql-xml. SELECT takes csv and tsv.
                           The defaults are le for LE, pl for Prolog, n3 for N3, sparql-json for SELECT and ASK,
@@ -235,7 +235,7 @@ function runMessageStream(parsed, argv, shapes, io) {
     return result.haltCode || 0;
   };
   const request = {
-    files, base,
+    files, base, loadDocument: documentLoader(io),
     scope: (name, index = files.indexOf(name)) => scopeOf(files.map((f) => ['', f]), name, index),
     run: (inputs, name, message) => profiles.length ? infer(inputs, message) : main([...args, ...inputs.map(([path]) => path), name], {
       ...io,
@@ -259,7 +259,7 @@ function runMessageStream(parsed, argv, shapes, io) {
   for (const { name, text, index } of logs) {
     let code = 0;
     const scope = request.scope(name, index);
-    const reader = new RdfMessageReader({ format: rdfMessageFormat(name), base: base ?? io.fileIri?.(name), scope, onMessage: (message) => {
+    const reader = new RdfMessageReader({ format: rdfMessageFormat(name), base: base ?? io.fileIri?.(name), scope, loadDocument: request.loadDocument, onMessage: (message) => {
       code = request.run(inputs, name, message);
       return code === 0;
     } });

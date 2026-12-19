@@ -7,7 +7,7 @@ import { rdfMessageFormat } from './formats.js';
 import { rdfFormat, servedAs } from './rdf.js';
 import { RdfMessageReader } from './messages.js';
 import { isJellyMessages } from './jelly.js';
-import { YamlLogProbe } from './yaml.js';
+import { decodeYamlLd, YamlLogProbe } from './yaml.js';
 
 const remote = (name) => /^https?:/.test(name);
 
@@ -17,8 +17,10 @@ async function messageFile(name) {
   if (rdfMessageFormat(name) === 'ndjson-ld') return true;
   if (rdfMessageFormat(name) === 'jelly') return isJellyMessages(readFileSync(name));
   // A YAML-LD stream is a log once a second document opens.
-  const probe = rdfMessageFormat(name) === 'yaml-ld' ? new YamlLogProbe() : new RdfMessageReader({ probe: true });
-  for await (const text of createReadStream(name, { encoding: 'utf8' })) {
+  const yaml = rdfMessageFormat(name) === 'yaml-ld';
+  const probe = yaml ? new YamlLogProbe() : new RdfMessageReader({ probe: true });
+  const body = yaml ? decodeChunks(createReadStream(name), 'yaml-ld') : createReadStream(name, { encoding: 'utf8' });
+  for await (const text of body) {
     probe.write(text);
     if (probe.isLog) return true;
     if (probe.version || probe.hasPayload) return false;
@@ -27,12 +29,27 @@ async function messageFile(name) {
   return probe.isLog;
 }
 
+// Text decodes across chunk boundaries; YAML-LD requires valid UTF-8.
+// Jelly is binary, one character for each byte.
+async function* decodeChunks(body, format) {
+  const decoder = format === 'jelly' ? null : new TextDecoder('utf-8', { fatal: format === 'yaml-ld' });
+  const decode = (bytes, stream) => format === 'yaml-ld' ? decodeYamlLd(bytes, { decoder, stream }) : decoder.decode(bytes, { stream });
+  if (body) for await (const bytes of body) yield decoder ? decode(bytes, true) : Buffer.from(bytes).toString('latin1');
+  const tail = decoder ? decode(undefined, false) : '';
+  if (tail) yield tail;
+}
+
 async function openSource(name) {
   if (name === '-') {
     process.stdin.setEncoding('utf8');
     return { body: process.stdin, base: null };
   }
-  if (!remote(name)) return { body: createReadStream(name, { encoding: /\.jelly$/i.test(name) ? 'latin1' : 'utf8' }), base: pathToFileURL(resolve(name)).href };
+  if (!remote(name)) {
+    const format = rdfMessageFormat(name);
+    const body = format === 'yaml-ld' ? decodeChunks(createReadStream(name), format)
+      : createReadStream(name, { encoding: format === 'jelly' ? 'latin1' : 'utf8' });
+    return { body, base: pathToFileURL(resolve(name)).href, format };
+  }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 10000);
   let response;
@@ -49,14 +66,7 @@ async function openSource(name) {
   servedAs(name, mediaType);
   const format = { 'application/n-triples': 'n-triples', 'application/n-quads': 'n-quads',
     'text/turtle': 'turtle', 'application/trig': 'trig' }[mediaType] ?? rdfFormat(name) ?? rdfMessageFormat(response.url);
-  // Jelly is binary: one character per byte, as for a Jelly file.
-  const decoder = format === 'jelly' ? null : new TextDecoder();
-  async function* text() {
-    if (response.body) for await (const bytes of response.body) yield decoder ? decoder.decode(bytes, { stream: true }) : Buffer.from(bytes).toString('latin1');
-    const tail = decoder?.decode();
-    if (tail) yield tail;
-  }
-  return { body: text(), base: response.url, format };
+  return { body: decodeChunks(response.body, format), base: response.url, format };
 }
 
 // A remote input, probed as it arrives: a message log keeps streaming, and
@@ -106,7 +116,7 @@ export async function streamMessages(request, io) {
       const source = opened ?? await openSource(name);
       const scope = request.scope(name, index);
       let code = 0;
-      const reader = new RdfMessageReader({ format: source.format ?? rdfMessageFormat(name), base: request.base ?? source.base, scope,
+      const reader = new RdfMessageReader({ format: source.format ?? rdfMessageFormat(name), base: request.base ?? source.base, scope, loadDocument: request.loadDocument,
         onMessage: (message) => {
           code = request.run(inputs, name, message);
           return code === 0;

@@ -5,7 +5,7 @@
 
 eyemind is a dependency-free Logic Script (LS) reasoner with checkable proofs.
 It reads LS, Logical English (LE), Prolog, Notation3 (N3), SPARQL RL (SRL), SPARQL and SHACL,
-and reads and writes RDF as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD and Jelly.
+and reads and writes RDF as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD and Jelly.
 It runs on the command line, in JavaScript and in the browser.
 
 Write a Logic Script file in JSON-LD with type `Program`. eyemind loads its

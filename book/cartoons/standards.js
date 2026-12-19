@@ -9,7 +9,7 @@ const OUT = fileURLToPath(new URL('../../assets/book/standards/', import.meta.ur
 // eyemind reads and writes. The ball arc leaves room for the bubble.
 const languages = [['LS JSON-LD', 174, '#c7dbff'], ['LE', 148, '#f7c5a9'], ['Prolog', 130, '#ffd43b'], ['N3', 112, '#b8e3c9'],
   ['SRL', 68, '#f3d697'], ['SPARQL', 42, '#f7c5a9'], ['SHACL', 10, '#b8e3c9']];
-const syntaxes = ['Turtle', 'TriG', 'N-Triples', 'N-Quads', 'RDF/XML', 'JSON-LD', 'Jelly'];
+const syntaxes = ['Turtle', 'TriG', 'N-Triples', 'N-Quads', 'RDF/XML', 'JSON-LD', 'YAML-LD', 'Jelly'];
 const ball = ([label, angle, fill]) => {
   const x = Math.round(320 + 280 * Math.cos(angle * Math.PI / 180)), y = Math.round(170 - 125 * Math.sin(angle * Math.PI / 180));
   const words = label.split(' '), longest = Math.max(...words.map((word) => word.length));
@@ -18,10 +18,10 @@ const ball = ([label, angle, fill]) => {
   return `        <circle cx="${x}" cy="${y}" r="${radius}" fill="${fill}" stroke="#1d2a44" stroke-width="3"/>\n` +
     `        <text class="hand" font-size="${longest > 5 ? 11 : longest > 3 ? 13 : 15}" text-anchor="middle">${text}</text>\n`;
 };
-const card = (label, i) => `        <rect class="paperf" x="${22 + i * 88}" y="240" width="82" height="24" rx="5"/>\n` +
-  `        <text class="hand" x="${63 + i * 88}" y="257" font-size="14" text-anchor="middle">${label}</text>\n`;
+const card = (label, i) => `        <rect class="paperf" x="${10 + i * 78}" y="240" width="74" height="24" rx="5"/>\n` +
+  `        <text class="hand" x="${47 + i * 78}" y="257" font-size="13" text-anchor="middle">${label}</text>\n`;
 writeFrame(OUT, '01-formats.svg', {
-  title: 'Mind juggles seven balls for Logic Script in JSON-LD, Logical English, Prolog, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD and Jelly.',
+  title: 'Mind juggles seven balls for Logic Script in JSON-LD, Logical English, Prolog, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD and Jelly.',
   cast: ['mind'],
   body: GROUND + character('mind', 250, 70) + languages.map(ball).join('') + syntaxes.map(card).join('') +
     bubble({ x: 254, y: 4, w: 132, h: 48, tx: 320, lines: ['Rules, queries', 'and shapes.'], size: 14 }),

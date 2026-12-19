@@ -36,7 +36,8 @@ function readUrl(url) {
     }
   }
   servedAs(url, document.type);
-  const text = document.body.toString(rdfFormat(url) === 'jelly' ? 'latin1' : 'utf8');
+  const format = rdfFormat(url);
+  const text = format === 'yaml-ld' ? decodeYamlLd(document.body) : document.body.toString(format === 'jelly' ? 'latin1' : 'utf8');
   const result = { text, url: document.url };
   fetched.set(url, result);
   return result;
@@ -74,8 +75,14 @@ export const nodeIO = {
   // bounds on its time and output; no I/O happens during proof checking.
   readDocument(iri) {
     if (!/^https?:/.test(iri)) throw new EyemindError('a remote document needs an HTTP or HTTPS IRI');
-    if (process.env.EYEMIND_N3_DOCUMENTS) return savedDocument(iri).text;
-    return fetchText(iri);
+    if (process.env.EYEMIND_N3_DOCUMENTS) {
+      const saved = savedDocument(iri);
+      servedAs(iri, saved.type);
+      return saved.text;
+    }
+    const document = fetchDocument(iri);
+    servedAs(iri, document.type);
+    return rdfFormat(iri) === 'yaml-ld' ? decodeYamlLd(document.body) : document.body.toString('utf8');
   },
   // SERVICE: the SPARQL JSON results an endpoint gives for a query, asked
   // for by the SPARQL protocol's GET request.
