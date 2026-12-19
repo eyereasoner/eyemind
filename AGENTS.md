@@ -411,10 +411,12 @@ answers and Skolem witnesses are decided as the search decided them. A call
 whose search rests on derived facts follows its step instead, never in a
 cycle. The claims must be exactly the answers, and a step, table or listing
 the check does not use fails it. When an answer rests on the order in which
-facts were derived, the checker recomputes the forward rounds of those
-relations over the listings and requires the listed order. What the format
-cannot establish (an order those rounds cannot follow, a restricted firing,
-`compare/3` on nonground terms, a table beyond its bound) fails, and the
+facts were derived, and for every relation a restricted rule concludes, the
+checker recomputes the forward rounds of those relations over the listings,
+each guard over the facts known when its rule fired, and requires the listed
+order. What the format
+cannot establish (an order or a restricted firing those rounds cannot
+follow, `compare/3` on nonground terms, a table beyond its bound) fails, and the
 reasoner then refuses to certify rather than return an unchecked proof. The checker accepts any
 supported, closed set of facts consistent with its negations, so chain
 stratification must only accept programs with one stable model:

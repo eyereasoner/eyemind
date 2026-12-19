@@ -179,8 +179,8 @@ ${body}
     assert.deepEqual(JSON.parse(cli(['-c', '--json', 'test/programs/socrates.jsonld']).stdout).answers,
       ["type('socrates', 'mortal')", "type('socrates', 'human')"]);
     assert.equal(cli(['-c', 'examples/witnesses-n3.n3']).code, 0);
-    // A restricted firing cannot be certified, so no proof is made.
-    assert.equal(cli(['-c'], jsonProgram("fact(p('a'))\nrestricted(p(X), q(X, W))")).code, 1);
+    // A restricted firing is certified by the rounds that made it.
+    assert.equal(cli(['-c'], jsonProgram("fact(p('a'))\nrestricted(p(X), q(X, W))")).code, 0);
     assert.equal(cli(['-c', 'examples/integrity.jsonld', 'examples/data/integrity.jsonld']).code, 65);
     assert.equal(JSON.parse(cli(['-c', '--stats', 'test/programs/socrates.jsonld']).stderr).derived, 1);
     for (const args of [['-p'], ['--check-proof', 'test/programs/socrates-proof.js'], ['--unused']]) {

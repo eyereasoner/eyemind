@@ -1974,3 +1974,43 @@ conformance('an order resting on a backward rule over derived facts cannot be es
   ]),
   stdout([]),
 ])
+
+conformance('a restricted firing checks against the facts known when the rounds reach it', [
+  spec('LS-SPEC.11.3'),
+  args('--check-proof proof.js program.jsonld'),
+  exit(0),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "RestrictedRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}, {"@id": "var:W"}]}},',
+    '  {"@type": "RestrictedRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}, {"@id": "var:V"}]}}',
+    ']}',
+  ]),
+  file('proof.js', [
+    "q('a', skolem(2, 'W', ['a']))",
+    "step(q('a', skolem(2, 'W', ['a'])), clause(2), {X: 'a', _0: A, W: skolem(2, 'W', ['a'])}, [p('a'), not(and(q('a', A), not_unify([A], [skolem(2, 'W', ['a'])])))])",
+    "derived(q(B, C), [q('a', skolem(2, 'W', ['a']))])",
+    "called(q(A, B), [q('a', skolem(2, 'W', ['a']))])",
+    "called(q('a', _2), [q('a', skolem(2, 'W', ['a']))])",
+  ]),
+])
+
+conformance('a proof of another order of restricted firings fails, though it is closed and its guards hold', [
+  spec('LS-SPEC.11.3'),
+  args('--check-proof proof.js program.jsonld'),
+  exit(2),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "RestrictedRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}, {"@id": "var:W"}]}},',
+    '  {"@type": "RestrictedRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}, {"@id": "var:V"}]}}',
+    ']}',
+  ]),
+  file('proof.js', [
+    "q('a', skolem(3, 'V', ['a']))",
+    "step(q('a', skolem(3, 'V', ['a'])), clause(3), {X: 'a', _0: A, V: skolem(3, 'V', ['a'])}, [p('a'), not(and(q('a', A), not_unify([A], [skolem(3, 'V', ['a'])])))])",
+    "derived(q(B, C), [q('a', skolem(3, 'V', ['a']))])",
+    "called(q(A, B), [q('a', skolem(3, 'V', ['a']))])",
+    "called(q('a', _2), [q('a', skolem(3, 'V', ['a']))])",
+  ]),
+])

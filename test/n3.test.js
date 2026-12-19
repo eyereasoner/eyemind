@@ -275,9 +275,9 @@ test('a rule with blank nodes in its conclusion makes values only where none are
   const out = reasonN3(text).n3;
   assert.match(out, /:ann :father _:b0 \./);
   assert.doesNotMatch(out, /:jo :father|:nef/);
-  // Another order of rule applications could invent other fathers, so a
-  // proof cannot establish the restricted firing.
-  assert.throws(() => reasonN3(text, { proof: true }), /cannot certify/);
+  // Another order of rule applications could invent other fathers; the
+  // recomputed rounds establish the run's own.
+  assert.match(checkedReason(text), /:ann :father _:b0 \./);
 });
 test('backward rules answer forward premises', () => {
   const out = reason(`${P}:a :n 3. { ?x :double ?y } <= { ?x :n ?n. (?n 2) math:product ?y }. { :a :double ?d } => { :a :twice ?d }.`);

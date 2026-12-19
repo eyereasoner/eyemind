@@ -203,8 +203,9 @@ rule promised for Ann".
 known father who is a man. At the end of reasoning eyemind checks again,
 and raises an error if facts derived later made the new father
 unnecessary. Because such a rule's outcome can depend on the order in
-which facts were found, a plain run still prints its conclusions, but a
-proof run reports that it cannot certify them.
+which facts were found, its proof is checked by rerunning the rounds of
+the rules involved, which shows that no known father existed when the rule
+fired.
 
 ### Numbers that keep their word
 
@@ -502,8 +503,8 @@ The check fails and exits with code 2. Leaving out an answer fails in the
 same way, as does a step that cites the wrong clause or a step that the
 check never uses. Checker never asks Mind to fill a gap. eyemind checks
 every proof before it gives it to you, and when the proof format cannot
-certify a result, for instance because it rests on a `restricted` firing,
-eyemind refuses to give a proof rather than hand you one that has not been
+certify a result, for instance because it rests on `compare/3` over terms
+that are not ground, eyemind refuses to give a proof rather than hand you one that has not been
 checked.
 [Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking)
 
@@ -518,11 +519,9 @@ it stops with an error rather than returning a partial answer.
 
 The proof format does not certify results that it cannot establish:
 
-- a first answer or a collection whose order rests on derived facts that
-  rule templates, chain strata, inspection, `restricted` rules, tabled
+- a first answer, a collection or a `restricted` firing whose order rests
+  on derived facts that rule templates, chain strata, inspection, tabled
   calls or backward rules over derived facts help derive;
-- a `restricted` firing with a guard, since its witness depends on which
-  facts were known when it fired;
 - `compare/3` on terms that are not ground;
 - a call table beyond its bound.
 

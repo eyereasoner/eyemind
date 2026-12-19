@@ -752,7 +752,9 @@ a forward rule whose head-only variable gets the witness. That rule is
 `restricted`
 ([LS-SPEC Section 7.2](https://eyereasoner.github.io/eyemind/LS-SPEC#72-variables-and-witnesses))
 when another clause defines the same predicate or companion RDF supplies
-facts for `rdf/4`, and a proof cannot certify its firings.
+facts for `rdf/4`; a proof then certifies its firings through the rounds
+that made them
+([LS-SPEC Section 11.3](https://eyereasoner.github.io/eyemind/LS-SPEC#113-answering-calls)).
 
 `\+ G` compiles to `not(G)`. An aggregate compiles to `findall_sorted` over
 the tuples of the producer's own variables, renamed apart, with helpers that

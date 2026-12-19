@@ -989,10 +989,11 @@ query(or(q(X), r(X)))`));
     assert.match(await p.status(), /^Done · exit 0/);
     assert.match(await p.output(), /verdict\('checked'\)/);
     // A conclusion blank node makes a restricted rule, whose firing a proof
-    // cannot establish: the reasoner refuses to certify it.
+    // establishes through the rounds that made it.
     await p.type('input', '@prefix : <http://example.org/>.\n:a :p :b.\n{ ?x :p ?y } => { ?x :q _:w }.');
     await p.run();
-    assert.match(await p.status(), /^Failed · exit 1/);
+    assert.match(await p.status(), /^Done · exit 0/);
+    assert.match(await p.output(), /verdict\('checked'\)/);
     await p.select('mode', '');
   }],
 

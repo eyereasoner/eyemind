@@ -66,7 +66,7 @@ export function replayer(program, settler, stepOf, used) {
   const answer = (outcome, item) => freshTerm(item, `${outcome.inspected ? 'inspect' : 'replay'}${++serial}`);
   // A rule appended by a template replays as its full body, generator first.
   // Witnesses that depend on a captured context are not recomputed here.
-  const supportedRule = (clause) => clause && clause.guard === null &&
+  const supportedRule = (clause) => clause &&
     clause.scopeIds.every((id) => program.byId.has(id)) && plainGenerators(program, clause) &&
     (clause.parentId !== null || clause.captures === null) &&
     !((clause.parentId !== null || clause.templates.length) && clause.witnessNames.length);
@@ -240,7 +240,9 @@ export function replayer(program, settler, stepOf, used) {
     const step = stepOf(goal);
     const clause = step && isTerm(step.by, 'clause', 1) ? program.byId.get(Number(step.by.args[0])) : null;
     let holds = false;
-    if (supportedRule(clause) && clause.forward) {
+    // A restricted firing rests on what was known when it fired, which the
+    // certified order of its listing shows.
+    if (supportedRule(clause) && clause.forward && (clause.guard === null || settler.orderedListing(key(goal)).ordered)) {
       active.add(id);
       const outer = followed;
       followed = [];

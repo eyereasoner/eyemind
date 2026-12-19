@@ -192,9 +192,10 @@ export const tests = {
     }
   },
 
-  'restricted witnesses are outside what a proof can establish'() {
-    throwsMatching(() => run(program("fact(p('a'))\nrestricted(p(X), ok(X, W))"), { proof: true }), /cannot certify/);
-    // A question that rests on no restricted firing still checks.
+  'restricted witnesses are certified by recomputing the rounds that made them'() {
+    const { result } = checked("fact(p('a'))\nrestricted(p(X), ok(X, W))");
+    assert.deepEqual(result.answers, ["ok('a', skolem(2, 'W', ['a']))"]);
+    // A question that rests on no restricted firing checks as well.
     checked("fact(p('a'))\nrestricted(p(X), q(X))\nrestricted(p(X), r(X, W))", { goal: 'q(X)' });
   },
 

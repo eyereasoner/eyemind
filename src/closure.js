@@ -42,6 +42,9 @@ function shown(...terms) {
 // A search the certificate cannot establish.
 export class Unsettled extends Error {}
 
+// A listing whose facts are not in the order the run derived them.
+class Unordered extends Error {}
+
 // What one expansion relied on: the tables it read, the listings it read,
 // the tables whose answer order it needed, and whether it read the source
 // rule catalogue or a derived pattern, the only sources of the variables a
@@ -663,6 +666,21 @@ export class Settler {
           return entry;
         }
       }
+      // A restricted rule fires only where nothing known satisfies its heads,
+      // which only the order of the run decides: such a listing needs
+      // certified order, and consults what certified it.
+      if (this.program.forward.some((rule) => rule.restricted && rule.plainHeads.some((head) => isCallable(head) && key(head) === goalKey))) {
+        const order = this.orderedListing(goalKey);
+        if (order.failure !== null) {
+          entry.failure = order.failure;
+          return entry;
+        }
+        if (!order.ordered) throw new Unsettled();
+        for (const node of order.consulted) {
+          if (node.startsWith('t:')) entry.reliance.tables.add(node.slice(2));
+          else if (node.slice(2) !== goalKey) entry.reliance.listings.add(node.slice(2));
+        }
+      }
     } catch (error) {
       if (error instanceof Unsettled) entry.unsettled = true;
       else if (error instanceof EyemindError) entry.failure = `the closure of ${goalKey} leads to an error: ${error.message}`;
@@ -733,9 +751,7 @@ export class Settler {
           if (seen.has(node)) continue;
           seen.add(node);
           const summary = this.summary(node);
-          // A table a recomputation consults holds the answers of the whole
-          // run, so it may not rest on derived facts, which change during it.
-          if (!summary.sound || (node.startsWith('t:') && summary.listings.size)) return null;
+          if (!summary.sound) return null;
           evidence.push(summary);
           pending.push(...summary.orders);
         }
@@ -771,14 +787,19 @@ export class Settler {
 
   // Recompute the forward evaluation of a relation and of every derived
   // relation the rules concluding them read, stratum by stratum and round by
-  // round as LS-SPEC Section 8.2 runs it: each rule in clause order searches
-  // the facts derived before it in that round, all its solutions are found
-  // before any is published, and each conclusion that is new must be the
-  // next listed fact of its relation. Rounds of a stratum end with one that
-  // derives nothing, and every listed fact must have been derived. Other
-  // relations derive nothing these relations read, so these are the run's
-  // own rounds for them. Not established: templates, restricted rules, chain
-  // strata, inspection, and relations with backward rules or tabled calls.
+  // round as LS-SPEC Section 8.2 runs it: each rule searches the facts
+  // derived before it in that round, all its solutions are found before any
+  // is published, and each conclusion that is new must be the next listed
+  // fact of its relation. The other rules run in rounds, in clause order,
+  // until one derives nothing; then a round of the restricted rules, in
+  // restraint order, whose guards, the last goals of their bodies, see the
+  // facts derived before them; and the other rules again when it derives
+  // something. Every listed fact must have been derived, and every guard of a
+  // restricted firing must hold again in the final facts. Other relations
+  // derive nothing these relations read, so these are the run's own rounds
+  // for them. Not established: templates, chain strata, inspection,
+  // relations with backward rules or tabled calls, and calls whose search
+  // can reach a derived relation.
   recompute(goalKey) {
     const program = this.program;
     if (program.layered || program.hasTemplates || program.inspectionEnabled) throw new Unsettled();
@@ -788,14 +809,19 @@ export class Settler {
       const relation = pending.pop();
       for (const rule of program.forward) {
         if (rules.has(rule) || !rule.plainHeads.some((head) => isCallable(head) && key(head) === relation)) continue;
-        if (rule.restricted || rule.guard !== null || rule.parentId !== null || rule.templates.length || rule.captures !== null) throw new Unsettled();
+        if (rule.parentId !== null || rule.templates.length || rule.captures !== null) throw new Unsettled();
         rules.add(rule);
         const read = new Set(rule.plainHeads.filter((head) => isCallable(head)).map((head) => key(head)));
         for (const goal of rule.body) calledKeys(goal, read);
         for (const item of read) {
-          if (this.derivedKeys.has(item) && !relations.has(item)) {
-            relations.add(item);
-            pending.push(item);
+          if (this.derivedKeys.has(item)) {
+            if (!relations.has(item)) {
+              relations.add(item);
+              pending.push(item);
+            }
+          } else if (this.readsDerived(item)) {
+            // Its table holds the answers of the whole run, not of a point in it.
+            throw new Unsettled();
           }
         }
       }
@@ -809,57 +835,129 @@ export class Settler {
     const counts = new Map([...relations].map((relation) => [relation, 0]));
     const published = new Set();
     const reliance = new Reliance();
+    // The forward rules of each stratum, and its restricted rules in
+    // restraint order, which the whole stratum's restricted rules decide.
     const strata = new Map();
     for (const rule of program.forward) {
-      if (!rules.has(rule)) continue;
       const rank = program.strata.get(rule.id) || 0;
-      if (!strata.has(rank)) strata.set(rank, []);
-      strata.get(rank).push(rule);
+      if (!strata.has(rank)) strata.set(rank, { all: [], ordinary: [] });
+      strata.get(rank).all.push(rule);
+      if (rules.has(rule) && !rule.restricted) strata.get(rank).ordinary.push(rule);
     }
-    for (const rank of [...strata.keys()].sort((a, b) => a - b)) {
-      for (let changed = true; changed;) {
-        changed = false;
-        for (const rule of strata.get(rank)) {
-          const [head, body, names] = freshClause(rule, `order${++this.serial}`);
-          const witnesses = new Set(rule.witnessNames.map((name) => names.get(name).name));
-          const env = new Env();
-          const found = [];
-          this.state = new Map(counts);
-          try {
-            for (const _ of this.solveAll(body, 0, env, reliance)) { // eslint-disable-line no-unused-vars
-              const mark = env.mark();
-              if (witnesses.size) skolemize(rule, head, names, witnesses, env);
-              found.push(...flattenConjunction(copyResolved(head, env)));
-              env.undo(mark);
-            }
-          } finally {
-            this.state = null;
+    const guards = [];
+    const round = (members) => {
+      let changed = false;
+      for (const rule of members) {
+        const [head, body, names] = freshClause(rule, `order${++this.serial}`);
+        const witnesses = new Set(rule.witnessNames.map((name) => names.get(name).name));
+        const env = new Env();
+        const found = [];
+        this.state = new Map(counts);
+        try {
+          for (const _ of this.solveAll(body, 0, env, reliance)) { // eslint-disable-line no-unused-vars
+            const mark = env.mark();
+            // A restricted firing's guard is checked again once the rounds end.
+            if (rule.guard !== null && witnesses.size) guards.push([rule, copyResolved(body[body.length - 1], env)]);
+            if (witnesses.size) skolemize(rule, head, names, witnesses, env);
+            found.push(...flattenConjunction(copyResolved(head, env)));
+            env.undo(mark);
           }
-          for (const conclusion of found) {
-            if (!isCallable(conclusion) || !relations.has(key(conclusion))) continue;
-            const id = identity(conclusion);
-            if (published.has(id) || program.groundFactKeys.has(id)) continue;
-            const relation = key(conclusion);
-            const facts = listed.get(relation).facts;
-            const at = counts.get(relation);
-            if (at >= facts.length || identity(facts[at]) !== id) {
-              const [derived, listing] = shown(conclusion, facts[at] ?? 'nothing');
-              return failed(`derived facts of ${relation} are not in the order derived: clause ${rule.id} derives ${derived} where the listing has ${listing}`);
-            }
-            counts.set(relation, at + 1);
-            published.add(id);
-            changed = true;
+        } finally {
+          this.state = null;
+        }
+        for (const conclusion of found) {
+          if (!isCallable(conclusion) || !relations.has(key(conclusion))) continue;
+          const id = identity(conclusion);
+          if (published.has(id) || program.groundFactKeys.has(id)) continue;
+          const relation = key(conclusion);
+          const facts = listed.get(relation).facts;
+          const at = counts.get(relation);
+          if (at >= facts.length || identity(facts[at]) !== id) {
+            const [derived, listing] = shown(conclusion, facts[at] ?? 'nothing');
+            throw new Unordered(`derived facts of ${relation} are not in the order derived: clause ${rule.id} derives ${derived} where the listing has ${listing}`);
           }
+          counts.set(relation, at + 1);
+          published.add(id);
+          changed = true;
         }
       }
+      return changed;
+    };
+    try {
+      for (const rank of [...strata.keys()].sort((a, b) => a - b)) {
+        const { all, ordinary } = strata.get(rank);
+        const restricted = program.restraining(all.filter((rule) => rule.restricted)).filter((rule) => rules.has(rule));
+        if (!ordinary.length && !restricted.length) continue;
+        // After a round of the other rules that derives nothing, a round of the
+        // restricted ones; after one of those that derives nothing, done.
+        let changed = true;
+        let lean = false;
+        while (changed || (!lean && restricted.length)) {
+          lean = !changed && restricted.length > 0;
+          changed = round(lean ? restricted : ordinary);
+        }
+      }
+    } catch (error) {
+      if (error instanceof Unordered) return failed(error.message);
+      throw error;
     }
     for (const [relation, entry] of listed) {
       if (counts.get(relation) < entry.facts.length) {
         return failed(`derived facts of ${relation} list ${shown(entry.facts[counts.get(relation)])}, which no forward round derives`);
       }
     }
+    // A restricted firing whose heads later facts satisfy makes the result
+    // depend on the order of rule applications, which is an error.
+    this.state = counts;
+    try {
+      for (const [rule, guard] of guards) {
+        let holds = false;
+        for (const _ of this.solve(guard, new Env(), reliance)) { // eslint-disable-line no-unused-vars
+          holds = true;
+          break;
+        }
+        if (!holds) return failed(`restricted rule ${rule.id} fires where the final facts satisfy its conclusion: ${shown(guard.args[0])}`);
+      }
+    } finally {
+      this.state = null;
+    }
     const consulted = [...[...relations].map((relation) => `l:${relation}`), ...[...reliance.tables].map((item) => `t:${item}`)];
     return { ordered: true, consulted, failure: null, relations: [...relations] };
+  }
+
+  // Whether a search of a relation can reach a relation forward rules
+  // conclude, through the bodies of its clauses, or calls a variable.
+  readsDerived(goalKey) {
+    const reads = this.reads ??= new Map();
+    if (reads.has(goalKey)) return reads.get(goalKey);
+    const seen = new Set([goalKey]);
+    const pending = [goalKey];
+    let found = false;
+    while (pending.length && !found) {
+      const item = pending.pop();
+      if (this.derivedKeys.has(item)) {
+        found = true;
+        break;
+      }
+      for (const clause of this.program.groups.get(item) || []) {
+        let called;
+        try {
+          called = new Set();
+          for (const goal of clause.body) calledKeys(goal, called);
+        } catch (error) {
+          if (!(error instanceof Unsettled)) throw error;
+          found = true;
+          break;
+        }
+        for (const next of called) {
+          if (seen.has(next)) continue;
+          seen.add(next);
+          pending.push(next);
+        }
+      }
+    }
+    reads.set(goalKey, found);
+    return found;
   }
 
   // A goal of a relation whose rounds are being recomputed, answered as the

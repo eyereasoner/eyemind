@@ -1116,8 +1116,9 @@ lists the heads' other variables in order of first occurrence. The guard
 holds when nothing but the firing's own witnesses satisfies its heads:
 before the firing, when no known values satisfy them, so a satisfied rule
 invents no values, as in the restricted chase; after it, when its witnesses
-are needed. A proof cannot establish a firing of a restricted rule with a
-guard ([Section 11.1](#111-what-a-checked-proof-establishes)). A restricted
+are needed. A proof establishes a firing of a restricted rule with a guard
+through the certified order of its listing
+([Section 11.3](#113-answering-calls)). A restricted
 rule without head-only variables has no guard and behaves as `implies`. For
 example:
 
@@ -1796,8 +1797,8 @@ check:
 
 - a first answer or collection requiring an answer order that is not
   certified ([Section 11.3](#113-answering-calls));
-- a firing of a restricted rule with a guard
-  ([Section 7.2](#72-variables-and-witnesses));
+- a firing of a restricted rule with a guard whose listing has no
+  certified order ([Section 11.3](#113-answering-calls));
 - `compare/3` on terms that are not ground, since renaming a table need not
   preserve the order of variable names;
 - a search whose table would not close.
@@ -1884,8 +1885,12 @@ the facts of the cone's listings, each listing in its order:
 
 - The forward rules with a head of a member run as
   [Section 8.2](#82-forward-evaluation-and-witnesses) runs them: stratum by
-  stratum in increasing rank, in rounds until one derives nothing, the
-  rules of a round in clause order.
+  stratum in increasing rank, the rules of a round in clause order. In a
+  stratum with restricted rules, the others run in rounds until one derives
+  nothing; then those of the cone run in a round, in the restraint order of
+  all the stratum's restricted rules; and the others again when that round
+  derives something. The stratum ends with a round that derives nothing,
+  of its restricted rules when it has any.
 - A rule searches its body ([Section 8.1](#81-goal-search)) over the facts
   derived before it in its round. A goal of a member is answered by the
   facts of its listing derived so far, in listing order, then by the
@@ -1898,17 +1903,27 @@ the facts of the cone's listings, each listing in its order:
   other head MUST be the next fact of its relation's listing not yet
   derived.
 - Once the rounds of the highest stratum end, every fact of the cone's
-  listings MUST have been derived.
+  listings MUST have been derived, and the guard of every firing of a
+  restricted rule MUST hold again, with that firing's bindings, over all
+  the listed facts ([Section 8.2](#82-forward-evaluation-and-witnesses)).
+
+A guard is the last goal of its rule's body, so it is searched over the
+facts derived before its rule in that round: what the run knew when the
+rule fired. The listing of a relation that a restricted rule concludes MUST
+have certified order, whether or not a search needs its order: closure and
+replays alone would also accept the facts of another order of restricted
+firings.
 
 No other forward rule concludes a fact these rules read, so these are the
 run's own rounds for the cone. Its listings, and the call tables the
 recomputation consults, are consulted by the search that needs the order.
 The order cannot be established when the program has rule templates, chain
-strata or inspection goals; when a rule of the cone is restricted; when a
-member is tabled, has a backward rule, or has a listed fact that is not
-ground; when a body calls a variable; or when a call table the
-recomputation consults depends on a listing, whose facts are those of the
-whole run rather than of that point.
+strata or inspection goals; when a member is tabled, has a backward rule,
+or has a listed fact that is not ground; when a body calls a variable; or
+when a body calls a relation, other than a member, whose clauses call,
+directly or through other clauses, a variable or a relation forward rules
+conclude: its call table holds the answers of the whole run rather than of
+that point.
 
 For example, with `fact(s(2), s(1))`, `implies(s(X), p(X))` and
 `implied_by(all(L), findall(X, p(X), L))`, the question `all(L)` is
@@ -1978,8 +1993,9 @@ body, if any, against the step's uses, as for a backward rule below. Its
 bindings must agree, and each step its replay followed must be its rule's
 head with its body, up to the renaming of variables, as for a firing.
 
-A fact's step MUST cite a forward rule that has no guard and introduces no
-witnesses within a template's scope. For a rule appended by a template,
+A fact's step MUST cite a forward rule that introduces no witnesses within a
+template's scope, and one with a guard only when the fact's listing has
+certified order ([Section 11.3](#113-answering-calls)). For a rule appended by a template,
 every enclosing generator MUST belong to the program and have no guard or
 witnesses. Rename the rule apart and replay its body goals, starting with
 no bindings, in the order of goal search ([Section 8.1](#81-goal-search)),

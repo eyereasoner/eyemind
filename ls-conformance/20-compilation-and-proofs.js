@@ -16,13 +16,12 @@ conformance("JSON-LD: two rule documents form one program in input order", [
   stdout(["// Answers: each instance of a query() that holds.", "result_rdf(iri('http://example.org/b'), iri('http://example.org/q'), iri('http://example.org/a'), 'default_graph')", "result_rdf(iri('http://example.org/c'), iri('http://example.org/q'), iri('http://example.org/b'), 'default_graph')"]),
 ])
 
-conformance("JSON-LD: a guarded restricted witness cannot be certified", [
+conformance("JSON-LD: a guarded restricted witness is certified", [
   spec("LS-SPEC.20"),
-  args("--proof program.jsonld"),
+  args("--prove-and-check program.jsonld"),
   file("program.jsonld", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/logic-script.jsonld\",{\"ex\":\"http://example.org/\",\"p\":{\"@id\":\"ex:p\",\"@type\":\"@id\"},\"says\":{\"@id\":\"ex:says\",\"@type\":\"@id\"},\"likes\":{\"@id\":\"ex:likes\",\"@type\":\"@id\"}}], \"@type\": \"Program\", \"statements\": [","{\"@type\":\"Fact\",\"then\":{\"@id\":\"ex:person\",\"p\":\"ex:license\"}},","{\"@type\":\"RestrictedRule\",\"if\":{\"@id\":\"var:x\",\"p\":\"ex:license\"},\"then\":{\"@id\":\"var:x\",\"ex:card\":{\"@id\":\"_:card\"}}}","] }"]),
-  exit(1),
-  stderr(prefix("eyemind: cannot certify this result")),
-  stdout([]),
+  exit(0),
+  stdout('nonempty'),
 ])
 
 conformance('several Logic Script files form one program, numbered in order', [

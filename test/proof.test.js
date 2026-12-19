@@ -260,10 +260,16 @@ export const tests = {
     assert.ok(run(sorted, { proof: true }).proofReport.valid);
   },
 
-  'a firing of a restricted rule with a guard cannot be certified'() {
-    const source = program("fact(p('a'))\nrestricted(p(X), q(X, W))");
-    assert.deepEqual(run(source).answers, ["q('a', skolem(2, 'W', ['a']))"]);
-    throwsMatching(() => run(source, { proof: true }), /cannot certify/);
+  'a firing of a restricted rule with a guard is certified by the rounds that made it'() {
+    const source = program("fact(p('a'))\nrestricted(p(X), q(X, W))\nrestricted(p(X), q(X, V))");
+    const result = run(source, { proof: true });
+    assert.deepEqual(result.answers, ["q('a', skolem(2, 'W', ['a']))"]);
+    assert.ok(result.proofReport.valid);
+    // In restraint order the first rule fires and satisfies the second. A
+    // proof of the other order, where the second fires instead, is closed and
+    // its guards hold, but it is not the run's.
+    const other = result.proof.replaceAll("skolem(2, 'W', ['a'])", "skolem(3, 'V', ['a'])").replace('clause(2)', 'clause(3)').replace('W: ', 'V: ');
+    invalid(other, /derived facts of q\/2 are not in the order derived/, source);
   },
 
   'tests of variable state run with the bindings the search had'() {

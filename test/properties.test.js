@@ -1198,10 +1198,11 @@ implies(implied_by(H, B), backward_rule(H, B))`);
     assert.ok(compared >= 50 && forgeries >= 5, `${compared} chases compared and ${forgeries} proofs forged`);
   },
 
-  'restricted rules agree with a direct reading of the specification, and only proofs without their witnesses check'() {
+  'restricted rules agree with a direct reading of the specification, their proofs check, and a forged one certifies nothing else'() {
     let blocked = 0;
     let unneeded = 0;
     let forgeries = 0;
+    let witnessed = 0;
     forSeeds(150, (r) => {
       const generated = randomRestrictedProgram(r);
       const source = `${restrictedLines(generated).join('\n')}\n`;
@@ -1223,19 +1224,19 @@ implies(implied_by(H, B), backward_rule(H, B))`);
         const holds = run(loaded, { goal: rule.body.map(restrictedAtom).join(', ') }).answers.length > 0;
         if (holds) blocked++;
       }
-      // Another order could make other witnesses, so a proof cannot establish
-      // a restricted firing, and the reasoner refuses to certify one.
-      if (expected.some((text) => text.includes('skolem('))) {
-        throwsMatching(() => run(loaded, { proof: true }), /cannot certify/);
-        return;
-      }
+      // The recomputed rounds establish which restricted rules fired.
       const result = run(loaded, { proof: true });
       const report = checkProof(loaded, result.proof);
       assert.ok(report.valid, `${JSON.stringify(report.failures)}\n${source}`);
-      // A proof with one value replaced throughout certifies nothing else.
+      if (expected.some((text) => text.includes('skolem('))) witnessed++;
+      // A proof with one value replaced throughout, or whose witnesses another
+      // restricted rule made, as another order of rule applications could,
+      // certifies nothing else.
       const [from, to] = [r.pick(NODES), r.pick(NODES)];
-      const forged = result.proof.replaceAll(`'${from}'`, `'${to}'`);
-      if (forged !== result.proof) {
+      const [mine, other] = [r.pick(open), r.pick(open)];
+      for (const forged of [result.proof.replaceAll(`'${from}'`, `'${to}'`),
+        mine && other ? result.proof.replaceAll(`skolem(${mine.id}, `, `skolem(${other.id}, `).replaceAll(`clause(${mine.id})`, `clause(${other.id})`) : result.proof]) {
+        if (forged === result.proof) continue;
         forgeries++;
         let forgedReport = null;
         try {
@@ -1250,7 +1251,8 @@ implies(implied_by(H, B), backward_rule(H, B))`);
         }
       }
     });
-    assert.ok(blocked >= 20 && forgeries >= 3, `only ${blocked} restricted rules were blocked, ${forgeries} proofs forged`);
+    assert.ok(blocked >= 20 && forgeries >= 3 && witnessed >= 20,
+      `only ${blocked} restricted rules were blocked, ${witnessed} proofs had witnesses, ${forgeries} proofs forged`);
     // Most programs must have an order-independent result for the
     // comparison to say much.
     assert.ok(unneeded < 15 * SCALE, `${unneeded} programs made an unneeded witness`);
