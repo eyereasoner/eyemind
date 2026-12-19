@@ -21,6 +21,7 @@ import { BASE_GRAPH, translateRuleSet } from '../src/srl-construct.js';
 import { main } from '../src/cli.js';
 import { SrlWellFormednessError } from '../src/srl-parser.js';
 import { SyntaxErrorWithLocation } from '../src/srl-tokenizer.js';
+import { isomorphic } from './helpers.js';
 import { manifestEntries, mirroredPath, MF, RDF, uri } from './manifest.js';
 import { cachePaths } from '../tools/test-cache.js';
 
@@ -117,51 +118,6 @@ export function runCase(c) {
   } else {
     throw new Error(`unsupported test type ${c.type}`);
   }
-}
-
-// Whether two datasets are the same up to the renaming of blank nodes: the
-// quads without blank nodes as sets, the others by backtracking.
-export function isomorphic(a, b) {
-  const blank = (t) => t instanceof Struct && (t.name === 'bnode' || t.name === 'skolem');
-  const hasBlank = (t) => blank(t) || (t instanceof Struct && t.name === 'triple' && t.args.some(hasBlank));
-  const keyOf = (q) => q.map((t) => (t === DEFAULT_GRAPH ? '' : write(t))).join(' ');
-  const ground = (qs) => [...new Set(qs.filter((q) => !q.some(hasBlank)).map(keyOf))].sort();
-  const [ga, gb] = [ground(a), ground(b)];
-  if (ga.length !== gb.length || ga.some((k, i) => k !== gb[i])) return false;
-  const dedupe = (qs) => [...new Map(qs.filter((q) => q.some(hasBlank)).map((q) => [keyOf(q), q])).values()];
-  const actual = dedupe(a);
-  const expected = dedupe(b);
-  if (actual.length !== expected.length) return false;
-  const used = new Array(actual.length).fill(false);
-  const unify = (x, y, map) => {
-    if (blank(x) || blank(y)) {
-      if (!(blank(x) && blank(y))) return null;
-      const [kx, ky] = [`x${write(x)}`, `y${write(y)}`];
-      if (map.has(kx)) return map.get(kx) === ky ? map : null;
-      if (map.has(ky)) return null;
-      return new Map(map).set(kx, ky).set(ky, kx);
-    }
-    if (x instanceof Struct && y instanceof Struct && x.name === 'triple' && y.name === 'triple') {
-      let m = map;
-      for (let i = 0; i < 3 && m; i++) m = unify(x.args[i], y.args[i], m);
-      return m;
-    }
-    return (x === DEFAULT_GRAPH ? x : write(x)) === (y === DEFAULT_GRAPH ? y : write(y)) ? map : null;
-  };
-  const match = (i, map) => {
-    if (i === expected.length) return true;
-    for (let j = 0; j < actual.length; j++) {
-      if (used[j]) continue;
-      let m = map;
-      for (let k = 0; k < 4 && m; k++) m = unify(expected[i][k], actual[j][k], m);
-      if (!m) continue;
-      used[j] = true;
-      if (match(i + 1, m)) return true;
-      used[j] = false;
-    }
-    return false;
-  };
-  return match(0, new Map());
 }
 
 // Every case of the given manifests: { case, ok, message }.

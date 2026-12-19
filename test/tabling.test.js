@@ -1,5 +1,5 @@
 import { checkProof, compileLe, run } from '../src/index.js';
-import { assert, cli, program, throwsMatching } from './helpers.js';
+import { assert, cli, program, rejected, throwsMatching } from './helpers.js';
 
 // Tabled calls (LS-SPEC Section 8.1): each call's answers are those of the least
 // model, once each, in the standard order, so a left-recursive rule ends on a
@@ -17,11 +17,7 @@ const PATHS = program([
 const proof = (source) => run(source, { proof: true }).proof;
 
 // A forged document fails, and a failure says why.
-function invalid(source, document, pattern) {
-  const report = checkProof(source, document);
-  assert.ok(!report.valid, document);
-  assert.ok(report.failures.some(({ detail }) => pattern.test(detail)), JSON.stringify(report.failures));
-}
+const invalid = (source, document, pattern) => rejected(source, document, { pattern });
 
 export const tests = {
   'a tabled left-recursive rule ends on a cyclic graph, its answers in the standard order'() {

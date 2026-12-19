@@ -3,7 +3,7 @@ import { checkProof, loadText, run } from '../src/index.js';
 import { loadInputs, writeConclusions } from '../src/formats.js';
 import { ODRL_EVAL } from '../src/odrl.js';
 import { parseRdf } from '../src/rdf.js';
-import { isomorphic } from './w3c.js';
+import { isomorphic } from './helpers.js';
 import { assert, cli } from './helpers.js';
 
 const INPUT = readFileSync(new URL('../examples/handicap-card.ttl', import.meta.url), 'utf8');

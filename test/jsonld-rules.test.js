@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { assert, cli, proven } from './helpers.js';
-import { isomorphic } from './w3c.js';
+import { isomorphic } from './helpers.js';
 import { checkProof, loadText, readTerm, run } from '../src/index.js';
 import { defaultFormat, loadInputs, writeConclusions } from '../src/formats.js';
 import { parseRdf, rdfDocument, writeRdf } from '../src/rdf.js';

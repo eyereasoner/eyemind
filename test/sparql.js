@@ -21,7 +21,8 @@ import { SyntaxErrorWithLocation } from '../src/srl-tokenizer.js';
 import { parseXml } from '../src/xml.js';
 import { write } from '../src/writer.js';
 import { Struct } from '../src/terms.js';
-import { W3C_BASE, isomorphic } from './w3c.js';
+import { isomorphic } from './helpers.js';
+import { W3C_BASE } from './w3c.js';
 import { cachePaths } from '../tools/test-cache.js';
 import { manifestEntries, mirroredPath, MF, RDF, uri } from './manifest.js';
 

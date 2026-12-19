@@ -13,7 +13,7 @@ import { jsonLdToRdf } from '../src/jsonld.js';
 import { literalOf, parseRdf, writeRdf } from '../src/rdf.js';
 import { Struct } from '../src/terms.js';
 import { cachePaths } from '../tools/test-cache.js';
-import { isomorphic } from './w3c.js';
+import { isomorphic } from './helpers.js';
 
 export const JSONLD_SOURCE = 'https://github.com/w3c/json-ld-api';
 export const JSONLD_PATHS = ['tests/toRdf', 'tests/expand', 'tests/fromRdf'];

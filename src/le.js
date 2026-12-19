@@ -1532,9 +1532,9 @@ function reviewRule(tokens, scope, head, headEnd, goals, file, warnings) {
   }
 }
 
-function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, reviewLe = false }, dutch, locale, origins = null) {
-  const items = [], read = new Set(), variableWording = new WeakMap();
-  const warnings = [];
+// The words a document's sentences are read by, in its language: the
+// localized vocabulary, or the English or Dutch words.
+function vocabulary(dutch, locale) {
   const language = locale?.name ?? (dutch ? 'Logisch Nederlands' : 'Logical English');
   const words = locale?.words;
   const code = locale?.code ?? (dutch ? 'nl' : 'en');
@@ -1553,6 +1553,19 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
   const unknownWhether = dutch ? [['het', 'is', 'onbekend', 'of']]
     : ['unknown', 'assumed', 'assumable'].map((word) => ['it', 'is', word, 'whether']);
   const negations = words?.not ?? [dutch ? LN_NEGATION : NEGATION];
+  return {
+    language, words, code, booleanWords, prefixSection, ifWords, onlyIfForms, copula,
+    expectsForms, answerForms, changesForms, unknownsForms, anyUnknownsForms, mustNot, unknownWhether, negations,
+  };
+}
+
+function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, reviewLe = false }, dutch, locale, origins = null) {
+  const items = [], read = new Set(), variableWording = new WeakMap();
+  const warnings = [];
+  const {
+    language, words, code, booleanWords, prefixSection, ifWords, onlyIfForms, copula,
+    expectsForms, answerForms, changesForms, unknownsForms, anyUnknownsForms, mustNot, unknownWhether, negations,
+  } = vocabulary(dutch, locale);
   const prefixed = inputs.some(([text]) => prefixSection.test(String(text)));
   const load = (text, file, keep, depth) => {
     const declared = leLanguage(text);
@@ -1967,31 +1980,11 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
     for (const h of compiler.helpers) helpers.add(h);
   }
   // The sentences of the data, in every scenario when there are any.
-  const stated = new Set(), quoted = new Map(), inspectGraphs = helpers.has('le:graph_contains');
-  for (const [s, p, o, graph = DEFAULT_GRAPH] of data) {
-    // A replayed RDF Message payload contains the triples its triple terms describe.
-    if (inspectGraphs && p instanceof Struct && p.name === 'iri' && p.args[0] === PAYLOAD_TRIPLE && o instanceof Struct && o.name === 'triple') {
-      const head = st('le:payload_triple', s, ...o.args), key = javascript(head);
-      graphLiterals(o, quoted);
-      if (!stated.has(key)) { stated.add(key); emit('fact', head, [], null, source); }
-    }
-    const bindings = p instanceof Struct && p.name === 'iri' ? properties.get(p.args[0]) : undefined;
-    if (!bindings) continue;
-    const args = [rdfValue(s), rdfValue(o)];
-    if (inspectGraphs) for (const value of args) graphLiterals(value, quoted);
-    for (const { name, arity } of bindings) {
-      if (arity === 3 && graph === DEFAULT_GRAPH) continue;
-      const values = arity === 3 ? [...args, graph] : args;
-      for (const scenario of threaded ? scenarios : [null]) {
-        const head = scenario === null ? st(name, ...values) : st(name, scenario, ...values), key = javascript(head);
-        if (stated.has(key)) continue;
-        stated.add(key);
-        emit('fact', head, [], null, source);
-        if (threaded) pending.at(-1).kb = true;
-      }
-    }
+  const inspectGraphs = helpers.has('le:graph_contains');
+  for (const { head, kb } of dataFacts(data, { properties, scenarios, threaded, inspectGraphs })) {
+    emit('fact', head, [], null, source);
+    if (kb) pending.at(-1).kb = true;
   }
-  for (const head of quoted.values()) emit('fact', head, [], null, source);
   // A fact or rule may leave a variable of its conclusion open. Then no
   // earlier condition surely binds a variable, and every negation tests its
   // variables at run time.
@@ -2040,7 +2033,12 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
   const exactDecimals = pending.some((clause) => usesDecimals(clause.head) || clause.body?.some(usesDecimals));
   const decimal = (clause) => decimalBody(clause.body, clause.kind === 'backward' ? variables(clause.head).keys() : []);
   for (const clause of pending) write(exactDecimals && clause.body ? { ...clause, body: decimal(clause) } : clause);
-  // The helpers follow every stated clause.
+  // The helpers follow every stated clause, each library under a comment
+  // with its title, its clauses at no line of a file.
+  const stateHelpers = (title, text) => {
+    clauses.push(`// ${title}.`, text);
+    sources.push(...loadText(text, title).sources.map((s) => Object.assign(s, { line: null, file: null })));
+  };
   if (helpers.has('member')) {
     // An included Prolog resource can supply its own member/2.
     if (pending.some(({ head }) => head instanceof Struct && head.name === 'member' && head.args.length === 2)) helpers.delete('member');
@@ -2050,8 +2048,7 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
   if (used.length) {
     const adapted = new Set(['le:divide', 'le:sum', 'le:min', 'le:max']);
     const text = used.filter((name) => !exactDecimals || !adapted.has(name)).map((name) => HELPERS[name]).join('\n');
-    clauses.push(`// ${language} helpers.`, text);
-    sources.push(...loadText(text, `${language} helpers`).sources.map((s) => Object.assign(s, { line: null, file: null })));
+    stateHelpers(`${language} helpers`, text);
     if (exactDecimals) {
       for (const name of used.filter((n) => adapted.has(n))) {
         for (const source of loadText(HELPERS[name], `${language} helpers`).sources) {
@@ -2062,21 +2059,47 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
   }
   // The helpers of Prolog resources, as the Prolog input states them.
   const prologText = plHelpers(prologHelpers);
-  if (prologText) {
-    clauses.push('// Prolog helpers.', prologText);
-    sources.push(...loadText(prologText, 'Prolog helpers').sources.map((s) => Object.assign(s, { line: null, file: null })));
-  }
-  if (exactDecimals) {
-    const text = leDecimalRules();
-    clauses.push(`// ${language} decimal arithmetic.`, text);
-    sources.push(...loadText(text, `${language} decimal arithmetic`).sources.map((s) => Object.assign(s, { line: null, file: null })));
-  }
+  if (prologText) stateHelpers('Prolog helpers', prologText);
+  if (exactDecimals) stateHelpers(`${language} decimal arithmetic`, leDecimalRules());
   // Answers write an IRI with the document's prefixes.
   templates.prefixes = prefixes;
   templates.booleanWords = booleanWords;
   templates.locale = locale;
   return { kind: 'le', text: `// Compiled from ${language} to Logic Script.\n\n` + clauses.join('\n') + '\n',
     program: new Program(sources), prefixes, warnings, compiled: { templates, scenarios, threaded, queries, expectations, abductive, variableWording, dutch, locale } };
+}
+
+// The facts RDF data states through the templates of its properties, in every
+// scenario when there are any, each { head, kb }, kb for a fact of the
+// knowledge base the scenarios share. A program that inspects graphs also
+// gets the triples of replayed RDF Message payloads, and the graph literals
+// of the values, after the rest.
+function dataFacts(data, { properties, scenarios, threaded, inspectGraphs }) {
+  const facts = [], stated = new Set(), quoted = new Map();
+  const state = (head, kb) => {
+    const key = javascript(head);
+    if (stated.has(key)) return;
+    stated.add(key);
+    facts.push({ head, kb });
+  };
+  for (const [s, p, o, graph = DEFAULT_GRAPH] of data) {
+    // A replayed RDF Message payload contains the triples its triple terms describe.
+    if (inspectGraphs && p instanceof Struct && p.name === 'iri' && p.args[0] === PAYLOAD_TRIPLE && o instanceof Struct && o.name === 'triple') {
+      graphLiterals(o, quoted);
+      state(st('le:payload_triple', s, ...o.args), false);
+    }
+    const bindings = p instanceof Struct && p.name === 'iri' ? properties.get(p.args[0]) : undefined;
+    if (!bindings) continue;
+    const args = [rdfValue(s), rdfValue(o)];
+    if (inspectGraphs) for (const value of args) graphLiterals(value, quoted);
+    for (const { name, arity } of bindings) {
+      if (arity === 3 && graph === DEFAULT_GRAPH) continue;
+      const values = arity === 3 ? [...args, graph] : args;
+      for (const scenario of threaded ? scenarios : [null]) state(scenario === null ? st(name, ...values) : st(name, scenario, ...values), threaded);
+    }
+  }
+  for (const head of quoted.values()) facts.push({ head, kb: false });
+  return facts;
 }
 
 // The IRI a token names: a prefixed name of a declared prefix, or a web

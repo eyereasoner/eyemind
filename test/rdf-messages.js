@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { parseRdfMessages, writeRdfMessages } from '../src/messages.js';
 import { parseRdf, writeRdf } from '../src/rdf.js';
 import { identity } from '../src/terms.js';
-import { isomorphic } from './w3c.js';
+import { isomorphic } from './helpers.js';
 import { cachePaths } from '../tools/test-cache.js';
 
 export const RDFM_SOURCE = 'https://github.com/w3c-cg/rsp';

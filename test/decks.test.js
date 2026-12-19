@@ -14,7 +14,7 @@ import { parseN3 } from '../src/n3-parser.js';
 import { tripleToEyemind } from '../src/n3-writer.js';
 import { parseRdfMessages } from '../src/messages.js';
 import { parseRdf, writeRdf } from '../src/rdf.js';
-import { isomorphic } from './w3c.js';
+import { isomorphic } from './helpers.js';
 import { artifactKinds, artifactPath, loadExample, readManifest, sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
 

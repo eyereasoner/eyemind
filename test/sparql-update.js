@@ -8,7 +8,8 @@ import { SyntaxErrorWithLocation } from '../src/srl-tokenizer.js';
 import { Struct } from '../src/terms.js';
 import { write } from '../src/writer.js';
 import { SPARQL_UPDATE_MANIFESTS, sparqlManifestEntries, UPDATE_TYPES } from './sparql.js';
-import { W3C_BASE, isomorphic } from './w3c.js';
+import { isomorphic } from './helpers.js';
+import { W3C_BASE } from './w3c.js';
 
 const UT = 'http://www.w3.org/2009/sparql/tests/test-update#';
 const LABEL = 'http://www.w3.org/2000/01/rdf-schema#label';

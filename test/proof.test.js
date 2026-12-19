@@ -1,5 +1,5 @@
 import { Struct, build, checkProof, checkReport, publicReport, readTerms, run, verdictText } from '../src/index.js';
-import { assert, program, throwsMatching } from './helpers.js';
+import { assert, program, rejected, throwsMatching } from './helpers.js';
 
 // The check of a proof: the claims are exactly the answers of the original
 // questions, from call tables checked against the source, and every derived
@@ -9,12 +9,7 @@ const SOURCE = program("fact(p('a'))\nimplies(p(X), q(X))\nimplies(q(X), r(X))")
 const proof = (source = SOURCE, options = {}) => run(source, { ...options, proof: true }).proof;
 
 // A forged document fails, and a failure says why.
-function invalid(document, pattern, source = SOURCE, options = {}) {
-  const report = checkProof(source, document, options);
-  assert.ok(!report.valid, document);
-  if (pattern) assert.ok(report.failures.some(({ detail }) => pattern.test(detail)), JSON.stringify(report.failures));
-  return report;
-}
+const invalid = (document, pattern, source = SOURCE, { goals } = {}) => rejected(source, document, { goals, pattern });
 
 const facts = (report) => readTerms(checkReport(report)).map(([term]) => term);
 const named = (records, name) => records.filter((record) => record instanceof Struct && record.name === name);

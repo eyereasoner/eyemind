@@ -2,14 +2,25 @@
 // the complete W3C manifests separately when it writes the EARL reports.
 import { Struct, write } from '../src/index.js';
 import { DEFAULT_GRAPH, parseRdf, rdfDocument, rdfFormat, writeRdf } from '../src/rdf.js';
-import { assert } from './helpers.js';
+import { assert, isomorphic } from './helpers.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { isomorphic, manifestCases, MIRROR, RDF_MANIFESTS, W3C_BASE } from './w3c.js';
+import { manifestCases, MIRROR, RDF_MANIFESTS, W3C_BASE } from './w3c.js';
 
 const terms = (text, format = 'turtle') => parseRdf(text, { format, scope: 'd' }).quads.map((q) => q.map((t) => (t === DEFAULT_GRAPH ? t : write(t))));
 
 export const tests = {
+  'the tests compare datasets up to one renaming of blank nodes, inside triple terms too'() {
+    const same = (a, b) => isomorphic(parseRdf(a).quads, parseRdf(b).quads);
+    assert.ok(same('_:a <http://e/p> _:b .', '_:x <http://e/p> _:y .'));
+    assert.ok(!same('_:a <http://e/p> _:a .', '_:x <http://e/p> _:y .'));
+    assert.ok(!same('_:a <http://e/p> _:b . _:b <http://e/p> _:a .', '_:x <http://e/p> _:y . _:y <http://e/p> _:y .'));
+    assert.ok(!same('_:a <http://e/p> <http://e/o> . _:b <http://e/p> <http://e/o> .', '_:x <http://e/p> <http://e/o> .'));
+    assert.ok(!same('<http://e/s> <http://e/p> <http://e/o> .', '<http://e/s> <http://e/p> <http://e/o2> .'));
+    assert.ok(same('<< _:a <http://e/p> <http://e/o> >> <http://e/q> _:a .', '<< _:x <http://e/p> <http://e/o> >> <http://e/q> _:x .'));
+    assert.ok(!same('<< _:a <http://e/p> <http://e/o> >> <http://e/q> _:b .', '<< _:x <http://e/p> <http://e/o> >> <http://e/q> _:x .'));
+  },
+
   'language tags and language datatypes are validated in default and named RDF graphs'() {
     const body = (object) => `<http://e/s> <http://e/p> ${object} .`;
     const objects = ['"Hello"@cantbethislong', '"Hello"@en-123456789',

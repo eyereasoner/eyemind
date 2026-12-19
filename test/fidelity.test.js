@@ -1,7 +1,7 @@
 // The original questions: the claims are exactly their answers, from call
 // tables checked from the original calls, before any final substitution.
 import { checkProof, checkReport, run } from '../src/index.js';
-import { assert, program, throwsMatching } from './helpers.js';
+import { assert, program, rejected, throwsMatching } from './helpers.js';
 
 function checked(source, options = {}) {
   const loaded = program(source);
@@ -10,12 +10,6 @@ function checked(source, options = {}) {
   assert.ok(report.valid, JSON.stringify(report.failures));
   assert.deepEqual(report, { ...result.proofReport, failureTerms: report.failureTerms });
   return { loaded, result, report };
-}
-
-function rejected(source, document, goals = null) {
-  const report = checkProof(source, document, { goals });
-  assert.equal(report.valid, false, document);
-  return report;
 }
 
 const ONCE = "fact(p('a'), p('b'))\nimplied_by(q(X), once(p(X)))\nquery(q(X))";
@@ -154,7 +148,7 @@ export const tests = {
   'original aliasing and question bindings are enforced'() {
     const { loaded, result } = checked("fact(pair('a', 'b'), pair('a', 'a'))", { goal: 'pair(X, X)' });
     assert.deepEqual(result.answers, ["pair('a', 'a')"]);
-    rejected(loaded, "pair('a', 'b')\n", ['pair(X, X)']);
+    rejected(loaded, "pair('a', 'b')\n", { goals: ['pair(X, X)'] });
   },
 
   'anonymity is preserved through named-call table answers'() {
@@ -165,7 +159,7 @@ export const tests = {
 
   'anonymous and named variables are distinguished inside an entry call'() {
     const loaded = program('implied_by(echo(G), call(G))');
-    rejected(loaded, 'echo(not(missing(A)))\ncalled(echo(not(missing(_0))), [echo(not(missing(_1)))])\n', ['echo(not(missing(X)))']);
+    rejected(loaded, 'echo(not(missing(A)))\ncalled(echo(not(missing(_0))), [echo(not(missing(_1)))])\n', { goals: ['echo(not(missing(X)))'] });
   },
 
   'table forgeries cannot turn named variables into anonymous ones'() {

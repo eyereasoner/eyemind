@@ -8,15 +8,13 @@ import { loadCases } from '../ls-conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { documentTerms, lsJsonToProof, proofToLsJson } from '../src/ls-jsonld-proofs.js';
-import { writeJsonLdRules } from '../src/jsonld-rules.js';
-import { loadText } from '../src/lang.js';
 import { artifactPath, readManifest, sourceFiles } from '../tools/corpus.js';
 import { dutchLe, localizedCases } from './le-languages.test.js';
+import { jsonProgram } from './helpers.js';
 
 const expected = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const socrates = readFileSync(new URL('../examples/output/socrates.jsonld', import.meta.url), 'utf8');
 const manifest = readManifest();
-const jsonProgram = (source) => writeJsonLdRules(loadText(source).sources);
 
 // Render the catalogue's headings and lists for the browser harness, which
 // serves repository files without running Jekyll.

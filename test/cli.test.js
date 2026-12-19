@@ -3,16 +3,13 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { executeMemory } from '../ls-conformance/memory.js';
-import { EyemindError, VERSION, loadText, readTerm } from '../src/index.js';
+import { EyemindError, VERSION, readTerm } from '../src/index.js';
 import { main } from '../src/cli.js';
-import { writeJsonLdRules } from '../src/jsonld-rules.js';
 import { parseRdf } from '../src/rdf.js';
-import { ROOT, assert, cli, command } from './helpers.js';
-import { isomorphic } from './w3c.js';
+import { ROOT, assert, cli, command, isomorphic, jsonProgram } from './helpers.js';
 
 const SOCRATES = "// Answers: each instance of a query() that holds.\ntype('socrates', 'mortal')\ntype('socrates', 'human')\n";
 
-const jsonProgram = (source) => writeJsonLdRules(loadText(source).sources);
 
 export const tests = {
   'the package exposes the eyemind command and error'() {

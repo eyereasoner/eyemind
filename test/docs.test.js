@@ -7,7 +7,7 @@ import { leLanguage, leLanguages } from '../src/le-languages.js';
 import { parseCases } from '../ls-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { sourceFiles } from '../tools/corpus.js';
-import { ROOT, assert, cli } from './helpers.js';
+import { ROOT, assert, cli, slug } from './helpers.js';
 
 const document = (path) => readFileSync(join(ROOT, path), 'utf8');
 const book = 'BOOK.md';
@@ -19,7 +19,6 @@ function blocks(path, heading, language = 'js') {
 }
 
 // The anchor GitHub and the site's kramdown give a heading.
-const slug = (title) => title.trim().toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, '').replace(/ /g, '-');
 const specifications = ['LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md'];
 
 export const tests = {

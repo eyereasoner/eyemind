@@ -5,8 +5,10 @@ import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { main } from '../src/cli.js';
-import { checkProof, loadText, run } from '../src/index.js';
+import { Struct, checkProof, loadText, run, write } from '../src/index.js';
+import { writeJsonLdRules } from '../src/jsonld-rules.js';
 import { nodeIO } from '../src/node.js';
+import { DEFAULT_GRAPH } from '../src/rdf.js';
 
 export const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 export { assert };
@@ -23,6 +25,69 @@ export function proven(source, options = {}) {
   const report = checkProof(prog, result.proof, { goals });
   assert.ok(report.valid, JSON.stringify(report.failures));
   return result;
+}
+
+// A Logic Script program in the JavaScript notation, as a Logic Script file.
+export const jsonProgram = (source) => writeJsonLdRules(loadText(source).sources);
+
+// A heading's anchor, as GitHub Pages makes it.
+export const slug = (title) => title.trim().toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, '').replace(/ /g, '-');
+
+// Whether two lists of quads, or of triples, are the same up to a renaming of
+// blank nodes, which rules witness as Skolem terms: the tuples without blank
+// nodes as sets, the others by backtracking under one bijection, those with
+// fewest blank nodes first.
+export function isomorphic(a, b) {
+  const blank = (t) => t instanceof Struct && (t.name === 'bnode' || t.name === 'skolem');
+  const hasBlank = (t) => blank(t) || (t instanceof Struct && t.name === 'triple' && t.args.some(hasBlank));
+  const keyOf = (tuple) => tuple.map((t) => (t === DEFAULT_GRAPH ? '' : write(t))).join(' ');
+  const ground = (tuples) => [...new Set(tuples.filter((tuple) => !tuple.some(hasBlank)).map(keyOf))].sort();
+  const [ga, gb] = [ground(a), ground(b)];
+  if (ga.length !== gb.length || ga.some((k, i) => k !== gb[i])) return false;
+  const blanks = (tuple) => tuple.filter(hasBlank).length;
+  const dedupe = (tuples) => [...new Map(tuples.filter((tuple) => tuple.some(hasBlank)).map((tuple) => [keyOf(tuple), tuple])).values()];
+  const actual = dedupe(a);
+  const expected = dedupe(b).sort((x, y) => blanks(x) - blanks(y));
+  if (actual.length !== expected.length) return false;
+  const used = new Array(actual.length).fill(false);
+  const unify = (x, y, map) => {
+    if (blank(x) || blank(y)) {
+      if (!(blank(x) && blank(y))) return null;
+      const [kx, ky] = [`x${write(x)}`, `y${write(y)}`];
+      if (map.has(kx)) return map.get(kx) === ky ? map : null;
+      if (map.has(ky)) return null;
+      return new Map(map).set(kx, ky).set(ky, kx);
+    }
+    if (x instanceof Struct && y instanceof Struct && x.name === 'triple' && y.name === 'triple') {
+      let m = map;
+      for (let i = 0; i < 3 && m; i++) m = unify(x.args[i], y.args[i], m);
+      return m;
+    }
+    return (x === DEFAULT_GRAPH ? x : write(x)) === (y === DEFAULT_GRAPH ? y : write(y)) ? map : null;
+  };
+  const match = (i, map) => {
+    if (i === expected.length) return true;
+    for (let j = 0; j < actual.length; j++) {
+      if (used[j] || actual[j].length !== expected[i].length) continue;
+      let m = map;
+      for (let k = 0; k < expected[i].length && m; k++) m = unify(expected[i][k], actual[j][k], m);
+      if (!m) continue;
+      used[j] = true;
+      if (match(i + 1, m)) return true;
+      used[j] = false;
+    }
+    return false;
+  };
+  return match(0, new Map());
+}
+
+// A forged proof fails its check: its report, with a failure whose detail
+// matches pattern when one is given.
+export function rejected(source, document, { goals = null, pattern = null } = {}) {
+  const report = checkProof(source, document, { goals });
+  assert.equal(report.valid, false, document);
+  if (pattern) assert.ok(report.failures.some(({ detail }) => pattern.test(detail)), JSON.stringify(report.failures));
+  return report;
 }
 
 // The command line, run in this process: what the eyemind command does with

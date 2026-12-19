@@ -1,10 +1,6 @@
 import { Program, build, checkProof, run, write } from '../src/index.js';
 import { clauseDisplay } from '../src/proof.js';
-import { assert, program, proven, throwsMatching } from './helpers.js';
-
-function rejected(source, document) {
-  assert.ok(!checkProof(source, document).valid, document);
-}
+import { assert, program, proven, rejected, throwsMatching } from './helpers.js';
 
 // The answers of a program whose proof the certificate format cannot
 // establish: a generator that consults derived facts or tables, a witness

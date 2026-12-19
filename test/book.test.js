@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HELP } from '../src/cli.js';
 import { OUTPUT_FORMATS, RDF_PROFILES } from '../src/formats.js';
-import { assert } from './helpers.js';
+import { assert, slug } from './helpers.js';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SITE = 'https://eyereasoner.github.io/eyemind/';
@@ -18,7 +18,6 @@ const read = (path) => readFileSync(join(ROOT, path), 'utf8');
 const book = () => read('BOOK.md');
 
 // The anchor GitHub and the site's kramdown give a heading.
-const slug = (title) => title.trim().toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, '').replace(/ /g, '-');
 const anchors = (path) => new Set([...read(path).replace(/^```[\s\S]*?^```/gm, '').matchAll(/^#{1,6} (.+)$/gm)].map(([, title]) => slug(title)));
 
 // The file of the repository a page of the site is rendered from.

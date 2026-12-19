@@ -3,13 +3,13 @@
 // results, retained messages, expanded paths and a multiset of results.
 import { readFileSync } from 'node:fs';
 import { run, readTerm, write } from '../src/index.js';
-import { Struct } from '../src/terms.js';
 import { parseRdf } from '../src/rdf.js';
 import { properListItems } from '../src/terms.js';
 import { compileRdfLogic } from '../src/rdf-logic.js';
 import { executeShaclRules } from '../src/shacl-rules.js';
 import { shaclOrder } from '../src/shacl-ui.js';
 import { cachePaths } from '../tools/test-cache.js';
+import { isomorphic } from './helpers.js';
 import { graph, manifestEntries, mirroredPath, MF, RDF, uri } from './manifest.js';
 
 export const SHACL_BASE = 'https://w3c.github.io/data-shapes/shacl12-test-suite/tests/';
@@ -122,38 +122,6 @@ function runNodeExpression(c, read) {
   const got = order(properListItems(result.args[0]).map((t) => write(t))), wanted = order(g.list(c.expected).map((t) => write(t)));
   const ok = JSON.stringify(got) === JSON.stringify(wanted);
   return { ok, message: ok ? 'passed (output nodes)' : `output nodes differ\nexpected: ${wanted.join(' ')}\nactual: ${got.join(' ')}` };
-}
-
-// Graphs compare up to a renaming of their blank nodes, which a rule's
-// solutions witness as Skolem terms.
-const blankNode = (t) => t instanceof Struct && (t.name === 'bnode' || t.name === 'skolem');
-export function isomorphic(actual, expected) {
-  const unique = (triples) => [...new Map(triples.map((t) => [t.map((x) => write(x)).join(' '), t])).values()];
-  const [a, b] = [unique(actual), unique(expected)];
-  if (a.length !== b.length) return false;
-  const match = (x, y, map, used) => {
-    if (blankNode(x) || blankNode(y)) {
-      if (!blankNode(x) || !blankNode(y)) return false;
-      const [kx, ky] = [write(x), write(y)];
-      if (map.has(kx)) return map.get(kx) === ky;
-      if (used.has(ky)) return false;
-      map.set(kx, ky); used.add(ky);
-      return true;
-    }
-    if (x instanceof Struct && x.name === 'triple' && y instanceof Struct && y.name === 'triple') return x.args.every((t, i) => match(t, y.args[i], map, used));
-    return write(x) === write(y);
-  };
-  const order = [...a].sort((x, y) => x.filter(blankNode).length - y.filter(blankNode).length);
-  const search = (i, map, used, taken) => {
-    if (i === order.length) return true;
-    for (let j = 0; j < b.length; j++) {
-      if (taken.has(j)) continue;
-      const m = new Map(map), u = new Set(used);
-      if (order[i].every((t, k) => match(t, b[j][k], m, u)) && search(i + 1, m, u, new Set(taken).add(j))) return true;
-    }
-    return false;
-  };
-  return search(0, new Map(), new Set(), new Set());
 }
 
 // An ordering test evaluates a SHACL UI ordering and compares its entries,

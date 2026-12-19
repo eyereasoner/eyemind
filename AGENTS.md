@@ -75,7 +75,8 @@ goals, and keep error messages specific and user-facing text direct.
     Portuguese, Spanish, French, Italian, German, Swedish, Danish and Polish.
     `LE-SPEC.md` describes them; `le-words.js` matches a Scandinavian definite suffix and Polish cases by stem, when a phrase refers back to a variable.
     `le-model.js` lowers quantity models with units, formulas and scenario
-    checks to ordinary LE. `le-explain.js`: `--explain`, each LE answer
+    checks to ordinary LE. `le-decimal.js`: LE decimals, on the coefficient
+    and scale arithmetic of SRL, as LS rules whose work proofs check. `le-explain.js`: `--explain`, each LE answer
     explained in English from its checked proof.
   - `pl.js`: Prolog (`.pl`), a pure subset with set semantics, compiled to LS, and its answers as a
     Prolog document; `pl-reader.js` reads its text. `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
@@ -91,7 +92,9 @@ goals, and keep error messages specific and user-facing text direct.
     compiles `.jsonld` facts, rules and queries, whose patterns are JSON-LD graphs and whose ordered goals
     call logical relations, to LS, with `quote` graph terms matched up to isomorphism as Notation3 defines them, as described in `LS-SPEC.md`; it holds the published context that
     `logic-script.jsonld` repeats for Pages, and `logic-script.html` sends the `ls:` namespace to the
-    specification; `ls-jsonld-proofs.js` writes proofs and check reports as Logic Script and reads a LS in JSON-LD proof back as the LS proof it holds, term by term, for the LS checker; `jelly.js` reads and
+    specification; `ls-jsonld-graph.js` makes canonical graph terms with RDFC-1.0, and
+    `ls-jsonld-explain.js` explains a checked claim through the source statements behind its
+    clauses, for `--explain`; `ls-jsonld-proofs.js` writes proofs and check reports as Logic Script and reads a LS in JSON-LD proof back as the LS proof it holds, term by term, for the LS checker; `jelly.js` reads and
     writes Jelly, with its own Protocol Buffers wire format, and reads its
     files as one character per byte. `rdfc.js` canonicalizes RDF datasets with
     RDFC-1.0, and `entailment.js` decides simple, RDF and RDFS entailment between
@@ -107,6 +110,9 @@ goals, and keep error messages specific and user-facing text direct.
     `srl-parser.js`, `srl-term.js`, `srl-assignments.js`, `srl-analyze.js`,
     `srl-builtin-names.js`). `srl-construct.js` translates each rule to a SPARQL CONSTRUCT
     query for `--program --to rq`, by the Working Group's note on translating SPARQL-RL to SPARQL.
+    `sparql-update.js`: SPARQL 1.2 Update requests (`.ru`) over asserted RDF
+    snapshots, only their WHERE patterns evaluated by LS, each against the
+    dataset of its operation.
     `sparql.js`: SPARQL 1.2 queries (`.rq`) compiled to a program over the dataset
     of the RDF inputs or of FROM and FROM NAMED, or over the working graph of the RDF
     logic profiles, with SELECT rows collected by `findall_sorted` so duplicates stay,
@@ -217,6 +223,8 @@ goals, and keep error messages specific and user-facing text direct.
   result format tests, cached in
   `.cache/w3c/sparql-tests/`, as coverage: a feature not supported yet is
   counted, and a wrong answer fails.
+  `sparql-update.js` scores the W3C SPARQL Update tests of the same cache as
+  coverage, comparing whole datasets.
   `sparql-cdts.js` scores the SPARQL CDTs tests of awslabs/SPARQL-CDTs, cached
   in `.cache/sparql-cdts/`, the same way.
   `helpers.js` holds what the test modules share.
