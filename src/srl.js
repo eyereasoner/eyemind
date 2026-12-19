@@ -7,9 +7,12 @@
 //
 // Every RDF triple is rdf(Subject, Predicate, Object), the union of the two
 // graphs a rule body matches. base(S, P, O) marks the base graph, the RDF
-// data a run is given, and inf(S, P, O) the inference graph, which starts
-// with the rule set's DATA blocks and grows with rule conclusions; the
-// conclusions of a run are the inference graph:
+// data a run is given, and inf(S, P, O) the inference graph: the triples of
+// the rule set's DATA blocks and of rule conclusions that are not in the base
+// graph. The conclusions of a run are the inference graph. With base data,
+// DATA blocks and rules conclude srl_concluded(T) instead of inf(T), and
+//   implies([srl_concluded(S, P, O), not(base(S, P, O))], inf(S, P, O))
+// leaves out what the base graph holds:
 //
 //   DATA { T }                      fact(rdf(T), inf(T))
 //   base data T                     rdf(T) and base(T), by facts_from
@@ -114,7 +117,7 @@ export function compileSrl(text, { base = null, filename = '<input>', resolve = 
 // Program it states, made without generating and running that text: data,
 // DATA blocks and rules of triple patterns become clauses directly, and the
 // text of other rules and of the function library is read as statements.
-// data is the base graph and given the DATA triples, as inf/3 terms.
+// data is the base graph and given the DATA triples not in it, as inf/3 terms.
 export function compileRuleSet(ruleSet, { data = [], source = '<input>', context = null } = {}) {
   const needed = new Set();
   const warnings = [];
@@ -125,6 +128,9 @@ export function compileRuleSet(ruleSet, { data = [], source = '<input>', context
     '// Each RDF triple is rdf(Subject, Predicate, Object); base(S, P, O) is the',
     '// base graph and inf(S, P, O) the inference graph, the conclusions.',
   ];
+  // Conclusions are inf/3 terms, or, when a base graph could hold them,
+  // srl_concluded/3 terms of which inf/3 keeps those not in it.
+  const concluded = data.length ? 'srl_concluded' : 'inf';
   if (data.some((q) => q[3] !== DEFAULT_GRAPH)) throw new SrlError('the base graph is one graph; give the data as Turtle or N-Triples');
   if (data.length) {
     parts.push({
@@ -137,19 +143,20 @@ export function compileRuleSet(ruleSet, { data = [], source = '<input>', context
   }
   const terms = new Terms('srl');
   const native = new NativeTerms('srl');
-  const given = ruleSet.data.map((t) => native.rdf(t, 'inf'));
-  ruleSet.data.forEach((t, k) => parts.push({
-    text: () => `fact(${terms.rdf(t, 'rdf')}, ${terms.rdf(t, 'inf')})`,
-    sources: (line) => [new Source('fact', native.rdf(t, 'rdf'), [], line), new Source('fact', given[k], [], line)],
+  const base = new Set(data.map(([S, P, O]) => identity(new Struct('t', [S, P, O]))));
+  const given = ruleSet.data.map((t) => native.rdf(t, 'inf')).filter((t) => !base.has(identity(new Struct('t', t.args))));
+  ruleSet.data.forEach((t) => parts.push({
+    text: () => `fact(${terms.rdf(t, 'rdf')}, ${terms.rdf(t, concluded)})`,
+    sources: (line) => [new Source('fact', native.rdf(t, 'rdf'), [], line), new Source('fact', native.rdf(t, concluded), [], line)],
   }));
   ruleSet.rules.forEach((rule, index) => {
-    const compiler = new RuleCompiler(rule, index + 1, { needed, warnings });
+    const compiler = new RuleCompiler(rule, index + 1, { needed, warnings, concluded });
     const clause = compiler.plain(native);
     if (clause === null) {
       for (const line of compiler.compile()) parts.push(line);
     } else {
       parts.push({
-        text: () => new RuleCompiler(rule, index + 1, { needed: new Set(), warnings: [] }).compile()[0],
+        text: () => new RuleCompiler(rule, index + 1, { needed: new Set(), warnings: [], concluded }).compile()[0],
         sources: (line) => [new Source('forward', clause[0], clause[1], line)],
       });
     }
@@ -162,6 +169,8 @@ export function compileRuleSet(ruleSet, { data = [], source = '<input>', context
     // call table, from which a later check recompiles the same program.
     parts.push(`implied_by(srl_execution(${q(context.now)}, ${q(context.seed)}), 'true')`);
   }
+  // The inference graph holds no triple of the base graph.
+  if (data.length) parts.push('implies([srl_concluded(S, P, O), not(base(S, P, O))], inf(S, P, O))');
   parts.push('query(inf(S, P, O))');
   const library = libraryText(needed);
   if (library) parts.push('', '// SPARQL functions and aggregates.', library);
@@ -292,8 +301,10 @@ function literalText(t) {
 
 // One rule: its body as goals, its head as conclusions.
 export class RuleCompiler {
-  constructor(rule, number, { needed, warnings }) {
+  constructor(rule, number, { needed, warnings, concluded = 'inf' }) {
     this.rule = rule;
+    // The relation of the conclusions: inf, or srl_concluded with a base graph.
+    this.concluded = concluded;
     this.number = number;
     this.needed = needed;
     this.warnings = warnings;
@@ -325,7 +336,7 @@ export class RuleCompiler {
     // a body triple matched as a predicate is an IRI already.
     const predicates = new Set(rule.body.filter((c) => c.type === 'triple' && c.triple.p.type === 'var').map((c) => c.triple.p.value));
     const guarded = rule.head.filter((t) => t.p.type === 'var' && !predicates.has(t.p.value));
-    const heads = rule.head.map((t) => [`rdf(${term(t.s)}, ${term(t.p)}, ${term(t.o)})`, `inf(${term(t.s)}, ${term(t.p)}, ${term(t.o)})`]);
+    const heads = rule.head.map((t) => [`rdf(${term(t.s)}, ${term(t.p)}, ${term(t.o)})`, `${this.concluded}(${term(t.s)}, ${term(t.p)}, ${term(t.o)})`]);
     const out = [];
     const emit = (extra, conclusions) => {
       const body = [...goals, ...extra];
@@ -372,7 +383,7 @@ export class RuleCompiler {
       const body = rule.body.map(({ triple: t }) => new Struct(scope.graph, [term(t.s, true), term(t.p, true), term(t.o, true)]));
       const heads = rule.head.flatMap((t) => {
         const args = [term(t.s, false), term(t.p, false), term(t.o, false)];
-        return [new Struct('rdf', args), new Struct('inf', [...args])];
+        return [new Struct('rdf', args), new Struct(this.concluded, [...args])];
       });
       return [conjunction(heads), body.length ? [conjunction(body)] : ['true']];
     } catch {
@@ -831,11 +842,14 @@ export function srlQuads(program, answers, { all = false } = {}) {
     add(program.given, 'inf');
   } else {
     const lines = program.split('\n');
-    if (all) {
-      const line = lines.find((l) => l.startsWith('facts_from({ text: '));
-      if (line) add(readTerms(JSON.parse(line.slice('facts_from({ text: '.length, -' })'.length))).map(([t]) => t), 'base');
-    }
-    add(readTerms(lines.filter((l) => l.startsWith('fact(rdf(') && l.includes(', inf(')).join('\n')).map(([t]) => t.args[1]), 'inf');
+    const line = lines.find((l) => l.startsWith('facts_from({ text: '));
+    const base = line ? readTerms(JSON.parse(line.slice('facts_from({ text: '.length, -' })'.length))).map(([t]) => t)
+      .filter((t) => t instanceof Struct && t.name === 'base') : [];
+    if (all) add(base, 'base');
+    // The DATA triples, but those of the base graph.
+    const inBase = new Set(base.map((t) => identity(new Struct('t', t.args))));
+    add(readTerms(lines.filter((l) => l.startsWith('fact(rdf(') && /, (?:inf|srl_concluded)\(/.test(l)).join('\n'))
+      .map(([t]) => t.args[1]).filter((t) => !inBase.has(identity(new Struct('t', t.args)))).map((t) => new Struct('inf', t.args)), 'inf');
   }
   add(answers.map((a) => (typeof a === 'string' ? readTerms(a)[0][0] : a)), 'inf');
   return out;

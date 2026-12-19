@@ -17,6 +17,29 @@
     {
       "@type": "Step",
       "fact": "inf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('urn:eyemind:message-log:message-alerts-srl.nt#message2')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/alerts#alert')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('https://example.org/alerts#overheat')"
+        }
+      ],
+      "uses": [
+        "srl_concluded(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'))",
+        "not(base(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "srl_concluded(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'))",
       "by": "clause(69)",
       "bindings": [
         {
@@ -76,6 +99,29 @@
     {
       "@type": "Step",
       "fact": "inf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'))",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('urn:eyemind:message-log:message-alerts-srl.nt#message2')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/alerts#sensor')"
+        },
+        {
+          "variable": "O",
+          "value": "iri('https://example.org/alerts#sensorA')"
+        }
+      ],
+      "uses": [
+        "srl_concluded(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'))",
+        "not(base(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "srl_concluded(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'))",
       "by": "clause(69)",
       "bindings": [
         {
@@ -114,6 +160,29 @@
     {
       "@type": "Step",
       "fact": "inf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#temperature'), 29)",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('urn:eyemind:message-log:message-alerts-srl.nt#message2')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/alerts#temperature')"
+        },
+        {
+          "variable": "O",
+          "value": "29"
+        }
+      ],
+      "uses": [
+        "srl_concluded(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#temperature'), 29)",
+        "not(base(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#temperature'), 29))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "srl_concluded(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#temperature'), 29)",
       "by": "clause(69)",
       "bindings": [
         {
@@ -274,6 +343,15 @@
     },
     {
       "@type": "Listing",
+      "pattern": "srl_concluded(A, B, C)",
+      "facts": [
+        "srl_concluded(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'))",
+        "srl_concluded(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'))",
+        "srl_concluded(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#temperature'), 29)"
+      ]
+    },
+    {
+      "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
         "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'))",
@@ -292,7 +370,16 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D, iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), E)",
+      "goal": "srl_concluded(D, E, F)",
+      "answers": [
+        "srl_concluded(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'))",
+        "srl_concluded(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'))",
+        "srl_concluded(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#temperature'), 29)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(G, iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), H)",
       "answers": [
         "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-alerts-srl.nt#message1/payload'))",
         "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-alerts-srl.nt#message2/payload'))",
@@ -301,91 +388,91 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(F, iri('https://example.org/alerts#sensor'), G))",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(I, iri('https://example.org/alerts#sensor'), J))",
       "answers": [
         "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('message-alerts-srl.nt#message1', 'reading'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('message-alerts-srl.nt#message1', 'reading'), iri('https://example.org/alerts#temperature'), H))",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('message-alerts-srl.nt#message1', 'reading'), iri('https://example.org/alerts#temperature'), K))",
       "answers": [
         "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('message-alerts-srl.nt#message1', 'reading'), iri('https://example.org/alerts#temperature'), 21))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_gt(21, 25, I)",
+      "goal": "srl_gt(21, 25, L)",
       "answers": [
         "srl_gt(21, 25, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(21, 25, J)",
+      "goal": "srl_order(21, 25, M)",
       "answers": [
         "srl_order(21, 25, '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(21, 25, K)",
+      "goal": "srl_order_(21, 25, N)",
       "answers": [
         "srl_order_(21, 25, '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(21, 25, _11, M, N)",
+      "goal": "srl_pair(21, 25, _14, P, Q)",
       "answers": [
         "srl_pair(21, 25, 'integer', 21, 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(21, O, P)",
+      "goal": "srl_num(21, R, S)",
       "answers": [
         "srl_num(21, 'integer', 21)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(25, Q, R)",
+      "goal": "srl_num(25, T, U)",
       "answers": [
         "srl_num(25, 'integer', 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_promote('integer', 'integer', S)",
+      "goal": "srl_promote('integer', 'integer', V)",
       "answers": [
         "srl_promote('integer', 'integer', 'integer')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_numeric_value('integer', 21, T)",
+      "goal": "srl_numeric_value('integer', 21, W)",
       "answers": [
         "srl_numeric_value('integer', 21, 21)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_numeric_value('integer', 25, U)",
+      "goal": "srl_numeric_value('integer', 25, X)",
       "answers": [
         "srl_numeric_value('integer', 25, 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_value_compare(21, 25, V)",
+      "goal": "srl_value_compare(21, 25, Y)",
       "answers": [
         "srl_value_compare(21, 25, '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_compare(21, 25, W)",
+      "goal": "srl_compare(21, 25, Z)",
       "answers": [
         "srl_compare(21, 25, '<')"
       ]
@@ -406,7 +493,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(21, X)",
+      "goal": "srl_boolean(21, A1)",
       "answers": []
     },
     {
@@ -426,75 +513,75 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _24, Z)",
+      "goal": "srl_num(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _27, C1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(F, iri('https://example.org/alerts#sensor'), G))",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(I, iri('https://example.org/alerts#sensor'), J))",
       "answers": [
         "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('message-alerts-srl.nt#message2', 'reading'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('message-alerts-srl.nt#message2', 'reading'), iri('https://example.org/alerts#temperature'), H))",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('message-alerts-srl.nt#message2', 'reading'), iri('https://example.org/alerts#temperature'), K))",
       "answers": [
         "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('message-alerts-srl.nt#message2', 'reading'), iri('https://example.org/alerts#temperature'), 29))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_gt(29, 25, I)",
+      "goal": "srl_gt(29, 25, L)",
       "answers": [
         "srl_gt(29, 25, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(29, 25, A1)",
+      "goal": "srl_order(29, 25, D1)",
       "answers": [
         "srl_order(29, 25, '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(29, 25, B1)",
+      "goal": "srl_order_(29, 25, E1)",
       "answers": [
         "srl_order_(29, 25, '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(29, 25, _28, D1, E1)",
+      "goal": "srl_pair(29, 25, _31, G1, H1)",
       "answers": [
         "srl_pair(29, 25, 'integer', 29, 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(29, F1, G1)",
+      "goal": "srl_num(29, I1, J1)",
       "answers": [
         "srl_num(29, 'integer', 29)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_numeric_value('integer', 29, H1)",
+      "goal": "srl_numeric_value('integer', 29, K1)",
       "answers": [
         "srl_numeric_value('integer', 29, 29)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_value_compare(29, 25, I1)",
+      "goal": "srl_value_compare(29, 25, L1)",
       "answers": [
         "srl_value_compare(29, 25, '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_compare(29, 25, J1)",
+      "goal": "srl_compare(29, 25, M1)",
       "answers": [
         "srl_compare(29, 25, '>')"
       ]
@@ -508,7 +595,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(29, K1)",
+      "goal": "srl_boolean(29, N1)",
       "answers": []
     },
     {
@@ -534,75 +621,75 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _37, M1)",
+      "goal": "srl_num(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _40, P1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message3/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(F, iri('https://example.org/alerts#sensor'), G))",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message3/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(I, iri('https://example.org/alerts#sensor'), J))",
       "answers": [
         "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message3/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('message-alerts-srl.nt#message3', 'reading'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message3/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('message-alerts-srl.nt#message3', 'reading'), iri('https://example.org/alerts#temperature'), H))",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message3/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('message-alerts-srl.nt#message3', 'reading'), iri('https://example.org/alerts#temperature'), K))",
       "answers": [
         "rdf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message3/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('message-alerts-srl.nt#message3', 'reading'), iri('https://example.org/alerts#temperature'), 22))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_gt(22, 25, I)",
+      "goal": "srl_gt(22, 25, L)",
       "answers": [
         "srl_gt(22, 25, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(22, 25, N1)",
+      "goal": "srl_order(22, 25, Q1)",
       "answers": [
         "srl_order(22, 25, '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(22, 25, O1)",
+      "goal": "srl_order_(22, 25, R1)",
       "answers": [
         "srl_order_(22, 25, '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(22, 25, _41, Q1, R1)",
+      "goal": "srl_pair(22, 25, _44, T1, U1)",
       "answers": [
         "srl_pair(22, 25, 'integer', 22, 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(22, S1, T1)",
+      "goal": "srl_num(22, V1, W1)",
       "answers": [
         "srl_num(22, 'integer', 22)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_numeric_value('integer', 22, U1)",
+      "goal": "srl_numeric_value('integer', 22, X1)",
       "answers": [
         "srl_numeric_value('integer', 22, 22)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_value_compare(22, 25, V1)",
+      "goal": "srl_value_compare(22, 25, Y1)",
       "answers": [
         "srl_value_compare(22, 25, '<')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_compare(22, 25, W1)",
+      "goal": "srl_compare(22, 25, Z1)",
       "answers": [
         "srl_compare(22, 25, '<')"
       ]
@@ -616,7 +703,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(22, X1)",
+      "goal": "srl_boolean(22, A2)",
       "answers": []
     }
   ]

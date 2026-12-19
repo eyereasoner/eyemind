@@ -1489,7 +1489,8 @@ changes data rather than drawing conclusions.
 
 A `.srl` file holds *rules* written in SPARQL syntax: SPARQL RL. Decimals
 are exact, `WHERE GROUND` matches only the original data, and the result
-is the graph of inferred triples, with a checked proof. `--program --to
+is the graph of inferred triples not already in the data, with a checked
+proof. `--program --to
 rq` translates each rule into a SPARQL CONSTRUCT query, following the
 Working Group's note on translating SPARQL RL to SPARQL.
 [Socrates in SPARQL rules](https://eyereasoner.github.io/eyemind/examples/deck/socrates-srl)

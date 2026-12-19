@@ -40,6 +40,16 @@ const checked = (text, options) => {
 };
 
 // Reading rule sets and data.
+test('the inference graph holds no triple of the base graph, whether a rule or a DATA block concludes it', () => {
+  const data = [[`${P}:a :p :b .`, 'data.ttl']];
+  assert.deepEqual(derived('RULE { ?s :p ?o } WHERE { ?s :p ?o }\nRULE { ?o :q ?s } WHERE { ?s :p ?o }', { data }), [':b :q :a .']);
+  assert.deepEqual(derived('RULE { ?s :p ?o } WHERE { ?s :p ?o }', { data, all: true }), [':a :p :b .']);
+  assert.deepEqual(derived('DATA { :a :p :b . :c :p :d }\nRULE { ?o :q ?s } WHERE { ?s :p ?o }', { data }), [':c :p :d .', ':b :q :a .', ':d :q :c .']);
+  // The proof claims only the new triple.
+  const r = checked('RULE { ?s :p ?o } WHERE { ?s :p ?o }\nRULE { ?o :q ?s } WHERE { ?s :p ?o }', { data });
+  assert.deepEqual(r.result.answers, ["inf(iri('http://example/b'), iri('http://example/q'), iri('http://example/a'))"]);
+});
+
 test('parser: collection nodes never capture explicit blank-node labels, even later ones', () => {
   const rs = parseRuleSet(`${P}DATA { :s :items (_:b1 _:b2) . _:b1 :p :first . _:b2 :p :second . }`);
   const head = rs.data.find((t) => t.p.value === 'http://example/items').o;
@@ -111,12 +121,19 @@ test('imports: a resolver supplies imported rule sets, each once', () => {
 });
 
 // Compiling.
-test('compiler: triples are rdf/3, the graphs base/3 and inf/3', () => {
+test('compiler: triples are rdf/3, the graphs base/3 and inf/3, which leaves out the base graph', () => {
   const { program } = compileSrl(`${P}DATA { :a :p 1 } RULE { ?x :q ?y } WHERE { ?x :p ?y }`, { data: toQuads([[`${P}:b :p 2 .`, 'data.ttl']]) });
   assert.match(program, /^facts_from\(\{ text: "rdf\(iri\('http:\/\/example\/b'\), iri\('http:\/\/example\/p'\), 2\)\\nbase\(/m);
-  assert.match(program, /^fact\(rdf\(iri\("http:\/\/example\/a"\), iri\("http:\/\/example\/p"\), 1\), inf\(/m);
-  assert.match(program, /^implies\(\[rdf\(X, iri\("http:\/\/example\/p"\), Y\)\], \[rdf\(X, iri\("http:\/\/example\/q"\), Y\), inf\(X, iri\("http:\/\/example\/q"\), Y\)\]\)$/m);
+  // With base data, conclusions are srl_concluded/3, of which inf/3 keeps
+  // those the base graph does not hold.
+  assert.match(program, /^fact\(rdf\(iri\("http:\/\/example\/a"\), iri\("http:\/\/example\/p"\), 1\), srl_concluded\(/m);
+  assert.match(program, /^implies\(\[rdf\(X, iri\("http:\/\/example\/p"\), Y\)\], \[rdf\(X, iri\("http:\/\/example\/q"\), Y\), srl_concluded\(X, iri\("http:\/\/example\/q"\), Y\)\]\)$/m);
+  assert.match(program, /^implies\(\[srl_concluded\(S, P, O\), not\(base\(S, P, O\)\)\], inf\(S, P, O\)\)$/m);
   assert.match(program, /^query\(inf\(S, P, O\)\)$/m);
+  // Without base data, they are inf/3 itself.
+  const alone = compileSrl(`${P}DATA { :a :p 1 } RULE { ?x :q ?y } WHERE { ?x :p ?y }`).program;
+  assert.match(alone, /^fact\(rdf\(iri\("http:\/\/example\/a"\), iri\("http:\/\/example\/p"\), 1\), inf\(/m);
+  assert.doesNotMatch(alone, /srl_concluded/);
 });
 test('compiler: NOT becomes not/1 of a helper over the bound variables', () => {
   const { program } = compileSrl(`${P}RULE { ?x :ok 1 } WHERE { ?x :p ?y NOT { ?x :q ?z } }`);

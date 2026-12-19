@@ -13,6 +13,29 @@
     {
       "@type": "Step",
       "fact": "inf(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/routes#ghent-bruges')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/routes#distanceKm')"
+        },
+        {
+          "variable": "O",
+          "value": "48"
+        }
+      ],
+      "uses": [
+        "srl_concluded(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
+        "not(base(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "srl_concluded(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
       "by": "clause(10)",
       "bindings": [
         {
@@ -54,6 +77,29 @@
     {
       "@type": "Step",
       "fact": "inf(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('http://example.org/routes#ghent-brussels')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('http://example.org/routes#distanceKm')"
+        },
+        {
+          "variable": "O",
+          "value": "56"
+        }
+      ],
+      "uses": [
+        "srl_concluded(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)",
+        "not(base(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "srl_concluded(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)",
       "by": "clause(10)",
       "bindings": [
         {
@@ -170,6 +216,14 @@
     },
     {
       "@type": "Listing",
+      "pattern": "srl_concluded(A, B, C)",
+      "facts": [
+        "srl_concluded(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
+        "srl_concluded(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)"
+      ]
+    },
+    {
+      "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
         "rdf(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
@@ -186,7 +240,15 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D, iri('http://example.org/routes#distanceMiles'), E)",
+      "goal": "srl_concluded(D, E, F)",
+      "answers": [
+        "srl_concluded(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
+        "srl_concluded(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(G, iri('http://example.org/routes#distanceMiles'), H)",
       "answers": [
         "rdf(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceMiles'), 30)",
         "rdf(iri('http://example.org/routes#ghent-antwerp'), iri('http://example.org/routes#distanceMiles'), 37)",
@@ -200,91 +262,91 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_mul(30, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), F)",
+      "goal": "srl_mul(30, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), I)",
       "answers": [
         "srl_mul(30, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(30, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), G, H, I)",
+      "goal": "srl_pair(30, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), J, K, L)",
       "answers": [
         "srl_pair(30, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(30, 0), decimal(1609344, 6))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(30, J, K)",
+      "goal": "srl_num(30, M, N)",
       "answers": [
         "srl_num(30, 'integer', 30)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), L, M)",
+      "goal": "srl_num(literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), O, P)",
       "answers": [
         "srl_num(literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(1609344, 6))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_read_number('decimal', '1.609344', N)",
+      "goal": "srl_read_number('decimal', '1.609344', Q)",
       "answers": [
         "srl_read_number('decimal', '1.609344', decimal(1609344, 6))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_text('1.609344', O)",
+      "goal": "srl_decimal_text('1.609344', R)",
       "answers": [
         "srl_decimal_text('1.609344', decimal(1609344, 6))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_sign('', 1609344, P)",
+      "goal": "srl_decimal_sign('', 1609344, S)",
       "answers": [
         "srl_decimal_sign('', 1609344, 1609344)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_promote('integer', 'decimal', Q)",
+      "goal": "srl_promote('integer', 'decimal', T)",
       "answers": [
         "srl_promote('integer', 'decimal', 'decimal')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_numeric_value('decimal', 30, R)",
+      "goal": "srl_numeric_value('decimal', 30, U)",
       "answers": [
         "srl_numeric_value('decimal', 30, decimal(30, 0))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_value(30, S)",
+      "goal": "srl_decimal_value(30, V)",
       "answers": [
         "srl_decimal_value(30, decimal(30, 0))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_numeric_value('decimal', decimal(1609344, 6), T)",
+      "goal": "srl_numeric_value('decimal', decimal(1609344, 6), W)",
       "answers": [
         "srl_numeric_value('decimal', decimal(1609344, 6), decimal(1609344, 6))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_value(decimal(1609344, 6), U)",
+      "goal": "srl_decimal_value(decimal(1609344, 6), X)",
       "answers": [
         "srl_decimal_value(decimal(1609344, 6), decimal(1609344, 6))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_calculate('mul', decimal(30, 0), decimal(1609344, 6), V)",
+      "goal": "srl_calculate('mul', decimal(30, 0), decimal(1609344, 6), Y)",
       "answers": [
         "srl_calculate('mul', decimal(30, 0), decimal(1609344, 6), decimal(48280320, 6))"
       ]
@@ -296,112 +358,112 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_make('decimal', decimal(48280320, 6), W)",
+      "goal": "srl_make('decimal', decimal(48280320, 6), Z)",
       "answers": [
         "srl_make('decimal', decimal(48280320, 6), literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_value(decimal(48280320, 6), X)",
+      "goal": "srl_decimal_value(decimal(48280320, 6), A1)",
       "answers": [
         "srl_decimal_value(decimal(48280320, 6), decimal(48280320, 6))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_lexical(decimal(48280320, 6), Y)",
+      "goal": "srl_decimal_lexical(decimal(48280320, 6), B1)",
       "answers": [
         "srl_decimal_lexical(decimal(48280320, 6), '48.28032')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_normal(decimal(48280320, 6), decimal(Z, A1))",
+      "goal": "srl_decimal_normal(decimal(48280320, 6), decimal(C1, D1))",
       "answers": [
         "srl_decimal_normal(decimal(48280320, 6), decimal(4828032, 5))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_normal_(48280320, 6, B1, C1)",
+      "goal": "srl_decimal_normal_(48280320, 6, E1, F1)",
       "answers": [
         "srl_decimal_normal_(48280320, 6, 4828032, 5)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_normal_(4828032, 5, D1, E1)",
+      "goal": "srl_decimal_normal_(4828032, 5, G1, H1)",
       "answers": [
         "srl_decimal_normal_(4828032, 5, 4828032, 5)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_point('4828032', 7, 2, F1)",
+      "goal": "srl_point('4828032', 7, 2, I1)",
       "answers": [
         "srl_point('4828032', 7, 2, '48.28032')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_prefix(4828032, G1)",
+      "goal": "srl_decimal_prefix(4828032, J1)",
       "answers": [
         "srl_decimal_prefix(4828032, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), H1)",
+      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), K1)",
       "answers": [
         "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 48)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), I1)",
+      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), L1)",
       "answers": [
         "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 48)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), _35, K1)",
+      "goal": "srl_num(literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), _38, N1)",
       "answers": [
         "srl_num(literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(4828032, 5))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_read_number('decimal', '48.28032', L1)",
+      "goal": "srl_read_number('decimal', '48.28032', O1)",
       "answers": [
         "srl_read_number('decimal', '48.28032', decimal(4828032, 5))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_text('48.28032', M1)",
+      "goal": "srl_decimal_text('48.28032', P1)",
       "answers": [
         "srl_decimal_text('48.28032', decimal(4828032, 5))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_sign('', 4828032, N1)",
+      "goal": "srl_decimal_sign('', 4828032, Q1)",
       "answers": [
         "srl_decimal_sign('', 4828032, 4828032)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_unary('trunc', decimal(4828032, 5), O1)",
+      "goal": "srl_unary('trunc', decimal(4828032, 5), R1)",
       "answers": [
         "srl_unary('trunc', decimal(4828032, 5), 48)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_quotient_sign(4828032, 1, 48, P1)",
+      "goal": "srl_decimal_quotient_sign(4828032, 1, 48, S1)",
       "answers": [
         "srl_decimal_quotient_sign(4828032, 1, 48, 48)"
       ]
@@ -413,7 +475,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), Q1)",
+      "goal": "srl_boolean(literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), T1)",
       "answers": []
     },
     {
@@ -430,42 +492,42 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_mul(35, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), F)",
+      "goal": "srl_mul(35, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), I)",
       "answers": [
         "srl_mul(35, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(35, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), R1, S1, T1)",
+      "goal": "srl_pair(35, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), U1, V1, W1)",
       "answers": [
         "srl_pair(35, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(35, 0), decimal(1609344, 6))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(35, U1, V1)",
+      "goal": "srl_num(35, X1, Y1)",
       "answers": [
         "srl_num(35, 'integer', 35)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_numeric_value('decimal', 35, W1)",
+      "goal": "srl_numeric_value('decimal', 35, Z1)",
       "answers": [
         "srl_numeric_value('decimal', 35, decimal(35, 0))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_value(35, X1)",
+      "goal": "srl_decimal_value(35, A2)",
       "answers": [
         "srl_decimal_value(35, decimal(35, 0))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_calculate('mul', decimal(35, 0), decimal(1609344, 6), Y1)",
+      "goal": "srl_calculate('mul', decimal(35, 0), decimal(1609344, 6), B2)",
       "answers": [
         "srl_calculate('mul', decimal(35, 0), decimal(1609344, 6), decimal(56327040, 6))"
       ]
@@ -477,112 +539,112 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_make('decimal', decimal(56327040, 6), Z1)",
+      "goal": "srl_make('decimal', decimal(56327040, 6), C2)",
       "answers": [
         "srl_make('decimal', decimal(56327040, 6), literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_value(decimal(56327040, 6), A2)",
+      "goal": "srl_decimal_value(decimal(56327040, 6), D2)",
       "answers": [
         "srl_decimal_value(decimal(56327040, 6), decimal(56327040, 6))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_lexical(decimal(56327040, 6), B2)",
+      "goal": "srl_decimal_lexical(decimal(56327040, 6), E2)",
       "answers": [
         "srl_decimal_lexical(decimal(56327040, 6), '56.32704')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_normal(decimal(56327040, 6), decimal(C2, D2))",
+      "goal": "srl_decimal_normal(decimal(56327040, 6), decimal(F2, G2))",
       "answers": [
         "srl_decimal_normal(decimal(56327040, 6), decimal(5632704, 5))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_normal_(56327040, 6, E2, F2)",
+      "goal": "srl_decimal_normal_(56327040, 6, H2, I2)",
       "answers": [
         "srl_decimal_normal_(56327040, 6, 5632704, 5)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_normal_(5632704, 5, G2, H2)",
+      "goal": "srl_decimal_normal_(5632704, 5, J2, K2)",
       "answers": [
         "srl_decimal_normal_(5632704, 5, 5632704, 5)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_point('5632704', 7, 2, I2)",
+      "goal": "srl_point('5632704', 7, 2, L2)",
       "answers": [
         "srl_point('5632704', 7, 2, '56.32704')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_prefix(5632704, J2)",
+      "goal": "srl_decimal_prefix(5632704, M2)",
       "answers": [
         "srl_decimal_prefix(5632704, '')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), H1)",
+      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), K1)",
       "answers": [
         "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 56)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), K2)",
+      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), N2)",
       "answers": [
         "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 56)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), _63, M2)",
+      "goal": "srl_num(literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), _66, P2)",
       "answers": [
         "srl_num(literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(5632704, 5))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_read_number('decimal', '56.32704', N2)",
+      "goal": "srl_read_number('decimal', '56.32704', Q2)",
       "answers": [
         "srl_read_number('decimal', '56.32704', decimal(5632704, 5))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_text('56.32704', O2)",
+      "goal": "srl_decimal_text('56.32704', R2)",
       "answers": [
         "srl_decimal_text('56.32704', decimal(5632704, 5))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_sign('', 5632704, P2)",
+      "goal": "srl_decimal_sign('', 5632704, S2)",
       "answers": [
         "srl_decimal_sign('', 5632704, 5632704)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_unary('trunc', decimal(5632704, 5), Q2)",
+      "goal": "srl_unary('trunc', decimal(5632704, 5), T2)",
       "answers": [
         "srl_unary('trunc', decimal(5632704, 5), 56)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_decimal_quotient_sign(5632704, 1, 56, R2)",
+      "goal": "srl_decimal_quotient_sign(5632704, 1, 56, U2)",
       "answers": [
         "srl_decimal_quotient_sign(5632704, 1, 56, 56)"
       ]
@@ -594,7 +656,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), S2)",
+      "goal": "srl_boolean(literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), V2)",
       "answers": []
     }
   ]

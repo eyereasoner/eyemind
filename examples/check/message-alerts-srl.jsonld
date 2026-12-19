@@ -4,7 +4,7 @@
   "outcome": "earl:passed",
   "valid": true,
   "claims": 3,
-  "steps": 9,
+  "steps": 12,
   "answers": [
     "inf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'))",
     "inf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'))",
