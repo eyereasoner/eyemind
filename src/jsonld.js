@@ -136,7 +136,7 @@ function processContext(state, active, local, baseUrl, remote = [], overrideProt
     context = { ...context };
     if ('@version' in context) {
       if (context['@version'] !== 1.1 && context['@version'] !== 1.2) fail('invalid @version value');
-      if (result.mode === 'json-ld-1.0') fail('processing mode conflict');
+      if (result.mode === 'json-ld-1.0' || (result.mode === 'json-ld-1.1' && context['@version'] === 1.2)) fail('processing mode conflict');
     }
     if ('@import' in context) {
       if (result.mode === 'json-ld-1.0') fail('invalid context entry', '@import');
@@ -178,6 +178,7 @@ function processContext(state, active, local, baseUrl, remote = [], overrideProt
       else result.direction = value;
     }
     if ('@propagate' in context && result.mode === 'json-ld-1.0') fail('invalid context entry', '@propagate');
+    if ('@protected' in context && typeof context['@protected'] !== 'boolean') fail('invalid @protected value');
     const defined = new Map();
     const protectedDefault = context['@protected'] ?? false;
     for (const term of Object.keys(context)) {
@@ -209,6 +210,12 @@ function defineTerm(state, active, local, term, defined, baseUrl, protectedDefau
     value = { '@id': value };
   } else if (!isMap(value)) fail('invalid term definition', term);
   const definition = { prefix: false, protected: protectedDefault, reverse: false };
+  // Dependencies inherit the context's protection, base URL and scope.
+  const defineDependency = (name) => {
+    if (name in local && defined.get(name) !== true) {
+      defineTerm(state, active, local, name, defined, baseUrl, protectedDefault, overrideProtected, remote, validate);
+    }
+  };
   if ('@protected' in value) {
     if (active.mode === 'json-ld-1.0') fail('invalid term definition', '@protected');
     if (typeof value['@protected'] !== 'boolean') fail('invalid @protected value');
@@ -217,7 +224,7 @@ function defineTerm(state, active, local, term, defined, baseUrl, protectedDefau
   if ('@type' in value) {
     let type = value['@type'];
     if (typeof type !== 'string') fail('invalid type mapping', term);
-    type = expandIri(state, active, type, false, true, local, defined);
+    type = expandIri(state, active, type, false, true, defineDependency);
     if ((type === '@json' || type === '@none') && active.mode === 'json-ld-1.0') fail('invalid type mapping', type);
     if (!['@id', '@vocab', '@json', '@none'].includes(type) && !absolute(type)) fail('invalid type mapping', type);
     definition.type = type;
@@ -226,7 +233,7 @@ function defineTerm(state, active, local, term, defined, baseUrl, protectedDefau
     if ('@id' in value || '@nest' in value) fail('invalid reverse property', term);
     if (typeof value['@reverse'] !== 'string') fail('invalid IRI mapping', term);
     if (keywordLike(value['@reverse'])) { defined.set(term, true); return; }
-    definition.iri = expandIri(state, active, value['@reverse'], false, true, local, defined);
+    definition.iri = expandIri(state, active, value['@reverse'], false, true, defineDependency);
     if (!definition.iri || !definition.iri.includes(':')) fail('invalid IRI mapping', term);
     if ('@container' in value) {
       if (![null, '@set', '@index'].includes(value['@container'])) fail('invalid reverse property', term);
@@ -241,13 +248,13 @@ function defineTerm(state, active, local, term, defined, baseUrl, protectedDefau
     else {
       if (typeof id !== 'string') fail('invalid IRI mapping', term);
       if (!isKeyword(id) && keywordLike(id)) { defined.set(term, true); return; }
-      definition.iri = expandIri(state, active, id, false, true, local, defined);
+      definition.iri = expandIri(state, active, id, false, true, defineDependency);
       if (!isKeyword(definition.iri) && !absolute(definition.iri) && !isBlank(definition.iri)) fail('invalid IRI mapping', term);
       if (definition.iri === '@context') fail('invalid keyword alias', term);
       // JSON-LD 1.0 lets a term that looks like a compact IRI map elsewhere.
       if (active.mode !== 'json-ld-1.0' && (term.slice(1, -1).includes(':') || term.includes('/'))) {
         defined.set(term, true);
-        if (expandIri(state, active, term, false, true, local, defined) !== definition.iri) fail('invalid IRI mapping', term);
+        if (expandIri(state, active, term, false, true, defineDependency) !== definition.iri) fail('invalid IRI mapping', term);
       }
       if (!term.includes(':') && !term.includes('/') && simple && (/[:/?#[\]@]$/.test(definition.iri) || isBlank(definition.iri))) {
         definition.prefix = true;
@@ -256,7 +263,7 @@ function defineTerm(state, active, local, term, defined, baseUrl, protectedDefau
   } else if (term.slice(1).includes(':')) {
     const colon = term.indexOf(':', 1);
     const prefix = term.slice(0, colon), suffix = term.slice(colon + 1);
-    if (prefix in local) defineTerm(state, active, local, prefix, defined, baseUrl, protectedDefault, overrideProtected, remote, validate);
+    defineDependency(prefix);
     const prefixDefinition = active.terms.get(prefix);
     definition.iri = prefixDefinition?.iri != null ? prefixDefinition.iri + suffix : term;
   } else if (term.includes('/')) {
@@ -334,10 +341,10 @@ function defineTerm(state, active, local, term, defined, baseUrl, protectedDefau
 }
 
 // 5.2.2 IRI Expansion.
-function expandIri(state, active, value, documentRelative = false, vocab = false, local = null, defined = null) {
+function expandIri(state, active, value, documentRelative = false, vocab = false, defineDependency = null) {
   if (value === null || isKeyword(value)) return value;
   if (keywordLike(value)) return null;
-  if (local && value in local && defined?.get(value) !== true) defineTerm(state, active, local, value, defined);
+  defineDependency?.(value);
   const definition = active.terms.get(value);
   if (definition && isKeyword(definition.iri)) return definition.iri;
   if (vocab && active.terms.has(value)) return definition.iri ?? null;
@@ -345,7 +352,7 @@ function expandIri(state, active, value, documentRelative = false, vocab = false
   if (colon > 0) {
     const prefix = value.slice(0, colon), suffix = value.slice(colon + 1);
     if (prefix === '_' || suffix.startsWith('//')) return value;
-    if (local && prefix in local && defined?.get(prefix) !== true) defineTerm(state, active, local, prefix, defined);
+    defineDependency?.(prefix);
     const prefixDefinition = active.terms.get(prefix);
     // JSON-LD 1.0 has no prefix flag: any term is a prefix.
     if (prefixDefinition?.iri != null && (prefixDefinition.prefix || active.mode === 'json-ld-1.0')) return prefixDefinition.iri + suffix;
@@ -729,7 +736,7 @@ const wellFormedLanguage = (v) => /^[A-Za-z]{1,8}(?:-[A-Za-z0-9]{1,8})*$/.test(v
 
 // 8.1.2 Deserialize JSON-LD to RDF: [subject, predicate, object, graph] as
 // { termType, value, datatype?, language?, direction? } objects.
-function toRdf(state, map, { rdfDirection = null, produceGeneralizedRdf = false }) {
+function toRdf(state, map, { processingMode = 'json-ld-1.2', rdfDirection = processingMode === 'json-ld-1.2' ? 'rdf-1.2' : null, produceGeneralizedRdf = false }) {
   const quads = [];
   const term = (v) => (isBlank(v) ? { termType: 'blank', value: v.slice(2) } : { termType: 'iri', value: v });
   for (const graphName of sortedKeys(map)) {
@@ -793,6 +800,10 @@ function objectToRdf(state, item, extra, rdfDirection, term) {
   }
   if ('@direction' in item && rdfDirection !== null) {
     const language = (item['@language'] ?? '').toLowerCase();
+    if (rdfDirection === 'rdf-1.2') {
+      // RDF 1.2 requires a language tag; und denotes an undetermined language.
+      return { termType: 'literal', value, language: language || 'und', direction: item['@direction'] };
+    }
     if (rdfDirection === 'i18n-datatype') {
       return { termType: 'literal', value, datatype: `https://www.w3.org/ns/i18n#${language}_${item['@direction']}` };
     }

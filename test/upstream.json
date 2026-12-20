@@ -6,7 +6,7 @@
   },
   "rdf": {
     "source": "https://github.com/w3c/rdf-tests",
-    "revision": "ab6f47a1c81b1259d579233ec8be4afd35842e33",
+    "revision": "dfc065739624865bf58f1aa608bfdbc8b0850345",
     "manifests": [
       "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-n-triples/manifest.ttl",
       "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-triples/syntax/manifest.ttl",
@@ -29,13 +29,13 @@
   },
   "srl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "41980211ea54266a7d882ecd82844e99ba3d8bc4",
+    "revision": "b1bd7fe1e68a795b2a8ece311a749018d7606cda",
     "path": "shacl12-test-suite/tests/sparql-rl",
     "cases": 412
   },
   "shacl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "41980211ea54266a7d882ecd82844e99ba3d8bc4",
+    "revision": "b1bd7fe1e68a795b2a8ece311a749018d7606cda",
     "path": "shacl12-test-suite/tests",
     "manifest": "https://w3c.github.io/data-shapes/shacl12-test-suite/tests/manifest.ttl",
     "cases": 609
@@ -91,7 +91,7 @@
   },
   "sparql": {
     "source": "https://github.com/w3c/rdf-tests",
-    "revision": "ab6f47a1c81b1259d579233ec8be4afd35842e33",
+    "revision": "dfc065739624865bf58f1aa608bfdbc8b0850345",
     "manifests": [
       "https://w3c.github.io/rdf-tests/sparql/sparql10/basic/manifest.ttl",
       "https://w3c.github.io/rdf-tests/sparql/sparql10/triple-match/manifest.ttl",

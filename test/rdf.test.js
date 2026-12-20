@@ -1,7 +1,7 @@
 // RDF 1.2 read into eyemind terms and written back. The test runner evaluates
 // the complete W3C manifests separately when it writes the EARL reports.
 import { Struct, write } from '../src/index.js';
-import { DEFAULT_GRAPH, jsonLdCompact, jsonLdFlatten, jsonLdFrame, parseRdf, rdfDocument, rdfFormat, writeRdf } from '../src/rdf.js';
+import { DEFAULT_GRAPH, jsonLdCompact, jsonLdExpand, jsonLdFlatten, jsonLdFrame, parseRdf, rdfDocument, rdfFormat, writeRdf } from '../src/rdf.js';
 import { assert, isomorphic } from './helpers.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -117,10 +117,7 @@ export const tests = {
           assert.match(error.message, refusals[format] ?? /^$/, `${format} ${c.id}`);
           continue;
         }
-        // JSON-LD keeps a base direction only with its rdfDirection option.
-        const plain = (qs) => format !== 'json-ld' ? qs : qs.map((q) => q.map((t) => (t instanceof Struct && t.name === 'literal' && t.args[1]?.name === 'lang'
-          ? new Struct('literal', [t.args[0], new Struct('lang', [t.args[1].args[0]])]) : t)));
-        assert.ok(isomorphic(plain(quads), parseRdf(text, { format, base: c.result, scope: 'b' }).quads), `${format} ${c.id}`);
+        assert.ok(isomorphic(quads, parseRdf(text, { format, base: c.result, scope: 'b' }).quads), `${format} ${c.id}`);
         written++;
       }
     }
@@ -140,6 +137,7 @@ export const tests = {
     assert.throws(() => writeRdf(parseRdf('<http://e/s> <http://e/p> "x" <http://e/g> .', { format: 'n-quads' }).quads, { format: 'turtle' }), /turtle has no named graphs/);
     assert.equal(parseRdf('{"@context": {"@version": 1.2, "@vocab": "http://e/"}, "@id": "http://e/a", "p": "x"}', { format: 'json-ld' }).quads.length, 1);
     assert.throws(() => parseRdf('{"@context": {"@version": 1.2}}', { format: 'json-ld', processingMode: 'json-ld-1.0' }), /processing mode conflict/);
+    assert.throws(() => parseRdf('{"@context": {"@version": 1.2}}', { format: 'json-ld', processingMode: 'json-ld-1.1' }), /processing mode conflict/);
   },
 
   'N-Triples and N-Quads keep an IRI as written, Turtle resolves it'() {
@@ -183,6 +181,42 @@ export const tests = {
     const quads = parseRdf(text, { format: 'json-ld', scope: 'd' }).quads;
     assert.equal(quads.filter((q) => q[3] !== DEFAULT_GRAPH).map((q) => write(q[0])).join(), "iri('http://e/b')");
     assert.ok(!quads.some((q) => write(q[2]).includes('hello')));
+  },
+
+  'JSON-LD 1.2 keeps native RDF base directions through JSON-LD, YAML-LD and CBOR-LD'() {
+    const input = JSON.stringify({ '@context': { '@vocab': 'http://e/', '@language': 'AR', '@direction': 'rtl' },
+      '@id': 'http://e/s', p: 'مرحبا', q: { '@value': 'Hello', '@direction': 'ltr' } });
+    const parse = (options = {}) => parseRdf(input, { format: 'json-ld', ...options }).quads;
+    const expected = '<http://e/s> <http://e/p> "مرحبا"@ar--rtl .\n<http://e/s> <http://e/q> "Hello"@und--ltr .\n';
+    assert.equal(writeRdf(parse(), { format: 'n-quads' }), expected);
+    const quads = parseRdf(expected, { format: 'n-quads' }).quads;
+    for (const format of ['json-ld', 'yaml-ld', 'cbor-ld']) {
+      assert.ok(isomorphic(quads, parseRdf(writeRdf(quads, { format }), { format }).quads), format);
+    }
+    assert.equal(writeRdf(parse({ processingMode: 'json-ld-1.1' }), { format: 'n-quads' }), expected.replace('@ar--rtl', '@ar').replace('@und--ltr', ''));
+    assert.ok(isomorphic(parse({ rdfDirection: null }), parse({ processingMode: 'json-ld-1.1' })));
+    assert.ok(isomorphic(parse({ processingMode: 'json-ld-1.1', rdfDirection: 'rdf-1.2' }), quads));
+    const legacy = parse({ rdfDirection: 'i18n-datatype' });
+    assert.match(writeRdf(legacy, { format: 'n-quads' }), /i18n#ar_rtl/);
+    assert.match(writeRdf(legacy, { format: 'n-quads' }), /i18n#_ltr/);
+    const compound = parse({ rdfDirection: 'compound-literal' });
+    assert.ok(isomorphic(compound, parseRdf(writeRdf(compound, { format: 'json-ld', rdfDirection: 'compound-literal' }),
+      { format: 'json-ld', rdfDirection: 'compound-literal' }).quads));
+  },
+
+  'JSON-LD validates context protection and protects terms defined through dependencies'() {
+    // https://github.com/w3c/json-ld-api/issues/752
+    for (const value of ['yes', null, 1]) {
+      assert.throws(() => jsonLdExpand({ '@context': { '@protected': value, t: 'http://e/t' }, t: 'v' }), /invalid @protected value/);
+    }
+    // https://github.com/w3c/json-ld-api/issues/749
+    for (const a of ['b:x', { '@id': 'http://e/a', '@type': 'b:x' }, { '@reverse': 'b:x' }]) {
+      for (const context of [{ '@protected': true, a, b: 'http://e/' }, { '@protected': true, b: 'http://e/', a }]) {
+        assert.throws(() => jsonLdExpand({ '@context': [context, { b: 'http://evil/' }], b: 'v' }), /protected term redefinition/);
+      }
+    }
+    assert.deepEqual(jsonLdExpand({ '@context': [{ '@protected': true, a: 'b:x', b: { '@id': 'http://e/', '@protected': false } },
+      { b: 'http://e/b' }], b: 'v' }), [{ 'http://e/b': [{ '@value': 'v' }] }]);
   },
 
   'JSON-LD compacts, flattens and frames a document with a context'() {

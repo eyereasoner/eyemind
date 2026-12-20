@@ -178,8 +178,8 @@ Every `npm test` also runs the tests of the W3C JSON-LD 1.1 API (`toRdf`,
 JSON-LD 1.1 Framing. A `toRdf` case deserializes its input and compares the
 dataset with the expected N-Quads, or expects the error code it names; remote
 contexts are files of the mirror, read through the document loader of
-`parseRdf`. A case runs in `json-ld-1.2` unless it names another processing
-mode; the two that produce generalized RDF, with blank node predicates that
+`parseRdf`. A case runs in its named processing mode or specification
+version, defaulting to `json-ld-1.1`. The two that produce generalized RDF, with blank node predicates that
 eyemind's N-Quads reader rejects, are compared line by line. A `fromRdf` case
 serializes N-Quads as JSON-LD, and an `expand`, `compact`, `flatten` or `frame`
 case gives that form of its input; the result is compared with the expected

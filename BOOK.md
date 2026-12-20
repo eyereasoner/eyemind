@@ -2059,9 +2059,15 @@ API, in the processing mode `json-ld-1.2`. The `parseRdf` function of
 accepts the options `expandContext`, `rdfDirection` and
 `produceGeneralizedRdf`. A JSON-LD context that is not in the document
 itself is read from its file, or fetched in the same way as Notation3
-documents. As the specification prescribes, JSON-LD keeps a base direction
-only with the `rdfDirection` option. `writeRdf` writes expanded JSON-LD,
-and accepts the options `useNativeTypes`, `useRdfType` and `rdfDirection`.
+documents. In anticipation of [JSON-LD 1.2's native direction mapping](https://github.com/w3c/json-ld-syntax/issues/488),
+the 1.2 mode maps `@language` and `@direction` directly to an RDF 1.2
+directional language string (`rdf:dirLangString`). A direction without a
+language uses the tag `und` (undetermined language) in eyemind. The 1.1 mode
+defaults to discarding the direction, as before. The `rdfDirection` option
+can select `rdf-1.2`, `i18n-datatype`, `compound-literal` or `null` explicitly.
+`writeRdf` writes expanded JSON-LD, including `@direction` for native
+directional language strings, and accepts the options `useNativeTypes`,
+`useRdfType` and `rdfDirection`.
 The library also gives a JSON-LD document's other forms:
 `jsonLdExpand(input, options)`, `jsonLdCompact(input, context, options)`,
 `jsonLdFlatten(input, context, options)` and `jsonLdFrame(input, frame,

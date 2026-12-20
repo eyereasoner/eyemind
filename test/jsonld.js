@@ -7,8 +7,8 @@
 // JSON-LD; an expand, compact, flatten or frame case gives that form of its
 // input. A JSON-LD result is compared with the expected document, arrays in
 // any order except lists. Remote contexts are files of the mirror, read
-// through the document loader. A case runs in json-ld-1.2 unless it names
-// another processing mode; a case for JSON-LD 1.0 processors, which the
+// through the document loader. A case runs in its named processing mode
+// or specification version, defaulting to json-ld-1.1; a case for JSON-LD 1.0 processors, which the
 // manifests mark with specVersion json-ld-1.0, does not apply to eyemind's
 // JSON-LD 1.1 processor and is left out, as the test vocabulary's
 // specVersion says. A case that produces
@@ -78,7 +78,7 @@ function scoreFromRdf(c, option) {
   let output;
   try {
     output = JSON.parse(writeRdf(quads, { format: 'json-ld', useNativeTypes: option.useNativeTypes, useRdfType: option.useRdfType,
-      rdfDirection: option.rdfDirection ?? null, processingMode: option.processingMode }));
+      rdfDirection: option.rdfDirection, processingMode: option.processingMode ?? option.specVersion ?? 'json-ld-1.1' }));
   } catch (error) {
     return negative && error.message.includes(c.expectErrorCode) ? { status: 'passed' } : { status: 'failed', message: error.message };
   }
@@ -135,7 +135,7 @@ export function scoreJsonLdCase(c) {
     if (!path || !existsSync(path)) throw new Error(`no document ${iri}`);
     return { document: readFileSync(path, 'utf8'), documentUrl: iri };
   };
-  const processingMode = option.processingMode;
+  const processingMode = option.processingMode ?? option.specVersion ?? 'json-ld-1.1';
   const negative = c.types.includes('jld:NegativeEvaluationTest');
   let input, base;
   try {
@@ -144,7 +144,7 @@ export function scoreJsonLdCase(c) {
     if (negative && error.code === c.expectErrorCode) return { status: 'passed' };
     return { status: 'failed', message: `${error.code ?? error.message}${negative ? `, expected ${c.expectErrorCode}` : ''}` };
   }
-  const options = { base, processingMode, rdfDirection: option.rdfDirection ?? null,
+  const options = { base, processingMode, rdfDirection: option.rdfDirection,
     produceGeneralizedRdf: option.produceGeneralizedRdf ?? false, compactArrays: option.compactArrays, compactToRelative: option.compactToRelative,
     omitGraph: option.omitGraph, ordered: option.ordered,
     expandContext: option.expandContext ? `${c.base}tests/${option.expandContext}` : undefined, loadDocument };
