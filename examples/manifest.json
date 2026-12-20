@@ -2149,6 +2149,14 @@
     "description": "Sorted letters as a key and setof group the words that are anagrams of one another"
   },
   {
+    "name": "eligibility-veil",
+    "files": [
+      "eligibility-veil.veil",
+      "data/eligibility-veil.json"
+    ],
+    "description": "Veil presents Ana's eligibility under public rules without revealing her income, refusing the proof that uses her address"
+  },
+  {
     "name": "registration-badges-en-le",
     "files": [
       "registration-badges-en.le"

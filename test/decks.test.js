@@ -459,7 +459,7 @@ for (const entry of MANIFEST) {
     tests[`${name} deck displayed conclusions agree with its output`] = () => {
       const saved = new Set(savedTurtle(entry).split('\n'));
       const path = artifactPath('output', entry);
-      const language = /\.(le|pl)$/.test(path) ? 'text' : path.endsWith('.trig') ? 'trig' : 'turtle';
+      const language = /\.(le|pl)$/.test(path) ? 'text' : path.endsWith('.trig') ? 'trig' : path.endsWith('.json') ? 'json' : 'turtle';
       const lines = blocks(section(deck(name), 'What eyemind concludes'), language).flatMap((block) => block.split('\n')).filter(Boolean);
       assert.ok(lines.length, `${name}: no displayed conclusions checked`);
       for (const line of lines) assert.ok(saved.has(line), `${name}: ${line}`);

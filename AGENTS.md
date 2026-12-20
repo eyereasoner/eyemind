@@ -4,6 +4,8 @@ eyemind is a dependency-free reasoner for Logic Script (LS), a rule language
 with JavaScript syntax, forward and backward reasoning, and checkable proofs.
 It reads and writes RDF in every common syntax, and reads Notation3 (N3),
 SPARQL queries and updates, SPARQL RL (SRL), Logic Script in JSON-LD and SHACL.
+Veil (`.veil`), experimental, presents conclusions of public rules over signed,
+private facts, with zero-knowledge range proofs a verifier checks.
 Logic Script files use JSON-LD with type `Program` and the `.jsonld`
 extension. Loading them supplies statements to the reasoner. The JavaScript library also states programs from scripts.
 LS text conclusions, proofs and check reports are JavaScript expressions that a
@@ -82,6 +84,12 @@ goals, and keep error messages specific and user-facing text direct.
     Prolog document; `pl-reader.js` reads its text. `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
     demand-driven rules backward, and recursive ones forward behind demand facts (magic sets),
     split into supplementary links; a negation over a demand its consumer derives gets its own copy.
+  - `veil.js`: Veil (`.veil`), experimental: public rules over private facts. An issuer's document
+    signs claims about a holder, their integers as Pedersen commitments; a holder's document searches
+    every proof of a disclosed goal, refuses those its policy forbids, and presents the one a verifier
+    learns least from; a verifier's document checks a presentation with `--check-proof`, without
+    searching. `veil-crypto.js` is its cryptography over edwards25519: Schnorr signatures, salted
+    claim digests, commitments and zero-knowledge range proofs, deterministic and unaudited.
   - `formats.js`: inputs by extension and output with `--to`. `rdf.js`:
     RDF 1.2 (Turtle, TriG, N-Triples, N-Quads) to and from eyemind terms,
     read by the RDF parser (`rdf-lexer.js`, `rdf-parser.js`,
@@ -173,6 +181,8 @@ goals, and keep error messages specific and user-facing text direct.
   The catalog, decks, proofs and check reports use `name-en-le`, `name-nl-le`
   and `name-es-le` as stems. This gives Polish LE and Prolog distinct names
   for their decks and proofs. Prolog uses `name-pl.pl` and `name-pl.jsonld` for its proof.
+  A Veil example is a holder's `name-veil.veil` with its credential in `data/name-veil.json`; it
+  saves only its presentation, `output/name-veil.json`.
   SPARQL query examples use `name-rq.rq` with data in
   `examples/data/name-rq.ttl`. SELECT and ASK save SPARQL JSON results in
   `output/name-rq.srj`. CONSTRUCT and DESCRIBE save Turtle in

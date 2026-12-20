@@ -3,7 +3,8 @@
 eyemind loads Logic Script (LS) files written in JSON-LD and compiles examples
 written in Logical English, Prolog, Notation3, SPARQL queries, and SPARQL RL
 into Logic Script programs. Other examples apply SPARQL Update requests
-or run RDF data through the RDF profiles.
+or run RDF data through the RDF profiles, and a Veil example presents a
+conclusion of public rules without revealing the private facts behind it.
 Browse them below, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-en-le).
 Each deck explains the result and links to the source and Playground.
 Examples with saved proofs and check reports link to their JSON-LD documents.
@@ -151,6 +152,7 @@ links to every version's deck.
 - [Deontic logic](https://eyereasoner.github.io/eyemind/examples/deck/deontic-logic) (Logic Script) — Blank-node violations and a negation over compensation leave Alice's missed consent uncompensated, so her case requires review
 - [Dog license](https://eyereasoner.github.io/eyemind/examples/deck/dog-license) (Logic Script) — A licensing threshold based on collected dog counts
 - [Drought relief for a farm](https://eyereasoner.github.io/eyemind/examples/deck/agri-drought-relief-pl) (Prolog) — Three policy tests approve a farm's drought-relief application, which gets a fresh payment record and keeps its submitted status
+- [Eligibility without revealing income](https://eyereasoner.github.io/eyemind/examples/deck/eligibility-veil) (Veil) — Veil presents Ana's eligibility under public rules without revealing her income, refusing the proof that uses her address
 - [Erfgrens in Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le) (Logisch Nederlands) — Een fictieve Amsterdamse regel geeft één meter binnen het postcodegebied en de landelijke modelregel geeft twee meter erbuiten
 - [Grant policy](https://eyereasoner.github.io/eyemind/examples/deck/grant-policy) (Logic Script) — An energy grant policy grants, tops up and refuses applications, and its proof becomes the input of an audit
 - [Handicap card](https://eyereasoner.github.io/eyemind/examples/deck/handicap-card) (RDF) — One ODRL and SOTW snapshot allows Alice's handicap card and reports the conflict that blocks Bob's

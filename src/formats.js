@@ -19,6 +19,8 @@
 //   .ru                      a SPARQL Update request over the RDF inputs
 //   .le                      Logical English in its declared language, compiled to LS
 //   .pl                      Prolog, compiled to LS
+//   .veil                    a Veil document: an issuer's claims, a holder's
+//                            disclosure or a verifier's trust
 //
 // The odrl option adds the snapshot profile's validation and evaluation LS
 // to one Turtle input. Its vocabulary alone never enables the evaluator.
@@ -46,6 +48,7 @@ import { compileLe } from './le.js';
 import { writeLe } from './le-answers.js';
 import { isLeModel } from './le-model.js';
 import { compilePl, writePl } from './pl.js';
+import { loadVeil } from './veil.js';
 import { write } from './writer.js';
 import { isRdfMessageLog, parseRdfMessages, replayMessages } from './messages.js';
 import { isJellyMessages } from './jelly.js';
@@ -78,7 +81,7 @@ function notAProgram(name) {
 // What a file holds, including a SPARQL Update request in a .ru file.
 export function inputKind(name) {
   if (rdfFormat(name)) return 'rdf';
-  return { n3: 'n3', srl: 'srl', rq: 'sparql', ru: 'sparql-update', le: 'le', pl: 'pl' }[extensionOf(name)] ?? null;
+  return { n3: 'n3', srl: 'srl', rq: 'sparql', ru: 'sparql-update', le: 'le', pl: 'pl', veil: 'veil' }[extensionOf(name)] ?? null;
 }
 
 export function rdfMessageFormat(name) {
@@ -189,6 +192,15 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     throw new EyemindError(`${oldDutchInput[1]}: rename the file to .le and start it with "de doeltaal is: prolog."`);
   }
   const options = { owl2rl, qudt, skos, shacl }, profiles = RDF_PROFILES.filter((p) => options[p]);
+  // A Veil document runs alone; .json inputs beside it are the credentials
+  // its credentials: section names, read from the inputs instead of files.
+  const veil = inputs.filter(([, name]) => inputKind(name) === 'veil');
+  if (veil.length) {
+    if (veil.length > 1 || inputs.some(([, name]) => inputKind(name) !== 'veil' && !/\.json$/i.test(name)) || odrl || profiles.length) {
+      throw new EyemindError('a Veil run takes one .veil document, and the .json credentials it names, without RDF logic switches');
+    }
+    return loadVeil(veil[0][0], veil[0][1], io, new Map(inputs.filter(([, name]) => /\.json$/i.test(name)).map(([text, name]) => [name, text])));
+  }
   const switches = profiles.map((p) => '--' + p).join(' ');
   const baseOf = (name) => base ?? io?.fileIri?.(name) ?? null;
   const loadDocument = documentLoader(io);

@@ -1,0 +1,41 @@
+{
+  "@type": "VeilCredential",
+  "issuer": "social-services",
+  "key": "59dc0a1bd2eea962c25c24aee1ac2736f47485721dc188079b0f1f82372e936d",
+  "holder": "ana",
+  "digests": [
+    "3f291c6d2918a57a72047326335b88b6a86cdc04d3652833562ac37ddcb27e02",
+    "19cf056cee9318a0eeb4f6d898593fa0603bdef5b966319de9491b89c30d6cbd",
+    "2cc2b7e178b5b4b8d4510c9041bfa9d46929bc165567abb0adcca3697fe90705"
+  ],
+  "signature": {
+    "r": "73ec82f190d2ec01371ac43d404ba4ff63a93578ef374c2afcf16eba12072fad",
+    "s": "05d6a0c1d9b17af3d3c1e9c19970ab0daecf64379740649a7b8205a09bdd4ea8"
+  },
+  "claims": [
+    {
+      "claim": "income(ana, 18000)",
+      "form": "income(ana, 'veil:commitment'('23a976921069f326bafcc03dd0c214ec015bdd90d6b067cb98b103037b8eeb7c'))",
+      "salt": "c8c31b5ddb4131f2c5bb482ca56283e9",
+      "openings": [
+        {
+          "position": 1,
+          "value": "18000",
+          "blinding": "0247f23f389030a155afb6d63a2ba54e4879cd70fe4cc56f2f93b34b74ba2e81"
+        }
+      ]
+    },
+    {
+      "claim": "resident(ana, belgium)",
+      "form": "resident(ana, belgium)",
+      "salt": "5c3d794272000434404edca06f8fd065",
+      "openings": []
+    },
+    {
+      "claim": "address(ana, \"Kerkstraat 1, Gent\")",
+      "form": "address(ana, \"Kerkstraat 1, Gent\")",
+      "salt": "3359130ffd59baa62f2095bef6978b92",
+      "openings": []
+    }
+  ]
+}

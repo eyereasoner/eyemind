@@ -28,14 +28,17 @@ Files and URLs are read by extension, a URL without one by its media type:
 .cborld or .cbor as CBOR-LD, like .jsonld,
 .html as RDF data from its JSON-LD and YAML-LD script elements,
 .n3 as Notation3, .srl as SPARQL RL, .rq as a SPARQL
-query, .le as Logical English in its declared language, and .pl as Prolog.
+query, .le as Logical English in its declared language, .pl as Prolog,
+and .veil as a Veil document: an issuer's claims to sign, a holder's
+disclosure to present, or a verifier's trust to check a presentation with.
 eyemind loads the statements in a Logic Script file into a program. It compiles
 other rule languages and queries into Logic Script.
 A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
   -p, --proof             Print a proof of the conclusions
   -c, --prove-and-check   Generate a proof and check it against the input program
       --check-proof FILE  Check a Logic Script proof in text or JSON-LD and print its answers and
-                          verdict (- for stdin)
+                          verdict (- for stdin); with a verifier's .veil document,
+                          check a Veil presentation
       --json              Print the check report as JSON instead
       --goal GOAL         Ask a backward goal after forward reasoning; with
                           --check-proof, the goal the proof answers
@@ -403,6 +406,20 @@ export function main(argv, io, { load = loadInputs } = {}) {
         srlContext: document !== null && (rdfLogic.shacl || files.some((file) => ['srl', 'sparql'].includes(inputKind(file)))) ? srlContextFromProof(document) : null });
     if (reviewLe) {
       for (const { file, line, message } of loaded.warnings) stderr(`eyemind: warning: ${file}:${line}: ${message}\n`);
+      return 0;
+    }
+    // A Veil document writes a credential or a presentation, or with
+    // --check-proof checks a presentation against a verifier's document.
+    if (loaded.kind === 'veil') {
+      if (options.proof || proveAndCheck || printProgram || unused || goals.length || explain || stats || all || format !== null) {
+        throw new UsageError('a Veil document writes a credential or a presentation, or checks one with --check-proof; reasoning and output options do not apply');
+      }
+      if (proofFile !== null) {
+        const checked = loaded.verify(document);
+        stdout(checked.text);
+        return checked.valid ? 0 : 2;
+      }
+      stdout(loaded.output());
       return 0;
     }
     if (loaded.kind === 'sparql-update') {

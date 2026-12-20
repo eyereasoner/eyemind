@@ -590,6 +590,37 @@ A clause that is consulted only by a negation, the way `not(s('a'))`
 consults `q('b')`, is listed only if removing it changes no conclusion.
 [Unused clauses](#unused-clauses)
 
+### Proofs that keep secrets
+
+A proof usually shows everything: rules, facts, every step. Veil, an
+experimental part of eyemind, keeps the rules public and lets facts stay
+private. An issuer signs claims about a holder in a `.veil` document, and
+each integer of a claim becomes a commitment that hides it. The holder's
+`.veil` document gives the public rules, the credentials, a policy such as
+`never reveal income.` and the goal to disclose. Veil finds every proof of
+the goal, works out what a verifier would learn from each, refuses those
+the policy forbids, and presents the one that discloses least. A
+comparison on a hidden integer, such as `I < 35000`, becomes a
+zero-knowledge range proof. In the
+[eligibility](https://eyereasoner.github.io/eyemind/examples/deck/eligibility-veil)
+example the verifier learns this, and not Ana's income:
+
+```text
+% presenting proof 1; a verifier learns:
+%   eligible(ana)
+%   resident(ana, belgium), from social-services
+%   income(ana, V1), from social-services
+%   V1 < 35000
+```
+
+The verifier's `.veil` document gives the same rules, the issuers it trusts
+with their public keys, and the nonce it asked for. `--check-proof` checks
+a presentation against it: each signature, each claim against its signed
+digest, each step against its rule, and each range proof, without
+searching. The cryptography is written out in eyemind, without
+dependencies, and is not audited: Veil shows what such reasoning can do,
+and is not a system to trust with real secrets.
+
 ### Historical background
 
 Nicolaas Govert de Bruijn began Automath in 1967 so mathematical texts
@@ -612,6 +643,17 @@ recorded calls one level at a time and replays the recorded firings
 against the source program. That evidence lets it check the claims
 without calling the reasoner to reconstruct the search.
 [Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking)
+
+In 1985 Shafi Goldwasser, Silvio Micali and Charles Rackoff conceived
+zero-knowledge proofs, which convey nothing beyond the truth of what they
+prove. Veil's range proofs are of that kind, over Pedersen commitments,
+which hide a value information-theoretically. The W3C Verifiable
+Credentials Data Model v2.0, a Recommendation since May 2025, names the
+issuer, holder and verifier that Veil's documents play, and calls a
+holder's fine-grained choice of what to share selective disclosure.
+[Zero-knowledge proof, History](https://en.wikipedia.org/wiki/Zero-knowledge_proof#History) ·
+[Commitment scheme](https://en.wikipedia.org/wiki/Commitment_scheme) ·
+[Verifiable Credentials Data Model v2.0](https://www.w3.org/TR/vc-data-model-2.0/)
 
 # Part II — Rules in human words
 
@@ -1234,9 +1276,9 @@ whose probability depends on the current state, with exact arithmetic.
 
 ## 9. Data with names
 
-![Mind juggles seven balls for Logic Script in JSON-LD, Logical English, Prolog, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.](assets/book/standards/01-formats.svg)
+![Mind juggles eight balls: on the left the logic languages, Logic Script in JSON-LD, Logical English, Prolog and Veil, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.](assets/book/standards/01-formats.svg)
 
-<p aria-hidden="true"><em>Mind juggles seven balls for Logic Script in JSON-LD, Logical English, Prolog, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.</em></p>
+<p aria-hidden="true"><em>Mind juggles eight balls: on the left the logic languages, Logic Script in JSON-LD, Logical English, Prolog and Veil, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.</em></p>
 
 On the Web of data, things are named with web addresses, such as
 `https://example.org/bob`, and facts are *triples*: a subject, a property
@@ -1817,10 +1859,10 @@ clauses of the exported program.
 
 | Option | Meaning |
 | --- | --- |
-| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read. An extensionless URL is read by its media type. A `.jsonld` document of type `Program` supplies Logic Script statements, including on standard input. Other `.jsonld` documents, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.yamlld` is YAML-LD read as the JSON-LD document it represents, a Logic Script file or RDF data, and a stream of several YAML documents is a message log; `.cborld` and `.cbor` hold CBOR-LD documents, a Logic Script file or RDF data; `.html` is RDF data from the JSON-LD and YAML-LD script elements of a page; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
+| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read. An extensionless URL is read by its media type. A `.jsonld` document of type `Program` supplies Logic Script statements, including on standard input. Other `.jsonld` documents, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.yamlld` is YAML-LD read as the JSON-LD document it represents, a Logic Script file or RDF data, and a stream of several YAML documents is a message log; `.cborld` and `.cbor` hold CBOR-LD documents, a Logic Script file or RDF data; `.html` is RDF data from the JSON-LD and YAML-LD script elements of a page; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; `.pl` is Prolog; and `.veil` is a Veil document, whose run writes a credential or a presentation, with the `.json` credentials a holder's document names given beside it. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
 | `-p`, `--proof` | Prints a proof of the conclusions instead of the conclusions themselves: a Logic Script proof in text, or in JSON-LD with `--to ls-jsonld`. |
 | `-c`, `--prove-and-check` | Makes a proof, checks it, and prints the checked answers together with the check report. |
-| `--check-proof FILE` | Checks a saved Logic Script proof in text, JSON-LD or CBOR-LD against the program given by the other files. Use `-` to read the proof from standard input. |
+| `--check-proof FILE` | Checks a saved Logic Script proof in text, JSON-LD or CBOR-LD against the program given by the other files. Use `-` to read the proof from standard input. With a verifier's `.veil` document, checks a Veil presentation instead, and exits 2 when it is not checked. |
 | `--json` | Prints the check report as JSON. It works only together with a mode that checks a proof. |
 | `--goal GOAL` | Asks a question after forward reasoning has finished. Repeat the option to ask several questions. |
 | `--unused` | Lists the clauses that make no difference to the conclusions. |

@@ -75,7 +75,7 @@ function checkCheck(entry) {
 export const tests = {
   'the manifest covers every source, artifact and deck'() {
     const examples = join(ROOT, 'examples');
-    const sources = readdirSync(examples).filter((name) => /\.(js|n3|srl|ls-jsonld|jsonld|rq|ru|le|ln|pl|ttl|trig)$/.test(name));
+    const sources = readdirSync(examples).filter((name) => /\.(js|n3|srl|ls-jsonld|jsonld|rq|ru|le|ln|pl|veil|ttl|trig)$/.test(name));
     assert.ok(sources.every((file) => !/\.(n3|srl|ls-jsonld|rq|ru|ln|pl)$/.test(file) || /-(n3|srl|ls-jsonld|rq|ru|ln|pl)\.\1$/.test(file)),
       'N3, SRL, LS_JSONLD, SPARQL and Prolog source names repeat the extension, as in NAME-ru.ru');
     assert.ok(sources.every((file) => !/^(n3-|rdf12-)/.test(file)));
