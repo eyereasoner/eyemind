@@ -362,7 +362,7 @@ export const tests = [
       assert.equal(await page.evaluate("document.getElementById('owl2rl').checked"), true);
       assert.match(await page.evaluate("document.getElementById('command').textContent"), /--owl2rl/);
       await p.run();
-      assert.match(await p.status(), /^Done · exit 0/);
+      assert.match(await p.status(), name === 'family-owl2rl' ? /^Contradiction · exit 65/ : /^Done · exit 0/);
       assert.equal(await p.output(), readFileSync(new URL(`../examples/output/${name}.ttl`, import.meta.url), 'utf8'));
     }
     // Both examples have corpus proof checks. Exercise the browser's proof,
@@ -460,6 +460,10 @@ export const tests = [
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
     assert.equal(await p.output(), readFileSync(new URL('../examples/output/measurement-shacl.ttl', import.meta.url), 'utf8'));
+    await p.open(`${base}#example=family-owl2rl`);
+    await p.run();
+    assert.match(await p.status(), /^Contradiction · exit 65/);
+    assert.equal(await p.output(), '');
   }],
 
   ['Prolog examples download Prolog answers and check their JavaScript proofs', async (page, base) => {

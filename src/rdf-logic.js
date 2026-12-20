@@ -57,7 +57,7 @@ export function compileRdfLogic({ quads, prefixes, shapes = quads, wanted = null
     (selected.has('owl2rl') ? owl2rlRules : '') +
     (selected.has('skos') ? skosRules : '') +
     (selected.has('qudt') ? qudtRules(stableRuleIds ? [] : quads) : '') +
-    shacl + (rules ? 'query(sh_rule_out(K, S, P, O));\nquery(sh_rule_failure(K));\n' : evaluate ? "query(sh_evaluation(R));\n" : REPORTS + (odrl ? REPORTED + odrlProfileRules() : stream ? '' : wanted === null ? RESULT : contracted(wanted))) +
+    shacl + (rules ? 'query(sh_rule_out(K, S, P, O));\nquery(sh_rule_failure(K));\n' : evaluate ? "query(sh_evaluation(R));\n" : odrl ? REPORTED + odrlProfileRules() : stream ? '' : wanted === null ? RESULT : contracted(wanted)) +
     (stableRuleIds ? data + defaultGraph + (selected.has('qudt') ? qudtUnits(quads) : '') : '');
   return { kind: odrl ? 'odrl' : profiles[0], text, program: loadText(text, source),
     prefixes: { ...prefixes, ent: ENTAILMENT, ...(odrl ? { eval: ODRL_EVAL } : {}), ...(selected.has('skos') ? { skos: 'http://www.w3.org/2004/02/skos/core#' } : {}),
@@ -197,9 +197,10 @@ const QUADS = new Set(['rdf/4', 'ent_base/4']);
 // properties and classes: a rule whose schema premise the background lacks
 // is left out; with input shapes, only rules whose premises can match a
 // property or class of the background, the messages or a kept rule's
-// conclusion are kept; with output shapes, only rules concluding a property
-// or class asked for, or one a kept rule reads. A relation other than a
-// triple counts as a property of its own. Facts and backward rules stay.
+// conclusion are kept; with output shapes, keep contradictions and rules
+// concluding a property or class asked for or read by a kept rule. A
+// relation other than a triple counts as a property of its own. Facts and
+// backward rules stay.
 function planRules(program, quads, { input = null, output = null }) {
   const named = (t) => t instanceof Struct && t.name === 'iri' && typeof t.args[0] === 'string' ? t.args[0] : null;
   const describe = (goals, into) => {
@@ -299,7 +300,7 @@ function planRules(program, quads, { input = null, output = null }) {
     for (let changed = true; changed;) {
       changed = false;
       for (const rule of selected) {
-        if (needed.has(rule) || !wanted(rule.head)) continue;
+        if (needed.has(rule) || (!rule.clause.heads.includes('false') && !wanted(rule.head))) continue;
         needed.add(rule);
         for (const p of rule.body.predicates) desired.predicates.add(p);
         for (const c of rule.body.classes) desired.classes.add(c);
@@ -329,8 +330,8 @@ const vocabularyOf = (patterns) => {
 // alone concludes. The background is closed once and the rules are
 // specialized to the kinds of triples a message has (specialize.js); a
 // program that cannot be specialized runs whole for every message instead.
-// With an output contract, only the rules that can contribute to its
-// patterns are specialized, and only triples matching one are written.
+// With an output contract, specialize rules that can contribute to its
+// patterns or to contradictions; only triples matching a pattern are written.
 // expected, from SHACL input shapes, has the patterns of message triples
 // and, for closed shapes, the properties a kept triple has: the program for
 // conforming messages is made before the first one arrives, and a message
@@ -410,17 +411,6 @@ fact(ent_count([], 0));
 implied_by(ent_count([_, ...T], N), [ent_count(T, M), is(N, add(M, 1))]);
 fact(ent_member(X, [X, ..._]));
 implied_by(ent_member(X, [_, ...T]), ent_member(X, T));
-`;
-
-const REPORTS = String.raw`
-// A report cannot create more ontology consequences or affect a constraint.
-implies(ent_conflict(R, X, P, Y, G), [
-  ent_report(B, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/entailment#Conflict'), G),
-  ent_report(B, iri('https://eyereasoner.github.io/eyemind/entailment#rule'), literal(R, datatype('http://www.w3.org/2001/XMLSchema#string')), G),
-  ent_report(B, iri('https://eyereasoner.github.io/eyemind/entailment#focus'), X, G),
-  ent_report(B, iri('https://eyereasoner.github.io/eyemind/entailment#left'), P, G),
-  ent_report(B, iri('https://eyereasoner.github.io/eyemind/entailment#right'), Y, G)
-]);
 `;
 
 // The result restricted to an output contract: one query per pattern.

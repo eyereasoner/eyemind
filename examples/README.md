@@ -266,7 +266,7 @@ links to every version's deck.
 ## People and places
 
 - [A family tree](https://eyereasoner.github.io/eyemind/examples/deck/family-tree-pl) (Prolog) — Disjunction, a negated conjunction, forall, findall, bagof and setof ask a family tree about relatives, daughters, grandchildren and children
-- [A family with OWL 2 RL](https://eyereasoner.github.io/eyemind/examples/deck/family-owl2rl) (RDF) — OWL 2 RL chains infer grandparents and functional properties expose a sameAs/differentFrom conflict
+- [A family with OWL 2 RL](https://eyereasoner.github.io/eyemind/examples/deck/family-owl2rl) (RDF) — OWL 2 RL chains infer grandparents and functional properties expose a sameAs/differentFrom contradiction
 - [A name directory](https://eyereasoner.github.io/eyemind/examples/deck/strings) (Logic Script) — String primitives and a fact with variables build directory listings, initials and a name's language
 - [A Skolem mother for each person](https://eyereasoner.github.io/eyemind/examples/deck/existential-n3) (Notation3) — Skolem mother IRIs and reciprocal child relations for each person
 - [A trade inside a list](https://eyereasoner.github.io/eyemind/examples/deck/good-cobbler-srl) (SPARQL RL) — RDF list patterns extract a trade from a structured description
@@ -307,7 +307,7 @@ links to every version's deck.
 - [Choosing between reports](https://eyereasoner.github.io/eyemind/examples/deck/annotated-claims-n3) (Notation3) — Conflicting RDF annotated claims ranked by confidence and trust, with typed literals read as numbers
 - [Counting species with a query over OWL 2 RL](https://eyereasoner.github.io/eyemind/examples/deck/species-rq) (SPARQL) — A SPARQL query counts the animals of each class on the graph OWL 2 RL entails from a small taxonomy
 - [Describing quoted graphs with lists](https://eyereasoner.github.io/eyemind/examples/deck/graph-term-emulation-srl) (SPARQL RL) — Closed lists of quoted triples yield graph metadata through recursive list traversal
-- [Exact OWL numeric values](https://eyereasoner.github.io/eyemind/examples/deck/datatypes-owl2rl) (RDF) — OWL exact numeric values substitute across lexical forms and an invalid byte range yields a conflict
+- [Exact OWL numeric values](https://eyereasoner.github.io/eyemind/examples/deck/datatypes-owl2rl) (RDF) — OWL exact numeric values substitute across lexical forms and an invalid byte range yields a contradiction
 - [Joining a graph and its reporter](https://eyereasoner.github.io/eyemind/examples/deck/trig-graph-join-n3) (Notation3) — Data about a named graph in the default graph joined with data inside that graph
 - [Labels that keep their direction](https://eyereasoner.github.io/eyemind/examples/deck/directional-language-n3) (Notation3) — RDF directional language strings keep their base direction through a display rule
 - [Library loans](https://eyereasoner.github.io/eyemind/examples/deck/library-loans) (Logic Script) — RDF date ordering and a negation over a return date find the overdue loan and remind Ann by name

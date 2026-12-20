@@ -65,7 +65,7 @@ goals, and keep error messages specific and user-facing text direct.
     `shacl-rules.js` executes SHACL 1.2 inference rule sets, one LS run per group of rules, and
     `shacl-ui.js` computes SHACL 1.2 UI orderings.
     `qudt-catalog.js` is QUDT's unit catalog, generated; never edit it.
-  - `owl2rl.js`: explicit `--owl2rl` inference, including RDFS, and OWL conflict reports, compiled to standalone LS.
+  - `owl2rl.js`: explicit `--owl2rl` inference, including RDFS, and OWL contradiction rules that halt on `'false'`, compiled to standalone LS.
   - `le.js`: Logical English (`.le`) compiled to LS, reading documents with the tokens and templates
     of `le-words.js`; `le-answers.js` writes its answers as `.le` sentences. `LE-SPEC.md`
     says what it reads of the core that LE 1.0 and Logical English 2 share, and how

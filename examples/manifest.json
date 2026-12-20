@@ -1520,7 +1520,8 @@
     ],
     "output": "ttl",
     "owl2rl": true,
-    "description": "OWL 2 RL chains infer grandparents and functional properties expose a sameAs/differentFrom conflict"
+    "halt_code": 65,
+    "description": "OWL 2 RL chains infer grandparents and functional properties expose a sameAs/differentFrom contradiction"
   },
   {
     "name": "datatypes-owl2rl",
@@ -1529,7 +1530,8 @@
     ],
     "output": "ttl",
     "owl2rl": true,
-    "description": "OWL exact numeric values substitute across lexical forms and an invalid byte range yields a conflict"
+    "halt_code": 65,
+    "description": "OWL exact numeric values substitute across lexical forms and an invalid byte range yields a contradiction"
   },
   {
     "name": "composed-units-qudt",

@@ -13,7 +13,7 @@ Can two numeric spellings denote the same value, and can a range assertion make 
 XML Schema standardized datatypes with distinct lexical and value spaces. OWL
 2 carried that distinction into its rules for RDF literals. The examples here
 show how two written forms can represent one value and why a value outside a
-datatype's range can cause a conflict.
+datatype's range can cause a contradiction.
 [W3C, XML Schema Part 2](https://www.w3.org/TR/xmlschema-2/) · [OWL 2 RL datatype rules](https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules)
 
 ## What we tell eyemind
@@ -22,27 +22,28 @@ The catalog uses integer and decimal lexical forms and a property with byte rang
 
 ## What eyemind concludes
 
-The exact values 01 and 1.0 agree, so either spelling can substitute as the count. The byte range produces a dt-not-type conflict for 129. The catalog items acquire pairwise differentFrom assertions.
+The exact values 01 and 1.0 agree, so either spelling can substitute as the count. The catalog items acquire pairwise differentFrom assertions. The byte range triggers `dt-not-type` for 129, concluding `'false'` and halting the run.
 
 One conclusion in the JavaScript check report is:
 
 ```js
-result_rdf(iri('https://example.org/catalog#left'), iri('https://example.org/catalog#count'), literal('1.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'default_graph')
+rdf(iri('https://example.org/catalog#left'), iri('https://example.org/catalog#count'), literal('1.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'default_graph')
+'false'
 ```
 
 ## What the proof establishes
 
 The saved proof is **checked** against the compiled LS program. It establishes
-the reported conclusions from the supplied data and rules. Validation and
-conflict reports are conclusions too; exit code 0 means evaluation completed.
+the facts derived before the halt and the contradiction. The command
+exits 65 with a diagnostic on standard error and empty RDF output.
 
 ## Try it
 
 ```sh
 node bin/eyemind.js --owl2rl examples/datatypes-owl2rl.ttl
 node bin/eyemind.js --owl2rl --program --to ls-jsonld examples/datatypes-owl2rl.ttl > /tmp/datatypes-owl2rl.jsonld
-node bin/eyemind.js --to turtle /tmp/datatypes-owl2rl.jsonld
+node bin/eyemind.js --owl2rl --to eyemind examples/datatypes-owl2rl.ttl
 node bin/eyemind.js --owl2rl --check-proof examples/proof/datatypes-owl2rl.jsonld examples/datatypes-owl2rl.ttl
 ```
 
-Change 129 to 127: the byte range conflict disappears. This example demonstrates the documented datatype subset; it does not establish complete OWL datatype support.
+Change 129 to 127. The command completes with an RDF result and exit code 0. This example demonstrates the documented datatype subset.

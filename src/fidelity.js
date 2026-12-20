@@ -115,9 +115,10 @@ export function replayer(program, settler, stepOf, used) {
     if (outcome === undefined) {
       const checked = settler.answers(call);
       if (checked.status === 'unsettled') return null;
-      if (checked.status === 'settled' && (checked.listings.length || checked.tabled)) {
-        // The table depends on derived facts or on tables of tabled calls.
-        // Each use still follows its step.
+      if (checked.listings.length || (checked.status === 'settled' && checked.tabled)) {
+        // A replay of a positive goal follows its step when its search reads
+        // derived facts, even if a halt left their listing unfinished.
+        // The calls of controls that need closure still require settled tables.
         settledCalls.set(id, null);
         return null;
       }

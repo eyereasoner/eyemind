@@ -73,7 +73,7 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           SPARQL CONSTRUCT query
       --odrl              Add ODRL validation and evaluation over the RDF inputs, or over
                           each message with the other inputs
-      --owl2rl            Add OWL 2 RL inference, including RDFS, and conflict rules
+      --owl2rl            Add OWL 2 RL inference, including RDFS, and contradiction rules
       --qudt              Normalize QUDT quantities and CDT unit literals
       --skos              Add positive SKOS Core entailments
       --shacl             Validate with SHACL shapes: Core, node expressions, SHACL-SPARQL
@@ -236,12 +236,16 @@ function runMessageStream(parsed, argv, shapes, io) {
     if (printProgram) {
       if (result.sources) stdout(`// The rules specialized for message ${message.index} and those shaped like it, without their facts.\n${programText(result.sources)}`);
       else if (!result.specialized && messageNumber === 1) stdout(`// These rules are not specialized: ${reasoner.reason ?? 'a message has a shape they cannot be specialized to'}.\n`);
-      return 0;
+      return result.haltCode || 0;
     }
-    const prefixes = { ...reasoner.prefixes, ...message.prefixes };
-    // A Jelly log per message, all of quads, so that they concatenate.
-    stdout(format === 'jelly' ? writeRdfMessages([result.quads], { format, prefixes, physicalType: 'quads' })
-      : writeRdf(result.quads, { format: format ?? 'turtle', prefixes, blankNodePrefix: `m${messageNumber}_` }));
+    if (result.haltCode !== null) {
+      stderr(`eyemind: reasoning halted on 'false' in message ${message.index}\n`);
+    } else {
+      const prefixes = { ...reasoner.prefixes, ...message.prefixes };
+      // A Jelly log per message, all of quads, so that they concatenate.
+      stdout(format === 'jelly' ? writeRdfMessages([result.quads], { format, prefixes, physicalType: 'quads' })
+        : writeRdf(result.quads, { format: format ?? 'turtle', prefixes, blankNodePrefix: `m${messageNumber}_` }));
+    }
     if (stats) stderr(`${JSON.stringify({ message: message.index, specialized: result.specialized, dropped: result.dropped, conforms: result.conforms, ...result.stats })}\n`);
     return result.haltCode || 0;
   };
@@ -460,6 +464,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
     const written = options.proof ? (format === 'cbor-ld' ? cborld(proofToLsJson(result.proof)) : format === 'ls-jsonld' ? `${JSON.stringify(proofToLsJson(result.proof), null, 2)}\n` : result.proof) : writeConclusions(loaded, result, {
       format: format ?? (goals.length ? 'eyemind' : defaultFormat(loaded.kind)), all, blankNodePrefix: io.blankNodePrefix,
     });
+    if (!options.proof && result.haltCode !== null && written === '') stderr("eyemind: reasoning halted on 'false'\n");
     // The answers of each streamed message say which message they are of.
     const outputFormat = format ?? defaultFormat(loaded.kind);
     if (io.messageIndex !== undefined && outputFormat === 'le' && !options.proof) {

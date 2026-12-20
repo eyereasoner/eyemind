@@ -1,7 +1,6 @@
 // The OWL 2 RL subsuite of MobiBench (W. Van Woensel), taken from the OWL 2
 // RDF-based test cases: each positive entailment must be in the closure under
-// some mapping of its blank nodes, and each inconsistency must be reported as
-// an ent:Conflict.
+// some mapping of its blank nodes, and each inconsistency must conclude false.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { run } from '../src/index.js';
@@ -12,8 +11,6 @@ import { cachePaths } from '../tools/test-cache.js';
 
 export const MOBIBENCH_ARCHIVE = 'web/res/owl/conf/testsuite-owl2-rdfbased.zip';
 export const MOBIBENCH_SUBSUITE = 'testsuite-owl2-rdfbased/subsuites/owl2rl';
-const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
-const CONFLICT = 'https://eyereasoner.github.io/eyemind/entailment#Conflict';
 const KINDS = { POSITIVE_ENTAILMENT: 'positive', INCONSISTENCY: 'inconsistency' };
 
 const decode = (text) => text.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
@@ -43,12 +40,13 @@ export function runMobibenchCase(c) {
   const quads = parseRdf(readFileSync(c.premise, 'utf8'), { scope: 'premise', base }).quads;
   const loaded = compileRdfLogic({ quads, prefixes: {} }, { profiles: ['owl2rl'], source: c.id });
   const result = run(loaded.program, { maxDepth: 1_000_000, maxIterations: 100_000, maxInferences: 1_000_000_000 });
-  const closure = [...quads.map(([s, p, o]) => [s, p, o]),
-    ...result.conclusions.filter((t) => t.name === 'result_rdf').map((t) => t.args.slice(0, 3))];
   if (c.kind === 'inconsistency') {
-    if (!closure.some(([, p, o]) => p.args?.[0] === RDF_TYPE && o.args?.[0] === CONFLICT)) throw new Error('no conflict reported');
+    if (result.haltCode !== 65 || result.conclusions.at(-1) !== 'false') throw new Error('no contradiction concluded');
     return;
   }
+  if (result.haltCode !== null) throw new Error('reasoning halted on a positive entailment case');
+  const closure = [...quads.map(([s, p, o]) => [s, p, o]),
+    ...result.conclusions.filter((t) => t.name === 'result_rdf').map((t) => t.args.slice(0, 3))];
   const expected = parseRdf(readFileSync(c.conclusion, 'utf8'), { scope: 'conclusion', base }).quads.map(([s, p, o]) => [s, p, o]);
   const missing = uncovered(closure, expected);
   if (missing) throw new Error(`conclusion not entailed: ${missing}`);

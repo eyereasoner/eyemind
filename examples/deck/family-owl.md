@@ -35,9 +35,8 @@ reports the conflict as a new node, so reasoning goes on.
 
 Alice's grandparents are Charles and Charlie, Bob is their child, everyone
 is a person, Charles and Charlie are the same, and a conflict report names
-`eq-diff1` and the two names: the family conclusions and the conflict of
-the OWL 2 RL profile example, without the general consequences the whole
-table adds.
+`eq-diff1` and the two names. This program explicitly continues after the
+conflict, while the OWL 2 RL profile example halts on the contradiction.
 
 ```js
 rdf(iri('https://example.org/family#Alice'), iri('https://example.org/family#grandparent'), iri('https://example.org/family#Charles'), 'default_graph')

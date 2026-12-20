@@ -482,6 +482,8 @@ export function writeUpdateDataset({ quads, namedGraphs, prefixes }, { format = 
 // all also writes given RDF or N3 data. Rejects conclusions the format cannot represent.
 export function writeConclusions(loaded, result, { format, all = false, blankNodePrefix = '' } = {}) {
   if (format === 'eyemind') return null;
+  // A halted compiled graph or query has no completed RDF or SPARQL report.
+  if (result.haltCode && (RDF_PROFILES.includes(loaded.kind) || loaded.kind === 'sparql' || loaded.kind === 'odrl')) return '';
   if (loaded.kind === 'sparql') return writeSparql(loaded.compiled.query, result, { format, prefixes: loaded.prefixes, blankNodePrefix });
   if (RESULT_FORMATS.includes(format)) throw new EyemindError(`--to ${format} writes the answer of a SPARQL query`);
   if (format === 'le') {

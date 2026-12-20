@@ -303,6 +303,17 @@ export const tests = {
     invalid(`${result.proof}q('b')\n`, /does not replay a recorded firing: q\('b'\)/, source);
   },
 
+  'a halted proof replays positive premises of an unfinished relation'() {
+    const source = program("fact(p('a'))\nimplies(p(X), q(X))\nimplies(q(X), r(X))\ncontradiction(r('a'))\nimplies(q(X), q('b'))");
+    const result = run(source, { proof: true });
+    assert.deepEqual(result.answers, ["q('a')", "r('a')", "'false'"]);
+    assert.equal(result.haltCode, 65);
+    assert.ok(checkProof(source, result.proof).valid);
+    invalid(result.proof.replace("step(r('a'), clause(3), {X: 'a'}, [q('a')])", "step(r('a'), clause(3), {X: 'a'}, [q('b')])"),
+      /does not replay a recorded firing/, source);
+    invalid(`${result.proof}derived(q(A), [q('a')])\ncalled(q(A), [q('a')])\n`, /does not use/, source);
+  },
+
   'external goals are the questions a proof answers'() {
     const source = program("fact(p('a'), p('b'))\nimplied_by(r(X), p(X))");
     const document = proof(source, { goals: ['r(X)'] });

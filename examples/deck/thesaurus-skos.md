@@ -33,8 +33,8 @@ result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/
 ## What the proof establishes
 
 The saved proof is **checked** against the compiled LS program. It establishes
-the reported conclusions from the supplied data and rules. Validation and
-conflict reports are conclusions too; exit code 0 means evaluation completed.
+the reported conclusions from the supplied data and rules. Exit code 0 means
+evaluation completed.
 
 ## Try it
 

@@ -17,7 +17,7 @@
     }
   ],
   "@type": "Program",
-  "comment": "A family graph combines a property chain, inverse and functional properties. The rules are those of the OWL 2 RL/RDF rule table of OWL 2 Profiles (W3C) that this ontology needs, each named after its row: they infer Alice's grandparents and two names for the same father, and report that the stated difference between those names conflicts, as family-owl2rl does with --owl2rl and the whole table. prp-spo2 is written for chains of two steps, read with @list.",
+  "comment": "A family graph combines a property chain, inverse and functional properties. The rules are those of the OWL 2 RL/RDF rule table of OWL 2 Profiles (W3C) that this ontology needs, each named after its row. They infer Alice's grandparents and two names for the same father. A reporting rule records the conflict between those names. The family-owl2rl example runs the entire profile and halts on the contradiction. prp-spo2 is written for chains of two steps, read with @list.",
 
   "statements": [
     {

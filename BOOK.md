@@ -1538,8 +1538,8 @@ eyemind --qudt --shacl examples/measurement-shacl.ttl    # profiles combine
 those of RDFS. It follows the profile's datatype rules, so it recognizes
 equal values written in different ways and spots literals that are not
 valid for their type. A contradiction, such as one individual in two
-disjoint classes, becomes a conflict record rather than a reason to
-conclude everything. eyemind passes the MobiBench OWL 2 RL test suite.
+disjoint classes, concludes `'false'` and halts reasoning. eyemind passes
+the MobiBench OWL 2 RL test suite.
 **SKOS** follows broader and narrower links in both directions and
 transitively, along with exact and close matches and ordered collections.
 [People](https://eyereasoner.github.io/eyemind/examples/deck/people-owl2rl) ·
@@ -1643,9 +1643,9 @@ ontology, just once. It then specializes the rules for each kind of
 message the first time it sees one, so later messages of the same kind
 only add their own facts, and `--stats` reports which program each message
 used. An *output contract* trims the rules to those that can produce the
-triples the consumer asked for, and SHACL input shapes, given with
-`--shacl-in`, describe the messages in advance, so the rules are ready
-before the first message arrives. Logs can come from files, from standard
+triples the consumer asked for or establish a contradiction. SHACL input
+shapes, given with `--shacl-in`, describe the messages in advance, so the
+rules are ready before the first message arrives. Logs can come from files, from standard
 input or over HTTP(S), in Turtle, TriG, N-Triples, N-Quads, RDF/XML,
 NDJSON-LD, Jelly or YAML-LD. All RDF Messages test cases in the
 repository's recorded run pass.
@@ -1833,7 +1833,7 @@ clauses of the exported program.
 | `--basic-decode` | Converts a Basic-encoded RDF dataset back into Full RDF, restoring its triple terms. Use `--to` to choose the RDF serialization (default `trig`). |
 | `--program` | Prints the compiled program in the JavaScript library’s notation. With `--to ls-jsonld` or `--to cbor-ld`, it exports the clauses Logic Script can express in a runnable Logic Script file. With `--to rq`, it translates each rule of a `.srl` rule set into a SPARQL `CONSTRUCT` query. |
 | `--odrl` | Validates and evaluates ODRL policies, over the RDF inputs or over each message together with the other inputs. [Chapter 13](#13-policies-evidence-and-decisions) explains how ODRL combines with the other profiles. |
-| `--owl2rl` | Adds the OWL 2 RL inference rules, including those of RDFS, and reports conflicts in the RDF inputs. |
+| `--owl2rl` | Adds the OWL 2 RL inference rules, including those of RDFS, and halts on contradictions in the RDF inputs. |
 | `--qudt` | Converts the supported QUDT and CDT quantities to SI units, recording the source of each value. |
 | `--skos` | Adds the positive SKOS Core entailments. |
 | `--shacl` | Validates the data with SHACL shapes (Core, node expressions, SHACL-SPARQL and inference rules), compiled to Logic Script, and writes a standard validation report. |
@@ -1878,8 +1878,9 @@ limit.
 | 2 | A proof that does not check. Standard output holds the check report. |
 | 65 | The run concluded `'false'`, for instance through a `contradiction`, and stopped. |
 
-A completed RDF profile run exits 0, including one whose report contains
-OWL 2 RL conflicts or SHACL validation results with `sh:conforms false`.
+A completed SHACL validation exits 0, including a report with
+`sh:conforms false`. An OWL 2 RL contradiction concludes `'false'` and
+exits 65.
 
 ### Reviewing Logical English rules
 
@@ -2177,9 +2178,13 @@ Notation3 rules run over the same data.
   ill-typed literals, for the XSD numeric, string, temporal and binary
   types as well as `rdf:PlainLiteral` and `rdf:XMLLiteral`. XML literals
   are checked for well-formed content and namespaces, and compared by
-  their lexical forms. The profile reports contradictions as `ent:Conflict`
-  records and continues reasoning. The records are part of the output
-  report. A SPARQL query in the same run reads the working RDF graph.
+  their lexical forms. Each OWL 2 RL rule with a false conclusion is a
+  Logic Script contradiction. A firing of one halts the run with exit 65
+  and a diagnostic on standard error. There is no completed RDF result or
+  SPARQL answer for a halted run. `--to eyemind` writes its derived facts
+  ending in `'false'`, and `--proof` writes their proof. In a message stream
+  a contradiction stops processing at that message. Output contracts
+  retain the rules needed to detect contradictions.
   eyemind passes all 273 cases of the
   [MobiBench](https://github.com/william-vw/mobibench) OWL 2
   RL suite.

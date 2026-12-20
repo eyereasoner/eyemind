@@ -1839,6 +1839,45 @@ conformance('a halted proof replays each claim', [
   ]),
 ])
 
+conformance('a halted proof replays a positive premise of an unfinished relation', [
+  spec('LS-SPEC.11.4, LS-SPEC.11.5, LS-SPEC.12'),
+  args('--to eyemind --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "q", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "r", "args": [1]}]},',
+    '  {"@type": "Rule", "and": [{"call": "q", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [2]}}',
+    ']}',
+  ]),
+  file('proof.js', [
+    'q(1)',
+    'r(1)',
+    "'false'",
+    'step(q(1), clause(2), {X: 1}, [p(1)])',
+    'step(r(1), clause(3), {X: 1}, [q(1)])',
+    "step('false', clause(4), {}, [r(1)])",
+  ]),
+  stdout([
+    '// Checked claims: these follow from the input program, which halted.',
+    'q(1)',
+    'r(1)',
+    "'false'",
+    '',
+    "// Proof check (LS-SPEC 11.2-11.6):",
+    "// Halted proof: every claim, including 'false', replays its recorded firing.",
+    "// Answer completeness is not established for a halted proof.",
+    "// Call tables: every consulted table matches its one-level expansion against the program.",
+    "// Derived listings: every consulted listing is closed under the forward rules.",
+    "// Replay: every required firing replays from no bindings; primitives, controls and",
+    "// Skolem witnesses are checked at the bindings where they run.",
+    "// Evidence: every recorded step, call table and listing is used by the check.",
+    '',
+    "verdict('checked')",
+  ]),
+])
+
 conformance('a halted proof\'s false without its step fails', [
   spec('LS-SPEC.11.5'),
   args('--check-proof proof.js program.jsonld'),

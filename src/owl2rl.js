@@ -1,7 +1,7 @@
 // OWL 2 RL inference, including RDFS, compiled to standalone Logic Script.
-// Rule names follow W3C OWL 2 RL/RDF tables 4–7 and 9:
+// Rule names follow W3C OWL 2 RL/RDF tables 4–9:
 // https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs
-// The common graph and reporting clauses are supplied by rdf-logic.js.
+// The common graph and output clauses are supplied by rdf-logic.js.
 
 const COMMON = String.raw`
 const r = (name) => iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#' + name);
@@ -48,7 +48,8 @@ implies([t(X, o('sameAs'), Y), t(Y, o('sameAs'), Z)], t(X, o('sameAs'), Z));
 implies([t(X, o('sameAs'), Y), t(X, P, Z)], t(Y, P, Z));
 implies([t(P, o('sameAs'), Q), t(X, P, Y)], t(X, Q, Y));
 implies([t(X, o('sameAs'), Y), t(Z, P, X)], t(Z, P, Y));
-implies([t(X, o('sameAs'), Y), t(X, o('differentFrom'), Y)], ent_conflict('eq-diff1', X, o('differentFrom'), Y, G));
+// eq-diff1
+contradiction([t(X, o('sameAs'), Y), t(X, o('differentFrom'), Y)]);
 
 // Finite, positive list relations also terminate on cyclic rdf:rest data.
 implies(ent_graph(G), ent_list(r('nil'), G));
@@ -57,9 +58,9 @@ implies([ent_list(L, G), t(L, r('first'), X)], ent_member(L, X, G));
 implies([ent_list(L, G), t(L, r('rest'), R), ent_member(R, X, G)], ent_member(L, X, G));
 implies([ent_list(L, G), t(L, r('first'), X), t(L, r('rest'), R), ent_member(R, Y, G)], ent_pair(L, X, Y, G));
 implies([ent_list(L, G), t(L, r('rest'), R), ent_pair(R, X, Y, G)], ent_pair(L, X, Y, G));
+// eq-diff2, eq-diff3
 for (const property of ['members', 'distinctMembers']) {
-  implies([t(A, r('type'), o('AllDifferent')), t(A, o(property), L), ent_pair(L, X, Y, G), t(X, o('sameAs'), Y)],
-    ent_conflict(property === 'members' ? 'eq-diff2' : 'eq-diff3', A, X, Y, G));
+  contradiction([t(A, r('type'), o('AllDifferent')), t(A, o(property), L), ent_pair(L, X, Y, G), t(X, o('sameAs'), Y)]);
 }
 
 // Property axioms (table 5).
@@ -71,11 +72,11 @@ implies([t(P, r('type'), o('FunctionalProperty')), t(X, P, Y), t(X, P, Z)], t(Y,
 implies([t(P, r('type'), o('InverseFunctionalProperty')), t(X, P, Z), t(Y, P, Z)], t(X, o('sameAs'), Y));
 implies([t(P, r('type'), o('SymmetricProperty')), t(X, P, Y)], t(Y, P, X));
 implies([t(P, r('type'), o('TransitiveProperty')), t(X, P, Y), t(Y, P, Z)], t(X, P, Z));
-implies([t(P, r('type'), o('IrreflexiveProperty')), t(X, P, X)], ent_conflict('prp-irp', X, P, X, G));
-implies([t(P, r('type'), o('AsymmetricProperty')), t(X, P, Y), t(Y, P, X)], ent_conflict('prp-asyp', X, P, Y, G));
-implies([t(P, o('propertyDisjointWith'), Q), t(X, P, Y), t(X, Q, Y)], ent_conflict('prp-pdw', X, P, Q, G));
-implies([t(A, r('type'), o('AllDisjointProperties')), t(A, o('members'), L), ent_pair(L, P, Q, G), t(X, P, Y), t(X, Q, Y)],
-  ent_conflict('prp-adp', A, P, Q, G));
+// prp-irp, prp-asyp, prp-pdw, prp-adp
+contradiction([t(P, r('type'), o('IrreflexiveProperty')), t(X, P, X)]);
+contradiction([t(P, r('type'), o('AsymmetricProperty')), t(X, P, Y), t(Y, P, X)]);
+contradiction([t(P, o('propertyDisjointWith'), Q), t(X, P, Y), t(X, Q, Y)]);
+contradiction([t(A, r('type'), o('AllDisjointProperties')), t(A, o('members'), L), ent_pair(L, P, Q, G), t(X, P, Y), t(X, Q, Y)]);
 implies([t(P, o('inverseOf'), Q), t(X, P, Y)], t(Y, Q, X));
 implies([t(P, o('inverseOf'), Q), t(X, Q, Y)], t(Y, P, X));
 implies([t(L, r('first'), P), t(L, r('rest'), r('nil')), t(X, P, Y)], ent_chain(L, X, Y, G));
@@ -87,26 +88,26 @@ implies(ent_key_candidate(r('nil'), X, Y, G), ent_key(r('nil'), X, Y, G));
 implies([ent_key_candidate(L, X, Y, G), t(L, r('first'), P), t(L, r('rest'), R), t(X, P, V), t(Y, P, V), ent_key(R, X, Y, G)],
   ent_key(L, X, Y, G));
 implies([t(C, o('hasKey'), L), t(X, r('type'), C), t(Y, r('type'), C), ent_key(L, X, Y, G)], t(X, o('sameAs'), Y));
+// prp-npa1, prp-npa2
 for (const property of ['targetIndividual', 'targetValue']) {
-  implies([t(A, o('sourceIndividual'), X), t(A, o('assertionProperty'), P), t(A, o(property), Y), t(X, P, Y)],
-    ent_conflict(property === 'targetIndividual' ? 'prp-npa1' : 'prp-npa2', A, P, Y, G));
+  contradiction([t(A, o('sourceIndividual'), X), t(A, o('assertionProperty'), P), t(A, o(property), Y), t(X, P, Y)]);
 }
 
 // Class expressions and class axioms (tables 6–7).
 implies(ent_graph(G), [t(o('Thing'), r('type'), o('Class')), t(o('Nothing'), r('type'), o('Class'))]);
-implies(t(X, r('type'), o('Nothing')), ent_conflict('cls-nothing2', X, r('type'), o('Nothing'), G));
+contradiction(t(X, r('type'), o('Nothing'))); // cls-nothing2
 implies(ent_node(X, G), ent_all(r('nil'), X, G));
 implies([t(L, r('first'), C), t(L, r('rest'), R), t(X, r('type'), C), ent_all(R, X, G)], ent_all(L, X, G));
 implies([t(C, o('intersectionOf'), L), ent_list(L, G), ent_all(L, X, G)], t(X, r('type'), C));
 implies([t(C, o('intersectionOf'), L), ent_member(L, D, G)], t(C, s('subClassOf'), D));
 implies([t(C, o('unionOf'), L), ent_member(L, D, G)], t(D, s('subClassOf'), C));
 implies([t(C, o('oneOf'), L), ent_member(L, X, G)], t(X, r('type'), C));
+// cls-com, cax-dw
 for (const property of ['complementOf', 'disjointWith']) {
-  implies([t(C, o(property), D), t(X, r('type'), C), t(X, r('type'), D)],
-    ent_conflict(property === 'complementOf' ? 'cls-com' : 'cax-dw', X, C, D, G));
+  contradiction([t(C, o(property), D), t(X, r('type'), C), t(X, r('type'), D)]);
 }
-implies([t(A, r('type'), o('AllDisjointClasses')), t(A, o('members'), L), ent_pair(L, C, D, G), t(X, r('type'), C), t(X, r('type'), D)],
-  ent_conflict('cax-adc', X, C, D, G));
+// cax-adc
+contradiction([t(A, r('type'), o('AllDisjointClasses')), t(A, o('members'), L), ent_pair(L, C, D, G), t(X, r('type'), C), t(X, r('type'), D)]);
 implies([t(C, o('someValuesFrom'), D), t(C, o('onProperty'), P), t(X, P, Y), t(Y, r('type'), D)], t(X, r('type'), C));
 implies([t(C, o('someValuesFrom'), o('Thing')), t(C, o('onProperty'), P), t(X, P, Y)], t(X, r('type'), C));
 implies([t(C, o('allValuesFrom'), D), t(C, o('onProperty'), P), t(X, r('type'), C), t(X, P, Y)], t(Y, r('type'), D));
@@ -117,15 +118,15 @@ for (const n of [0, 1]) {
   implied_by(ent_cardinality(literal(V, datatype('http://www.w3.org/2001/XMLSchema#nonNegativeInteger')), n),
     regex_match('^[ \\t\\r\\n]*' + (n === 0 ? '[+-]?0+' : '[+]?0*1') + '[ \\t\\r\\n]*$', V));
 }
-implies([t(C, o('maxCardinality'), N), ent_cardinality(N, 0), t(C, o('onProperty'), P), t(X, r('type'), C), t(X, P, Y)],
-  ent_conflict('cls-maxc1', X, C, P, G));
+// cls-maxc1
+contradiction([t(C, o('maxCardinality'), N), ent_cardinality(N, 0), t(C, o('onProperty'), P), t(X, r('type'), C), t(X, P, Y)]);
 implies([t(C, o('maxCardinality'), N), ent_cardinality(N, 1), t(C, o('onProperty'), P), t(X, r('type'), C), t(X, P, Y), t(X, P, Z)],
   t(Y, o('sameAs'), Z));
 implies([t(C, o('maxQualifiedCardinality'), N), ent_cardinality(N, K), t(C, o('onProperty'), P), t(C, o('onClass'), D),
   t(X, r('type'), C), t(X, P, Y), t(Y, r('type'), D)], ent_qualified(C, K, X, P, Y, G));
 implies([t(C, o('maxQualifiedCardinality'), N), ent_cardinality(N, K), t(C, o('onProperty'), P), t(C, o('onClass'), o('Thing')),
   t(X, r('type'), C), t(X, P, Y)], ent_qualified(C, K, X, P, Y, G));
-implies(ent_qualified(C, 0, X, P, Y, G), ent_conflict('cls-maxqc1', X, C, P, G));
+contradiction(ent_qualified(C, 0, X, P, Y, G)); // cls-maxqc1, cls-maxqc2
 implies([ent_qualified(C, 1, X, P, Y, G), ent_qualified(C, 1, X, P, Z, G)], t(Y, o('sameAs'), Z));
 
 // Schema vocabulary (table 9).
@@ -148,7 +149,7 @@ for (const kind of ['hasValue', 'someValuesFrom', 'allValuesFrom']) {
 
 const ADDITIONS = String.raw`
 // Explicit differences, disjoint lists and reflexive properties also yield
-// useful positive consequences, not only conflict diagnostics.
+// useful positive consequences.
 implies(t(X, o('differentFrom'), Y), t(Y, o('differentFrom'), X));
 implies([t(P, r('type'), o('ReflexiveProperty')), ent_node(X, G), ent_resource(X)], t(X, P, X));
 for (const property of ['members', 'distinctMembers']) {
@@ -168,11 +169,11 @@ implies(ent_graph(G), t(s('Literal'), r('type'), s('Datatype')));
 implies([rdf(_, _, T, G), rv_literal(T)], ent_literal(T, G));
 // A literal is an instance of its own datatype and of every supported
 // datatype whose value space holds its value (dt-type2), and a literal typed
-// with a supported datatype that does not hold its value is a conflict.
+// with a supported datatype that does not hold its value is a contradiction.
 implies([ent_literal(T, G), rv_datatype(T, D), rv_valid(T)], t(T, r('type'), D));
 implies([ent_literal(T, G), rv_supported(D), rv_member(T, D)], t(T, r('type'), D));
-implies([ent_literal(T, G), rdf(T, r('type'), D, G), rv_supported(D), not(rv_member(T, D))],
-  ent_conflict('dt-not-type', T, r('type'), D, G));
+// dt-not-type
+contradiction([ent_literal(T, G), rdf(T, r('type'), D, G), rv_supported(D), not(rv_member(T, D))]);
 implies([ent_literal(A, G), ent_literal(B, G), not_identical(A, B), rv_same(A, B)], t(A, o('sameAs'), B));
 implies([ent_literal(A, G), ent_literal(B, G), rv_different(A, B)], t(A, o('differentFrom'), B));
 // Qualified datatype restrictions use value-space membership as well.

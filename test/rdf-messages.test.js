@@ -424,7 +424,7 @@ export const tests = {
     assert.match(cli(['--owl2rl', '--stream-messages', '--to', 'n3', ...args.slice(2)]).stderr, /writes turtle, trig/);
   },
 
-  'an output contract keeps only the rules that can contribute to what it asks for'() {
+  'an output contract keeps rules for its conclusions and contradictions'() {
     const files = ['examples/observations-owl2rl.ttl', 'examples/data/observations-owl2rl.trig'];
     const tmp = mkdtempSync(join(tmpdir(), 'eyemind-contract-'));
     const contract = join(tmp, 'contract.jsonld');
@@ -436,10 +436,10 @@ export const tests = {
     });
     writeFileSync(contract, program([made, typed].map((pattern) => ({ '@type': 'Query', if: pattern, then: pattern }))));
     const rules = (extra) => cli(['--owl2rl', '--stream-messages', '--program', files[0], ...extra, files[1]]).stdout.match(/^implies\(/gm).length;
-    // Triples with IRI values need a handful of rules; literal values keep
-    // OWL 2 RL's datatype rules, as equal literals are owl:sameAs.
-    assert.ok(rules([contract]) < 30);
-    assert.ok(rules(['examples/observations-owl2rl.jsonld']) < rules([]));
+    // Both contracts keep dependencies of contradictions. The narrower
+    // contract still removes more rules than the broader one.
+    const narrow = rules([contract]), broad = rules(['examples/observations-owl2rl.jsonld']);
+    assert.ok(narrow < broad && broad < rules([]));
     const ran = cli(['--owl2rl', '--stream-messages', files[0], contract, files[1]]);
     assert.equal(ran.code, 0, ran.stderr);
     assert.equal(ran.stdout.split('\n').filter((line) => line.startsWith('ex:')).length, 40);

@@ -15,13 +15,19 @@ const key = (q) => q.map((term) => write(term)).join(' ');
 function conclusions(data) {
   const loaded = loadInputs([[PREFIX + data, 'input.ttl']], null, { owl2rl: true });
   const result = run(loaded.program);
+  assert.equal(result.haltCode, null, data);
   return parseRdf(writeConclusions(loaded, result, { format: 'turtle' })).quads;
 }
 function includes(actual, expected) {
   const keys = new Set(actual.map(key));
   for (const q of parseRdf(PREFIX + expected).quads) assert.ok(keys.has(key(q)), key(q));
 }
-const conflicts = (quads) => quads.filter(([, p]) => p.args?.[0]?.endsWith('/entailment#rule')).map(([, , value]) => value.args[0]);
+function contradiction(data) {
+  const { program } = loadInputs([[PREFIX + data, 'input.ttl']], null, { owl2rl: true });
+  const result = run(program);
+  assert.equal(result.haltCode, 65, data);
+  assert.equal(result.conclusions.at(-1), 'false', data);
+}
 
 export const tests = {
   'RDFS: class and property hierarchies, domain, range and container membership'() {
@@ -80,43 +86,46 @@ export const tests = {
       :j a xsd:decimal, xsd:byte. :k a xsd:NCName, xsd:Name, xsd:string. :l a rdf:XMLLiteral.`);
   },
 
-  'OWL 2 RL datatypes: ill-typed values are conflicts, including 64-bit bounds and float ranges'() {
+  'OWL 2 RL datatypes: ill-typed values are contradictions, including 64-bit bounds and float ranges'() {
     for (const [type, lexical] of [['long', '9223372036854775808'], ['unsignedLong', '18446744073709551616'], ['float', '1.0E+40'],
       ['float', '1.0E-50'], ['double', '1.0E+310'], ['double', '1.0E-330'], ['token', ' abc 123 '], ['NCName', 'ex:tag'],
       ['NMTOKEN', ' a b '], ['anyURI', ':abc']]) {
-      assert.deepEqual(conflicts(conclusions(`:x a xsd:${type}; owl:sameAs "${lexical}"^^xsd:${type}.`)), ['dt-not-type'], `${type} ${lexical}`);
+      contradiction(`:x a xsd:${type}; owl:sameAs "${lexical}"^^xsd:${type}.`);
     }
     for (const [type, lexical] of [['long', '9223372036854775807'], ['float', '1.0E+38'], ['double', '0.0E-400'], ['anyURI', 'rel/a:b']]) {
-      assert.deepEqual(conflicts(conclusions(`:x a xsd:${type}; owl:sameAs "${lexical}"^^xsd:${type}.`)), [], `${type} ${lexical}`);
+      conclusions(`:x a xsd:${type}; owl:sameAs "${lexical}"^^xsd:${type}.`);
     }
     for (const lexical of ['abc', 'abc@12']) {
-      assert.deepEqual(conflicts(conclusions(`:x a rdf:PlainLiteral; owl:sameAs "${lexical}"^^rdf:PlainLiteral.`)), ['dt-not-type'], lexical);
+      contradiction(`:x a rdf:PlainLiteral; owl:sameAs "${lexical}"^^rdf:PlainLiteral.`);
     }
-    assert.deepEqual(conflicts(conclusions(':x a rdf:XMLLiteral; owl:sameAs "<a><b></a></b>"^^rdf:XMLLiteral.')), ['dt-not-type']);
-    assert.deepEqual(conflicts(conclusions(':v a xsd:integer; owl:sameAs "false"^^xsd:boolean.')), ['dt-not-type']);
+    contradiction(':x a rdf:XMLLiteral; owl:sameAs "<a><b></a></b>"^^rdf:XMLLiteral.');
+    contradiction(':v a xsd:integer; owl:sameAs "false"^^xsd:boolean.');
   },
 
-  'OWL 2 RL: contradictions are reported together, with rule names and focus nodes'() {
-    const out = conclusions(`:A owl:disjointWith :B; owl:complementOf :C. :x a :A, :B, :C, owl:Nothing.
-      :p a owl:IrreflexiveProperty, owl:AsymmetricProperty. :x :p :x.
-      :x owl:sameAs :y; owl:differentFrom :y.
-      :p owl:propertyDisjointWith :q. :x :q :x.
-      :negative owl:sourceIndividual :x; owl:assertionProperty :q; owl:targetIndividual :x.
-      :Zero owl:maxCardinality " -0 "^^xsd:nonNegativeInteger; owl:onProperty :q. :x a :Zero.
-      :QualifiedZero owl:maxQualifiedCardinality 0; owl:onClass :B; owl:onProperty :q. :x a :QualifiedZero.
-      :classes a owl:AllDisjointClasses; owl:members (:A :B).
-      :properties a owl:AllDisjointProperties; owl:members (:p :q).
-      :different a owl:AllDifferent; owl:distinctMembers (:x :y).`);
-    const rules = new Set(conflicts(out));
-    for (const rule of ['cax-dw', 'cls-com', 'cls-nothing2', 'prp-irp', 'prp-asyp', 'eq-diff1',
-      'prp-pdw', 'prp-npa1', 'cls-maxc1', 'cls-maxqc1', 'cax-adc', 'prp-adp', 'eq-diff3']) assert.ok(rules.has(rule), rule);
-    assert.ok(out.some(([, p, o]) => p.args[0].endsWith('/entailment#focus') && o.args?.[0] === 'https://example.org/x'));
+  'OWL 2 RL: each inconsistency rule concludes false and halts reasoning'() {
+    for (const data of [
+      ':A owl:disjointWith :B. :x a :A, :B.',
+      ':A owl:complementOf :B. :x a :A, :B.',
+      ':x a owl:Nothing.',
+      ':p a owl:IrreflexiveProperty. :x :p :x.',
+      ':p a owl:AsymmetricProperty. :x :p :y. :y :p :x.',
+      ':x owl:sameAs :y; owl:differentFrom :y.',
+      ':p owl:propertyDisjointWith :q. :x :p :y; :q :y.',
+      ':negative owl:sourceIndividual :x; owl:assertionProperty :q; owl:targetIndividual :y. :x :q :y.',
+      ':negative owl:sourceIndividual :x; owl:assertionProperty :q; owl:targetValue 1. :x :q 1.',
+      ':Zero owl:maxCardinality " -0 "^^xsd:nonNegativeInteger; owl:onProperty :q. :x a :Zero; :q :y.',
+      ':Zero owl:maxQualifiedCardinality 0; owl:onClass :B; owl:onProperty :q. :x a :Zero; :q :y. :y a :B.',
+      ':Zero owl:maxQualifiedCardinality 0; owl:onClass owl:Thing; owl:onProperty :q. :x a :Zero; :q :y.',
+      ':classes a owl:AllDisjointClasses; owl:members (:A :B). :x a :A, :B.',
+      ':properties a owl:AllDisjointProperties; owl:members (:p :q). :x :p :y; :q :y.',
+      ':different a owl:AllDifferent; owl:distinctMembers (:x :y). :x owl:sameAs :y.',
+      ':different a owl:AllDifferent; owl:members (:x :y). :x owl:sameAs :y.',
+    ]) contradiction(data);
   },
 
   'OWL 2 RL: cyclic lists terminate, incomplete chains do not fire and missing facts do not create conflicts'() {
     const out = conclusions(`:p owl:propertyChainAxiom :cycle. :cycle rdf:first :q; rdf:rest :cycle.
       :A owl:intersectionOf :cycle. :x :q :y. :C owl:disjointWith :D. :x a :C.`);
-    assert.equal(conflicts(out).length, 0);
     assert.ok(!out.some(([, p]) => p.args?.[0] === 'https://example.org/p'));
     assert.ok(!out.some(([s, p, o]) => s.args?.[0] === 'https://example.org/x' && p.args?.[0].endsWith('#type') && o.args?.[0] === 'https://example.org/A'));
   },
@@ -149,12 +158,22 @@ export const tests = {
     const program = loadText(compiled.stdout);
     const result = run(program, { proof: true });
     assert.equal(checkProof(program, result.proof).valid, true);
-    const forged = result.proof.replace('\n' + result.answers[0] + '\n', '\n');
+    assert.equal(result.haltCode, 65);
+    assert.equal(result.conclusions.at(-1), 'false');
+    const forged = result.proof.replace(/step\('false', clause\(\d+\)/, "step('false', clause(1)");
     assert.notEqual(forged, result.proof);
     assert.equal(checkProof(program, forged).valid, false);
     const all = cli([flag, '--all'], input);
-    assert.equal(all.code, 0, all.stderr);
-    includes(parseRdf(all.stdout).quads, ':x a :A, :B.');
-    assert.equal(cli([flag, '--prove-and-check'], input).code, 0);
+    assert.equal(all.code, 65, all.stderr);
+    assert.equal(all.stdout, '');
+    assert.equal(cli([flag, '--prove-and-check'], input).code, 65);
+    const exported = cli([flag, '--program', '--to', 'ls-jsonld'], input);
+    assert.equal(exported.code, 0, exported.stderr);
+    const reloaded = cli(['--to', 'eyemind'], exported.stdout);
+    assert.equal(reloaded.code, 65, reloaded.stderr);
+    assert.match(reloaded.stdout, /\n'false'\n$/);
+    const consistent = cli([flag, '--all'], PREFIX + ':A rdfs:subClassOf :B. :x a :A.');
+    assert.equal(consistent.code, 0, consistent.stderr);
+    includes(parseRdf(consistent.stdout).quads, ':x a :A, :B.');
   },
 };

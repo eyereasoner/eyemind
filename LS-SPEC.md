@@ -2032,7 +2032,10 @@ follows:
   `call/1`, `when_ground/2` and a disjunction replay the goals their
   `'control'` step uses, a disjunction from the side those uses form. A
   step whose replay meets the same step again does not replay, so derived
-  facts support each other only without a cycle.
+  facts support each other only without a cycle. Positive firings can thus
+  replay when a halt left a relation unfinished, using the recorded step
+  and its premises. Controls that require closure still require a settled
+  certificate.
 - After each goal, the goal MUST still unify with its use, since a step
   shows its goals after the whole solution's bindings.
 

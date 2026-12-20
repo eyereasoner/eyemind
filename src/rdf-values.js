@@ -144,5 +144,7 @@ implied_by(rv_member(T, iri(rvXsd + 'string')), rv_text_value(T, _));
 // lexical space holds it: an NCName is also a Name, a token and so on.
 implied_by(rv_member(T, iri(D)), [rv_text_value(T, S), rv_string_type(D), rv_lexical(D, S)]);
 implied_by(rv_member(T, iri(rvRdf + 'PlainLiteral')), or(rv_text_value(T, _), rv_value(T, 'lang', _)));
+implied_by(rv_member(literal(L, datatype(rvRdf + 'PlainLiteral')), iri(rvRdf + 'langString')),
+  rv_value(literal(L, datatype(rvRdf + 'PlainLiteral')), 'lang', _));
 implied_by(rv_member(T, D), rv_valid_as(T, D));
 ` + integerRules + '\n' + [...RDF_DATATYPES].map((d) => `fact(rv_supported(iri('${d}')));`).join('\n') + dateRules;

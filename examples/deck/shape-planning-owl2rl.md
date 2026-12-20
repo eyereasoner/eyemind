@@ -104,11 +104,11 @@ or `sh:in` allows. `ex:temperatureCelsius` holds a decimal literal,
 eyemind first plans the rules by property and class, as SHACL-OPTIMIZATION.md
 describes: a rule whose schema premise the ontology lacks goes; from the
 ontology and the input shape, only rules that can read an available property
-or class stay; and from the output shapes, only rules concluding a property or
-class asked for, or one such a rule reads. A variable property or class takes
+or class stay; and from the output shapes, rules concluding a property or
+class asked for or read by a kept rule stay, as do the contradictions and
+the rules they depend on. A variable property or class takes
 the values its schema premise has in the ontology, so the subproperty rule
-concludes `sosa:madeBySensor` among others. OWL 2 RL's equality and literal
-value rules are not asked for and go.
+concludes `sosa:madeBySensor` among others.
 
 eyemind then closes the ontology under the planned rules and specializes them
 to the input patterns when it loads, so the program is ready before the first

@@ -34,8 +34,8 @@ result_rdf(iri('https://example.org/readings#car'), iri('https://eyereasoner.git
 ## What the proof establishes
 
 The saved proof is **checked** against the compiled LS program. It establishes
-the reported conclusions from the supplied data and rules. Validation and
-conflict reports are conclusions too; exit code 0 means evaluation completed.
+the reported conclusions from the supplied data and rules. The non-conforming
+validation report is a completed result with exit code 0.
 
 ## Try it
 

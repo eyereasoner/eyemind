@@ -116,10 +116,9 @@ implies([rdf(iri(A), iri('https://example.org/shape-planning#observedBy'), iri(B
   rdf(iri(A), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/sosa/Observation'), 'default_graph'));
 ```
 
-The contract then keeps only the rules that can contribute to a triple it
-asks for, following each premise back to the rules concluding it. A value
-counts only where a reader uses it: the debug note, the `rdfs:Resource`
-types and the reflexive `owl:sameAs` contribute nothing and go.
+The contract keeps rules that can contribute to a triple it asks for or
+to a contradiction, following each premise back to the rules concluding it.
+A value counts only where a reader uses it.
 
 The specialized program is made the first time a shape occurs and reused
 for every later message of that shape, which only adds its own facts; a
@@ -129,10 +128,11 @@ plans the program from SHACL shapes instead, before the first message. The run g
 same triples as running the whole program over the ontology and each
 message, restricted to the contract.
 
-A contract for only the IRI-valued triples keeps about twenty rules. Asking
-for `sosa:resultTime` and `sosa:hasSimpleResult` keeps OWL 2 RL's datatype
-rules too: two literals with equal values are `owl:sameAs`, and the result
-of an observation would then also be the equal literal.
+A contract for only the IRI-valued triples keeps fewer rules than one also
+asking for `sosa:resultTime` and `sosa:hasSimpleResult`. Two literals with
+equal values are `owl:sameAs`, and the result of an observation would then
+also be the equal literal. Both contracts retain the rules required to
+detect contradictions.
 
 A shape that new triples of any property can follow, as `owl:sameAs` between
 individuals makes, or one whose new triples a negation could retract, runs

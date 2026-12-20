@@ -589,7 +589,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2000/01/rdf-schema#label'), literal('Cycling', lang('en')), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -646,7 +646,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#walking'), iri('http://www.w3.org/2004/02/skos/core#note'), literal('Travel on foot', lang('en')), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -703,7 +703,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#scheme'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2004/02/skos/core#ConceptScheme'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -760,7 +760,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -810,7 +810,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), iri('https://example.org/transport#scheme'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -860,7 +860,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#walking'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -917,7 +917,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -974,7 +974,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1031,7 +1031,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1081,7 +1081,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1131,7 +1131,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1181,7 +1181,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1231,7 +1231,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2004/02/skos/core#OrderedCollection'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1288,7 +1288,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1345,7 +1345,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1402,7 +1402,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#related'), iri('https://example.org/transport#walking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1452,7 +1452,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1502,7 +1502,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1552,7 +1552,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1602,7 +1602,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1652,7 +1652,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1707,7 +1707,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1762,7 +1762,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1817,7 +1817,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1872,7 +1872,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1927,7 +1927,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -1982,7 +1982,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2037,7 +2037,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#Concept'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2118,7 +2118,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#ConceptScheme'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2173,7 +2173,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#Collection'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2228,7 +2228,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#OrderedCollection'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2283,7 +2283,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#inScheme'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2338,7 +2338,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#hasTopConcept'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2393,7 +2393,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2448,7 +2448,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2503,7 +2503,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#broader'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2558,7 +2558,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2613,7 +2613,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#related'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2668,7 +2668,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2723,7 +2723,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2778,7 +2778,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#member'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2833,7 +2833,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#memberList'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2888,7 +2888,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2943,7 +2943,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -2998,7 +2998,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3053,7 +3053,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#broadMatch'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3108,7 +3108,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#narrowMatch'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3163,7 +3163,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#relatedMatch'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3218,7 +3218,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#prefLabel'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2000/01/rdf-schema#label'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3273,7 +3273,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#prefLabel'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3328,7 +3328,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#prefLabel'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3383,7 +3383,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#altLabel'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2000/01/rdf-schema#label'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3438,7 +3438,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#altLabel'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3493,7 +3493,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#altLabel'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3548,7 +3548,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#hiddenLabel'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2000/01/rdf-schema#label'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3603,7 +3603,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#hiddenLabel'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3658,7 +3658,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#hiddenLabel'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3713,7 +3713,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#changeNote'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#note'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3768,7 +3768,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#changeNote'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3823,7 +3823,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#definition'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#note'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3878,7 +3878,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#definition'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3933,7 +3933,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#editorialNote'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#note'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -3988,7 +3988,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#editorialNote'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4043,7 +4043,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#example'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#note'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4098,7 +4098,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#example'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4153,7 +4153,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#historyNote'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#note'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4208,7 +4208,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#historyNote'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4263,7 +4263,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#scopeNote'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#note'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4318,7 +4318,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#scopeNote'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4373,7 +4373,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#note'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4428,7 +4428,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#notation'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#DatatypeProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4483,7 +4483,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#inScheme'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/2004/02/skos/core#ConceptScheme'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4538,7 +4538,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#hasTopConcept'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/2004/02/skos/core#ConceptScheme'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4593,7 +4593,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#hasTopConcept'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4648,7 +4648,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#inScheme'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4703,7 +4703,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('http://www.w3.org/2004/02/skos/core#hasTopConcept'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4758,7 +4758,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4813,7 +4813,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4868,7 +4868,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4923,7 +4923,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -4978,7 +4978,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#related'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5033,7 +5033,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5088,7 +5088,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#broader'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5143,7 +5143,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5198,7 +5198,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#broader'), iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('http://www.w3.org/2004/02/skos/core#narrower'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5253,7 +5253,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5308,7 +5308,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#member'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/2004/02/skos/core#Collection'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5363,7 +5363,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#memberList'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/2004/02/skos/core#OrderedCollection'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5418,7 +5418,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#OrderedCollection'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2004/02/skos/core#Collection'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5473,7 +5473,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#memberList'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#List'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5528,7 +5528,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#memberList'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#FunctionalProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5583,7 +5583,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5638,7 +5638,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#closeMatch'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5693,7 +5693,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#broadMatch'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5748,7 +5748,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#broadMatch'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#broader'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5803,7 +5803,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#narrowMatch'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5858,7 +5858,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#narrowMatch'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#narrower'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5913,7 +5913,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#relatedMatch'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -5968,7 +5968,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#relatedMatch'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2004/02/skos/core#related'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6023,7 +6023,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#broadMatch'), iri('http://www.w3.org/2002/07/owl#inverseOf'), iri('http://www.w3.org/2004/02/skos/core#narrowMatch'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6078,7 +6078,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#related'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#SymmetricProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6133,7 +6133,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#relatedMatch'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#SymmetricProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6188,7 +6188,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#SymmetricProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6243,7 +6243,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#SymmetricProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6298,7 +6298,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6353,7 +6353,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6408,7 +6408,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6463,7 +6463,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2004/02/skos/core#Collection'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6509,7 +6509,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#inScheme'), iri('https://example.org/transport#scheme'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6559,7 +6559,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#walking'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6609,7 +6609,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6659,7 +6659,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6709,7 +6709,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#travel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6759,7 +6759,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#travel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6809,7 +6809,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6859,7 +6859,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6909,7 +6909,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -6959,7 +6959,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#walking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7009,7 +7009,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('https://example.org/transport#biking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7059,7 +7059,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7109,7 +7109,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7159,7 +7159,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('https://example.org/transport#biking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7209,7 +7209,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7259,7 +7259,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7309,7 +7309,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7359,7 +7359,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7409,7 +7409,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7459,7 +7459,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7635,7 +7635,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#walking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7741,7 +7741,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7791,7 +7791,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#biking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7841,7 +7841,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7891,7 +7891,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7941,7 +7941,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#biking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -7991,7 +7991,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('https://example.org/transport#biking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -8041,7 +8041,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -8091,7 +8091,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -8141,7 +8141,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -8191,7 +8191,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -8241,7 +8241,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -8291,7 +8291,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -8341,7 +8341,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#biking'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -8391,7 +8391,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -8441,7 +8441,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -8491,7 +8491,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#cycling'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -8541,7 +8541,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
-      "by": "clause(171)",
+      "by": "clause(170)",
       "bindings": [
         {
           "variable": "S",
@@ -8891,11 +8891,6 @@
         "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#cycling'), 'default_graph')",
         "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#bikeTravel'), 'default_graph')"
       ]
-    },
-    {
-      "@type": "Listing",
-      "pattern": "ent_report(A, B, C, D)",
-      "facts": []
     },
     {
       "@type": "Listing",
@@ -9535,82 +9530,77 @@
     },
     {
       "@type": "CallTable",
-      "goal": "ent_report(I, J, K, L)",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "rdf(M, iri('http://www.w3.org/2004/02/skos/core#prefLabel'), N, O)",
+      "goal": "rdf(I, iri('http://www.w3.org/2004/02/skos/core#prefLabel'), J, K)",
       "answers": [
         "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#prefLabel'), literal('Cycling', lang('en')), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(P, iri('http://www.w3.org/2004/02/skos/core#altLabel'), Q, R)",
+      "goal": "rdf(L, iri('http://www.w3.org/2004/02/skos/core#altLabel'), M, N)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(S, iri('http://www.w3.org/2004/02/skos/core#hiddenLabel'), T, U)",
+      "goal": "rdf(O, iri('http://www.w3.org/2004/02/skos/core#hiddenLabel'), P, Q)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(V, iri('http://www.w3.org/2004/02/skos/core#changeNote'), W, X)",
+      "goal": "rdf(R, iri('http://www.w3.org/2004/02/skos/core#changeNote'), S, T)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(Y, iri('http://www.w3.org/2004/02/skos/core#definition'), Z, A1)",
+      "goal": "rdf(U, iri('http://www.w3.org/2004/02/skos/core#definition'), V, W)",
       "answers": [
         "rdf(iri('https://example.org/transport#walking'), iri('http://www.w3.org/2004/02/skos/core#definition'), literal('Travel on foot', lang('en')), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(B1, iri('http://www.w3.org/2004/02/skos/core#editorialNote'), C1, D1)",
+      "goal": "rdf(X, iri('http://www.w3.org/2004/02/skos/core#editorialNote'), Y, Z)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(E1, iri('http://www.w3.org/2004/02/skos/core#example'), F1, G1)",
+      "goal": "rdf(A1, iri('http://www.w3.org/2004/02/skos/core#example'), B1, C1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(H1, iri('http://www.w3.org/2004/02/skos/core#historyNote'), I1, J1)",
+      "goal": "rdf(D1, iri('http://www.w3.org/2004/02/skos/core#historyNote'), E1, F1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(K1, iri('http://www.w3.org/2004/02/skos/core#scopeNote'), L1, M1)",
+      "goal": "rdf(G1, iri('http://www.w3.org/2004/02/skos/core#scopeNote'), H1, I1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(N1, iri('http://www.w3.org/2004/02/skos/core#inScheme'), O1, P1)",
+      "goal": "rdf(J1, iri('http://www.w3.org/2004/02/skos/core#inScheme'), K1, L1)",
       "answers": [
         "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#inScheme'), iri('https://example.org/transport#scheme'), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(Q1, iri('http://www.w3.org/2004/02/skos/core#hasTopConcept'), R1, S1)",
+      "goal": "rdf(M1, iri('http://www.w3.org/2004/02/skos/core#hasTopConcept'), N1, O1)",
       "answers": [
         "rdf(iri('https://example.org/transport#scheme'), iri('http://www.w3.org/2004/02/skos/core#hasTopConcept'), iri('https://example.org/transport#travel'), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(T1, iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), U1, V1)",
+      "goal": "rdf(P1, iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), Q1, R1)",
       "answers": [
         "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), iri('https://example.org/transport#scheme'), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(W1, iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), X1, Y1)",
+      "goal": "rdf(S1, iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), T1, U1)",
       "answers": [
         "rdf(iri('https://example.org/transport#walking'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#cycling'), 'default_graph')",
         "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
@@ -9633,7 +9623,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(Z1, iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), A2, B2)",
+      "goal": "rdf(V1, iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), W1, X1)",
       "answers": [
         "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
         "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')",
@@ -9642,7 +9632,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(C2, iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), D2, E2)",
+      "goal": "rdf(Y1, iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), Z1, A2)",
       "answers": [
         "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')",
         "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
@@ -9651,7 +9641,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(F2, iri('http://www.w3.org/2004/02/skos/core#related'), G2, H2)",
+      "goal": "rdf(B2, iri('http://www.w3.org/2004/02/skos/core#related'), C2, D2)",
       "answers": [
         "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#related'), iri('https://example.org/transport#walking'), 'default_graph')",
         "rdf(iri('https://example.org/transport#walking'), iri('http://www.w3.org/2004/02/skos/core#related'), iri('https://example.org/transport#cycling'), 'default_graph')"
@@ -9659,7 +9649,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(I2, iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), J2, K2)",
+      "goal": "rdf(E2, iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), F2, G2)",
       "answers": [
         "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('https://example.org/transport#biking'), 'default_graph')",
         "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
@@ -9674,7 +9664,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(L2, iri('http://www.w3.org/2004/02/skos/core#broader'), M2, N2)",
+      "goal": "rdf(H2, iri('http://www.w3.org/2004/02/skos/core#broader'), I2, J2)",
       "answers": [
         "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#broader'), iri('https://example.org/transport#activeTravel'), 'default_graph')",
         "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broader'), iri('https://example.org/transport#travel'), 'default_graph')"
@@ -9682,7 +9672,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(O2, iri('http://www.w3.org/2004/02/skos/core#narrower'), P2, Q2)",
+      "goal": "rdf(K2, iri('http://www.w3.org/2004/02/skos/core#narrower'), L2, M2)",
       "answers": [
         "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#cycling'), 'default_graph')",
         "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('https://example.org/transport#activeTravel'), 'default_graph')"
@@ -9690,7 +9680,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(R2, iri('http://www.w3.org/2004/02/skos/core#member'), S2, T2)",
+      "goal": "rdf(N2, iri('http://www.w3.org/2004/02/skos/core#member'), O2, P2)",
       "answers": [
         "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#cycling'), 'default_graph')",
         "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#walking'), 'default_graph')"
@@ -9698,14 +9688,14 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(U2, iri('http://www.w3.org/2004/02/skos/core#memberList'), V2, W2)",
+      "goal": "rdf(Q2, iri('http://www.w3.org/2004/02/skos/core#memberList'), R2, S2)",
       "answers": [
         "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#memberList'), bnode('thesaurus-skos.ttl', 'list1'), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(X2, iri('http://www.w3.org/2004/02/skos/core#closeMatch'), Y2, Z2)",
+      "goal": "rdf(T2, iri('http://www.w3.org/2004/02/skos/core#closeMatch'), U2, V2)",
       "answers": [
         "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
         "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
@@ -9720,7 +9710,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(A3, iri('http://www.w3.org/2004/02/skos/core#exactMatch'), B3, C3)",
+      "goal": "rdf(W2, iri('http://www.w3.org/2004/02/skos/core#exactMatch'), X2, Y2)",
       "answers": [
         "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
         "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
@@ -9735,46 +9725,46 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D3, iri('http://www.w3.org/2004/02/skos/core#broadMatch'), E3, F3)",
+      "goal": "rdf(Z2, iri('http://www.w3.org/2004/02/skos/core#broadMatch'), A3, B3)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(G3, iri('http://www.w3.org/2004/02/skos/core#narrowMatch'), H3, I3)",
+      "goal": "rdf(C3, iri('http://www.w3.org/2004/02/skos/core#narrowMatch'), D3, E3)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(J3, iri('http://www.w3.org/2004/02/skos/core#relatedMatch'), K3, L3)",
+      "goal": "rdf(F3, iri('http://www.w3.org/2004/02/skos/core#relatedMatch'), G3, H3)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), M3, 'default_graph')",
+      "goal": "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), I3, 'default_graph')",
       "answers": [
         "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('https://example.org/transport#travel'), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), M3, 'default_graph')",
+      "goal": "rdf(iri('https://example.org/transport#travel'), iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), I3, 'default_graph')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), N3, 'default_graph')",
+      "goal": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), J3, 'default_graph')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), N3, 'default_graph')",
+      "goal": "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), J3, 'default_graph')",
       "answers": [
         "rdf(iri('https://example.org/transport#activeTravel'), iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('https://example.org/transport#cycling'), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), O3, 'default_graph')",
+      "goal": "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), K3, 'default_graph')",
       "answers": [
         "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
         "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')",
@@ -9783,7 +9773,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), O3, 'default_graph')",
+      "goal": "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), K3, 'default_graph')",
       "answers": [
         "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
         "rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
@@ -9792,7 +9782,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), O3, 'default_graph')",
+      "goal": "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), K3, 'default_graph')",
       "answers": [
         "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')",
         "rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')",
@@ -9801,21 +9791,21 @@
     },
     {
       "@type": "CallTable",
-      "goal": "ent_graph(P3)",
+      "goal": "ent_graph(L3)",
       "answers": [
         "ent_graph('default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(Q3, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2004/02/skos/core#OrderedCollection'), R3)",
+      "goal": "rdf(M3, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2004/02/skos/core#OrderedCollection'), N3)",
       "answers": [
         "rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2004/02/skos/core#OrderedCollection'), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "sk_member(bnode('thesaurus-skos.ttl', 'list1'), S3, 'default_graph')",
+      "goal": "sk_member(bnode('thesaurus-skos.ttl', 'list1'), O3, 'default_graph')",
       "answers": [
         "sk_member(bnode('thesaurus-skos.ttl', 'list1'), iri('https://example.org/transport#cycling'), 'default_graph')",
         "sk_member(bnode('thesaurus-skos.ttl', 'list1'), iri('https://example.org/transport#walking'), 'default_graph')"
@@ -9823,7 +9813,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(T3, U3, V3, W3)",
+      "goal": "rdf(P3, Q3, R3, S3)",
       "answers": [
         "rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2000/01/rdf-schema#label'), literal('Cycling', lang('en')), 'default_graph')",
         "rdf(iri('https://example.org/transport#walking'), iri('http://www.w3.org/2004/02/skos/core#note'), literal('Travel on foot', lang('en')), 'default_graph')",
@@ -9988,7 +9978,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "sk_list(X3, Y3)",
+      "goal": "sk_list(T3, U3)",
       "answers": [
         "sk_list(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 'default_graph')",
         "sk_list(bnode('thesaurus-skos.ttl', 'list2'), 'default_graph')",
@@ -9997,57 +9987,57 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), Z3, 'default_graph')",
+      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), V3, 'default_graph')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(bnode('thesaurus-skos.ttl', 'list2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), Z3, 'default_graph')",
+      "goal": "rdf(bnode('thesaurus-skos.ttl', 'list2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), V3, 'default_graph')",
       "answers": [
         "rdf(bnode('thesaurus-skos.ttl', 'list2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/transport#walking'), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(bnode('thesaurus-skos.ttl', 'list1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), Z3, 'default_graph')",
+      "goal": "rdf(bnode('thesaurus-skos.ttl', 'list1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), V3, 'default_graph')",
       "answers": [
         "rdf(bnode('thesaurus-skos.ttl', 'list1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/transport#cycling'), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), A4, 'default_graph')",
+      "goal": "rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), W3, 'default_graph')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(bnode('thesaurus-skos.ttl', 'list2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), A4, 'default_graph')",
+      "goal": "rdf(bnode('thesaurus-skos.ttl', 'list2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), W3, 'default_graph')",
       "answers": [
         "rdf(bnode('thesaurus-skos.ttl', 'list2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "sk_member(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), B4, 'default_graph')",
+      "goal": "sk_member(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), X3, 'default_graph')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(bnode('thesaurus-skos.ttl', 'list1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), A4, 'default_graph')",
+      "goal": "rdf(bnode('thesaurus-skos.ttl', 'list1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), W3, 'default_graph')",
       "answers": [
         "rdf(bnode('thesaurus-skos.ttl', 'list1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), bnode('thesaurus-skos.ttl', 'list2'), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "sk_member(bnode('thesaurus-skos.ttl', 'list2'), B4, 'default_graph')",
+      "goal": "sk_member(bnode('thesaurus-skos.ttl', 'list2'), X3, 'default_graph')",
       "answers": [
         "sk_member(bnode('thesaurus-skos.ttl', 'list2'), iri('https://example.org/transport#walking'), 'default_graph')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(C4, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), D4, E4)",
+      "goal": "rdf(Y3, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), Z3, A4)",
       "answers": [
         "rdf(bnode('thesaurus-skos.ttl', 'list1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/transport#cycling'), 'default_graph')",
         "rdf(bnode('thesaurus-skos.ttl', 'list2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), iri('https://example.org/transport#walking'), 'default_graph')"

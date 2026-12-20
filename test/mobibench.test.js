@@ -1,5 +1,5 @@
 // The MobiBench runner decides entailment by containment under a mapping of
-// the conclusion's blank nodes, and an inconsistency by a reported conflict.
+// the conclusion's blank nodes, and an inconsistency by a halt on false.
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -28,7 +28,7 @@ export const tests = {
     assert.match(uncovered(closure, triples('<urn:a> <urn:q> <urn:c>.')), /urn:q/);
   },
 
-  'MobiBench cases run through OWL 2 RL, and a missing entailment or conflict fails'() {
+  'MobiBench cases run through OWL 2 RL, and a missing entailment or contradiction fails'() {
     const root = mirror([
       ['entailed', 'POSITIVE_ENTAILMENT', { 'premisegraph.ttl': '<urn:x> a <urn:A>. <urn:A> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:B>.',
         'conclusiongraph.ttl': '<urn:x> a <urn:B>.' }],
@@ -43,7 +43,7 @@ export const tests = {
       runMobibenchCase(cases.entailed);
       runMobibenchCase(cases.conflict);
       throwsMatching(() => runMobibenchCase(cases.unentailed), /conclusion not entailed/);
-      throwsMatching(() => runMobibenchCase(cases.consistent), /no conflict reported/);
+      throwsMatching(() => runMobibenchCase(cases.consistent), /no contradiction concluded/);
     } finally { rmSync(root, { recursive: true, force: true }); }
   },
 };

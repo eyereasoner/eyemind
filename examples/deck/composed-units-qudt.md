@@ -64,8 +64,8 @@ program, and the rules then normalize as for any catalog unit.
 ## What the proof establishes
 
 The saved proof is **checked** against the compiled LS program. It establishes
-the reported conclusions from the supplied data and rules. Validation and
-conflict reports are conclusions too; exit code 0 means evaluation completed.
+the reported conclusions from the supplied data and rules. Exit code 0 means
+evaluation completed.
 
 ## Try it
 

@@ -24,7 +24,7 @@ const key = (q) => q.map((t) => write(t)).join(' ');
 function evaluate(data, profiles = { shacl: true }, proof = false) {
   const loaded = loadInputs([[P + data, 'input.ttl']], null, profiles);
   const result = run(loaded.program, { proof, maxInferences: 1000000 });
-  return { loaded, result, quads: result.answers.map((a) => readTerm(a).args) };
+  return { loaded, result, quads: result.haltCode === null ? result.answers.map((a) => readTerm(a).args) : [] };
 }
 function includes(quads, expected) {
   const keys = new Set(quads.map(key));
@@ -51,11 +51,13 @@ export const tests = {
   },
 
   'OWL datatypes compare exact values and detect invalid integer range membership'() {
-    const { quads } = evaluate(':p a owl:FunctionalProperty; rdfs:range xsd:byte. :x :p "129"^^xsd:integer. ' +
-      ':left :value "01"^^xsd:integer. :right :value "1.0"^^xsd:decimal. ' +
+    const { quads } = evaluate(':left :value "01"^^xsd:integer. :right :value "1.0"^^xsd:decimal. ' +
       ':a owl:sameAs :b; :flag true. :b :flag "1"^^xsd:boolean.', { owl2rl: true });
-    assert.ok(quads.some(([, p, o]) => p.args?.[0].endsWith('/entailment#rule') && o.args[0] === 'dt-not-type'));
     includes(quads, ':left :value "1.0"^^xsd:decimal. :right :value "01"^^xsd:integer.');
+    const invalid = evaluate(':p a owl:FunctionalProperty; rdfs:range xsd:byte. :x :p "129"^^xsd:integer.', { owl2rl: true }, true).result;
+    assert.equal(invalid.haltCode, 65);
+    assert.equal(invalid.conclusions.at(-1), 'false');
+    assert.equal(invalid.proofReport.valid, true);
     const different = evaluate(':set a owl:AllDifferent; owl:distinctMembers (:a :b).', { owl2rl: true }).quads;
     includes(different, ':a owl:differentFrom :b. :b owl:differentFrom :a.');
   },

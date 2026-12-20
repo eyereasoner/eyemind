@@ -1,5 +1,5 @@
 # A catalog stores the same count with different numeric lexical forms.
-# With --owl2rl, their exact values agree and an out-of-range byte produces a conflict.
+# With --owl2rl, their exact values agree and an out-of-range byte concludes false.
 # This shows partial OWL 2 RL datatype reasoning and positive AllDifferent consequences.
 # Rule semantics: W3C OWL 2 Profiles, section 4.3.
 
