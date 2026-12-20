@@ -124,6 +124,113 @@ const spelling = (words) => words.map((t) => t.text).join(' ').replaceAll('_', '
 const ID = /^(?:[A-Z][0-9]*|(?!UK$)[A-Z][A-Z0-9_]{1,5})$/;
 const BARE_ID = /^[A-Z][0-9]*$/;
 
+// LE2's lists of values (language reference §18.1), and the lists of an
+// amount phrase (§18.4), whose values are amounts.
+const VALUE_LISTS = [[['any', 'of', 'the', 'following'], 'any'], [['none', 'of', 'the', 'following'], 'none'],
+  [['all', 'of', 'the', 'following'], 'all'], [['each', 'of', 'the', 'following'], 'all']];
+const LEAST = [[['the', 'least', 'of', 'the', 'following'], 'min'], [['the', 'greatest', 'of', 'the', 'following'], 'max']];
+// The places an amount phrase can fill: a sentence's last place of one of
+// these types.
+const AMOUNT_PLACE = /(?:^|\s)(?:amount|limit|excess|payment|benefit|sum|cost|price|value|fee|premium|deductible|reserve|total|settlement)s?$/i;
+// A token that stands for a term already made, such as a fresh variable.
+const valueToken = (value, line) => ({ text: '(…)', kind: 'value', value, line });
+
+// Words with commas between them, as one name.
+const commaName = (tokens) => tokens.length > 2 && tokens.some((t) => t.text === ',') &&
+  tokens.every((t, k) => t.kind === 'word' || t.kind === 'number' || t.text === ',' && k > 0 && k < tokens.length - 1 && tokens[k - 1].text !== ',');
+
+// The values of a list, one a line, without a final ";", ",", "; or" or
+// "; and", and without a marker such as (a), (iv) or a) before them.
+function listItems(tokens) {
+  const lines = [];
+  for (const t of tokens) {
+    if (t.bol || !lines.length) lines.push([]);
+    lines.at(-1).push(t);
+  }
+  const short = (t) => (t?.kind === 'word' || t?.kind === 'number') && t.text.length <= 4;
+  return lines.map((item) => {
+    if (item.length > 1 && isWord(item.at(-1), 'or', 'and') && [';', ','].includes(item.at(-2).text)) item = item.slice(0, -2);
+    while (item.length && [';', ','].includes(item.at(-1).text)) item = item.slice(0, -1);
+    if (item[0]?.text === '(' && short(item[1]) && item[2]?.text === ')') return item.slice(3);
+    if (short(item[0]) && item[1]?.text === ')') return item.slice(2);
+    return item;
+  }).filter((item) => item.length);
+}
+
+// LE2's amount phrases as the tokens of arithmetic: "A, up to L" (or "but
+// not more than L") is min(A, L), "A less D" max(A - D, 0), "A or B,
+// whichever is the less" min(A, B), and "the least of the following:", one
+// value a line, the min of the values. Each phrase acts on all before it.
+// Null when the tokens are no amount phrase.
+function amountFormula(tokens) {
+  const line = tokens[0]?.line ?? 0;
+  const token = (text, kind = 'punct', value) => ({ text, kind, line, indent: 0, bol: false, value });
+  const group = (part) => [token('('), ...part, token(')')];
+  const call = (name, a, b) => [token(name, 'word'), token('('), ...a, token(','), ...b, token(')')];
+  const trim = (part) => {
+    while (part.length && [',', ';'].includes(part.at(-1).text)) part = part.slice(0, -1);
+    return part;
+  };
+  const level = depths(tokens);
+  const modifier = (k) => {
+    if (level[k] !== 0) return null;
+    const comma = k > 0 && tokens[k - 1].text === ',';
+    if (comma && startsWith(tokens, ['whichever', 'is', 'the'], k)) {
+      const word = lower(tokens[k + 3] ?? {});
+      if (['less', 'lesser', 'lower'].includes(word)) return { op: 'min', length: 4 };
+      if (['greater', 'higher'].includes(word)) return { op: 'max', length: 4 };
+    }
+    // "less than" compares, and is never an amount phrase.
+    if (k > 0 && isWord(tokens[k], 'less') && !isWord(tokens[k + 1] ?? {}, 'than')) return { op: 'less', length: 1 };
+    if (comma && startsWith(tokens, ['up', 'to'], k)) return { op: 'up to', length: 2 };
+    if (comma && startsWith(tokens, ['but', 'not', 'more', 'than'], k)) return { op: 'up to', length: 4 };
+    return null;
+  };
+  let acc = null, alternatives = null, k;
+  const least = LEAST.find(([words]) => startsWith(tokens, words) && tokens[words.length]?.text === ':');
+  if (least) {
+    // The values are the lines below; a line that starts with a modifier
+    // ends them.
+    const start = least[0].length + 1;
+    k = tokens.findIndex((t, m) => m > start && t.bol && modifier(m));
+    if (k < 0) k = tokens.length;
+    const items = listItems(tokens.slice(start, k));
+    if (!items.length) return null;
+    acc = items.map(group).reduce((a, b) => call(least[1], a, b));
+  } else {
+    k = tokens.findIndex((t, m) => modifier(m));
+    if (k <= 0) return null;
+    // "A or B" waits for "whichever is the less".
+    const parts = [[]];
+    for (let m = 0; m < k; m++) {
+      if (level[m] === 0 && isWord(tokens[m], 'or')) parts.push([]);
+      else parts.at(-1).push(tokens[m]);
+    }
+    if (parts.map(trim).some((part) => !part.length)) return null;
+    if (parts.length === 1) acc = group(trim(parts[0]));
+    else alternatives = parts.map(trim);
+  }
+  // The modifiers, each with its operand up to the next one.
+  while (k < tokens.length) {
+    const found = modifier(k);
+    if (!found) return null;
+    let next = k + found.length;
+    while (next < tokens.length && !modifier(next)) next++;
+    const operand = trim(tokens.slice(k + found.length, next));
+    if (found.op === 'min' || found.op === 'max') {
+      if (!alternatives || operand.length) return null;
+      acc = alternatives.map(group).reduce((a, b) => call(found.op, a, b));
+      alternatives = null;
+    } else {
+      if (acc === null || !operand.length) return null;
+      acc = found.op === 'less' ? call('max', [...acc, token('-'), ...group(operand)], [token('0', 'number', 0n)])
+        : call('min', acc, group(operand));
+    }
+    k = next;
+  }
+  return alternatives ? null : acc;
+}
+
 // The variables of one clause, by the phrase that introduced them and by
 // their id. A scope can be saved and restored while conditions are tried.
 class Scope {
@@ -582,6 +689,15 @@ class Compiler {
   }
 
   conditionOnly(tokens, scope) {
+    const named = this.namedList(tokens, scope);
+    if (named) return named;
+    // An amount phrase sets the value of a variable, or of a sentence.
+    const amount = this.amount(tokens, scope, { condition: true });
+    if (amount) {
+      const line = tokens[0].line;
+      const goals = this.conditionOnly([valueToken(amount.variable, line), { text: '=', kind: 'punct', line }, ...amount.formula], scope);
+      return goals && (amount.sentence ? [...goals, this.relation(amount.sentence.name, amount.sentence.args)] : goals);
+    }
     const level = depths(tokens);
     const at = tokens.findIndex((t, i) => level[i] === 0 && t.kind === 'punct' && COMPARISONS.has(t.text));
     if (at > 0) {
@@ -605,6 +721,105 @@ class Compiler {
     if (!sentence) return null;
     if (sentence.builtin) return sentence.goals;
     return [this.relation(sentence.name, sentence.args)];
+  }
+
+  // "any of" or "none of" a named list, a constant: the sentence of a value
+  // of the list, or of none of them.
+  namedList(tokens, scope) {
+    if (this.dutch || this.locale || !this.constants?.size) return null;
+    const at = tokens.findIndex((t, k) => k > 0 && isWord(t, 'any', 'none') && isWord(tokens[k + 1] ?? {}, 'of'));
+    if (at < 0) return null;
+    const list = this.constants.get(tokens.slice(at + 2).map((t) => t.text.toLowerCase()).join(' '));
+    if (list !== EMPTY && !(list instanceof Struct && list.name === '.')) return null;
+    const value = new Var(`L${this.lists = (this.lists ?? 0) + 1}_`);
+    const goals = this.conditionOnly([...tokens.slice(0, at), valueToken(value, tokens[at].line)], scope);
+    if (!goals) return null;
+    const positive = [...goals, this.helper('le:member', value, list)];
+    return isWord(tokens[at], 'none') ? [st('not', conjunction(positive))] : positive;
+  }
+
+  // An amount phrase as the value of a sentence: { sentence, variable,
+  // formula }, where the formula is the tokens of the arithmetic that sets
+  // the variable. In a condition, an id before "is" takes the value itself.
+  amount(tokens, scope, { data = false, condition = false } = {}) {
+    if (this.dutch || this.locale) return null;
+    const level = depths(tokens);
+    const k = tokens.findIndex((t, m) => m > 0 && level[m] === 0 && isWord(t, 'is') && amountFormula(tokens.slice(m + 1)));
+    if (k < 0) return null;
+    const formula = amountFormula(tokens.slice(k + 1)), prefix = tokens.slice(0, k);
+    const named = condition && prefix.length === 1 ? scope.findBare(prefix) : undefined;
+    if (named) return { variable: named, formula };
+    const variable = new Var(`A${this.amounts = (this.amounts ?? 0) + 1}_`);
+    const saved = scope.save();
+    const sentence = this.sentenceOf([...prefix, tokens[k], valueToken(variable, tokens[k].line)], scope, { data, condition });
+    const template = sentence && !sentence.builtin && this.templates.find((t) => t.name === sentence.name && t.arity === sentence.args.length);
+    const place = template?.parts.filter((p) => p.place).at(-1);
+    if (place && sentence.args.at(-1) === variable && AMOUNT_PLACE.test(place.name)) return { sentence, variable, formula };
+    scope.restore(saved);
+    return null;
+  }
+
+  // LE2's list of values: a stem, "any of the following:" (or none of, all
+  // of, each of) and one value a line, each completing the stem's sentence.
+  // An amount list, "the least of the following:", is one condition.
+  // Entries, or null when the tokens hold no list.
+  valueList(tokens, scope) {
+    if (this.dutch || this.locale) return null;
+    if (findWords(tokens, LEAST.map(([words]) => words))) {
+      const goals = this.condition(tokens, scope);
+      if (!goals) this.error(`no template matches "${phrase(tokens)}"`, tokens[0].line);
+      return [{ goals }];
+    }
+    const found = findWords(tokens, VALUE_LISTS.map(([words]) => words));
+    if (!found || found.at === 0 || tokens[found.at + found.words.length]?.text !== ':') return null;
+    const mode = VALUE_LISTS.find(([words]) => words === found.words)[1];
+    const items = listItems(tokens.slice(found.at + found.words.length + 1));
+    if (!items.length) this.error(`"${found.words.join(' ')}:" needs a value on each line below it`, tokens[found.at].line);
+    // The stem starts after a connective when conditions share its line.
+    const level = depths(tokens);
+    const starts = [0, ...tokens.flatMap((t, k) => k < found.at && level[k] === 0 && this.connective(t) ? [k + 1] : []).reverse()];
+    for (const start of starts) {
+      const saved = scope.save();
+      const before = start ? this.split(tokens.slice(0, start - 1), scope) : [];
+      const stem = tokens.slice(start, found.at);
+      const alternatives = before && items.map((item) => this.condition([...stem, ...item], scope));
+      if (alternatives?.every(Boolean)) {
+        const any = this.join(alternatives, 'or');
+        const goals = mode === 'all' ? alternatives.flat() : mode === 'none' ? [st('not', conjunction(any))] : any;
+        if (!before.length) return [{ goals }];
+        return [...before, { op: this.connective(tokens[start - 1]), indent: tokens[start - 1].indent, goals }];
+      }
+      scope.restore(saved);
+    }
+    this.error(`no template matches "${phrase([...tokens.slice(0, found.at), ...items[0]])}"`, tokens[0].line);
+  }
+
+  // A section's conditions as one rule reads them: "a loss" is the loss of
+  // the rule's head when its head has one.
+  sharedConditions(tokens, scope) {
+    return tokens.map((t, k) => {
+      if (!isWord(t, 'a', 'an')) return t;
+      const noun = tokens.slice(k + 1, k + 7);
+      for (let n = noun.length; n > 0; n--) {
+        if (noun.slice(0, n).every((w) => w.kind === 'word') && scope.find(noun.slice(0, n))) return { ...t, text: 'the' };
+      }
+      return t;
+    });
+  }
+
+  // The negations that the write-backs of a labelled rule add to it, each
+  // with the write-backs that limit that write-back inside it; null when a
+  // write-back without conditions removes the rule.
+  limits(label, writebacks, scope) {
+    const goals = [];
+    for (const { label: own, conditions } of writebacks.get(label) ?? []) {
+      if (!conditions) return null;
+      const read = this.body(conditions, scope);
+      const inner = own === null ? [] : this.limits(own, writebacks, scope);
+      if (inner === null) continue; // a removed write-back limits nothing
+      goals.push(st('not', conjunction([...read, ...inner])));
+    }
+    return goals;
   }
 
   // A condition without its inline negation, or null when it has none.
@@ -651,6 +866,9 @@ class Compiler {
           }
           if (value === null && place.expr) value = this.expression(fill, scope);
           else if (value === null) value = this.term(fill, scope, { type: place.type });
+          // A value with commas in it, "land, lawns, or animals", is one name
+          // when it ends the sentence, as LE2 reads a value of a list.
+          if (value === null && i === places.length - 1 && template.parts.at(-1) === place && commaName(fill)) value = phrase(fill);
           if (value !== null) args.push(value);
         }
         if (args.length === fills.length) {
@@ -751,6 +969,14 @@ class Compiler {
         for (let m = i + 1; m < k; m++) {
           if (this.connective(tokens[m - 1]) && (wordsAt(tokens, this.negations, m) ||
               wordsAt(tokens, this.universals, m) || this.aggregateAt(tokens, m))) { cut = m - 1; break; }
+        }
+        const listed = this.valueList(tokens.slice(i, cut), scope);
+        if (listed) {
+          listed[0].op = op; listed[0].indent = indent;
+          entries.push(...listed);
+          i = cut;
+          if (i < tokens.length) { op = this.connective(tokens[i]); indent = tokens[i].indent; i++; }
+          continue;
         }
         // "C according to S" proves C from the evidence admissible under S.
         // When a template's own words say "according to", the whole segment
@@ -1206,7 +1432,9 @@ function sections(tokens, file, dutch, locale) {
   const textOf = dutch ? ['de', 'tekst', 'van'] : ['the', 'text', 'of'], textAt = dutch ? ['staat', 'op'] : ['is', 'at'];
   const withProvenance = words?.withProvenance[0] ?? (dutch ? ['met', 'herkomst'] : ['with', 'provenance']);
   const out = [];
-  let i = 0, section = null, label = null, part = 'main';
+  // The conditions of a section, "section NAME applies where: C.", which
+  // the rules of the section share up to the next section marker.
+  let i = 0, section = null, label = null, part = 'main', shared = null;
   const colon = (from) => {
     for (let k = from; k < tokens.length && tokens[k].kind !== 'stop' && tokens[k].kind !== 'end'; k++) if (tokens[k].text === ':') return k;
     return -1;
@@ -1246,6 +1474,7 @@ function sections(tokens, file, dutch, locale) {
     const states = contract && colon(i) > 0 && ends(words?.states ?? [['states', 'that']], colon(i));
     if (states) {
       section = { kind: 'kb', name: tokens.slice(i + contract.length, colon(i) - states.length).map((t) => t.text).join(' ') };
+      shared = null;
       i = colon(i) + 1;
       continue;
     }
@@ -1272,6 +1501,7 @@ function sections(tokens, file, dutch, locale) {
       const inclusion = at > 0 && ends(includes, at);
       if (!inclusion) error(`expected "${kb.join(' ')} ${dutch ? 'NAAM' : 'NAME'} ${includes[0].join(' ')}:"`, line);
       section = { kind: 'kb', name: tokens.slice(i + kb.length, at - inclusion.length).map((t) => t.text).join(' ') };
+      shared = null;
       i = at + 1;
       continue;
     }
@@ -1311,13 +1541,25 @@ function sections(tokens, file, dutch, locale) {
       i++;
       continue;
     }
-    if (isWord(tokens[i], ...(words?.section.flat() ?? ['section'])) && tokens[i].bol && colon(i) > 0 && isWord(tokens[colon(i) - 1], ...copula)) {
+    const sectionWord = isWord(tokens[i], ...(words?.section.flat() ?? ['section'])) && tokens[i].bol && colon(i) > 0;
+    if (sectionWord && !dutch && !locale && colon(i) > i + 3 && startsWith(tokens, ['applies', 'where'], colon(i) - 2)) {
+      part = tokens.slice(i + 1, colon(i) - 2).map((t) => t.text).join(' ');
+      let end = colon(i) + 1;
+      while (tokens[end].kind !== 'stop' && tokens[end].kind !== 'end') end++;
+      shared = tokens.slice(colon(i) + 1, end);
+      if (!shared.length || tokens[end].kind === 'end') error(`section ${part} needs its conditions after "applies where:", ended by a full stop`, line);
+      i = end + 1;
+      continue;
+    }
+    if (sectionWord && isWord(tokens[colon(i) - 1], ...copula)) {
       part = tokens.slice(i + 1, colon(i) - 1).map((t) => t.text).join(' ');
+      shared = null;
       i = colon(i) + 1;
       continue;
     }
     if (startsWith(tokens, ['the', 'annexes', 'to', 'the'], i) && colon(i) > 0 && isWord(tokens[colon(i) - 1], 'are')) {
       part = 'annexes';
+      shared = null;
       i = colon(i) + 1;
       continue;
     }
@@ -1387,7 +1629,7 @@ function sections(tokens, file, dutch, locale) {
         source = according ?? document ?? source;
       }
       // A rule's label and section, which LE2's system predicates report.
-      Object.assign(fact, { label, part, source });
+      Object.assign(fact, { label, part, source, shared: section.kind === 'kb' ? shared : null });
       const sentence_ = fact;
       label = null;
       out.push([{ kb: 'clause', ontology: 'ontology clause' }[section.kind] ?? 'scenario clause', section.name ?? null, sentence_, line]);
@@ -1668,6 +1910,14 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
       if (synonym) { declare(addition.slice(synonym.length), error, template); continue; }
       const opposite = wordsAt(addition, locale?.words.opposite ?? [[dutch ? 'tegengestelde' : 'opposite']]);
       if (opposite) { template.opposite = declare(addition.slice(opposite.length + (addition[opposite.length]?.text === ':' ? 1 : 0)), error); continue; }
+      // "; chain of: BASE": the template holds along a chain of BASE's
+      // sentences, the thing first and the cause second.
+      if (!dutch && !locale && startsWith(addition, ['chain', 'of'])) {
+        const base = declare(addition.slice(addition[2]?.text === ':' ? 3 : 2), error);
+        if (template.arity !== 2 || base.arity !== 2) error('"; chain of:" joins two templates of two places each, the thing first and its cause second');
+        template.chain = { base, line, file };
+        continue;
+      }
       error(`the template addition "; ${phrase(addition)}" belongs to Logical English 2 and is not supported`);
     }
   }
@@ -1741,12 +1991,50 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
     const [, , , line, file] = items.find((item) => item[0] === 'scenario' && item[1] === name);
     emit('fact', st(SCENARIO, name), [], line, file);
   }
+  // The two rules a chain template stands for: a direct link, and a link
+  // followed by the rest of the chain.
+  for (const template of templates.filter((t) => t.chain)) {
+    const { base, line, file } = template.chain, S = new Var('Scenario');
+    const [X, Y, Z] = ['X', 'Y', 'Z'].map((name) => new Var(name));
+    const of = (t, a, b) => threaded ? st(t.name, S, a, b) : st(t.name, a, b);
+    const guard = () => ({ counter: { n: 0 }, scenario: threaded ? S : null, rule: true });
+    emit('backward', of(template, X, Y), [of(base, X, Y)], line, file, guard());
+    emit('backward', of(template, X, Y), [of(base, X, Z), of(template, Z, Y)], line, file, guard());
+  }
+  // LE2's write-backs, "rule L does not apply if C.": each limits the rule
+  // labelled L, which then holds only where C does not. Without conditions,
+  // the rule never applies. A write-back with a label of its own can be
+  // limited in turn.
+  const writebacks = new Map(), labels = new Set();
+  const ruleWords = words?.rule.flat() ?? [dutch ? 'regel' : 'rule'];
+  for (const [kind, , tokens, line, file] of items) {
+    if (kind !== 'clause') continue;
+    if (tokens.label !== null) labels.add(tokens.label);
+    const does = indexOfWords(tokens, ['does', 'not', 'apply']);
+    if (dutch || locale || !isWord(tokens[0], ...ruleWords) || does < 2 ||
+        !tokens.slice(1, does).every((t) => t.kind === 'word' || t.kind === 'number')) continue;
+    const after = tokens.slice(does + 3);
+    if (after.length && (after.length === 1 || !isWord(after[0], ...ifWords))) {
+      languageError(file, line, dutch, 'a write-back is written "rule NAME does not apply if CONDITIONS." or "rule NAME does not apply."', locale);
+    }
+    const target = tokens.slice(1, does).map((t) => t.text).join(' ');
+    tokens.writeback = target;
+    if (!writebacks.has(target)) writebacks.set(target, []);
+    writebacks.get(target).push({ label: tokens.label, conditions: after.length ? after.slice(1) : null, line, file });
+  }
+  const cycle = (label, path) => path.includes(label) ||
+    (writebacks.get(label) ?? []).some((limit) => limit.label !== null && cycle(limit.label, [...path, label]));
+  for (const [target, [{ line, file }]] of writebacks) {
+    if (!labels.has(target)) languageError(file, line, dutch, `the write-back names rule ${target}, but no rule has that label`, locale);
+    if (cycle(target, [])) languageError(file, line, dutch, `write-backs limit each other in a cycle through rule ${target}`, locale);
+  }
   // An ontology's kinds are transitive: what is a b is a c when the ontology
   // says that b is a c. One rule per such fact keeps the dependencies of
   // rules that negate other kinds apart.
   const kinds = [], witnessed = { n: 0 };
   for (let [kind, name, tokens, line, file] of items) {
     if (kind === 'template' || kind === 'scenario' || kind === 'constant' || kind === 'prefix' || kind === 'property') continue;
+    if (tokens.writeback) continue;
     const compiler = new Compiler(file, templates, dutch, locale);
     compiler.constants = constants;
     compiler.prefixes = prefixes;
@@ -1907,13 +2195,17 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
     if (kind === 'ontology clause' && ifAt < 0 && isWord(headTokens[0], ...(locale?.articles ?? (dutch ? ['een'] : ['a', 'an']))) &&
         !isWord(headTokens[1] ?? {}, ...copula)) headTokens = headTokens.slice(1);
     if (!headTokens.length) compiler.error(`a rule needs a conclusion before "${tokens[ifAt].text}"`, line);
+    // The conditions of the rule's section, if it has any.
+    const shared = kind === 'clause' ? tokens.shared ?? null : null;
     // In a fact, an id that no phrase introduces is a name, as in Q1.
-    compiler.fact = ifAt < 0;
+    compiler.fact = ifAt < 0 && !shared;
     if (reviewLe && !dutch && !locale && ifAt >= 0) {
       compiler.reviewing = true;
       compiler.sentence = tokens;
     }
-    let head = compiler.sentenceOf(headTokens, scope, { data: true });
+    // A value that is an amount phrase is calculated after the conditions.
+    const amount = compiler.amount(headTokens, scope, { data: true });
+    let head = amount ? amount.sentence : compiler.sentenceOf(headTokens, scope, { data: true });
     // A scenario may state "A is B" with no template for it, as LE2 accepts;
     // it is a fact of the relation le_is.
     const isAt = headTokens.findIndex((t) => isWord(t, ...copula));
@@ -1926,12 +2218,16 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
       if (builtin?.builtin) compiler.error(`"${phrase(headTokens)}" is a built-in condition and cannot be concluded`, line);
       compiler.error(`no template matches "${phrase(headTokens)}"`, line);
     }
-    if (ifAt < 0) head = { ...head, args: compiler.witnesses(head.args, scope.pre, scope) };
+    // A fact becomes a rule with its section's conditions, the negations of
+    // its write-backs, or the calculation of its amount.
+    const limited = compiler.label !== null && writebacks.has(compiler.label);
+    const asRule = ifAt >= 0 || shared !== null || limited || amount !== null;
+    if (!asRule) head = { ...head, args: compiler.witnesses(head.args, scope.pre, scope) };
     let headTerm = compiler.relation(head.name, head.args);
     // A function in the conclusion is asked after the conditions.
     const headCalls = scope.pre.splice(0);
     if (kind === 'ontology clause' && ifAt < 0 && head.name === 'is_a' && head.args.every((arg) => isGround(arg))) kinds.push({ term: headTerm, line, file });
-    if (ifAt < 0) {
+    if (!asRule) {
       // A ground fact of the knowledge base is stated in every scenario.
       if (compiler.scenario instanceof Var && !headCalls.length && head.args.every((arg) => isGround(arg))) {
         for (const scenario of scenarios) {
@@ -1949,12 +2245,26 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
       continue;
     }
     if (ifAt === tokens.length - 1) compiler.error(`a rule needs conditions after "${tokens[ifAt].text}"`, line);
-    // LE1 also writes "if" followed by a leading "and". A single capital
-    // such as Spanish Y can start the condition as a variable.
-    const firstCondition = tokens[ifAt + 1];
-    const leadingAnd = !BARE_ID.test(firstCondition.text) && compiler.connective(firstCondition) === 'and';
-    const goals = firstCondition.text === ':' ? compiler.numbered(tokens.slice(ifAt + 2), scope)
-      : compiler.body(tokens.slice(ifAt + (leadingAnd ? 2 : 1)), scope);
+    // A section's conditions come after the head, before the rule's own.
+    const goals = shared ? compiler.body(compiler.sharedConditions(shared, scope), scope) : [];
+    if (ifAt >= 0) {
+      // LE1 also writes "if" followed by a leading "and". A single capital
+      // such as Spanish Y can start the condition as a variable.
+      const firstCondition = tokens[ifAt + 1];
+      const leadingAnd = !BARE_ID.test(firstCondition.text) && compiler.connective(firstCondition) === 'and';
+      goals.push(...(firstCondition.text === ':' ? compiler.numbered(tokens.slice(ifAt + 2), scope)
+        : compiler.body(tokens.slice(ifAt + (leadingAnd ? 2 : 1)), scope)));
+    }
+    if (amount) {
+      const set = compiler.condition([valueToken(amount.variable, line), { text: '=', kind: 'punct', line }, ...amount.formula], scope);
+      if (!set) compiler.error(`no amount can be calculated from "${phrase(headTokens)}"`, line);
+      goals.push(...set);
+    }
+    if (limited) {
+      const limits = compiler.limits(compiler.label, writebacks, scope);
+      if (limits === null) continue; // a write-back without conditions removes the rule
+      goals.push(...limits);
+    }
     if (compiler.sentence) reviewRule(tokens, scope, onlyIf ? null : headTerm, headTokens.length, [...goals, ...headCalls], file, warnings);
     if (onlyIf) {
       const template = templates.find((t) => t.name === head.name && t.arity === head.args.length && t.opposite);

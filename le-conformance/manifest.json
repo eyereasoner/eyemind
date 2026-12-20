@@ -6,8 +6,8 @@
   },
   {
     "file": "03-templates.js",
-    "spec": "LE-SPEC.3, LE-SPEC.4, LE-SPEC.17",
-    "topic": "Templates and their declarations"
+    "spec": "LE-SPEC.3, LE-SPEC.4, LE-SPEC.14, LE-SPEC.17",
+    "topic": "Templates, their declarations and chain templates"
   },
   {
     "file": "04-sentences.js",
@@ -16,8 +16,8 @@
   },
   {
     "file": "05-facts-and-rules.js",
-    "spec": "LE-SPEC.5",
-    "topic": "Facts and rules, conditions, collections and lists"
+    "spec": "LE-SPEC.4, LE-SPEC.5, LE-SPEC.5.1, LE-SPEC.5.2, LE-SPEC.5.3, LE-SPEC.5.4",
+    "topic": "Facts and rules, conditions, collections, lists, sections, write-backs and amounts"
   },
   {
     "file": "06-functions.js",

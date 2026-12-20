@@ -49,9 +49,9 @@
   },
   "le": {
     "source": "https://github.com/LogicalContractsOrg/LogicalEnglish2",
-    "revision": "031212ccd89582fea6dde74d69ffc2abeafbb335",
+    "revision": "50c1e06956dc70723b96527d4480f14af7985c7f",
     "path": "examples/moreExamples",
-    "cases": 81
+    "cases": 87
   },
   "rdfm": {
     "source": "https://github.com/w3c-cg/rsp",

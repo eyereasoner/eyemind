@@ -24,6 +24,10 @@ Related specifications: [Logic Script](https://eyereasoner.github.io/eyemind/LS-
 - [3. Templates](#3-templates)
 - [4. Sentences](#4-sentences)
 - [5. Facts and Rules](#5-facts-and-rules)
+  - [5.1 Lists of values](#51-lists-of-values)
+  - [5.2 Conditions of a section](#52-conditions-of-a-section)
+  - [5.3 Write-backs](#53-write-backs)
+  - [5.4 Amount phrases](#54-amount-phrases)
 - [6. Functions](#6-functions)
 - [7. Negation](#7-negation)
 - [8. Embedded Prolog](#8-embedded-prolog)
@@ -163,7 +167,8 @@ A document is a sequence of sections, each starting with a header that ends in
 | `the prefixes are:` | eyemind's prefixes of IRIs, one sentence each: `ex is https://example.org/.` See [RDF data](#13-rdf-data). |
 | `the RDF properties are:` | eyemind's templates of RDF properties, one sentence each. See [RDF data](#13-rdf-data). |
 
-Section markers (`section NAME is:`, `the annexes to the contract are:`) and
+Section markers (`section NAME is:`, `section NAME applies where:` of
+[Section 5.2](#52-conditions-of-a-section), `the annexes to the contract are:`) and
 labels (`rule NAME:`) name sections and rules for the system predicates of
 [Embedded Prolog](#8-embedded-prolog). Sections may come in any order, a
 template may be used before its declaration, and several `.le` files are read
@@ -256,9 +261,26 @@ LE2's additions follow a template after `;`:
 | `; judged`, `; open textured`, `; evaluative` | Marks the template as assumable and as eligible for changes in [flip queries](#12-flip-queries). |
 | `; undefined`, `; scenario element` | Marks the template as eligible for changes in [flip queries](#12-flip-queries). |
 | `; memorable`, `; memoised`, `; memoized`, `; cached`, `; one value`, `; single valued`, `; image ...` | Accepted annotations with no effect on answers. |
+| `; chain of: TEMPLATE` | The template holds along a chain of TEMPLATE's sentences. |
 
 Other additions, such as `; prepositional` and `; via service NAME`, are
 errors.
+
+A chain template and its base both have two places, the thing first and its
+cause, or the next thing of the chain, second; other arities are an error. The
+addition declares the base if no template does. With C the template's relation
+and B the base's,
+
+```text
+the templates are:
+    *an event* is caused directly by *an event*.
+    *an event* is caused directly or indirectly by *an event*; chain of: *an event* is caused directly by *an event*.
+```
+
+stands for the two rules `C(X, Y) if B(X, Y)` and
+`C(X, Y) if B(X, Z) and C(Z, Y)`, as in LE2. They are recursive, so they reach
+their fixpoint ([Section 14](#14-compilation-to-ls)), and a cycle in the facts
+ends.
 
 ## 4. Sentences
 
@@ -313,6 +335,9 @@ The tokens in a place are a term:
 - Other words are a name as written, such as `Socrates` or `cash at bank`.
   After its first word, a name may hold words in brackets, as in
   `Core Statistical Areas (Branch)`; other brackets make a formula.
+- In the last place of a sentence, words with commas between them are one
+  name, written with the commas, when no other reading of the place fits:
+  `the kind of field 3 is land, lawns, or animals.`
 
 In a `that` place, a sentence is a term: its template's relation with its
 arguments, as data.
@@ -434,6 +459,127 @@ An aggregate collects one value per solution of its conditions, so a value
 found twice counts twice. Numeric aggregates sort the values in Logic Script's
 standard order; list collections keep search order. The result phrase is the
 phrase before `is the` or `is a collection of`, after any connective.
+
+### 5.1 Lists of values
+
+A condition whose sentence ends with `any of the following:`,
+`none of the following:`, `all of the following:` or
+`each of the following:`, followed by one value a line, is a list of values,
+as in LE2:
+
+```text
+we will pay for a loss
+    if the loss is caused by any of the following:
+        fire;
+        storm; or
+        escape of water
+    and it is not the case that
+        the loss is excluded.
+```
+
+Each value completes the sentence before the phrase. A value is its line
+without a final `;`, `,`, `; or` or `; and`, and without a marker `(a)`,
+`(1)`, `(iv)` or `a)` of up to four characters before it; its commas and its
+`or` stay in it. `any of` is the completed sentences joined by `or`,
+`none of` the negation of that disjunction, and `all of` and `each of` the
+completed sentences joined by `and`. When conditions before the sentence share
+its line, the sentence starts after the last connective that lets every
+completed sentence match. A list with no value is an error.
+
+A constant whose value is a list ([Section 4](#4-sentences)) is a named list:
+`the loss is caused by any of the named perils` is the sentence with a fresh
+variable in the place of the phrase, and `member(V, LIST)`; `none of` denies
+that conjunction. A phrase `any of` or `none of` that names no list constant
+is read as words.
+
+### 5.2 Conditions of a section
+
+`section NAME applies where: CONDITIONS.` names a section, as
+`section NAME is:` does ([Section 2](#2-documents)), and gives conditions that
+every rule and fact of the section shares, up to the next section marker or
+knowledge base:
+
+```text
+section buildings applies where:
+    a loss is to a property
+    and the property is part of the buildings.
+
+a loss is a buildings loss.
+
+a loss is excluded if the loss is caused gradually.
+```
+
+A rule reads the section's conditions after its conclusion and before its own
+conditions, so its conditions can refer to their variables (`the property`).
+In the section's conditions, `a` or `an` followed by the words of a variable
+of the rule's conclusion refers to that variable; other phrases with `a` or
+`an` introduce variables, as anywhere. A fact of the section becomes a rule
+with the section's conditions. Write-backs ([Section 5.3](#53-write-backs))
+do not take them. A section without conditions is an error.
+
+### 5.3 Write-backs
+
+A write-back, `rule NAME does not apply if CONDITIONS.`, limits the rule
+labelled `NAME` (`rule NAME:`, [Section 2](#2-documents)): that rule's
+conditions are followed by `it is not the case that CONDITIONS`, as in LE2.
+The write-back's conditions are read in the limited rule, after its own, so
+`the property` refers to that rule's variable.
+
+```text
+rule vehicles:
+a claim is excluded if
+    the claim concerns a property
+    and the property is a vehicle.
+
+rule farm_vehicles:
+rule vehicles does not apply if
+    it is not the case that the property is licensed for public roads.
+```
+
+A labelled write-back can be limited in turn: the conditions of a write-back
+that limits it go inside the negation it adds, after its own conditions.
+`rule NAME does not apply.` removes the rule `NAME`, and a removed write-back
+limits nothing. A labelled fact that a write-back limits becomes a rule with
+the write-back's negation. A write-back that names no labelled rule, and
+write-backs that limit each other in a cycle, are errors.
+
+### 5.4 Amount phrases
+
+An amount phrase is the value of a sentence whose last place has a type that
+ends in `amount`, `limit`, `excess`, `payment`, `benefit`, `sum`, `cost`,
+`price`, `value`, `fee`, `premium`, `deductible`, `reserve`, `total` or
+`settlement` (with or without `s`), in a rule's conclusion, a fact or a
+condition; in a condition it can also follow `is` after the id of a variable:
+`P is the market value of the item less the excess`. It is read after the
+first `is` of the sentence and builds a formula
+([Section 9](#9-arithmetic-comparisons-and-built-in-templates)), each phrase
+acting on all before it:
+
+| Phrase | Formula |
+| --- | --- |
+| `A, up to L`, `A, but not more than L` | `min(A, L)` |
+| `A less D`, `A, less D` | `max(A - D, 0)` |
+| `A or B, whichever is the less` (`the lesser`, `the lower`) | `min(A, B)` |
+| `A or B, whichever is the greater` (`the higher`) | `max(A, B)` |
+| `the least of the following:` (`the greatest`), one value a line | the `min` (`max`) of the values |
+
+`less` followed by `than` is no phrase, and an `or` that no `whichever` follows
+makes the value no amount phrase. The values of `the least of the following:`
+are read as the values of a list ([Section 5.1](#51-lists-of-values)); a line
+that starts with a phrase ends them and applies to their result. The
+operands are formulas or terms, so they can call functions:
+
+```text
+the settlement of a claim is
+    the cost of repair of the item or the market value of the item, whichever is the less,
+    less the excess,
+    up to the single article limit
+if the claim is for an item.
+```
+
+concludes `the settlement of a claim is A`, with `A` set after the rule's
+conditions by `A = min(max(min(the cost of repair of the item, the market value of the item) - the excess, 0), the single article limit)`.
+A fact with an amount phrase becomes such a rule.
 
 ## 6. Functions
 

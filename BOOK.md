@@ -797,9 +797,14 @@ program that names its individuals gets the same answers in both.
 eyemind also reads what Logical English 2 adds to the shared core:
 constants and functions; included files and web addresses; Prolog
 resources and embedded Prolog goals; rule labels; numbered and grouped
-conditions; `only if` rules; the template additions `synonym` and
-`opposite`; provenance, with proofs scoped to their sources; abduction,
-with negation and integrity constraints; and flip queries. It reports LPS,
+conditions; `only if` rules; the template additions `synonym`,
+`opposite` and `chain of`; provenance, with proofs scoped to their
+sources; abduction, with negation and integrity constraints; and flip
+queries. It also reads the constructs of insurance and legal wordings:
+a list after `any of the following:`, conditions that a whole section
+shares, a write-back (`rule wet does not apply if ...`) that limits the
+rule it names, and amounts such as `the cost or the value, whichever is
+the less, less the excess, up to the limit`. It reports LPS,
 s(CASP), decision tables and services as unsupported. The Logical English
 conformance suite also runs in the browser.
 [Logical English conformance](https://eyereasoner.github.io/eyemind/le-conformance/)

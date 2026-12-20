@@ -1,6 +1,6 @@
 # Logical English conformance suite
 
-These 676 black-box cases test the LE dialects described by the
+These 688 black-box cases test the LE dialects described by the
 [Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC).
 Each case gives the adapter its LE input and compares the output and exit code
 with the expected result. The adapter may translate the command line to any
@@ -26,9 +26,9 @@ its own runner and manifest.
 | File | Reference | Cases | What it tests |
 | --- | --- | ---: | --- |
 | [02-documents.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/02-documents.js) | LE-SPEC.2, LE-SPEC.4, LE-SPEC.8, LE-SPEC.15 | 24 | Documents, sections, target languages and their first sentences |
-| [03-templates.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/03-templates.js) | LE-SPEC.3, LE-SPEC.4, LE-SPEC.17 | 8 | Templates and their declarations |
+| [03-templates.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/03-templates.js) | LE-SPEC.3, LE-SPEC.4, LE-SPEC.14, LE-SPEC.17 | 10 | Templates, their declarations and chain templates |
 | [04-sentences.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/04-sentences.js) | LE-SPEC.4, LE-SPEC.5, LE-SPEC.7, LE-SPEC.9 | 59 | Sentences, names, articles and variables |
-| [05-facts-and-rules.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/05-facts-and-rules.js) | LE-SPEC.5 | 147 | Facts and rules, conditions, collections and lists |
+| [05-facts-and-rules.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/05-facts-and-rules.js) | LE-SPEC.4, LE-SPEC.5, LE-SPEC.5.1, LE-SPEC.5.2, LE-SPEC.5.3, LE-SPEC.5.4 | 157 | Facts and rules, conditions, collections, lists, sections, write-backs and amounts |
 | [06-functions.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/06-functions.js) | LE-SPEC.6 | 4 | Functions |
 | [07-negation.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/07-negation.js) | LE-SPEC.7 | 5 | Negation |
 | [08-embedded-prolog.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/08-embedded-prolog.js) | LE-SPEC.8 | 1 | Embedded Prolog |

@@ -1036,4 +1036,76 @@ ex:third ex:quotes {
       assert.match(errorOf(() => compile(text)), pattern, text);
     }
   },
+  'the constructs of policy wordings read as their long forms, and their proofs check'() {
+    const loaded = compile(`the constants are:
+    the excess is 100.
+    the named perils is [fire, storm].
+the templates are:
+    *a loss* is caused by *a cause*.
+    *a loss* is to *a property*.
+    *a property* is part of the buildings.
+    *a loss* is covered.
+    *a loss* is excluded.
+    *a loss* is unusual.
+    *an event* is caused directly by *an event*.
+    *an event* is caused directly or indirectly by *an event*; chain of: *an event* is caused directly by *an event*.
+the functions are:
+    the market value of *a loss* is *an amount*.
+    the payment for *a loss* is *an amount*.
+the knowledge base wordings includes:
+loss1 is to house1.
+loss2 is to house1.
+loss3 is to car3.
+house1 is part of the buildings.
+loss1 is caused by escape of water.
+loss2 is caused by meteorite.
+loss3 is caused by fire.
+the market value of loss1 is 700.
+the market value of loss2 is 50.
+quake1 is caused directly by fault1.
+loss1 is caused directly by quake1.
+a loss is unusual if the loss is caused by a cause and the loss is caused by none of the named perils.
+rule wet:
+a loss is excluded if the loss is caused by escape of water.
+rule quakes:
+rule wet does not apply if the loss is caused directly or indirectly by fault1.
+section buildings applies where:
+    a loss is to a property
+    and the property is part of the buildings.
+a loss is covered
+    if the loss is caused by any of the following:
+        (a) fire;
+        (b) escape of water; or
+        (c) meteorite.
+the payment for a loss is the market value of the loss less the excess, up to 500.
+query covered is: which loss is covered.
+query excluded is: which loss is excluded.
+query unusual is: which loss is unusual.
+query paid is: the payment for which loss is which amount.
+`);
+    const result = run(loaded.program, { proof: true });
+    assert.deepEqual(writeLe(result, loaded).split('\n').filter((line) => line && !line.startsWith('%')).sort(), [
+      'loss1 is covered.', 'loss1 is unusual.', 'loss2 is covered.', 'loss2 is unusual.',
+      'the payment for loss1 is 500.', 'the payment for loss2 is 0.',
+    ]);
+    // A write-back is a negation added to the rule it limits, and an amount
+    // phrase a formula after the rule's conditions.
+    assert.match(loaded.text, /struct\("is_caused_by", vars\("Loss"\), "escape of water"\), struct\("not", struct\("is_caused_directly_or_indirectly_by", vars\("Loss"\), "fault1"\)\)/);
+    assert.match(loaded.text, /struct\("is", vars\("A1_"\), struct\("min", struct\("max", struct\("sub", vars\("F\d+_"\), 100n\), 0n\), 500n\)\)/);
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+  },
+
+  'mistakes in the constructs of policy wordings name the source line'() {
+    const head = 'the templates are: *a claim* is late. *a claim* is excluded.\nthe knowledge base k includes:\n';
+    for (const [text, pattern] of [
+      [`${head}rule late does not apply.`, /line 3:.*names rule late, but no rule has that label/],
+      [`${head}rule one:\nrule two does not apply if the claim is late.\nrule two:\nrule one does not apply if the claim is late.`, /in a cycle through rule/],
+      [`${head}rule one:\na claim is excluded if the claim is late.\nrule one does not apply when the claim is late.`, /line 5:.*a write-back is written/],
+      [`${head}section late applies where:`, /needs its conditions after "applies where:"/],
+      [`${head}a claim is excluded if the claim is late and the claim is any of the following: .`, /needs a value on each line below it/],
+      ['the templates are: *a thing* is linked; chain of: *a thing* is near *a thing*.', /"; chain of:" joins two templates of two places each/],
+    ]) {
+      assert.match(errorOf(() => compile(text)), pattern, text);
+    }
+  },
 };
