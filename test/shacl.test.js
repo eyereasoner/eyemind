@@ -224,9 +224,13 @@ export const tests = {
     assert.match(target, /#focusNode'\), iri\('urn:example:a'\)/);
     assert.doesNotMatch(target, /#focusNode'\), iri\('urn:example:b'\)/);
     const failing = ':S sh:targetNode :a; sh:sparql [sh:select "SELECT $this (true AS ?failure) WHERE {}"].';
-    assert.notEqual(validate(failing).haltCode, null);
+    const halted = validate(failing);
+    assert.equal(halted.haltCode, 65);
+    assert.equal(halted.conclusions.at(-1), 'false');
     const err = [];
-    assert.equal(main(['--shacl', 'input.ttl'], { readFile: () => P + failing, stdout: () => {}, stderr: (s) => err.push(s) }), 1);
+    const out = [];
+    assert.equal(main(['--shacl', 'input.ttl'], { readFile: () => P + failing, stdout: (s) => out.push(s), stderr: (s) => err.push(s) }), 65);
+    assert.deepEqual(out, []);
     assert.match(err.join(''), /validation failed: a SPARQL solution of the shape iri\('urn:example:S'\) binds \?failure to true for the focus node iri\('urn:example:a'\)/);
     // The pre-binding restrictions are failures, not unsupported features.
     for (const query of ['SELECT $this WHERE { ?x <urn:p> ?y MINUS { ?x <urn:q> ?y } }', 'SELECT $this WHERE { BIND(<urn:a> AS ?this) }',

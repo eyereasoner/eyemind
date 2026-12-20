@@ -202,6 +202,72 @@ ${body}
     }
   },
 
+  'RDF profiles report OWL conflicts and SHACL nonconformance with exit code 0'() {
+    const prefixes = '@prefix : <http://example.org/t#> . @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix sh: <http://www.w3.org/ns/shacl#> . ';
+    const ontology = ':A a owl:Class . :B a owl:Class . :A owl:disjointWith :B . ';
+    const shapes = ':WineShape a sh:NodeShape; sh:targetClass :Wine; sh:property [sh:path :maker; sh:minCount 1] . ';
+    for (const [profile, data, report] of [['--owl2rl', ontology + ':x a :A, :B .', /ent:Conflict/], ['--shacl', shapes + ':w a :Wine .', /sh:conforms false/]]) {
+      const run = cli([profile], prefixes + data);
+      assert.equal(run.code, 0, run.stderr);
+      assert.match(run.stdout, report);
+      const checked = cli([profile, '--prove-and-check'], prefixes + data);
+      assert.equal(checked.code, 0, checked.stderr);
+      assert.match(checked.stdout, /verdict\('checked'\)/);
+    }
+    assert.equal(cli(['--owl2rl'], prefixes + ontology + ':x a :A .').code, 0);
+    assert.equal(cli(['--shacl'], prefixes + shapes + ':w a :Wine; :maker :m .').code, 0);
+    const debug = cli(['--shacl'], prefixes + shapes.replace('sh:minCount 1', 'sh:minCount 1; sh:severity sh:Debug') + ':w a :Wine .');
+    assert.equal(debug.code, 0, debug.stderr);
+    assert.match(debug.stdout, /sh:conforms true/);
+    assert.match(debug.stdout, /sh:resultSeverity sh:Debug/);
+    // An input may already contain a report.
+    const old = prefixes + ':old a <https://eyereasoner.github.io/eyemind/entailment#Conflict>, sh:ValidationReport; sh:conforms false .';
+    assert.equal(cli(['--owl2rl', '--shacl'], old).code, 0);
+  },
+
+  'RDF profile reports stay separate from the query graph and streams continue after conflicts'() {
+    const prefixes = '@prefix : <http://example.org/t#> . @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . ';
+    const ontology = prefixes + ':A owl:disjointWith :B; rdfs:subClassOf :C . ';
+    const data = ontology + ':x a :A, :B .';
+    const files = { 'data.ttl': data, 'query.rq': 'ASK { ?c a <https://eyereasoner.github.io/eyemind/entailment#Conflict> }' };
+    const args = '--owl2rl data.ttl query.rq';
+    const [code, answer, error] = executeMemory({ files, args });
+    assert.equal(code, 0, error);
+    assert.equal(JSON.parse(answer).boolean, false);
+    const reportRun = cli(['--owl2rl'], data);
+    const [reportCode, reportAnswer, reportError] = executeMemory({ files: { ...files, 'data.ttl': reportRun.stdout }, args: 'data.ttl query.rq' });
+    assert.equal(reportCode, 0, reportError);
+    assert.equal(JSON.parse(reportAnswer).boolean, true);
+
+    const log = 'VERSION "1.2-messages"\nPREFIX : <http://example.org/t#>\n:one a :A .\nMESSAGE\n:two a :A, :B .\nMESSAGE\n:three a :A .\nMESSAGE\n';
+    const contract = '@prefix sh: <http://www.w3.org/ns/shacl#> . @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> . ' +
+      prefixes + ':Contract sh:path rdf:type; sh:hasValue :C .';
+    const stream = { files: { 'ontology.ttl': ontology, 'log.trig': log, 'contract.ttl': contract },
+      args: '--owl2rl --stream-messages --shacl-out contract.ttl ontology.ttl log.trig' };
+    const [status, output, streamError] = executeMemory(stream);
+    assert.equal(status, 0, streamError);
+    assert.match(output, /:one a :C/);
+    assert.match(output, /:two a :C/);
+    assert.match(output, /:three a :C/);
+    assert.doesNotMatch(output, /ent:Conflict/);
+    const [fullStatus, fullOutput, fullError] = executeMemory({ ...stream, args: '--owl2rl --stream-messages ontology.ttl log.trig' });
+    assert.equal(fullStatus, 0, fullError);
+    assert.match(fullOutput, /ent:Conflict/);
+    assert.match(fullOutput, /:three a :C/);
+
+    const shape = prefixes + '@prefix sh: <http://www.w3.org/ns/shacl#> . :S sh:targetClass :Wine; sh:property [sh:path :maker; sh:minCount 1] .';
+    const messages = 'VERSION "1.2-messages"\nPREFIX : <http://example.org/t#>\n:one a :Wine; :maker :m .\nMESSAGE\n:two a :Wine .\nMESSAGE\n:three a :Wine .\nMESSAGE\n';
+    const folder = mkdtempSync(join(tmpdir(), 'eyemind-profile-status-'));
+    const shapeFile = join(folder, 'shapes.ttl'), logFile = join(folder, 'messages.trig');
+    writeFileSync(shapeFile, shape);
+    writeFileSync(logFile, messages);
+    const validation = command(['--shacl', '--stream-messages', shapeFile, logFile]);
+    assert.equal(validation.code, 0, validation.stderr);
+    assert.match(validation.stdout, /sh:conforms false/);
+    assert.match(validation.stdout, /sh:focusNode :two/);
+    assert.match(validation.stdout, /sh:focusNode :three/);
+  },
+
   'conclusions are written as RDF/XML and JSON-LD'() {
     const files = ['examples/data/library-n3.rdf', 'examples/data/library-n3.jsonld', 'examples/library-n3.n3'];
     const read = (to, format) => {

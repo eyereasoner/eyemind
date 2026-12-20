@@ -1878,6 +1878,9 @@ limit.
 | 2 | A proof that does not check. Standard output holds the check report. |
 | 65 | The run concluded `'false'`, for instance through a `contradiction`, and stopped. |
 
+A completed RDF profile run exits 0, including one whose report contains
+OWL 2 RL conflicts or SHACL validation results with `sh:conforms false`.
+
 ### Reviewing Logical English rules
 
 Run `eyemind --review-le program.le` to review the rules before you
@@ -2174,9 +2177,11 @@ Notation3 rules run over the same data.
   ill-typed literals, for the XSD numeric, string, temporal and binary
   types as well as `rdf:PlainLiteral` and `rdf:XMLLiteral`. XML literals
   are checked for well-formed content and namespaces, and compared by
-  their lexical forms. A contradiction is reported as an `ent:Conflict`
-  record instead of being used to infer everything. eyemind passes all 273
-  cases of the [MobiBench](https://github.com/william-vw/mobibench) OWL 2
+  their lexical forms. The profile reports contradictions as `ent:Conflict`
+  records and continues reasoning. The records are part of the output
+  report. A SPARQL query in the same run reads the working RDF graph.
+  eyemind passes all 273 cases of the
+  [MobiBench](https://github.com/william-vw/mobibench) OWL 2
   RL suite.
 - `--qudt` converts QUDT quantity values and CDT literals to SI units,
   using an offline catalog adapted from [QUDT.org](https://qudt.org/) (CC
@@ -2220,7 +2225,8 @@ Notation3 rules run over the same data.
   as `$this` is replaced by its value in every group of the query,
   subqueries included. A query that uses `MINUS`, uses `VALUES` or `AS`
   for a pre-bound variable, or uses `SERVICE` is rejected, and a solution
-  that binds `?failure` to true stops validation without a report.
+  that binds `?failure` to true concludes `'false'` and stops validation
+  without a report, with exit code 65 and a diagnostic on standard error.
 
   When the shapes graph names `sh:RulesEntailment` or a rule set as its
   `sh:entailment`, the SHACL inference rules run first, and the data

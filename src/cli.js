@@ -89,7 +89,7 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
   -v, --version           Print the version
   -h, --help              Print this help
 Source defaults to stdin; multiple files and URLs form one program.
-Exit codes: 0 success, 1 error, 2 invalid proof, 65 contradiction.
+Exit codes: 0 success, 1 error, 2 invalid proof, 65 contradiction (halted on 'false').
 `;
 
 // --program can write a Logic Script file or a rule set's CONSTRUCT queries.
@@ -453,7 +453,8 @@ export function main(argv, io, { load = loadInputs } = {}) {
     const failure = rdfLogic.shacl && result.haltCode !== null ? result.answers.find((a) => a.startsWith('sh_failure(')) : undefined;
     if (failure && !options.proof) {
       const [shape, focus] = readTerm(failure).args.map((t) => write(t));
-      throw new EyemindError(`--shacl: validation failed: a SPARQL solution of the shape ${shape} binds ?failure to true for the focus node ${focus}`);
+      stderr(`eyemind: --shacl: validation failed: a SPARQL solution of the shape ${shape} binds ?failure to true for the focus node ${focus}\n`);
+      return result.haltCode;
     }
     // Answers to goals are eyemind terms unless an output format is asked.
     const written = options.proof ? (format === 'cbor-ld' ? cborld(proofToLsJson(result.proof)) : format === 'ls-jsonld' ? `${JSON.stringify(proofToLsJson(result.proof), null, 2)}\n` : result.proof) : writeConclusions(loaded, result, {
