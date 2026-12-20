@@ -99,7 +99,9 @@ goals, and keep error messages specific and user-facing text direct.
     writes Jelly, with its own Protocol Buffers wire format, and reads its
     files as one character per byte. `rdfc.js` canonicalizes RDF datasets with
     RDFC-1.0, and `entailment.js` decides simple, RDF and RDFS entailment between
-    graphs, with recognized datatypes. `yaml.js` reads
+    graphs, with recognized datatypes. `rdf-interop.js` converts RDF 1.2 Full
+    datasets to Basic RDF and back, for `--basic-encode` and `--basic-decode`,
+    by the RDF 1.2 Interoperability draft. `yaml.js` reads
     YAML-LD (`.yamlld`) as the JSON text of the JSON-LD documents its YAML 1.2
     represents, by the YAML-LD 1.0 Working Draft, and splits a stream of several
     documents into the messages of an RDF Message Log. `cbor.js` reads and writes
@@ -192,7 +194,8 @@ goals, and keep error messages specific and user-facing text direct.
   and `--shacl-out`, also in the playground.
 - `ls-conformance/`: black-box language and proof cases from LS-SPEC.md, whose
   programs are Logic Script files in JSON-LD (01–23), cases of the optional JavaScript
-  notation in `98-javascript-notation.js`, run through `script-cli.js`, plus
+  notation in `98-javascript-notation.js`, run through `script-cli.js` (in a
+  process of its own through `script-process.js`), plus
   implementation interface checks tagged `README.` with the headings of the book's command-line reference.
   Every suite has one case file per chapter of its specification, numbered as the
   chapter (`11-proof-checking.js`), holding each case in the chapter of its first
@@ -228,6 +231,8 @@ goals, and keep error messages specific and user-facing text direct.
   cached in `.cache/w3c/rdf-canon/`; a wrong result fails.
   `srltests.js` runs Patrick Hochstenbach's SPARQL 1.2 RL tests, phochste/srltests,
   cached in `.cache/srltests/`; a wrong result fails.
+  `manifest.js` reads the RDF test manifests of the upstream suites and
+  follows their includes.
   `sparql.js` scores the W3C SPARQL 1.0, 1.1 and 1.2 query tests, with the
   result format tests, cached in
   `.cache/w3c/sparql-tests/`, as coverage: a feature not supported yet is
@@ -260,7 +265,8 @@ goals, and keep error messages specific and user-facing text direct.
   refreshes Notation3's remote document fixtures. `sync-bench.js`, also run by
   `npm run sync`, fetches the Jelly benchmark inputs into `.cache/bench-jelly/`:
   the latest rdfjs-jelly, built with `npm ci`, and the RiverBench streams.
-  `zip.js` reads the
+  `srltests-eyemind.js` lets srltests' own tester run the static W3C cases
+  through `bin/eyemind.js` in a srltests checkout. `zip.js` reads the
   MobiBench archive; `test-cache.js` checks the cache inventory. `submit-reports.js` opens a
   pull request with a release's EARL reports in w3c/data-shapes and in w3c/rdf-tests, after asking. `npm test` reuses `.cache/` or creates it when incomplete;
   creating or refreshing it needs Git and network access. Never vendor the
