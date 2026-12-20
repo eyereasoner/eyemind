@@ -2146,8 +2146,10 @@ type `application/ld+json` or `application/ld+yaml`, each read as written,
 whitespace included, against the base its `<base>` element sets, as JSON-LD
 1.1 and YAML-LD 1.0 embed them; a fragment selects the script with that id.
 Every `npm test` scores YAML-LD against the W3C suite. The recorded run
-passes 74 of its 94 cases, with 20 disputed expectations addressed by
-[YAML-LD pull request 267](https://github.com/w3c/yaml-ld/pull/267).
+passes 74 of its 94 cases and counts 20 as disputed, neither passed nor
+failed: their expectations contradict YAML-LD 1.0, and
+[YAML-LD pull request 267](https://github.com/w3c/yaml-ld/pull/267)
+corrects them.
 
 
 CBOR-LD is the binary serialization of JSON-LD defined by the

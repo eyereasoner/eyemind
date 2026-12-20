@@ -6,8 +6,8 @@
 // of its input the same way; a toRdf case compares the dataset with the
 // expected N-Quads; a negative case expects the error code it names. YAML-LD
 // in HTML is read from its script elements. Cases with the disputed
-// expectations of https://github.com/w3c/yaml-ld/pull/267 count as
-// coverage. The informative Extended Profile's cases read its tags,
+// expectations of https://github.com/w3c/yaml-ld/pull/267 are disputed,
+// neither passed nor failed: they stay unchecked until the suite changes. The informative Extended Profile's cases read its tags,
 // which leave values as the Core Schema reads them, as their expected
 // results show.
 import { existsSync, readFileSync } from 'node:fs';
@@ -59,7 +59,7 @@ function canonical(value, list = false) {
   return JSON.stringify(value);
 }
 
-// 'passed', 'failed' or 'unsupported', with a message.
+// 'passed', 'failed', 'unsupported' or 'disputed', with a message.
 export function scoreYamlLdCase(c) {
   const option = c.option ?? {};
   const toRdf = c.types.includes('jld:ToRDFTest');
@@ -106,7 +106,7 @@ export function scoreYamlLdCase(c) {
     const disputedContext = 'cases/yaml-schema/context.yamlld';
     if (!negative && code === 'invalid remote context' && c.id.startsWith('#core-') && error.message.includes(disputedContext) &&
         !Object.hasOwn(read(disputedContext), '@context')) {
-      return { status: 'unsupported', message: `disputed: ${error.message} has no @context, which JSON-LD 1.1 requires of a remote context` };
+      return { status: 'disputed', message: `${error.message} has no @context, which JSON-LD 1.1 requires of a remote context` };
     }
     return { status: 'failed', message: `${code}${negative ? `, expected ${c.expectErrorCode}` : `: ${error.message}`}` };
   }
@@ -120,7 +120,7 @@ export function scoreYamlLdCase(c) {
       // must still fail, including after the upstream fixture is corrected.
       const corrected = text.replace('"123.456e78" .', '"1.23456E80"^^<http://www.w3.org/2001/XMLSchema#double> .');
       if (corrected !== text && isomorphic(actual, parseRdf(corrected, { format: 'n-quads', scope: 'expected' }).quads)) {
-        return { status: 'unsupported', message: `disputed: ${DISPUTED[c.id]}` };
+        return { status: 'disputed', message: DISPUTED[c.id] };
       }
     }
     return { status: 'failed', message: 'the dataset differs from the expected one' };

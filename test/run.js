@@ -50,6 +50,7 @@ import { sparqlCases, scoreSparqlCase } from './sparql.js';
 import { sparqlUpdateCases, scoreSparqlUpdateCase } from './sparql-update.js';
 import { cdtsCases, scoreCdtsCase } from './sparql-cdts.js';
 import { scoreYamlLdCase, yamlLdCases } from './yaml-ld.js';
+import { reportResult } from './helpers.js';
 import { srltestsCases, scoreSrltestsCase } from './srltests.js';
 import { canonCases, scoreCanonCase } from './rdf-canon.js';
 import { scoreUpstreamCases } from './upstream-cases.js';
@@ -585,8 +586,9 @@ function canonRows() {
 function coverageRows(suite, cases, score) {
   console.log(`\n${paint('33', `== ${suite} (coverage)`)}`);
   const started = performance.now();
-  const counts = { passed: 0, unsupported: 0, failed: 0 };
-  // Each case's outcome for the EARL report: an unsupported one is untested.
+  const counts = { passed: 0, unsupported: 0, disputed: 0, failed: 0 };
+  // Each case's outcome for the EARL report: an unsupported or disputed one
+  // is untested.
   const results = cases.map((c) => {
     const { status, message } = score(c);
     counts[status]++;
@@ -594,8 +596,9 @@ function coverageRows(suite, cases, score) {
     return { case: c, ok: status === 'passed' ? true : status === 'failed' ? false : undefined, message: message ?? status };
   });
   const seconds = (performance.now() - started) / 1000;
-  console.log(`${counts.passed}/${cases.length} passed; ${counts.unsupported} unsupported; ${counts.failed} failed`);
-  return { failed: counts.failed, results, row: { suite: `${suite} (coverage)`, cases: cases.length, passed: counts.passed, seconds, coverage: true } };
+  const disputed = counts.disputed ? `; ${counts.disputed} disputed` : '';
+  console.log(`${counts.passed}/${cases.length} passed; ${counts.unsupported} unsupported${disputed}; ${counts.failed} failed`);
+  return { failed: counts.failed, results, row: { suite: `${suite} (coverage)`, cases: cases.length, passed: counts.passed, disputed: counts.disputed, seconds, coverage: true } };
 }
 
 // The RDF Messages tests: any wrong result fails.
@@ -695,13 +698,7 @@ function printReport(rows, seconds) {
     '| Suite | Cases | Passed | Result | Time |',
     '| --- | ---: | ---: | --- | ---: |',
   ];
-  for (const row of rows) {
-    // A known difference is listed with its reason and is not a failure.
-    const known = row.known ?? 0, open = row.cases - row.passed - known;
-    const result = open ? `❌ ${open} ${row.coverage ? 'not passed' : 'failed'}`
-      : known ? `✅ ok, ${known} known difference${known === 1 ? '' : 's'}` : '✅ ok';
-    lines.push(`| ${row.suite} | ${row.cases} | ${row.passed} | ${result} | ${time(row.seconds)} |`);
-  }
+  for (const row of rows) lines.push(`| ${row.suite} | ${row.cases} | ${row.passed} | ${reportResult(row)} | ${time(row.seconds)} |`);
   lines.push(`| **Total** | **${total.cases}** | **${total.passed}** | **${(100 * total.passed / total.cases).toFixed(1)}% ok** | **${time(total.seconds)}** |`);
   const table = lines.join('\n');
   console.log(`\n${paint('33', '== Report')}\n${table}`);

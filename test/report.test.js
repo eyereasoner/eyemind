@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ROOT, assert } from './helpers.js';
+import { ROOT, assert, reportResult } from './helpers.js';
 
 function report(source) {
   const directory = mkdtempSync(join(tmpdir(), 'eyemind-report-test-'));
@@ -22,6 +22,14 @@ function report(source) {
 }
 
 export const tests = {
+  'a report row counts disputed cases apart from those still open'() {
+    assert.equal(reportResult({ cases: 94, passed: 74, disputed: 20, coverage: true }), '✅ 74 passed, 20 disputed');
+    assert.equal(reportResult({ cases: 94, passed: 73, disputed: 20, coverage: true }), '❌ 1 not passed');
+    assert.equal(reportResult({ cases: 87, passed: 86, known: 1, coverage: true }), '✅ ok, 1 known difference');
+    assert.equal(reportResult({ cases: 52, passed: 51 }), '❌ 1 failed');
+    assert.equal(reportResult({ cases: 52, passed: 52 }), '✅ ok');
+  },
+
   'the report command preserves runner output diagnostics and its saved report'() {
     const result = report(`import { writeFileSync } from 'node:fs';
 console.log('suite results');
