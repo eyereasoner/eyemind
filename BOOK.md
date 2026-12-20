@@ -70,7 +70,7 @@ You don't need to install anything to try eyemind: the
 [playground](https://eyereasoner.github.io/eyemind/playground/) runs it in
 your browser, and every example in the
 [catalog](https://eyereasoner.github.io/eyemind/examples/) opens there
-with one click. To use eyemind on the command line, you need Node.js 22 or
+with one click. To use eyemind on the command line, you need Node.js 24 or
 later:
 
 ```sh
@@ -1796,7 +1796,7 @@ eyemind itself is tested, released and developed.
 
 ## Command line
 
-To install the command, run `npm install --global eyemind` with Node.js 22
+To install the command, run `npm install --global eyemind` with Node.js 24
 or later. In a clone of the repository, use `node bin/eyemind.js` wherever
 this book writes `eyemind`.
 
@@ -2332,8 +2332,9 @@ changed it. A full test run writes `REPORT.md`, and every run without
 runner checks syntax, well-formedness and stratification at the stage named
 by each test. It runs evaluation through the command-line entry point and
 compares RDF graphs up to blank-node renaming. CI runs `npm
-test` on Node.js 22 and 24. With `EYEMIND_CLI_ALL=1` on Node.js 24, every
-command-line case runs in a separate process. The Logic Script specification
+test` on the latest stable Node.js release and the one before it. With
+`EYEMIND_CLI_ALL=1` on the latest release, every command-line case runs in
+a separate process. The Logic Script specification
 suite uses the library’s JavaScript program reader. `npm run bench`
 runs the RDF reasoning and Jelly codec benchmarks.
 [Upstream test inputs](https://github.com/eyereasoner/eyemind/blob/main/test/UPSTREAM.md) ·
@@ -2358,6 +2359,13 @@ the release script and CI test the commit rather than the package. Use
 `node tools/submit-reports.js --dry-run` to inspect the EARL submissions
 before opening the pull requests at the W3C.
 [EARL reports](https://github.com/eyereasoner/eyemind/blob/main/reports/README.md)
+
+Branch protection on `main` requires the CI checks `Node.js latest` and
+`Node.js previous`, for the latest stable Node.js release and the one
+before it, to pass on a pull request that is up to date with `main` before
+it can merge. It also blocks force pushes to `main` and deleting it.
+The rules do not bind repository administrators, so the maintainer's
+release script still pushes the release commit and tag directly.
 
 To publish an existing tag, run the **Publish to npm** workflow manually
 with that tag, and select **Verify the package without publishing** for a

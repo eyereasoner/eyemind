@@ -15,11 +15,17 @@ concurrency:
 
 jobs:
   test:
-    name: Node.js ${{ matrix.node }}
+    name: Node.js ${{ matrix.release }}
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [22, 24]
+        # The latest stable Node.js release and the one before it, so the
+        # required checks keep their names when a new release comes out.
+        include:
+          - release: latest
+            node: lts/*
+          - release: previous
+            node: lts/-1
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
@@ -40,8 +46,9 @@ jobs:
           key: upstream-${{ hashFiles('test/upstream.json') }}
       # Unit tests, the example corpus, the conformance suite in process, the
       # playground in the runner's Chrome and the upstream suites. Every case
-      # also runs through the command once, on Node.js 24; Node.js 22 runs the
-      # default selection, since the cases have already run in process.
+      # also runs through the command once, on the latest release; the
+      # previous one runs the default selection, since the cases have already
+      # run in process.
       - run: npm test
         env:
-          EYEMIND_CLI_ALL: ${{ matrix.node == 24 && '1' || '0' }}
+          EYEMIND_CLI_ALL: ${{ matrix.release == 'latest' && '1' || '0' }}
