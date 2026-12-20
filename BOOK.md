@@ -1829,6 +1829,8 @@ clauses of the exported program.
 | `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Limit the depth of backward search, the number of forward rounds per stratum, and the number of goals started. [Resource limits](#resource-limits) gives the defaults. |
 | `--to FORMAT` | Chooses the output format: `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `yaml-ld`, `cbor-ld`, `jelly`, `n3` (for N3 input only), `le` (Logical English, in the input's language), `pl` (for Prolog input only) or `eyemind`. SELECT and ASK queries write `sparql-json` by default and also accept `sparql-xml`; SELECT also accepts `csv` and `tsv`. SPARQL RL, ODRL, the RDF profiles, CONSTRUCT and DESCRIBE write Turtle by default, and Logic Script writes `json-ld`. Logical English, Prolog and N3 write their own formats by default. Everything else, and any run with `--goal`, writes `eyemind` terms. With `--proof`, `--prove-and-check` or `--check-proof`, `ls-jsonld` writes the proof or check report in the Logic Script JSON-LD vocabulary, and `cbor-ld` writes its binary serialization. |
 | `--all` | With RDF or N3 output, writes the input data as well as the conclusions. |
+| `--basic-encode` | Converts an RDF 1.2 Full dataset into Basic RDF, replacing triple terms with proposition forms. Use `--to` to choose the RDF serialization (default `trig`). |
+| `--basic-decode` | Converts a Basic-encoded RDF dataset back into Full RDF, restoring its triple terms. Use `--to` to choose the RDF serialization (default `trig`). |
 | `--program` | Prints the compiled program in the JavaScript library’s notation. With `--to ls-jsonld` or `--to cbor-ld`, it exports the clauses Logic Script can express in a runnable Logic Script file. With `--to rq`, it translates each rule of a `.srl` rule set into a SPARQL `CONSTRUCT` query. |
 | `--odrl` | Validates and evaluates ODRL policies, over the RDF inputs or over each message together with the other inputs. [Chapter 13](#13-policies-evidence-and-decisions) explains how ODRL combines with the other profiles. |
 | `--owl2rl` | Adds the OWL 2 RL inference rules, including those of RDFS, and reports conflicts in the RDF inputs. |
@@ -2014,7 +2016,7 @@ profiles:
 
 | Import | Gives |
 | --- | --- |
-| `eyemind/rdf` | `parseRdf(text, { format, base })` and `writeRdf(quads, { format, prefixes })`, RDF to and from eyemind terms; `jsonLdExpand`, `jsonLdCompact`, `jsonLdFlatten` and `jsonLdFrame`, the forms of a JSON-LD document; `encodeCborLd(document, options)` and `decodeCborLd(bytes, options)` convert between JSON-LD and CBOR-LD |
+| `eyemind/rdf` | `parseRdf(text, { format, base })` and `writeRdf(quads, { format, prefixes })`, RDF to and from eyemind terms; `basicEncode(quads)` and `basicDecode(quads)`, RDF 1.2 Full and Basic interoperability; `jsonLdExpand`, `jsonLdCompact`, `jsonLdFlatten` and `jsonLdFrame`, the forms of a JSON-LD document; `encodeCborLd(document, options)` and `decodeCborLd(bytes, options)` convert between JSON-LD and CBOR-LD |
 | `eyemind/messages` | `parseRdfMessages(text)`, `RdfMessageReader` and `writeRdfMessages(messages)`, for RDF Message logs |
 | `eyemind/formats` | `loadInputs(inputs, io, options)` and `loadMessageReasoner(inputs, io, options)`, the command line's loading of `[text, name]` inputs with the options of the RDF profiles, such as `{ qudt: true, shaclIn, shaclOut }` |
 | `eyemind/cli` | `main(argv, io)`, the command line itself, with `io` as in `eyemind/node` |
@@ -2075,6 +2077,32 @@ options)`, which follow the JSON-LD 1.1 API and
 [JSON-LD 1.1 Framing](https://www.w3.org/TR/json-ld11-framing/). Every
 `npm test` runs the W3C JSON-LD API and framing tests against them, and a
 wrong result fails it.
+
+### RDF 1.2 Full and Basic
+
+Triple terms can travel through JSON-LD, YAML-LD and CBOR-LD using the
+reversible transformation of the [RDF 1.2 Interoperability draft](https://www.w3.org/TR/rdf12-interop/).
+`--basic-encode` converts each graph of a dataset to Basic RDF. Each distinct
+triple term receives a fresh blank node of type `rdf:PropositionForm`, with
+its subject, predicate and object given by `rdf:propositionFormSubject`,
+`rdf:propositionFormPredicate` and `rdf:propositionFormObject`. Nested triple
+terms are encoded too. `--basic-decode` restores them, including the
+distinction between an asserted triple and a triple term.
+
+```sh
+eyemind --basic-encode --to json-ld graph.trig > graph.jsonld
+eyemind --basic-decode --to trig graph.jsonld > restored.trig
+```
+
+Use `yaml-ld` or `cbor-ld` in the same way, with `.yamlld` or `.cborld`
+files. Both operations convert the entire RDF dataset, with TriG on
+standard input, and can write any of the RDF output formats that represent
+the result. The library functions `basicEncode(quads)` and `basicDecode(quads)`
+perform the same transformations over quads. The encoding is reversible
+and idempotent. Entailment over the encoded dataset can differ from entailment
+over its original Full form, so decode it before reasoning with triple terms.
+eyemind rejects ambiguous or cyclic proposition forms and graphs mixing
+native triple terms with blank nodes of type `rdf:PropositionForm`.
 
 Inside eyemind, RDF terms look like this:
 

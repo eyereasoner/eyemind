@@ -6,7 +6,7 @@ import { explainLe } from './le-explain.js';
 import { RdfMessageReader, writeRdfMessages } from './messages.js';
 import { checkProof, checkReport, publicReport } from './proof.js';
 import { isLsJsonProof, lsJsonToProof, proofToLsJson, reportToLsJson } from './ls-jsonld-proofs.js';
-import { parseRdf, rdfFormat, writeRdf } from './rdf.js';
+import { basicDecode, basicEncode, parseRdf, rdfFormat, writeRdf } from './rdf.js';
 import { programText } from './specialize.js';
 import { writeJsonLdRules } from './jsonld-rules.js';
 import { decodeCborLd, encodeCborLd, isCborLd } from './cbor-ld.js';
@@ -63,6 +63,9 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           or --check-proof, --to ls-jsonld or cbor-ld writes the proof
                           or check report in the Logic Script vocabulary
       --all               With RDF or N3 output, write the given data too
+      --basic-encode      Convert RDF 1.2 Full to Basic using rdf:PropositionForm
+      --basic-decode      Restore RDF 1.2 triple terms from Basic encoding
+                          Both convert RDF datasets, with --to trig by default
       --program           Print the program the inputs compile to; with --to ls-jsonld
                           or --to cbor-ld,
                           write the supported clauses to a Logic Script file; with
@@ -117,6 +120,7 @@ function parseArguments(argv) {
   let proveAndCheck = false;
   let format = null;
   let all = false;
+  let basicTransform = null;
   let printProgram = false;
   let base = null;
   let streamMessages = false;
@@ -146,6 +150,9 @@ function parseArguments(argv) {
       reviewLe = true;
     } else if (arg === '--all') {
       all = true;
+    } else if (arg === '--basic-encode' || arg === '--basic-decode') {
+      if (basicTransform !== null && basicTransform !== arg) throw new UsageError('--basic-encode and --basic-decode are mutually exclusive');
+      basicTransform = arg;
     } else if (arg === '--program') {
       printProgram = true;
     } else if (arg === '--odrl') {
@@ -196,7 +203,7 @@ function parseArguments(argv) {
   }
   return {
     files, options, goals, proofFile, stats, asJson, unused, explain, reviewLe, proveAndCheck, format, all,
-    printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles, filePositions,
+    printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles, filePositions, basicTransform,
   };
 }
 
@@ -292,8 +299,33 @@ export function main(argv, io, { load = loadInputs } = {}) {
     }
     const {
       files, options, goals, proofFile, stats, asJson, unused, explain, reviewLe, proveAndCheck, format, all,
-      printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles,
+      printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles, basicTransform,
     } = parsed;
+    if (basicTransform) {
+      if (proofFile !== null || Object.keys(options).length || proveAndCheck || asJson || unused || explain || reviewLe || goals.length ||
+          printProgram || stats || streamMessages || odrl || tabling || updateDocuments.length || Object.keys(rdfLogic).length ||
+          shapeFiles.shaclIn.length || shapeFiles.shaclOut.length) {
+        throw new UsageError(`${basicTransform} converts RDF datasets and cannot be combined with reasoning, proof or message stream options`);
+      }
+      const output = format ?? 'trig';
+      if (![...RDF_FORMATS, 'rdf-xml', 'json-ld', 'cbor-ld'].includes(output)) throw new UsageError(`${basicTransform} needs an RDF output format`);
+      if (!files.length) files.push('-');
+      if (files.filter((file) => file === '-').length > 1) throw new UsageError('stdin can only be read once');
+      const inputs = files.map((file) => [readSource(file, io), file === '-' ? '<stdin>' : file]);
+      const quads = [], namedGraphs = [], prefixes = {};
+      const loadDocument = documentLoader(io);
+      inputs.forEach(([text, name], k) => {
+        const from = rdfFormat(name) ?? (name === '<stdin>' ? (isCborLd(text) ? 'cbor-ld' : 'trig') : null);
+        if (!from || isLog(text, name)) throw new UsageError(`${basicTransform} takes RDF datasets; ${name} is not an RDF dataset input`);
+        const parsed = parseRdf(text, { format: from, base: base ?? io.fileIri?.(name), scope: scopeOf(inputs, name, k), loadDocument, preserveNamedGraphs: true });
+        for (const quad of parsed.quads) quads.push(quad);
+        for (const graph of parsed.namedGraphs) namedGraphs.push(graph);
+        Object.assign(prefixes, parsed.prefixes);
+      });
+      const converted = basicTransform === '--basic-encode' ? basicEncode(quads) : basicDecode(quads);
+      stdout(writeUpdateDataset({ quads: converted, namedGraphs, prefixes }, { format: output, blankNodePrefix: io.blankNodePrefix }));
+      return 0;
+    }
     if (asJson && proofFile === null && !proveAndCheck) throw new UsageError('--json requires --check-proof or --prove-and-check');
     if (proveAndCheck && (proofFile !== null || options.proof)) {
       throw new UsageError('--prove-and-check cannot be combined with --proof or --check-proof');

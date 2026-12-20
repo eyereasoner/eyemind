@@ -35,6 +35,7 @@ import { htmlJsonLd } from './html.js';
 export { jsonLdExpand } from './jsonld.js';
 export { jsonLdCompact, jsonLdFlatten, jsonLdFrame } from './jsonld-forms.js';
 export { decodeCborLd, encodeCborLd } from './cbor-ld.js';
+export { basicEncode, basicDecode } from './rdf-interop.js';
 
 const RDF_TYPE = `${RDF_NS}type`;
 export const DEFAULT_GRAPH = 'default_graph';

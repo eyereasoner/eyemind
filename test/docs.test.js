@@ -37,7 +37,7 @@ export const tests = {
   },
 
   async 'the package entry points give the functions the book lists'() {
-    const entries = { rdf: ['parseRdf', 'writeRdf'], messages: ['parseRdfMessages', 'RdfMessageReader'],
+    const entries = { rdf: ['parseRdf', 'writeRdf', 'basicEncode', 'basicDecode'], messages: ['parseRdfMessages', 'RdfMessageReader'],
       formats: ['loadInputs', 'loadMessageReasoner'], cli: ['main'], qudt: ['unitConversion', 'quantityKinds'] };
     const guide = document(book);
     for (const [entry, names] of Object.entries(entries)) {
