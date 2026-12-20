@@ -153,8 +153,8 @@ export const tests = {
     assert.notEqual(forged, result.proof);
     assert.equal(checkProof(program, forged).valid, false);
     const all = cli([flag, '--all'], input);
-    assert.equal(all.code, 0, all.stderr);
+    assert.equal(all.code, 65, all.stderr);
     includes(parseRdf(all.stdout).quads, ':x a :A, :B.');
-    assert.equal(cli([flag, '--prove-and-check'], input).code, 0);
+    assert.equal(cli([flag, '--prove-and-check'], input).code, 65);
   },
 };

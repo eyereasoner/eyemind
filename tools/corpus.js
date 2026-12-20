@@ -7,7 +7,7 @@ import { proofToLsJson, reportToLsJson, run } from '../src/index.js';
 import { COMPILED_LIMITS } from '../src/engine.js';
 import { RDF_PROFILES, defaultFormat, loadInputs, writeConclusions } from '../src/formats.js';
 import { nodeIO } from '../src/node.js';
-import { main } from '../src/cli.js';
+import { exitCode, main } from '../src/cli.js';
 import { leLanguages } from '../src/le-languages.js';
 
 export const ROOT = join(dirname(dirname(fileURLToPath(import.meta.url))), 'examples');
@@ -99,7 +99,7 @@ export function certify(entry, program, output, limits = {}) {
   const proved = run(program, { ...limits, proof: true });
   const report = proved.proofReport;
   if (!report || !report.valid) throw new Error(`${name}: no valid proof`);
-  if (output.haltCode !== (entry.halt_code ?? null) || proved.haltCode !== output.haltCode) {
+  if (exitCode(output) !== (entry.halt_code ?? 0) || proved.haltCode !== output.haltCode) {
     throw new Error(`${name}: unexpected halt code`);
   }
   if (JSON.stringify(output.answers) !== JSON.stringify(proved.answers)) throw new Error(`${name}: proof changed the answers`);

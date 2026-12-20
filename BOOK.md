@@ -1876,7 +1876,7 @@ limit.
 | 0 | Success, including a proof that checks. |
 | 1 | An error, printed on standard error as `eyemind: message`. |
 | 2 | A proof that does not check. Standard output holds the check report. |
-| 65 | The run concluded `'false'`, for instance through a `contradiction`, and stopped. |
+| 65 | The run concluded `'false'`, for instance through a `contradiction`, and stopped, or it derived an OWL 2 RL conflict and completed. |
 
 ### Reviewing Logical English rules
 
@@ -2175,9 +2175,11 @@ Notation3 rules run over the same data.
   types as well as `rdf:PlainLiteral` and `rdf:XMLLiteral`. XML literals
   are checked for well-formed content and namespaces, and compared by
   their lexical forms. A contradiction is reported as an `ent:Conflict`
-  record instead of being used to infer everything. eyemind passes all 273
-  cases of the [MobiBench](https://github.com/william-vw/mobibench) OWL 2
-  RL suite.
+  record instead of being used to infer everything; the run completes and
+  exits with code 65. A message stream (`--stream-messages`) reports each
+  message's conflicts in its output and keeps exit code 0. eyemind passes
+  all 273 cases of the [MobiBench](https://github.com/william-vw/mobibench)
+  OWL 2 RL suite.
 - `--qudt` converts QUDT quantity values and CDT literals to SI units,
   using an offline catalog adapted from [QUDT.org](https://qudt.org/) (CC
   BY 4.0): `"36 km/h"^^cdt:speed` becomes `"10.0 m/s"^^cdt:speed`. The

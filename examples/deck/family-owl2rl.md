@@ -57,8 +57,8 @@ The saved proof is **checked** against the input facts and compiled rules.
 It establishes both the relationships and the detected contradiction. A
 checked report containing a conflict does not establish a consistent ontology.
 Conflict reporting continues to the fixpoint; it does not halt at the first
-conflict or derive arbitrary statements from inconsistency. Exit code 0 means
-the report completed.
+conflict or derive arbitrary statements from inconsistency. Exit code 65 means
+the report completed and holds a conflict.
 
 ## Try it
 

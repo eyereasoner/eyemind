@@ -312,6 +312,22 @@ ${body}
     for (const key of ['inferences', 'rounds', 'derived']) assert.ok(Number.isSafeInteger(stats[key]), key);
   },
 
+  'an OWL 2 RL conflict exits 65 after the whole output, also under a query'() {
+    const data = '@prefix : <https://example.org/>.\n@prefix owl: <http://www.w3.org/2002/07/owl#>.\n' +
+      '@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.\n:C owl:disjointWith :D; rdfs:subClassOf :E.\n:x a :C, :D.\n';
+    const result = cli(['--owl2rl'], data);
+    assert.equal(result.code, 65, result.stderr);
+    assert.match(result.stdout, /^:x a :E \.$/m);
+    assert.match(result.stdout, /^_:b0 ent:rule "cax-dw" \.$/m);
+    assert.equal(cli(['--owl2rl'], data.replace(', :D', '')).code, 0);
+    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-conflict-'));
+    writeFileSync(join(tmp, 'data.ttl'), data);
+    writeFileSync(join(tmp, 'ask.rq'), 'ASK { ?s ?p ?o }\n');
+    const asked = cli(['--owl2rl', join(tmp, 'data.ttl'), join(tmp, 'ask.rq')]);
+    assert.equal(asked.code, 65, asked.stderr);
+    assert.match(asked.stdout, /"boolean": true/);
+  },
+
   'command line reasoning bounds reject overflow and unsafe integers'() {
     for (const option of ['--max-depth', '--max-iterations', '--max-inferences']) {
       for (const value of ['0', '-1', '1.5', 'Infinity', '9007199254740992', '9'.repeat(400)]) {

@@ -34,7 +34,8 @@ result_rdf(iri('https://example.org/catalog#left'), iri('https://example.org/cat
 
 The saved proof is **checked** against the compiled LS program. It establishes
 the reported conclusions from the supplied data and rules. Validation and
-conflict reports are conclusions too; exit code 0 means evaluation completed.
+conflict reports are conclusions too; exit code 65 means evaluation completed
+and found a conflict.
 
 ## Try it
 

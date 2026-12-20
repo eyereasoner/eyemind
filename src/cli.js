@@ -89,7 +89,7 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
   -v, --version           Print the version
   -h, --help              Print this help
 Source defaults to stdin; multiple files and URLs form one program.
-Exit codes: 0 success, 1 error, 2 invalid proof, 65 contradiction.
+Exit codes: 0 success, 1 error, 2 invalid proof, 65 contradiction or OWL 2 RL conflict.
 `;
 
 // --program can write a Logic Script file or a rule set's CONSTRUCT queries.
@@ -281,6 +281,10 @@ function runMessageStream(parsed, argv, shapes, io) {
   return 0;
 }
 
+// The halt code of a run, or 65 when it derived an OWL 2 RL conflict, which
+// is reported rather than halting the run.
+export const exitCode = (result) => result.haltCode || (result.derived.some(({ goal }) => goal.name === 'ent_conflict') ? 65 : 0);
+
 // Run the command line; returns the exit code. io writes and reads: stdout,
 // stderr, stdin and readFile, which may also read HTTP(S) URLs, and may check
 // syntax (see node.js).
@@ -438,7 +442,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       const result = run(program, { ...options, proof: true });
       stdout(loaded.kind === 'ls-jsonld' ? explainLsJson(loaded, result.proof) : explainLe(loaded, result.proof));
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
-      return result.haltCode || 0;
+      return exitCode(result);
     }
     const result = run(program, { goals, ...options, proof: options.proof || proveAndCheck });
     if (proveAndCheck) {
@@ -447,7 +451,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       const checked = checkProof(program, result.proof, { goals });
       stdout(report(checked));
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
-      return checked.valid ? result.haltCode || 0 : 2;
+      return checked.valid ? exitCode(result) : 2;
     }
     // A SHACL-SPARQL solution with ?failure true stops validation without a report.
     const failure = rdfLogic.shacl && result.haltCode !== null ? result.answers.find((a) => a.startsWith('sh_failure(')) : undefined;
@@ -466,7 +470,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
     }
     stdout(written ?? result.stdout);
     if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
-    return result.haltCode || 0;
+    return exitCode(result);
   } catch (error) {
     if (error instanceof UsageError || error instanceof EyemindError || error instanceof SrlError || error instanceof SyntaxErrorWithLocation) {
       const hint = error.message.endsWith('reasoning exceeded max_inferences') ? '. Use --max-inferences N to raise the limit.' : '';
