@@ -1,2 +1,2 @@
 // The release this checkout is; ./release keeps it in step with package.json.
-export const VERSION = '1.0.24';
+export const VERSION = '1.0.25';
