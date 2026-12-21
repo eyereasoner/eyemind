@@ -6,7 +6,7 @@
   },
   "rdf": {
     "source": "https://github.com/w3c/rdf-tests",
-    "revision": "dfc065739624865bf58f1aa608bfdbc8b0850345",
+    "revision": "d50a26826f57e04c356d5c30f47fc03125d2a370",
     "manifests": [
       "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-n-triples/manifest.ttl",
       "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-triples/syntax/manifest.ttl",
@@ -49,7 +49,7 @@
   },
   "le": {
     "source": "https://github.com/LogicalContractsOrg/LogicalEnglish2",
-    "revision": "50c1e06956dc70723b96527d4480f14af7985c7f",
+    "revision": "4109b4c616370ff039b3a25114dbfcbf37761344",
     "path": "examples/moreExamples",
     "cases": 87
   },
@@ -91,7 +91,7 @@
   },
   "sparql": {
     "source": "https://github.com/w3c/rdf-tests",
-    "revision": "dfc065739624865bf58f1aa608bfdbc8b0850345",
+    "revision": "d50a26826f57e04c356d5c30f47fc03125d2a370",
     "manifests": [
       "https://w3c.github.io/rdf-tests/sparql/sparql10/basic/manifest.ttl",
       "https://w3c.github.io/rdf-tests/sparql/sparql10/triple-match/manifest.ttl",
