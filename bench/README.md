@@ -1,10 +1,18 @@
 # Benchmarks
 
-`npm run bench` runs two suites: the RDF reasoning workloads, then the
-[Jelly codec comparison](#jelly-codecs) with rdfjs-jelly. `--suite reasoning`
-or `--suite jelly` runs one of them, and `--case` or `--adapter` selects the
-reasoning suite. The Jelly suite needs the inputs `npm run sync` keeps in
-`.cache/bench-jelly/`; without them, `npm run bench` says so and skips it.
+Run these commands from the repository root. Start with one workload to
+check the setup before timing a whole suite.
+
+| Task | Command |
+| --- | --- |
+| Time one SKOS workload five times | `npm run bench -- --case skos-tree-200 --iterations 5` |
+| Compare [RDF reasoning](#rdf-reasoning) workloads | `npm run bench -- --suite reasoning` |
+| Compare [Jelly codecs](#jelly-codecs) with rdfjs-jelly | `npm run bench -- --suite jelly` |
+| Run reasoning, then Jelly | `npm run bench` |
+
+Either `--case` or `--adapter` selects the reasoning suite. Jelly needs
+the inputs that `npm run sync` prepares in `.cache/bench-jelly/`.
+If they are missing, `npm run bench` reports the missing inputs and skips Jelly.
 
 ## RDF reasoning
 
@@ -34,10 +42,11 @@ deterministic, so every implementation reasons over the same triples.
 
 ### Running
 
+To compare two reasoners, supply an adapter for each and choose the
+reference whose conclusions the runner should use. Replace `other-reasoner`
+with the command for the second implementation.
+
 ```sh
-npm run bench                                         # both suites, eyemind on every reasoning workload
-npm run bench -- --suite reasoning                    # the reasoning workloads only
-npm run bench -- --case skos-tree-200 --iterations 5
 npm run bench -- --adapter eyemind="node bin/eyemind.js {flags} --to n-quads {ontology} {data}" \
   --adapter other="other-reasoner --profiles {profiles} {ontology} {data} -o {output}" \
   --reference eyemind --json /tmp/bench.json

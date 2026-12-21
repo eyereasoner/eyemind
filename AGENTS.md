@@ -235,7 +235,7 @@ instead.
   node expressions, SHACL-SPARQL, inference rules and UI ordering.
   `upstream-cases.js` scores independent MobiBench and SHACL cases on up to two threads.
   `logical-english.js` scores the Logical English 2 examples with expected answers,
-  cached in `.cache/logical-english/`, as coverage at the end of every `npm test`.
+  cached in `.cache/logical-english/`, as coverage in the upstream suites.
   `rdf-messages.js` scores the RDF Messages tests, cached in
   `.cache/w3c/rdf-messages/`, the same way.
   `jsonld.js` runs the JSON-LD API tests (`toRdf`, `fromRdf`, `expand`, `compact`,
@@ -310,7 +310,7 @@ instead.
 - `release`, `.github/workflows/`, `.zenodo.json`: releases, CI, Pages,
   GitHub releases, npm publishing and Zenodo archiving.
 - `reports/`: RDF, SPARQL RL, SHACL 1.2 and SPARQL query EARL reports, refreshed
-  from complete cached W3C runs on every `npm test` without `-k`, and by `npm test -- w3c`. RDF,
+  by a full `npm test` or any run explicitly naming `w3c`. RDF,
   SRL and SPARQL query failures fail the run; SHACL missing support is scored
   coverage, with unsupported processors untested and incorrect reports failed,
   and a SPARQL query using what eyemind does not support yet is untested.
@@ -328,10 +328,11 @@ node bin/eyemind.js --check-proof /tmp/proof.js examples/age.jsonld
 node bin/eyemind.js --unused examples/policy-risk.jsonld
 node bin/eyemind.js --explain examples/british-citizenship-en.le
 npm test                                              # unit, examples, conformance, MobiBench, command line, playground
-npm test -- unit ls-conformance                       # these sections, plus the upstream suites and W3C EARL
+npm test -- unit ls-conformance                       # only these sections
 npm test -- -k skolem                                 # only tests whose line contains "skolem", no upstream suites
 npm test -- w3c                                       # only the upstream suites and W3C EARL
-npm test -- playground                                # the playground in a headless Chrome
+npm test -- playground                                # only the playground in a headless Chrome
+npm test -- playground w3c                            # the playground plus upstream suites and W3C EARL
 EYEMIND_PROPERTY_SCALE=20 npm test -- -k properties   # deeper generated tests
 EYEMIND_CLI_ALL=1 npm test -- cli                     # every case through the command, as CI runs it
 EYEMIND_PROOF_FORGERIES_ALL=1 npm test -- unit -k 'a forged proof of examples'
@@ -403,7 +404,7 @@ and Prolog are inputs of the command line, compiled to ordinary LS programs.
 They are implementation extensions described in the book,
 outside the language and proof specification. For Logical English, the upstream
 implementations decide what is correct, and their examples that state
-`expects answers` show it: every `npm test` scores the cached Logical English 2
+`expects answers` show it: a full `npm test` scores the cached Logical English 2
 examples, and a wrong answer fails it. LE-SPEC.md records where eyemind
 follows one of them. The RDF lexer and parser, and the SRL tokenizer, parser and
 analysis, are maintained in `src/` as ES modules. Preserve the `eyemind:`

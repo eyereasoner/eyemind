@@ -1,34 +1,36 @@
 # Logic Script conformance suite
 
-These black-box cases test Logic Script (LS) against its [language and proof
-specification](https://eyereasoner.github.io/eyemind/LS-SPEC).
-Each case creates files, runs the implementation's command line and compares
-its output and exit code with the expected result. The command adapter follows
-the [command-line reference](https://eyereasoner.github.io/eyemind/BOOK#command-line).
-An implementation can provide an adapter for this harness. Cases tagged
-`README.` exercise interface features.
+These black-box cases test Logic Script (LS) against its
+[language and proof specification](https://eyereasoner.github.io/eyemind/LS-SPEC).
+Each case compares the command’s output and exit code with the expected result.
 
-```sh
-node ls-conformance/run.js                                   # eyemind from this checkout
-node ls-conformance/run.js --command "/path/to/my-eyemind"   # against another implementation
-node ls-conformance/run.js -k skolem                         # cases whose name contains "skolem"
-node ls-conformance/run.js 11-proof-checking.js -v           # one file, listing every case
-node ls-conformance/run.js 15-scope.js 17-patterns.js        # several files
-```
+[Run in your browser](https://eyereasoner.github.io/eyemind/playground/conformance) ·
+[Coverage](#coverage) · [Case format](#case-format) · [Writing cases](#writing-cases)
 
-The suite also runs with `npm test -- ls-conformance`.
-[Run the suite in your browser](https://eyereasoner.github.io/eyemind/playground/conformance).
-The [Logical English suite](https://eyereasoner.github.io/eyemind/le-conformance/)
-and the [Prolog suite](https://eyereasoner.github.io/eyemind/pl-conformance/)
-have their own runners and manifests.
+## Run from the repository root
 
-Every program of the files `01` to `23` is a Logic Script file in JSON-LD, the
-notation [Section 13](https://eyereasoner.github.io/eyemind/LS-SPEC#13-conformance) requires,
-and the cases run through the [released command](https://eyereasoner.github.io/eyemind/BOOK#command-line).
-Only `98-javascript-notation.js` states programs in the optional JavaScript
-notation, which eyemind runs through its library; an implementation without
-that notation leaves this file out. `99-command-line.js` tests the command-line
-interface of eyemind.
+| Task | Command |
+| --- | --- |
+| Run the suite | `node ls-conformance/run.js` |
+| Filter by case name | `node ls-conformance/run.js -k skolem` |
+| List results for one file | `node ls-conformance/run.js 11-proof-checking.js -v` |
+| Run several files | `node ls-conformance/run.js 15-scope.js 17-patterns.js` |
+| Test another implementation | `node ls-conformance/run.js --command "/path/to/my-eyemind"` |
+
+Run `npm test -- ls-conformance` for this suite alone.
+Add `w3c` to include the upstream suites and refresh the W3C reports.
+
+## Choosing cases
+
+| Files | What the implementation runs |
+| --- | --- |
+| `01`–`23` | Logic Script programs in JSON-LD, as required by [Section 13](https://eyereasoner.github.io/eyemind/LS-SPEC#13-conformance). |
+| `98-javascript-notation.js` | Optional JavaScript notation through the library. Omit this file if the implementation lacks that notation. |
+| `99-command-line.js` | The eyemind command-line interface. Cases tagged `README.` cover interface features. |
+
+An adapter can translate the [command line](https://eyereasoner.github.io/eyemind/BOOK#command-line)
+for another implementation. [Logical English](https://eyereasoner.github.io/eyemind/le-conformance/)
+and [Prolog](https://eyereasoner.github.io/eyemind/pl-conformance/) have separate runners and manifests.
 
 ## Coverage
 

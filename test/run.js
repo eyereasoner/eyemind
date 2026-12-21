@@ -5,7 +5,8 @@
 //                                    a selection of its cases through the command
 //                                    (EYEMIND_CLI_ALL=1: all of them, as in CI),
 //                                    and the playground in a headless Chrome
-//     npm test -- unit examples      these sections, plus the upstream suites
+//     npm test -- unit examples      only these sections
+//     npm test -- playground w3c     the playground and the upstream suites
 //     npm test -- -k skolem          only tests whose line contains "skolem"
 //     npm test -- w3c                only the upstream suites and EARL reports
 //
@@ -14,9 +15,9 @@
 // names it when it is not on the PATH); without one it says so and runs
 // nothing. Each test prints OK or FAIL, its
 // number, what it tests and how long it took; each section and the whole run
-// end with a total. A run without -k, or with w3c, also runs the upstream
+// end with a total. A full run, or one naming w3c, runs the upstream
 // suites (W3C, srltests, SPARQL CDTs, Jelly, Logical English 2, RDF Messages) and writes
-// the EARL reports; a -k run leaves them out, to answer in seconds. A whole run
+// the EARL reports. A whole run
 // also reports Notation3 progress and prints the combined table and writes
 // it to REPORT.md.
 //
@@ -29,6 +30,7 @@ import { closeSync, existsSync, mkdtempSync, openSync, readFileSync, readdirSync
 import { cpus, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { selectTests } from './selection.js';
 import { VERSION } from '../src/index.js';
 import { check, execute, loadCases, shellSplit } from '../ls-conformance/run.js';
 import { isScriptCase } from '../ls-conformance/script-cli.js';
@@ -58,7 +60,6 @@ import { shaclSummary } from '../tools/shacltests.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE);
-const SECTIONS = ['unit', 'examples', 'ls-conformance', 'le-conformance', 'pl-conformance', 'mobibench', 'cli', 'playground'];
 const TITLES = {
   unit: 'Unit tests', examples: 'Examples', 'ls-conformance': 'Logic Script conformance',
   'le-conformance': 'Logical English conformance', 'pl-conformance': 'Prolog conformance', mobibench: 'MobiBench OWL 2 RL',
@@ -386,36 +387,27 @@ const CHILD_SECTIONS = ['examples', 'playground'];
 
 async function main(argv) {
   if (argv[0] === '--child') return child(argv[1], argv[2], argv[3] === '-k' ? argv[4] : null);
-  let pattern = null, w3cAsked = false;
-  const sections = [];
-  for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === '-k') pattern = argv[++i];
-    else if (argv[i] === 'w3c') w3cAsked = true;
-    else if (SECTIONS.includes(argv[i])) sections.push(argv[i]);
-    else {
-      console.error(`unknown argument ${argv[i]}; sections are ${SECTIONS.join(', ')}, and w3c for the upstream suites`);
-      return 1;
-    }
+  let selection;
+  try {
+    selection = selectTests(argv);
+  } catch (error) {
+    console.error(error.message);
+    return 1;
   }
+  const { sections, pattern, full, upstream } = selection;
   const reporter = new Reporter(pattern);
   console.log(paint('2', `eyemind ${VERSION} on Node.js ${process.versions.node}`));
-  await ensureTestCache();
-  // w3c alone runs only the upstream suites; -k leaves them out unless w3c asks.
-  const mainTests = sections.length > 0 || !w3cAsked;
-  const upstream = w3cAsked || pattern === null;
-  const full = mainTests && !w3cAsked && !sections.length && pattern === null;
-  const code = mainTests ? await runSections(reporter, sections, pattern, full) : 0;
-  if (!upstream) {
-    console.log(paint('2', '\nThe upstream suites and EARL reports were left out of this -k run; npm test -- w3c runs them.'));
-    return code;
-  }
+  // Some unit tests use the cached manifests as fixtures.
+  if (upstream || sections.includes('unit') || sections.includes('mobibench')) await ensureTestCache();
+  const code = sections.length ? await runSections(reporter, sections, pattern, full) : 0;
+  if (!upstream) return code;
   return upstreamSuites(reporter, full, code);
 }
 
 // The sections asked for, or all of them: the exit code of their tests.
 async function runSections(reporter, sections, pattern, full) {
-  const tests = await moduleTests();
-  const included = (section) => !sections.length || sections.includes(section);
+  const included = (section) => sections.includes(section);
+  const tests = included('unit') || included('examples') ? await moduleTests() : [];
   // Beside the unit tests, the examples and the playground run in turn in a
   // child process (see the top of this file).
   const children = new Map();
@@ -426,8 +418,7 @@ async function runSections(reporter, sections, pattern, full) {
       children.set(section, lane);
     }
   }
-  for (const section of SECTIONS) {
-    if (!included(section)) continue;
+  for (const section of sections) {
     reporter.section(section);
     if (children.has(section)) {
       const { events, ms } = await children.get(section);

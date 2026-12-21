@@ -1,20 +1,25 @@
 # Examples
 
-eyemind loads Logic Script (LS) files written in JSON-LD and compiles examples
-written in Logical English, Prolog, Notation3, SPARQL queries, and SPARQL RL
-into Logic Script programs. Other examples apply SPARQL Update requests
-or run RDF data through the RDF profiles, and a Veil example presents a
-conclusion of public rules without revealing the private facts behind it.
-Browse them below, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-en-le).
-Each deck explains the result and links to the source and Playground.
-Examples with saved proofs and check reports link to their JSON-LD documents.
+For a first example, [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-en-le).
+The rule says that membership follows the class hierarchy. Socrates is
+human, and every human is mortal. Look for both classes in the answers.
 
-Logical English source files and saved answers share an English stem with
-a language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`.
-An example available in all ten languages is listed once under its topic,
-in its original language, and
-[Logical English in ten languages](#logical-english-in-ten-languages)
-links to every version's deck.
+**Compare the same question across languages.** Open the decks for
+[Logical English](https://eyereasoner.github.io/eyemind/examples/deck/socrates-en-le),
+[Logic Script (LS)](https://eyereasoner.github.io/eyemind/examples/deck/socrates),
+[Prolog](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pl) or
+[Notation3](https://eyereasoner.github.io/eyemind/examples/deck/socrates-n3).
+Each deck explains the result and links to the source and Playground.
+Where available, it also links to the saved proof and check report in JSON-LD.
+
+**Find another example.** Browse by topic or search the online catalog
+by title, topic or format. Try `SPARQL` for queries, updates and rules,
+`SHACL` for validation or `Veil` for conclusions drawn from private facts.
+
+**Choose a language.** [Logical English in ten languages](#logical-english-in-ten-languages)
+links to every translation. Each topic lists a translated example once,
+in its original language. The source and answer filenames share a stem
+and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`.
 
 ## Contents
 

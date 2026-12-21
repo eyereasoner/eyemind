@@ -1,28 +1,38 @@
 # W3C test reports
 
-Every `npm test` invocation runs the cached W3C suites and writes:
+[Test summary](../REPORT.md) · [SPARQL query](#sparql-query) ·
+[SPARQL Update](#sparql-update) · [SHACL](#shacl) ·
+[Submitting reports](#submitting-reports)
 
-- [w3c-rdf-earl.ttl](w3c-rdf-earl.ttl): RDF 1.1 and 1.2 Turtle, TriG,
-  N-Triples, N-Quads and RDF/XML syntax and evaluation cases, the RDF 1.2
-  N-Triples and N-Quads canonicalization cases, and the RDF 1.1 and 1.2
-  entailment cases.
-- [w3c-sparql-rl-earl.ttl](w3c-sparql-rl-earl.ttl): SPARQL 1.2 RL syntax,
-  well-formedness, stratification and evaluation cases, and the translation
-  examples of the note "Translation of SPARQL-RL to SPARQL", under the IRIs
-  of `sparql12-rl/example-translations/`, where they are published.
-- [w3c-shacl-earl.ttl](w3c-shacl-earl.ttl): every SHACL 1.2 case, with
-  complete validation reports compared; a case that needs what eyemind does
-  not implement is untested.
-- [w3c-sparql-earl.ttl](w3c-sparql-earl.ttl): the SPARQL 1.0, 1.1 and 1.2
-  query cases and the SPARQL 1.1 and 1.2 Update syntax and evaluation cases.
-  A case using an unsupported feature is untested.
+## Find a report
 
-The [EARL](https://www.w3.org/TR/EARL10-Schema/) assertions use the original
-manifest test identifiers and record the actual result, its diagnostic,
-automatic test mode and the run date. Negative syntax
-cases pass when the input is rejected. Every `npm test` without `-k`, and
-`npm test -- w3c`, refreshes complete reports; a run never reuses results
-from an earlier one. A `-k` run leaves the reports alone.
+| Report | Coverage |
+| --- | --- |
+| [RDF](w3c-rdf-earl.ttl) | RDF 1.1 and 1.2 syntax, evaluation and entailment for Turtle, TriG, N-Triples, N-Quads and RDF/XML. Also covers RDF 1.2 N-Triples and N-Quads canonicalization. |
+| [SPARQL RL](w3c-sparql-rl-earl.ttl) | SPARQL 1.2 RL syntax, well-formedness, stratification, evaluation and the note’s translation examples under `sparql12-rl/example-translations/`. |
+| [SHACL](w3c-shacl-earl.ttl) | All SHACL 1.2 cases, including comparison of complete validation reports. |
+| [SPARQL query and Update](w3c-sparql-earl.ttl) | SPARQL 1.0, 1.1 and 1.2 queries, plus SPARQL 1.1 and 1.2 Update syntax and evaluation. |
+
+## Refresh the reports
+
+A full `npm test` refreshes all four reports. Use `npm test -- w3c` for
+the upstream suites alone. Named sections and filtered runs leave the
+reports untouched unless you add `w3c`, as in `npm test -- playground w3c`.
+
+The runner reuses cached [test inputs](../test/UPSTREAM.md) and computes
+fresh results. Missing inputs require Git and network access.
+Use `npm run sync` to refresh the upstream sources.
+
+## Read a result
+
+Each [EARL](https://www.w3.org/TR/EARL10-Schema/) assertion records the
+original manifest test identifier, outcome, diagnostic, automatic test
+mode and run date. A negative syntax test passes when the input is
+rejected. An unsupported feature can leave a SHACL or SPARQL case
+untested.
+
+Failed RDF, SPARQL RL, SPARQL query and SPARQL Update cases fail
+`npm test`. Broken test resources and manifests also fail the run.
 
 Each report can be submitted to an implementation report as it is. The
 document names its topic and maker and when it was issued. The tested
@@ -31,11 +41,21 @@ its release, homepage, repository, issue tracker, license and language. Its
 description names the suite and the commit it ran against, from
 [upstream.json](../test/upstream.json). The assertor is the maintainer.
 
-`node tools/submit-reports.js` submits the reports of the latest release:
-after asking, it forks each repository under the account `gh` is logged in
-to and opens one pull request there, unless that repository already holds
-these reports. `--dry-run` prepares the branches and shows the pull requests
-without forking or pushing; `--ref TAG` picks another release.
+## Submitting reports
+
+Preview the latest release’s submissions from the repository root.
+
+```sh
+node tools/submit-reports.js --dry-run
+```
+
+The preview prepares branches and shows the proposed pull requests
+without forking or pushing. Add `--ref TAG` to choose another release.
+
+Running `node tools/submit-reports.js` without `--dry-run` asks for
+confirmation. It then uses the account signed in to `gh` to fork each
+repository and open one pull request per repository, skipping repositories
+that already contain the reports.
 
 | Report | Repository | Path |
 | --- | --- | --- |
@@ -50,13 +70,6 @@ under `sparql/sparql12/`, as the reports of those folders do. The submitted
 SPARQL 1.2 RL report holds the tests of the suite's root manifest, which the
 Working Group's report page counts; the translation examples are not among
 them.
-
-The [upstream suites](../test/UPSTREAM.md) are downloaded into `.cache/` when
-missing and reused on subsequent runs. `npm run sync` refreshes them.
-
-Failed RDF, SPARQL RL, SPARQL query and SPARQL Update cases fail `npm test` and appear as
-failed assertions in their reports. Broken harness resources and manifests
-also fail the run.
 
 ## SPARQL query
 

@@ -10,26 +10,25 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 
 <p aria-hidden="true"><em>Quill, Mind and Checker stand side by side. Quill says: I write the rules. Mind says: I find the answers. Checker says: and I check every one.</em></p>
 
-eyemind is a reasoner: you give it facts, rules and a question, and it
-gives you the answers. It can also give you a proof of those answers, a
-document that anyone can check against the same rules and data without
-trusting eyemind or the computer it ran on.
+Socrates is human. Every human is mortal. Is Socrates mortal?
 
-Three cartoon characters appear throughout the book. **Quill** writes the
-facts, rules and questions, whether they describe a policy, a puzzle, a
-law or a family tree. **Mind** reads them and searches for every answer
-they justify. **Checker** takes Mind's proof and checks each answer, and
-each step behind it, against Quill's rules.
+Most people can answer that question at a glance. Now imagine a law with
+dozens of exceptions. Which facts settled the question? Which rule applied?
+Could someone else check the answer?
 
-Write a Logic Script (LS) file in JSON-LD, or use the JavaScript library
-to build a program from facts and rules stated in JavaScript.
-eyemind also compiles Logical English, a pure subset of Prolog, Notation3,
-SPARQL queries and rules, and SHACL shapes into Logic Script. All use the
-same reasoner and proof checker. Logical English reads like careful everyday
-prose and comes in ten European languages. Chapter 3 explains what a proof
-establishes.
+eyemind is a reasoner. Give it facts, rules and a question, and it finds
+the answers. Ask for a proof and anyone with the same program and data
+can check how those answers follow.
 
-Each chapter ends with a historical background that traces where its ideas
+Three characters will help us follow the reasoning. **Quill** writes the
+facts, rules and questions. **Mind** searches for answers. **Checker**
+compares the answers and each step of the proof with Quill’s program.
+
+Start with [the first program](#1-a-program-is-a-little-theory), try
+[Logical English](#4-logical-english) if you prefer to write rules in
+sentences, or go straight to the [contents](#contents).
+
+Each numbered chapter ends with a short history of where its ideas
 came from. Along the way you will meet Euler's bridges, Alcuin's goat,
 Markov's vowels and Kowalski's work on statutes. The title is a nod to
 Sterling and Shapiro's *The Art of Prolog*, which taught a generation to
@@ -56,45 +55,55 @@ read a rule first as a statement and only then as a computation.
    It writes a check report. A saved proof can be checked in a separate
    run with the same inputs.
 
-Try the whole route with the Socrates example after cloning the repository.
-
-```sh
-eyemind --prove-and-check examples/socrates.jsonld examples/data/socrates.jsonld
-```
-
-[Proofs you can check](#3-proofs-you-can-check) · [Command line](#command-line)
-
 ## Getting started
 
-You don't need to install anything to try eyemind: the
-[playground](https://eyereasoner.github.io/eyemind/playground/) runs it in
-your browser, and every example in the
-[catalog](https://eyereasoner.github.io/eyemind/examples/) opens there
-with one click. To use eyemind on the command line, you need Node.js 24 or
-later:
+### In the browser
+
+Open [Socrates in the playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates).
+Run the example and look for the conclusion that Socrates is mortal.
+Then view the proof. Can you find the fact about Socrates and the rule
+that connects being human to being mortal?
+
+The [catalog](https://eyereasoner.github.io/eyemind/examples/) opens each
+example in the playground. You can edit the program, check a saved proof,
+look for unused clauses or process a log of RDF messages one at a time.
+The [browser conformance suites](https://eyereasoner.github.io/eyemind/playground/conformance)
+let you run individual cases for Logic Script, Logical English and Prolog.
+
+### In a terminal
+
+Use Node.js 24 or later. The commands in this book use files from the
+repository. If you already have a copy, start in its top directory.
+Otherwise, get the files first.
+
+```sh
+git clone https://github.com/eyereasoner/eyemind.git
+cd eyemind
+```
+
+Run the example once with `npx`. The first file contains the program.
+The second supplies the data.
 
 ```sh
 npx --yes eyemind examples/socrates.jsonld examples/data/socrates.jsonld
-npm install --global eyemind
-eyemind -c examples/socrates.jsonld examples/data/socrates.jsonld
 ```
 
-In the playground you can pick an example or write your own program, then
-view its conclusions, its proof, the report that checks the proof, or the
-clauses that no conclusion needs. You can also paste in a saved proof to
-check it, or run a log of RDF Messages one message at a time. The three
-conformance suites, for Logic Script, Logical English and Prolog, run
-there too, case by case.
-[Browser conformance](https://eyereasoner.github.io/eyemind/playground/conformance)
+For the rest of the book, install the command or use `node bin/eyemind.js`
+wherever a command starts with `eyemind`. Here we install it and ask for
+a proof check in the same run.
 
-The commands in this book use the example files from the eyemind
-repository, so clone it to run them as written. Part V is the reference:
-it covers the command line, the JavaScript library, and how eyemind itself
-is tested, released and developed.
+```sh
+npm install --global eyemind
+eyemind --prove-and-check examples/socrates.jsonld examples/data/socrates.jsonld
+```
+
+Look for `verdict('checked')` at the end of the report.
+[Chapter 3](#3-proofs-you-can-check) explains what that verdict establishes.
 
 ## Contents
 
 - [How eyemind works](#how-eyemind-works)
+- [Getting started](#getting-started)
 - [Part I — Reasoning you can check](#part-i--reasoning-you-can-check)
   - [1. A program is a little theory](#1-a-program-is-a-little-theory)
   - [2. What is not there](#2-what-is-not-there)
@@ -125,11 +134,21 @@ is tested, released and developed.
 
 # Part I — Reasoning you can check
 
+We’ll follow a single question from a fact and a rule to an answer.
+Then we’ll ask what happens when a fact is missing, and how someone
+else can check the reasoning.
+
 ## 1. A program is a little theory
 
-A program contains facts, rules and questions. The command line and
-playground load those statements from a Logic Script file in JSON-LD with
-type `Program`. Here is the file for the Socrates syllogism.
+Who is mortal? We can ask that question with just three statements.
+
+1. **Fact** — Socrates is human.
+2. **Rule** — Anyone who is human is mortal.
+3. **Query** — Find everyone who is mortal.
+
+Here is a self-contained version of the example. All three statements
+live in one Logic Script (LS) file, a JSON-LD document of type `Program`.
+Look for `Fact`, `Rule` and `Query` in the same order.
 
 ```json
 {
@@ -180,17 +199,19 @@ notation, `fact(human('socrates'))` states the fact, and
 
 <p aria-hidden="true"><em>Quill asks which way a rule runs. Between them, an implies card has an arrow forward, round after round, and an implied_by card an arrow back, when a goal asks. Mind says: the statement says which.</em></p>
 
-Each rule says in which direction it runs. A **forward** rule, stated with
-`implies`, starts from the facts and fires round after round, adding
-conclusions until a round adds nothing new. That is why a forward rule
-that follows routes through a graph ends even when the graph has cycles:
-each connected pair of places is added only once. A **backward** rule,
-stated with `implied_by`, waits until a question needs it and then works
-back from that question, depth first, trying the rules in the order they
-are written. That suits computations driven by their inputs, such as
-arithmetic or taking a list apart. The two kinds work together: a forward
-rule's premise can call a backward rule, and a backward rule can use the
-facts that forward rules derived.
+A **forward rule** starts from the facts. With `implies`, eyemind adds
+conclusions round by round until a round adds nothing new. Think of a
+map of routes. Even if a road leads back to its starting point, the
+search for connected places ends because each pair is added only once.
+
+A **backward rule** starts from a question. With `implied_by`, eyemind
+waits until it needs the conclusion. It then tries the rules in the
+order written, following each possibility depth first. This suits tasks
+such as taking a list apart or computing a value from given numbers.
+
+The two directions work together. A forward rule can call a backward
+rule to establish a premise. A backward rule can use facts that forward
+rules have already derived.
 
 A forward rule can also say that *something exists* without naming it.
 `implies(person(X), has_parent(X, P))` says that every person has a
@@ -323,24 +344,29 @@ the author makes one of those choices explicit by stating a rule with
 
 ## 2. What is not there
 
-Most rules talk about what is present. Many useful rules also talk about
-what is absent: ship the order *unless* there is a hold on it, or grant
-citizenship *unless* the contrary is shown. In Logic Script, `not(G)`
-holds when the goal `G` has no answer, and `findall(T, G, L)` collects all
-the answers of `G` into a list `L`.
+An order is ready to ship. Can it leave the warehouse? The answer
+depends on whether anyone has placed a hold on it.
+
+In Logic Script, `not(hold(Order))` succeeds if the search for a hold
+on that order finds no answer. To see *all* the orders on hold, use
+`findall(Order, hold(Order), Orders)`. It collects the answers in the
+list `Orders`.
 
 ![Mind waits by an hourglass beside a card reading not(hold(X)) until the rules for hold are finished, and says: I ask what is absent only when it is final. Checker says: and I check that nothing was missing.](assets/book/logic-script/02-negation.svg)
 
 <p aria-hidden="true"><em>Mind waits by an hourglass beside a card reading not(hold(X)) until the rules for hold are finished, and says: I ask what is absent only when it is final. Checker says: and I check that nothing was missing.</em></p>
 
-Absence has a catch: something absent now may still be derived later, so
-"no hold" is only true once every hold is known. eyemind therefore orders
-the rules so that whatever a negation or collection looks at is completely
-derived first. A program that cannot be ordered this way, such as
-`implies(not(q), p)` together with `implies(p, q)`, is rejected rather
-than answered by luck. A negation must also be about something definite:
-its variables must have values when it runs. To say that `q` has no value
-at all for `X`, write `not(q(X, _))`.
+What if another rule can still put the order on hold? Before testing
+for absence or collecting answers, eyemind finishes deriving the facts
+that the test or collection depends on.
+
+Some rules make that impossible. Suppose `implies(not(q), p)` lets us
+conclude `p` when `q` is absent, but `implies(p, q)` immediately gives
+us `q` again. eyemind rejects this program.
+
+A negation also needs values for its named variables when it runs.
+For a given `X`, write `not(q(X, _))` to check that no second argument
+makes `q` hold.
 
 When a goal cannot run yet, because its arithmetic has an input without a
 value or its negation has an unbound variable, it **waits** instead of
@@ -423,10 +449,13 @@ a confirmed absence.
 
 <p aria-hidden="true"><em>Mind hands Checker a proof card. Checker compares it with the program card, not with anything Mind says, and says: I check it against the program, not against you.</em></p>
 
-When you ask for a proof, Mind writes down its answers together with the
-evidence behind them. The proof refers to the program's clauses by number,
-so Checker needs the original program to verify it. Run this from a
-repository checkout to reproduce the logical Socrates proof below.
+Suppose Mind sends you a proof. What else do you need to check it?
+The proof cites clauses by number, so you need the exact program that
+gave those numbers their meaning.
+
+Try it with the small Socrates program in `test/programs`. The first
+command saves the proof. The second reads it back and checks it against
+the same program.
 
 ```sh
 eyemind --proof test/programs/socrates.jsonld > proof.js
@@ -698,6 +727,11 @@ holder's fine-grained choice of what to share selective disclosure.
 [Verifiable Credentials Data Model v2.0](https://www.w3.org/TR/vc-data-model-2.0/)
 
 # Part II — Rules in human words
+
+How close can a rule stay to the words of a law? We’ll write rules in
+Logical English, available in ten languages, then follow a citizenship
+case through its exceptions. The last chapter asks similar questions in
+Prolog and shows what changes when answers form a set.
 
 ## 4. Logical English
 
@@ -1142,6 +1176,10 @@ new ones as they appear. That is the idea behind Logic Script's
 
 # Part III — Puzzles and models
 
+A boat can carry only one passenger. A bridge can be crossed only once.
+In both puzzles the trick is deciding what to remember after each move.
+We’ll use that choice to explore routes, costs and probabilities.
+
 ## 7. Crossings, plans and routes
 
 ![Quill stands on a riverbank with a wolf, a goat and a cabbage, a small boat waiting. Mind says: one passenger at a time, and nobody gets eaten.](assets/book/river-crossing/01-bank.svg)
@@ -1315,6 +1353,11 @@ whose probability depends on the current state, with exact arithmetic.
 [Markov's 1913 study in English](https://www.alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf)
 
 # Part IV — Reasoning on the Web
+
+Start with a fact that two people can name the same way. How do you
+query it, combine it with a vocabulary or act on it as it arrives?
+The next five chapters follow RDF data from a single statement to a
+decision about who may use it.
 
 ## 9. Data with names
 
@@ -1893,51 +1936,38 @@ this book writes `eyemind`.
 eyemind [OPTION ...] [FILE-OR-URL ...]
 ```
 
-To migrate a trusted JavaScript program from 0.10, use that version's
-`--program` option with the JSON-LD export format listed by its `--help`.
-Save the export as `program.jsonld` and run
-`eyemind --prove-and-check program.jsonld` with 1.0. The new proof cites the
-clauses of the exported program.
+With no files, eyemind reads standard input. Multiple inputs form one
+program. By default, eyemind prints the conclusions. Put each option’s
+value immediately after it.
 
-| Option | Meaning |
+[Input formats](#input-formats) · [Proofs and checks](#proofs-and-checks) ·
+[Questions and explanations](#questions-and-explanations) ·
+[Statistics and limits](#statistics-and-limits) ·
+[Output and conversion](#output-and-conversion) ·
+[RDF profiles](#rdf-profiles) ·
+[Message streams](#rdf-input-and-message-streams) ·
+[Exit codes](#exit-codes)
+
+### Input formats
+
+The file extension selects the reader. For a URL without an extension,
+eyemind uses the media type. A JSON-LD document of type `Program` supplies
+Logic Script statements, including when read from standard input.
+
+| Extension | Input |
 | --- | --- |
-| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read. An extensionless URL is read by its media type. A `.jsonld` document of type `Program` supplies Logic Script statements, including on standard input. Other `.jsonld` documents, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.yamlld` is YAML-LD read as the JSON-LD document it represents, a Logic Script file or RDF data, and a stream of several YAML documents is a message log; `.cborld` and `.cbor` hold CBOR-LD documents, a Logic Script file or RDF data; `.html` is RDF data from the JSON-LD and YAML-LD script elements of a page; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; `.pl` is Prolog; and `.veil` is a Veil document, whose run writes a credential or a presentation, with the `.json` credentials a holder's document names given beside it. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
-| `-p`, `--proof` | Prints a proof of the conclusions instead of the conclusions themselves: a Logic Script proof in text, or in JSON-LD with `--to ls-jsonld`. |
-| `-c`, `--prove-and-check` | Makes a proof, checks it, and prints the checked answers together with the check report. |
-| `--check-proof FILE` | Checks a saved Logic Script proof in text, JSON-LD or CBOR-LD against the program given by the other files. Use `-` to read the proof from standard input. With a verifier's `.veil` document, checks a Veil presentation instead, and exits 2 when it is not checked. |
-| `--json` | Prints the check report as JSON. It works only together with a mode that checks a proof. |
-| `--goal GOAL` | Asks a question after forward reasoning has finished. Repeat the option to ask several questions. |
-| `--unused` | Lists the clauses that make no difference to the conclusions. |
-| `--explain` | Uses a checked proof to explain Logical English answers in the document's own language, or to trace Logic Script answers back to their source statements and premises. |
-| `--review-le` | Reviews Logical English rules without running them, and prints warnings with file and line numbers on standard error. |
-| `--tabling` | Tables the recursive Logical English rules that run backward, as `tabled(Name, Arity)` does in Logic Script, so that a repeated call waits for the answers of the first call instead of recurring forever. |
-| `--stream-messages` | Runs the rules, a SPARQL query or a SPARQL Update separately for each RDF Message of a log. Node reads the log incrementally, from files, standard input or HTTP(S). With an RDF logic profile, eyemind processes the background graph once and specializes the rules for each kind of message. Logical English and ODRL read each message together with the other inputs. |
-| `--shacl-in FILE` | With `--stream-messages` and an RDF logic profile, trusts the SHACL shapes in `FILE` to describe the messages. The rules are then planned and specialized for those messages before the first one arrives, and a closed shape drops triples whose property it does not name. |
-| `--shacl-out FILE` | With an RDF logic profile, keeps only the rules that can conclude the triples that the SHACL shapes in `FILE` describe, together with the rules those depend on, and writes only those triples. |
-| `--stats` | Prints reasoning statistics, as JSON, on standard error. |
-| `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Limit the depth of backward search, the number of forward rounds per stratum, and the number of goals started. [Resource limits](#resource-limits) gives the defaults. |
-| `--to FORMAT` | Chooses the output format: `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `yaml-ld`, `cbor-ld`, `jelly`, `n3` (for N3 input only), `le` (Logical English, in the input's language), `pl` (for Prolog input only) or `eyemind`. SELECT and ASK queries write `sparql-json` by default and also accept `sparql-xml`; SELECT also accepts `csv` and `tsv`. SPARQL RL, ODRL, the RDF profiles, CONSTRUCT and DESCRIBE write Turtle by default, and Logic Script writes `json-ld`. Logical English, Prolog and N3 write their own formats by default. Everything else, and any run with `--goal`, writes `eyemind` terms. With `--proof`, `--prove-and-check` or `--check-proof`, `ls-jsonld` writes the proof or check report in the Logic Script JSON-LD vocabulary, and `cbor-ld` writes its binary serialization. |
-| `--all` | With RDF or N3 output, writes the input data as well as the conclusions. |
-| `--basic-encode` | Converts an RDF 1.2 Full dataset into Basic RDF, replacing triple terms with proposition forms. Use `--to` to choose the RDF serialization (default `trig`). |
-| `--basic-decode` | Converts a Basic-encoded RDF dataset back into Full RDF, restoring its triple terms. Use `--to` to choose the RDF serialization (default `trig`). |
-| `--program` | Prints the compiled program in the JavaScript library’s notation. With `--to ls-jsonld` or `--to cbor-ld`, it exports the clauses Logic Script can express in a runnable Logic Script file. With `--to rq`, it translates each rule of a `.srl` rule set into a SPARQL `CONSTRUCT` query. |
-| `--odrl` | Validates and evaluates ODRL policies, over the RDF inputs or over each message together with the other inputs. [Chapter 13](#13-policies-evidence-and-decisions) explains how ODRL combines with the other profiles. |
-| `--owl2rl` | Adds the OWL 2 RL inference rules, including those of RDFS, and halts on contradictions in the RDF inputs. |
-| `--qudt` | Converts the supported QUDT and CDT quantities to SI units, recording the source of each value. |
-| `--skos` | Adds the positive SKOS Core entailments. |
-| `--shacl` | Validates the data with SHACL shapes (Core, node expressions, SHACL-SPARQL and inference rules), compiled to Logic Script, and writes a standard validation report. |
-| `--base IRI` | Resolves relative IRIs in the inputs against `IRI` instead of each file's own location. |
-| `--load-document FILE` | Makes a local RDF document available, under its file IRI, to the `LOAD` and `USING` clauses of a SPARQL Update. Repeat the option for more documents. |
-| `-v`, `--version`, `-h`, `--help` | Prints the version or the usage summary. |
-
-`--proof`, `--prove-and-check`, `--check-proof` and `--unused` cannot be
-combined, and `--json` needs one of the checking modes. `--goal` reads
-each goal as a data document, in which an array means a conjunction. When
-you check a proof with `--check-proof`, give the same goals that the proof
-answers. Each option's value must follow the option directly; if another
-option stands there instead, the command reports a missing value. With
-`--goal`, answers are written as eyemind terms unless `--to` asks for
-another format.
+| `.jsonld` | Logic Script or RDF data. |
+| `.yamlld` | YAML-LD representing Logic Script or RDF. Several documents form a message log. |
+| `.cborld`, `.cbor` | CBOR-LD representing Logic Script or RDF. |
+| `.ttl`, `.trig`, `.nt`, `.nq` | Turtle, TriG, N-Triples and N-Quads. |
+| `.rdf`, `.jelly` | RDF/XML and Jelly. |
+| `.ndjson` | An NDJSON-LD message log. |
+| `.html` | RDF from embedded JSON-LD and YAML-LD scripts. |
+| `.n3`, `.srl` | Notation3 and SPARQL RL. |
+| `.rq` | A SPARQL query. |
+| `.ru` | A SPARQL Update request. The command prints the updated dataset. |
+| `.le`, `.pl` | Logical English in the declared language, and Prolog. |
+| `.veil` | A Veil document. Supply the `.json` credentials named by a holder alongside the document. |
 
 An `http:` or `https:` URL is read once, before reasoning starts, within
 ten seconds and 16 MiB, like a document that `log:semantics` reads. The
@@ -1947,18 +1977,166 @@ a message log is read as its messages arrive, and any other URL is read
 whole as background. A Logic Script file read from a URL is loaded and run like
 a local file, so give only URLs you trust.
 
+### Proofs and checks
+
+| Option | Meaning |
+| --- | --- |
+| `-p`, `--proof` | Print a proof of the conclusions. |
+| `-c`, `--prove-and-check` | Generate a proof, check it and print the answers and check report. |
+| `--check-proof FILE` | Check a saved text, JSON-LD or CBOR-LD proof against the program. Use `-` to read the proof from standard input. |
+| `--json` | Print a [JSON check report](#json-check-reports) with either checking mode. |
+
+Choose only one of `--proof`, `--prove-and-check`, `--check-proof` and
+`--unused`. When checking a proof of explicit goals, repeat the same
+`--goal` options. With a verifier’s `.veil` document, `--check-proof`
+checks a Veil presentation. A failed check exits with code 2.
+
 With `--prove-and-check`, the reasoning limits and `--stats` apply to
 making the proof, and when the proof checks, the command exits with the
 run's own exit code. If you pass a proof document as a program by mistake,
 a line starting with `step(` or `called(` makes the command stop with an
 error that explains how to check a proof instead.
 
-`--stats` reports `inferences`, the number of goals started; `rounds`, the
-number of forward rounds over all strata; and `derived`, the number of
-facts added during reasoning, not counting source facts, query answers or
-`'false'`. A run that exceeds a reasoning limit writes no conclusions at
-all to standard output, not even the answers it found before reaching the
-limit.
+### Questions and explanations
+
+| Option | Meaning |
+| --- | --- |
+| `--goal GOAL` | Ask a backward question after forward reasoning. Repeat for more questions. An array of goals means a conjunction. |
+| `--why-not GOAL` | Show where a goal fails or give its first answer. |
+| `--unused` | List [unused clauses](#unused-clauses) that make no difference to the conclusions. |
+| `--explain` | Use a checked proof to explain Logical English answers in the document’s language or trace Logic Script answers to their source statements and premises. |
+| `--review-le` | [Review Logical English rules](#reviewing-logical-english-rules) without running them. Warnings on standard error include file and line numbers. |
+| `--tabling` | Table recursive backward calls in Logical English, like `tabled(Name, Arity)` in Logic Script. A repeated call waits for the first call’s answers. |
+
+Why can’t we establish that Sam is over 80? Ask one question in the same
+notation as `--goal`.
+
+```sh
+eyemind --why-not "age_above('sam', years(80))" examples/age.jsonld
+```
+
+```text
+No answer for age_above('sam', years(80)).
+Trying age_above('sam', years(80)) by clause 3
+  Holds: as_of(date(2026, 10, 1))
+Trying age_above('sam', years(80), date(2026, 10, 1)) by clause 4
+  Holds: is_int(80)
+  Holds: ge(80, 0)
+  No match: birth_date('sam', Birth)
+```
+
+The program has a reference date and accepts the threshold. It lacks
+Sam’s birth date. Try `'pat_h'` in place of `'sam'` to see a successful
+answer, then raise the threshold to 90 to see a comparison fail.
+
+`--why-not` stops at the first answer. If search finishes without one,
+it shows up to ten distinct failed paths, the shallowest of that sample
+first. A path describes one attempt. A condition that fails there may
+succeed on another path. A failed negation means its inner goal succeeded.
+Tables and collections appear as single calls. For a missing match, up to
+three ordinary forward rules with matching heads show body patterns to
+investigate. The command never runs those rules backward. This diagnostic
+is separate from proof checking. A reasoning limit still raises an error.
+
+### Statistics and limits
+
+| Option | Meaning |
+| --- | --- |
+| `--stats` | Print reasoning statistics as JSON on standard error. |
+| `--max-depth N` | Limit the depth of backward search. |
+| `--max-iterations N` | Limit forward rounds per stratum. |
+| `--max-inferences N` | Limit the number of goals started. |
+
+See [Resource limits](#resource-limits) for defaults and allowed values.
+
+`--stats` reports three counts.
+
+- `inferences` counts goals started.
+- `rounds` counts forward rounds across all strata.
+- `derived` counts facts added during reasoning, excluding source facts,
+  query answers and `'false'`.
+
+If a run exceeds a reasoning limit, it writes no conclusions to standard
+output, even if it already found some answers.
+
+### Output and conversion
+
+| Option | Meaning |
+| --- | --- |
+| `--to FORMAT` | Choose an [output format](#output-formats). |
+| `--all` | Include input data alongside conclusions in RDF or N3 output. |
+| `--basic-encode` | Convert RDF 1.2 Full to Basic RDF by replacing triple terms with proposition forms. |
+| `--basic-decode` | Restore triple terms in a Basic-encoded dataset. |
+| `--program` | Print the compiled program in the JavaScript library’s notation. |
+
+Both Basic RDF conversions default to `trig`. Choose another RDF
+serialization with `--to`.
+
+Use `--program --to ls-jsonld` or `--program --to cbor-ld` to export the
+supported clauses as a runnable Logic Script file. For a `.srl` rule set,
+`--program --to rq` produces one SPARQL `CONSTRUCT` query per rule.
+
+To migrate a trusted JavaScript program from 0.10, use that version's
+`--program` option with the JSON-LD export format listed by its `--help`.
+Save the export as `program.jsonld` and run
+`eyemind --prove-and-check program.jsonld` with 1.0. The new proof cites the
+clauses of the exported program.
+
+#### Output formats
+
+| Result | Values for `--to` |
+| --- | --- |
+| RDF | `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `yaml-ld`, `cbor-ld`, `jelly` |
+| Logic Script terms | `eyemind` |
+| Answers in the input language | `n3`, `le`, `pl`, each for the matching input. Logical English keeps the document’s language. |
+| SELECT and ASK | `sparql-json`, `sparql-xml`. SELECT also accepts `csv` and `tsv`. |
+| Proofs and check reports | `ls-jsonld` for the Logic Script JSON-LD vocabulary or `cbor-ld` for its binary serialization. |
+
+#### Default output
+
+| Input or operation | Default format |
+| --- | --- |
+| Logic Script | `json-ld` |
+| Logical English, Prolog, Notation3 | `le`, `pl`, `n3` respectively |
+| SELECT and ASK | `sparql-json` |
+| SPARQL Update | `trig` |
+| SPARQL RL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE | `turtle` |
+| Other conclusions and explicit `--goal` answers | `eyemind` |
+
+### RDF profiles
+
+| Option | Meaning |
+| --- | --- |
+| `--odrl` | Validate and evaluate ODRL policies over the RDF inputs. [Chapter 13](#13-policies-evidence-and-decisions) explains how profiles combine. |
+| `--owl2rl` | Apply OWL 2 RL rules, including RDFS, and halt on contradictions. |
+| `--qudt` | Convert supported QUDT and CDT quantities to SI units and record each value’s source. |
+| `--skos` | Add positive SKOS Core entailments. |
+| `--shacl` | Run SHACL validation and write a standard report. Core, node expressions, SHACL-SPARQL and inference rules compile to Logic Script. |
+
+### RDF input and message streams
+
+| Option | Meaning |
+| --- | --- |
+| `--base IRI` | Resolve relative IRIs against `IRI` in place of each file’s location. |
+| `--load-document FILE` | Supply a local RDF document under its file IRI for SPARQL Update `LOAD` or `USING`. Repeat for more documents. |
+| `--stream-messages` | Run rules, a SPARQL query or a SPARQL Update separately for each RDF message. |
+| `--shacl-in FILE` | With a profile and `--stream-messages`, specialize rules before the first message arrives. A closed shape drops triples with unlisted properties. |
+| `--shacl-out FILE` | With a profile, keep rules that can produce triples described by the shapes and the rules they depend on. Write only matching triples. |
+
+Node reads logs incrementally from files, standard input or HTTP(S).
+With an RDF profile, eyemind processes the background graph once and
+specializes the rules for each kind of message. It trusts the input
+shapes supplied with `--shacl-in`. Logical English and ODRL read each
+message together with the other inputs.
+
+### General
+
+| Option | Meaning |
+| --- | --- |
+| `-v`, `--version` | Print the version. |
+| `-h`, `--help` | Print the usage summary. |
+
+### Exit codes
 
 | Exit code | Meaning |
 | --- | --- |
@@ -2007,13 +2185,14 @@ JSON-LD check report of type `CheckReport`, with its EARL `outcome`.
 
 ### Resource limits
 
-By default, the command limits backward search to a depth of 1000000.
-Logic Script inputs may start 1000000 goals and run 1000 forward rounds
-per stratum. Compiled inputs, including Logical English in every language,
-may start 1000000000 goals and run 100000 rounds per stratum. The options
-`--max-depth`, `--max-iterations` and `--max-inferences` set these limits
-for a run, and each value must be a positive integer no greater than
-9007199254740991.
+| Limit | Logic Script | Compiled inputs, including Logical English |
+| --- | --- | --- |
+| Backward depth (`--max-depth`) | 1,000,000 | 1,000,000 |
+| Forward rounds per stratum (`--max-iterations`) | 1,000 | 100,000 |
+| Goals started (`--max-inferences`) | 1,000,000 | 1,000,000,000 |
+
+To override a default, give the option a positive integer no greater than
+9,007,199,254,740,991.
 
 Arithmetic also limits how large integers can grow. `pow(A, B)`, with an
 integer `B > 0` and `abs(A) > 1`, raises an error when `B` times the bit
@@ -2058,8 +2237,9 @@ removing both can change the answer.
 
 ## JavaScript library
 
-Install the package with `npm install eyemind`. This program runs
-Socrates, asks a question and checks the proof:
+Install the package with `npm install eyemind`. This example asks who is
+mortal. The first two calls to `console.log` show the answers and the
+values of the variables. The last prints `true` if the proof checks.
 
 ```js
 import { checkProof, loadText, run } from 'eyemind';
@@ -2075,32 +2255,61 @@ console.log(result.bindings);
 console.log(checkProof(socrates, result.proof, { goals }).valid);
 ```
 
-`run(program, options)` accepts the options `goal`, `goals`, `proof`,
-`maxDepth`, `maxIterations` and `maxInferences`. Its result holds the
-answer terms (`conclusions`), the rendered `answers` and `bindings`, the
-`inferred` facts, the printed `stdout`, the `proof` and its `proofReport`,
-the `stats` and the `haltCode`. A run that exceeds a reasoning limit
-throws an `EyemindError`.
+### Reading a result
 
-Use `loadInputs` from `eyemind/formats` to read a Logic Script file into a program.
-For JavaScript program sources, use `loadSources([[text, filename], ...],
-io)` with trusted scripts, and pass `nodeIO` from `eyemind/node` to let `facts_from(path)` read
-files. `checkProof(program, document, { goals })` checks a proof and
-`checkReport` formats its report, while `readTerm`, `readTerms` and
-`write` read and write terms in their canonical text.
+Pass `goal` for one question or `goals` for several to `run(program, options)`.
+Set `proof: true` to request a proof. The options `maxDepth`,
+`maxIterations` and `maxInferences` set [resource limits](#resource-limits).
+Exceeding a limit throws an `EyemindError`.
 
-`compileLe([[text, filename], ...], io)` and `compilePl([[text, filename],
-...])` compile Logical English and Prolog. Each returns a Logic Script
-`program` and its standalone JavaScript `text`. To write the answers in
-the source language, pass the run's result and the compiled document to
-`writeLe(result, loaded)` or `writePl(result, loaded)`. `explainLe(loaded,
-proof)` checks a proof and then explains the answers in the document's
-language. `sparqlUpdate(request, { quads, namedGraphs, load })` applies a
-SPARQL Update request to a dataset, calling `load` to resolve the
-documents that the request loads. `proofToLsJson(document)` serializes a
-Logic Script proof as JSON-LD. `lsJsonToProof(text)` reads that serialization
-back into proof text, and `isLsJsonProof(text)` recognizes a JSON-LD proof.
-`reportToLsJson(report)` serializes the report returned by `checkProof`.
+| What you need | Fields on the result |
+| --- | --- |
+| Answer terms | `conclusions` |
+| Answers and variable values as text | `answers`, `bindings` |
+| Facts derived during reasoning | `inferred` |
+| Output as the command would print it | `stdout` |
+| Proof and check report | `proof`, `proofReport` |
+| Statistics and exit status | `stats`, `haltCode` |
+
+### Loading a program
+
+Use `loadInputs` from `eyemind/formats` for Logic Script files. For trusted
+JavaScript sources, use `loadSources([[text, filename], ...], io)`. Pass
+`nodeIO` from `eyemind/node` to let `facts_from(path)` read files.
+
+Use `readTerm` for one term, `readTerms` for several and `write` to turn a
+term back into canonical text.
+
+### Checking and exchanging proofs
+
+| Task | Function |
+| --- | --- |
+| Check a proof against the original questions | `checkProof(program, document, { goals })` |
+| Format the check report | `checkReport(report)` |
+| Write a proof as JSON-LD | `proofToLsJson(document)` |
+| Recognize a JSON-LD proof | `isLsJsonProof(text)` |
+| Recover proof text from JSON-LD | `lsJsonToProof(text)` |
+| Write the check report as JSON-LD | `reportToLsJson(report)` |
+
+### Logical English and Prolog
+
+Both compilers return a Logic Script `program` and its standalone
+JavaScript `text`. Run the program and pass the result and the compiled
+document to the matching writer.
+
+| Language | Compile | Write answers |
+| --- | --- | --- |
+| Logical English | `compileLe([[text, filename], ...], io)` | `writeLe(result, loaded)` |
+| Prolog | `compilePl([[text, filename], ...])` | `writePl(result, loaded)` |
+
+For Logical English, `explainLe(loaded, proof)` checks the proof and
+explains the answers in the document’s language.
+
+### Updating a dataset
+
+`sparqlUpdate(request, { quads, namedGraphs, load })` applies a SPARQL
+Update request to a dataset. It calls `load` to resolve documents named
+by the request.
 
 ## Format and profile APIs
 
@@ -2134,19 +2343,33 @@ such as from irradiance to radiance, which a caller may want to refuse.
 
 ## RDF formats
 
-eyemind reads `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld`
-(JSON-LD), `.yamlld` (YAML-LD), `.cborld` or `.cbor` (CBOR-LD) and
-`.jelly` (Jelly) files with each format's own grammar, as
-data only: every quad becomes an `rdf(Subject, Predicate, Object, Graph)`
-fact. `--to turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `yaml-ld`,
-`cbor-ld` or `jelly` writes the conclusions back. Turtle, N-Triples and RDF/XML
-refuse named graphs, which they cannot express, and JSON-LD refuses triple
-terms.
+Each RDF quad becomes an `rdf(Subject, Predicate, Object, Graph)` fact.
+Choose the input by its extension and the output with `--to`.
+
+| RDF syntax | File extension | Output format |
+| --- | --- | --- |
+| Turtle | `.ttl` | `turtle` |
+| TriG | `.trig` | `trig` |
+| N-Triples | `.nt` | `n-triples` |
+| N-Quads | `.nq` | `n-quads` |
+| RDF/XML | `.rdf` | `rdf-xml` |
+| [JSON-LD](#json-ld) | `.jsonld` | `json-ld` |
+| [YAML-LD](#yaml-ld) | `.yamlld` | `yaml-ld` |
+| [CBOR-LD](#cbor-ld) | `.cborld`, `.cbor` | `cbor-ld` |
+| [Jelly](#jelly) | `.jelly` | `jelly` |
+
+**Named graphs** need a dataset format such as TriG or N-Quads.
+Turtle, N-Triples and RDF/XML reject them. For **triple terms** in
+JSON-LD, use [Basic encoding](#rdf-12-full-and-basic) first.
+
+### Jelly
 
 [Jelly](https://w3id.org/jelly/) is a binary format based on Protocol
 Buffers, which eyemind reads and writes without any library. It reads
 Jelly-RDF 1.2, which uses a column layout, as well as Jelly-RDF 1.0 and
 1.1, which use a row layout, and it writes Jelly-RDF 1.2.
+
+### JSON-LD
 
 JSON-LD follows the JSON-LD 1.2 draft of the Processing Algorithms and
 API, in the processing mode `json-ld-1.2`. The `parseRdf` function of
@@ -2197,6 +2420,8 @@ over its original Full form, so decode it before reasoning with triple terms.
 eyemind rejects ambiguous or cyclic proposition forms and graphs mixing
 native triple terms with blank nodes of type `rdf:PropositionForm`.
 
+### RDF terms in Logic Script
+
 Inside eyemind, RDF terms look like this:
 
 | RDF | eyemind term |
@@ -2207,6 +2432,8 @@ Inside eyemind, RDF terms look like this:
 | Other literal | `literal('1.50', datatype(Iri))` or `literal('chat', lang('fr'))`, optionally with a base direction |
 | Triple term | `triple(S, P, O)` |
 | Default graph, named graph | `'default_graph'`, `iri(Name)` |
+
+### YAML-LD
 
 eyemind reads `.yamlld` files, served as `application/ld+yaml` from a URL,
 following the
@@ -2229,12 +2456,14 @@ is RDF data too: the JSON-LD and YAML-LD of all its `<script>` elements of
 type `application/ld+json` or `application/ld+yaml`, each read as written,
 whitespace included, against the base its `<base>` element sets, as JSON-LD
 1.1 and YAML-LD 1.0 embed them; a fragment selects the script with that id.
-Every `npm test` scores YAML-LD against the W3C suite. The recorded run
+A full `npm test` scores YAML-LD against the W3C suite. The recorded run
 passes 74 of its 94 cases and counts 20 as disputed, neither passed nor
 failed: their expectations contradict YAML-LD 1.0, and
 [YAML-LD pull request 267](https://github.com/w3c/yaml-ld/pull/267)
 corrects them.
 
+
+### CBOR-LD
 
 CBOR-LD is the binary serialization of JSON-LD defined by the
 [CBOR-LD 1.0 Working Draft of 27 July 2026](https://www.w3.org/TR/2026/WD-cbor-ld-10-20260727/).
@@ -2253,6 +2482,8 @@ writes a program as CBOR-LD.
 `npm test` checks the binary codec, interchange vectors from the reference
 implementation and the reasoning and proof workflows.
 
+### RDF message logs
+
 RDF Message logs can be written in Turtle, TriG, N-Triples, N-Quads,
 RDF/XML, NDJSON-LD, Jelly or YAML-LD. With `--stream-messages`, eyemind
 reasons over each message as it arrives, together with the background graph.
@@ -2262,88 +2493,118 @@ Notation3 rules run over the same data.
 
 ## RDF profiles in detail
 
-- `--owl2rl` adds the RDFS and [OWL 2
-  RL](https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs)
-  rules, including the datatype map of the profile's table 8. That covers
-  equality and difference of values, membership across lexical forms, and
-  ill-typed literals, for the XSD numeric, string, temporal and binary
-  types as well as `rdf:PlainLiteral` and `rdf:XMLLiteral`. XML literals
-  are checked for well-formed content and namespaces, and compared by
-  their lexical forms. Each OWL 2 RL rule with a false conclusion is a
-  Logic Script contradiction. A firing of one halts the run with exit 65
-  and a diagnostic on standard error. There is no completed RDF result or
-  SPARQL answer for a halted run. `--to eyemind` writes its derived facts
-  ending in `'false'`, and `--proof` writes their proof. In a message stream
-  a contradiction stops processing at that message. Output contracts
-  retain the rules needed to detect contradictions.
-  eyemind passes all 273 cases of the
-  [MobiBench](https://github.com/william-vw/mobibench) OWL 2
-  RL suite.
-- `--qudt` converts QUDT quantity values and CDT literals to SI units,
-  using an offline catalog adapted from [QUDT.org](https://qudt.org/) (CC
-  BY 4.0): `"36 km/h"^^cdt:speed` becomes `"10.0 m/s"^^cdt:speed`. The
-  input can define its own units in several ways: with
-  `qudt:conversionMultiplier` and `qudt:hasDimensionVector`; composed from
-  QUDT units with `qudt:hasFactorUnit` and an optional
-  `qudt:factorUnitScalar`; derived with `qudt:prefix` and
-  `qudt:scalingOf`; or aligned with a QUDT unit through `owl:sameAs` or
-  `skos:exactMatch`, read in either direction, or through
-  `qconv:alignedQudtUnit` from the local unit to the QUDT one. A local
-  `qudt:symbol` or `qudt:ucumCode` then names the unit in a CDT literal.
-  All other QUDT units with a fixed conversion, such as `unit:W-PER-M2`,
-  come from the offline catalog, which `tools/qudt-catalog.js` generates
-  from a QUDT release; a CDT literal can also name them by their UCUM
-  code.
+[OWL 2 RL](#owl-2-rl-and-contradictions) · [QUDT](#qudt-unit-conversion) ·
+[SKOS](#skos-entailment) · [SHACL](#shacl-validation) · [ODRL](#odrl-in-detail)
 
-  A unit whose dimension has no CDT datatype is normalized, as a
-  `cdt:ucum` literal, to a coherent SI unit from the catalog. That unit is
-  chosen from the unit alone, so separate runs agree: first a unit that
-  shares a quantity kind with it (QUDT's own, or one the input states with
-  `qudt:hasQuantityKind`), then one made of SI base units, then the one
-  with the fewest UCUM factors. So kW/m² always becomes W/m², and a
-  radiance stays W/(m²·sr). A property can choose a different target with
-  `qconv:normalizationProfile`, whose profile supplies `qconv:targetUnit`,
-  `qconv:targetUcumCode` and `qconv:datatype`. `qconv:unresolvedUnit`
-  reports quantity values whose units have no usable conversion, including
-  composed units whose multipliers are zero or overflow binary64 floating
-  point.
-- `--skos` adds the positive [SKOS
-  Core](https://www.w3.org/TR/skos-reference/) entailments. It does not
-  check the SKOS integrity conditions and does not support SKOS-XL.
-- `--shacl` compiles the shapes to Logic Script and writes a standard
-  `sh:ValidationReport`. It implements SHACL Core, including list, reifier
-  and targeting constraints and `sh:condition`; SHACL node expressions,
-  with the `sparql:` functions and custom functions; and SHACL-SPARQL:
-  `sh:sparql` constraints, SPARQL-based constraint components with ASK and
-  SELECT validators, select and SPARQL expressions, and SPARQL calls of
-  the functions a shapes graph declares. The SPARQL query compiler turns
-  each query into goals over the working graph. A pre-bound variable such
-  as `$this` is replaced by its value in every group of the query,
-  subqueries included. A query that uses `MINUS`, uses `VALUES` or `AS`
-  for a pre-bound variable, or uses `SERVICE` is rejected, and a solution
-  that binds `?failure` to true concludes `'false'` and stops validation
-  without a report, with exit code 65 and a diagnostic on standard error.
+### OWL 2 RL and contradictions
 
-  When the shapes graph names `sh:RulesEntailment` or a rule set as its
-  `sh:entailment`, the SHACL inference rules run first, and the data
-  together with the inferred triples is validated. The rules are SPARQL
-  rules, SPARQL rule templates and triple rules, applied by layer, order
-  and run-once rule, with expected predicates, temporary triples, and the
-  base graph available as the named graph `urn:graph:base`. Each group of
-  rules with the same order is one Logic Script run over the graph as it
-  stands when the group starts. All 609 cases of the W3C SHACL 1.2 suite
-  pass: Core, node expressions, SHACL-SPARQL, inference rules and UI
-  ordering. Recursive shapes are not supported.
+`--owl2rl` adds the RDFS and [OWL 2
+RL](https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs)
+rules, including the datatype map of the profile's table 8. That covers
+equality and difference of values, membership across lexical forms, and
+ill-typed literals, for the XSD numeric, string, temporal and binary
+types as well as `rdf:PlainLiteral` and `rdf:XMLLiteral`. XML literals
+are checked for well-formed content and namespaces, and compared by
+their lexical forms.
+
+Each OWL 2 RL rule with a false conclusion is a
+Logic Script contradiction. A firing of one halts the run with exit 65
+and a diagnostic on standard error. There is no completed RDF result or
+SPARQL answer for a halted run. `--to eyemind` writes its derived facts
+ending in `'false'`, and `--proof` writes their proof. In a message stream
+a contradiction stops processing at that message. Output contracts
+retain the rules needed to detect contradictions.
+
+eyemind passes all 273 cases of the
+[MobiBench](https://github.com/william-vw/mobibench) OWL 2
+RL suite.
+
+### QUDT unit conversion
+
+`--qudt` converts QUDT quantity values and CDT literals to SI units,
+using an offline catalog adapted from [QUDT.org](https://qudt.org/) (CC
+BY 4.0): `"36 km/h"^^cdt:speed` becomes `"10.0 m/s"^^cdt:speed`.
+
+You can define a local unit in four ways.
+
+| Method | Properties |
+| --- | --- |
+| Give the conversion directly | `qudt:conversionMultiplier` and `qudt:hasDimensionVector` |
+| Combine QUDT units | `qudt:hasFactorUnit` and an optional `qudt:factorUnitScalar` |
+| Apply a prefix | `qudt:prefix` and `qudt:scalingOf` |
+| Identify a matching QUDT unit | `owl:sameAs` or `skos:exactMatch` in either direction, or `qconv:alignedQudtUnit` from the local unit to the QUDT unit |
+
+A local `qudt:symbol` or `qudt:ucumCode` then names the unit in a CDT literal.
+All other QUDT units with a fixed conversion, such as `unit:W-PER-M2`,
+come from the offline catalog, which `tools/qudt-catalog.js` generates
+from a QUDT release; a CDT literal can also name them by their UCUM
+code.
+
+A unit whose dimension has no CDT datatype is normalized, as a
+`cdt:ucum` literal, to a coherent SI unit from the catalog. That unit is
+chosen from the unit alone, so separate runs agree: first a unit that
+shares a quantity kind with it (QUDT's own, or one the input states with
+`qudt:hasQuantityKind`), then one made of SI base units, then the one
+with the fewest UCUM factors. So kW/m² always becomes W/m², and a
+radiance stays W/(m²·sr).
+
+A property can choose a different target with
+`qconv:normalizationProfile`, whose profile supplies `qconv:targetUnit`,
+`qconv:targetUcumCode` and `qconv:datatype`. `qconv:unresolvedUnit`
+reports quantity values whose units have no usable conversion, including
+composed units whose multipliers are zero or overflow binary64 floating
+point.
+
+### SKOS entailment
+
+`--skos` adds the positive [SKOS
+Core](https://www.w3.org/TR/skos-reference/) entailments. It does not
+check the SKOS integrity conditions and does not support SKOS-XL.
+
+### SHACL validation
+
+`--shacl` compiles shapes to Logic Script and writes a standard
+`sh:ValidationReport`. A shapes graph can use three kinds of checks.
+
+- **SHACL Core** includes list, reifier and targeting constraints and
+  `sh:condition`.
+- **Node expressions** can use `sparql:` functions and custom functions.
+- **SHACL-SPARQL** supports `sh:sparql` constraints, constraint components
+  with ASK and SELECT validators, select and SPARQL expressions, and
+  calls from SPARQL to functions declared in the shapes graph.
+
+The SPARQL compiler turns each query into goals over the working graph.
+A pre-bound variable such
+as `$this` is replaced by its value in every group of the query,
+subqueries included. A query that uses `MINUS`, uses `VALUES` or `AS`
+for a pre-bound variable, or uses `SERVICE` is rejected, and a solution
+that binds `?failure` to true concludes `'false'` and stops validation
+without a report, with exit code 65 and a diagnostic on standard error.
+
+When the shapes graph names `sh:RulesEntailment` or a rule set as its
+`sh:entailment`, the SHACL inference rules run first, and the data
+together with the inferred triples is validated. The rules are SPARQL
+rules, SPARQL rule templates and triple rules, applied by layer, order
+and run-once rule, with expected predicates, temporary triples, and the
+base graph available as the named graph `urn:graph:base`. Each group of
+rules with the same order is one Logic Script run over the graph as it
+stands when the group starts.
+
+All 609 cases of the W3C SHACL 1.2 suite
+pass: Core, node expressions, SHACL-SPARQL, inference rules and UI
+ordering. Recursive shapes are not supported.
 
 ## ODRL in detail
 
 `--odrl` evaluates a snapshot of ODRL policies, candidate requests and the
 state of the world they are made in. An `eval:Evaluation` resource selects
-them, from one Turtle file or from the union of several RDF inputs. The
-report gives each request's decision, `Allowed`, `Prohibited`,
-`NotApplicable` or `Undetermined`, and lists the conflicts between
-permissions and prohibitions. Each rule has one assignee, one action and
-one target. Constraints compare properties of the state with plain values
+them, from one Turtle file or from the union of several RDF inputs.
+
+The report lists conflicts between permissions and prohibitions. Each
+request gets one decision — `Allowed`, `Prohibited`, `NotApplicable` or
+`Undetermined`.
+
+Each rule has one assignee, one action and one target. Constraints compare properties of the state with plain values
 or with DPV categories, and can be combined with `odrl:and`, `odrl:or` or
 `odrl:xone`. A permission can require duties, and each request carries the
 evidence that its duties are fulfilled.
@@ -2367,6 +2628,10 @@ validation would reject them. The output is the ODRL report followed by
 the profiles' own reports, such as a SHACL validation report.
 
 ## Troubleshooting
+
+If a run succeeds but an answer is missing, try [`--why-not`](#questions-and-explanations)
+with the goal you expected to hold. If the run stops with an error,
+look for its wording below.
 
 | What you see | What to do |
 | --- | --- |
@@ -2396,11 +2661,22 @@ machine with little memory, cap the full run:
 systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm test
 ```
 
-`npm test -- -k skolem` runs only the tests whose name contains `skolem`,
-and `EYEMIND_PROPERTY_SCALE=20 npm test -- -k properties` generates more
-cases for the property tests. A run with `-k` leaves out the upstream
-suites, so it finishes in seconds. `npm test -- w3c` runs only the
-upstream suites and writes their EARL reports. To try forged versions of
+| Command | What runs |
+| --- | --- |
+| `npm test` | All project sections and upstream suites |
+| `npm test -- playground` | Only the playground tests in Chrome |
+| `npm test -- unit playground` | Only unit and playground tests |
+| `npm test -- -k skolem` | Project tests whose labels contain `skolem` |
+| `npm test -- w3c` | Only the upstream suites |
+| `npm test -- playground w3c` | Playground tests and the upstream suites |
+
+Combine section names to select more than one. The `-k` filter applies
+to project tests. An explicit `w3c` always runs the upstream suites in
+full, even with a filter. Unit tests and MobiBench use cached inputs
+even when the upstream suites are omitted.
+
+`EYEMIND_PROPERTY_SCALE=20 npm test -- -k properties` generates more
+cases for the property tests. To try forged versions of
 every eligible saved proof, run `EYEMIND_PROOF_FORGERIES_ALL=1 npm test --
 unit -k 'a forged proof of examples'`. `node test/browser.mjs` also runs
 the extended browser workflows, and a `-k` filter can select one of them
@@ -2418,8 +2694,8 @@ review the differences.
 catalog and the benchmark inputs, and records their revisions in
 `test/upstream.json`. GitHub Actions keeps the `.cache/` suites between
 runs, keyed on that file, so CI fetches them again only after a sync has
-changed it. A full test run writes `REPORT.md`, and every run without
-`-k`, like `npm test -- w3c`, refreshes the W3C EARL reports. The SPARQL RL
+changed it. Only a full run writes `REPORT.md`. A full run or a run
+that names `w3c` refreshes the W3C EARL reports. The SPARQL RL
 runner checks syntax, well-formedness and stratification at the stage named
 by each test. It runs evaluation through the command-line entry point and
 compares RDF graphs up to blank-node renaming. CI runs `npm

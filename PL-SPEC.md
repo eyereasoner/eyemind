@@ -6,12 +6,23 @@ Version:    eyemind 1.0.33
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
 
-This document specifies the pure subset of Prolog that eyemind reads from
-`.pl` files: its syntax, its meaning under set semantics, its compilation to
-Logic Script (LS), and the document that reports its answers. eyemind is an
-implementation of this specification.
+**Abstract**
 
-Related specifications: [Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC)
+This specification defines a pure subset of Prolog for `.pl` documents.
+Relations are sets of ground facts. A query returns each distinct answer
+once, even when several derivations establish it.
+
+The specification defines syntax, evaluation, compilation to
+Logic Script (LS) and the representation of query answers and goal checks.
+
+**Status of this document**
+
+This is the PL specification for the eyemind release identified above.
+The [conformance requirements](#14-conformance) define what an
+implementation can claim. The [conformance suite](https://eyereasoner.github.io/eyemind/pl-conformance/)
+provides executable tests for a selection of those requirements.
+
+**Related specifications** · [Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC)
 · [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC)
 
 ## Table of Contents
@@ -51,40 +62,62 @@ Related specifications: [Logic Script](https://eyereasoner.github.io/eyemind/LS-
 
 ### 1.1 Scope
 
-The subset has facts and rules over structural terms and lists, disjunction,
-exact arithmetic, stratified negation, aggregates with `findall/3`, `bagof/3`
-and `setof/3`, grammar rules, a library of list and atom predicates, fresh
-witnesses, and requests that ask queries and check goals. All of it keeps set
-semantics: no answer depends on the order of clauses or of the solutions a
-search finds.
+**Data model.** An ordinary predicate denotes a set of ground facts.
+Clause order and the order in which the search finds solutions do not
+affect the answer set. They can affect termination and the order of
+output records ([Section 5.2](#52-evaluation)).
 
-[ISO/IEC 13211-1:1995](https://www.iso.org/standard/21413.html), with
-Technical Corrigenda 1:2007, 2:2012 and 3:2017, defines the notation and the
-operations this subset shares with ISO Prolog. Evaluation differs: relations
-are sets of ground facts, and [Section 5.2](#52-evaluation) defines how rules
-run. Where this specification and ISO differ, this specification governs. The
-compiled program, its proofs and their checking follow the
-[LS specification](https://eyereasoner.github.io/eyemind/LS-SPEC). A Logical
-English document can include a `.pl` file as a Prolog resource, read as
+**Language features.** Programs can use structural terms, lists, facts,
+rules, disjunction, exact arithmetic, stratified negation, aggregates,
+`findall/3`, `bagof/3`, `setof/3`, grammar rules, list and atom library
+predicates, and fresh witnesses. A request either asks for the distinct
+answers to a query or checks whether a goal has a solution.
+
+**Relationship to ISO Prolog.** [ISO/IEC 13211-1:1995](https://www.iso.org/standard/21413.html)
+and Technical Corrigenda 1:2007, 2:2012 and 3:2017 define the shared
+notation and operations. This specification takes precedence in case
+of conflict. In particular, [Section 5.2](#52-evaluation) defines the
+evaluation strategy for this subset.
+
+**Dependencies.** The [LS specification](https://eyereasoner.github.io/eyemind/LS-SPEC)
+governs compiled programs, proofs and proof checking. A `.pl` file
+included as a Logical English resource follows
 [LE-SPEC Section 2](https://eyereasoner.github.io/eyemind/LE-SPEC#2-documents)
-says, with Sections [3](#3-syntax)–[9](#9-aggregates) of this specification.
+and Sections [3](#3-syntax)–[9](#9-aggregates) of this specification.
 
-Command-line options, exit codes, library APIs and browser interfaces are
-outside this specification; eyemind options named here are informative.
+**Informative material.** Command-line options, exit codes, library APIs
+and browser interfaces are outside the scope of this specification.
+References to eyemind options illustrate one implementation.
 
 ### 1.2 Requirements and notation
 
-The uppercase requirement terms MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT,
-SHOULD, SHOULD NOT, RECOMMENDED, NOT RECOMMENDED, MAY and OPTIONAL follow
-[BCP 14](https://www.rfc-editor.org/info/bcp14) (RFC 2119 and RFC 8174).
+**Requirement levels.** The key words MUST, MUST NOT, REQUIRED, SHALL,
+SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, NOT RECOMMENDED, MAY and
+OPTIONAL have the meanings defined in [BCP 14](https://www.rfc-editor.org/info/bcp14)
+([RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
+[RFC 8174](https://www.rfc-editor.org/rfc/rfc8174)) only when they appear
+in uppercase as shown here.
 
-"Is an error" means that a conforming processor MUST reject the document, or
-stop the run, and report the error without writing answers. The wording of
-error messages is informative.
+**Normative text.** Unless identified as informative, grammar,
+definitions and processing rules specify required behavior even when
+they contain no requirement keyword. Examples and notes illustrate
+those rules. An algorithm defines its observable behavior, including
+any specified ordering, error conditions and restrictions on processing.
 
-`Name/Arity` names a predicate. `Goal`, `Goals`, `T` and `E` stand for a
-goal, a conjunction of goals, a term and an arithmetic expression. `prolog`
-code blocks show source text; `text` blocks show output.
+**Error handling.** When this specification identifies an error, the
+processor MUST reject the document or stop the run, report the error
+and produce no answers. The wording of the diagnostic is informative.
+
+**Metasyntax.** Code blocks marked `prolog` show source documents.
+Blocks marked `text` show output.
+
+| Symbol | Meaning |
+| --- | --- |
+| `Name/Arity` | Predicate identifier |
+| `Goal` | A single goal |
+| `Goals` | A conjunction of goals |
+| `T` | A term |
+| `E` | An arithmetic expression |
 
 ### 1.3 Terminology
 
@@ -111,8 +144,9 @@ code blocks show source text; `text` blocks show output.
 
 ## 2. Documents
 
-A document is UTF-8 text of statements, each ended by a full stop followed by
-layout, a comment or the end of the text:
+A document is a sequence of statements encoded in UTF-8. Each statement
+ends with a full stop. The next input is layout, a comment or the end of
+the document.
 
 | Statement | Form |
 | --- | --- |
@@ -123,32 +157,49 @@ layout, a comment or the end of the text:
 | Request | `?- Goals.`, `?- why.`, `?- why(Goals).`, `?- check.`, `?- check(Goals).` |
 | Directive | `:- table Name/Arity, ... .` |
 
-The whole input is read before anything runs, so a request can use later
-facts and rules. Several `.pl` files form one program, in the order given,
-with their table directives joined. A `table` directive names predicates with
-nonnegative arities and, wherever it appears, makes their ordinary rules
-[demand-driven](#52-evaluation); facts, and rules with `fresh/1`, stay
-available to forward reasoning. A declared predicate may have no clauses.
-Any other directive, such as `:- dynamic p/1.`, is an error.
+**Program assembly.** The processor reads all input before evaluating
+requests. It combines `.pl` files in input order and merges their table
+directives. A request can therefore use a clause that occurs later in
+the input.
 
-Each quad of RDF data given with the program states a fact
-`rdf(S, P, O, G)`, as for an LS program: an IRI is `iri('...')`, a literal
-`literal(Lexical, datatype(IRI))` or `literal(Lexical, lang(Tag))`, an
-`xsd:integer` an integer, and the default graph `default_graph`. With
-eyemind's `--stream-messages`, each RDF message supplies the facts of a
-separate run; otherwise an RDF Message Log is replayed in the default graph:
-its envelopes, and each payload an envelope's `payload` links, with a
-`triple` triple term, `triple(S, P, O)`, per triple of its message. A Prolog
-run takes only `.pl` sources and RDF data as direct inputs, without the RDF
-logic profiles.
+**Directives.** A `table` directive names predicates with nonnegative
+arities. Its position has no effect on its scope. The processor evaluates
+their ordinary rules [on demand](#52-evaluation). Facts and rules with
+`fresh/1` remain available to forward reasoning. A declared predicate can
+have zero clauses. Any other directive, including `:- dynamic p/1.`, is
+an error.
+
+**RDF input.** A run accepts `.pl` sources and RDF data as direct inputs.
+RDF logic profiles do not apply. Each quad contributes one fact
+`rdf(S, P, O, G)` using the LS representation.
+
+| RDF component | Prolog term |
+| --- | --- |
+| IRI | `iri('...')` |
+| Typed literal | `literal(Lexical, datatype(IRI))` |
+| Language-tagged literal | `literal(Lexical, lang(Tag))` |
+| `xsd:integer` | An integer |
+| Default graph | `default_graph` |
+
+**RDF messages.** With eyemind’s `--stream-messages` option, each message
+supplies facts for a separate run. Otherwise the processor replays the
+log in the default graph. Each envelope links to its payload via
+`payload`. Each triple in a message contributes one `triple` link from
+the payload to the term `triple(S, P, O)`.
 
 ## 3. Syntax
 
 ### 3.1 Layout and comments
 
-Whitespace separates tokens. `%` starts a comment to the end of the line.
-`/*` starts one to the first `*/`, without nesting; an unclosed block comment
-is an error. Comment markers inside quotes are text.
+Whitespace separates tokens. Inside quoted text, comment delimiters
+represent literal characters. Outside quotes, the following rules apply.
+
+| Opening delimiter | Comment ends at |
+| --- | --- |
+| `%` | End of line |
+| `/*` | First following `*/` |
+
+Block comments do not nest. An unterminated block comment is an error.
 
 ### 3.2 Names, variables and quotes
 
@@ -252,13 +303,15 @@ names are reserved for the compiled program
 
 ## 5. Clauses and Goals
 
-A fact's head is ground. A head with a variable makes a unit clause, a rule
-with an empty body. A rule body is goals joined by `,`, which parentheses can
-group; groups are flattened. A head is an atom or a compound. It MUST NOT be
-a variable, a number or a built-in predicate, and the names `aggregate_all`,
-`fresh`, `why` and `check` cannot be defined at any arity. Every other
-predicate, `fail` and `call/1` included, is ordinary, with no clauses until
-the program gives it some ([Section 13](#13-not-supported)).
+**Head.** A head is an atom or a compound. It MUST NOT be a variable, a
+number or a built-in predicate. The names `aggregate_all`, `fresh`, `why`
+and `check` are reserved at every arity. Other predicates, including
+`fail` and `call/1`, have only the clauses the program supplies
+([Section 13](#13-not-supported)).
+
+**Body.** The processor flattens parenthesized groups of goals joined
+by `,`. A standalone ground head is a fact. A standalone head containing
+a variable is a unit clause with an empty body.
 
 | Goal | Meaning |
 | --- | --- |
@@ -275,8 +328,9 @@ the program gives it some ([Section 13](#13-not-supported)).
 | A library call, such as `append(A, B, C)` | A library predicate ([Section 6.1](#61-library-predicates)) |
 | `fresh(W)` | A new witness, as the last goal of a rule ([Section 10](#10-witnesses)) |
 
-A variable's scope is its statement. A variable is not a goal, and `call/N`
-is not supported.
+**Variable scope.** A variable is local to one statement. A variable
+cannot occupy goal position. A call to `call/N` has only the clauses
+defined by the program and does not provide built-in meta-call behavior.
 
 ### 5.1 Binding modes
 
@@ -316,14 +370,21 @@ variable of its head.
 
 ### 5.2 Evaluation
 
-A range-restricted rule normally runs forward and derives every fact it can,
-whether or not a request asks for it. Three kinds of rule are
-**demand-driven**: unit clauses with variables, the ordinary rules of
-predicates named in a `table` directive, and rules that need bindings from
-their caller. Rules with `fresh/1` always run forward. A demand-driven rule is
-used only for the calls that need it, with the bindings they supply. Its
-answers MUST be ground: one that leaves a head variable unbound is an
-error.
+**Evaluation strategy.** Apply the first matching row to each rule.
+
+| Condition | Strategy |
+| --- | --- |
+| The rule contains `fresh/1` | Forward |
+| The rule is a grammar rule ([Section 5.3](#53-grammar-rules)) | Demand-driven |
+| The rule is a unit clause with variables | Demand-driven |
+| The predicate appears in a `table` directive | Demand-driven |
+| The rule requires bindings from its caller | Demand-driven |
+| Otherwise, the rule is range-restricted | Forward |
+
+A **forward** rule derives all its facts independently of requests.
+A **demand-driven** rule evaluates only for calls that need it, using
+the bindings each call supplies. Its answers MUST be ground. An answer
+that leaves a head variable unbound is an error.
 
 Each ground fact and each distinct query answer counts once, however many
 derivations produce it. Goals run in source order, except for waiting goals
@@ -455,11 +516,13 @@ with an error.
 
 ## 7. Arithmetic
 
-An integer is exact and unbounded; a real is a finite binary64 value. An
-expression is evaluated only by `is/2`, the numeric comparisons and the
-`sum`, `min` and `max` aggregates; elsewhere `1 + 2` is a compound. A
-variable in an expression can be bound to a number or to an expression,
-which is evaluated too.
+Integers are exact and unbounded. Reals are finite binary64 values.
+
+**Evaluation contexts.** Only `is/2`, numeric comparisons, and the `sum`,
+`min` and `max` aggregates evaluate arithmetic expressions. In other
+contexts, `1 + 2` denotes the compound `'+'(1, 2)`. A variable in an
+expression can denote a number or another expression. In the latter
+case, the processor evaluates that expression too.
 
 | Operator | Value |
 | --- | --- |
@@ -516,12 +579,16 @@ allows.
 
 ## 8. Negation
 
-`\+ Goals` succeeds when `Goals` has no solution once everything that derives
-it is complete, and binds nothing. `Goals` can be one goal, a conjunction, a
-disjunction, another negation or an aggregate. Its variables that the rest of
-its clause also uses MUST be bound when it runs; its other variables stand for
-any value, as `_` does. A negated witness is an error. `\+ X = Y` is
-`\+ (X = Y)`.
+**Negation as failure.** Evaluate `\+ Goals` only after the relations
+that can derive `Goals` are complete. If `Goals` has a solution, the
+negation fails. Otherwise it succeeds. Neither outcome binds variables.
+
+`Goals` may be a single goal, a conjunction, a disjunction, a nested
+negation or an aggregate. A negated witness is an error. The parser
+reads `\+ X = Y` as `\+ (X = Y)`.
+
+Variables shared with the rest of the clause MUST be bound when the
+negation runs. Each remaining variable ranges over any value, as `_` does.
 
 `forall(Condition, Action)` is `\+ (Condition, \+ Action)`: it succeeds when
 every solution of `Condition` meets `Action`. For example,
@@ -543,13 +610,17 @@ introduce.
 ?- aggregate_all(list(Person - Value), score(Person, Value), Results).
 ```
 
-`aggregate_all(Template, Producer, Result)` collects the solutions of
-`Producer`, one goal or a parenthesized conjunction, once everything that
-derives them is complete. The variables bound before the aggregate form its
-group. The producer's other variables are its own: no later goal or head sees
-their bindings. The solutions are the distinct tuples of these own variables:
-further derivations of a tuple add nothing, but equal template values from
-distinct tuples count separately.
+**Input.** In `aggregate_all(Template, Producer, Result)`, `Producer` is
+a single goal or a parenthesized conjunction. Evaluation waits for all
+relations that derive its solutions to complete.
+
+**Grouping.** The variables bound before the aggregate form the group.
+All other variables of `Producer` are local to it. Their bindings do not
+escape to the head or to later goals.
+
+**Multiplicity.** Count each distinct tuple of local variables once.
+Two tuples that yield the same template value contribute separately.
+Two derivations of the same tuple contribute only once.
 
 | Template | Result |
 | --- | --- |
@@ -558,13 +629,17 @@ distinct tuples count separately.
 | `min(V)`, `max(V)` | The least or greatest value of `V`; fails when there are none. |
 | `list(T)` | The list of the instances of `T`, one per tuple. An empty producer gives `[]`. |
 
-The producer MUST bind every variable of the template outside the group. A
-tuple lists the producer's own variables in order of first occurrence, first
-in the template and then in the producer. The tuples are visited in the
-[LS standard order](https://eyereasoner.github.io/eyemind/LS-SPEC#24-standard-order),
-which determines the list, the order in which `sum` adds, and which value
-`min` or `max` keeps among numerically equal values of different kinds. The
-final value is unified with `Result` after collection.
+**Evaluation.** The producer MUST bind every template variable outside
+the group. For each group, the processor performs the following steps.
+
+1. Order the local variables by first occurrence, scanning the template
+   first and the producer second.
+2. Form the distinct tuples of their values in that variable order.
+3. Visit the tuples in [LS standard order](https://eyereasoner.github.io/eyemind/LS-SPEC#24-standard-order).
+   This determines list order, addition order for `sum`, and which of
+   two numerically equal values of different kinds `min` or `max` keeps.
+4. Compute the result according to the table. If the aggregate succeeds,
+   unify the value with `Result`.
 
 For example, with `score(b, 1)`, `score(a, 2)` and `score(c, 1)`,
 `aggregate_all(list(Value), score(Person, Value), Results)` binds `Results`
@@ -613,16 +688,19 @@ answer(1, [
 ticket(Person, Ticket) :- registered(Person), fresh(Ticket).
 ```
 
-`fresh(W)`, as the last goal of a rule, binds the named variable `W` to a new
-value, a witness, distinct from every atom, number and string. `W` occurs in
-the head, and no preceding goal can mention it. The body MUST bind every
-other variable of the head. The rule makes one witness for each binding of
-those other variables, and none when a known fact already fits its head with
-some value for `W`. A witness is LS's Skolem term
-([LS-SPEC Section 8.2](https://eyereasoner.github.io/eyemind/LS-SPEC#82-forward-evaluation-and-witnesses))
-`skolem(Rule, 'W', [Values])`, built from the number of its compiled rule,
-the variable's name and the values of the head's other variables; answers
-write it in that form.
+**Placement.** `fresh(W)` is the last goal of a rule. The named variable
+`W` occurs in the head and in no earlier goal. The body MUST bind all
+other head variables.
+
+**Allocation.** For each binding of the other head variables, check
+whether a known fact already matches the head for some value of `W`.
+If so, create no witness. Otherwise bind `W` to one new witness. A
+witness is distinct from every atom, number and string.
+
+**Representation.** The processor uses the LS [Skolem term](https://eyereasoner.github.io/eyemind/LS-SPEC#82-forward-evaluation-and-witnesses)
+`skolem(Rule, 'W', [Values])`. Its arguments identify the compiled rule
+by number, the variable by name and the other head variables by value.
+Answers use the same representation.
 
 ## 11. Requests
 
@@ -633,14 +711,20 @@ write it in that form.
 | `?- why(Goals).` | A query, as `?- Goals.` |
 | `?- why.`, `?- check.` | Markers accepted after a query. They produce no output records. |
 
-Queries and goal checks are numbered together from 1, in program order. A
-bare `why` or `check` with no query before it is an error. A request is read
-with no variables bound. At run time, unification can link two unbound
-variables, and `X \= a` fails while `X` is unbound. Arithmetic and negation
-wait within their clause for their input bindings
-([Section 5.1](#51-binding-modes)), and are an error when no goal of the
-clause supplies them. A proof of the run covers every request (eyemind's
-`--proof` and `--prove-and-check`).
+**Numbering.** Assign consecutive numbers starting at 1 to queries and
+goal checks in program order. A bare `why` or `check` without a preceding
+query is an error.
+
+**Initial state.** Each request starts with no variable bindings.
+Unification can link two unbound variables. The goal `X \= a` fails
+while `X` is unbound.
+
+**Waiting.** Arithmetic and negation wait for their required bindings
+within the clause ([Section 5.1](#51-binding-modes)). If no goal in the
+clause supplies those bindings, evaluation raises an error.
+
+**Proof coverage.** A proof of the run covers every request. In eyemind,
+`--proof` and `--prove-and-check` request such a proof.
 
 ### 11.1 Output
 
@@ -652,14 +736,18 @@ or goal check, in order, separated by an empty line:
 | `% Answer N` | The answers of query `N`, or `no_answer(N).` |
 | `% Goal check N` | `check_result(N, true).` or `check_result(N, false).` |
 
-When every goal of a query is an ordinary call and no goal has `_`, each
-distinct ground instance of each goal is written as a fact, goal by goal for
-a conjunction. Otherwise an answer is
-`answer(N, [binding("Name", Value), ...])`, with the variables in order of
-first occurrence, leaving out those that begin with `_` and those of an
-aggregate's producer. Every value written MUST be ground: an answer that
-leaves a written variable unbound is an error. Answers come in search order,
-which has no meaning.
+**Answer records.** Select the representation for the entire query.
+
+1. If every goal is an ordinary call and no goal contains `_`, write
+   each distinct ground instance of each goal as a fact. For a
+   conjunction, process the goals in order.
+2. Otherwise, write `answer(N, [binding("Name", Value), ...])`. List
+   variables in order of first occurrence. Omit names beginning with
+   `_` and variables local to an aggregate producer.
+
+Every value written MUST be ground. An unbound variable in a value to
+be written is an error. Records follow search order. That order has no
+semantic significance.
 
 A program without requests writes each fact its rules derive for a user
 predicate, one per line, without a heading.
@@ -711,20 +799,24 @@ The extensions are first lowered to clauses of the subset:
   atom, length, sorting and `succ/2` predicates compile to helpers of their
   own.
 
-Each fact compiles to an LS `fact`, and each ordinary forward rule to
-`implies`. A demand-driven rule normally compiles to a backward rule
-(`implied_by`) that a search answers, ending with a goal that raises an error
-when an answer is not ground. When a forward rule calls such a predicate,
-that search answers the call.
+**Clause mapping.** Translate a fact to `fact` and an ordinary forward
+rule to `implies`. By default, translate a demand-driven rule to
+`implied_by`. Append a goal that raises an error if the answer is not
+ground. A forward rule calling this predicate uses the same backward
+search.
 
-A demand-driven predicate on a cycle of calls compiles instead to forward
-rules gated by demand facts: the magic-set transformation, which answers each
-call once, as a table would. Each argument of a call is marked `b` when the
-goals before the call bind it and `f` otherwise; these marks form the call's
-adornment. From those goals, the call derives the demand fact
-`'$pl:call:NAME/ARITY:ADORNMENT'(Bound...)`, and for that pattern each of the
-predicate's demand-driven rules becomes a forward rule whose first goal is
-the demand. The demand for `fibonacci(N, F)` with `N` bound is
+**Recursive demand.** For a demand-driven predicate on a call cycle,
+use the magic-set transformation. Forward rules guarded by demand
+facts answer each call once, as a table would.
+
+1. Mark each argument `b` if preceding goals bind it and `f` otherwise.
+   The sequence of marks is the call’s *adornment*.
+2. From the preceding goals, derive the demand fact
+   `'$pl:call:NAME/ARITY:ADORNMENT'(Bound...)`.
+3. For that adornment, compile each demand-driven rule of the predicate
+   to a forward rule whose first goal is the demand.
+
+The demand for `fibonacci(N, F)` with `N` bound is
 `struct('$pl:call:fibonacci/2:bf', N)`.
 
 A demand-driven predicate whose demand-driven rules call such a predicate
@@ -779,22 +871,29 @@ what the Prolog text says depends on the compiler and its tests.
 
 ## 13. Not Supported
 
-These Prolog features are outside the subset, since their answers depend on
-search order or they change the program while it runs; the reader raises an
-error where it meets them: cut, if-then-else, operator
-declarations, directives other than `table`, variables as goals, and
-pushback and `call//N` in grammar rules. The names `call/N`, `once/1`,
-`var/1`, `nonvar/1`, `assert/1`, `retract/1`, `dif/2`, `maplist/N`, I/O,
-streams, exceptions, `catch/3`, flags and modules have no built-in meaning:
-each is an ordinary predicate without clauses unless the program defines it.
+**Rejected syntax.** The reader reports an error for cut, if-then-else,
+operator declarations, directives other than `table`, variables in goal
+position, and grammar rules with pushback or `call//N`.
+
+**Ordinary predicates.** The following have no built-in semantics.
+Calls use only clauses supplied by the program.
+
+- Meta-calls and control — `call/N`, `once/1`, `maplist/N`.
+- Variable tests and constraints — `var/1`, `nonvar/1`, `dif/2`.
+- Program updates — `assert/1`, `retract/1`.
+- I/O, streams, exceptions (including `catch/3`), flags and modules.
 
 ## 14. Conformance
 
-A conforming processor MUST accept the documents that Sections
-[2](#2-documents)–[11](#11-requests) describe, MUST raise an error for the
-constructs that those sections and [Section 13](#13-not-supported) reject,
-and MUST give the answers that Sections [5](#5-clauses-and-goals)–[11](#11-requests)
-define, written as [Section 11.1](#111-output) specifies.
+A conforming processor satisfies all three requirements.
+
+1. **Acceptance.** It MUST accept documents defined by Sections
+   [2](#2-documents)–[11](#11-requests).
+2. **Rejection.** It MUST report an error for constructs rejected by
+   those sections or [Section 13](#13-not-supported).
+3. **Results.** It MUST produce the answers defined by Sections
+   [5](#5-clauses-and-goals)–[11](#11-requests) in the format specified
+   by [Section 11.1](#111-output).
 
 [Section 12](#12-compilation-to-ls) is normative for what a proof can
 establish. Helper names and the numbering of compiled clauses are
@@ -815,14 +914,17 @@ specification, the specification governs.
 
 ## 15. Security
 
-A processor MUST read a Prolog document as data; no part of it is executed
-as host code. Demand-driven searches and witnesses can make a run unbounded,
-as the example in [Section 5.2](#52-evaluation) shows, so a deployment that
-accepts untrusted programs SHOULD bound the size of the input, the reasoning
-work of
-[LS-SPEC Section 8.3](https://eyereasoner.github.io/eyemind/LS-SPEC#83-resource-bounds),
-the time and the memory. A checked proof establishes only what
-[Section 12](#12-compilation-to-ls) says it establishes.
+**Input handling.** A processor MUST treat the document as data and
+execute no part of it as host code.
+
+**Resource limits.** Demand-driven search and witness generation can
+produce unbounded computations ([Section 5.2](#52-evaluation)). A
+deployment that accepts untrusted programs SHOULD limit input size,
+[reasoning work](https://eyereasoner.github.io/eyemind/LS-SPEC#83-resource-bounds),
+elapsed time and memory.
+
+**Proof scope.** The guarantees of a checked proof are limited to those
+defined in [Section 12](#12-compilation-to-ls).
 
 ## Appendix A. Example
 

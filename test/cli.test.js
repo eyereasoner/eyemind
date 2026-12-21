@@ -193,8 +193,9 @@ ${body}
     assert.deepEqual(cli(['-h']), help);
     assert.equal(help.code, 0);
     assert.equal(help.stderr, '');
+    for (const line of help.stdout.split('\n')) assert.ok(line.length < 80, line);
     assert.deepEqual([...help.stdout.matchAll(/^(?:  -[a-z], |      )(--[a-z0-9-]+)/gm)].map((match) => match[1]), [
-      '--proof', '--prove-and-check', '--check-proof', '--json', '--goal', '--unused', '--explain', '--review-le', '--tabling', '--stats',
+      '--proof', '--prove-and-check', '--check-proof', '--json', '--goal', '--why-not', '--unused', '--explain', '--review-le', '--tabling', '--stats',
       '--max-depth', '--max-iterations', '--max-inferences', '--to', '--all', '--basic-encode', '--basic-decode', '--program', '--odrl', '--owl2rl', '--qudt', '--skos', '--shacl', '--base', '--load-document', '--stream-messages', '--shacl-in', '--shacl-out', '--version', '--help',
     ]);
     for (const [short, long] of [['-p', '--proof'], ['-c', '--prove-and-check'], ['-v', '--version'], ['-h', '--help']]) {
@@ -343,7 +344,7 @@ ${body}
 
   'every short alias is recognized when a required value is missing'() {
     const aliases = [...cli(['--help']).stdout.matchAll(/^  (-[a-z]), /gm)].map((match) => match[1]);
-    for (const option of ['--check-proof', '--goal', '--to', '--base', '--load-document', '--max-depth', '--max-iterations', '--max-inferences']) {
+    for (const option of ['--check-proof', '--goal', '--why-not', '--to', '--base', '--load-document', '--max-depth', '--max-iterations', '--max-inferences']) {
       for (const alias of aliases) {
         assert.deepEqual(cli([option, alias, 'test/programs/socrates.jsonld']), {
           code: 1, stdout: '', stderr: `eyemind: ${option} needs a value right after it, not the option ${alias}\n`,
@@ -375,6 +376,39 @@ ${body}
     assert.equal(JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version, VERSION);
     const checked = spawnSync(process.execPath, [join(ROOT, 'tools', 'version.js'), '--check'], { encoding: 'utf8' });
     assert.equal(checked.status, 0, checked.stderr);
+  },
+
+  'why-not follows alternatives with their own bindings and discards failures on success'() {
+    const source = jsonProgram(`fact(age('ada', 17))
+fact(age('bob', 22))
+implied_by(eligible(X), [age(X, N), ge(N, 18), permit(X)])
+implied_by(eligible(X), override(X))`);
+    const result = cli(['--why-not', 'eligible(X)'], source);
+    assert.equal(result.code, 0, result.stderr);
+    assert.match(result.stdout, /Holds: age\('ada', 17\)\n  Test failed: ge\(17, 18\)/);
+    assert.match(result.stdout, /Holds: ge\(22, 18\)\n  No match: permit\('bob'\)/);
+    assert.match(result.stdout, /No match: override\(X\)/);
+    assert.equal(cli(['--why-not', '[ge(N, 18), age(X, N)]'], source).stdout,
+      "Goal holds: and(ge(22, 18), age('bob', 22))\n");
+    assert.match(cli(['--why-not', "[ge(N, 18), age('ada', N)]"], source).stdout, /Test failed: ge\(17, 18\)/);
+    const negative = cli(['--why-not', "[not(missing('ada')), absent('ada')]"], source);
+    assert.match(negative.stdout, /No match: absent/);
+    assert.doesNotMatch(negative.stdout, /No match: missing/);
+  },
+
+  'why-not distinguishes negation, forward patterns, missing evidence and limits'() {
+    const file = 'test/programs/socrates.jsonld';
+    const ask = (goal, ...args) => cli(['--why-not', goal, file, ...args]);
+    assert.match(ask("not(type('socrates', 'mortal'))").stdout, /Negation failed: type\('socrates', 'mortal'\) has a solution/);
+    assert.match(ask("type('plato', 'mortal')").stdout, /Forward clause 3 .*type\('plato', A\), subclass_of\(A, 'mortal'\)/);
+    assert.match(cli(['--why-not', "age_above('sam', years(80))", 'examples/age.jsonld']).stdout, /No match: birth_date\('sam', Birth\)/);
+    for (const args of [['--proof'], ['--goal', "'true'"], ['--why-not', "'true'"], ['--to', 'turtle'], ['--program']]) {
+      assert.equal(ask("'true'", ...args).code, 1);
+    }
+    const limited = ask("['true', 'true']", '--max-inferences', '1');
+    assert.equal(limited.code, 1);
+    assert.match(limited.stderr, /max_inferences/);
+    assert.equal(limited.stdout, '');
   },
 
   'lists the clauses that make no difference'() {

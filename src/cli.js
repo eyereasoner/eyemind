@@ -2,6 +2,7 @@
 import { COMPILED_LIMITS, run, unusedClauses } from './engine.js';
 import { OUTPUT_FORMATS, RDF_PROFILES, defaultFormat, documentLoader, inputKind, isLog, loadInputs, loadMessageReasoner, rdfMessageFormat, scopeOf, writeConclusions, writeUpdateDataset } from './formats.js';
 import { explainLsJson } from './ls-jsonld-explain.js';
+import { whyNot } from './why-not.js';
 import { explainLe } from './le-explain.js';
 import { RdfMessageReader, writeRdfMessages } from './messages.js';
 import { checkProof, checkReport, publicReport } from './proof.js';
@@ -19,80 +20,99 @@ import { translateRuleSet } from './srl-construct.js';
 import { SyntaxErrorWithLocation } from './srl-tokenizer.js';
 
 export const HELP = `Usage: eyemind [OPTION ...] [FILE-OR-URL ...]
-Logic Script (LS) files use JSON-LD with type Program.
-Forward rules run to a fixpoint.
-Files and URLs are read by extension, a URL without one by its media type:
-.jsonld as LS (type Program) or RDF data, .ttl, .trig, .nt, .nq,
-.rdf (RDF/XML), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF data,
-.yamlld as YAML-LD, like .jsonld (several documents are a log),
-.cborld or .cbor as CBOR-LD, like .jsonld,
-.html as RDF data from its JSON-LD and YAML-LD script elements,
-.n3 as Notation3, .srl as SPARQL RL, .rq as a SPARQL
-query, .le as Logical English in its declared language, .pl as Prolog,
-and .veil as a Veil document: an issuer's claims to sign, a holder's
-disclosure to present, or a verifier's trust to check a presentation with.
-eyemind loads the statements in a Logic Script file into a program. It compiles
-other rule languages and queries into Logic Script.
-A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
+
+  Read stdin by default. Multiple inputs form one program.
+  Forward rules run to a fixpoint before backward goals are asked.
+
+Input formats
+  Logic Script (LS) files use JSON-LD with type Program.
+  Files and URLs use the extension. URLs without one use the media type.
+
+  .jsonld                 Logic Script or RDF
+  .yamlld                 YAML-LD (multiple documents form a message log)
+  .cborld, .cbor          CBOR-LD
+  .ttl, .trig, .nt, .nq   Turtle, TriG, N-Triples, N-Quads
+  .rdf, .jelly            RDF/XML, Jelly
+  .ndjson                 NDJSON-LD message log
+  .html                   Embedded JSON-LD and YAML-LD
+  .n3, .srl               Notation3, SPARQL RL
+  .rq, .ru                SPARQL query, SPARQL Update (writes TriG)
+  .le, .pl                Logical English, Prolog
+  .veil                   Sign claims, present them or check a presentation
+
+Proofs and checks
   -p, --proof             Print a proof of the conclusions
-  -c, --prove-and-check   Generate a proof and check it against the input program
-      --check-proof FILE  Check a Logic Script proof in text or JSON-LD and print its answers and
-                          verdict (- for stdin); with a verifier's .veil document,
-                          check a Veil presentation
-      --json              Print the check report as JSON instead
-      --goal GOAL         Ask a backward goal after forward reasoning; with
-                          --check-proof, the goal the proof answers
-      --unused            List the clauses that make no difference to the conclusions
-      --explain           Explain Logical English answers or trace Logic Script answers
-                          from the checked proof to their source statements
-      --review-le         Warn about ambiguous English variable wording without running the rules
-      --tabling           Table the calls of Logical English
-                          recursive rules that run backward, so a call met again
-                          waits for its answers instead of recurring
+  -c, --prove-and-check   Generate and check a proof
+      --check-proof FILE  Check a proof and print answers and verdict
+                          Accepts text, JSON-LD and CBOR-LD proofs
+                          Use - to read the proof from stdin
+                          With a .veil verifier, check a presentation
+      --json              Write the check report as JSON
+
+Questions and explanations
+      --goal GOAL         Ask a backward goal or specify the goal to check
+      --why-not GOAL      Show where a goal fails or give its first answer
+      --unused            List clauses that do not affect the conclusions
+      --explain           Explain Logical English or Logic Script answers
+                          using the checked proof
+      --review-le         Flag ambiguous English wording without reasoning
+      --tabling           Table recursive backward calls in Logical English
+
+Statistics and limits
       --stats             Print reasoning statistics to stderr
-      --max-depth N       Bound backward recursion (default 1000000)
-      --max-iterations N  Bound forward rounds per stratum
-                          (1000 for LS, 100000 for compiled inputs)
-      --max-inferences N  Bound goals started
-                          (1000000 for LS, 1000000000 for compiled inputs)
-      --to FORMAT         Write the conclusions as turtle, trig, n-triples, n-quads,
-                          rdf-xml, json-ld, yaml-ld, cbor-ld, jelly, n3, le, pl
-                          or eyemind. SELECT and ASK
-                          also take sparql-json or sparql-xml. SELECT takes csv and tsv.
-                          The defaults are le for LE, pl for Prolog, n3 for N3, sparql-json for SELECT and ASK,
-                          turtle for SRL, ODRL, RDF logic profiles, CONSTRUCT and DESCRIBE,
-                          json-ld for Logic Script,
-                          eyemind otherwise or with --goal. With --proof, --prove-and-check
-                          or --check-proof, --to ls-jsonld or cbor-ld writes the proof
-                          or check report in the Logic Script vocabulary
-      --all               With RDF or N3 output, write the given data too
-      --basic-encode      Convert RDF 1.2 Full to Basic using rdf:PropositionForm
-      --basic-decode      Restore RDF 1.2 triple terms from Basic encoding
-                          Both convert RDF datasets, with --to trig by default
-      --program           Print the program the inputs compile to; with --to ls-jsonld
-                          or --to cbor-ld,
-                          write the supported clauses to a Logic Script file; with
-                          --to rq, translate each rule of a .srl rule set to a
-                          SPARQL CONSTRUCT query
-      --odrl              Add ODRL validation and evaluation over the RDF inputs, or over
-                          each message with the other inputs
-      --owl2rl            Add OWL 2 RL inference, including RDFS, and contradiction rules
+      --max-depth N       Limit backward recursion (default 1,000,000)
+      --max-iterations N  Limit forward rounds per stratum
+                          Default 1,000 (LS) or 100,000 (compiled inputs)
+      --max-inferences N  Limit goals started
+                          Default 1 million (LS) or 1 billion (compiled inputs)
+
+Output and conversion
+      --to FORMAT         Choose an output format from the list below
+      --all               Include input data in RDF or N3 output
+      --basic-encode      Convert RDF 1.2 Full to Basic (rdf:PropositionForm)
+      --basic-decode      Restore RDF 1.2 triple terms from Basic
+                          Both conversions default to trig
+      --program           Print the compiled Logic Script program
+                          Use --to ls-jsonld or cbor-ld to export clauses
+                          Use --to rq for SPARQL RL as CONSTRUCT queries
+
+RDF profiles
+      --odrl              Validate and evaluate ODRL policies
+      --owl2rl            Apply OWL 2 RL, RDFS and contradiction rules
       --qudt              Normalize QUDT quantities and CDT unit literals
-      --skos              Add positive SKOS Core entailments
-      --shacl             Validate with SHACL shapes: Core, node expressions, SHACL-SPARQL
-                          and inference rules, written as a validation report
-      --base IRI          Resolve relative IRIs of the inputs against IRI
+      --skos              Apply positive SKOS Core entailments
+      --shacl             Run SHACL rules and write a validation report
+
+RDF input and message streams
+      --base IRI          Resolve relative IRIs against IRI
       --load-document FILE
-                          Supply a local RDF document for SPARQL Update LOAD or USING
-      --stream-messages   Run the rules independently for each RDF Message
-      --shacl-in FILE     With --stream-messages and a profile, specialize the
-                          rules to the messages SHACL shapes in FILE describe
-      --shacl-out FILE    With a profile, keep and write only the triples
-                          SHACL shapes in FILE describe
+                          Supply local RDF for SPARQL Update LOAD or USING
+      --stream-messages   Run the rules separately for each RDF message
+      --shacl-in FILE     Specialize profile rules to input shapes when
+                          streaming messages
+      --shacl-out FILE    Restrict profile output to triples matching shapes
+
+General
   -v, --version           Print the version
   -h, --help              Print this help
-Source defaults to stdin; multiple files and URLs form one program.
-Exit codes: 0 success, 1 error, 2 invalid proof, 65 contradiction (halted on 'false').
+
+Output formats
+  RDF                 turtle, trig, n-triples, n-quads, rdf-xml, json-ld,
+                      yaml-ld, cbor-ld, jelly
+  Other conclusions   eyemind, n3, le, pl
+  SELECT and ASK      sparql-json, sparql-xml (SELECT also takes csv, tsv)
+  Proofs and reports  ls-jsonld, cbor-ld
+
+Default output
+  Logic Script        json-ld
+  LE, Prolog, N3      le, pl, n3 respectively
+  SELECT and ASK      sparql-json
+  SPARQL Update       trig
+  Graph results       turtle for SRL, RDF profiles, CONSTRUCT and DESCRIBE
+  Other runs, --goal  eyemind
+
+Exit codes
+  0 success   1 error   2 invalid proof   65 contradiction
 `;
 
 // --program can write a Logic Script file or a rule set's CONSTRUCT queries.
@@ -117,6 +137,7 @@ function parseArguments(argv) {
   let proofFile = null;
   let stats = false;
   let asJson = false;
+  let diagnose = false;
   let unused = false;
   let explain = false;
   let reviewLe = false;
@@ -166,7 +187,7 @@ function parseArguments(argv) {
       rdfLogic[arg.slice(2)] = true;
     } else if (arg === '--stream-messages') {
       streamMessages = true;
-    } else if (arg === '--check-proof' || arg === '--goal' || arg === '--to' || arg === '--base' || arg === '--load-document' || arg === '--shacl-in' || arg === '--shacl-out' || Object.hasOwn(LIMITS, arg)) {
+    } else if (arg === '--check-proof' || arg === '--goal' || arg === '--why-not' || arg === '--to' || arg === '--base' || arg === '--load-document' || arg === '--shacl-in' || arg === '--shacl-out' || Object.hasOwn(LIMITS, arg)) {
       i++;
       if (i >= argv.length) throw new UsageError(`${arg} needs a value`);
       const value = argv[i];
@@ -188,7 +209,8 @@ function parseArguments(argv) {
       } else if (arg === '--load-document') {
         if (!rdfFormat(value) || isLog('', value)) throw new UsageError('--load-document takes an RDF document');
         updateDocuments.push(value);
-      } else if (arg === '--goal') {
+      } else if (arg === '--goal' || arg === '--why-not') {
+        if (arg === '--why-not') diagnose = true;
         goals.push(value);
       } else if (arg === '--shacl-in' || arg === '--shacl-out') {
         shapeFiles[arg === '--shacl-in' ? 'shaclIn' : 'shaclOut'].push(value);
@@ -205,7 +227,7 @@ function parseArguments(argv) {
     }
   }
   return {
-    files, options, goals, proofFile, stats, asJson, unused, explain, reviewLe, proveAndCheck, format, all,
+    files, options, goals, proofFile, stats, asJson, diagnose, unused, explain, reviewLe, proveAndCheck, format, all,
     printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles, filePositions, basicTransform,
   };
 }
@@ -305,9 +327,13 @@ export function main(argv, io, { load = loadInputs } = {}) {
       return 0;
     }
     const {
-      files, options, goals, proofFile, stats, asJson, unused, explain, reviewLe, proveAndCheck, format, all,
+      files, options, goals, proofFile, stats, asJson, diagnose, unused, explain, reviewLe, proveAndCheck, format, all,
       printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles, basicTransform,
     } = parsed;
+    if (diagnose && (goals.length !== 1 || options.proof || proofFile !== null || proveAndCheck || asJson || unused ||
+        explain || printProgram || reviewLe || streamMessages || format !== null || all)) {
+      throw new UsageError('--why-not takes one goal and cannot be combined with --goal or another output mode');
+    }
     if (basicTransform) {
       if (proofFile !== null || Object.keys(options).length || proveAndCheck || asJson || unused || explain || reviewLe || goals.length ||
           printProgram || stats || streamMessages || odrl || tabling || updateDocuments.length || Object.keys(rdfLogic).length ||
@@ -448,6 +474,12 @@ export function main(argv, io, { load = loadInputs } = {}) {
       stdout(report(checked));
       // An invalid proof is a result, not an error: it has its own exit code.
       return checked.valid ? 0 : 2;
+    }
+    if (diagnose) {
+      const result = whyNot(program, goals[0], options);
+      stdout(result.stdout);
+      if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
+      return result.haltCode || 0;
     }
     if (unused) {
       stdout(unusedClauses(program, { goals, ...options }));

@@ -5,30 +5,47 @@
 
 eyemind is a dependency-free Logic Script (LS) reasoner with checkable proofs.
 It reads Logical English, Prolog, Notation3, SPARQL RL, SPARQL, SHACL and Veil,
-and reads and writes RDF as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.
-It runs on the command line, in JavaScript and in the browser.
+and reads and writes RDF as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD,
+YAML-LD, CBOR-LD and Jelly.
 
-Write a Logic Script file in JSON-LD with type `Program`. eyemind loads its
-statements from a `.jsonld` file or standard input. JavaScript callers can
-also state rules through the library's program builders. For a first run,
-open [Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates).
+Give it facts, rules and a question. It finds answers and can produce a
+proof that someone else can check against the same inputs.
 
-- **Try it** · [Playground](https://eyereasoner.github.io/eyemind/playground/) ·
-  [Examples](https://eyereasoner.github.io/eyemind/examples/)
-- **Install and run** · [Command line](https://eyereasoner.github.io/eyemind/BOOK#command-line) ·
-  [JavaScript library](https://eyereasoner.github.io/eyemind/BOOK#javascript-library)
-- **Learn** · [The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK), an illustrated book ·
-  [A program is a little theory](https://eyereasoner.github.io/eyemind/BOOK#1-a-program-is-a-little-theory) ·
-  [Proofs you can check](https://eyereasoner.github.io/eyemind/BOOK#3-proofs-you-can-check)
-- **Language references** · [Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC) ·
-  [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC) ·
-  [Prolog](https://eyereasoner.github.io/eyemind/PL-SPEC)
-- **RDF and interoperability** · [Data with names](https://eyereasoner.github.io/eyemind/BOOK#9-data-with-names) ·
-  [RDF profiles](https://eyereasoner.github.io/eyemind/BOOK#11-vocabularies-that-promise-more)
-- **Browser conformance** · [Logic Script](https://eyereasoner.github.io/eyemind/playground/conformance) ·
-  [Logical English](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le) ·
-  [Prolog](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl)
-- **Development** · [Testing and releases](https://eyereasoner.github.io/eyemind/BOOK#testing-and-releasing)
+## Try it
+
+Open [Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates).
+Run the program to see why Socrates is mortal, then inspect the proof.
+Browse the [Examples](https://eyereasoner.github.io/eyemind/examples/) for more programs to run and edit.
+
+With Node.js 24 or later, run the same example from a repository checkout.
+
+```sh
+node bin/eyemind.js --prove-and-check examples/socrates.jsonld examples/data/socrates.jsonld
+```
+
+Look for `verdict('checked')` at the end of the report.
+[Getting started](https://eyereasoner.github.io/eyemind/BOOK#getting-started) covers installation and the example files.
+
+## Find your way
+
+| I want to… | Start here |
+| --- | --- |
+| Learn how rules work | [The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK) · [A program is a little theory](https://eyereasoner.github.io/eyemind/BOOK#1-a-program-is-a-little-theory) |
+| Run a program | [Playground](https://eyereasoner.github.io/eyemind/playground/) · [Command line](https://eyereasoner.github.io/eyemind/BOOK#command-line) · [JavaScript library](https://eyereasoner.github.io/eyemind/BOOK#javascript-library) |
+| Understand an answer | [Proofs you can check](https://eyereasoner.github.io/eyemind/BOOK#3-proofs-you-can-check) · [Trace a missing answer with `--why-not`](https://eyereasoner.github.io/eyemind/BOOK#questions-and-explanations) |
+| Work with RDF | [Data with names](https://eyereasoner.github.io/eyemind/BOOK#9-data-with-names) · [RDF formats](https://eyereasoner.github.io/eyemind/BOOK#rdf-formats) · [RDF profiles](https://eyereasoner.github.io/eyemind/BOOK#11-vocabularies-that-promise-more) |
+| Contribute | [Testing and releasing](https://eyereasoner.github.io/eyemind/BOOK#testing-and-releasing) |
+
+## Languages and formats
+
+Write Logic Script in JSON-LD with type `Program`. Load a `.jsonld` file,
+read it from standard input or build a program with the JavaScript library.
+
+| Language | Reference | Run the tests in your browser |
+| --- | --- | --- |
+| Logic Script | [LS specification](https://eyereasoner.github.io/eyemind/LS-SPEC) | [Logic Script suite](https://eyereasoner.github.io/eyemind/playground/conformance) |
+| Logical English | [LE specification](https://eyereasoner.github.io/eyemind/LE-SPEC) | [Logical English suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le) |
+| Prolog | [Prolog specification](https://eyereasoner.github.io/eyemind/PL-SPEC) | [Prolog suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl) |
 
 eyemind is authored and maintained by Jos De Roo. Codex and Claude Code
 are development tools used by the author. [MIT license](LICENSE.md)

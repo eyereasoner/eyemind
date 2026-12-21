@@ -6,11 +6,24 @@ Version:    eyemind 1.0.33
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
 
-This document specifies Logic Script (LS): the syntax and meaning of its
-programs and data documents, their observable evaluation, their proofs, and
-how a proof is checked. eyemind is an implementation of LS.
+**Abstract**
 
-Related specifications: [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC)
+Logic Script (LS) defines a common model for facts, rules, queries and
+proofs. A reasoner derives conclusions from a program. A checker verifies
+those conclusions against the program and the evidence in a proof.
+
+This specification defines both roles, the required JSON-LD input
+notation, the optional JavaScript notation, and the data formats for
+conclusions, proofs and check reports.
+
+**Status of this document**
+
+This is the LS specification for the eyemind release identified above.
+The [conformance requirements](#13-conformance) define what an
+implementation can claim. The [conformance suite](https://eyereasoner.github.io/eyemind/ls-conformance/)
+provides executable tests for a selection of those requirements.
+
+**Related specifications** · [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC)
 · [Prolog](https://eyereasoner.github.io/eyemind/PL-SPEC)
 
 ## Table of Contents
@@ -120,51 +133,66 @@ Related specifications: [Logical English](https://eyereasoner.github.io/eyemind/
 
 ### 1.1 Scope
 
-A Logic Script program is a collection of statements, written in one of two
-notations: JavaScript statement calls ([Section 3](#3-program-syntax)) or
-Logic Script files in JSON-LD (Sections [15](#15-json-ld-notation)–[17](#17-json-ld-patterns)).
-A Logic Script file is data; a program in the JavaScript notation is a script
-that is run to state its clauses. Either way the statements form one program,
-whose goals, rules, semantics, evaluation and proofs are those of
-Sections [4](#4-goals-and-primitives)–[12](#12-check-reports).
+A **program** is a collection of statements. Both input notations
+produce the same program model.
+
+| Notation | Processing model | Support |
+| --- | --- | --- |
+| [Logic Script files](#16-logic-script-files) | Interpret JSON-LD data as statements using Sections [15](#15-json-ld-notation)–[17](#17-json-ld-patterns). | Required |
+| [JavaScript](#3-program-syntax) | Execute statement calls to construct clauses. | Optional |
+
+Sections [4](#4-goals-and-primitives)–[12](#12-check-reports) define
+goals, rules, semantics, evaluation and proofs for both notations.
 Sections [18](#18-evaluating-the-loaded-program)–[23](#23-json-ld-proofs-and-check-reports)
-apply these to RDF data and write results in JSON-LD.
+apply this model to RDF data and JSON-LD results.
 
-Conclusions, proofs and check reports are data documents. A reader MUST read
-their expressions without execution.
+**Data boundary.** Conclusions, proofs and check reports are data
+documents. A reader MUST parse their expressions without executing them.
 
-The requirements apply to any conforming implementation; its language, data
-structures and architecture are its own choice. Command-line
-options, exit codes, library APIs, browser interfaces, additional input
-formats, installation and release procedures are outside this
-specification. The Logical English and Prolog specifications define input
-formats that compile to Logic Script programs.
+**Implementation boundary.** Implementations choose their programming
+language, architecture and data structures. Command-line options, exit
+codes, library APIs, browser interfaces, installation, release procedures
+and additional input formats are outside this specification. Separate
+specifications define how Logical English and Prolog compile to LS.
 
 ### 1.2 Requirements and notation
 
-The uppercase requirement terms MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT,
-SHOULD, SHOULD NOT, RECOMMENDED, NOT RECOMMENDED, MAY and OPTIONAL follow
-[BCP 14](https://www.rfc-editor.org/info/bcp14) (RFC 2119 and RFC 8174).
+**Requirement levels.** The key words MUST, MUST NOT, REQUIRED, SHALL,
+SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, NOT RECOMMENDED, MAY and
+OPTIONAL have the meanings defined in [BCP 14](https://www.rfc-editor.org/info/bcp14)
+([RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
+[RFC 8174](https://www.rfc-editor.org/rfc/rfc8174)) only when they appear
+in uppercase as shown here.
 
-An error ends the processing of the program or document that raises it. A
-processor MUST report the error and MUST NOT present a partial result as
-complete. The wording of an error message is informative.
+**Normative text.** Unless identified as informative, grammar,
+definitions and processing rules specify required behavior even when
+they contain no requirement keyword. Examples and notes illustrate
+those rules. An algorithm defines its observable behavior, including
+any specified ordering, error conditions and restrictions on processing.
 
-In syntax descriptions, `T` is a term, `G` a goal, `Body` a premise and
-`Head` a conclusion; subscripts distinguish arguments. `T1, ..., Tn` means
-comma-separated arguments; `...` is literal only in list tails such as
-`[Head, ...Tail]`. `name/arity` identifies a predicate or constructor. Code
-blocks marked `js` show actual syntax. Sections [2](#2-terms)–[12](#12-check-reports)
-write examples in the shorter JavaScript notation;
-[Section 21](#21-export-to-json-ld) gives the JSON-LD form of each statement
-and term.
+**Errors.** An error terminates processing of the affected program or
+document. The processor MUST report the error and MUST NOT present a
+partial result as complete. Diagnostic wording is informative.
+
+**Metasyntax.** Subscripts distinguish arguments.
+
+| Symbol | Meaning |
+| --- | --- |
+| `T`, `G` | A term, a goal |
+| `Body`, `Head` | A premise, a conclusion |
+| `T1, ..., Tn` | Comma-separated arguments |
+| `[Head, ...Tail]` | A list with a tail. Only in this position is `...` literal. |
+| `name/arity` | A predicate or constructor with the specified number of arguments |
+
+Code blocks marked `js` use actual syntax. Sections
+[2](#2-terms)–[12](#12-check-reports) use the shorter JavaScript notation.
+[Section 21](#21-export-to-json-ld) maps statements and terms to JSON-LD.
 
 ### 1.3 Terminology
 
-Each entry links the section that defines it; where they differ, the section
-governs.
+The defining section takes precedence over its glossary entry.
 
-Terms and matching:
+**Terms and matching**
 
 - **Term**: an atom, a number, a variable or a compound ([Section 2.1](#21-kinds-of-terms)).
 - **Substitution**: an assignment of terms to variables.
@@ -183,7 +211,7 @@ Terms and matching:
 - **Document**: a sequence of expressions in the data syntax of [Section 9](#9-document-syntax-and-canonical-text),
   read without executing it.
 
-Programs:
+**Programs**
 
 - **Logic Script file**: a JSON-LD document that states a program's
   statements ([Section 16](#16-logic-script-files)).
@@ -215,7 +243,7 @@ Programs:
 - **Source inspection**: an `implies` or `implied_by` goal, which matches the
   program's own rules as data ([Section 6.3](#63-source-rule-inspection)).
 
-Runs:
+**Runs**
 
 - **Run**: one evaluation of a program: forward reasoning, then any goals
   ([Section 8](#8-evaluation-and-conclusions)).
@@ -235,7 +263,7 @@ Runs:
 - **Checker**: a processor that verifies proof documents against a supplied
   program, without using reasoning to fill missing derivations ([Section 11](#11-proof-checking)).
 
-Proofs:
+**Proofs**
 
 - **Proof document**: a document recording how a run's conclusions follow
   from the program ([Section 10](#10-proof-documents)). Its **claims** are its statements other
@@ -307,15 +335,21 @@ data.
 
 ### 2.3 Identity and unification
 
-Unification is syntactic matching on finite trees. It MUST apply the occurs
-check: binding a variable to a term containing that variable fails. Atoms
-unify when their texts are equal; numbers when kind and value are equal;
-compounds when names and arities agree and arguments unify pairwise; lists
-by their heads and tails.
+Unification operates on finite trees. The unifier MUST apply the
+**occurs check**. A binding fails if the proposed value contains the
+variable being bound.
 
-The floats `0.0` and `-0.0` unify and compare equal but are not identical,
-since their canonical texts differ, also inside compounds and lists.
-Asserting a relation between two terms does not make them identical.
+| Operands | Condition for unification |
+| --- | --- |
+| Atoms | Equal text |
+| Numbers | Same numeric kind and equal value |
+| Compounds | Same name and arity, with pairwise unifiable arguments |
+| Nonempty lists | Unifiable heads and unifiable tails |
+
+**Signed zero.** The floats `0.0` and `-0.0` unify and compare equal.
+Their canonical texts differ, so they are distinct under identity.
+This distinction also applies inside compounds and lists. No assertion
+about a relationship between terms changes their identity.
 
 ### 2.4 Standard order
 
@@ -349,13 +383,17 @@ constraints, which Logic Script files state in JSON-LD
 
 ### 3.1 Scripts
 
-One or more non-strict JavaScript scripts can state a program, using any
-JavaScript declarations, expressions, functions and control flow to build
-its clauses. The statements and term constructors defined here need no
-import. Clauses are stated in the order their statement calls occur, script
-by script in input order. Each script runs in its own scope, so scripts
-share no declarations: a name one script declares is resolved in another as
-[Section 3.2](#32-names) specifies.
+The optional JavaScript notation accepts one or more non-strict scripts.
+A script can use JavaScript declarations, expressions, functions and
+control flow to construct clauses. The statements and term constructors
+defined here are available without imports.
+
+1. Process scripts in input order.
+2. Execute each script in its own scope. Declarations do not carry over
+   to another script. Apply [Section 3.2](#32-names) independently in
+   each scope.
+3. Record clauses in the order that statement calls occur during
+   execution.
 
 The supplied names are the statements of [Section 3.4](#34-statements),
 `forward`, `backward`, `preds`, `vars`, `struct`, `float`, the controls and
@@ -537,18 +575,28 @@ specifies.
 
 ### 4.1 Goal syntax
 
-A goal is an atom, a compound, a variable to be bound to a callable term,
-or a non-empty proper array of goals denoting their conjunction. A number,
-an empty array, or an open or improper list is not a goal. An array of one
-goal is that goal: `[p(X)]` is `p(X)`. An array of several goals is the
-left-nested `and` chain, also in goal text: `once([p(X), q(X)])` is
-answered as `once(and(p(1), q(1)))`.
+A goal is an atom, a compound, a variable that will denote a callable
+term, or a nonempty proper array of goals. Numbers, empty arrays and
+open or improper lists are invalid in goal position.
 
-A variable called as a goal MUST be bound when it runs: while unbound, it
-waits ([Section 8.1](#81-goal-search)), and bound to a number it MUST raise
-an error. Bound to an atom or compound, it calls that term as it is; a list
-bound at run time is the compound `'.'/2`, not a conjunction, and has no
-solution.
+**Syntactic normalization.** Apply these rules to arrays in goal
+positions, including those in goal text.
+
+| Input | Normalized goal |
+| --- | --- |
+| `[p(X)]` | `p(X)` |
+| `[p(X), q(X)]` | `and(p(X), q(X))` |
+| `[p(X), q(X), r(X)]` | `and(and(p(X), q(X)), r(X))` |
+
+In general, fold the array from the left with `and`. For example, a
+solution of `once([p(X), q(X)])` with `X` bound to `1` is written
+`once(and(p(1), q(1)))`.
+
+**Runtime calls.** A variable used as a goal MUST be bound when called.
+While unbound, it [waits](#81-goal-search). A numeric binding MUST raise
+an error. For an atom or compound, call the bound term directly. In
+particular, a list obtained at runtime is a `'.'/2` compound and has no
+solution. The array normalization above applies only to syntax.
 
 An array denotes a conjunction in these positions:
 
@@ -736,19 +784,21 @@ outside the content grammar. The test performs no I/O.
 
 ### 5.1 Expressions
 
-An arithmetic expression is a number, a variable bound to an expression,
-one of the atoms `'pi'`, `'e'` and `'tau'` (binary64 approximations of pi,
-e and twice pi), or a function term of [Section 5.2](#52-functions-and-arities),
-whose arguments are evaluated recursively. An unbound variable, an unknown
-function, an unsupported arity or any other atom is an error. A goal whose
-expression has an unbound variable waits ([Section 8.1](#81-goal-search))
-for a later goal of its body to bind it, and raises the error only if none
-does.
+Only primitives that require arithmetic evaluation, such as `is`, `eq`
+and `lt`, evaluate expressions. Elsewhere `add(1, 2)` denotes a compound.
+Comparisons are [goals](#43-primitives) and cannot serve as expressions.
 
-Arithmetic is evaluated only where a primitive such as `is`, `eq` or `lt`
-requires it; elsewhere `add(1, 2)` is a compound term, not the number 3.
-Comparisons are goals ([Section 4.3](#43-primitives)), not arithmetic
-expressions.
+| Expression | Evaluation |
+| --- | --- |
+| Number | Return the number. |
+| Bound variable | Evaluate the expression bound to the variable. |
+| `'pi'`, `'e'`, `'tau'` | Return the binary64 approximation of π, e or 2π, respectively. |
+| [Function term](#52-functions-and-arities) | Evaluate its arguments recursively and apply the function. |
+
+An unknown function, unsupported arity or other atom is an error. For
+an unbound variable, [defer the goal](#81-goal-search) until a later
+goal in the same body supplies the binding. Raise the unbound-variable
+error only if no goal supplies it.
 
 ### 5.2 Functions and arities
 
@@ -831,21 +881,26 @@ instead of an incorrect or partial value.
 
 ### 6.1 Dependencies and stratification
 
-A body goal depends on a clause when the goal, renamed apart, unifies with
-one of the clause's heads. The dependency is **closed** when the goal is
-inside a negation or is the goal of a collection
-([Section 4.2](#42-controls)), and **open** otherwise. Ranks are the least
-assignment of nonnegative integers in which each clause's rank is at least
-that of every clause it depends on, plus one for a closed dependency.
-Forward rules run in order of rank
+**Dependency relation.** Clause `A` depends on clause `B` when a body
+goal of `A`, renamed apart, unifies with a head of `B`. Classify each
+dependency using the goal’s position.
+
+| Position | Dependency | Rank constraint |
+| --- | --- | --- |
+| Inside a negation or the goal of a [collection](#42-controls) | Closed | `rank(A) ≥ rank(B) + 1` |
+| Any other position | Open | `rank(A) ≥ rank(B)` |
+
+Use the least assignment of nonnegative integer ranks satisfying all
+constraints. Execute forward rules in increasing rank order
 ([Section 8.2](#82-forward-evaluation-and-witnesses)).
 
-A program MUST be rejected when:
+**Rejection criteria.** The processor MUST reject the program if either
+condition holds.
 
-- no ranks exist, because a closed dependency lies on a cycle, and the
-  program is not chain-stratified ([Section 6.4](#64-chain-stratification));
-- a forward rule can reach, through dependencies, a clause with a variable
-  as a body goal.
+- A closed dependency occurs on a cycle, so no rank assignment exists,
+  and the program fails [chain stratification](#64-chain-stratification).
+- A forward rule can reach a clause with a variable as a body goal
+  through the dependency relation.
 
 Dependencies compare whole terms, so two relations sharing a predicate name
 MAY have different ranks. The guard of a restricted rule
@@ -1068,12 +1123,16 @@ any one of the three contradictions it is not.
 
 ### 7.1 Herbrand interpretation
 
-Ordinary predicates have a **Herbrand interpretation**: ground terms denote
-themselves, and predicates relate those terms. The **Herbrand universe**
-holds the finite ground terms of [Section 2](#2-terms), including values
-built by arithmetic or text operations and Skolem terms. The **Herbrand
-base** is the set of ordinary ground predicate applications over that
-universe, arity 0 included. An interpretation is a subset of the base.
+In the **Herbrand interpretation** of ordinary predicates, each ground
+term denotes itself. Predicates relate those terms.
+
+- The **Herbrand universe** contains the finite ground terms defined in
+  [Section 2](#2-terms). These include Skolem terms and the results of
+  arithmetic and text operations.
+- The **Herbrand base** contains every application of an ordinary
+  predicate to ground terms from that universe, including applications
+  of arity zero.
+- An **interpretation** is a subset of the Herbrand base.
 
 Matching uses the unification of
 [Section 2.3](#23-identity-and-unification), with its signed-zero rule.
@@ -1237,40 +1296,45 @@ proof guarantees.
 
 ### 8.1 Goal search
 
-Goals are solved depth-first, left to right, except that a goal that waits
-runs later in its body (see **Waiting goals** below). A goal is solved, in
-order:
+**Resolution order.** Search proceeds depth first. Within a body, the
+processor selects goals from left to right, subject to the waiting
+rules below. For each selected goal, apply the following procedure.
 
-1. by a control, primitive or source inspection (Sections
-   [4](#4-goals-and-primitives) and [6.3](#63-source-rule-inspection)),
-   when it is one;
-2. otherwise against the facts derived so far by forward rules with the same
-   name and arity, in the order they were derived;
-3. then against the program's facts and backward rules with the same name and
-   arity, in clause order, each renamed apart before it is unified with the
-   goal; a rule's body is then solved in its place.
+1. If the goal is a control, primitive or source inspection, use the
+   corresponding procedure in [Section 4](#4-goals-and-primitives) or
+   [Section 6.3](#63-source-rule-inspection). This completes dispatch.
+2. Otherwise, try derived facts with the same name and arity in the
+   order in which forward rules derived them.
+3. Then try program facts and backward rules with the same name and
+   arity in clause order. Rename each clause apart before unifying its
+   head with the goal. On a rule match, solve the body in place of the goal.
 
-**Waiting goals.** The goals of a rule body, of an argument of `query` or
-`contradiction`, and of each goal position inside a control
-([Section 4.1](#41-goal-syntax)) form a **body**: a conjunction, read as a
-sequence of goals. A goal **waits** while it cannot run yet:
+**Waiting goals.** A **body** is a sequence of goals forming a
+conjunction. The body of a rule, an argument of `query` or
+`contradiction`, and each [goal position](#41-goal-syntax) inside a
+control form separate bodies.
 
-- a variable called as a goal, while it is unbound;
-- `not(G)`, while `G` has a named unbound variable;
-- `when_ground(Ts, G)`, while no term of `Ts` is ground;
-- a primitive, while it has an unbound variable and running it would raise
-  an error.
+| Goal | Wait condition |
+| --- | --- |
+| Variable in goal position | The variable is unbound. |
+| `not(G)` | `G` contains a named unbound variable. |
+| `when_ground(Ts, G)` | No term in `Ts` is ground. |
+| Primitive | It has an unbound variable and executing it would raise an error. |
 
-A goal that waits is **set aside**, and its body goes on. Before starting
-each goal, a body starts the first of its set-aside goals, in written
-order, that no longer waits; if there is none, it starts its next written
-goal, setting that aside in turn if it waits. When no written goal is left,
-the body starts its first set-aside `when_ground` goal, even though it
-waits; if only other goals are set aside, the first of them raises the
-error running it raises. A body finishes only when all its goals have run;
-a goal set aside in an inner body, such as the argument of `call` or `not`,
-never waits for the goals of the body around it. Backtracking into a body
-restores the goals it had set aside at that point.
+**Goal selection.** Maintain the set of deferred goals separately for
+each body. At each selection point, apply the first applicable step.
+
+1. If any deferred goal is ready, run the first ready goal in written order.
+2. If a written goal remains unexamined, consider the next one. If it
+   waits, set it aside and repeat selection. Otherwise run it.
+3. If any deferred `when_ground` goal remains, run the first such goal
+   even if it still waits.
+4. If other deferred goals remain, run the first and raise its error.
+5. Otherwise the body is complete.
+
+A goal in an inner body, including the argument of `call` or `not`,
+cannot wait for a binding from an enclosing body. Backtracking restores
+the deferred goals at the point to which the search returns.
 
 For example, with `fact(price(3))`, the rule
 `implied_by(total(T), [is(T, add(P, 1)), price(P)])` answers `total(4)`:
@@ -1325,40 +1389,52 @@ depends on.
 
 ### 8.2 Forward evaluation and witnesses
 
-Forward rules run stratum by stratum, in increasing rank
-([Section 6.1](#61-dependencies-and-stratification)). Within a stratum,
-rounds repeat until one adds no new fact or rule instance. A round runs
-clauses in clause order; an appended clause runs its derived instances in
-creation order ([Section 6.2](#62-inline-rule-templates)), and a potential
-clause with no instance is skipped. All instances of one clause search the
-same current state, and all its solutions are collected before any of its
-conclusions is published. They are published solution by solution, in the
-order found, each solution's heads in stated order:
-`implies(p(X), [a(X), b(X)])` over `p(1)` and `p(2)` publishes `a(1)`,
-`b(1)`, `a(2)`, `b(2)`. For each head:
+**Round order.** Process strata in increasing rank order
+([Section 6.1](#61-dependencies-and-stratification)). Within each
+stratum, repeat rounds until a round adds neither a fact nor a rule
+instance.
 
-- a head variable the solution leaves unbound is bound to a **Skolem term**
-  `skolem(Rule, Variable, Arguments)`: `Rule` is the rule's clause number;
-  `Variable` is the name, as the program writes it (an anonymous one as
-  `_0`, `_1`, ..., [Section 3.3](#33-term-construction)), of the head
-  variable the term stands for, or of the first of them in the heads when
-  several stand for one term, whichever way unification bound them; and
-  `Arguments` lists the ground values the solution gives the heads' other
-  variables, in order of first occurrence in the heads. A variable that a
-  value of the solution brought in, which no head variable stands for,
-  keeps its own name when no other term of the firing has it; the others
-  take that name followed by the first of `1`, `2`, ... that is free, in
-  order of first occurrence in the heads. Derived facts other than scoped
-  inspection patterns ([Section 6.3](#63-source-rule-inspection)) are
-  therefore ground. A rule that keeps meeting new firings does not
-  terminate ([Section 8.3](#83-resource-bounds)). A checker recomputes the
-  Skolem terms of a proof ([Section 11.4](#114-replaying-derived-facts));
-- a head `'true'` reports the instance of the rule's body, as a conjunction,
-  once per distinct instance (by identity of canonical text);
-- a head `'false'` records the conclusion `'false'` and stops all reasoning;
-- a template head derives a rule instance
-  ([Section 6.2](#62-inline-rule-templates));
-- any other head is added as a derived fact unless an identical fact is
+**Clause evaluation.** Visit clauses in clause order in each round.
+
+1. For an appended clause, visit its derived instances in creation
+   order ([Section 6.2](#62-inline-rule-templates)). Skip a potential
+   clause with no instances.
+2. Evaluate all instances of the clause against the same current state.
+   Collect every solution before publishing any conclusion of that clause.
+3. Publish solutions in discovery order. Within each solution, publish
+   heads in their stated order.
+
+**Example.** Given `p(1)` and `p(2)`, the rule
+`implies(p(X), [a(X), b(X)])` publishes `a(1)`, `b(1)`, `a(2)`, `b(2)`.
+
+**Head processing.** For each head variable that remains unbound,
+construct a **Skolem term**
+`skolem(Rule, Variable, Arguments)`.
+
+| Component | Construction |
+| --- | --- |
+| `Rule` | Use the rule’s clause number. |
+| `Variable` | Use the head variable’s name as written in the program, with anonymous names `_0`, `_1`, … as in [Section 3.3](#33-term-construction). If several head variables denote the same term, use the first in head order, regardless of the direction of unification. |
+| `Arguments` | List the ground values assigned to the other head variables in order of first occurrence in the heads. |
+
+**Name collisions.** A solution value can introduce a variable that
+has no corresponding head variable. Preserve its name if no other term
+of the firing uses that name. Otherwise append the first available
+suffix from `1`, `2`, …, processing variables in order of first
+occurrence in the heads.
+
+Derived facts are ground except for [scoped inspection patterns](#63-source-rule-inspection).
+A rule that continually produces new firings does not terminate
+([Section 8.3](#83-resource-bounds)). The checker recomputes Skolem
+terms during [replay](#114-replaying-derived-facts).
+
+**Publication.** The action depends on the head.
+
+- A head `'true'` reports the body instance as a conjunction once per
+  distinct instance, using canonical text identity.
+- A head `'false'` records `'false'` and stops all reasoning.
+- A template head derives a [rule instance](#62-inline-rule-templates).
+- Any other head is added as a derived fact unless an identical fact is
   already derived or is a ground fact of the program.
 
 When the run asks its own goals ([Section 8.4](#84-external-goals)), rules
@@ -1421,10 +1497,12 @@ of its variables was already derived.
 
 ### 8.3 Resource bounds
 
-An implementation MAY bound evaluation resources. Exceeding a bound MUST
-raise an error; a partial result MUST NOT be returned as complete. Limits
-and their configuration are implementation-defined. Bounds on search depth,
-goals started or forward rounds, when provided, count as follows:
+An implementation MAY impose resource bounds. The limits and their
+configuration are implementation-defined. Exceeding a bound MUST raise
+an error. A processor MUST NOT present a partial result as complete.
+
+**Counting rules.** When the implementation bounds search depth,
+inferences or rounds, the following rules apply.
 
 - A goal asked from outside or in a forward rule's premise is at level 0;
   a goal solved by a rule is one level deeper than the goal whose body it is
@@ -1461,14 +1539,14 @@ result and stops evaluation
 
 ### 8.6 Reported conclusions
 
-The conclusions of a run are, in order:
+Select the first applicable row.
 
-1. when it halted: every derived fact, in the order derived, ending with
-   `'false'`;
-2. otherwise, when it was given goals: the reported instances of its goals;
-3. otherwise, when the program has a forward rule with a head `'true'`: the
-   reported instances, in order of first report, which MAY be none;
-4. otherwise: every derived fact, in the order derived.
+| Condition | Conclusions in output order |
+| --- | --- |
+| The run halted | All derived facts in derivation order, ending with `'false'` |
+| The run received external goals | Reported instances of those goals |
+| A forward rule has a head `'true'` | Reported instances in order of first report. There MAY be none. |
+| Otherwise | All derived facts in derivation order |
 
 Rule instances are not facts and cannot be queried as enabling predicates.
 
@@ -1507,10 +1585,12 @@ establishes that no answers are required
 
 ## 9. Document Syntax and Canonical Text
 
-A document is data, not a program. Readers MUST read it with the syntax
-below and MUST NOT execute any expression. Writers MUST use the canonical
-forms of Sections [9.2](#92-canonical-atoms-numbers-variables-and-lists)–[9.4](#94-variable-scope-in-output).
-[Appendix A](#appendix-a-document-grammar) gives the grammar.
+**Readers** MUST parse documents using the syntax below and MUST NOT
+execute any expression. [Appendix A](#appendix-a-document-grammar)
+defines the grammar.
+
+**Writers** MUST use the canonical forms in Sections
+[9.2](#92-canonical-atoms-numbers-variables-and-lists)–[9.4](#94-variable-scope-in-output).
 
 ### 9.1 Accepted document syntax
 
@@ -1636,18 +1716,20 @@ scope of their own, keeping anonymous variables distinct from named ones.
 
 ### 10.1 Structure
 
-A proof document is a document ([Section 9.1](#91-accepted-document-syntax)) holding, in this order:
+A proof is a [data document](#91-accepted-document-syntax). Write the
+following parts in order. Omit an optional part and its leading empty
+line when that part is absent.
 
-1. the output of the run ([Section 8.6](#86-reported-conclusions)): its
-   comment line, then its conclusions, one per line;
-2. when there are steps ([Section 10.2](#102-steps)): an empty line,
-   comment lines saying what a step records, then one
-   `step(Goal, By, Bindings, Uses)` per recorded inference;
-3. when there is a certificate ([Section 10.3](#103-certificate)): an empty
-   line, a comment line introducing it, then one `derived(Pattern, Facts)`
-   per listing, in the order first consulted, then one
-   `called(Call, Answers)` per call table, in the order their calls are
-   first met.
+1. **Conclusions.** Write the [run output](#86-reported-conclusions)
+   including its comment line and one conclusion per line.
+2. **Steps.** If the proof contains [steps](#102-steps), write an empty
+   line, comment lines describing the records, and one
+   `step(Goal, By, Bindings, Uses)` per recorded inference.
+3. **Certificate.** If the proof contains a [certificate](#103-certificate),
+   write an empty line and an introductory comment line. Write each
+   `derived(Pattern, Facts)` listing in order of first consultation.
+   Then write each `called(Call, Answers)` table in the order in which
+   the search first encountered its call.
 
 Comments are informative, MAY be worded differently, and are ignored when
 the document is read. Every statement other than `step/4`, `derived/2` and
@@ -1726,21 +1808,25 @@ called(p(A), [p(_1)])
 
 ## 11. Proof Checking
 
-A checker verifies a proof's claims against its source program. Its inputs
-are the program, the proof document and, when the proof answers external
-goals, those goals. The source program is the authority for clauses and
-questions; the proof supplies the evidence. The outcome is `checked` or a
-list of failures.
+**Inputs.** The checker receives the source program, the proof document
+and any external goals the proof answers. The program determines the
+clauses. The program and external goals determine the questions. The
+proof supplies the evidence.
 
-The checker MUST NOT call a reasoner to supply missing evidence. It runs
-primitives, expands a call one level against the source program, answering
-inner calls from the call tables, and replays recorded firings. Each
-consulted table is itself checked by this expansion, never through a cycle
-of tables justifying themselves.
+**Result.** The checker returns `checked` if all checks succeed.
+Otherwise it returns a list of failures.
 
-A check searches from the original questions, with the bindings each call
-has when it runs, not from the final instances that steps show, which can
-hide a different result. For example:
+**Evidence boundary.** The checker MUST NOT call a reasoner to supply
+missing evidence. It executes primitives, expands each consulted call
+one level against the program, answers inner calls from the certificate’s
+tables and replays recorded firings. Each consulted table is itself
+subject to expansion. A cycle of tables cannot justify itself.
+
+**Initial bindings.** Start from the original questions. Evaluate each
+call with the bindings available when the search reaches it. Substituting
+the final values from a step can change the result.
+
+**Example — first-answer selection**
 
 ```js
 fact(value('a'), value('b'))
@@ -1753,26 +1839,36 @@ answer is `q('a')`, although the specialized call `once(p('b'))` succeeds.
 Tests of variable state and collections likewise depend on their actual
 calls ([Section 7.5](#75-sets-and-operational-behavior)).
 
-The document MUST be read as data by [Section 9.1](#91-accepted-document-syntax),
-without executing it. The check fails when:
+**Structural validation.** The checker MUST read the document as data
+under [Section 9.1](#91-accepted-document-syntax), without executing it.
+Any of the following conditions fails the check.
 
-- the document cannot be read;
-- a step's bindings are not an object or its uses not an array;
-- two steps have identical goals;
-- a call table's answers or a listing's facts are not an array;
-- a listing's pattern is not a name applied to distinct variables;
-- two call tables or two listings coincide ([Section 10.3](#103-certificate));
-- a variable's name contains `#`, which no writer gives a variable
-  ([Section 9.4](#94-variable-scope-in-output)).
+| Component | Failure condition |
+| --- | --- |
+| Document | The reader cannot parse the document. |
+| Step | Bindings are not an object, uses are not an array, or two steps have identical goals. |
+| Call table | Answers are not an array, or the table coincides with another table. |
+| Listing | Facts are not an array, the pattern is not a name applied to distinct variables, or the listing coincides with another listing. |
+| Variable | The name contains `#`. |
+
+[Section 10.3](#103-certificate) defines when tables or listings
+coincide. [Section 9.4](#94-variable-scope-in-output) defines the names
+a writer produces.
 
 ### 11.1 What a checked proof establishes
 
-A proof **checks** when the checker finds no failure; its claims then
-follow from the source program. Unless the proof is halted, every claim is
-an answer of an original question, and every required answer
-([Section 11.5](#115-deciding-the-claims)) is claimed, up to variable
-renaming. A checked proof without claims establishes that there are no
-required answers.
+A proof **checks** if the checker finds no failure. Its claims then
+follow from the source program.
+
+For a proof that has not halted, the verdict establishes both of the
+following properties up to variable renaming.
+
+- **Soundness.** Each claim answers an original question.
+- **Completeness.** Each [required answer](#115-deciding-the-claims)
+  occurs among the claims.
+
+Consequently, a checked proof with no claims establishes that there are
+no required answers.
 
 For a program with negation, "follows" is relative to the facts the
 listings hold: the check establishes that they are supported by replayed
@@ -1805,14 +1901,18 @@ check:
 
 ### 11.2 Original questions
 
-The **original questions** are the external goals, if any; otherwise the
-bodies, as conjunctions, of the forward rules with head `'true'`, if any;
-otherwise the ordinary forward heads other than `'false'`. Questions
-identical up to renaming that preserves anonymous-variable status count
-once. They are not instantiated with the proof's final bindings.
+Determine the **original questions** using the first applicable row.
 
-A proof whose claims contain `'false'` is **halted** and has no original
-questions ([Section 11.5](#115-deciding-the-claims)).
+| Condition | Questions |
+| --- | --- |
+| A claim is `'false'` | None. The proof is [halted](#115-deciding-the-claims). |
+| The caller supplied external goals | Those goals |
+| At least one forward rule has head `'true'` | The bodies of those rules, each read as a conjunction |
+| Otherwise | The ordinary forward heads other than `'false'` |
+
+Count two questions once if they differ only by a variable renaming
+that preserves anonymous-variable status. Keep the questions in their
+original form, without the proof’s final bindings.
 
 ### 11.3 Answering calls
 
@@ -2051,21 +2151,25 @@ whose values unify with what the replay gave them.
 
 ### 11.5 Deciding the claims
 
-For a proof that is not halted:
+**Non-halted proofs.** The checker applies three tests.
 
-- Each original question MUST be answered by its certificate
-  ([Section 11.3](#113-answering-calls)), and every fact of the listings
-  its search consults MUST replay.
-- Each claim MUST be an instance of an original question and identical, up
-  to renaming, to an answer of such a question. Being an instance of a more
-  general answer is not enough: a claim `p('a')` cannot replace an answer
-  `p(A)`.
-- Every **required answer** of each question MUST be identical, up to
-  renaming, to a claim. When the conclusions answer goals or `query()`
-  rules, the required answers are the question's answers. When the
-  conclusions are the derived facts ([Section 8.6](#86-reported-conclusions)),
-  they are the facts in the question's listing that are instances of the
-  question, since a source fact or a backward answer is no derived fact.
+1. **Evidence.** The certificate MUST answer each original question
+   ([Section 11.3](#113-answering-calls)). Every fact in every listing
+   consulted by the search MUST replay.
+2. **Claims.** Each claim MUST be an instance of an original question
+   and identical up to renaming to an answer of such a question.
+   A more specific instance is insufficient. For example, `p('a')`
+   cannot replace the answer `p(A)`.
+3. **Coverage.** Every **required answer** MUST be identical to a claim
+   up to renaming.
+
+The [conclusion mode](#86-reported-conclusions) determines the required
+answers for each question.
+
+| Mode | Required answers |
+| --- | --- |
+| External goals or `query()` rules | All answers to the question |
+| Derived facts | All facts in the question’s listing that are instances of the question. Source facts and backward answers are excluded. |
 
 For example, with `fact(p('a'), p('b'))` and `query(p(X))`, a proof that
 claims only `p('a')` fails, though `p('a')` follows. With
@@ -2081,32 +2185,48 @@ collection over a relation the halt left unfinished cannot be established.
 
 ### 11.6 Nothing unused
 
-Every statement of a proof MUST be used by its check: each step followed by
-a replay, each call table consulted by a search, an expansion, a closure, a
-replay or the recomputation of an order, and each listing consulted by one
-of those. A step, table or
-listing the check does not use fails it, so a proof carries no unchecked
-evidence.
+The checker MUST use every statement in the proof. A step, call table
+or listing that fails the corresponding usage test invalidates the proof.
+
+| Evidence | Usage test |
+| --- | --- |
+| Step | A replay follows the step. |
+| Call table | A search, expansion, closure check, replay or order recomputation consults the table. |
+| Listing | A search, expansion, closure check, replay or order recomputation consults the listing. |
 
 ## 12. Check Reports
 
-A check report is a document ([Section 9.1](#91-accepted-document-syntax)) holding:
+A check report is a [data document](#91-accepted-document-syntax).
+Serialize the following records in order.
 
-1. a comment line, then the proof's claims in proof order, in canonical
-   text, one per line, with the proof's variable names;
-2. an empty line;
-3. when the check failed: a comment line, then one `failure(Detail)` per
-   failure, where `Detail` is an atom, then an empty line;
-4. optionally, comment lines explaining the outcome of the check, then an
-   empty line;
-5. `verdict('checked')`, or `verdict(failed(N))` where `N`, at least 1, is
-   the number of failure lines.
+1. Write a comment line followed by the proof’s claims in proof order.
+   Write one claim per line in canonical text, preserving variable names.
+2. Write an empty line.
+3. If verification failed, write a comment line, one `failure(Detail)`
+   per failure and an empty line. Each `Detail` is an atom.
+4. Optionally write comment lines explaining the outcome, followed by
+   an empty line.
+5. Write exactly one verdict.
 
-The first comment MUST describe the claims as checked answers only when the
-proof checks, as following from a halted program when it checks and is
-halted, and as unverified claims when it fails. For a proof without claims
-that checks, it MUST say that there are no required answers
-([Section 11.1](#111-what-a-checked-proof-establishes)). Comments MAY
+| Outcome | Final record |
+| --- | --- |
+| Success | `verdict('checked')` |
+| Failure | `verdict(failed(N))`, where `N` is the number of failure lines and `N ≥ 1` |
+
+**Claim status.** The first comment MUST distinguish verified answers
+from unverified claims. Apply the following rules.
+
+- If the check fails, describe the claims as unverified.
+- If the check succeeds for a halted run, describe the claims as
+  following from a halted program.
+- If the check succeeds for a non-halted proof with claims, describe
+  them as checked answers.
+
+For a successful check of a proof without claims, the comment MUST
+state that there are no required answers
+([Section 11.1](#111-what-a-checked-proof-establishes)).
+
+Comments MAY
 explain the checks of Sections [11.2](#112-original-questions)–[11.6](#116-nothing-unused),
 but MUST NOT assert guarantees beyond those of the verdict. The wording of
 comments and of `Detail`, and the number and order of failures, are
@@ -2116,36 +2236,36 @@ informative and MAY differ: conforming checkers agree on the verdict,
 
 ## 13. Conformance
 
-A conforming implementation is a reasoner, a checker or both.
+**Conformance classes.** An implementation can implement checking
+alone or both reasoning and checking. A reasoner also checks the proofs
+it generates ([Section 8.7](#87-proof-generation)).
 
-**Notations.** A conforming implementation MUST load Logic Script files as
-Sections [15](#15-json-ld-notation)–[20](#20-loading-logic-script-files)
-define. The JavaScript notation of Sections [3.1](#31-scripts)–[3.3](#33-term-construction)
-is OPTIONAL; an implementation that reads it MUST follow those sections.
-The statements, their constraints and their numbering
-(Sections [3.4](#34-statements) and [3.5](#35-clause-constraints-and-numbering))
-apply to both notations.
+**Common requirements.** Every conforming implementation MUST load
+Logic Script files as defined by Sections [15](#15-json-ld-notation)–[20](#20-loading-logic-script-files).
+The JavaScript notation is OPTIONAL. Implementations supporting that
+notation MUST follow Sections [3.1](#31-scripts)–[3.3](#33-term-construction).
+Both notations share the [statement definitions](#34-statements) and
+[clause constraints and numbering](#35-clause-constraints-and-numbering).
 
-**Reasoners.** A conforming reasoner MUST implement Sections
+**Reasoner.** A conforming reasoner MUST implement Sections
 [2](#2-terms) and [4](#4-goals-and-primitives)–[8](#8-evaluation-and-conclusions)
-and write conclusions and proofs as Sections
-[9](#9-document-syntax-and-canonical-text), [10](#10-proof-documents) and
-[22](#22-json-ld-conclusions) define. Since it checks each proof it
-generates ([Section 8.7](#87-proof-generation)), it MUST also be a
-conforming checker.
+and produce conclusions and proofs according to Sections
+[9](#9-document-syntax-and-canonical-text), [10](#10-proof-documents)
+and [22](#22-json-ld-conclusions). It MUST also conform as a checker.
 
-**Checkers.** A conforming checker MUST implement Sections
+**Checker.** A conforming checker MUST implement Sections
 [9](#9-document-syntax-and-canonical-text)–[12](#12-check-reports) and
-[23](#23-json-ld-proofs-and-check-reports) against the supplied program,
-including the clause and template rules of Sections [3.5](#35-clause-constraints-and-numbering)
-and [6](#6-rule-structure), without invoking a reasoner to complete the
-certificate.
+[23](#23-json-ld-proofs-and-check-reports) against the supplied program.
+This includes the clause and template rules of Sections
+[3.5](#35-clause-constraints-and-numbering) and [6](#6-rule-structure).
+The checker cannot invoke a reasoner to complete the certificate.
 
-Export to JSON-LD ([Section 21](#21-export-to-json-ld)) is OPTIONAL.
-Implementations may choose their own interfaces and test runners.
+**Optional features.** [JSON-LD export](#21-export-to-json-ld) is OPTIONAL.
+Implementations choose their own interfaces and test runners.
 
-Canonical term spelling, conclusion order, proof contents and the verdict
-are required as specified; comment wording and failures are informative.
+**Interoperability.** Conforming implementations agree on canonical
+term spelling, conclusion order, proof contents and the verdict as
+specified. Comment wording and failure details are informative.
 Fresh variable names are unspecified where [Section 2.4](#24-standard-order)
 says so. Float results of `exp`, logarithms, trigonometric and hyperbolic
 functions, and `pow` with floats MAY differ by one unit in the last place,
@@ -2160,32 +2280,38 @@ specification governs.
 
 ## 14. Security
 
-Programs in the JavaScript notation execute code and require the caller's
-trust. Logic Script files, proofs, reports, goals and `facts_from` input
-MUST be read as data without executing code. Loading a Logic Script file
-can still read other documents: the contexts it names and the document of
-each `FactsFrom` statement. A deployment that loads untrusted files SHOULD
-restrict which documents they can read. A deployment accepting untrusted
-documents SHOULD bound their size, nesting depth, processing time and
-memory, besides the reasoning bounds of [Section 8.3](#83-resource-bounds).
-A regular expression can take time exponential in the length of the text
-it searches ([Section 4.3](#43-primitives)), and no reasoning bound counts
-that time, so a deployment running untrusted programs SHOULD bound it too.
-A proof that checks establishes only what
-[Section 11.1](#111-what-a-checked-proof-establishes) describes.
+**Execution boundary.** JavaScript programs execute code and require
+the caller’s trust. A processor MUST read Logic Script files, proofs,
+reports, goals and `facts_from` input as data without executing code.
+
+**External references.** Loading a file can read its contexts and the
+documents identified by `FactsFrom` statements. A deployment that loads
+untrusted files SHOULD restrict which documents they can access.
+
+**Resource limits.** A deployment accepting untrusted documents SHOULD
+limit input size, nesting depth, processing time and memory in addition
+to the [reasoning bounds](#83-resource-bounds).
+
+**Regular expressions.** Matching a [regular expression](#43-primitives)
+can take time exponential in the input length. Reasoning bounds do not
+measure this time. A deployment running untrusted programs SHOULD limit
+it separately.
+
+**Proof scope.** A successful check establishes only the guarantees in
+[Section 11.1](#111-what-a-checked-proof-establishes).
 
 ## 15. JSON-LD Notation
 
-A Logic Script file is JSON-LD that uses the Logic Script RDF vocabulary
-this specification defines. A processor first reads it as ordinary
-JSON-LD, then interprets the resulting RDF dataset as program statements,
-so any two files that expand to the same RDF dataset describe the same
-program.
+A processor determines the role of a JSON-LD input from its RDF dataset.
 
-A Logic Script file identifies its program with the type `ls:Program`.
-JSON-LD input without a node of that type supplies RDF data.
-[JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) ·
-[JSON-LD 1.1 Processing Algorithms and API](https://www.w3.org/TR/json-ld11-api/)
+1. Process the input as ordinary JSON-LD to obtain an RDF dataset.
+2. If the dataset contains a node of type `ls:Program`, interpret the
+   program using the Logic Script RDF vocabulary defined here.
+3. Otherwise, treat the dataset as RDF input data.
+
+Two Logic Script files that expand to the same RDF dataset describe
+the same program. See [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/)
+and [JSON-LD processing algorithms](https://www.w3.org/TR/json-ld11-api/).
 
 Requirement words and errors have the meaning of
 [Section 1.2](#12-requirements-and-notation). An error in a Logic Script
@@ -2195,12 +2321,17 @@ file is reported before any result is returned.
 
 ## 16. Logic Script Files
 
-A Logic Script file is a JSON-LD document with extension `.jsonld` and
-media type `application/ld+json` that supplies an ordered list of
-statements. A run loads one or more such files into a program; optional
-RDF inputs supply the data to reason about.
+A Logic Script file supplies an ordered list of statements. A run
+combines one or more files into one program. Additional RDF inputs
+supply data for evaluation.
 
-This specification writes IRIs with three prefixes:
+| Property | Value |
+| --- | --- |
+| File extension | `.jsonld` |
+| Media type | `application/ld+json` |
+| Program type | `ls:Program` |
+
+The following prefix bindings apply throughout this specification.
 
 | Prefix | IRI |
 | --- | --- |
@@ -2328,12 +2459,13 @@ may stand.
 
 ### 17.1 Graph patterns
 
-The value of `if` or `then` is a JSON-LD graph, written as data: one node
-object, or an array of them. Each property of a node is one of the
-statement's *triple patterns*, which describe what to match or produce;
-they are not facts of the document
-([Section 19.1](#191-documents-and-their-datasets)). JSON-LD keeps its
-usual meaning:
+The value of `if` or `then` is a JSON-LD graph represented by a node
+object or an array of node objects. Each property contributes a
+**triple pattern**. The statement uses those patterns to match or
+produce triples. Their presence in the statement does not assert them
+as input facts ([Section 19.1](#191-documents-and-their-datasets)).
+
+**JSON-LD mapping**
 
 - `@id` gives the subject;
 - `@type` gives an `rdf:type` triple;
@@ -2702,15 +2834,18 @@ a `ls:quote` triple, not a graph term.
 
 ### 18.1 Rules and queries
 
-A run starts from the supplied data and the program's `Fact` statements.
+**Initial state.** Combine the supplied data with the program’s `Fact`
+statements.
 
-- A rule matches its premises with one set of variable bindings: first the
-  triples of `if`, then the goals of `and`, in order.
-- Forward rules add facts in rounds, stratum by stratum
-  ([Section 8.2](#82-forward-evaluation-and-witnesses)).
-- Backward rules answer when they are called.
-- A tabled predicate is answered from its tables
-  ([Section 8.1](#81-goal-search)).
+**Premise evaluation.** Match the triples of `if` first, then evaluate
+the goals of `and` in order. Both stages share the same variable
+bindings for a given match.
+
+| Construct | Evaluation |
+| --- | --- |
+| Forward rule | Add facts in rounds within each stratum ([Section 8.2](#82-forward-evaluation-and-witnesses)). |
+| Backward rule | Evaluate the rule when called. |
+| Tabled predicate | Answer calls from the tables defined in [Section 8.1](#81-goal-search). |
 
 **Eligible triples.** A triple head produces a triple only when its terms
 can form one:
@@ -2778,14 +2913,17 @@ distinct terms.
 
 ## 19. Meaning of the Loaded Program
 
-[Section 18](#18-evaluating-the-loaded-program) says how a program runs;
-this section says what it means. JSON-LD gives the document's RDF dataset,
-and the dataset gives a program of statements, whose meaning is that of
-[Section 7](#7-semantics) over a Herbrand base of quads and logical atoms.
-For programs with operational controls, or goals that depend on what is
-bound, the compiled program of
-[Section 20](#20-loading-logic-script-files) decides the search and the
-results. Graph terms follow the Notation3 semantics of graph terms, as
+**Denotation.** A JSON-LD document determines an RDF dataset. That
+dataset determines a sequence of statements. Interpret the statements
+according to [Section 7](#7-semantics) over a Herbrand base of quads and
+logical atoms.
+
+**Operational behavior.** [Section 18](#18-evaluating-the-loaded-program)
+defines evaluation. If controls or goals depend on the bindings available
+at call time, the [compiled program](#20-loading-logic-script-files)
+determines the search and its results.
+
+Graph terms follow the Notation3 semantics of graph terms, as
 defined by the Notation3 Semantics of the W3C Notation 3 Community Group
 and by Arndt and Champin's "Notation3: Graph Terms for RDF".
 [RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/) ·
@@ -2910,18 +3048,19 @@ never the triples it quotes.
 
 ### 19.3 Solutions
 
-This account describes ground solutions; goal search can also return
-solutions with unbound variables, and tell apart derivations of the same
-bindings.
+This definition concerns ground solutions. Operational search can also
+return unbound variables and distinguish derivations that yield the
+same bindings.
 
-A **substitution** maps variables to ground terms. A substitution `σ` is a
-**solution** of a premise pattern `P` in an interpretation `I` when
-`σ(t)` is in `I` for every quad pattern `t` of `P`, where:
+A **substitution** maps variables to ground terms. A substitution `σ` is
+a **solution** of a premise pattern `P` in an interpretation `I` if all
+of the following conditions hold.
 
-- a graph variable or blank node must take the name of a named graph, never
-  `'default_graph'`;
-- a graph term pattern `⟨F, E⟩` in `t` stands for a closed graph term
-  isomorphic to `⟨σ(F), E⟩`.
+1. For each quad pattern `t` in `P`, `σ(t)` belongs to `I`.
+2. Each variable or blank node in graph position denotes a named graph.
+   The value `'default_graph'` is excluded.
+3. Each graph term pattern `⟨F, E⟩` in `t` denotes a closed graph term
+   isomorphic to `⟨σ(F), E⟩`.
 
 Since `P` is a set, its solutions do not depend on the order of its
 patterns. A substitution gives a statement's variables closed values only,
@@ -3147,21 +3286,27 @@ and both rank negation after what it depends on.
 
 ## 20. Loading Logic Script Files
 
-A processor loads the statements of Logic Script files into one program,
-which it evaluates and checks proofs against. Proofs cite the clauses this
-section defines, by number and variable name.
+The processor constructs one program for both evaluation and proof
+checking. Proofs identify its clauses by number and refer to their
+variables by name.
 
-**Data.** RDF input quads become `rdf(S, P, O, G)` facts:
+**Data mapping.** Translate each input quad to a fact `rdf(S, P, O, G)`.
 
-- IRIs become `iri(Iri)`;
-- input blank nodes become `bnode(Scope, Label)`;
-- the default graph becomes the atom `'default_graph'`;
-- canonical `xsd:integer` values become integers;
-- other typed and language-tagged literals become `literal/2`.
+| RDF component | LS representation |
+| --- | --- |
+| IRI | `iri(Iri)` |
+| Input blank node | `bnode(Scope, Label)` |
+| Default graph | `'default_graph'` |
+| Canonical `xsd:integer` value | Integer |
+| Other typed or language-tagged literal | `literal/2` |
 
-**Order.** Rule files compile in input order, after the companion facts.
-Clauses follow the statement list, goals the `and` list, and unordered graph
-fields the order of [Section 19.1](#191-documents-and-their-datasets).
+**Compilation order.**
+
+1. Place companion facts before clauses from rule files.
+2. Compile rule files in input order.
+3. Within a file, emit clauses in statement-list order.
+4. Preserve goal order in each `and` list. For unordered graph fields,
+   use the order defined in [Section 19.1](#191-documents-and-their-datasets).
 
 **Statements.**
 
@@ -3237,8 +3382,9 @@ reports in JSON-LD.
 
 ## 21. Export to JSON-LD
 
-Every statement has a form in each notation. An exporter works on compiled
-clauses, so it exports programs of any input language.
+The exporter takes compiled clauses as input. The source language does
+not affect the mapping. Each statement has a representation in both
+notations.
 
 | JavaScript notation | JSON-LD notation |
 | --- | --- |
@@ -3282,16 +3428,18 @@ of logical results, `ls_result/1`.
 
 ## 22. JSON-LD Conclusions
 
-[Section 8.6](#86-reported-conclusions) gives the conclusions of a run as a
-document of terms. A Logic Script file's conclusions can also be written in
-JSON-LD or another RDF format. They are a set, so the order in which RDF is
-written carries no meaning:
+[Section 8.6](#86-reported-conclusions) defines the ordered term
+document. A Logic Script file can also produce JSON-LD or another RDF
+serialization. In that representation the conclusions form a set.
+Serialization order has no semantic significance.
 
-- when the run halted, the facts that rules added until then, and the
-  logical conclusion `'false'`;
-- otherwise, with a query, exactly its answers: triples and logical
-  answers;
-- otherwise, the facts that rules added.
+Use the first applicable row to determine the set.
+
+| Condition | Members |
+| --- | --- |
+| The run halted | Facts added by rules up to the halt, plus the logical conclusion `'false'` |
+| The program contains a query | Exactly the query answers, including triples and logical answers |
+| Otherwise | Facts added by rules |
 
 In an RDF format, a logical answer or conclusion, `'false'` included, is a
 blank node of type `ls:Answer` whose one `ls:term` value is its canonical
@@ -3305,19 +3453,25 @@ describes output selection and how to include the input facts.
 
 ## 23. JSON-LD Proofs and Check Reports
 
-A JSON-LD proof is a proof document ([Section 10](#10-proof-documents))
-written in JSON-LD: the same statements in the same order, so when checked
-([Section 11](#11-proof-checking)) it establishes exactly what that proof
-establishes. Here the *text document* is the form in canonical text. A
-check report has a JSON-LD form too.
+The JSON-LD representation preserves every statement of a
+[proof document](#10-proof-documents) in its original order.
+[Verification](#11-proof-checking) therefore establishes the same
+claims in either representation. The term *text document* denotes
+the canonical text representation. Check reports also have a JSON-LD
+representation.
 
 ### 23.1 Proof documents
 
-A JSON-LD proof is a JSON object with exactly three fields: `@context`,
-the URL of the published context; `@type`, the string `Proof`; and
-`statements`, an array of the statements of the text document in their
-order. Each statement is a JSON object with `@type` and exactly the fields
-of its type:
+A proof is a JSON object with exactly three fields.
+
+| Field | Required value |
+| --- | --- |
+| `@context` | The URL of the published context |
+| `@type` | The string `Proof` |
+| `statements` | An array of statement objects in text-document order |
+
+Each statement object contains `@type` and exactly the additional fields
+specified for that type.
 
 | `@type` | Statement | Fields |
 | --- | --- | --- |
@@ -3362,36 +3516,38 @@ statements; comments are not kept.
 
 ### 23.2 Reading a proof
 
-A processor reads a JSON-LD proof as the text document whose statements
-are, in order:
+**Decoding.** Process the `statements` array in order. For each
+statement, the processor MUST parse every term string independently
+as exactly one term under [Section 9.1](#91-accepted-document-syntax)
+and serialize it in canonical text before constructing the statement.
+A string containing anything other than one term is an error.
+This prevents a string from changing the structure of its enclosing
+statement.
 
-- for a `Claim` or a `Statement`, its term;
-- for a `Step`, `step(F, B, {N1: V1, ...}, [U1, ...])`, where a name that
-  is not a plain name is written quoted;
-- for a `Listing`, `derived(P, [F1, ...])`;
-- for a `CallTable`, `called(G, [A1, ...])`.
+| Statement type | Text representation |
+| --- | --- |
+| `Claim` or `Statement` | The term itself |
+| `Step` | `step(F, B, {N1: V1, ...}, [U1, ...])`. Quote names that are not plain names. |
+| `Listing` | `derived(P, [F1, ...])` |
+| `CallTable` | `called(G, [A1, ...])` |
 
-It MUST read each term string on its own, as one term of the document
-syntax of [Section 9.1](#91-accepted-document-syntax), and write it again
-in canonical text before building the statement, so that no string can
-change a statement's shape; a string that is not exactly one term is an
-error. It then checks the text document against the program
-([Section 11](#11-proof-checking)).
+**Failure.** If the input is invalid JSON, a field, type or context
+violates [Section 23.1](#231-proof-documents), or any term cannot be
+read, the check fails. Report the reason and certify no claim.
 
-A JSON-LD proof fails its check, with a failure that says what is wrong and
-no claim certified, when it is not JSON, has a field, type or context other
-than those of [Section 23.1](#231-proof-documents), or holds a term that
-cannot be read.
+**Verification.** Check the reconstructed text document against the
+program as specified in [Section 11](#11-proof-checking).
 
 ### 23.3 Check reports
 
-A check report is a JSON object with `@context`, the URL of the published
-context; `@type`, the string `CheckReport`; `outcome`, `earl:passed` when
-the check succeeds and `earl:failed` otherwise; and these fields, the
-content of the check report of [Section 12](#12-check-reports):
+A JSON-LD check report is a JSON object. The following fields encode
+the result defined in [Section 12](#12-check-reports).
 
 | Field | Value |
 | --- | --- |
+| `@context` | The URL of the published context |
+| `@type` | The string `CheckReport` |
+| `outcome` | `earl:passed` on success and `earl:failed` on failure |
 | `valid` | Whether the proof checks, a boolean |
 | `claims`, `steps` | How many claims and steps the proof has |
 | `answers` | An array of the canonical texts of the claims, in proof order |

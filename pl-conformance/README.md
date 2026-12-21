@@ -1,26 +1,33 @@
 # Prolog conformance suite
 
-These 139 black-box cases test the Prolog subset described by the
-[Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC). Each case
-gives the adapter its `.pl` input and compares the output and exit code with
-the expected result. The cases in the files named `iso` take their queries and
-answers from ISO/IEC 13211-1:1995 and its Technical Corrigenda 1 to 3, for the
-notation and operations the subset shares with Prolog, written as the Prolog
-reference writes answers; the other cases come from the reference itself. An
-input the reference rejects must fail with a message on standard error and no
-answers.
+These 139 black-box cases test the subset in the
+[Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC).
+Each case compares the command’s output and exit code with the expected result.
 
-```sh
-node pl-conformance/run.js                                # eyemind from this checkout
-node pl-conformance/run.js --command "/path/to/my-prolog" # another implementation
-node pl-conformance/run.js -k aggregates                  # select by case name
-node pl-conformance/run.js 07-arithmetic.js -v            # select a case file
-npm test -- pl-conformance                                # the Prolog section of the eyemind tests
-```
+[Run in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl) ·
+[Coverage](#coverage) · [Shared case format](https://eyereasoner.github.io/eyemind/ls-conformance/#case-format)
 
-[Run the Prolog suite in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl).
-The [shared case format](https://eyereasoner.github.io/eyemind/ls-conformance/#case-format)
-defines the manifest, settings and pass criteria.
+## Run from the repository root
+
+| Task | Command |
+| --- | --- |
+| Run the suite | `node pl-conformance/run.js` |
+| Filter by case name | `node pl-conformance/run.js -k aggregates` |
+| List results for one file | `node pl-conformance/run.js 07-arithmetic.js -v` |
+| Test another implementation | `node pl-conformance/run.js --command "/path/to/my-prolog"` |
+
+Run `npm test -- pl-conformance` for this suite alone.
+Add `w3c` to include the upstream suites and refresh the W3C reports.
+
+## Expected answers
+
+The `iso` files draw queries and answers from ISO/IEC 13211-1:1995 and
+Technical Corrigenda 1–3 for the operations and notation shared with
+Prolog. They use the reference’s answer format. Other cases come directly
+from the reference.
+
+For rejected input, the command must fail, write a message to standard
+error and produce no answers.
 
 ## Coverage
 

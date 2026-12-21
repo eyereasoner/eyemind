@@ -6,12 +6,24 @@ Version:    eyemind 1.0.33
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
 
-This document specifies the Logical English (LE) that eyemind reads from
-`.le` files, in ten languages: its syntax, its meaning, its compilation to
-Logic Script (LS), and the sentences that report its answers. eyemind is an
-implementation of this specification.
+**Abstract**
 
-Related specifications: [Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC)
+Logical English (LE) expresses rules in controlled natural language.
+Templates define the sentences a document can use. A processor evaluates
+queries against a knowledge base and any named scenarios.
+
+This specification defines the `.le` syntax in ten languages, its
+translation to Logic Script (LS), and the representation of answers,
+assumptions, scenario changes and explanations.
+
+**Status of this document**
+
+This is the LE specification for the eyemind release identified above.
+The [conformance requirements](#19-conformance) define what an
+implementation can claim. The [conformance suite](https://eyereasoner.github.io/eyemind/le-conformance/)
+provides executable tests for a selection of those requirements.
+
+**Related specifications** · [Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC)
 · [Prolog](https://eyereasoner.github.io/eyemind/PL-SPEC)
 
 ## Table of Contents
@@ -75,47 +87,62 @@ Related specifications: [Logic Script](https://eyereasoner.github.io/eyemind/LS-
 
 ### 1.1 Scope
 
-[Logical English](https://github.com/LogicalContractsOrg/LogicalEnglish) is
-the controlled natural language of Robert Kowalski, Jacinto Dávila, Miguel
-Calejo, Galileo Sartor and their colleagues for legal and business rules that
-a computer runs. This specification covers the core shared by LE 1.0
-([syntax document](https://github.com/LogicalContractsOrg/LogicalEnglish/blob/main/le_syntax.md))
-and
-[Logical English 2](https://github.com/LogicalContractsOrg/LogicalEnglish2),
-the ten languages of [Section 18](#18-languages), and eyemind's extensions:
-`some` witnesses ([Section 5](#5-facts-and-rules)), indefinite pronouns
-([Section 4](#4-sentences)), inline negation ([Section 7](#7-negation)), RDF
-data ([Section 13](#13-rdf-data)) and quantity models
-([Section 21](#21-quantity-models)).
+[Logical English](https://github.com/LogicalContractsOrg/LogicalEnglish)
+is a controlled natural language developed by Robert Kowalski, Jacinto
+Dávila, Miguel Calejo, Galileo Sartor and colleagues for executable legal
+and business rules.
 
-For the shared core, the upstream implementations, through their examples with
-expected answers, decide what is correct; this specification says where it
-departs from them. Compiled programs, proofs and proof checking follow the
-[LS specification](https://eyereasoner.github.io/eyemind/LS-SPEC). An included
-Prolog resource is read by the
+**Core language.** This specification covers the common core of
+[LE 1.0](https://github.com/LogicalContractsOrg/LogicalEnglish/blob/main/le_syntax.md)
+and [Logical English 2](https://github.com/LogicalContractsOrg/LogicalEnglish2)
+and the ten languages in [Section 18](#18-languages). For the shared
+core, upstream implementations determine correct behavior through
+examples with expected answers. This document identifies departures.
+
+**Extensions.** eyemind adds [indefinite pronouns](#4-sentences),
+[`some` witnesses](#5-facts-and-rules), [inline negation](#7-negation),
+[RDF data](#13-rdf-data) and [quantity models](#21-quantity-models).
+
+**Dependencies.** The [LS specification](https://eyereasoner.github.io/eyemind/LS-SPEC)
+defines compiled programs, proofs and proof checking. The
 [Prolog specification](https://eyereasoner.github.io/eyemind/PL-SPEC)
-([Section 2](#2-documents)); a `.pl` file given on its own is a Prolog
-program, not an LE document.
+governs included Prolog resources ([Section 2](#2-documents)).
+A standalone `.pl` file is a Prolog program.
 
-Command-line options, exit codes, library APIs and browser interfaces are out
-of scope; references to them, such as `--explain` or `compileLe`, are
-informative. [Appendix A](#appendix-a-logisch-nederlands) is an informative
-reference in Dutch; where it differs, the normative sections govern.
+**Informative material.** Command-line options, exit codes, library APIs
+and browser interfaces are outside the scope of this specification.
+References to `--explain` and `compileLe` illustrate one implementation.
+[Appendix A](#appendix-a-logisch-nederlands) is informative. The normative
+sections take precedence over that appendix.
 
 ### 1.2 Requirements and notation
 
-The uppercase requirement terms (MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT,
-SHOULD, SHOULD NOT, RECOMMENDED, NOT RECOMMENDED, MAY and OPTIONAL) follow
-[BCP 14](https://www.rfc-editor.org/info/bcp14) (RFC 2119 and RFC 8174).
+**Requirement levels.** The key words MUST, MUST NOT, REQUIRED, SHALL,
+SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, NOT RECOMMENDED, MAY and
+OPTIONAL have the meanings defined in [BCP 14](https://www.rfc-editor.org/info/bcp14)
+([RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
+[RFC 8174](https://www.rfc-editor.org/rfc/rfc8174)) only when they appear
+in uppercase as shown here.
 
-"Is an error" means that a conforming processor MUST reject the document, or
-stop the run, and report the error without writing answers. Error wording is
-informative.
+**Normative text.** Unless identified as informative, grammar,
+definitions and processing rules specify required behavior even when
+they contain no requirement keyword. Examples and notes illustrate
+those rules. An algorithm defines its observable behavior, including
+any specified ordering, error conditions and restrictions on processing.
 
-`NAME` stands for a name the author chooses; `C`, `D` and `S` are conditions
-and sentences; `A`, `B` and `N` are values or variable phrases. `text` code
-blocks show LE source or output. The English words apply unless
-[Section 18](#18-languages) gives others.
+**Error handling.** When this specification identifies an error, the
+processor MUST reject the document or stop the run, report the error
+and produce no answers. The wording of the diagnostic is informative.
+
+**Metasyntax.** Code blocks marked `text` show LE source or output.
+English keywords apply unless [Section 18](#18-languages) specifies
+a localized form.
+
+| Symbol | Meaning |
+| --- | --- |
+| `NAME` | A name chosen by the author |
+| `C`, `D`, `S` | Conditions and sentences |
+| `A`, `B`, `N` | Values or variable phrases |
 
 ### 1.3 Terminology
 
@@ -144,14 +171,18 @@ blocks show LE source or output. The English words apply unless
 
 ## 2. Documents
 
-A language declaration ([Section 18](#18-languages)), if present, comes before
-the sections; `the target language is: prolog.` is the English one. The first
-declaration among the `.le` inputs given directly sets the run's language,
-which is English by default. Included files inherit it, and every explicit
-declaration must agree with it.
+**Language selection.** A declaration precedes the document’s sections.
+The English declaration is `the target language is: prolog.`
+[Section 18](#18-languages) defines the other declarations.
 
-A document is a sequence of sections, each starting with a header that ends in
-`:`:
+1. Inspect the directly supplied `.le` documents in input order.
+2. Select the language of the first explicit declaration. If none of
+   those documents declares a language, select English.
+3. Apply that language to included files.
+4. Require every explicit declaration to agree with the selected language.
+
+**Document structure.** A document consists of a sequence of sections.
+Each section begins with a header ending in `:`.
 
 | Header | Section |
 | --- | --- |
@@ -231,12 +262,18 @@ as in LE's editor.
 
 ## 3. Templates
 
-A template is a sentence pattern of words and places; a place is a phrase
-between asterisks, such as `*a person*`. If no template of a document has an
-asterisk (LE1 style), `a` or `an` and the next word make a place in templates
-that start with `a` or `an`, such as `a person has a balance`; others, such as
-`the applicant has a good credit score`, keep their words. Otherwise `a` and
-`an` outside asterisks are words.
+A template consists of literal words and **places**. The processor
+selects a single convention for the entire document.
+
+| Condition | Place recognition |
+| --- | --- |
+| At least one template contains an asterisk | A phrase delimited by asterisks, such as `*a person*`, is a place. Outside the delimiters, `a` and `an` are literal words. |
+| No template contains an asterisk (LE1) | In a template beginning with `a` or `an`, each such article and the following word form a place. All words in other templates are literal. |
+
+**Example.** Under the LE1 convention, `a person has a balance` has
+two places. The template `the applicant has a good credit score` has
+none. In the following document, the first two templates use asterisks,
+so the third template consists entirely of literal words.
 
 ```text
 the templates are:
@@ -284,13 +321,19 @@ ends.
 
 ## 4. Sentences
 
-A sentence matches a template when it has the template's words in order and
-each place has at least one token, with balanced brackets. Templates with a
-`that` place are tried first, as in LE, then those with the most words, a
-declared one before a built-in one; the first match with a valid term in every
-place wins. A sentence matching no template is an error that quotes it.
+**Template resolution.** A candidate matches only if its literal words
+occur in order and each place consumes at least one token with balanced
+brackets. The processor applies the following priorities.
 
-The tokens in a place are a term:
+1. Prefer templates with a `that` place.
+2. Within each group, prefer templates with more words.
+3. At equal priority, prefer a declared template over a built-in one.
+4. Select the first match for which every place contains a valid term.
+
+If no template matches, the processor reports an error that quotes the
+sentence.
+
+**Terms.** The tokens in each place denote one term.
 
 - Numbers are integers, exact decimals or binary floats. A leading `-` negates
   a number; commas may group thousands.
@@ -344,34 +387,54 @@ arguments, as data.
 
 ## 5. Facts and Rules
 
-In a knowledge base or a scenario, a sentence is a fact or a rule
-`conclusion if conditions.` The conclusion matches a declared template or the
-type template `*an object* is a *type*` (the relation `is_a/2`, whose type is
-a name). A fact with a variable holds for every value (LE's generic reading):
-`a person likes cats.` says that anyone does. In an ontology, a fact whose
-subject starts with `a` or `an` is about the kind: `a student is a person.`
-states `is_a('student', 'person')`, and for each such ground fact `b is a c`,
-whatever is a `b` is a `c`. A trailing LE2 `; image ...` is ignored.
+A knowledge base or scenario contains facts and rules. A rule has the
+form `conclusion if conditions.` The conclusion matches either a declared
+template or the type template `*an object* is a *type*`. The latter denotes
+`is_a/2` and takes a name as its type argument. The processor ignores a
+trailing LE2 `; image ...` annotation.
 
-`some` in a fact or a rule's conclusion says that something exists. A variable
-it introduces there that no condition binds is a witness, the term
-`le:some(Article, Noun, N, Others)`: `Article` and `Noun` are the introducing
-words, `N` numbers the program's witnesses in reading order, and `Others`
-lists the clause's other variables in the order of their names, so each
-instance of a rule has its own witness. `some person likes cats.` states
-`likes(le:some('some', 'person', 1, []), 'cats')`, so `42 likes cats` does not
-follow, and an answer writes the witness as its introducing words:
-`some person likes cats.` A pronoun works the same way, with an empty `Noun`:
-`someone likes cats.` states `likes(le:some('someone', '', 1, []), 'cats')`
-and is answered as `someone likes cats.` The rule
+**Generic facts.** A variable in a fact ranges over all values. For
+example, `a person likes cats.` states that everyone likes cats.
+
+**Ontology facts.** In an ontology, a subject beginning with `a` or `an`
+denotes a kind. For example, `a student is a person.` states
+`is_a('student', 'person')`. Each such ground fact `b is a c` implies
+that every instance of `b` is an instance of `c`.
+
+**Existential witnesses.** A `some` phrase in a fact or rule conclusion
+asserts existence. If no condition binds the variable it introduces,
+the processor represents that variable by the witness term
+`le:some(Article, Noun, N, Others)`.
+
+| Argument | Value |
+| --- | --- |
+| `Article` | Introducing article or pronoun |
+| `Noun` | Introducing noun, or the empty string for a pronoun |
+| `N` | Witness number in program reading order |
+| `Others` | Other variables of the clause, ordered by variable name |
+
+Each rule instance has its own witness. The answer writer renders the
+witness using its introducing words.
+
+**Examples.** The fact `some person likes cats.` denotes
+`likes(le:some('some', 'person', 1, []), 'cats')`. It does not imply
+`42 likes cats`. The answer is `some person likes cats.`
+
+The pronoun in `someone likes cats.` gives
+`likes(le:some('someone', '', 1, []), 'cats')`. The answer is
+`someone likes cats.`
+
+The following rule creates a witness for each human.
 
 ```text
 a person has some parent as parent
     if the person is human.
 ```
 
-concludes `has_as_parent(P, le:some('some', 'parent', N, [P]))` for each `P`
-that is human. In conditions and queries, `some` reads as `a` and a pronoun
+For each human `P`, the conclusion is
+`has_as_parent(P, le:some('some', 'parent', N, [P]))`.
+
+**Conditions and queries.** In these positions, `some` reads as `a` and a pronoun
 introduces an ordinary variable. Each language has its own words for `some`
 ([Section 18.3](#183-articles-variables-and-values)).
 
@@ -583,29 +646,45 @@ A fact with an amount phrase becomes such a rule.
 
 ## 6. Functions
 
-A template of `the functions are:` is an ordinary template whose last place
-follows `is`, such as
-`the price of a cup with capacity *a number* ml is *an amount*`. Wherever a
-value is needed (a place, a comparison side, a formula operand or a rule's
-conclusion), it can be written without `is` and its last place:
-`the price of a cup with capacity the capacity ml > 10`. That phrase is a
-variable bound by a call of the function, made before the condition that uses
-it, or after a rule's conditions for its conclusion; a fact whose conclusion
-calls a function is such a rule. A clause makes each call once. A variable or
-a constant of the same name comes first. In a formula, an operand is the words
-up to the next operator, and a function's last argument may be a formula in
-brackets: `the double of (the fee + 1)`.
+A function is a template declared in `the functions are:`. Its final
+place follows `is` and represents the result. For example,
+`the price of a cup with capacity *a number* ml is *an amount*`
+declares a function whose result occupies `*an amount*`.
+
+**Value syntax.** A place, comparison operand, formula operand or rule
+conclusion can omit `is` and the result place. In
+`the price of a cup with capacity the capacity ml > 10`, the comparison
+uses the result of the price function.
+
+**Resolution and evaluation.**
+
+1. Resolve a variable or constant of the same name before considering
+   a function.
+2. Replace the function phrase with a variable bound by the function call.
+   Generate each such call once per clause.
+3. For a condition, place the call before the condition that uses the
+   result. For a conclusion, place it after the rule’s conditions.
+   A fact containing a function call in its conclusion becomes a rule.
+
+In a formula, an operand extends to the next operator. The final
+argument of a function can itself be a parenthesized formula, as in
+`the double of (the fee + 1)`.
 
 ## 7. Negation
 
-As an eyemind addition, a condition can carry its negation inline:
-`the contrary is not shown for the person` is
-`it is not the case that the contrary is shown for the person`. A condition
-that matches no template, but does once its negating word is removed, is the
-negation of that sentence. [Section 18.2](#182-rules-and-conditions) gives
-each language's negating words. A negating word that a declared template
-writes is matched as a word, and a place of a condition never holds one,
-except a place after `that`.
+**Inline negation (extension).** First attempt to match the condition
+as written. A negating word explicitly present in a declared template
+is literal. A place cannot consume a negating word unless it follows
+`that`.
+
+If the original condition has no match, remove the negating word. If
+the resulting sentence matches a template, interpret the condition as
+the negation of that sentence. [Section 18.2](#182-rules-and-conditions)
+defines the negating words for each language.
+
+**Example.** `the contrary is not shown for the person` has the same
+meaning as `it is not the case that the contrary is shown for the person`
+when the inline rule applies.
 
 Variables that occur only inside a negation stand for any value there; eyemind
 renames them `_0`, `_1`, ..., which LS negation treats as anonymous. LE's
@@ -638,14 +717,25 @@ as the program's facts and rules say. A template whose own words contain
 
 ## 8. Embedded Prolog
 
-A condition `prolog GOAL` runs a Prolog goal, as LE2 writes one: goals joined
-by `,` and `;`, `\+ GOAL` for negation, `Module:GOAL`, and the tests `=`,
-`\=`, `==`, `\==`, `<`, `>`, `=<`, `>=`, `atom/1`, `number/1`, `integer/1`,
-`var/1`, `nonvar/1`, `true` and `fail`. `member/2` tests list membership
-unless a Prolog resource defines it. An argument is a Prolog variable, atom,
-number, list or compound, or an LE phrase such as `the person`; a definite
-phrase that refers to no variable starts one. Other goals call the relations
-of Prolog resources. LE2's system predicates are:
+A condition of the form `prolog GOAL` evaluates an embedded goal using
+LE2 syntax. The following constructs have defined behavior.
+
+| Construct | Syntax |
+| --- | --- |
+| Conjunction and disjunction | `,` and `;` |
+| Negation | `\+ GOAL` |
+| Qualification | `Module:GOAL` |
+| Comparisons and unification | `=`, `\=`, `==`, `\==`, `<`, `>`, `=<`, `>=` |
+| Type and variable tests | `atom/1`, `number/1`, `integer/1`, `var/1`, `nonvar/1` |
+| Success and failure | `true` and `fail` |
+| List membership | `member/2`, unless a Prolog resource defines it |
+
+An argument can be a Prolog variable, atom, number, list or compound,
+or an LE phrase such as `the person`. A definite phrase without an
+antecedent introduces a variable. Other goals call relations supplied by
+Prolog resources.
+
+**LE2 system predicates**
 
 | Goal | Holds for |
 | --- | --- |
@@ -669,16 +759,20 @@ of terms with `+`, `-`, `*`, `/`, `//`, `mod`, parentheses and the functions
 | `A \== B` | `not_identical(A, B)` |
 | `<`, `>`, `<=` or `=<`, `>=`, and `is less than`, `is greater than`, `is less than or equal to`, `is greater than or equal to`, `is less or equal to`, `is greater or equal to` | `lt`, `gt`, `le`, `ge` |
 
-`/` of two integers is an integer when exact and a float otherwise; dividing a
-decimal uses decimal arithmetic. `//` is floor division. A comparison or
-formula whose terms a later condition of its rule binds waits for that
-condition, as
-[LS-SPEC Section 8.1](https://eyereasoner.github.io/eyemind/LS-SPEC#81-goal-search)
-lets a goal wait: in
-`the total is the amount + 1 and the thing costs the amount`, the total is
-computed once the amount is known. It is an error if no condition of the rule
-binds them. LE1's `A is B` acts as `=` when a side is a variable or a formula;
-between two names it needs a matching template.
+**Division.** For two integer operands, `/` returns an integer if the
+quotient is exact and a float otherwise. Division involving a decimal
+uses decimal arithmetic. The operator `//` performs floor division.
+
+**Delayed evaluation.** A comparison or formula waits for later
+conditions of the same rule to supply missing bindings, as defined by
+[LS-SPEC Section 8.1](https://eyereasoner.github.io/eyemind/LS-SPEC#81-goal-search).
+If no condition supplies a required binding, evaluation raises an error.
+
+**Example.** In `the total is the amount + 1 and the thing costs the amount`,
+the processor computes the total after it has established the amount.
+
+**LE1 compatibility.** Interpret `A is B` as `=` if either side is a
+variable or formula. Two names require a matching template.
 
 A formula also accepts the names and positive arities of the
 [Logic Script arithmetic functions](https://eyereasoner.github.io/eyemind/LS-SPEC#52-functions-and-arities):
@@ -713,9 +807,15 @@ to even by default, as in Logic Script.
 
 ## 10. Scenarios, Queries and Expected Answers
 
-A query is one sentence of conditions, read as a rule's conditions.
-`which person`, like `a person`, and LE1's prefix `for which event:` introduce
-variables. A scenario has facts, rules and expectations:
+A query consists of one sentence. Interpret its conditions as rule
+conditions. Both `which person` and `a person` introduce a variable.
+The LE1 prefix `for which event:` also introduces a variable.
+
+Evaluate each query once per scenario. If the document declares no
+scenarios, evaluate each query once. A scenario can contain facts, rules
+and expectations.
+
+**Example**
 
 ```text
 scenario alice is:
@@ -723,30 +823,44 @@ scenario alice is:
     one expects answers ["John acquires British citizenship on 2021-10-09"].
 ```
 
-`NAME expects answers [...]` and `NAME expects [...]` state the answers of
-query `NAME` in the scenario, as quoted sentences or words up to a comma. With
-`and unknowns [...]`, an expectation also states the union of the unknowns the
-answers rest on; with `and any unknowns`, it compares only the answers;
-without `and unknowns`, the answers must rest on none. Each query is answered
-in each scenario, or once if there are none.
+An expectation for query `NAME` takes the form `NAME expects answers [...]`
+or `NAME expects [...]`. Entries are quoted sentences or words up to a
+comma. Compare the answers in the current scenario and apply the following
+condition to their unknowns.
+
+| Suffix | Additional condition for a match |
+| --- | --- |
+| No suffix | No answer depends on an unknown. |
+| `and unknowns [...]` | The union of the answers’ unknowns equals the specified set. |
+| `and any unknowns` | Ignore unknowns when comparing answers. |
 
 ## 11. Abduction
 
-As in LE2, when the program cannot prove a sentence of an assumable template,
-an answer can rest on assuming it; the sentence is then one of the answer's
-unknowns. `it is unknown whether SENTENCE.`, in the knowledge base or in one
-scenario, makes the sentences that SENTENCE describes assumable there, as in
-`it is unknown whether a payment is approved.`
+An **assumable sentence** can support an answer even when the program
+cannot prove the sentence. An assumption on which the answer depends is
+an **unknown** of that answer.
 
-Every relation that can reach an assumable sentence also compiles to
-`NAME:ab`, whose extra argument lists the sentences it assumes. Its rules are
-those of `NAME`, calling each condition that can reach an assumable sentence
-through its `:ab` relation and appending the lists; an assumable relation also
-has a rule that assumes its sentence. Each answer, `'le:answer'(..., U)`, gets
-the list `U` of its assumptions, less each ground sentence that the facts and
-rules prove after all, through `'le:unknowns'` and `'le:holds'`. An answer
-needing no assumption is definite; otherwise each of its sets of assumptions
-follows it:
+The declaration `it is unknown whether SENTENCE.` makes the
+sentences described by `SENTENCE` assumable within the declaring
+knowledge base or scenario. For example,
+`it is unknown whether a payment is approved.` permits assumptions
+about payment approval.
+
+**Translation.** For each relation `NAME` that can reach an assumable
+sentence, the compiler also generates a relation `NAME:ab`. Its extra
+argument holds a list of assumptions.
+
+1. Copy the rules for `NAME`. In each copy, call the `:ab` variant of
+   every condition that can reach an assumable sentence.
+2. Concatenate the assumption lists returned by those calls.
+3. For an assumable relation, add a rule that assumes its own sentence.
+
+**Answer construction.** In `'le:answer'(..., U)`, compute `U` by
+removing each ground assumption that the facts and rules prove. The
+relations `'le:unknowns'` and `'le:holds'` perform this check.
+
+An answer with no remaining assumptions is **definite**. Otherwise
+write each supporting set of assumptions after the answer.
 
 ```text
 % query explain with scenario observation
@@ -777,25 +891,38 @@ sentence holds when proved or assumed, and `'le:violation'`.
 
 ## 12. Flip Queries
 
+A **flip query** asks for all sets of changes of minimum cardinality that
+make a goal hold without assumptions. Its syntax is
 `query NAME is: which minimal change to the scenario makes it the case that GOAL.`
-asks, for each scenario, for the sets with the fewest changes after which GOAL
-holds without assumptions. A change adds or removes a fact of a template
-marked eligible in [Templates](#3-templates), or, if none is marked, of a
-template that no rule concludes and that is not a function. A place takes the
-individuals the scenario names as of its type, or all its individuals if it
-names none; a kind is no individual, and a template of more than two places is
-not filled. A set has at most three changes. Each changed world
-`'le:flip'(S, CHANGES)` states its facts as ground facts, and a search whose
-worlds would need more than 200000 facts is refused. An answer is written
-`add: S and remove: T`, or `no change is needed`;
-`NAME expects changes [["add: S"], ...]` states the expected sets.
+
+For each scenario, the processor applies the following rules.
+
+1. **Select templates.** Use the templates marked eligible under
+   [Section 3](#3-templates). If no template is marked, use templates
+   that no rule concludes and that are not functions.
+2. **Generate candidate facts.** Skip templates with more than two
+   places. For each place, use the individuals the scenario identifies
+   as instances of its type. If there are none, use all individuals in
+   the scenario. Kinds are excluded.
+3. **Construct changed worlds.** Each change adds or removes one
+   eligible fact. A set contains at most three changes. Each world
+   `'le:flip'(S, CHANGES)` states its facts as ground facts. Refuse a
+   search whose worlds would require more than 200,000 facts.
+4. **Select answers.** Retain all sets with the fewest changes among
+   those for which `GOAL` holds without assumptions.
+
+Write a result as `add: S and remove: T` or `no change is needed`.
+The form `NAME expects changes [["add: S"], ...]` specifies the
+expected sets.
 
 ## 13. RDF Data
 
-RDF data is an eyemind extension, in neither LE implementation. Besides its
-`.le` files, an LE run may take Turtle, TriG, N-Triples, N-Quads, RDF/XML,
-JSON-LD or Jelly. `the prefixes are:` declares IRI prefixes, and
-`the RDF properties are:` binds templates to RDF properties.
+**Extension.** In addition to `.le` files, eyemind accepts RDF input in
+Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD or Jelly. This
+extension is outside the LE1 and LE2 core.
+
+- `the prefixes are:` declares IRI prefixes.
+- `the RDF properties are:` maps templates to RDF properties.
 
 ```text
 the prefixes are:
@@ -876,14 +1003,21 @@ queries a report's claim and the recorded measurement separately.
 
 ## 14. Compilation to LS
 
-Facts and rules compile to LS facts and backward rules (`implied_by`), as LE's
-Prolog target runs them: a ground fact is `fact(...)`, and a fact with a
-variable a backward rule with the body `'true'`. To end as LE1's tabling and
-LE2's loop check do, a group of relations that depend on themselves compiles
-to forward rules (`implies`), which reach the least fixpoint, when each of its
-rules binds every variable of its conclusion through the relations of its
-conditions; a rule that depends on how it is called, such as a counter that
-goes down, stays backward.
+**Clause translation.** The default translation follows LE’s Prolog
+target. The processor selects a clause form using the following rules.
+
+| Input | Logic Script representation |
+| --- | --- |
+| Ground fact | `fact(...)` |
+| Fact containing a variable | Backward rule with body `'true'` |
+| Rule | Backward rule (`implied_by`), subject to the recursion rule below |
+
+**Recursive groups.** If the conditions of every rule in a recursive
+group bind every variable in its conclusion through their relations,
+compile the group to forward rules (`implies`). Evaluation computes the
+least fixpoint. This handles recursion addressed by LE1 tabling and the
+LE2 loop check. A rule that depends on bindings supplied by its caller,
+such as a decreasing counter, remains backward.
 
 With `--tabling`, the `tabling` option of `compileLe`, each relation of a
 recursive group that stays backward is declared `tabled(Name, Arity)`, as LE1
@@ -922,16 +1056,22 @@ prints the compiled program as a standalone LS script.
 
 ## 15. Output
 
-By default, an LE run writes LE text: per scenario, in document order, and per
-query, a heading comment and the answers as sentences. An answer is the
-query's words with each variable it found a value for written as that value,
-and an open variable as `_`, as in LE. A date is written `YYYY-MM-DD`, a list
-in brackets, an RDF blank node of the data as `_:` and its label in its
-document (`_:p likes ex:cats.`), and a sentence term through its template. An
-opening parenthesis attached to the preceding word in the query stays attached
-in the answer (`the computation of add(2, 3) gives 5`), as does a number
-written against its minus sign (`-7 gives -9`); a minus with space around it
-keeps that space.
+The default output is LE text. Process scenarios in document order.
+For each query, write a heading comment followed by its answer sentences.
+
+**Substitution.** Preserve the wording of the query. Replace each bound
+variable with its value and each open variable with `_`.
+
+| Value | Representation |
+| --- | --- |
+| Date | `YYYY-MM-DD` |
+| List | Items in brackets |
+| RDF blank node from the data | `_:` followed by the source label, as in `_:p likes ex:cats.` |
+| Sentence term | Its template with the places filled |
+
+**Spacing.** Preserve an opening parenthesis attached to the preceding
+word (`the computation of add(2, 3) gives 5`). Preserve a minus sign
+attached to a number (`-7 gives -9`) and spaces around a spaced minus.
 
 ```text
 % query one with scenario alice
@@ -953,11 +1093,13 @@ English as intended rests on the compiler and its tests.
 
 ## 16. Explanations
 
-`--explain` writes each answer with the derivation its checked proof records,
-in the document's language. In English: the answer's sentence, then `because`
-and its conditions joined by `and`, with the conditions of an inferred
-sentence on indented lines below it. An answer's last line ends with a full
-stop.
+An explanation renders the derivation recorded in a checked proof in
+the document’s language. eyemind exposes this operation as `--explain`.
+
+For English, write the answer sentence first. Introduce the supporting
+conditions with `because` and separate them with `and`. Indent the
+conditions supporting an inferred sentence beneath that sentence.
+Terminate the final line of each answer with a full stop.
 
 ```text
 % query q with scenario s
@@ -1002,31 +1144,35 @@ query; the answer and proof modes still apply.
 
 ## 17. Not Supported
 
-eyemind rejects undefined [template additions](#3-templates) such as
-`; prepositional` and `; via service`; dynamic and meta sections such as
-`the fluents are:` and `the events are:`; and constructs such as `otherwise`,
-`unless`, decision tables, services, views, LPS and s(CASP). A `prolog`
-condition accepts the forms of [Embedded Prolog](#8-embedded-prolog);
-[Prolog resources](#2-documents) can define more predicates. A place's head
-noun names the variable; [flip queries](#12-flip-queries) also use it to
-select candidate individuals.
+**Rejected constructs.** The processor rejects the following forms.
 
-eyemind follows these lenient readings of LE2:
+| Category | Examples |
+| --- | --- |
+| Undefined [template additions](#3-templates) | `; prepositional`, `; via service` |
+| Dynamic and meta sections | `the fluents are:`, `the events are:` |
+| Other unsupported constructs | `otherwise`, `unless`, decision tables, services, views, LPS and s(CASP) |
 
-- a name's underscores are spaces: `Sales Associates` refers to
-  `a Sales_Associates`;
-- a formula over a name, which Prolog stops with an error, fails;
-- a scenario fact `A is B` that no template matches states the relation
-  `le_is`;
-- after a type, a short capitalized word is an id, as in `a number MyD`;
-- an expected number with decimals matches an answer rounded to as many
-  decimals.
+A `prolog` condition accepts the forms in [Section 8](#8-embedded-prolog).
+[Prolog resources](#2-documents) can supply additional predicates.
+A place’s head noun names the variable and, for [flip queries](#12-flip-queries),
+helps select candidate individuals.
+
+**LE2 compatibility.** The following inputs have defined interpretations.
+
+| Input | Interpretation |
+| --- | --- |
+| Underscores in a name | Treat underscores as spaces. `Sales Associates` refers to `a Sales_Associates`. |
+| Formula over a name | The condition fails. Prolog would raise an error. |
+| Scenario fact `A is B` matching no template | Assert the relation `le_is`. |
+| Short capitalized word after a type | Treat the word as an identifier, as in `a number MyD`. |
+| Expected number containing decimal places | Compare the answer rounded to that number of decimal places. |
 
 ## 18. Languages
 
-A document's declaration ([Section 2](#2-documents)), its first sentence,
-selects one of ten languages. Comments can precede it, and its opening words
-are compared without case.
+A language declaration, when present, is the first sentence of the
+document. Comments may precede it. Compare the opening words without
+regard to case. Apply the language selection rules in
+[Section 2](#2-documents) across all inputs.
 
 | Language | Opening sentence |
 | --- | --- |
@@ -1447,13 +1593,17 @@ has a second table below it with the same rows for these three languages.
 
 ## 19. Conformance
 
-A conforming processor MUST accept the documents that Sections
-[2](#2-documents)–[13](#13-rdf-data) and [18](#18-languages) describe, in
-each of the ten languages, and MUST raise an error for the constructs that
-those sections and [Section 17](#17-not-supported) reject. It MUST give the
-answers, unknowns and changes that Sections [5](#5-facts-and-rules)–[12](#12-flip-queries)
-define, written as [Section 15](#15-output) specifies. An implementation that
-reads only some of the languages conforms for those languages.
+**Language coverage.** Full conformance covers all ten languages. A
+processor that implements a subset conforms only for the languages it
+implements. For each language in scope, the following requirements apply.
+
+1. The processor MUST accept the documents defined by Sections
+   [2](#2-documents)–[13](#13-rdf-data) and [18](#18-languages).
+2. It MUST raise an error for constructs rejected by those sections or
+   [Section 17](#17-not-supported).
+3. It MUST produce the answers, unknowns and changes defined by Sections
+   [5](#5-facts-and-rules)–[12](#12-flip-queries), using the representation
+   in [Section 15](#15-output).
 
 [Section 14](#14-compilation-to-ls) is normative for what a proof can
 establish. The names of helper relations and the numbering of compiled
@@ -1485,28 +1635,38 @@ requirements.
 
 ## 20. Security
 
-A processor MUST read an LE document, and any Prolog resource it includes,
-as data, executing no part of either as host code. An include can name a web
-address ([Section 2](#2-documents)), so reading a document can make network
-requests; a deployment that accepts untrusted documents SHOULD restrict or
-disable them. It SHOULD also bound the size of the input, the reasoning work
-of [LS-SPEC Section 8.3](https://eyereasoner.github.io/eyemind/LS-SPEC#83-resource-bounds),
-the time and the memory. A checked proof establishes the answers under the
-compiled rules ([Section 15](#15-output)), not that the rules say what the
-English says, nor that the sources of scenario facts are trustworthy.
+**Input handling.** A processor MUST read LE documents and included
+Prolog resources as data, without executing any part as host code.
+
+**Network access.** An include can identify a web resource
+([Section 2](#2-documents)). A deployment accepting untrusted documents
+SHOULD restrict or disable network requests triggered by includes.
+
+**Resource limits.** Such a deployment SHOULD limit input size,
+[reasoning work](https://eyereasoner.github.io/eyemind/LS-SPEC#83-resource-bounds),
+elapsed time and memory.
+
+**Proof scope.** A checked proof establishes the answers under the
+compiled rules ([Section 15](#15-output)). Translation fidelity and the
+trustworthiness of scenario sources remain outside that guarantee.
 
 ## 21. Quantity models
 
-A standalone `.le` document whose first line, after comments and an optional
-[language opener](#18-languages), is `model NAME` declares measured inputs
-and dimension-checked numerical calculations. The notation, type names, units
-and decimal point are the same in every language; the opener, English by
-default, selects the language of the lowered rules and answers. Each
-declaration, equation, comparison and assignment takes one line. Blank lines,
-indentation and comments starting with `%` or `#` are ignored. The model
-header names the model for the reader. A symbol is an ASCII letter followed
-by zero or more ASCII letters, digits or underscores; symbols are
-case-sensitive. `pi`, `sqrt` and `abs` are reserved in a model.
+**Recognition.** Skip comments and an optional [language declaration](#18-languages).
+If the first remaining line of a standalone `.le` document is `model NAME`,
+interpret it as a quantity model. The name identifies the model to the reader.
+
+**Language.** A model declares measured inputs and dimension-checked
+calculations. All languages share the notation, type names, units and
+decimal point. The declaration selects the language of the translated
+rules and answers. The default is English.
+
+**Lexical rules.** Each declaration, equation, comparison or assignment
+occupies one line. Ignore blank lines, indentation and comments starting
+with `%` or `#`. A case-sensitive symbol starts with an ASCII letter
+followed by zero or more ASCII letters, digits or underscores.
+
+`pi`, `sqrt` and `abs` are reserved in a model.
 
 ```text
 model Small-angle pendulum
@@ -1573,13 +1733,15 @@ in another language.
 
 ## Appendix A. Logisch Nederlands
 
-Logisch Nederlands (LN) is Logical English (LE) in het Nederlands: `.le`-bestanden
-die beginnen met `de doeltaal is: prolog.`, met dezelfde compiler naar Logic
-Script (LS) gecompileerd. Deze bijlage beschrijft de Nederlandse
-schrijfwijzen en is informatief: waar ze afwijkt van de Engelstalige
-secties, gelden die. Het Engelstalige boek
+**Informatieve bijlage.** Logisch Nederlands (LN) is de Nederlandse
+variant van Logical English (LE). Een Nederlands `.le`-document begint
+met `de doeltaal is: prolog.` Dezelfde compiler zet het document om in
+Logic Script (LS).
+
+Deze bijlage beschrijft de Nederlandse schrijfwijzen. Bij verschillen
+gelden de normatieve Engelstalige bepalingen. Het boek
 [The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK#4-logical-english)
-volgt ook een Nederlands voorbeeld, de mobiliteitsdossiers.
+werkt een Nederlands voorbeeld uit over mobiliteitsdossiers.
 
 ### A.1 Een eerste document
 

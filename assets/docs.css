@@ -297,3 +297,79 @@ footer {
     gap: 8px;
   }
 }
+
+/* The book keeps a shorter line for prose and the full width for listings,
+   diagrams and reference tables. */
+.book-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 1.2em;
+  max-width: 900px;
+  margin: 24px auto 0;
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+  background: var(--bg);
+  color: #0969da;
+  font-size: clamp(12px, 3.4vw, 14px);
+  font-weight: 600;
+}
+.book-links + article {
+  margin-top: 28px;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.book-links + article > :is(p, ul, ol, blockquote, h1, h2, h3, h4) {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.book-links + article > :is(h1, h2) {
+  margin-top: 2em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.book-links + article > h1 {
+  padding-top: 1em;
+  border-top: 3px solid #0969da;
+  font-size: clamp(1.55em, 4vw, 2em);
+}
+.book-links + article > p:has(> img:only-child),
+.book-links + article figure {
+  max-width: 100%;
+  margin: 24px auto 6px;
+  text-align: center;
+}
+.book-links + article :is(figcaption, p[aria-hidden]) {
+  color: #495668;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+}
+.book-links + article table {
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.book-links + article :is(th, td) {
+  padding: 8px 10px;
+}
+@media (max-width: 760px) {
+  .book-links + article :is(.language-sh, .language-text) code,
+  .book-links + article pre code:is(.language-sh, .language-text) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+@media screen and (min-height: 520px) and (min-width: 360px) {
+  .book-links {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .book-links + article :is(h1, h2, h3, h4, a) {
+    scroll-margin-top: 64px;
+  }
+}
+@media print {
+  .book-links { display: none; }
+}

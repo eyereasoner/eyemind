@@ -1,25 +1,27 @@
 # Logical English conformance suite
 
-These 688 black-box cases test the LE dialects described by the
+These 688 black-box cases test the dialects in the
 [Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC).
-Each case gives the adapter its LE input and compares the output and exit code
-with the expected result. The adapter may translate the command line to any
-implementation's interface. It only needs to support the options used by the
-cases it runs.
+Each case compares the command’s output and exit code with the expected result.
 
-```sh
-node le-conformance/run.js                                # eyemind from this checkout
-node le-conformance/run.js --command "/path/to/my-le"     # another implementation
-node le-conformance/run.js -k calendar                    # select by case name
-node le-conformance/run.js 11-abduction.js -v             # select a case file
-npm test -- le-conformance                                # the LE section of the eyemind tests
-```
+[Run in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le) ·
+[Coverage](#coverage) · [Shared case format](https://eyereasoner.github.io/eyemind/ls-conformance/#case-format)
 
-[Run the LE suite in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
-The [shared case format](https://eyereasoner.github.io/eyemind/ls-conformance/#case-format)
-defines the manifest, settings and pass criteria. The
-[Logic Script suite](https://eyereasoner.github.io/eyemind/ls-conformance/) has
-its own runner and manifest.
+## Run from the repository root
+
+| Task | Command |
+| --- | --- |
+| Run the suite | `node le-conformance/run.js` |
+| Filter by case name | `node le-conformance/run.js -k calendar` |
+| List results for one file | `node le-conformance/run.js 11-abduction.js -v` |
+| Test another implementation | `node le-conformance/run.js --command "/path/to/my-le"` |
+
+Run `npm test -- le-conformance` for this suite alone.
+Add `w3c` to include the upstream suites and refresh the W3C reports.
+
+An adapter can translate the command line for a different implementation.
+It needs to support only the options used by the selected cases.
+The [Logic Script suite](https://eyereasoner.github.io/eyemind/ls-conformance/) has its own runner and manifest.
 
 ## Coverage
 

@@ -61,6 +61,13 @@
         {%- endif -%}
       {%- endfor -%}
     {%- endcapture %}
+    {% if page.path == 'BOOK.md' %}
+    <nav class="book-links" aria-label="Book shortcuts">
+      <a href="#contents">Contents</a>
+      <a href="#command-line">Command line</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+    </nav>
+    {% endif %}
     <article>{{ body }}</article>
     <footer><span>eyemind · Logic Script with checked proofs</span><span>MIT licensed</span></footer>
   </main>
