@@ -30,9 +30,8 @@ async function messageFile(name) {
 // Jelly is binary, one character for each byte.
 async function* decodeChunks(body, format) {
   const decoder = format === 'jelly' ? null : new TextDecoder('utf-8');
-  const decode = (bytes, stream) => decoder.decode(bytes, { stream });
-  if (body) for await (const bytes of body) yield decoder ? decode(bytes, true) : Buffer.from(bytes).toString('latin1');
-  const tail = decoder ? decode(undefined, false) : '';
+  if (body) for await (const bytes of body) yield decoder ? decoder.decode(bytes, { stream: true }) : Buffer.from(bytes).toString('latin1');
+  const tail = decoder ? decoder.decode() : '';
   if (tail) yield tail;
 }
 

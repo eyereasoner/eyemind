@@ -3,17 +3,19 @@
 //
 // A file's extension says what it holds:
 //
-//   .js and standard input   a Logic Script (LS) program
+//   .jsonld                  a Logic Script (LS) program, a JSON-LD document
+//                            of type Program, as standard input can be too;
+//                            any other JSON-LD is RDF data
 //   .ttl .trig .nt .nq       RDF 1.2 data, and RDF/XML (.rdf), JSON-LD
 //   .rdf .jsonld .ndjson     (.jsonld), NDJSON-LD logs (.ndjson), Jelly
-//   .jelly                   (.jelly): with a program,
-//                            rdf(S, P, O, G) facts;
+//   .jelly .html             (.jelly) and JSON-LD scripts in HTML (.html):
+//                            with a program, rdf(S, P, O, G) facts;
 //                            with an N3 document, default triples and
 //                            graph:content formulas for named graphs; with a
 //                            rule set, its base graph
+//   .json                    an LS credential, beside a Present program
 //   .n3                      Notation3, compiled to an LS program
 //   .srl                     a SPARQL 1.2 RL rule set, compiled to one
-//   .jsonld                    Logic Script files or RDF data
 //   .rq                      a SPARQL 1.2 query, compiled to one over the
 //                            dataset of the RDF inputs
 //   .ru                      a SPARQL Update request over the RDF inputs

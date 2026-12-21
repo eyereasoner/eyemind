@@ -1,6 +1,7 @@
-// Use the ordinary solver on clear claims only
-// in the holder. A verifier replays the selected clauses on disclosed
-// terms, without calling the solver or receiving the private search tree.
+// The Issue, Present and Verify statements of LS-SPEC Section 24. An issuer
+// signs claims; a holder runs the ordinary solver on their clear claims only;
+// a verifier replays the selected clauses on disclosed terms, without
+// calling the solver or receiving the private search tree.
 import { PRIMITIVE_KEYS } from './builtins.js';
 import { canonicalJson } from './jsonld.js';
 import { Solver } from './engine.js';
