@@ -2003,6 +2003,9 @@ error that explains how to check a proof instead.
 | --- | --- |
 | `--goal GOAL` | Ask a backward question after forward reasoning. Repeat for more questions. An array of goals means a conjunction. |
 | `--why-not GOAL` | Show where a goal fails or give its first answer. |
+| `--what-must-change GOAL` | Find [the fewest fact changes](#what-must-change) that give an answer among the candidates tried. |
+| `--add-fact FACT` | Allow a ground fact to be added for this question. |
+| `--remove-fact FACT` | Allow a stated ground fact to be removed for this question. |
 | `--unused` | List [unused clauses](#unused-clauses) that make no difference to the conclusions. |
 | `--explain` | Use a checked proof to explain Logical English answers in the document’s language or trace Logic Script answers to their source statements and premises. |
 | `--review-le` | [Review Logical English rules](#reviewing-logical-english-rules) without running them. Warnings on standard error include file and line numbers. |
@@ -2037,6 +2040,59 @@ Tables and collections appear as single calls. For a missing match, up to
 three ordinary forward rules with matching heads show body patterns to
 investigate. The command never runs those rules backward. This diagnostic
 is separate from proof checking. A reasoning limit still raises an error.
+
+#### What must change?
+
+Eve meets the income limit for a grant. Why doesn’t she qualify? The
+[grant policy](https://eyereasoner.github.io/eyemind/examples/grant-policy.jsonld) also checks whether she has
+already received one. Ask what would make the rule succeed.
+
+```sh
+eyemind --what-must-change "grant('eve')" examples/grant-policy.jsonld
+```
+
+```text
+Minimum: 1 of 1 candidate edit.
+Option 1:
+  Remove already_received('eve')
+  Goal holds: grant('eve')
+```
+
+This tells us which record matters. It gives no reason to believe the
+record is wrong. The input files stay untouched.
+
+For Sam, the missing date could take many values. Supply the possibilities
+you want to test. Each option below is a candidate addition.
+
+```sh
+eyemind --what-must-change "age_above('sam', years(80))" \
+  --add-fact "birth_date('sam', date(1944, 8, 21))" \
+  --add-fact "birth_date('sam', date(1960, 8, 21))" examples/age.jsonld
+```
+
+Only the 1944 date works on its own. eyemind tries single edits first,
+then pairs, and so on. It reruns the rules for each combination, discards
+runs that halt on a contradiction and shows every successful combination
+of the smallest size, with its first answer. An answer in the original
+program needs no edits. A reasoning limit stops the search with an error.
+`--stats` counts trials separately and totals inferences across runs.
+
+**Choosing candidates.** Supply up to eight distinct edits with
+`--add-fact` and `--remove-fact` to define the entire search. Use Logic
+Script terms without variables. Removal drops every identical stated fact
+from the compiled program. Adding a value leaves any earlier value in
+place. To require a replacement, include the absence of the old value
+in the goal alongside the desired result.
+
+Without explicit edits, eyemind follows ordinary rule heads to missing
+ground premises. For a negated goal it traces the facts supporting the
+unwanted conclusion. Several independent ways of deriving it can require
+several removals. A known fact can supply values for another premise.
+This search considers up to eight edits and reports when it cuts the
+search short. It can miss possibilities, especially with arithmetic,
+unbound variables or generated rules. The minimum applies only to the
+candidates considered. The result is a diagnostic and carries no proof
+certificate.
 
 ### Statistics and limits
 

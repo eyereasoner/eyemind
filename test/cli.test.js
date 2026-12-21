@@ -195,7 +195,7 @@ ${body}
     assert.equal(help.stderr, '');
     for (const line of help.stdout.split('\n')) assert.ok(line.length < 80, line);
     assert.deepEqual([...help.stdout.matchAll(/^(?:  -[a-z], |      )(--[a-z0-9-]+)/gm)].map((match) => match[1]), [
-      '--proof', '--prove-and-check', '--check-proof', '--json', '--goal', '--why-not', '--unused', '--explain', '--review-le', '--tabling', '--stats',
+      '--proof', '--prove-and-check', '--check-proof', '--json', '--goal', '--why-not', '--what-must-change', '--add-fact', '--remove-fact', '--unused', '--explain', '--review-le', '--tabling', '--stats',
       '--max-depth', '--max-iterations', '--max-inferences', '--to', '--all', '--basic-encode', '--basic-decode', '--program', '--odrl', '--owl2rl', '--qudt', '--skos', '--shacl', '--base', '--load-document', '--stream-messages', '--shacl-in', '--shacl-out', '--version', '--help',
     ]);
     for (const [short, long] of [['-p', '--proof'], ['-c', '--prove-and-check'], ['-v', '--version'], ['-h', '--help']]) {
@@ -344,7 +344,7 @@ ${body}
 
   'every short alias is recognized when a required value is missing'() {
     const aliases = [...cli(['--help']).stdout.matchAll(/^  (-[a-z]), /gm)].map((match) => match[1]);
-    for (const option of ['--check-proof', '--goal', '--why-not', '--to', '--base', '--load-document', '--max-depth', '--max-iterations', '--max-inferences']) {
+    for (const option of ['--check-proof', '--goal', '--why-not', '--what-must-change', '--add-fact', '--remove-fact', '--to', '--base', '--load-document', '--max-depth', '--max-iterations', '--max-inferences']) {
       for (const alias of aliases) {
         assert.deepEqual(cli([option, alias, 'test/programs/socrates.jsonld']), {
           code: 1, stdout: '', stderr: `eyemind: ${option} needs a value right after it, not the option ${alias}\n`,
@@ -409,6 +409,101 @@ implied_by(eligible(X), override(X))`);
     assert.equal(limited.code, 1);
     assert.match(limited.stderr, /max_inferences/);
     assert.equal(limited.stdout, '');
+  },
+
+  'what-must-change finds tied smallest sets and checks every alternative independently'() {
+    const source = jsonProgram(`fact(blocked('ada'))
+implied_by(eligible(X), [permit(X), not(blocked(X))])
+implied_by(eligible(X), [member(X), paid(X)])
+implied_by(eligible(X), [one(X), two(X), three(X)])`);
+    const result = cli(['--what-must-change', "eligible('ada')", '--stats'], source);
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal(result.stdout, `Minimum: 2 of 7 candidate edits.
+Option 1:
+  Add permit('ada')
+  Remove blocked('ada')
+  Goal holds: eligible('ada')
+Option 2:
+  Add member('ada')
+  Add paid('ada')
+  Goal holds: eligible('ada')
+`);
+    assert.equal(JSON.parse(result.stderr).trials, 28);
+  },
+
+  'what-must-change binds a missing forward premise and recomputes after removal'() {
+    const ask = (...args) => cli(['test/programs/socrates.jsonld', '--what-must-change', ...args]);
+    assert.match(ask("type('plato', 'mortal')").stdout, /Add type\('plato', 'human'\)/);
+    assert.match(ask("type(X, 'mortal')").stdout, /No changes needed.*type\('socrates', 'mortal'\)/);
+    const negative = "not(type('socrates', 'mortal'))";
+    const automatic = ask(negative);
+    assert.match(automatic.stdout, /Remove type\('socrates', 'human'\)/);
+    assert.match(automatic.stdout, /Remove subclass_of\('human', 'mortal'\)/);
+    assert.match(ask(negative, '--remove-fact', "type('socrates', 'human')").stdout, /Remove type\('socrates', 'human'\)/);
+    assert.match(ask(negative, '--remove-fact', "type('socrates', 'mortal')").stderr, /not a stated fact/);
+  },
+
+  'what-must-change breaks all independent supports for a negated goal'() {
+    const source = jsonProgram(`fact(a(1))
+fact(b(1))
+implies(a(X), p(X))
+implies(b(X), p(X))
+implied_by(ok(X), not(p(X)))`);
+    const result = cli(['--what-must-change', 'ok(1)'], source);
+    assert.equal(result.code, 0, result.stderr);
+    assert.match(result.stdout, /Minimum: 2 of 2 candidate edits/);
+    assert.match(result.stdout, /Remove a\(1\)\n  Remove b\(1\)/);
+  },
+
+  'what-must-change respects the supplied facts, duplicate edits, contradictions and inference budget'() {
+    const source = jsonProgram(`implied_by(ok(X), permit(X))
+implied_by(ok(X), unsafe(X))
+contradiction(unsafe(X))`);
+    const ask = (...args) => cli(['--what-must-change', "ok('ada')", ...args], source);
+    const permit = ['--add-fact', "permit('ada')"];
+    const unsafe = ['--add-fact', "unsafe('ada')"];
+    assert.match(ask(...unsafe).stdout, /No solution among 1 candidate/);
+    const alternatives = ask(...permit, ...permit, ...unsafe);
+    assert.match(alternatives.stdout, /2 candidate edits/);
+    assert.match(alternatives.stdout, /Add permit/);
+    assert.doesNotMatch(alternatives.stdout, /Add unsafe/);
+    const limited = ask(...permit, '--max-inferences', '1');
+    assert.equal(limited.code, 1);
+    assert.equal(limited.stdout, '');
+    assert.match(limited.stderr, /max_inferences/);
+    const halted = cli(['--what-must-change', "'true'"], jsonProgram("fact(bad(1))\ncontradiction(bad(1))"));
+    assert.equal(halted.code, 65);
+    assert.match(halted.stdout, /Halted/);
+  },
+
+  'what-must-change grounds open questions from facts and leaves unknown values to the caller'() {
+    const source = jsonProgram(`fact(person('ada'))
+implied_by(eligible(X), [person(X), permit(X)])`);
+    const open = cli(['--what-must-change', 'eligible(Y)'], source);
+    assert.match(open.stdout, /Add permit\('ada'\)\n  Goal holds: eligible\('ada'\)/);
+    const age = ['--what-must-change', "age_above('sam', years(80))", 'examples/age.jsonld'];
+    assert.match(cli(age).stdout, /No candidate edits found/);
+    const dates = cli([...age, '--add-fact', "birth_date('sam', date(1944, 8, 21))",
+      '--add-fact', "birth_date('sam', date(1960, 8, 21))"]);
+    assert.match(dates.stdout, /Add birth_date\('sam', date\(1944, 8, 21\)\)/);
+    assert.doesNotMatch(dates.stdout, /1960/);
+    assert.match(cli(['--what-must-change', "grant('eve')", 'examples/grant-policy.jsonld']).stdout,
+      /Remove already_received\('eve'\)/);
+  },
+
+  'what-must-change bounds discovery and rejects invalid candidates and conflicting modes'() {
+    const many = Array.from({ length: 9 }, (_, i) => `p(${i})`);
+    const source = jsonProgram(many.map((p) => `implied_by(ok(1), ${p})`).join('\n'));
+    const ask = (...args) => cli(['--what-must-change', 'ok(1)', ...args], source);
+    assert.match(ask().stdout, /Automatic search limited[\s\S]*8 candidate edits/);
+    assert.match(ask(...many.flatMap((p) => ['--add-fact', p])).stderr, /at most 8/);
+    for (const fact of ['p(X)', 'not(p(1))', 'gt(1, 0)', '42']) {
+      assert.match(ask('--add-fact', fact).stderr, /not a ground fact/);
+    }
+    for (const args of [['--why-not', 'p(1)'], ['--proof'], ['--goal', 'p(1)'], ['--json']]) {
+      assert.equal(ask(...args).code, 1);
+    }
+    assert.match(cli(['--add-fact', 'p(1)'], source).stderr, /require --what-must-change/);
   },
 
   'lists the clauses that make no difference'() {

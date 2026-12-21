@@ -13,6 +13,11 @@ import { write } from './writer.js';
 export const CONTROL_KEYS = new Set(['and/2', 'or/2', 'not/1', 'call/1', 'once/1', 'when_ground/2', 'findall/3', 'findall_sorted/3']);
 export const RESERVED_KEYS = new Set(['step/4', 'derived/2', 'called/2', 'activated/2', 'implies/2', 'implied_by/2', 'forward/2', 'backward/2']);
 
+export function isGroundFact(fact) {
+  return isCallable(fact) && isGround(fact) && fact !== EMPTY && !isTerm(fact, '.', 2) &&
+    !RESERVED_KEYS.has(key(fact)) && !PRIMITIVE_KEYS.has(key(fact)) && !CONTROL_KEYS.has(key(fact));
+}
+
 // The statements that state a forward rule, and how an error names them.
 const FORWARD_KINDS = { forward: 'a forward rule', restricted: 'restricted()', query: 'query()', contradiction: 'contradiction()' };
 
@@ -241,10 +246,7 @@ export class Program {
     program.indexes = new Map(this.indexes);
     program.groundFactKeys = new Set(this.groundFactKeys);
     for (const fact of facts) {
-      if (!isCallable(fact) || !isGround(fact) || fact === EMPTY || isTerm(fact, '.', 2) || RESERVED_KEYS.has(key(fact)) ||
-          PRIMITIVE_KEYS.has(key(fact)) || CONTROL_KEYS.has(key(fact))) {
-        throw new EyemindError(`${write(fact)} is not a ground fact`);
-      }
+      if (!isGroundFact(fact)) throw new EyemindError(`${write(fact)} is not a ground fact`);
       const source = new Source('fact', fact, []);
       const clause = new Clause(++program.maxClauseId, fact, null, [], false, null);
       clause.originalHead = fact;

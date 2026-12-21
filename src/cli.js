@@ -2,6 +2,7 @@
 import { COMPILED_LIMITS, run, unusedClauses } from './engine.js';
 import { OUTPUT_FORMATS, RDF_PROFILES, defaultFormat, documentLoader, inputKind, isLog, loadInputs, loadMessageReasoner, rdfMessageFormat, scopeOf, writeConclusions, writeUpdateDataset } from './formats.js';
 import { explainLsJson } from './ls-jsonld-explain.js';
+import { whatMustChange } from './changes.js';
 import { whyNot } from './why-not.js';
 import { explainLe } from './le-explain.js';
 import { RdfMessageReader, writeRdfMessages } from './messages.js';
@@ -52,6 +53,11 @@ Proofs and checks
 Questions and explanations
       --goal GOAL         Ask a backward goal or specify the goal to check
       --why-not GOAL      Show where a goal fails or give its first answer
+      --what-must-change GOAL
+                          Find smallest fact changes that give an answer
+      --add-fact FACT     Allow this addition to the stated facts
+      --remove-fact FACT  Allow this removal from the stated facts
+                          Supply up to 8 edits to replace automatic search
       --unused            List clauses that do not affect the conclusions
       --explain           Explain Logical English or Logic Script answers
                           using the checked proof
@@ -137,7 +143,8 @@ function parseArguments(argv) {
   let proofFile = null;
   let stats = false;
   let asJson = false;
-  let diagnose = false;
+  let diagnose = null;
+  const edits = [];
   let unused = false;
   let explain = false;
   let reviewLe = false;
@@ -187,7 +194,9 @@ function parseArguments(argv) {
       rdfLogic[arg.slice(2)] = true;
     } else if (arg === '--stream-messages') {
       streamMessages = true;
-    } else if (arg === '--check-proof' || arg === '--goal' || arg === '--why-not' || arg === '--to' || arg === '--base' || arg === '--load-document' || arg === '--shacl-in' || arg === '--shacl-out' || Object.hasOwn(LIMITS, arg)) {
+    } else if (arg === '--check-proof' || arg === '--goal' || arg === '--why-not' ||
+               arg === '--what-must-change' || arg === '--add-fact' || arg === '--remove-fact' ||
+               arg === '--to' || arg === '--base' || arg === '--load-document' || arg === '--shacl-in' || arg === '--shacl-out' || Object.hasOwn(LIMITS, arg)) {
       i++;
       if (i >= argv.length) throw new UsageError(`${arg} needs a value`);
       const value = argv[i];
@@ -209,8 +218,10 @@ function parseArguments(argv) {
       } else if (arg === '--load-document') {
         if (!rdfFormat(value) || isLog('', value)) throw new UsageError('--load-document takes an RDF document');
         updateDocuments.push(value);
-      } else if (arg === '--goal' || arg === '--why-not') {
-        if (arg === '--why-not') diagnose = true;
+      } else if (arg === '--add-fact' || arg === '--remove-fact') {
+        edits.push({ remove: arg === '--remove-fact', value });
+      } else if (arg === '--goal' || arg === '--why-not' || arg === '--what-must-change') {
+        if (arg !== '--goal') diagnose = arg;
         goals.push(value);
       } else if (arg === '--shacl-in' || arg === '--shacl-out') {
         shapeFiles[arg === '--shacl-in' ? 'shaclIn' : 'shaclOut'].push(value);
@@ -227,7 +238,7 @@ function parseArguments(argv) {
     }
   }
   return {
-    files, options, goals, proofFile, stats, asJson, diagnose, unused, explain, reviewLe, proveAndCheck, format, all,
+    files, options, goals, proofFile, stats, asJson, diagnose, edits, unused, explain, reviewLe, proveAndCheck, format, all,
     printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles, filePositions, basicTransform,
   };
 }
@@ -327,12 +338,15 @@ export function main(argv, io, { load = loadInputs } = {}) {
       return 0;
     }
     const {
-      files, options, goals, proofFile, stats, asJson, diagnose, unused, explain, reviewLe, proveAndCheck, format, all,
+      files, options, goals, proofFile, stats, asJson, diagnose, edits, unused, explain, reviewLe, proveAndCheck, format, all,
       printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles, basicTransform,
     } = parsed;
+    if (edits.length && diagnose !== '--what-must-change') {
+      throw new UsageError('--add-fact and --remove-fact require --what-must-change');
+    }
     if (diagnose && (goals.length !== 1 || options.proof || proofFile !== null || proveAndCheck || asJson || unused ||
         explain || printProgram || reviewLe || streamMessages || format !== null || all)) {
-      throw new UsageError('--why-not takes one goal and cannot be combined with --goal or another output mode');
+      throw new UsageError(`${diagnose} takes one goal and cannot be combined with --goal or another output mode`);
     }
     if (basicTransform) {
       if (proofFile !== null || Object.keys(options).length || proveAndCheck || asJson || unused || explain || reviewLe || goals.length ||
@@ -476,7 +490,9 @@ export function main(argv, io, { load = loadInputs } = {}) {
       return checked.valid ? 0 : 2;
     }
     if (diagnose) {
-      const result = whyNot(program, goals[0], options);
+      const result = diagnose === '--what-must-change'
+        ? whatMustChange(program, goals[0], options, edits)
+        : whyNot(program, goals[0], options);
       stdout(result.stdout);
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
       return result.haltCode || 0;
