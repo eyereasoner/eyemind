@@ -37,7 +37,7 @@
         <title>Checker holds a contract card asking for sosa:madeBySensor, sosa:resultTime and a sosa:Observation type, and says: only what I ask for. Mind sets aside a card that would only add rdfs:Resource types and says: then I skip the other rules.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#checker" x="10" y="70" width="140" height="163"/>
-        <rect class="paperf" x="150" y="100" width="200" height="88" rx="5"/>
+        <rect class="paperf" x="150" y="100" width="200" height="96" rx="5"/>
         <text class="hand" x="250" y="122" font-size="16" text-anchor="middle">contract</text>
         <text class="mono" x="162" y="146" font-size="12">sosa:madeBySensor</text>
         <text class="mono" x="162" y="164" font-size="12">sosa:resultTime</text>

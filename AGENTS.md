@@ -37,6 +37,7 @@ instead.
     stratification for programs whose negations lie on a dependency cycle.
     `templates.js`: potential derived clauses, scopes and generator links.
     `builtins.js`, `arith.js`, `xml.js`: primitives, arithmetic, and XML content validation and documents;
+    `float-math.js`: the elementary functions of floats, rounded once from 200-bit fixed point, the same on every host;
     `digest.js`: the message digests of `digest/3`, without Node.
     `inspection.js`: source rule inspection through `implies/2` and `implied_by/2` goals.
   - `engine.js`: backward search as an explicit machine, the tables of
@@ -461,10 +462,12 @@ independent parties: interoperability comes from them, not from keeping
 another implementation's code in sync. Decide behavior from the
 specification, keep the suite free of anything only eyemind can run, and put
 what another implementer needs in LS-SPEC.md rather than only in eyemind's code.
-Floats from a host's math library (`exp`, `log`, trigonometry, `pow`) may
-differ in the last place between implementations; LS-SPEC Section 13 allows it,
-and a proof whose answers rest on such a result may then not check on
-another implementation.
+Floats of `exp`, `log`, trigonometry and `pow` may differ in the last place
+between implementations; LS-SPEC Section 13 allows it, and a proof whose
+answers rest on such a result may then not check on another implementation.
+eyemind computes these functions itself, in `float-math.js`, so every host
+gives the same bits and its saved proofs check on any of them; never call a
+host's `Math.sin`, `Math.exp` or the like for a value a proof records.
 
 Run focused tests while working, then the full suite before finishing code
 changes. Add a regression test for each behavior change, in the style of the

@@ -2150,7 +2150,8 @@ Fresh variable names are unspecified where [Section 2.4](#24-standard-order)
 says so. Float results of `exp`, logarithms, trigonometric and hyperbolic
 functions, and `pow` with floats MAY differ by one unit in the last place,
 so a proof whose answers rest on such a result MAY not check on another
-implementation.
+implementation. Correctly rounded results are the same on every host and in
+every implementation that gives them.
 
 Tests and example documents can give evidence of conformance but do not
 replace these requirements, and no implementation's behavior defines them.

@@ -219,7 +219,10 @@ if you write `X + 1` the program stops with a message telling you what to
 write. In return, integers are exact at any size, a number is a float only
 when you write `float(N)`, and integers and floats are never silently
 converted into each other. Logical English and SPARQL use exact decimals,
-so 0.1 plus 0.2 is exactly 0.3.
+so 0.1 plus 0.2 is exactly 0.3. eyemind computes `exp`, logarithms,
+trigonometric functions and `pow` of floats itself rather than asking the
+computer's math library, so a float result is the same on every computer and
+a saved proof checks on any of them.
 
 ### Words, text and data
 

@@ -5,8 +5,10 @@
 // are doubles, div is true division, floordiv and mod are floor division and
 // modulo, pow is exact on integers with a nonnegative exponent, and and, or,
 // xor, not, shl and shr are bitwise on integers. A result that is not a finite
-// real number is an error, never a value.
+// real number is an error, never a value. The elementary functions of floats
+// are eyemind's own (float-math.js), so every host gives the same bits.
 import { EyemindError, Var, compareNumbers, deref } from './terms.js';
+import * as floatMath from './float-math.js';
 
 // A power or shift whose result would need more bits than this is refused
 // rather than allowed to exhaust memory.
@@ -140,7 +142,7 @@ function power(a, b) {
   const y = toFloat(b);
   if (x === 0 && y < 0) throw new Problem('division by zero');
   if (x < 0 && !Number.isInteger(y)) throw new Problem('has no real result');
-  const result = x ** y;
+  const result = floatMath.pow(x, y);
   if (!Number.isFinite(result)) throw new Problem('overflow');
   return result;
 }
@@ -330,30 +332,30 @@ const FUNCTIONS = {
   floor: (a) => (isInt(a) ? a : BigInt(Math.floor(a))),
   ceil: (a) => (isInt(a) ? a : BigInt(Math.ceil(a))),
   trunc: truncate,
-  sqrt: realFunction(Math.sqrt, (x) => x >= 0),
+  sqrt: realFunction(Math.sqrt, (x) => x >= 0),                              // IEEE 754 rounds a root correctly on every host
   isqrt: (a) => {
     needInts('isqrt', [a]);
     return isqrt(a);
   },
-  exp: realFunction(Math.exp),
+  exp: realFunction(floatMath.exp),
   log: (value, base) => {
-    const result = base === undefined ? logOf(value, Math.log) : logOf(value, Math.log) / logOf(base, Math.log);
+    const result = base === undefined ? logOf(value, floatMath.log) : logOf(value, floatMath.log) / logOf(base, floatMath.log);
     if (!Number.isFinite(result)) throw new Problem('division by zero');
     return result;
   },
-  log2: (value) => logOf(value, Math.log2),
-  log10: (value) => logOf(value, Math.log10),
-  sin: realFunction(Math.sin),
-  cos: realFunction(Math.cos),
-  tan: realFunction(Math.tan),
-  asin: realFunction(Math.asin, (x) => x >= -1 && x <= 1),
-  acos: realFunction(Math.acos, (x) => x >= -1 && x <= 1),
-  atan: realFunction(Math.atan),
-  atan2: realFunction(Math.atan2),
-  sinh: realFunction(Math.sinh),
-  cosh: realFunction(Math.cosh),
-  tanh: realFunction(Math.tanh),
-  hypot: realFunction(Math.hypot),
+  log2: (value) => logOf(value, floatMath.log2),
+  log10: (value) => logOf(value, floatMath.log10),
+  sin: realFunction(floatMath.sin),
+  cos: realFunction(floatMath.cos),
+  tan: realFunction(floatMath.tan),
+  asin: realFunction(floatMath.asin, (x) => x >= -1 && x <= 1),
+  acos: realFunction(floatMath.acos, (x) => x >= -1 && x <= 1),
+  atan: realFunction(floatMath.atan),
+  atan2: realFunction(floatMath.atan2),
+  sinh: realFunction(floatMath.sinh),
+  cosh: realFunction(floatMath.cosh),
+  tanh: realFunction(floatMath.tanh),
+  hypot: realFunction(floatMath.hypot),
   degrees: realFunction((x) => (x * 180) / Math.PI),
   radians: realFunction((x) => (x * Math.PI) / 180),
   fmod: realFunction((x, y) => x % y, (x, y) => y !== 0),

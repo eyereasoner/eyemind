@@ -30,7 +30,7 @@ writeFrame(OUT, '01-stream.svg', {
 writeFrame(OUT, '03-contract.svg', {
   title: 'Checker holds a contract card asking for sosa:madeBySensor, sosa:resultTime and a sosa:Observation type, and says: only what I ask for. Mind sets aside a card that would only add rdfs:Resource types and says: then I skip the other rules.',
   body: GROUND + character('checker', 10, 70) +
-    '        <rect class="paperf" x="150" y="100" width="200" height="88" rx="5"/>\n' +
+    '        <rect class="paperf" x="150" y="100" width="200" height="96" rx="5"/>\n' +
     '        <text class="hand" x="250" y="122" font-size="16" text-anchor="middle">contract</text>\n' +
     '        <text class="mono" x="162" y="146" font-size="12">sosa:madeBySensor</text>\n' +
     '        <text class="mono" x="162" y="164" font-size="12">sosa:resultTime</text>\n' +

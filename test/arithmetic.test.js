@@ -1,6 +1,7 @@
 import { EyemindError, run } from '../src/index.js';
 import { toTerm } from '../src/lang.js';
 import { assert, program, proven, throwsMatching } from './helpers.js';
+import * as floatMath from '../src/float-math.js';
 
 const EMPTY = program('');
 const value = (expression) => run(EMPTY, { goal: `is(X, ${expression})` }).bindings[0].X;
@@ -16,6 +17,37 @@ function fails(expression) {
 }
 
 export const tests = {
+  'the elementary functions of floats give the same bits on every host'() {
+    // eyemind computes them itself, rounded once from 200-bit fixed point,
+    // so they hold even where a host's Math function is a unit off, as V8's
+    // exp, tanh and hypot are for the first three.
+    for (const [expression, expected] of [
+      ['exp(-1.6529345512390137)', '0.19148715444279438'],
+      ['tanh(-0.23121535778045654)', '-0.22718130158009203'],
+      ['hypot(2.5334853020371498e-15, -3.021002723717717e-9)', '3.0210027237187794e-09'],
+      ['sin(1.0e22)', '-0.8522008497671888'],
+      ['cos(1.0e300)', '-0.5753861119575491'],
+      ['log10(1000)', '3.0'],
+      ['log2(8)', '3.0'],
+      ['pow(2, 0.5)', '1.4142135623730951'],
+    ]) assert.equal(value(expression), expected, expression);
+    // Zeros, infinities and NaN follow ECMAScript's Math functions exactly.
+    const special = [0, -0, 1, -1, 0.5, 2, Infinity, -Infinity, NaN, 5e-324, 1e-320];
+    for (const name of ['exp', 'log', 'log2', 'log10', 'sin', 'cos', 'tan', 'atan', 'asin', 'acos', 'sinh', 'cosh', 'tanh']) {
+      for (const x of special) {
+        if (!Number.isFinite(x) || x === 0 || Math.abs(x) < 1e-300) assert.ok(Object.is(floatMath[name](x), Math[name](x)), `${name}(${x})`);
+      }
+    }
+    for (const name of ['atan2', 'hypot', 'pow']) {
+      for (const x of special) {
+        for (const y of special) {
+          if (![x, y].some((v) => !Number.isFinite(v) || v === 0)) continue;
+          assert.ok(Object.is(floatMath[name](x, y), Math[name](x, y)), `${name}(${x}, ${y})`);
+        }
+      }
+    }
+  },
+
   'nonfinite JavaScript values cannot enter terms'() {
     for (const number of [Infinity, -Infinity, NaN]) throwsMatching(() => toTerm(number), /finite/);
     // A program says where: the line of the statement, and the value.
