@@ -4,7 +4,7 @@ eyemind is a dependency-free reasoner for Logic Script (LS), a rule language
 with JavaScript syntax, forward and backward reasoning, and checkable proofs.
 It reads and writes RDF in every common syntax, and reads Notation3 (N3),
 SPARQL queries and updates, SPARQL RL (SRL), Logic Script in JSON-LD and SHACL.
-Veil (`.veil`) presents conclusions of public rules over signed, private
+The Veil profile of LS presents conclusions of public rules over signed, private
 facts, with zero-knowledge range proofs a verifier checks.
 Logic Script files use JSON-LD with type `Program` and the `.jsonld`
 extension. Loading them supplies statements to the reasoner. The JavaScript library also states programs from scripts.
@@ -88,7 +88,7 @@ instead.
     Prolog document; `pl-reader.js` reads its text. `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
     demand-driven rules backward, and recursive ones forward behind demand facts (magic sets),
     split into supplementary links; a negation over a demand its consumer derives gets its own copy.
-  - `veil.js`: Veil (`.veil`): public rules over private facts. An issuer's document
+  - `veil.js`: the Veil profile of LS-SPEC Section 24. An issuer program
     signs claims about a holder, their integers as Pedersen commitments; a holder's document searches
     every proof of a disclosed goal, refuses those its policy forbids, and presents the one a verifier
     learns least from; a verifier's document checks a presentation with `--check-proof`, without
@@ -185,7 +185,7 @@ instead.
   The catalog, decks, proofs and check reports use `name-en-le`, `name-nl-le`
   and `name-es-le` as stems. This gives Polish LE and Prolog distinct names
   for their decks and proofs. Prolog uses `name-pl.pl` and `name-pl.jsonld` for its proof.
-  A Veil example is a holder's `name-veil.veil` with its credential in `data/name-veil.json`; it
+  A Veil example is an LS holder program `name-veil.jsonld` with its credential in `data/name-veil.json`; it
   saves only its presentation, `output/name-veil.json`.
   SPARQL query examples use `name-rq.rq` with data in
   `examples/data/name-rq.ttl`. SELECT and ASK save SPARQL JSON results in
@@ -207,7 +207,7 @@ instead.
   `NAME-shacl-in.ttl` and `NAME-shacl-out.ttl` are given with `--shacl-in`
   and `--shacl-out`, also in the playground.
 - `ls-conformance/`: black-box language and proof cases from LS-SPEC.md, whose
-  programs are Logic Script files in JSON-LD (01–23), cases of the optional JavaScript
+  programs are Logic Script files in JSON-LD (01–24), cases of the optional JavaScript
   notation in `98-javascript-notation.js`, run through `script-cli.js` (in a
   process of its own through `script-process.js`), plus
   implementation interface checks tagged `README.` with the headings of the book's command-line reference.

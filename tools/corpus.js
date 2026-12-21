@@ -13,8 +13,8 @@ import { leLanguages } from '../src/le-languages.js';
 export const ROOT = join(dirname(dirname(fileURLToPath(import.meta.url))), 'examples');
 export const KINDS = ['output', 'proof', 'check'];
 const LE_LANGUAGES = new Set(['en', 'nl', ...Object.keys(leLanguages)]);
-// Streams and SPARQL Update save their output datasets without proof artifacts.
-export const artifactKinds = (entry) => entry.stream_messages || /\.(ru|veil)$/.test(nativeSource(entry) ?? '') ? ['output'] : KINDS;
+// Streams, updates and Veil presentations save only the command output.
+export const artifactKinds = (entry) => entry.stream_messages || entry.output === 'json' || /\.ru$/.test(nativeSource(entry) ?? '') ? ['output'] : KINDS;
 
 export function readManifest() {
   const manifest = JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8'));
@@ -59,7 +59,6 @@ export const fileArgs = (entry) => sourceFiles(entry).flatMap((file) => {
 export const outputExtension = (entry) => entry.output ??
   (sourceFiles(entry).some((file) => file.endsWith('.le')) ? 'le' :
     sourceFiles(entry).some((file) => file.endsWith('.pl')) ? 'pl' :
-    sourceFiles(entry).some((file) => file.endsWith('.veil')) ? 'json' :
     sourceFiles(entry).some((file) => file.endsWith('.rq')) ? 'srj' :
     sourceFiles(entry).some((file) => file.endsWith('.ru')) ? 'trig' :
     sourceFiles(entry).some((file) => file.endsWith('.n3')) ? 'n3' :
@@ -70,7 +69,7 @@ export const outputExtension = (entry) => entry.output ??
 // A Logic Script input among an example's files: a .jsonld file in
 // examples/ itself, not a data file under examples/data/.
 export const isProgramFile = (file) => /\.jsonld$/.test(file) || /^[^/]+\.jsonld$/.test(file);
-const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|ls-jsonld|rq|ru|le|pl|veil)$/.test(file) || isProgramFile(file));
+const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|ls-jsonld|rq|ru|le|pl)$/.test(file) || isProgramFile(file));
 // Saved proofs and check reports use the same JSON-LD format as --to ls-jsonld.
 export function artifactPath(kind, entry) {
   const extension = kind === 'output' ? outputExtension(entry) : 'jsonld';

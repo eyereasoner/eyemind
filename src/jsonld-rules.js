@@ -25,6 +25,7 @@ export const LS_JSONLD_CONTEXT = {
     rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
     xsd: XSD,
     Program: 'ls:Program',
+    veil: { '@id': 'ls:veil', '@type': '@json' },
     Fact: 'ls:Fact',
     Rule: 'ls:Rule',
     RestrictedRule: 'ls:RestrictedRule',
@@ -1052,6 +1053,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     ? heads.sort(byText) : heads;
 
   const [program] = programs, statements = [];
+  if (values(program, `${LS_JSONLD}veil`).length) error('use the compact LS Program with a veil object for selective disclosure');
   const requires = values(program, `${LS_JSONLD}requires`);
   if (!requires.every(isIri)) error('ls:requires needs a program IRI');
   for (const [index, node] of list(program, 'statements', 'Program', { empty: true }).entries()) {

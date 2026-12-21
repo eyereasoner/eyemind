@@ -4,12 +4,14 @@
 [![npm](https://img.shields.io/npm/v/eyemind.svg)](https://www.npmjs.com/package/eyemind)
 
 eyemind is a dependency-free Logic Script (LS) reasoner with checkable proofs.
-It reads Logical English, Prolog, Notation3, SPARQL RL, SPARQL, SHACL and Veil,
+It reads Logical English, Prolog, Notation3, SPARQL RL, SPARQL and SHACL,
 and reads and writes RDF as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD,
 YAML-LD, CBOR-LD and Jelly.
 
 Give it facts, rules and a question. It finds answers and can produce a
 proof that someone else can check against the same inputs.
+The [Veil profile of LS](https://eyereasoner.github.io/eyemind/LS-SPEC#24-veil)
+supports selective disclosure of signed facts. Its cryptography is unaudited.
 
 ## Try it
 

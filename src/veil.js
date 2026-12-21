@@ -1,111 +1,30 @@
-// Veil: reasoning in public about facts kept private. Rules are public; facts
-// are claims an issuer signs about a holder; a holder discloses a conclusion
-// with a presentation that a verifier checks while learning as little as the
-// holder's policy allows.
-//
-// A .veil document is an issuer's (claims: to sign), a holder's (disclose: a
-// goal) or a verifier's (trust: the issuers it accepts). The holder's reasoner
-// searches every proof of the goal, works out for each what a verifier would
-// learn from it, keeps the proofs the policy allows and presents the one that
-// discloses least. A claim the policy keeps hidden is presented with its
-// integers as Pedersen commitments, and a comparison on a hidden integer with
-// a zero-knowledge range proof. Rules and claims are written as Prolog terms.
-// No input text is executed.
-import { EyemindError, Struct, Var } from './terms.js';
-import { Parser, Reader } from './pl-reader.js';
-import { writePlTerm } from './pl.js';
+// Veil is an LS profile. Use the ordinary solver on clear claims only
+// in the holder. A verifier replays the selected clauses on disclosed
+// terms, without calling the solver or receiving the private search tree.
+import { PRIMITIVE_KEYS } from './builtins.js';
+import { canonicalJson } from './jsonld.js';
+import { Solver } from './engine.js';
+import { CONTROL_KEYS, Program, RESERVED_KEYS, Source, isGroundFact } from './program.js';
+import { readTerm } from './reader.js';
+import { Env, EyemindError, Struct, Var, copyResolved, isCallable, isGround, isTerm, key, unify } from './terms.js';
+import { Lettering, write } from './writer.js';
 import { claimDigest, commit, decodeScalar, generateKey, hashHex, hashScalar, proveComparison, scalarHex, sign, verify, verifyComparison } from './veil-crypto.js';
 
 const st = (name, ...args) => new Struct(name, args);
 const COMMITMENT = 'veil:commitment';
-const COMPARISONS = new Map([['<', 'lt'], ['=<', 'le'], ['>', 'gt'], ['>=', 'ge']]);
+const COMPARISONS = new Set(['lt', 'le', 'gt', 'ge']);
+const comparison = (t) => t instanceof Struct && t.args.length === 2 && COMPARISONS.has(t.name);
 const SYMBOLS = { lt: '<', le: '=<', gt: '>', ge: '>=' };
 const FLIP = { lt: 'gt', le: 'ge', gt: 'lt', ge: 'le' };
-const SECTIONS = ['issuer', 'key', 'claims', 'rules', 'credentials', 'policy', 'disclose', 'nonce', 'trust'];
-const MAX_DEPTH = 32, MAX_PROOFS = 64;
-
-function fail(file, line, message) {
-  throw new EyemindError(`${file}: line ${line}: Veil: ${message}`);
-}
-
-// ------------------------------------------------------------ Documents
-
-// The sections of a document: a line "name:" at the start opens one, its
-// text running to the next; whole-line % comments are skipped.
-function readSections(text, file) {
-  const sections = new Map();
-  let current = null;
-  String(text).split(/\r?\n/).forEach((raw, k) => {
-    const line = k + 1;
-    if (!raw.trim() || /^\s*%/.test(raw)) return;
-    const header = /^([a-z]+):(.*)$/.exec(raw);
-    if (header) {
-      if (!SECTIONS.includes(header[1])) fail(file, line, `"${header[1]}:" is not a Veil section; the sections are ${SECTIONS.join(', ')}`);
-      if (sections.has(header[1])) fail(file, line, `the section ${header[1]} is given twice`);
-      sections.set(header[1], current = { line, lines: [] });
-      if (header[2].trim()) current.lines.push({ text: header[2].trim(), line });
-    } else {
-      if (!current) fail(file, line, 'a line comes before any section');
-      current.lines.push({ text: raw.trim(), line });
-    }
-  });
-  return sections;
-}
-
-// The Prolog statements of a section, read with their own line numbers.
-function statements(section, file) {
-  const lines = [];
-  for (const { text, line } of section.lines) lines[line - 1] = text;
-  const text = Array.from({ length: lines.length }, (_, i) => lines[i] ?? '').join('\n');
-  const parser = new Parser(new Reader(text, file).tokens(), file);
-  const out = [];
-  for (let s; (s = parser.statement()) !== null;) out.push(s);
-  return out;
-}
-
-// A section of one value, such as a name or a quoted text.
-function single(sections, name, file, { quoted = false } = {}) {
-  const section = sections.get(name);
-  if (!section) return null;
-  if (section.lines.length !== 1) fail(file, section.line, `the section ${name} has one value`);
-  const { text, line } = section.lines[0];
-  if (!quoted) return text.replace(/\.$/, '');
-  const match = /^"((?:[^"\\]|\\.)*)"\.?$/.exec(text);
-  if (!match) fail(file, line, `the ${name} is a quoted text, such as "a demo seed"`);
-  return match[1].replace(/\\(.)/g, '$1');
-}
-
-// ------------------------------------------------------------ Terms
-
-const isCommitment = (t) => t instanceof Struct && t.name === COMMITMENT && t.args.length === 1;
-function resolve(term, s) {
-  while (term instanceof Var && s.has(term)) term = s.get(term);
-  if (term instanceof Struct && !isCommitment(term)) return new Struct(term.name, term.args.map((a) => resolve(a, s)));
-  return term;
-}
-function unify(a, b, s) {
-  a = resolve(a, s); b = resolve(b, s);
-  if (a instanceof Var) return a === b ? s : new Map(s).set(a, b);
-  if (b instanceof Var) return new Map(s).set(b, a);
-  if (a instanceof Struct && b instanceof Struct) {
-    if (a.name !== b.name || a.args.length !== b.args.length) return null;
-    for (let i = 0; i < a.args.length && s; i++) s = unify(a.args[i], b.args[i], s);
-    return s;
-  }
-  return a === b ? s : null;
-}
-const ground = (t) => !(t instanceof Var) && (!(t instanceof Struct) || t.args.every(ground));
-const hasCommitment = (t) => isCommitment(t) || (t instanceof Struct && t.args.some(hasCommitment));
-function rename(term, map) {
-  if (term instanceof Var) {
-    if (!map.has(term)) map.set(term, new Var(`V${map.size}`));
-    return map.get(term);
-  }
-  return term instanceof Struct ? new Struct(term.name, term.args.map((a) => rename(a, map))) : term;
-}
-const conjuncts = (t) => t instanceof Struct && t.name === ',' && t.args.length === 2 ? [...conjuncts(t.args[0]), ...conjuncts(t.args[1])] : [t];
-const text = (t) => writePlTerm(t);
+const MAX_PROOFS = 64, MAX_DEPTH = 32;
+const text = (term) => write(term);
 const predicate = (t) => t instanceof Struct ? t.name : String(t);
+const isCommitment = (term) => isTerm(term, COMMITMENT, 1);
+const hasCommitment = (t) => isCommitment(t) || (t instanceof Struct && t.args.some(hasCommitment));
+
+function check(condition, message) {
+  if (!condition) throw new EyemindError(`Veil: ${message}`);
+}
 
 // A term as an observer sees it: committed integers as variables V1, V2, ...
 function shown(term, names) {
@@ -116,22 +35,11 @@ function shown(term, names) {
   return term instanceof Struct ? new Struct(term.name, term.args.map((a) => shown(a, names))) : term;
 }
 
-// The rules of a document: each { head, body, line }, and their hash, over
-// the clauses' text with variables named in order of appearance.
-function readRules(sections, file) {
-  const section = sections.get('rules');
-  if (!section) return null;
-  const rules = statements(section, file).map(({ term, line }) => {
-    const rule = term instanceof Struct && term.name === ':-' && term.args.length === 2;
-    const head = rule ? term.args[0] : term, body = rule ? conjuncts(term.args[1]) : [];
-    if (!(head instanceof Struct) && typeof head !== 'string') fail(file, line, `a rule concludes a term, not ${text(head)}`);
-    return { head, body, line };
-  });
-  const canonical = rules.map(({ head, body }) => {
-    const names = new Map();
-    return text(body.length ? st(':-', rename(head, names), body.map((g) => rename(g, names)).reduce((a, b) => st(',', a, b))) : rename(head, names));
-  }).join('\n');
-  return { rules, hash: hashHex('veil/rules', canonical) };
+// Letter variables afresh for each clause. The order of premises and
+// clauses is significant because a presentation cites both by position.
+function ruleHash(rules) {
+  const canonical = rules.map(({ head, body }) => write(st('clause', head, ...body), null, new Lettering()));
+  return hashHex('veil/ls/rules', canonical.join('\n'));
 }
 
 // ------------------------------------------------------------ Issuing
@@ -139,21 +47,21 @@ function readRules(sections, file) {
 // The key of an issuer, derived from its document's seed, so that a demo
 // issues the same credential every time; a real issuer keeps its seed secret.
 const keyOf = (seed) => generateKey(hashScalar('veil/key', seed));
-const signed = (credential) => JSON.stringify([credential.issuer, credential.key, credential.holder, credential.digests]);
+// RFC 8785 fixes the signed bytes independently of object member order.
+const signed = ({ issuer, key, holder, digests }) => canonicalJson({ '@type': 'VeilCredential', issuer, key, holder, digests });
 
 // The holder's copy of a credential: the signed digests, and for each claim
 // its text, its committed form, its salt and the openings of its commitments.
-function issue(sections, file) {
-  const issuer = single(sections, 'issuer', file);
-  if (!/^[a-z][a-z0-9_-]*$/.test(issuer ?? '')) fail(file, sections.get('issuer')?.line ?? 1, 'an issuer document names its issuer: "issuer: tax-office"');
-  const seed = single(sections, 'key', file, { quoted: true });
-  if (seed === null) fail(file, sections.get('issuer').line, 'an issuer document has a key: section with the seed of its key');
+function issue(sources, { issuer, seed }) {
+  check(typeof issuer === 'string' && /^[a-z][a-z0-9_-]*$/.test(issuer), 'issuer must be a lowercase issuer name');
+  check(typeof seed === 'string' && seed.length, 'an issuer needs a nonempty seed');
   const key = keyOf(seed);
   let holder = null;
-  const claims = statements(sections.get('claims'), file).map(({ term, line }, i) => {
-    if (!(term instanceof Struct) || !ground(term) || term.name === ':-') fail(file, line, `a claim is a ground fact, not ${text(term)}`);
-    if (typeof term.args[0] !== 'string') fail(file, line, `a claim names its holder first, as in income(ana, 18000)`);
-    if (holder !== null && term.args[0] !== holder) fail(file, line, `one credential is about one holder; ${term.args[0]} is not ${holder}`);
+  const claims = sources.map(({ head: term, line, kind }, i) => {
+    check(kind === 'fact' && term instanceof Struct && isGroundFact(term) && !hasCommitment(term),
+      `statement ${line} must be a ground Fact`);
+    check(typeof term.args[0] === 'string' && term.args[0].isWellFormed(), `statement ${line} must name its holder first`);
+    check(holder === null || holder === term.args[0], `statement ${line} names a different holder`);
     holder = term.args[0];
     const claim = text(term), openings = [];
     const form = new Struct(term.name, term.args.map((arg, position) => {
@@ -179,37 +87,38 @@ function derive(rules, steps, root, statements) {
   const conclusions = [], needs = [], used = new Set(), cited = new Set();
   steps.forEach((step, k) => {
     const where = `step ${k + 1}`;
-    const rule = rules[step?.rule];
+    const rule = Number.isInteger(step?.rule) && rules[step.rule];
     if (!rule || !Array.isArray(step.body) || step.body.length !== rule.body.length) throw new EyemindError(`${where} does not cite a rule and one reference per condition`);
-    const names = new Map(), head = rename(rule.head, names), body = rule.body.map((g) => rename(g, names));
-    let s = new Map();
+    const { head, body } = rule, env = new Env();
     const deferred = [];
     body.forEach((literal, i) => {
       const ref = step.body[i];
       if (ref === 'compare') {
-        if (!(literal instanceof Struct && COMPARISONS.has(literal.name) && literal.args.length === 2)) throw new EyemindError(`${where}: condition ${i + 1} is not a comparison`);
+        if (!comparison(literal)) throw new EyemindError(`${where}: condition ${i + 1} is not a comparison`);
         deferred.push(literal);
         return;
       }
+      check(!comparison(literal), `${where}: a comparison needs a compare reference`);
+      check(Number.isInteger(ref?.claim) !== Number.isInteger(ref?.step), `${where}: expected one claim or step reference`);
       const statement = Number.isInteger(ref?.claim) ? statements[ref.claim] : Number.isInteger(ref?.step) && ref.step < k ? conclusions[ref.step] : undefined;
       if (statement === undefined) throw new EyemindError(`${where}: condition ${i + 1} cites nothing it may cite`);
       if (Number.isInteger(ref.claim)) used.add(ref.claim); else cited.add(ref.step);
-      s = unify(literal, statement, s);
-      if (!s) throw new EyemindError(`${where}: condition ${i + 1} does not match what it cites`);
+      if (!unify(literal, statement, env)) throw new EyemindError(`${where}: condition ${i + 1} does not match what it cites`);
     });
     for (const literal of deferred) {
-      const op = COMPARISONS.get(literal.name), [a, b] = literal.args.map((x) => resolve(x, s));
+      const op = literal.name, [a, b] = literal.args.map((x) => copyResolved(x, env));
       if (typeof a === 'bigint' && typeof b === 'bigint') {
         if (!{ lt: a < b, le: a <= b, gt: a > b, ge: a >= b }[op]) throw new EyemindError(`${where}: ${a} ${SYMBOLS[op]} ${b} does not hold`);
       } else if (isCommitment(a) && typeof b === 'bigint') needs.push({ op, commitment: a.args[0], bound: b });
       else if (typeof a === 'bigint' && isCommitment(b)) needs.push({ op: FLIP[op], commitment: b.args[0], bound: a });
       else throw new EyemindError(`${where}: a comparison needs an integer on one side and an integer or a hidden integer on the other`);
     }
-    const conclusion = resolve(head, s);
-    if (!ground(conclusion)) throw new EyemindError(`${where}: its conclusion ${text(conclusion)} is not ground`);
+    const conclusion = copyResolved(head, env);
+    if (!isGround(conclusion)) throw new EyemindError(`${where}: its conclusion ${text(conclusion)} is not ground`);
     if (hasCommitment(conclusion)) throw new EyemindError(`${where}: its conclusion would carry a hidden value`);
     conclusions.push(conclusion);
   });
+  check(Number.isInteger(root?.claim) !== Number.isInteger(root?.step), 'the root must cite one claim or step');
   const conclusion = Number.isInteger(root?.step) && root.step === steps.length - 1 ? conclusions[root.step]
     : Number.isInteger(root?.claim) && !steps.length ? statements[root.claim] : undefined;
   if (conclusion === undefined) throw new EyemindError('the presentation\'s root is not its last step, or a claim when it has no steps');
@@ -234,220 +143,169 @@ const context = (nonce, rulesHash, commitment) => hashHex('veil/context', nonce,
 
 // ------------------------------------------------------------ Presenting
 
-// The holder's facts: each claim of each credential, checked against its
-// signed digest and the openings of its commitments.
+function checkCredential(credential) {
+  check(credential?.['@type'] === 'VeilCredential' && typeof credential.issuer === 'string' &&
+    /^[a-z][a-z0-9_-]*$/.test(credential.issuer) && typeof credential.key === 'string' &&
+    (typeof credential.holder === 'string' && credential.holder.isWellFormed() || credential.holder === null) &&
+    Array.isArray(credential.digests) && credential.digests.every((d) => typeof d === 'string' && /^[0-9a-f]{64}$/.test(d)),
+    'expected a credential with signed digests');
+  check(verify(credential.key, signed(credential), credential.signature), `the credential of ${credential.issuer} has no valid signature`);
+}
+
+function openClaim(credential, claim, index, where) {
+  check(Number.isInteger(index) && typeof claim?.salt === 'string' && typeof claim.form === 'string' &&
+    claimDigest(claim.salt, claim.form) === credential.digests[index], `${where} is not one its credential signs`);
+  const form = readTerm(claim.form);
+  check(form instanceof Struct && isGroundFact(form) && form.args[0] === credential.holder,
+    `${where} is not about the credential's holder`);
+  if (claim.openings === undefined) return form;
+  check(Array.isArray(claim.openings), `${where} needs an array of openings`);
+  const args = [...form.args];
+  for (const opening of claim.openings) {
+    const { position, value, blinding } = opening ?? {};
+    check(Number.isInteger(position) && isCommitment(args[position]) && typeof value === 'string' &&
+      /^-?(0|[1-9][0-9]*)$/.test(value) && commit(BigInt(value), decodeScalar(blinding)).encode() === args[position].args[0],
+      `${where} does not open its commitment`);
+    args[position] = BigInt(value);
+  }
+  check(!args.some(hasCommitment), `${where} opens only some of its commitments`);
+  return new Struct(form.name, args);
+}
+
 function holderFacts(credentials) {
   return credentials.flatMap((credential, c) => {
-    if (!verify(credential.key, signed(credential), credential.signature)) throw new EyemindError(`Veil: the credential of ${credential.issuer} has no valid signature`);
-    return (credential.claims ?? []).map((claim, j) => {
-      if (claimDigest(claim.salt, claim.form) !== credential.digests[j]) throw new EyemindError(`Veil: claim ${j + 1} of ${credential.issuer} does not match its digest`);
-      const clear = termOf(claim.claim), form = termOf(claim.form);
-      for (const { position, value, blinding } of claim.openings) {
-        const C = form.args[position];
-        if (!isCommitment(C) || commit(BigInt(value), decodeScalar(blinding)).encode() !== C.args[0]) {
-          throw new EyemindError(`Veil: claim ${j + 1} of ${credential.issuer} does not open its commitment`);
-        }
-      }
-      return { credential: c, index: j, clear, form, claim };
+    checkCredential(credential);
+    check(Array.isArray(credential.claims) && credential.digests.length === credential.claims.length, 'expected a complete credential');
+    return credential.claims.map((claim, index) => {
+      const clear = openClaim(credential, claim, index, `claim ${index + 1}`);
+      check(!hasCommitment(clear) && Array.isArray(claim.openings) && text(clear) === claim.claim, 'claim differs from its signed form');
+      return { credential: c, index, clear, form: readTerm(claim.form), claim };
     });
   });
 }
 
-function termOf(source) {
-  const { term } = new Parser(new Reader(`${source}.`, 'claim').tokens(), 'claim').statement();
-  return term;
-}
-
-// Every proof of a goal from the rules and the holder's claims, each a tree
-// of { kind: 'claim', fact }, { kind: 'rule', rule, children } and
-// { kind: 'compare' } nodes, found with the claims' clear values.
-function* solve(goal, s, depth, rules, facts) {
-  if (depth > MAX_DEPTH) return;
-  const g = resolve(goal, s);
-  if (g instanceof Struct && COMPARISONS.has(g.name) && g.args.length === 2) {
-    const [a, b] = g.args, op = COMPARISONS.get(g.name);
-    if (typeof a === 'bigint' && typeof b === 'bigint' && { lt: a < b, le: a <= b, gt: a > b, ge: a >= b }[op]) yield [s, { kind: 'compare' }];
-    return;
-  }
-  for (const fact of facts) {
-    const t = unify(g, fact.clear, s);
-    if (t) yield [t, { kind: 'claim', fact }];
-  }
-  for (const [i, rule] of rules.entries()) {
-    const names = new Map(), head = rename(rule.head, names), body = rule.body.map((b) => rename(b, names));
-    const t = unify(g, head, s);
-    if (t) for (const [u, children] of solveAll(body, t, depth + 1, rules, facts)) yield [u, { kind: 'rule', rule: i, children }];
-  }
-}
-function* solveAll(goals, s, depth, rules, facts) {
-  if (!goals.length) { yield [s, []]; return; }
-  for (const [t, node] of solve(goals[0], s, depth, rules, facts)) {
-    for (const [u, rest] of solveAll(goals.slice(1), t, depth, rules, facts)) yield [u, [node, ...rest]];
+// Keep the bounded search of the disclosure profile. A branch beyond
+// its depth contributes no candidate, even if other clauses can succeed.
+class HolderSolver extends Solver {
+  attempt(frame, env, choices, force) {
+    if (frame.depth > MAX_DEPTH) return null;
+    return super.attempt(frame, env, choices, force);
   }
 }
 
-// A proof tree as a presentation's claims, steps and root, children first.
-function flatten(tree) {
+// Input claims precede the public clauses in the holder's private program.
+function flatten(tree, facts) {
   const claims = [], steps = [];
   const ref = (node) => {
-    if (node.kind === 'compare') return 'compare';
-    if (node.kind === 'claim') {
-      let i = claims.indexOf(node.fact);
-      if (i < 0) i = claims.push(node.fact) - 1;
+    if (node.by === 'builtin') return 'compare';
+    check(isTerm(node.by, 'clause', 1), 'unsupported evidence in a disclosure');
+    const index = Number(node.by.args[0]) - 1;
+    if (index < facts.length) {
+      const fact = facts[index];
+      let i = claims.indexOf(fact);
+      if (i < 0) i = claims.push(fact) - 1;
       return { claim: i };
     }
     const body = node.children.map(ref);
-    return { step: steps.push({ rule: node.rule, body }) - 1 };
+    return { step: steps.push({ rule: index - facts.length, body }) - 1 };
   };
   return { claims, steps, root: ref(tree) };
 }
 
-// The policy of a holder: the predicates never revealed, and never used.
-function readPolicy(sections, file) {
-  const policy = { hide: new Set(), avoid: new Set() };
-  for (const { text: line, line: at } of sections.get('policy')?.lines ?? []) {
-    const rule = /^never (reveal|use) (.+?)\.?$/.exec(line);
-    if (!rule) fail(file, at, `a policy line is "never reveal PREDICATE, ..." or "never use PREDICATE, ..."`);
-    for (const name of rule[2].split(',').map((n) => n.trim())) {
-      if (!/^[a-z][A-Za-z0-9_]*$/.test(name)) fail(file, at, `"${name}" is not a predicate name`);
-      policy[rule[1] === 'reveal' ? 'hide' : 'avoid'].add(name);
-    }
+function* proofTrees(solver, goal) {
+  let count = 0;
+  for (const [, [tree]] of solver.solve([goal])) {
+    yield tree;
+    if (++count === MAX_PROOFS) break;
   }
-  return policy;
 }
 
-// The holder's presentation of a disclosed goal: the proof the policy allows
-// that discloses least, with a report of every proof considered.
-function present(sections, file, io, given) {
-  const ruleSet = readRules(sections, file);
-  if (!ruleSet) fail(file, 1, 'a holder document has a rules: section');
-  const disclosed = statements(sections.get('disclose'), file);
-  if (disclosed.length !== 1 || !ground(disclosed[0].term)) fail(file, sections.get('disclose').line, 'disclose: names one ground goal');
-  const goal = disclosed[0].term;
-  const nonce = single(sections, 'nonce', file, { quoted: true }) ?? '';
-  const policy = readPolicy(sections, file);
-  // A credential is read from the inputs of the run, or else from its file,
-  // relative to the document.
-  const credentials = (sections.get('credentials')?.lines ?? []).flatMap(({ text: names, line }) => names.split(/[\s,]+/).filter(Boolean).map((name) => {
-    const dir = String(file).includes('/') ? String(file).slice(0, String(file).lastIndexOf('/') + 1) : '';
-    const supplied = [...given].find(([path]) => path === dir + name || path === name || path.endsWith(`/${name}`))?.[1];
-    if (supplied === undefined && !io?.readFile) fail(file, line, `reading the credential ${name} needs file access; give it as an input`);
-    try { return JSON.parse(supplied ?? io.readFile(dir + name)); } catch (error) { return fail(file, line, `cannot read the credential ${name}: ${error.message}`); }
-  }));
+function present({ rules, hash, goal, nonce }, credentials, policy, options) {
   const facts = holderFacts(credentials);
-  const report = [`% Veil: disclosing ${text(goal)}`], candidates = [];
-  let n = 0;
-  for (const [, tree] of solve(goal, new Map(), 0, ruleSet.rules, facts)) {
-    if (++n > MAX_PROOFS) break;
-    const plan = flatten(tree), label = `proof ${n}`;
-    const avoided = plan.claims.find((fact) => policy.avoid.has(predicate(fact.clear)));
-    if (avoided) { report.push(`% ${label}: not allowed; it uses ${text(avoided.clear)}, and the policy never uses ${predicate(avoided.clear)}`); continue; }
-    const bare = plan.claims.find((fact) => policy.hide.has(predicate(fact.clear)) && !fact.claim.openings.length);
-    if (bare) { report.push(`% ${label}: not allowed; ${text(bare.clear)} has no integer to hide, and the policy never reveals ${predicate(bare.clear)}`); continue; }
-    const hidden = plan.claims.map((fact) => policy.hide.has(predicate(fact.clear)));
+  const program = new Program([...facts.map((f) => new Source('fact', f.clear, [])), ...rules]);
+  const solver = new HolderSolver(program, { ...options, proof: true });
+  let best;
+  for (const tree of proofTrees(solver, goal)) {
+    const plan = flatten(tree, facts);
+    if (plan.claims.some((f) => policy.avoid.has(predicate(f.clear)))) continue;
+    const hidden = plan.claims.map((f) => policy.hide.has(predicate(f.clear)));
+    if (plan.claims.some((f, i) => hidden[i] && !f.claim.openings.length)) continue;
     const views = plan.claims.map((fact, i) => hidden[i] ? fact.form : fact.clear);
     let derived;
     try {
-      derived = derive(ruleSet.rules, plan.steps, plan.root, views);
+      derived = derive(rules, plan.steps, plan.root, views);
     } catch (error) {
-      report.push(`% ${label}: not allowed; with ${plan.claims.filter((_, i) => hidden[i]).map((f) => predicate(f.clear)).join(', ')} hidden, ${error.message}`);
+      if (!(error instanceof EyemindError)) throw error;
       continue;
     }
-    const issuers = plan.claims.map((fact) => credentials[fact.credential].issuer);
-    const learned = leakage(derived.conclusion, views, issuers, derived.needs);
-    report.push(`% ${label}: allowed; a verifier learns ${learned.length - 1} thing${learned.length === 2 ? '' : 's'} besides the conclusion`);
-    candidates.push({ plan, hidden, derived, learned, label });
+    if (text(derived.conclusion) !== text(goal)) continue;
+    const score = views.length + derived.needs.length;
+    if (!best || score < best.score) best = { plan, hidden, derived, score };
   }
-  if (!n) report.push('% no proof of the goal follows from the rules and the credentials');
-  if (!candidates.length) throw new EyemindError(`${file}: Veil: no proof of ${text(goal)} is allowed by the policy\n${report.join('\n')}`);
-  const best = candidates.reduce((a, b) => b.learned.length < a.learned.length ? b : a);
-  report.push(`% presenting ${best.label}; a verifier learns:`, ...best.learned.map((line) => `%   ${line}`));
+  check(best, `no proof of ${text(goal)} is allowed by the policy`);
   // The used credentials, without the holder's secrets, and the claims as a
   // verifier sees them: hidden ones as committed forms, revealed ones opened.
   const used = [...new Set(best.plan.claims.map((fact) => fact.credential))];
   const comparisons = best.derived.needs.map(({ op, commitment, bound }) => {
     const owner = best.plan.claims.find((fact) => fact.claim.openings.some((o) => commit(BigInt(o.value), decodeScalar(o.blinding)).encode() === commitment));
     const opening = owner.claim.openings.find((o) => commit(BigInt(o.value), decodeScalar(o.blinding)).encode() === commitment);
-    return proveComparison(op, BigInt(opening.value), decodeScalar(opening.blinding), bound, context(nonce, ruleSet.hash, commitment));
+    return proveComparison(op, BigInt(opening.value), decodeScalar(opening.blinding), bound, context(nonce, hash, commitment));
   });
   return {
     '@type': 'VeilPresentation',
     conclusion: text(best.derived.conclusion),
-    rules: ruleSet.hash,
+    rules: hash,
     nonce,
-    credentials: used.map((c) => { const { claims, ...shown_ } = credentials[c]; return shown_; }),
+    credentials: used.map((c) => {
+      const { issuer, key, holder, digests, signature: { r, s } } = credentials[c];
+      return { '@type': 'VeilCredential', issuer, key, holder, digests, signature: { r, s } };
+    }),
     claims: best.plan.claims.map((fact, i) => ({
       credential: used.indexOf(fact.credential), index: fact.index, salt: fact.claim.salt, form: fact.claim.form,
-      ...(best.hidden[i] ? {} : { openings: fact.claim.openings }),
+      ...(best.hidden[i] ? {} : { openings: fact.claim.openings.map(({ position, value, blinding }) => ({ position, value, blinding })) }),
     })),
     steps: best.plan.steps,
     root: best.plan.root,
     comparisons,
-    report,
   };
 }
 
 // ------------------------------------------------------------ Verifying
 
-// The issuers a verifier trusts: "NAME KEY for PREDICATE, ...", or without
-// "for ..." for every predicate.
-function readTrust(sections, file) {
-  const trust = new Map();
-  for (const { text: line, line: at } of sections.get('trust').lines) {
-    const entry = /^([a-z][a-z0-9_-]*)\s+([0-9a-f]{64})(?:\s+for\s+(.+?))?\.?$/.exec(line);
-    if (!entry) fail(file, at, 'a trust line is "ISSUER KEY for PREDICATE, ...", with the issuer\'s public key in hex');
-    trust.set(entry[1], { key: entry[2], predicates: entry[3] ? new Set(entry[3].split(',').map((p) => p.trim())) : null });
-  }
-  return trust;
-}
-
-// Check a presentation against the verifier's rules, trust and nonce:
-// { valid, lines }, never searching for a proof the presentation lacks.
-export function verifyPresentation(sections, file, document) {
-  // A mistake in the verifier's own document is an error, not a verdict.
-  const ruleSet = readRules(sections, file);
-  if (!ruleSet) fail(file, 1, 'a verifier document has a rules: section');
-  const trust = readTrust(sections, file);
-  const nonce = single(sections, 'nonce', file, { quoted: true }) ?? '';
+function verifyPresentation({ rules, hash, nonce, goal }, trust, document) {
   const lines = [];
   try {
     let p;
     try { p = JSON.parse(document); } catch { throw new EyemindError('the presentation is not JSON'); }
     if (p?.['@type'] !== 'VeilPresentation') throw new EyemindError('the document is not a Veil presentation');
-    if (p.rules !== ruleSet.hash) throw new EyemindError('the presentation was made under other rules');
+    if (p.rules !== hash) throw new EyemindError('the presentation was made under other rules');
     if (p.nonce !== nonce) throw new EyemindError(`the presentation answers the nonce "${p.nonce}", not "${nonce}"`);
-    const credentials = p.credentials ?? [];
+    check([p.credentials, p.claims, p.steps, p.comparisons].every(Array.isArray), 'malformed presentation arrays');
+    const credentials = p.credentials;
     credentials.forEach((credential) => {
       const trusted = trust.get(credential.issuer);
       if (!trusted) throw new EyemindError(`the issuer ${credential.issuer} is not trusted`);
       if (trusted.key !== credential.key) throw new EyemindError(`the credential of ${credential.issuer} is signed with another key than the trusted one`);
-      if (!verify(credential.key, signed(credential), credential.signature)) throw new EyemindError(`the credential of ${credential.issuer} has no valid signature`);
+      checkCredential(credential);
     });
     const issuers = [];
-    const views = (p.claims ?? []).map((claim, i) => {
+    const views = p.claims.map((claim, i) => {
       const credential = credentials[claim.credential];
-      if (!credential || claimDigest(claim.salt, claim.form) !== credential.digests[claim.index]) throw new EyemindError(`claim ${i + 1} is not one its credential signs`);
-      const form = termOf(claim.form);
-      if (!(form instanceof Struct) || form.args[0] !== credential.holder) throw new EyemindError(`claim ${i + 1} is not about the credential's holder`);
+      check(Number.isInteger(claim.credential) && credential, `claim ${i + 1} has no credential`);
+      const form = openClaim(credential, claim, claim.index, `claim ${i + 1}`);
       const allowed = trust.get(credential.issuer).predicates;
       if (allowed && !allowed.has(form.name)) throw new EyemindError(`${credential.issuer} is not trusted for ${form.name}`);
       issuers.push(credential.issuer);
-      if (!claim.openings) return form;
-      const args = [...form.args];
-      for (const { position, value, blinding } of claim.openings) {
-        if (!isCommitment(args[position]) || commit(BigInt(value), decodeScalar(blinding)).encode() !== args[position].args[0]) throw new EyemindError(`claim ${i + 1} does not open its commitment`);
-        args[position] = BigInt(value);
-      }
-      if (args.some(isCommitment)) throw new EyemindError(`claim ${i + 1} opens only some of its commitments`);
-      return new Struct(form.name, args);
+      return form;
     });
-    const { conclusion, needs } = derive(ruleSet.rules, p.steps ?? [], p.root, views);
+    const { conclusion, needs } = derive(rules, p.steps, p.root, views);
     if (text(conclusion) !== p.conclusion) throw new EyemindError(`the steps conclude ${text(conclusion)}, not ${p.conclusion}`);
-    const proofs = p.comparisons ?? [];
+    check(text(goal) === p.conclusion, `expected the query ${text(goal)}`);
+    const proofs = p.comparisons;
     if (proofs.length !== needs.length) throw new EyemindError(`the steps need ${needs.length} range proofs, and the presentation has ${proofs.length}`);
     needs.forEach(({ op, commitment, bound }, i) => {
       const proof = proofs[i];
-      if (proof.op !== op || proof.commitment !== commitment || proof.bound !== String(bound) || !verifyComparison(proof, context(nonce, ruleSet.hash, commitment))) {
+      if (proof.op !== op || proof.commitment !== commitment || proof.bound !== String(bound) || !verifyComparison(proof, context(nonce, hash, commitment))) {
         throw new EyemindError(`range proof ${i + 1} does not show that a hidden value is ${SYMBOLS[op]} ${bound}`);
       }
     });
@@ -456,30 +314,92 @@ export function verifyPresentation(sections, file, document) {
       ...leakage(conclusion, views, issuers, needs).map((line) => `%   ${line}`));
     return { valid: true, lines };
   } catch (error) {
-    if (!(error instanceof EyemindError)) throw error;
+    if (!(error instanceof EyemindError)) return { valid: false, lines: ['% Veil presentation: not checked: malformed evidence'] };
     return { valid: false, lines: [`% Veil presentation: not checked: ${error.message.replace(/^.*?Veil: /, '')}`] };
   }
 }
 
-// ------------------------------------------------------------ Loading
+function names(list, field) {
+  check(Array.isArray(list) && list.every((name) => typeof name === 'string' && name.length),
+    `${field} must be an array of predicate names`);
+  return new Set(list);
+}
 
-// A .veil document as loaded for a run: its kind, the output a run writes,
-// and, for a verifier's document, the check of a presentation.
-export function loadVeil(text, file, io = null, given = new Map()) {
-  const sections = readSections(text, file);
-  const roles = ['claims', 'disclose', 'trust'].filter((role) => sections.has(role));
-  if (roles.length !== 1) fail(file, 1, 'a Veil document has exactly one of claims: (an issuer), disclose: (a holder) and trust: (a verifier)');
-  const [role] = roles;
+function trustEntries(entries) {
+  check(Array.isArray(entries), 'a verifier needs a trust array');
+  const trust = new Map();
+  for (const entry of entries) {
+    check(typeof entry?.issuer === 'string' && typeof entry.key === 'string' && /^[0-9a-f]{64}$/.test(entry.key),
+      'each trust entry needs an issuer and a public key');
+    check(Object.keys(entry).every((field) => ['issuer', 'key', 'predicates'].includes(field)), 'unknown trust field');
+    check(!trust.has(entry.issuer), `duplicate trust entry for ${entry.issuer}`);
+    const predicates = entry.predicates === undefined ? null : names(entry.predicates, 'predicates');
+    trust.set(entry.issuer, { key: entry.key, predicates });
+  }
+  return trust;
+}
+
+// A verifier must check the actual LS question. A projected query would
+// introduce private compiler clauses, which are outside this profile.
+function question(program, nonce) {
+  check(typeof nonce === 'string', 'nonce must be a string');
+  const queries = program.clauses.filter((clause) => clause.forward);
+  check(queries.length === 1 && queries[0].head === 'true' && queries[0].body.length === 1 &&
+    isGroundFact(queries[0].body[0]), 'use one Query with the same ground call in "and" and "then"');
+  const goal = queries[0].body[0];
+  const rules = program.clauses.filter((clause) => !clause.forward)
+    .map(({ head, body, line }) => new Source(body.length ? 'backward' : 'fact', head, body, line));
+  check(!hasCommitment(goal), 'a query cannot contain a commitment');
+  for (const { head, body, line } of rules) {
+    check(!hasCommitment(head) && (body.length || isGround(head)), `statement ${line} needs a public rule or a ground Fact`);
+    for (const literal of body) {
+      check(isCallable(literal) && !hasCommitment(literal) && (comparison(literal) ||
+        ![PRIMITIVE_KEYS, CONTROL_KEYS, RESERVED_KEYS].some((set) => set.has(key(literal)))),
+      `statement ${line} supports only logical calls and lt, le, gt or ge comparisons`);
+    }
+  }
+  return { goal, rules, hash: ruleHash(rules), nonce };
+}
+
+const FIELDS = {
+  issuer: ['issuer', 'seed'],
+  holder: ['nonce', 'neverUse', 'neverReveal'],
+  verifier: ['nonce', 'trust'],
+};
+
+export function loadVeil(program, config, inputs = [], file = '<program>') {
+  check(program instanceof Program && program.sources.every(({ kind }) => ['fact', 'backward', 'query'].includes(kind)),
+    'use only facts, backward rules and a query');
+  const role = config?.role;
+  check(typeof role === 'string' && Object.hasOwn(FIELDS, role), `${file}: veil.role must be issuer, holder or verifier`);
+  for (const field of Object.keys(config)) {
+    check(field === 'role' || FIELDS[role].includes(field), `${file}: unknown ${role} field ${field}`);
+  }
+  check(role === 'holder' || !inputs.length, 'only a holder takes credential inputs');
+  const request = role === 'issuer' ? null : question(program, config.nonce === undefined ? '' : config.nonce);
+  const trust = role === 'verifier' ? trustEntries(config.trust) : null;
   return {
-    kind: 'veil', role,
-    output: () => {
-      if (role === 'trust') throw new EyemindError(`${file}: Veil: a verifier's document checks a presentation; give it with --check-proof PRESENTATION`);
-      return `${JSON.stringify(role === 'claims' ? issue(sections, file) : present(sections, file, io, given), null, 2)}\n`;
+    output(options = {}) {
+      check(role !== 'verifier', 'a verifier needs --check-proof PRESENTATION');
+      if (role === 'issuer') return JSON.stringify(issue(program.sources, config), null, 2) + '\n';
+      const policy = { avoid: names(config.neverUse === undefined ? [] : config.neverUse, 'neverUse'),
+        hide: names(config.neverReveal === undefined ? [] : config.neverReveal, 'neverReveal') };
+      const credentials = inputs.map(([source, name]) => {
+        try { return JSON.parse(source); } catch { throw new EyemindError(`Veil: invalid JSON credential ${name}`); }
+      });
+      const presentation = present(request, credentials, policy, options);
+      const output = JSON.stringify(presentation, null, 2) + '\n';
+      // Check the serialized evidence before returning it. The recipient
+      // still has to establish trust in the keys independently.
+      const keys = new Map(presentation.credentials.map(({ issuer, key }) => [issuer, { key }]));
+      const checked = verifyPresentation(request, keys, output);
+      check(checked.valid, checked.lines[0]);
+      return output;
     },
-    verify: (document) => {
-      if (role !== 'trust') throw new EyemindError(`${file}: Veil: --check-proof checks a presentation against a verifier's document, with a trust: section`);
-      const { valid, lines } = verifyPresentation(sections, file, document);
-      return { valid, text: `${lines.join('\n')}\n` };
+    verify(document) {
+      check(role === 'verifier', '--check-proof requires a verifier program');
+      const { valid, lines } = verifyPresentation(request, trust, document);
+      return { valid, text: lines.join('\n') + '\n' };
     },
   };
 }

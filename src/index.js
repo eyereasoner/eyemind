@@ -15,6 +15,7 @@ export { readTerm, readTerms } from './reader.js';
 export { EyemindError, Struct, Var } from './terms.js';
 export { write } from './writer.js';
 export { RdfMessageReader, parseRdfMessages, writeRdfMessages } from './messages.js';
+export { loadVeil } from './veil.js';
 export { compileLe } from './le.js';
 export { writeLe } from './le-answers.js';
 export { compilePl, writePl } from './pl.js';

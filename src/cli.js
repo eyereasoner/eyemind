@@ -29,7 +29,7 @@ Input formats
   Logic Script (LS) files use JSON-LD with type Program.
   Files and URLs use the extension. URLs without one use the media type.
 
-  .jsonld                 Logic Script or RDF
+  .jsonld                 Logic Script (including Veil) or RDF
   .yamlld                 YAML-LD (multiple documents form a message log)
   .cborld, .cbor          CBOR-LD
   .ttl, .trig, .nt, .nq   Turtle, TriG, N-Triples, N-Quads
@@ -39,7 +39,6 @@ Input formats
   .n3, .srl               Notation3, SPARQL RL
   .rq, .ru                SPARQL query, SPARQL Update (writes TriG)
   .le, .pl                Logical English, Prolog
-  .veil                   Sign claims, present them or check a presentation
 
 Proofs and checks
   -p, --proof             Print a proof of the conclusions
@@ -47,7 +46,7 @@ Proofs and checks
       --check-proof FILE  Check a proof and print answers and verdict
                           Accepts text, JSON-LD and CBOR-LD proofs
                           Use - to read the proof from stdin
-                          With a .veil verifier, check a presentation
+                          Check a Veil presentation with an LS verifier
       --json              Write the check report as JSON
 
 Questions and explanations
@@ -448,18 +447,18 @@ export function main(argv, io, { load = loadInputs } = {}) {
       for (const { file, line, message } of loaded.warnings) stderr(`eyemind: warning: ${file}:${line}: ${message}\n`);
       return 0;
     }
-    // A Veil document writes a credential or a presentation, or with
+    // An LS program with Veil writes a credential or a presentation, or with
     // --check-proof checks a presentation against a verifier's document.
-    if (loaded.kind === 'veil') {
+    if (loaded.veil) {
       if (options.proof || proveAndCheck || printProgram || unused || goals.length || explain || stats || all || format !== null) {
-        throw new UsageError('a Veil document writes a credential or a presentation, or checks one with --check-proof; reasoning and output options do not apply');
+        throw new UsageError('an LS program with Veil writes a credential or a presentation, or checks one with --check-proof; reasoning and output options do not apply');
       }
       if (proofFile !== null) {
-        const checked = loaded.verify(document);
+        const checked = loaded.veil.verify(document);
         stdout(checked.text);
         return checked.valid ? 0 : 2;
       }
-      stdout(loaded.output());
+      stdout(loaded.veil.output(options));
       return 0;
     }
     if (loaded.kind === 'sparql-update') {

@@ -1,5 +1,6 @@
 // Deck claims are checked against the saved artifacts; the corpus tests
 // independently reproduce those artifacts and check their proofs.
+import { executeMemory } from '../ls-conformance/memory.js';
 import { readFileSync } from 'node:fs';
 import { basename, isAbsolute, join } from 'node:path';
 import { checkProof, lsJsonToProof, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
@@ -490,6 +491,23 @@ for (const entry of MANIFEST) {
   // A deck for a Logic Script file shows the answers the program writes.
   const jsonld = sourceFiles(entry).filter((file) => file.endsWith('.jsonld'));
   if (sourceFiles(entry).some((file) => /^[^/]+\.jsonld$/.test(file))) tests[`${name} deck quotes its program as written`] = () => {
+    if (entry.output === 'json') {
+      // A disclosure deck also quotes the issuer and verifier programs.
+      const [issuer, holder, verifier] = blocks(deck(name), 'json').filter((block) => block.trim().startsWith('{'));
+      assert.deepEqual(JSON.parse(holder), JSON.parse(read(jsonld[0])));
+      const files = { 'issuer.jsonld': issuer, 'holder.jsonld': holder, 'city.jsonld': verifier };
+      const run = (args) => {
+        const [code, output, error] = executeMemory({ files, args });
+        assert.equal(code, 0, error || output);
+        return output;
+      };
+      files['credential.json'] = run('issuer.jsonld');
+      assert.equal(files['credential.json'], read(`data/${name}.json`));
+      files['presentation.json'] = run('holder.jsonld credential.json');
+      assert.equal(files['presentation.json'], read(`output/${name}.json`));
+      assert.equal(run('--check-proof presentation.json city.jsonld').trim(), blocks(deck(name), 'text')[0].trim());
+      return;
+    }
     checkQuotes(name, deck(name), jsonld.map((file) => read(file)).join('\n'));
   };
 

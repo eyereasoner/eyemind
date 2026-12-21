@@ -1,7 +1,7 @@
 {
   "@type": "VeilPresentation",
-  "conclusion": "eligible(ana)",
-  "rules": "52f06e3d73754110732058c67ff89942cdfd7811254705ba4bbb127518ca5091",
+  "conclusion": "eligible('ana')",
+  "rules": "98203ad352b64bd01268fdead5d31e2a5355fa7d7eaff507e645e47b922881df",
   "nonce": "city-hall-2026-12-21",
   "credentials": [
     {
@@ -10,13 +10,13 @@
       "key": "59dc0a1bd2eea962c25c24aee1ac2736f47485721dc188079b0f1f82372e936d",
       "holder": "ana",
       "digests": [
-        "3f291c6d2918a57a72047326335b88b6a86cdc04d3652833562ac37ddcb27e02",
-        "19cf056cee9318a0eeb4f6d898593fa0603bdef5b966319de9491b89c30d6cbd",
-        "2cc2b7e178b5b4b8d4510c9041bfa9d46929bc165567abb0adcca3697fe90705"
+        "e3829d43cacb75aa7de22aeb0a791584f7e1be82bbbfc447b54616784a52fd4a",
+        "330db1b260f072fbdb1a27be4ed33563c31c928d89a86b4b469b921309676cf7",
+        "1434c8fbf96b819014d0ca6cf64b3512a86d9dac88dd348e41e33447cd5976c9"
       ],
       "signature": {
-        "r": "73ec82f190d2ec01371ac43d404ba4ff63a93578ef374c2afcf16eba12072fad",
-        "s": "05d6a0c1d9b17af3d3c1e9c19970ab0daecf64379740649a7b8205a09bdd4ea8"
+        "r": "f1787db5cc99f98eff75ede754f98fab388a4bc4001686e8e26c2b42d82d4370",
+        "s": "0710c7b4a2f59117ebf70264e1a97aaaf1031e8db0b9844c2a57e4b777005f42"
       }
     }
   ],
@@ -24,15 +24,15 @@
     {
       "credential": 0,
       "index": 1,
-      "salt": "5c3d794272000434404edca06f8fd065",
-      "form": "resident(ana, belgium)",
+      "salt": "6ccc52985fb235c1b74666e5517e8eaa",
+      "form": "resident('ana', 'belgium')",
       "openings": []
     },
     {
       "credential": 0,
       "index": 0,
-      "salt": "c8c31b5ddb4131f2c5bb482ca56283e9",
-      "form": "income(ana, 'veil:commitment'('23a976921069f326bafcc03dd0c214ec015bdd90d6b067cb98b103037b8eeb7c'))"
+      "salt": "c4df9074d077cc2f99109f4e11ab948e",
+      "form": "income('ana', struct('veil:commitment', '1e2eb4d6560fc262e3c25ef5f5324240302b274c094eefdec6297cffd505ed18'))"
     }
   ],
   "steps": [
@@ -56,254 +56,244 @@
     {
       "op": "lt",
       "bound": "35000",
-      "commitment": "23a976921069f326bafcc03dd0c214ec015bdd90d6b067cb98b103037b8eeb7c",
+      "commitment": "1e2eb4d6560fc262e3c25ef5f5324240302b274c094eefdec6297cffd505ed18",
       "value": {
-        "commitment": "23a976921069f326bafcc03dd0c214ec015bdd90d6b067cb98b103037b8eeb7c",
+        "commitment": "1e2eb4d6560fc262e3c25ef5f5324240302b274c094eefdec6297cffd505ed18",
         "bits": 16,
         "proofs": [
           {
-            "commitment": "90fce937c702ca7b2bca07017d26b27f8ac6017af14ba49fc700fbc10fe6bdc7",
-            "c0": "0a5f3c47646df4f604859aa520f847d66d5827b80a57a6858f4da7af1b012fc4",
-            "c1": "0f6e2a84f41d73bbaeeca858a1c52d00ac92980b12489f2da237f927ef3b83ad",
-            "z0": "0b42789795f38cbe6fbfc996cdc15d31d69b08ce03c7f4247fd14534dc54732f",
-            "z1": "05e79a79c22c3aa196460a4407a7f50b04e2db442cfed45809628c966b02e1e0"
+            "commitment": "3bb22003d8ebb1bf08f85298b838c90ab83f785c867d9a73ec5f8caec96281ec",
+            "c0": "07f46ee7ba6214abf47fdfa2f1f7ef3bfa4727888a094afa22d89bb35ea28695",
+            "c1": "06a8bab52deafec480592a9efc2759a707a203dd1ec18431e28d32c8b17d3942",
+            "z0": "0f28573622d7bfe331f837f45477d1a657e5117f68fc682d62176862e62d5dc4",
+            "z1": "06107bf2cacc53a5cbcc8ef8c8b105912da591090686e7de0b2252997ee2c2c2"
           },
           {
-            "commitment": "5f757594ddacd82ee144ad2530dd5e1ced790370b22db93500d944c0ebc5f724",
-            "c0": "0a78dadeeb4a4449f0f96d5cf5f60429ff846d477b00a9a544d96e69173c7e49",
-            "c1": "0054b6ea075e25ea6193d82ef68bb1ed2b54bbe9976beeb5a41555ad5663d1a3",
-            "z0": "0c3bea8add073eb4474f368d004f0f34410092fcf3d61b363479bf177659b807",
-            "z1": "066122a34e0d5f60e0c377fecb151c122a8f417e00fd52c9394df5ef41c17597"
+            "commitment": "85a41591eb0192ef4dfdf9f45682904be60ffedcd7e9a0e9e1624e492b51b77e",
+            "c0": "0f2e1d46ae7565ea7597460b01b294fd36cba6dfa237ca7edab514923cfe92cc",
+            "c1": "0c75ecac83889b5337dca9c350b0cd9c8d2ecacf70005f17dad9430ea137515c",
+            "z0": "0670973c511c04b27d8268fd4d79f5b70366f40d36eab4d89d81ab71825cf5f7",
+            "z1": "0dc13cae565e66dc8c0444854568f2394b6047d42789bd576769ce339f2bce72"
           },
           {
-            "commitment": "980aee4c576709cf41cf16a26871dfba84a53ccb9f9c63947afcfe26051261ee",
-            "c0": "0ffbebe89130251a171b8c6cf690235ad5ac79f8c7b058c9d55e65f6461d042d",
-            "c1": "09fb1e1982b4131a451cce10010757b354a06ed20ab7f3d439566a0644c10d43",
-            "z0": "0a0d20a41ff034a42be70d59895a8bd87c90e032ee1cfcc12e3b61434a7ec2fd",
-            "z1": "0248ba93c08734cc840555aee14f6f166dbb437dd9574f4c5c356fbb9bd7e3d0"
+            "commitment": "f8d800bb79e513fecb99ddce110680fc481394d08cc7668a15c1bf6be7013516",
+            "c0": "0501c4ea2f616735c9e2e1c4115f685c3f080a568a1f034fdaf253e1c0dd52ca",
+            "c1": "052da913e0c9cc80975092c2c73b33714c45af70637ee81a23fdc6b75892781a",
+            "z0": "03918a788843f181cade446337d3abd3e820bbba9314e074423a4b47720edef6",
+            "z1": "0561ee86339c25b07ce6268db82b61cf1589b9b9c9be2511bc7991dad9eb53c6"
           },
           {
-            "commitment": "5244a51a0bf4bb2eb8dab8fab8eb3adc5e538d0c734c1e1658a02e24c553c6f1",
-            "c0": "0ce6bcc97cbb55a7315f7bc5bee779afa1b7b58e0f290feeb5ec437a2150d241",
-            "c1": "0c2cf0a1a44e986b454a43fcdb6e931c1ca78dfcecc2feae6dbb1d4b99b38594",
-            "z0": "0d26417cb650839a80d371dbb7f889f0ae38d5b1e8780b2c8dfaf8394f82a2ec",
-            "z1": "0b2ae06cda17a35ad67f1e98a5c505bc75c01dbfb23915a7b24460b55cefbccf"
+            "commitment": "6c95d8a2f0f6b7540e04e9cee30af56dc99f475802d7820b5434f2ec53083cdd",
+            "c0": "0bba10e23745232e3771f3fd16c7a9832132a0304e1b3c93d07f8a349aefc092",
+            "c1": "0f1fb91cfcb337444b99ea15f0ff0065b1f2160de52a78be6ac3ae9fbe49f0d2",
+            "z0": "0b261a32a235c49b9ca5842ed9150c86f3a4ce61f299cda161bef9400d51656f",
+            "z1": "010dc782ca05843ec0391887fbbcea510dda2d5140985ff85fdb1280e865ca69"
           },
           {
-            "commitment": "0cdc3e2aa66ea62e64566115b100b2cd0293397f3e644b6424021574bfb84f64",
-            "c0": "0148d44c588ffb87817ab6798820156e6b20b87b6cee0bb249d24768934599fe",
-            "c1": "015fcfeb2b9d6bfea9669619a045b13e03d496ab4d12b86401062817a6f306a6",
-            "z0": "0f0bd36299b01fbc5b7ce4df6649c09253c3da40b8d2d724c3d89f72ca498119",
-            "z1": "035706039b646e1513d4ac614b6c3bc0de74bf3f4a0183de7620ff843cfb77f5"
+            "commitment": "a6e889a2f6382ccf0624444df070eb4227550a7e221ca8ac9c7c49c3d38ba4a1",
+            "c0": "0a46e124d5e5dcc53d335c417891fc1a4d25ab501335b9125e6582c99d549a04",
+            "c1": "0774fa3c165890c6285f840a682f533ba4cc52776d04ab58f482eef059173893",
+            "z0": "0c37f40798528ab76b7eed240d31d517331db6a050c183410a06b3ad6c6fb673",
+            "z1": "0ec1b111bf9150ab2963ec53376d9814fa2559a0329a247cad1356f382b83c1b"
           },
           {
-            "commitment": "23b6a30ab79146a530b0bdc6327180896f9357322b88452f4b7d3f934c2b14a5",
-            "c0": "0f47cb08c115cb150240849deca95a7149f96219b29a97b2fcf0f4c33b97a31f",
-            "c1": "00bcc58654f2864f81b56a82981c25c4224790f02645d4a053b462e18c191ddf",
-            "z0": "0c3a5bbae1cc8ba8f6951f464641a57f63079bb6995fb5f9f924784931b6d0ba",
-            "z1": "0999d7d8e89c92832b4b2737656a4d7c5abbd85f735c122888604844506b5208"
+            "commitment": "15a07cd37a9822ec13b1da628b2e37557447d2cd777abb56d49a113107a4ab10",
+            "c0": "0256357652b55c983b7adc532aa8fb6de2afb77cc78de365912c13032e16f8ce",
+            "c1": "001ac8800cc330c5fa386a0a4fee102f6fa9044732461024d249bc4955ed589e",
+            "z0": "0eb3fed4ea4da583d3ac83f77858e5149ec565be0156b2d792d733c3e2b74384",
+            "z1": "0c14191ccff73b875d70767cc2953a3ba72255fe24fe919a242dda3d954fe605"
           },
           {
-            "commitment": "dca112336160fe3bc3b4f9de9b7df69156d497f962eaec6d48b0fac58b7e95f2",
-            "c0": "0055952dd214b4737958d6f494d24ef383871587d876544538511b2eb9b02f5c",
-            "c1": "02fa9529f08ea406bd9be363e618f267ae9696787ef073b9dd97a71346f342eb",
-            "z0": "0b33640623be34056e68816ae3d38f0f217d6a518fbb8f9cf82fb864de9bb144",
-            "z1": "068fbd783c704fb41cfd81b30e233f1aa911f637d5dc6a19f09c33d2ed4836e9"
+            "commitment": "92a53c522243ffb04b2c71dba5fdb1898b202eb80bd06e1545fd70aacc4f47fd",
+            "c0": "031e52c7b4268c59b088a55d5005c9f6e8647f2a9d257b311b78ede6b8c7d431",
+            "c1": "0e803580275815845bc913165f778d00d7af5aed1c342d15701ebf621cc1518e",
+            "z0": "075db3d8bb495e44a4df74fe5498b43409af71a04046901d77014fdc73ebe503",
+            "z1": "0eaa115a34a916f8d49f5c9f29ba83b545b793bc490801dc4af7051aaffd7c1a"
           },
           {
-            "commitment": "bc02a6772eac35b6c7ee0396c0e3f720801e2048249a54a155e862cf1e0c676a",
-            "c0": "0d945ba27e751fbb7ef211ae051509a81c00a9f320737edd5e4893fb78a9923f",
-            "c1": "093666fe8ffc44f56bad032b71e66465f21d329f1c928e85553dd506b777d10c",
-            "z0": "0074865f44a08428fb99c1c494d37c91779ea120c93d509bc083f5d088454dcb",
-            "z1": "0349f2cfe6a6a2805a4ea24c894b6ebf6aba69e99364860fec96877119923016"
+            "commitment": "7f5485c262c713230550bda82058b6cea388a668252e2550676e2c1a5477d75c",
+            "c0": "0cc9ba54b2d04ccc08864fa04e4dfcb7cb5abb1ab164ef48aac3655c10e7a465",
+            "c1": "0c8ed4969dc2460f3acd118c31f9aa446d3012f92f7b0c6debafce7f7727c8eb",
+            "z0": "017a474da598e34048e635e111126814edbfe55bc9de8c509e664342da363971",
+            "z1": "01a59c01db801f32398ca77934b4ea91bb32300a45dd0eac5f62acdf8ab65adc"
           },
           {
-            "commitment": "f1538ac1d5d2500b76d34eba7016a63a908f9fdaf1b86dbcfb69e9dd7bddbd55",
-            "c0": "0d8d8c5e1c17c54adee9ca8bb0e8ae57cf10c80b4a844c15da2decdbb0c8d32d",
-            "c1": "064a888da0fa3497836b5aad4274e52e4988e4bc9940b0f1fd6173b98fd67602",
-            "z0": "09dd103b8de190387c9aa941d09f50a55966ca9dac199391b62bd31b888e29bb",
-            "z1": "0f2b397588e62b27f763c67d9626dbd35b59037c44967217c31ce73c8ca0d658"
+            "commitment": "813c8835c94c8fa37ffacb0cac2d58809eee157fc3b0d71312f47782701db0e3",
+            "c0": "05e3664c11decaea7b69dbc3552dff900b9c3f787e6fcdaa19fcb8b3c512171a",
+            "c1": "00c703a9a78cc7621d02262e93bc7bd1b48aca6dd95261ecd9036e439bc2275f",
+            "z0": "094781b80e01acb1f340f2d3e3c91f40fd26ceffb2bd444a17e53b8078ec9f69",
+            "z1": "01c9e0866350ed84df087d28765ccde32811bc3593635b4976833bbcccbe26a5"
           },
           {
-            "commitment": "21ec01b67a4d2f8fad678c3aee36ecc4af4546acbf23e0a1eaee4810570f7f6d",
-            "c0": "0e96767db1d5e7acb23f9c7116b7044a0ab82d386e95010a70f38a6a229cc993",
-            "c1": "006eb3f182c157121cb1520a0e06668a27d6e5d92966465b4812f3046cb987e0",
-            "z0": "0c7f1eff7fea94924fb29b71f91dd3f9107169db102b3355f6dcefdc0fba74fd",
-            "z1": "01134fc5446234843979abe2c9130e17289df71d88eb60d52164e45f2bd19203"
+            "commitment": "cabb269578a25b1242cb8a2cffed82125045e038d5b55db6f4d09d927f3c8d68",
+            "c0": "0cdba468df20dd3ada58f7d5f7e39aa219ddab3952b4898034aa5094d0b41c0d",
+            "c1": "05812881d08c5e9ff3594fb5d3077973bc36fc06e256f12385e9dbc4090745cf",
+            "z0": "0cbd2152f69c5602c405cb0ebdf1ce4782355f9c55eeee9969186fb96d4d6de5",
+            "z1": "0cc6165f0958fd50cd269d2dbb71678ec4fdae5cf9acad25bad2d6ab189c4029"
           },
           {
-            "commitment": "1b8feb52c67e025da4d8057e828e34808392cdab97d3b864a60715f8503a5753",
-            "c0": "0d3ef578f07469c38a9fe208cf77b445b89764bb5aca3ce2305eb4bc741f7fd4",
-            "c1": "0dae3931b5d55e420703dbb407b730b9f2310f4ffdea06f513abb97df67cb5ee",
-            "z0": "04a42268a8d3e4eb9e224ea499ae0cbdfde9b0a6623ef58e99bf9548f47805eb",
-            "z1": "00b3dd3400daf843f96ab8d10eb53a196fa232556ef835abb19832ae5c62d7e1"
+            "commitment": "198cb7a9e5ffa61f41cd2ad9787a4e08be528e99c91d37edd968ee1e90b41a4b",
+            "c0": "0c373a9123814c18aaec99b528a634b6ced9f343a6eb52c6dc0874581185edf9",
+            "c1": "07cc9fbc8445ef1c713bd0632cd737a9154a24a2a750f1c569933168f3413702",
+            "z0": "0cfd830bc05ca509838d80f6c41aace210a73e17190330d9ea76273cf958bcb8",
+            "z1": "04ecea4109f6d9af6f61a77713a2794e4f0cfe89f045df99cbf459f481494c19"
           },
           {
-            "commitment": "64112a0093cebce9be6e0dc28be9f8317e64052eb4c7dbbca6dd33b90d7141f1",
-            "c0": "092e2cb9380386f0de08b9b8aa1dd43e2a1708f35a96e0157be6e8916e4482b3",
-            "c1": "0b5124f3e166eeeddfad68766951d3dad29c5217586c007b9c2756f63a77e120",
-            "z0": "084c5c6c7dd060dae047051370b91f1f7e86ff4ca2f3248ae4f465d4dc1c3f66",
-            "z1": "06e4f81c0c9f3cc29cf647aa81bca38d1546f33b777efa62134433dc155a9494"
+            "commitment": "698fa69cdb000b12ae855f33f63a4d69d999acc39a54bd985344537c04841d14",
+            "c0": "0e2a67dc806a434b601215416322a4bcb49f1c8a4ef2ce5c421cd6cb100f1baa",
+            "c1": "0459a0c63a905459b85ced2470058d1acb946270442fd26dd71a73f079b33a03",
+            "z0": "09c9d61e7002b7839936141eff1235983b713f5f883dd8265e7e70fb1565f8b8",
+            "z1": "00f2dedaad1164524401a8eba5672250d1fc8098d68b5aad66ce0449ae4700b6"
           },
           {
-            "commitment": "2f53f1b4083d85a5f75918aa6fc1893b02cd13ec498530726552b54b9a36d49a",
-            "c0": "0a83a47aaaa67677998706d76250e47c08fcfe891877bb9b02583f8b20bc274a",
-            "c1": "07f0403a38b6d934fd217915d005b831c932b7d285f9e13f48ea17a27a3b894c",
-            "z0": "0328b7cbca786366d5b5c65151fc136ab5c9f9194e85346008a7c6d5ee680844",
-            "z1": "07518d9ebf682cca8b62383aa23789a6279da7a1d438251bad595be1876f904d"
+            "commitment": "d10c97bbfc7bd326a80abb65cdce65864ba788bd9e7320e67268412e4ea9fe45",
+            "c0": "07d8127b22b72f5ae0d6dd1e9c30b955369f0571ec1bbae8a6f1fc89d07d91ea",
+            "c1": "0f58a69a172729df65f60816b3231cc73f5b840c3e9ee263753a191c91c63333",
+            "z0": "0c72996f7863f0a4796310ddb62745bf4bad7bdfac341378f3a74044d3054653",
+            "z1": "098bae745aac976922f371143a414a727f76be78862990674d1ec45342031aad"
           },
           {
-            "commitment": "e266ecb9376843ac74c04da74069e7fb656950079c4e51bdff28fc037f77ea5f",
-            "c0": "0526269bc9339bc9b87c0590370a8f919e2810e6620c49dadc2f28ffd608cb3f",
-            "c1": "023e86c4c6a8356d84748a482a7dc4355a60a81b42a9d53cbbaa6af3eaa48d4a",
-            "z0": "08e4658e71b6fcf71f53d79295c57d141c41a7e051bb6a2c9e59bd8b4b6187ae",
-            "z1": "013cd9237ae8688d01ba13174913ff1c53d890a0d525a3802649b64f4b755ec2"
+            "commitment": "cbcf24f4cfc8541b87c2170473f6c8309897462f495bda2de687a46590f30b5e",
+            "c0": "053626ca62a36d5be588f457c326aeff4b3b0087e355fba18d771920399e90a2",
+            "c1": "0f3cd89804e1a602d516a03c3c0440cafac36de54d6e4dfc6f9b7781f9461632",
+            "z0": "0d746a67bacba18b43c58bbe5782172b81ec8452008c1120e73484cffb90db49",
+            "z1": "0ab300767e9fc6b00e1817594d85e0ac3b5784458350e8f0fc05c85862ccdee8"
           },
           {
-            "commitment": "b709f4f50744cec1185669e48362dd1906af7a1609e571fcf3ef94acd39a27f9",
-            "c0": "0d03ddc0ead3a1bf5126acd3661b832d12f16f31b2030381b89c15ce3c052d5d",
-            "c1": "0b3868050892cfff281cb560bf5720fd0886ad12059b5912e9a9e21390726f41",
-            "z0": "06f6d45c3afd9bba3cb8e2eeb454f1422c21c960f0d9157aead0925c86173c5c",
-            "z1": "0e85093acd9256cb57bf08e6b6be20a62c7926bcf827182e9aa4963bdbe22657"
+            "commitment": "c3842d3fc499ed34b32868c86309dabd0d3998535edb997a16d7af11cb8908ab",
+            "c0": "09cca9a0b18a72d8e5ef3889b5ee643cf88b685cc81565e100c3926615cd7469",
+            "c1": "00060275693cbb98f390ac38660063017d0ec0c3dac1d659fdebce2d6947e0c6",
+            "z0": "06fc0d4189b2d995b69d9a10ceb38b3dd20b4815f488fefaf10547291687348f",
+            "z1": "0b648ecf13de48ca4dc8d5766afb19d08f416805c5e37abb9ab78e19b50f688d"
           },
           {
-            "commitment": "166283306ad01bad3ef562c79ee1ada5c6da4131019128ba042b814306f0aa1b",
-            "c0": "03108ac23e3bee5bd97d380530f434bad7a54de4a67c3377de48bb9bca36b96f",
-            "c1": "04188ddcb91d96716f9ca33c563cf4ca819a14f1fef67789c66347a208e052c8",
-            "z0": "06fa55a383834a4e594cd3d2fd36dcfcebafeded547642834e97010c6213c738",
-            "z1": "058312a166c15cef25d308dfe4b544487d1e6d5a768d170be16d4b0c0b487f86"
+            "commitment": "1493c7602f49b52c2c89a4ab42fc4960ba7671b0511193dc917713be948c9808",
+            "c0": "076a5150eaa528a2b14396dbf749b5cdf188c2d7f9b77e08c34f4f53f447767b",
+            "c1": "046e4b54e6d637438ff7fbb12ec90dbc073d2cb1f2344892754974d28757c87f",
+            "z0": "00b87040c777fb3f05a31ae39ed16d45e1d26f3a7bf9671c607eb944cc5993d5",
+            "z1": "0fd71f763bf99ab8973aaa3e3f1756ed3b5ba9b18a2acea453b4e000e383c6a5"
           }
         ]
       },
       "distance": {
-        "commitment": "4a27da330a7420ab437af869c3d6d481c28e5249f2367315bebe9125290481f1",
+        "commitment": "21ce9af759bebd21c6407392a82fdad8ca74185239f8623ac7225dd6ad14ad03",
         "bits": 16,
         "proofs": [
           {
-            "commitment": "e9229bc9eb6cd11ec885b2fbf02dd5337a006f78513718ec1c46967f0462a2b8",
-            "c0": "01ccb207bcb2d369c8a97cf5af8c2017d33364d8cf85b289e9f0e3be67fd8668",
-            "c1": "02ee7a2964d412af10d9a143e99d8e5e9af1898aa73342addffe3aec55854b56",
-            "z0": "06d26be857244ca268935819e2e3e4f1c4e51170ed2799a8853c175136602cb9",
-            "z1": "009cfa37af11d90e65ab4d4e51a5fb8e59be6d9e9b309112ca1ae65e4f2f7ad6"
+            "commitment": "430c991adc5ae6907a52444d8a9ed79897ab303e4ad3b8de1ac766f7a1f0968f",
+            "c0": "0639c5f19fdd5a902795fd4f09870adcd5a683df2e204ac7e1c36f6af7eeaf0d",
+            "c1": "0fe77f4234b613892f48b072a1916cfa7ab527c195e1aa94ed03ba5934e4f876",
+            "z0": "004581d399c2a6554228d609c8309ae8302a7d9408fa31f7e9c53b56d675f7c2",
+            "z1": "0a13aa611b76d8a13890d24736da384587a638c7ca44b23b54327c1f9eaee955"
           },
           {
-            "commitment": "7c33f94d0d0e276273e5f141f7a7ebd43cecd557ad84c2ff9eb62db0bea61994",
-            "c0": "0c2c5467fc13997ba306039ead15c7fde9bb30edfb19c4352418c58caeb8c910",
-            "c1": "0ecea695f2698fb4369c59e16ff754770a623e2ed30262db23d463f4be318629",
-            "z0": "086bf41cef9e49208b448f7a625d696680977a475ee899732e8376e60b19fe82",
-            "z1": "059750a9fbcb2ad74b19cd32603c4a436c3c4d57043b2c194f00836525a83a15"
+            "commitment": "e94a8e2d15d203c73efe323ff5e829785b726f3d1c42a78aeaa3718bca5174e0",
+            "c0": "033982b638addc229d3c39b4ca97702781825e2ba4399ed48517c70240545030",
+            "c1": "0a5bf577f85d06fab24df303ea3a07b4105f887f35d8d74e777bbf3ca80c177a",
+            "z0": "040b48788e43960e3f956f6052f5da104a0c6c444d3825883f7f9276c7b25d0c",
+            "z1": "067ad404c3061b4b759e070470a6553fb50b2a0a5d9d35e672b3fd67d9c02945"
           },
           {
-            "commitment": "f1027a68d22d57decf59f9a0542731624d33fe3ce72d2404460b6b64e0f861ab",
-            "c0": "069a6a0134c395c860d7734306efa864b38107400247f1a704157bb62fb76b36",
-            "c1": "0c6bdea9b03fb294d9aa0dc0f436fb7c71a1b0a8a6e2dd75637c8cd6811a3417",
-            "z0": "009edf30ad204d8339e32e24823911c1e3053c8f471d522aed61f5cfae97fd64",
-            "z1": "01ca412cd825e3e6a3d6b482488350d89497cffbe8fdc1d73e45c598f95ea18a"
+            "commitment": "5a3655b0686ccadbee7bd103ed09b9f97d9546ac01a5281c139054c5369babf2",
+            "c0": "0221ff1067bb236fee8e215610c1baf9a36ef649f4929da76b1e49479e36961c",
+            "c1": "0ceaeaf6b3c0d688c4895c03a5e817784e5ecc6ad90cfb5ce57b5a8735f9646f",
+            "z0": "0d36aa04e5f925733bf95948652f71f791cfca948f70f5737ccada2271531bf6",
+            "z1": "008a4e33fcc2be9b19fcf7a2e00ec7a04180b635fbe1041075ea5e35c7438098"
           },
           {
-            "commitment": "99d46094bdc5343eedea11a074404101f5c90d72630adea4af50fa84615ef0d9",
-            "c0": "0b28391040eda305855b38cfcfcd791debe935c3cc62d7ba697a7e5fd9ec525c",
-            "c1": "0a1333e14e6a56b47cec2ca5e3ab4b04f0a66ae469d64106202d83d27669f5d2",
-            "z0": "0d8424941a95f190faaf6e5c8f8ca6a4ec8d99f09c6ce91460f86c498e26fc49",
-            "z1": "0b0deb11744299c9497ee41adf77630ac9997bd350bd05266363a822b7e49169"
+            "commitment": "c67462bf2bedba421c98c98e81d5537fcf974c078a2769bf886a54d634ee3e03",
+            "c0": "0ef6ea0e8de986f4e12820d309b0b651259c89eea2337686f6f46bfdcf1cd7ee",
+            "c1": "0a8d16bf263c3edfb4054fdbc6bc49a8a3d50c678321534eb7a5f4d4919921d6",
+            "z0": "047e259f78a811a5e583e22732cdccc78c4b851b2aa61d770d465b8de3741901",
+            "z1": "0889dea36f6a39df35d6bc973cfc4bbfd303ef5dea0a85b4df83a714cc179c1d"
           },
           {
-            "commitment": "31b7cea05ee1c8ad21d34372e6f90d5ade72896eb2c47e712a69e45a4041973c",
-            "c0": "02b1714cbe543a2e0b95ad1eb06fe3fac61d88f412292b736da12c7f5b7061d5",
-            "c1": "029860412ce158de014a51c1b19228f210105a69eb5cc513840c1864912b1bc1",
-            "z0": "0d63f0c7c09ee4c5660ce8efc618bf206c30c3bc834f9362a6e31f804894a399",
-            "z1": "0c1d282bfacbe1464dbcfb499e82e210c58d570fd365917a12f2665fc6498963"
+            "commitment": "d2b5b6ef8388d7ca7ff05862a8f6b0021ec0c13c28749f2221e8dcc7a7d984c1",
+            "c0": "06b1d3442b05e956c2d53f26a0340d6efb1e90b5295a8ff113c0d6bc1bc6e124",
+            "c1": "05ebfab6e32f886ee934032a4876b864d1d4ec20a57d5b2de92ccda57ba696a3",
+            "z0": "04840edeb19e1c618fcf114e145fdb71253cf75b693c572b44def1368f083d40",
+            "z1": "0f327c27b4ba07d67c2ce83fd4d61f1e45380c91a8a949e1bbcccd788ee53416"
           },
           {
-            "commitment": "b951ceeaf888b906564be245fc7567c018b5f80d81aacc678ae1208dde613b21",
-            "c0": "04b4d23376b618bb67ec345c1a4dc0353f7b0c5d0d953478f429cb04800e1254",
-            "c1": "01a8cd50598d18a44a3ff7868658cf3b6e66426a18592074c95b5510d6a7edff",
-            "z0": "00b161a677f2079eebdab29aecc38f9b1349cf0a699721ff2e2a885bb5608a80",
-            "z1": "07366f1cefccc6809ef0e7a2cd4ea9ece29e06229d1647ef42b7138fbae73d71"
+            "commitment": "9c3240a4855e6bd214bd0a0c86e7f17ef87362867ef426c80e103ea67fd92baf",
+            "c0": "03dded64a47c97d08bfa31e2321011e63fbe1eee4bf01b13199959b880a1d49c",
+            "c1": "09e1d53e0ea7c7fb87cc316a9c54c5d8ed11b7fb08b899e2976aca6237db0460",
+            "z0": "09ec60a98940ea0c01fb4cb9481eaa5171a00ecc258a8a8994e74e0fed51bca0",
+            "z1": "0d1222aa4fdc91f7f9441104cc4f0726e2096a0c9543798b0085118a13c3fa1f"
           },
           {
-            "commitment": "89a7149385456f5eaaef942c6ed3ecd06c524bc5020a19aaa0319b63a07e9c2f",
-            "c0": "02a7393c2d048cced749e6e2477a9197add8884596c4b631911b6656c9a14287",
-            "c1": "013dab8766d7273a9a377ea55aa874cefd9bbd1f7142dadacf603331ee2dbb15",
-            "z0": "0b1e17f8a2d0cb93d2912cb07637b2831ad7269298024a75e0ea030df6307736",
-            "z1": "0119d580b501810df61d52c814b9886fab57de1d860fd1673d62edd0ec5f7181"
+            "commitment": "537075e83145b4ccbde8b1df75ac44667b869ba12143eb3425418c1f1d9e1a36",
+            "c0": "0aab8683d7d0bb8c8b3846e8323fc1a4905466c1f83c2d33aa7803e2cab72e8c",
+            "c1": "0dbd093f4396cfcbfb92b45cd0bf82174cbdea513eb8260ee6232fd154850330",
+            "z0": "0cf4444d58359749b757ae5d781d9049e291d2744625c65859f154cabe6d8c87",
+            "z1": "0940556f525a4e84606b90783b7683c91e013b1e925dde9ad9ece91a1b331397"
           },
           {
-            "commitment": "3b23a0cb8f67368efcae2bf089cabb30374ec7b34803e6e0e3344a5462a1072b",
-            "c0": "07ba9c1ae4e6611dbb4253a844bcb196917f4145330f1efc16aedeed8df60f57",
-            "c1": "0463a534a2b4156975f9e984233e33dee16f64b4f216f343e4afe2133e01187b",
-            "z0": "0e442556276f8b0082ae916629fcf44b140c685251051ffec519ac0e8acda36f",
-            "z1": "080fb546816393717c15486ca20470f89f754e9f1fc989a1f2ef78a00992f6c6"
+            "commitment": "beb2bd2da1201b3f44208b2f653fb687e3a33c8a1fd4bc59b3659c2c854b7846",
+            "c0": "085634e8904ee276f483ca2013a2f2abe8a124b324b45816f0238b6edaf91199",
+            "c1": "093d9b7be1ceb7121ae5e070e46522304aae879d023a3853548362e6e5718d97",
+            "z0": "01831d182aba591d91a7e60f86b3bc9222033ab2589deb6171ea7ccea1e3ff04",
+            "z1": "00cf7c094796471f38d862f6d425baaf65634d605774171e7dfa721e8a45866f"
           },
           {
-            "commitment": "25a4733eb2ded330b31ebe05c7c3bc6be5b37dce09f10198de49036e1454d0cc",
-            "c0": "0ca462dfb93d6413832d5f25277701d89e8f507bde373d65b1a509f95e3b5f98",
-            "c1": "07107ab5c1888ba8680eecdb317a7ce8851398c5b53e25acbaf4fa9668858fb0",
-            "z0": "0e184d72b3dfc44c50227cf2bad9576b2982b65f8f2369adc80d7eb04c7afc11",
-            "z1": "0b4c1e9613b0da0ca075d6802061a2b68169d9daf301d29fdb46674a7e64d10d"
+            "commitment": "620bf962284f5136b1fe028597856dd0023c66f0fdfa8e91e9514330997ed9b8",
+            "c0": "010cb0a1fe1f86dcda76e11d7cd9b746ccf3551dd49a045cd205731be7f70490",
+            "c1": "0cbd4788d7fa88f0e20eb7bc1e0bdf8aa97658a7663be1c33d177757f883f8a1",
+            "z0": "01e5f37f328e27494d6bb8879313b894a4be679ddbb7745cb7e591955f7c25a1",
+            "z1": "06677f12691b5af556b3e5b40ae817027e5ffe4634c45dd690577918047a14b2"
           },
           {
-            "commitment": "7a82a6a377d302c9a642e28acdce89146dd5a89b9ec47be7b2332f172a3791e3",
-            "c0": "0936df0f671c8a6fab69aa95993ae1c406cee05b8d30c80a103e282ccd1c6c17",
-            "c1": "03bcec83b106cfb3e6b53de738e5befeb28b0471103388fe856d7d618e409829",
-            "z0": "0a1e57d6239a1921da2abd883f3fd6a5cda40d94de01c7a4eb25f4134b1f1a8a",
-            "z1": "044127491bf1efe742fb64dff6dd00c1e1f725534cef05eb7bee255036a8248e"
+            "commitment": "e198182bfbc1255813d50aabdcb4070066e41a8534cb2c098fe40e22b2a95a3f",
+            "c0": "03eccbd14e5ea123929e8ae670396ee7ac63da4f8a41aed48537a943a022e0f0",
+            "c1": "0243535c7f19c8c343e7d697c608d6ab3783ff98b406118d1c198120a09601fc",
+            "z0": "017d8a52c4a2c3b3d0b69545a7d14ebea26001bcca891ece4d94a96d019562ce",
+            "z1": "0d1aa56d8366d1e753a77fa20df78e83599e78252313bb103e3951877e94b0fa"
           },
           {
-            "commitment": "a96ed66e56207c9bcc1289e788e7b398079deb041bdd63c7f2e235db35bd4a0c",
-            "c0": "02e382799a62b9d361b2cbbb6d5f33919cad756ce0f8c40fdd5bf27760b44a81",
-            "c1": "0be493208508703450285ab118df7132db1d8fa405fb853416f1f0ad30518391",
-            "z0": "0c211cf8e9e1f5225b63ae4d1fe440ae637bb4ddf7ca7326ca4e4b43822b034c",
-            "z1": "0a1a7aee6db367c06c7baf4d8f27a4f78accb8847c18dcc2516922f5e2336986"
+            "commitment": "7006bce96f18efe9ac7e49b7c20bda16ed5c45e7b832c950bd5677da3e2ad698",
+            "c0": "0f118f33e4a780ca30aa1c3929376e6ac6b0c9b45141fc8d443d513d21b3ab7d",
+            "c1": "0eebcebf3019f620157f47f61815cd630fa9e2a51cae122cdcc4fa50646044a5",
+            "z0": "005f64544b17c7587d4a430b0aad9ed17eb58b99bd9ce01cc1a3d2719fe2150e",
+            "z1": "06a0b3d1fbf8d2ee665f5c888d0b7725463a30707203715b6b8046db220b8f91"
           },
           {
-            "commitment": "93662f6917f4f3b3be532ae344a5976790ed821699ff98d89f60ee0b4e0f3f3a",
-            "c0": "073b51d2a82e777f37f4ca7d49a1414f103dfc1769d631935370549487a1b66c",
-            "c1": "018584be55e5bc10ff633fff565e17771fd11963e3ac75970a4b321f9bb55a2c",
-            "z0": "08bb78db1e5598c367a8e102fa6bdb445f4afe74bd8f96a111545d79d47810d8",
-            "z1": "026743f24ceae41b964b60f677098270a78d0970c8dc097a84a837d550d6f884"
+            "commitment": "9da2c10334cbe88aa9e5e84b0adddcfc89c0d1dfa756d206d0387576a848c7a7",
+            "c0": "05c1e32a076c06b66067c7819f661e484c5754d889c56ad0bcb7df6344491cf7",
+            "c1": "019a3642e5937edaefb432847ff7ff5fa193e52a474bef959aebbe54491ef003",
+            "z0": "001edd351590571d3f5e4d45d7dfc6b17cccc4789c17bf9b826eff1c28fe7c32",
+            "z1": "04253a9e586b83f460d79adfb1ee84fdf4981e5e022ccc81163e4b9e21905f84"
           },
           {
-            "commitment": "4f8f547fdf14b37525670fc45b0cea1efef83ea69e9356c9b03a2514ebc52094",
-            "c0": "07aed9b05646e724776d1c2fb8e0af8b8fe7597718f35ad52cd7920de8f2f088",
-            "c1": "0726804949076e3a3fad864d772016d9577492ca2db915d725fed78a95c60d88",
-            "z0": "06cb8284b04b40ce4d52fae1950edee7608b64817921a24dea458ff5e42bf472",
-            "z1": "0274099481a020cc8c140d3c016fddfdd41b614091ea9574a8f869813e5784e1"
+            "commitment": "70e6f154b7aeb2d8adb1beb60bb4cd354e87d288494ff73093bb1bf1ea1be105",
+            "c0": "062f9e6595d35f7dbe744931a1b2fc0c6bf3184bf4a0622f71c0076aff0cd71b",
+            "c1": "01d5606ba15eefc5505c9134629b2784760de906bdc1cff4b9156149e8695836",
+            "z0": "090e2e76ffc6a0ceefd046004adcc9b2309ff722fd37515463797dc027c201b8",
+            "z1": "01e9023abdaf381f4132d110d38b6d795f76fd534c51beff7f1efc866b36f6b8"
           },
           {
-            "commitment": "249170a9e3ea6a7cb5088cc4cb8bb7cd4704b7c4b2a545d9bfd333d6d9eba7ca",
-            "c0": "0b0dcf5575e29b7e88ae31c6b13821e765575d04a94a70348833982a16bce04b",
-            "c1": "0fbdfbcddee023299e9de766ba91d4356fda5089d1c158330661208f6e195a3d",
-            "z0": "0cadd36424d8586e791daa1c6ad5df5748ead31b3bef07a43bf22f25326848ab",
-            "z1": "0646da1f33c528cd627f3e77d56581222dff86befa8ec4f8e8427ef0b66ddcab"
+            "commitment": "96863f2f86d82a1266751c01451dffcff1485093215e83b61ad5917045609cd1",
+            "c0": "09da4f9257f76d6a63412615f6624901ef5cfa0cffe79d965bf99754789c0bdd",
+            "c1": "0acfb60dff3fbe586f3f06a3ef6d56dbd613b2a8cb6072ff7fb06d4d917e1fac",
+            "z0": "09310d2f039c868231aff7fbb66f7d09b6d44df0435998adfe2150faaf620d0a",
+            "z1": "0ed73789e7583c6dac200645a5056633cf493be2ed4e0bc227a2ec8bde1b7a2e"
           },
           {
-            "commitment": "796868428de789ed40f14485a3ecb0491b491d5ffc1a39f7a83e520cff4b5a4c",
-            "c0": "0d3eee757f120ad2476d77e2f3dbe961b82af97c59182105b639423d2d782519",
-            "c1": "0cf1245fd8bf17096e12112e38aceae05e0bb4c46794b8f76a4d5c886d55147a",
-            "z0": "06b43ae1cc427027ef91032bb126b2a3d289e8f68c09c25c76d600488c66da84",
-            "z1": "06a4776675cba155bf740cffb3bec59602ef4448ff8ded4c19fb4acb8a1b2295"
+            "commitment": "437e46f4208f82cd4cb8c9344365f9f20d1dcf7161fd44f6be299c293545c2b9",
+            "c0": "0d7ce52a54d80b0b9f19995ec1a8721920c37135f70e5b7c8a7eaa9f69b58f87",
+            "c1": "0ec09f51c4705addae88ed3b87cb038e5f76b3ca0fe13b2ead64e7291858b6ad",
+            "z0": "07889eedb15ce77fe33e93d028c5794c39315f0057e204f89068e35205452e20",
+            "z1": "0dd8fd49f97063c7e8fe59754d3264c86a04d19cfbb3c4c3ecf1a7effab61fd1"
           },
           {
-            "commitment": "e654195570973eb47be633b4bd3612feab4c542043e4e1700dcca08867ac0957",
-            "c0": "0307aa44f365920369f9e12e4c2e85564e4e5deafa6268e8f393f6d28be78783",
-            "c1": "084eccc57eb0c5a21cf0f2b63e9235dca969c1c8ed12f1026519d1869252e871",
-            "z0": "0f5bebc37949a2491116b1acb98c18a9257bb3f75305d51c207abcbe9d3d9f30",
-            "z1": "07f3fe7e691b1e13c923faed100daed3d0ca0aea26fff01eec44fb0a71207f6c"
+            "commitment": "38384a455f00ff3ab81831f1aea290a0c2a5ac05a9472c38f5db1de496e25fc2",
+            "c0": "00d3dfc3da446f798793bc8fdc24a22754cecdab2669dea046fb9a317450f3ce",
+            "c1": "06e58e1f2389b087a00ce907175c7b2e3ea5d127646410c8983ece4cc393ed1c",
+            "z0": "00ca5494f86c997ab4e380093c7800e3d843f39e26502c09fff4bc05fc88dc74",
+            "z1": "09050575691221c908611391847e67788857fc6137b6735b2ae7cc5c96c412b5"
           }
         ],
-        "expected": "4a27da330a7420ab437af869c3d6d481c28e5249f2367315bebe9125290481f1"
+        "expected": "21ce9af759bebd21c6407392a82fdad8ca74185239f8623ac7225dd6ad14ad03"
       }
     }
-  ],
-  "report": [
-    "% Veil: disclosing eligible(ana)",
-    "% proof 1: allowed; a verifier learns 3 things besides the conclusion",
-    "% proof 2: not allowed; it uses address(ana, \"Kerkstraat 1, Gent\"), and the policy never uses address",
-    "% presenting proof 1; a verifier learns:",
-    "%   eligible(ana)",
-    "%   resident(ana, belgium), from social-services",
-    "%   income(ana, V1), from social-services",
-    "%   V1 < 35000"
   ]
 }

@@ -19,8 +19,6 @@
 //   .ru                      a SPARQL Update request over the RDF inputs
 //   .le                      Logical English in its declared language, compiled to LS
 //   .pl                      Prolog, compiled to LS
-//   .veil                    a Veil document: an issuer's claims, a holder's
-//                            disclosure or a verifier's trust
 //
 // The odrl option adds the snapshot profile's validation and evaluation LS
 // to one Turtle input. Its vocabulary alone never enables the evaluator.
@@ -81,7 +79,7 @@ function notAProgram(name) {
 // What a file holds, including a SPARQL Update request in a .ru file.
 export function inputKind(name) {
   if (rdfFormat(name)) return 'rdf';
-  return { n3: 'n3', srl: 'srl', rq: 'sparql', ru: 'sparql-update', le: 'le', pl: 'pl', veil: 'veil' }[extensionOf(name)] ?? null;
+  return { n3: 'n3', srl: 'srl', rq: 'sparql', ru: 'sparql-update', le: 'le', pl: 'pl' }[extensionOf(name)] ?? null;
 }
 
 export function rdfMessageFormat(name) {
@@ -192,15 +190,6 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     throw new EyemindError(`${oldDutchInput[1]}: rename the file to .le and start it with "de doeltaal is: prolog."`);
   }
   const options = { owl2rl, qudt, skos, shacl }, profiles = RDF_PROFILES.filter((p) => options[p]);
-  // A Veil document runs alone; .json inputs beside it are the credentials
-  // its credentials: section names, read from the inputs instead of files.
-  const veil = inputs.filter(([, name]) => inputKind(name) === 'veil');
-  if (veil.length) {
-    if (veil.length > 1 || inputs.some(([, name]) => inputKind(name) !== 'veil' && !/\.json$/i.test(name)) || odrl || profiles.length) {
-      throw new EyemindError('a Veil run takes one .veil document, and the .json credentials it names, without RDF logic switches');
-    }
-    return loadVeil(veil[0][0], veil[0][1], io, new Map(inputs.filter(([, name]) => /\.json$/i.test(name)).map(([text, name]) => [name, text])));
-  }
   const switches = profiles.map((p) => '--' + p).join(' ');
   const baseOf = (name) => base ?? io?.fileIri?.(name) ?? null;
   const loadDocument = documentLoader(io);
@@ -226,6 +215,23 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   const kinds = inputs.map(([text, name], k) => messageInputs?.has(name) ||
     (inputKind(name) === 'n3' && isRdfMessageLog(text)) ? 'rdf'
     : (rdfFormat(name) === 'json-ld' || name === '<stdin>' || ldPrograms.has(k)) && isProgramDocument(text) ? 'ls-jsonld' : cborData.has(k) ? 'rdf' : inputKind(name));
+  // Veil uses ordinary LS statements. Keep the private credential inputs
+  // out of the public RDF dataset and the ordinary proof writer.
+  const owner = kinds.findIndex((kind, k) => kind === 'ls-jsonld' && Object.hasOwn(programJson(inputs[k][0]), 'veil'));
+  if (owner >= 0) {
+    const [text, name] = inputs[owner];
+    const { veil, ...document } = programJson(text);
+    const credentials = inputs.filter((_, k) => k !== owner);
+    if (odrl || profiles.length || credentials.some(([, path]) => !/\.json$/i.test(path))) {
+      throw new EyemindError('Veil takes one Logic Script program and its JSON credentials without RDF profiles');
+    }
+    const compiled = compileJsonLdRules(JSON.stringify(document), { filename: name, base: baseOf(name), loadDocument });
+    if (!compiled.direct || compiled.library.size || compiled.statements.some(({ kind }) => !['Fact', 'BackwardRule', 'Query'].includes(kind))) {
+      throw new EyemindError(`${name}: Veil supports compact Logic Script Fact, BackwardRule and Query statements with logical terms`);
+    }
+    const program = loadSources([[null, name, compiled.stated]], io);
+    return { kind: 'ls-jsonld', program, compiled, veil: loadVeil(program, veil, credentials, name) };
+  }
   const unsupported = kinds.findIndex((kind, k) => kind === null && !((odrl || profiles.length) && inputs[k][1] === '<stdin>'));
   if (unsupported !== -1) throw notAProgram(inputs[unsupported][1]);
   const rdf = (text, name, k, preserveNamedGraphs = false) => messageInputs?.get(name) ?? (cborData.has(k) ? parseRdf(cborData.get(k), {

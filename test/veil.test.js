@@ -1,36 +1,29 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { assert, cli } from './helpers.js';
 import { G, H, commit, decodePoint, generateKey, proveComparison, proveRange, sign, verify, verifyComparison, verifyRange } from '../src/veil-crypto.js';
-import { loadVeil } from '../src/veil.js';
+import { loadText, loadVeil } from '../src/index.js';
+import { loadInputs } from '../src/formats.js';
 
-const rules = `rules:
-    eligible(P) :- income_below(P, 35000), resident(P, belgium).
-    eligible(P) :- income(P, I), I < 35000, resident(P, belgium).
-    eligible(P) :- address(P, _), income(P, I), I < 20000.
-`;
-const issuer = `issuer: tax-office
-key: "tax office test seed"
-claims:
-    income(ana, 18000).
-    income_below(ana, 35000).
-    resident(ana, belgium).
-    address(ana, "Kerkstraat 1").
-`;
-const holder = (policy) => `${rules}credentials: tax-office.json
-policy:
-${policy}
-disclose: eligible(ana).
-nonce: "test-nonce"
-`;
-const credential = loadVeil(issuer, 'tax-office.veil').output();
-const credentials = new Map([['tax-office.json', credential]]);
-const present = (policy) => JSON.parse(loadVeil(holder(policy), 'ana.veil', null, credentials).output());
-const verifier = (nonce = 'test-nonce', predicates = '') => loadVeil(`${rules}trust:
-    tax-office ${JSON.parse(credential).key}${predicates}
-nonce: "${nonce}"
-`, 'city.veil');
+const rules = loadText(`
+implied_by(eligible(P), [income_below(P, 35000), resident(P, 'belgium')])
+implied_by(eligible(P), [income(P, I), lt(I, 35000), resident(P, 'belgium')])
+implied_by(eligible(P), [address(P, _), income(P, I), lt(I, 20000)])
+query(eligible('ana'))
+`);
+const issuer = { role: 'issuer', issuer: 'tax-office', seed: 'tax office test seed' };
+const credential = loadVeil(loadText(`
+fact(income('ana', 18000))
+fact(income_below('ana', 35000))
+fact(resident('ana', 'belgium'))
+fact(address('ana', 'Kerkstraat 1'))
+`), issuer).output();
+const credentials = [[credential, 'tax-office.json']];
+const holder = { role: 'holder', neverUse: ['address'], nonce: 'test-nonce' };
+const present = (neverReveal = []) => JSON.parse(loadVeil(rules, { ...holder, neverReveal }, credentials).output());
+const verifier = (nonce = 'test-nonce', predicates) => loadVeil(rules, { role: 'verifier', nonce,
+  trust: [{ issuer: issuer.issuer, key: JSON.parse(credential).key, predicates }] });
 const check = (presentation, v = verifier()) => v.verify(JSON.stringify(presentation));
 
 export const tests = {
@@ -64,30 +57,37 @@ export const tests = {
     assert.deepEqual(proveComparison('lt', 18000n, 5n, 35000n, 'ctx'), proveComparison('lt', 18000n, 5n, 35000n, 'ctx'));
   },
 
+  'LS Veil signs the RFC 8785 credential payload and ignores input member order'() {
+    const { issuer, key, holder, digests, signature } = JSON.parse(credential);
+    const canonical = JSON.stringify({ '@type': 'VeilCredential', digests, holder, issuer, key });
+    assert.equal(verify(key, canonical, signature), true);
+    const reordered = Object.fromEntries(Object.entries(JSON.parse(credential)).reverse());
+    const inputs = [[JSON.stringify(reordered), 'credential.json']];
+    assert.deepEqual(JSON.parse(loadVeil(rules, { role: 'holder', neverUse: ['address'], nonce: 'test-nonce' }, inputs).output()), present());
+  },
+
   'Veil presents the proof its policy allows that discloses least'() {
-    const open = present('    never use address.');
-    assert.equal(open.conclusion, 'eligible(ana)');
+    const open = present();
+    assert.equal(open.conclusion, "eligible('ana')");
     assert.equal(open.comparisons.length, 0);
-    assert.match(open.report.join('\n'), /proof 3: not allowed; it uses address\(ana, "Kerkstraat 1"\), and the policy never uses address\n% presenting proof 1/);
-    // Hiding the income band leaves only the proof over the hidden income.
-    const hidden = present('    never reveal income, income_below.\n    never use address.');
-    assert.match(hidden.report.join('\n'), /proof 1: not allowed; with income_below hidden, step 1: condition 1 does not match what it cites/);
-    assert.match(hidden.report.join('\n'), /presenting proof 2; a verifier learns:\n%   eligible\(ana\)\n%   income\(ana, V1\), from tax-office\n%   resident\(ana, belgium\), from tax-office\n%   V1 < 35000$/);
+    assert.equal(open.steps[0].rule, 0);
+    const hidden = present(['income', 'income_below']);
+    assert.equal(hidden.steps[0].rule, 1);
     assert.equal(hidden.comparisons.length, 1);
-    assert.ok(!JSON.stringify(hidden).includes('18000'));
-    // A claim without an integer cannot be hidden, and no allowed proof is an error.
-    assert.throws(() => present('    never reveal resident.\n    never use address.'), /no proof of eligible\(ana\) is allowed by the policy[\s\S]*has no integer to hide/);
+    assert.ok(!('report' in hidden));
+    assert.doesNotMatch(JSON.stringify(hidden), /18000|Kerkstraat|address/);
+    assert.throws(() => present(['resident']), /no proof of eligible\('ana'\) is allowed/);
   },
 
   'a verifier checks a Veil presentation without searching, and refuses forgeries'() {
-    const presentation = present('    never reveal income, income_below.\n    never use address.');
-    const plain = present('    never use address.');
+    const presentation = present(['income', 'income_below']);
+    const plain = present();
     assert.equal(check(presentation).valid, true);
-    assert.match(check(presentation).text, /^% Veil presentation: checked\.\n% conclusion: eligible\(ana\)\n% resting on: tax-office \(income, resident\)/);
+    assert.match(check(presentation).text, /^% Veil presentation: checked\.\n% conclusion: eligible\('ana'\)\n% resting on: tax-office \(income, resident\)/);
     assert.equal(check(plain).valid, true);
     const change = (f) => { const p = structuredClone(presentation); f(p); return p; };
     for (const [forged, reason] of [
-      [{ ...presentation, conclusion: 'eligible(bob)' }, /conclude eligible\(ana\), not eligible\(bob\)/],
+      [{ ...presentation, conclusion: "eligible('bob')" }, /conclude eligible\('ana'\), not eligible\('bob'\)/],
       [{ ...presentation, rules: '0'.repeat(64) }, /made under other rules/],
       [{ ...presentation, comparisons: [] }, /need 1 range proofs, and the presentation has 0/],
       [change((p) => { p.comparisons[0].bound = '99999'; }), /does not show that a hidden value is < 35000/],
@@ -104,53 +104,68 @@ export const tests = {
       assert.match(result.text, reason);
     }
     assert.match(check(presentation, verifier('another-nonce')).text, /answers the nonce "test-nonce", not "another-nonce"/);
-    assert.match(check(presentation, verifier('test-nonce', ' for income_below, resident')).text, /tax-office is not trusted for income/);
+    assert.match(check(presentation, verifier('test-nonce', ['income_below', 'resident'])).text, /tax-office is not trusted for income/);
   },
 
-  'Veil documents run on the command line, and the example presents and checks'() {
-    const ran = cli(['examples/eligibility-veil.veil', 'examples/data/eligibility-veil.json']);
+  'Veil uses the LS query and the ordinary LS solver for multiple public steps'() {
+    const source = `
+fact(city('gent', 'belgium'))
+implied_by(local(P), [resident(P, C), city('gent', C)])
+implied_by(ok(P), [local(P), income(P, I), gt(35000, I)])
+query(ok('ana'))`;
+    const program = loadText(source);
+    const result = loadVeil(program, { ...holder, neverReveal: ['income'] }, credentials).output();
+    const config = { role: 'verifier', nonce: holder.nonce, trust: [{ issuer: issuer.issuer, key: JSON.parse(credential).key }] };
+    assert.equal(loadVeil(program, config).verify(result).valid, true);
+    assert.equal(JSON.parse(result).steps.length, 3);
+    const other = loadText(source.replace("ok('ana')", "ok('bob')"));
+    assert.match(loadVeil(other, config).verify(result).text, /expected the query/);
+    assert.throws(() => loadVeil(program, holder, credentials).output({ maxInferences: 1 }), /max_inferences/);
+  },
+
+  'Veil programs use LS JSON-LD both in files and via standard input'() {
+    const file = 'examples/eligibility-veil.jsonld', data = 'examples/data/eligibility-veil.json';
+    const ran = cli([file, data]);
     assert.equal(ran.code, 0, ran.stderr);
-    const presentation = JSON.parse(ran.stdout);
-    assert.equal(presentation.conclusion, 'eligible(ana)');
-    assert.ok(!ran.stdout.includes('18000'));
+    assert.equal(JSON.parse(ran.stdout).conclusion, "eligible('ana')");
+    assert.doesNotMatch(ran.stdout, /18000|Kerkstraat|address/);
     const directory = mkdtempSync(join(tmpdir(), 'eyemind-veil-'));
     try {
-      const city = join(directory, 'city.veil'), proof = join(directory, 'presentation.json');
+      const city = join(directory, 'city.jsonld'), proof = join(directory, 'presentation.json');
+      const program = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+      assert.deepEqual(cli(['-', data], program), ran);
+      const document = JSON.parse(program);
+      document.veil = { role: 'verifier', nonce: document.veil.nonce,
+        trust: [{ issuer: 'social-services', key: JSON.parse(ran.stdout).credentials[0].key, predicates: ['income', 'resident'] }] };
+      writeFileSync(city, JSON.stringify(document));
       writeFileSync(proof, ran.stdout);
-      writeFileSync(city, `rules:
-    eligible(P) :- resident(P, belgium), income(P, I), I < 35000.
-    eligible(P) :- address(P, _), income(P, I), I < 20000.
-trust:
-    social-services ${presentation.credentials[0].key} for income, resident, address.
-nonce: "city-hall-2026-12-21"
-`);
       const checked = cli(['--check-proof', proof, city]);
       assert.equal(checked.code, 0, checked.stderr);
-      assert.match(checked.stdout, /% Veil presentation: checked\.\n% conclusion: eligible\(ana\)\n% resting on: social-services \(resident, income\)/);
-      writeFileSync(proof, ran.stdout.replace('"eligible(ana)"', '"eligible(bob)"'));
+      assert.match(checked.stdout, /% Veil presentation: checked\.\n% conclusion: eligible\('ana'\)/);
+      writeFileSync(proof, ran.stdout.replace("eligible('ana')", "eligible('bob')"));
       assert.equal(cli(['--check-proof', proof, city]).code, 2);
-      assert.match(cli([city]).stderr, /a verifier's document checks a presentation; give it with --check-proof/);
-      assert.match(cli(['--proof', 'examples/eligibility-veil.veil', 'examples/data/eligibility-veil.json']).stderr, /reasoning and output options do not apply/);
+      assert.match(cli([city]).stderr, /a verifier needs --check-proof/);
+      assert.match(cli(['--proof', file, data]).stderr, /reasoning and output options do not apply/);
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
   },
 
-  'mistakes in Veil documents name their line'() {
-    for (const [text, pattern] of [
-      ['rules:\n    p(a).\nclaims:\n    q(a).\ndisclose: p(a).\n', /line 1:.*exactly one of claims:/],
-      ['policies:\n    x.\n', /line 1:.*"policies:" is not a Veil section/],
-      ['issuer: tax-office\nkey: seed\nclaims:\n    income(ana, 1).\n', /line 2:.*the key is a quoted text/],
-      ['issuer: tax-office\nkey: "s"\nclaims:\n    income(ana, 1).\n    income(bob, 2).\n', /line 5:.*one credential is about one holder; bob is not ana/],
-      ['issuer: tax-office\nkey: "s"\nclaims:\n    income(ana, X).\n', /line 4:.*a claim is a ground fact/],
-      [`${rules}policy:\n    always share income.\ndisclose: eligible(ana).\n`, /line 6:.*a policy line is "never reveal/],
-      [`${rules}trust:\n    tax-office not-a-key\n`, /line 6:.*a trust line is "ISSUER KEY for PREDICATE/],
-    ]) {
-      assert.throws(() => {
-        const loaded = loadVeil(text, 'doc.veil');
-        if (loaded.role === 'trust') { const result = loaded.verify('{}'); if (!result.valid) throw new Error(result.text); }
-        else loaded.output();
-      }, pattern, text);
-    }
+  'Veil rejects invalid LS roles, statements, credentials and policy fields'() {
+    const issue = (source) => loadVeil(loadText(source), issuer).output();
+    assert.throws(() => issue("fact(p('a'))\nfact(p('b'))"), /different holder/);
+    assert.throws(() => issue('fact(p(X))'), /ground Fact/);
+    assert.throws(() => loadVeil(rules, { role: 'user' }), /veil.role/);
+    assert.throws(() => loadVeil(rules, { ...holder, neverShow: ['income'] }), /unknown holder field/);
+    assert.throws(() => loadVeil(rules, { role: 'verifier', trust: [{}] }), /public key/);
+    assert.throws(() => loadVeil(loadText('query(ok(X))'), holder), /ground call/);
+    assert.throws(() => loadVeil(loadText("implied_by(ok(X), not(p(X)))\nquery(ok('a'))"), holder), /only logical calls/);
+    assert.throws(() => loadVeil(rules, holder, [['{}', 'data.json']]).output(), /credential/);
+    const wrong = JSON.parse(credential);
+    wrong.claims[0].claim = "income('ana', 1)";
+    assert.throws(() => loadVeil(rules, holder, [[JSON.stringify(wrong), 'data.json']]).output(), /signed form/);
+    const program = { '@context': 'https://eyereasoner.github.io/eyemind/logic-script.jsonld', '@type': 'Program', veil: holder,
+      statements: [{ '@type': 'Rule', and: [{ call: 'p' }], then: { call: 'q' } }] };
+    assert.throws(() => loadInputs([[JSON.stringify(program), 'program.jsonld']]), /Fact, BackwardRule and Query/);
   },
 };

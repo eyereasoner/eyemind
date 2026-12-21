@@ -100,6 +100,11 @@
     "topic": "Proofs and check reports: JSON-LD proof documents, reading them back as LS proofs, and check reports"
   },
   {
+    "file": "24-veil.js",
+    "spec": "LS-SPEC.24.1, LS-SPEC.24.2, LS-SPEC.24.3, LS-SPEC.24.4, LS-SPEC.24.5, LS-SPEC.24.8",
+    "topic": "Veil: roles, claims, disclosure policy, public evidence and verification"
+  },
+  {
     "file": "98-javascript-notation.js",
     "spec": "LS-SPEC.2.1, LS-SPEC.2.2, LS-SPEC.2.3, LS-SPEC.3.1, LS-SPEC.3.2, LS-SPEC.3.3, LS-SPEC.3.4, LS-SPEC.3.5, LS-SPEC.4.1, LS-SPEC.4.2, LS-SPEC.5, LS-SPEC.5.1, LS-SPEC.6.2, LS-SPEC.7.2, LS-SPEC.8.2, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.9.3, README.command-line, README.unused-clauses",
     "topic": "The optional JavaScript notation: scripts, names, term construction, and the forms of statements and controls only a script has"

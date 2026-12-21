@@ -2,7 +2,7 @@
 
 *Veil presents Ana's eligibility under public rules without revealing her income, refusing the proof that uses her address.*
 
-[Holder document](https://github.com/eyereasoner/eyemind/blob/main/examples/eligibility-veil.veil) · [Credential](https://github.com/eyereasoner/eyemind/blob/main/examples/data/eligibility-veil.json) · [Presentation](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eligibility-veil.json) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=eligibility-veil)
+[LS holder program](https://github.com/eyereasoner/eyemind/blob/main/examples/eligibility-veil.jsonld) · [Credential](https://github.com/eyereasoner/eyemind/blob/main/examples/data/eligibility-veil.json) · [Presentation](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eligibility-veil.json) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=eligibility-veil)
 
 ## The question
 
@@ -30,101 +30,128 @@ signed, and the reasoner chooses the proof that shares least.
 
 ## What we tell eyemind
 
-Three documents take part. The social services issue a credential from an
-issuer document; its key comes from a demo seed, so the credential is the same
-every time:
+The issuer signs three LS facts about Ana. The [Veil profile of
+LS](https://eyereasoner.github.io/eyemind/LS-SPEC#24-veil) describes
+the roles and the evidence they exchange. The issuer program below
+uses a public demonstration seed. Save it as `issuer.jsonld`.
 
-```text
-issuer: social-services
-key: "social services demo seed"
-claims:
-    income(ana, 18000).
-    resident(ana, belgium).
-    address(ana, "Kerkstraat 1, Gent").
+```json
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Issue three signed claims about Ana using a public demonstration seed.",
+  "veil": {
+    "role": "issuer",
+    "issuer": "social-services",
+    "seed": "social services demo seed"
+  },
+  "statements": [
+    {"@type": "Fact", "then": {"call": "income", "args": ["ana", 18000]}},
+    {"@type": "Fact", "then": {"call": "resident", "args": ["ana", "belgium"]}},
+    {"@type": "Fact", "then": {"call": "address", "args": ["ana", "Kerkstraat 1, Gent"]}}
+  ]
+}
 ```
 
-Each integer of a claim becomes a Pedersen commitment, and each claim a salted
-digest; the issuer signs the digests. Ana's holder document gives the city's
-rules, her credential, her policy and what she discloses:
+Ana’s holder program uses ordinary LS backward rules. Her policy forbids
+using the address claim and requires the income amount to stay hidden.
 
-```text
-rules:
-    eligible(P) :- resident(P, belgium), income(P, I), I < 35000.
-    eligible(P) :- address(P, _), income(P, I), I < 20000.
-
-credentials:
-    data/eligibility-veil.json
-
-policy:
-    never reveal income.
-    never use address.
-
-disclose: eligible(ana).
-nonce: "city-hall-2026-12-21"
+```json
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Ana proves eligibility for a housing allowance. The first rule uses a hidden income and public residence. The second uses an address that her policy excludes.",
+  "veil": {
+    "role": "holder",
+    "nonce": "city-hall-2026-12-21",
+    "neverReveal": [
+      "income"
+    ],
+    "neverUse": [
+      "address"
+    ]
+  },
+  "statements": [
+    {"@type": "BackwardRule", "and": [{"call": "resident", "args": [{"@id": "var:P"}, "belgium"]}, {"call": "income", "args": [{"@id": "var:P"}, {"@id": "var:I"}]}, {"call": "lt", "args": [{"@id": "var:I"}, 35000]}], "then": {"call": "eligible", "args": [{"@id": "var:P"}]}},
+    {"@type": "BackwardRule", "and": [{"call": "address", "args": [{"@id": "var:P"}, {"@id": "var:_"}]}, {"call": "income", "args": [{"@id": "var:P"}, {"@id": "var:I"}]}, {"call": "lt", "args": [{"@id": "var:I"}, 20000]}], "then": {"call": "eligible", "args": [{"@id": "var:P"}]}},
+    {"@type": "Query", "and": [{"call": "eligible", "args": ["ana"]}], "then": {"call": "eligible", "args": ["ana"]}}
+  ]
+}
 ```
 
 ## What eyemind concludes
 
-Veil finds every proof of `eligible(ana)` with Ana's clear values, then works
-out what a verifier would see of each. The second proof uses her address, which
-her policy never uses. The first is allowed: her income stays a commitment, and
-the comparison `I < 35000` becomes a zero-knowledge range proof. The
-presentation's report says so:
+Both rules establish eligibility. The second uses the address, so the
+holder selects the first. The presentation includes the conclusion and
+a proof of the income comparison. These lines come from different
+parts of the JSON.
 
 ```json
-    "% Veil: disclosing eligible(ana)",
-    "% proof 1: allowed; a verifier learns 3 things besides the conclusion",
-    "% proof 2: not allowed; it uses address(ana, \"Kerkstraat 1, Gent\"), and the policy never uses address",
-    "% presenting proof 1; a verifier learns:",
-    "%   eligible(ana)",
-    "%   resident(ana, belgium), from social-services",
-    "%   income(ana, V1), from social-services",
-    "%   V1 < 35000"
-```
-
-The income claim appears only in its committed form, and the presentation
-carries one range proof for it:
-
-```json
-      "form": "income(ana, 'veil:commitment'('23a976921069f326bafcc03dd0c214ec015bdd90d6b067cb98b103037b8eeb7c'))"
+  "conclusion": "eligible('ana')",
       "op": "lt",
       "bound": "35000",
 ```
 
-The number 18000 appears nowhere in the presentation.
+Neither the amount nor the address appears in the presentation.
+The private credential contains both.
 
 ## What a verifier checks
 
-The city checks the presentation against its own document: the same rules, the
-issuers it trusts with their public keys, and the nonce it asked Ana to answer.
+The city uses the same rules and query and supplies its own trusted
+issuer key and nonce. Save this program as `city.jsonld`.
 
-```text
-rules:
-    eligible(P) :- resident(P, belgium), income(P, I), I < 35000.
-    eligible(P) :- address(P, _), income(P, I), I < 20000.
-
-trust:
-    social-services 59dc0a1bd2eea962c25c24aee1ac2736f47485721dc188079b0f1f82372e936d for income, resident, address.
-
-nonce: "city-hall-2026-12-21"
+```json
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Check the presentation against the city rules, trusted issuer and requested conclusion.",
+  "veil": {
+    "role": "verifier",
+    "nonce": "city-hall-2026-12-21",
+    "trust": [
+      {
+        "issuer": "social-services",
+        "key": "59dc0a1bd2eea962c25c24aee1ac2736f47485721dc188079b0f1f82372e936d",
+        "predicates": [
+          "resident",
+          "income",
+          "address"
+        ]
+      }
+    ]
+  },
+  "statements": [
+    {"@type": "BackwardRule", "and": [{"call": "resident", "args": [{"@id": "var:P"}, "belgium"]}, {"call": "income", "args": [{"@id": "var:P"}, {"@id": "var:I"}]}, {"call": "lt", "args": [{"@id": "var:I"}, 35000]}], "then": {"call": "eligible", "args": [{"@id": "var:P"}]}},
+    {"@type": "BackwardRule", "and": [{"call": "address", "args": [{"@id": "var:P"}, {"@id": "var:_"}]}, {"call": "income", "args": [{"@id": "var:P"}, {"@id": "var:I"}]}, {"call": "lt", "args": [{"@id": "var:I"}, 20000]}], "then": {"call": "eligible", "args": [{"@id": "var:P"}]}},
+    {"@type": "Query", "and": [{"call": "eligible", "args": ["ana"]}], "then": {"call": "eligible", "args": ["ana"]}}
+  ]
+}
 ```
 
-`eyemind --check-proof PRESENTATION CITY.veil` checks the issuer's signature,
-that each claim is one the credential signs, the step against the first rule,
-and the range proof, without searching, and prints what it learned:
+Run `eyemind issuer.jsonld > credential.json`, then
+`eyemind examples/eligibility-veil.jsonld credential.json > presentation.json`.
+Check it with `eyemind --check-proof presentation.json city.jsonld`.
+The checker verifies the issuer signature, the two cited claims, the
+rule application and the range proof without repeating the search.
 
 ```text
 % Veil presentation: checked.
-% conclusion: eligible(ana)
+% conclusion: eligible('ana')
 % resting on: social-services (resident, income)
+% a verifier learns:
+%   eligible('ana')
+%   resident('ana', 'belgium'), from social-services
+%   income('ana', V1), from social-services
+%   V1 < 35000
 ```
 
-Veil's cryptography is written out in eyemind, unaudited and not
-constant-time: it shows what such reasoning can do, not a system to trust with
-real secrets.
+The cryptography is unaudited and uses variable-time arithmetic.
+Use demonstration data only.
 
 ## Try it
 
+Run Ana’s LS program with the saved credential.
+
 ```sh
-node bin/eyemind.js examples/eligibility-veil.veil examples/data/eligibility-veil.json
+node bin/eyemind.js examples/eligibility-veil.jsonld examples/data/eligibility-veil.json
 ```

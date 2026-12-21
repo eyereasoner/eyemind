@@ -829,7 +829,7 @@ function canonicalDouble(n) {
 }
 
 // The JSON Canonicalization Scheme (RFC 8785): sorted keys, ES numbers.
-function canonicalJson(value) {
+export function canonicalJson(value) {
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
   if (isMap(value)) return `{${Object.keys(value).sort().map((k) => `${JSON.stringify(k)}:${canonicalJson(value[k])}`).join(',')}}`;
   return JSON.stringify(value);

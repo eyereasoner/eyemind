@@ -2150,8 +2150,9 @@
   },
   {
     "name": "eligibility-veil",
+    "output": "json",
     "files": [
-      "eligibility-veil.veil",
+      "eligibility-veil.jsonld",
       "data/eligibility-veil.json"
     ],
     "description": "Veil presents Ana's eligibility under public rules without revealing her income, refusing the proof that uses her address"

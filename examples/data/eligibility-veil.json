@@ -4,37 +4,37 @@
   "key": "59dc0a1bd2eea962c25c24aee1ac2736f47485721dc188079b0f1f82372e936d",
   "holder": "ana",
   "digests": [
-    "3f291c6d2918a57a72047326335b88b6a86cdc04d3652833562ac37ddcb27e02",
-    "19cf056cee9318a0eeb4f6d898593fa0603bdef5b966319de9491b89c30d6cbd",
-    "2cc2b7e178b5b4b8d4510c9041bfa9d46929bc165567abb0adcca3697fe90705"
+    "e3829d43cacb75aa7de22aeb0a791584f7e1be82bbbfc447b54616784a52fd4a",
+    "330db1b260f072fbdb1a27be4ed33563c31c928d89a86b4b469b921309676cf7",
+    "1434c8fbf96b819014d0ca6cf64b3512a86d9dac88dd348e41e33447cd5976c9"
   ],
   "signature": {
-    "r": "73ec82f190d2ec01371ac43d404ba4ff63a93578ef374c2afcf16eba12072fad",
-    "s": "05d6a0c1d9b17af3d3c1e9c19970ab0daecf64379740649a7b8205a09bdd4ea8"
+    "r": "f1787db5cc99f98eff75ede754f98fab388a4bc4001686e8e26c2b42d82d4370",
+    "s": "0710c7b4a2f59117ebf70264e1a97aaaf1031e8db0b9844c2a57e4b777005f42"
   },
   "claims": [
     {
-      "claim": "income(ana, 18000)",
-      "form": "income(ana, 'veil:commitment'('23a976921069f326bafcc03dd0c214ec015bdd90d6b067cb98b103037b8eeb7c'))",
-      "salt": "c8c31b5ddb4131f2c5bb482ca56283e9",
+      "claim": "income('ana', 18000)",
+      "form": "income('ana', struct('veil:commitment', '1e2eb4d6560fc262e3c25ef5f5324240302b274c094eefdec6297cffd505ed18'))",
+      "salt": "c4df9074d077cc2f99109f4e11ab948e",
       "openings": [
         {
           "position": 1,
           "value": "18000",
-          "blinding": "0247f23f389030a155afb6d63a2ba54e4879cd70fe4cc56f2f93b34b74ba2e81"
+          "blinding": "0808818b15b7221215ed128431a0232df2d0a540ac66acba47c226e811e8774c"
         }
       ]
     },
     {
-      "claim": "resident(ana, belgium)",
-      "form": "resident(ana, belgium)",
-      "salt": "5c3d794272000434404edca06f8fd065",
+      "claim": "resident('ana', 'belgium')",
+      "form": "resident('ana', 'belgium')",
+      "salt": "6ccc52985fb235c1b74666e5517e8eaa",
       "openings": []
     },
     {
-      "claim": "address(ana, \"Kerkstraat 1, Gent\")",
-      "form": "address(ana, \"Kerkstraat 1, Gent\")",
-      "salt": "3359130ffd59baa62f2095bef6978b92",
+      "claim": "address('ana', 'Kerkstraat 1, Gent')",
+      "form": "address('ana', 'Kerkstraat 1, Gent')",
+      "salt": "608bdf679bac19d39854cdcdce5154d5",
       "openings": []
     }
   ]
