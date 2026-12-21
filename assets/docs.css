@@ -298,8 +298,11 @@ footer {
   }
 }
 
-/* The book keeps a shorter line for prose and the full width for listings,
-   diagrams and reference tables. */
+/* Keep the book masthead, shortcuts, article and footer on one column.
+   The maximum includes 48px of padding on each side. */
+.documentation:has(> .book-links) {
+  max-width: 996px;
+}
 .book-links {
   display: flex;
   flex-wrap: wrap;
@@ -318,10 +321,6 @@ footer {
   margin-top: 28px;
   font-size: 17px;
   line-height: 1.65;
-}
-.book-links + article > :is(p, ul, ol, blockquote, h1, h2, h3, h4) {
-  max-width: 44rem;
-  margin-inline: auto;
 }
 .book-links + article > :is(h1, h2) {
   margin-top: 2em;
